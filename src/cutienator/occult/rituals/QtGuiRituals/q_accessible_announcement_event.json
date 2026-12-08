@@ -20,9 +20,6 @@
     "ritual_ZN28QAccessibleAnnouncementEvent13setPolitenessEN11QAccessible22AnnouncementPolitenessE": [
       "nothing", "address", "int"
     ],
-    "ritual_take_QAccessibleAnnouncementEvent": [
-      "bool", "address", "chars", "address"
-    ],
     "ritual_get_28QAccessibleAnnouncementEvent9m_message": [
       "text", "address"
     ],
@@ -34,6 +31,9 @@
     ],
     "ritual_set_28QAccessibleAnnouncementEvent12m_politeness": [
       "nothing", "address", "int"
+    ],
+    "ritual_take_QAccessibleAnnouncementEvent": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QAccessibleAnnouncementEvent": ["address"]
   }

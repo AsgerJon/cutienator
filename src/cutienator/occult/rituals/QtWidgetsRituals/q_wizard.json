@@ -108,8 +108,6 @@
     "ritual_ZN7QWizard4doneEi": ["nothing", "address", "int"],
     "ritual_ZN7QWizard14initializePageEi": ["nothing", "address", "int"],
     "ritual_ZN7QWizard11cleanupPageEi": ["nothing", "address", "int"],
-    "ritual_ZN7QWizard6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QWizard6d_funcEv": ["address", "address"],
     "ritual_take_QWizard": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWizard": ["address"],
     "ritual_own_ZN7QWizard19validateCurrentPageEv": ["bool", "address"],

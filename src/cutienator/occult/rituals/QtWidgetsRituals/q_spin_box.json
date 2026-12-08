@@ -51,18 +51,16 @@
     "ritual_ZN8QSpinBox11textChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN8QSpinBox6d_funcEv": ["address", "address"],
-    "ritual_ZNK8QSpinBox6d_funcEv": ["address", "address"],
     "ritual_take_QSpinBox": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSpinBox": ["address"],
     "ritual_own_ZN8QSpinBox5eventEP6QEvent": ["bool", "address", "address"],
+    "ritual_own_ZNK8QSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
     "ritual_own_ZNK8QSpinBox13valueFromTextERK7QString": [
       "int", "address", "text"
     ],
     "ritual_own_ZNK8QSpinBox13textFromValueEi": ["text", "address", "int"],
-    "ritual_own_ZNK8QSpinBox8validateER7QStringRi": [
-      "int", "address", "address", "address"
-    ],
     "ritual_own_ZNK8QSpinBox5fixupER7QString": [
       "nothing", "address", "address"
     ]

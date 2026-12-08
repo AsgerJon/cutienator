@@ -1,30 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCoap/qcoapoption.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/private/qglobal_p.h>
 #include <QtCoap/qcoapoption.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCoap/private/qcoapoption_p.h>
-#include <QtCore/qdebug.h>
-#include <QtCore/qloggingcategory.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtcoap/src/coap/qcoapoption.cpp, line 344, as _ZN11QCoapOption6d_funcEv
-inline QCoapOptionPrivate *QCoapOption::d_func()
-{
-    return d_ptr;
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QCoapOption::QCoapOption(OptionName name, const QByteArray &opaqueValue)
 extern "C" Q_DECL_EXPORT
@@ -143,17 +123,10 @@ bool ritual_ZNK11QCoapOptionneERKS_(
   return self->operator!=(*other);
 }
 
-//  QCoapOptionPrivate *QCoapOption::d_func()
+//  the QMetaType of QCoapOption, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QCoapOptionPrivate *ritual_ZN11QCoapOption6d_funcEv(QCoapOption *self) {
-  return self->d_func();
-}
-
-//  const QCoapOptionPrivate *QCoapOption::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCoapOptionPrivate *ritual_ZNK11QCoapOption6d_funcEv(
-    const QCoapOption *self) {
-  return self->d_func();
+QMetaType *ritual_meta_type_QCoapOption() {
+  return new QMetaType(QMetaType::fromType<QCoapOption>());
 }
 
 //  QList<QCoapOption>::QList()
@@ -188,36 +161,6 @@ QCoapOption *ritual_list_at_QCoapOption(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCoapOption(QList<QCoapOption> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QCoapOptionPrivate * QCoapOption::d_ptr
-extern "C" Q_DECL_EXPORT
-QCoapOptionPrivate *ritual_get_11QCoapOption5d_ptr(QCoapOption *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QCoapOptionPrivate * QCoapOption::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QCoapOption5d_ptr(
-    QCoapOption *self,
-    QCoapOptionPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QCoapOption, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCoapOption() {
-  return new QMetaType(QMetaType::fromType<QCoapOption>());
 }
 
 //  the QMetaType of QList<QCoapOption>, as QMetaType::fromType gives it

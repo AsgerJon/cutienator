@@ -2,6 +2,7 @@
 //  QtSerialBus/qcanuniqueiddescription.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtSerialBus/qcanuniqueiddescription.h>
+#include <QtCore/qmetatype.h>
 
 //  QCanUniqueIdDescription::QCanUniqueIdDescription()
 extern "C" Q_DECL_EXPORT
@@ -123,12 +124,6 @@ void ritual_ZN23QCanUniqueIdDescription9setEndianEN8QSysInfo6EndianE(
     QSysInfo::Endian endian) {
   self->setEndian(endian);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCanUniqueIdDescription, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

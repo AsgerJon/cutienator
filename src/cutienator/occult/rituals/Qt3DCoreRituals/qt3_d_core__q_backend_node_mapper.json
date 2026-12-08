@@ -14,10 +14,10 @@
     "ritual_ZNK8Qt3DCore18QBackendNodeMapper7destroyENS_7QNodeIdE": [
       "nothing", "address", "address"
     ],
+    "ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev": ["address"],
     "ritual_take_Qt3DCore_QBackendNodeMapper": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev": ["address"],
     "ritual_meta_type_Qt3DCore_QBackendNodeMapper": ["address"]
   }
 }

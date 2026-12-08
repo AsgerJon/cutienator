@@ -20,10 +20,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QPointF, QRectF, QSize
-  from ..QtGui import QColor, QFont, QImage, QPainterPath, QRhiTexture
-  from ..QtGui import QTransform
-  from . import QCanvasBoxShadow, QCanvasBrush, QCanvasImage
-  from . import QCanvasPainterPrivate, QCanvasPath
+  from ..QtGui import QColor, QFont, QImage, QPainterPath, QTransform
+  from . import QCanvasBoxShadow, QCanvasBrush, QCanvasImage, QCanvasPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,13 +36,8 @@ else:
   QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
-  QRhiTexture = WAIT['QRhiTexture']
   QSize = WAIT['QSize']
   QTransform = WAIT['QTransform']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasPainter(CuteMixin, metaclass=MetaCute):
@@ -56,7 +49,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainter that has a ritual and that Python can
-  call so far, 69 names in all: 'save', 'restore', 'reset', 'setStrokeStyle',
+  call so far, 68 names in all: 'save', 'restore', 'reset', 'setStrokeStyle',
   'setFillStyle', 'setMiterLimit', 'setLineWidth', 'setLineCap',
   'setLineJoin', 'setGlobalAlpha', 'setGlobalCompositeOperation',
   'setGlobalBrightness', 'setGlobalContrast', 'setGlobalSaturation',
@@ -71,21 +64,19 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   'setTextLineHeight', 'setTextAntialias', 'fillText', 'textBoundingBox',
   'setAntialias', 'setWindingEnforce', 'setHighQualityStroking', 'addImage',
   'removeImage', 'cleanupResources', 'activeImageMemoryUsage',
-  'activeImageCount', 'removePathGroup', 'createCanvas', 'destroyCanvas',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'activeImageCount', 'removePathGroup', 'createCanvas', 'destroyCanvas'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasPainter::~QCanvasPainter()': the destructor: Python never
     removes a C++ QCanvasPainter.
-  - Qt's 'const QCanvasPainterPrivate *QCanvasPainter::d_func() const': takes
-    in Python what 'QCanvasPainterPrivate *QCanvasPainter::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 112 functions Qt declares: 4 forbidden.
+  7 of the 112 functions Qt declares: 4 forbidden; 3 not a gap.
 
   What to expect
   --------------
@@ -361,7 +352,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      point, qreal maxWidth) const
     address = self.uglySide.call(
         'ritual_ZNK14QCanvasPainter15textBoundingBoxERK7QString7QPointFd',
-        text, self._valueOf(point, 'QPointF'), maxWidth,
+        text, self._valueOf(point), maxWidth,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -1127,8 +1118,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::translate(QPointF point)
     self.uglySide.call(
-        'ritual_ZN14QCanvasPainter9translateE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN14QCanvasPainter9translateE7QPointF', self._valueOf(point),
     )
 
   @overload(float)
@@ -1264,8 +1254,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::moveTo(QPointF point)
     self.uglySide.call(
-        'ritual_ZN14QCanvasPainter6moveToE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN14QCanvasPainter6moveToE7QPointF', self._valueOf(point),
     )
 
   @overload(float, float)
@@ -1303,8 +1292,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::lineTo(QPointF point)
     self.uglySide.call(
-        'ritual_ZN14QCanvasPainter6lineToE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN14QCanvasPainter6lineToE7QPointF', self._valueOf(point),
     )
 
   @overload(float, float, float, float, float, float)
@@ -1383,8 +1371,8 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      controlPoint2, QPointF endPoint)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter13bezierCurveToE7QPointFS0_S0_',
-        self._valueOf(controlPoint1, 'QPointF'), self._valueOf(controlPoint2,
-        'QPointF'), self._valueOf(endPoint, 'QPointF'),
+        self._valueOf(controlPoint1), self._valueOf(controlPoint2),
+        self._valueOf(endPoint),
     )
 
   @overload(float, float, float, float)
@@ -1451,8 +1439,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      endPoint)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter16quadraticCurveToE7QPointFS0_',
-        self._valueOf(controlPoint, 'QPointF'), self._valueOf(endPoint,
-        'QPointF'),
+        self._valueOf(controlPoint), self._valueOf(endPoint),
     )
 
   @overload(float, float, float, float, float)
@@ -1525,8 +1512,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      controlPoint2, qreal radius)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter5arcToE7QPointFS0_d',
-        self._valueOf(controlPoint1, 'QPointF'), self._valueOf(controlPoint2,
-        'QPointF'), radius,
+        self._valueOf(controlPoint1), self._valueOf(controlPoint2), radius,
     )
 
   @overload(float, float, float, float, float)
@@ -1631,8 +1617,8 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter3arcE7QPointFdddNS_11PathWindingENS_14Pat'
         'hConnectionE',
-        self._valueOf(centerPoint, 'QPointF'), radius, a0, a1,
-        direction.value, connection.value,
+        self._valueOf(centerPoint), radius, a0, a1, direction.value,
+        connection.value,
     )
 
   @overload(float, float, float, float)
@@ -1911,7 +1897,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      radiusY)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter7ellipseE7QPointFdd',
-        self._valueOf(centerPoint, 'QPointF'), radiusX, radiusY,
+        self._valueOf(centerPoint), radiusX, radiusY,
     )
 
   @overload(QRectF)
@@ -1980,7 +1966,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #  void QCanvasPainter::circle(QPointF centerPoint, qreal radius)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter6circleE7QPointFd',
-        self._valueOf(centerPoint, 'QPointF'), radius,
+        self._valueOf(centerPoint), radius,
     )
 
   @overload(QPainterPath)
@@ -2604,7 +2590,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     #      qreal maxWidth)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillTextERK7QString7QPointFd',
-        text, self._valueOf(point, 'QPointF'), maxWidth,
+        text, self._valueOf(point), maxWidth,
     )
 
   @overload(str, QRectF)
@@ -2667,48 +2653,6 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QCanvasPainter8addImageERK6QImage6QFlagsINS_9ImageFlagE'
         'E',
         self._valueOf(image), flags.value,
-    )
-    from . import QCanvasImage
-    return QCanvasImage._cuteOwning(address)
-
-  @overload(QRhiTexture)
-  @overload(NoneType)
-  @overload(QRhiTexture, ImageFlags)
-  @overload(NoneType, ImageFlags)
-  def addImage(
-      self,
-      texture: Optional[QRhiTexture],
-      flags: ImageFlags = ImageFlags(),
-  ) -> QCanvasImage:
-    """
-    Calls Qt's 'QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
-    QCanvasPainter::ImageFlags flags)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#addImage
-
-    Parameters
-    ----------
-
-    texture : Optional[QRhiTexture]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    flags : ImageFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      ImageFlags().
-
-    Returns
-    -------
-
-    QCanvasImage
-      A new cute QCanvasImage around the copy Qt gave back. Python owns it.
-    """
-    #  QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
-    #      QCanvasPainter::ImageFlags flags)
-    address = self.uglySide.call(
-        'ritual_ZN14QCanvasPainter8addImageEP11QRhiTexture6QFlagsINS_9Image'
-        'FlagEE',
-        self._addressOf(texture), flags.value,
     )
     from . import QCanvasImage
     return QCanvasImage._cuteOwning(address)
@@ -2866,21 +2810,3 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas',
         self._addressOf(canvas),
     )
-
-  def d_func(self) -> Optional[QCanvasPainterPrivate]:
-    """
-    Calls Qt's 'QCanvasPainterPrivate *QCanvasPainter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCanvasPainterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCanvasPainterPrivate *QCanvasPainter::d_func()
-    address = self.uglySide.call('ritual_ZN14QCanvasPainter6d_funcEv')
-    from . import QCanvasPainterPrivate
-    return QCanvasPainterPrivate._cuteAt(address)

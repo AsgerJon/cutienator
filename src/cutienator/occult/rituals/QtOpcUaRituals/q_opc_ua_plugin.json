@@ -12,13 +12,13 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QOpcUaPlugin2trEPKcS1_i": ["text", "chars", "chars", "int"],
+    "ritual_ZN12QOpcUaPluginC1EP7QObject": ["address", "address"],
     "ritual_ZN12QOpcUaPluginD1Ev": ["nothing", "address"],
     "ritual_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE": [
       "address", "address", "address"
     ],
     "ritual_take_QOpcUaPlugin": ["bool", "address", "chars", "address"],
     "ritual_method_list_QOpcUaPlugin": ["address"],
-    "ritual_ZN12QOpcUaPluginC1EP7QObject": ["address", "address"],
     "ritual_map_make_QMultiHash_QString_QOpcUaPlugin_ptr": ["address"],
     "ritual_map_put_QMultiHash_QString_QOpcUaPlugin_ptr": [
       "nothing", "address", "text", "address"

@@ -90,39 +90,9 @@ QBluetoothUuid::DescriptorType ritual_ZNK20QLowEnergyDescriptor4typeEv(
   return self->type();
 }
 
-//  QLowEnergyHandle QLowEnergyDescriptor::handle() const
-extern "C" Q_DECL_EXPORT
-QLowEnergyHandle ritual_ZNK20QLowEnergyDescriptor6handleEv(
-    const QLowEnergyDescriptor *self) {
-  return self->handle();
-}
 
-//  QLowEnergyHandle QLowEnergyDescriptor::characteristicHandle() const
-extern "C" Q_DECL_EXPORT
-QLowEnergyHandle ritual_ZNK20QLowEnergyDescriptor20characteristicHandleEv(
-    const QLowEnergyDescriptor *self) {
-  return self->characteristicHandle();
-}
 
-//  QLowEnergyDescriptor::QLowEnergyDescriptor(QSharedPointer<QLowEnergyServi
-//      cePrivate> p, QLowEnergyHandle charHandle, QLowEnergyHandle
-//      descHandle)
-extern "C" Q_DECL_EXPORT
-QLowEnergyDescriptor *ritual_ZN20QLowEnergyDescriptorC1E14QSharedPointerI24QLowEnergyServicePrivateEtt(
-    const QSharedPointer<QLowEnergyServicePrivate> *p,
-    QLowEnergyHandle charHandle,
-    QLowEnergyHandle descHandle) {
-  return new QLowEnergyDescriptor(*p, charHandle, descHandle);
-}
 
-//  bool QLowEnergyDescriptor::equals(const QLowEnergyDescriptor &a, const
-//      QLowEnergyDescriptor &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QLowEnergyDescriptor6equalsERKS_S1_(
-    const QLowEnergyDescriptor *a,
-    const QLowEnergyDescriptor *b) {
-  return QLowEnergyDescriptor::equals(*a, *b);
-}
 
 //  QList<QLowEnergyDescriptor>::QList()
 extern "C" Q_DECL_EXPORT
@@ -166,22 +136,7 @@ void ritual_list_drop_QLowEnergyDescriptor(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QLowEnergyDescriptorPrivate *
-//      QLowEnergyDescriptor::data
-extern "C" Q_DECL_EXPORT
-QLowEnergyDescriptorPrivate *ritual_get_20QLowEnergyDescriptor4data(
-    QLowEnergyDescriptor *self) {
-  return self->data;
-}
 
-//  writes the data member QLowEnergyDescriptorPrivate *
-//      QLowEnergyDescriptor::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QLowEnergyDescriptor4data(
-    QLowEnergyDescriptor *self,
-    QLowEnergyDescriptorPrivate *value) {
-  self->data = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -190,22 +145,7 @@ void ritual_set_20QLowEnergyDescriptor4data(
 #include <QtBluetooth/QtBluetooth>
 #include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
-//  reads the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyDescriptor::d_ptr
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QLowEnergyServicePrivate> *ritual_get_20QLowEnergyDescriptor5d_ptr(
-    QLowEnergyDescriptor *self) {
-  return new QSharedPointer<QLowEnergyServicePrivate>(self->d_ptr);
-}
 
-//  writes the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyDescriptor::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QLowEnergyDescriptor5d_ptr(
-    QLowEnergyDescriptor *self,
-    const QSharedPointer<QLowEnergyServicePrivate> *value) {
-  self->d_ptr = value ? *value : QSharedPointer<QLowEnergyServicePrivate>();
-}
 
 //  a QSharedPointer<QLowEnergyServicePrivate> Python holds (get)
 extern "C" Q_DECL_EXPORT

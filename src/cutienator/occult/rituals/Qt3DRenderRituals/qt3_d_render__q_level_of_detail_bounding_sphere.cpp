@@ -3,6 +3,7 @@
 //  are lost.
 #include <Qt3DRender/qlevelofdetailboundingsphere.h>
 #include <QtGui/qvectornd.h>
+#include <QtCore/qmetatype.h>
 
 //  Qt3DRender::QLevelOfDetailBoundingSphere::QLevelOfDetailBoundingSphere(QV
 //      ector3D center, float radius)
@@ -76,12 +77,6 @@ bool ritual_ZNK10Qt3DRender28QLevelOfDetailBoundingSphereneERKS0_(
     const Qt3DRender::QLevelOfDetailBoundingSphere *other) {
   return self->operator!=(*other);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DRender::QLevelOfDetailBoundingSphere, as
 //      QMetaType::fromType gives it

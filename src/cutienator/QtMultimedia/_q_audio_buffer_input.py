@@ -20,14 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QAudioBuffer, QAudioFormat, QMediaCaptureSession
-  from . import QPlatformAudioBufferInput
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioBuffer = WAIT['QAudioBuffer']
   QAudioFormat = WAIT['QAudioFormat']
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,10 +44,9 @@ class QAudioBufferInput(QObject):
   -----------
 
   Every function of Qt's QAudioBufferInput that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'sendAudioBuffer',
-  'format', 'captureSession', 'readyToSendAudioBuffer', 'setCaptureSession',
-  'platformAudioBufferInput', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'sendAudioBuffer',
+  'format', 'captureSession', 'readyToSendAudioBuffer'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +57,11 @@ class QAudioBufferInput(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioBufferInput::~QAudioBufferInput()': the destructor: Python
     never removes a C++ QAudioBufferInput.
-  - Qt's 'const QAudioBufferInputPrivate *QAudioBufferInput::d_func() const':
-    takes in Python what 'QAudioBufferInputPrivate
-    *QAudioBufferInput::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 19 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -219,61 +213,9 @@ class QAudioBufferInput(QObject):
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
 
-  def platformAudioBufferInput(self) -> Optional[QPlatformAudioBufferInput]:
-    """
-    Calls Qt's 'QPlatformAudioBufferInput
-    *QAudioBufferInput::platformAudioBufferInput() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qaudiobufferinput.html#platformAudioBufferInput
-
-    Returns
-    -------
-
-    Optional[QPlatformAudioBufferInput]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformAudioBufferInput
-    #      *QAudioBufferInput::platformAudioBufferInput() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAudioBufferInput24platformAudioBufferInputEv',
-    )
-    from . import QPlatformAudioBufferInput
-    return QPlatformAudioBufferInput._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      captureSession: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QAudioBufferInput::setCaptureSession(QMediaCaptureSession
-    *captureSession)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qaudiobufferinput.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    captureSession : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAudioBufferInput::setCaptureSession(QMediaCaptureSession
-    #      *captureSession)
-    self.uglySide.call(
-        'ritual_ZN17QAudioBufferInput17setCaptureSessionEP20QMediaCaptureSe'
-        'ssion',
-        self._addressOf(captureSession),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,7 +251,7 @@ class QAudioBufferInput(QObject):
     #  QAudioBufferInput::QAudioBufferInput(QObject *parent)
     self._noteCreation(QAudioBufferInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN17QAudioBufferInputC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAudioFormat)
@@ -344,7 +286,7 @@ class QAudioBufferInput(QObject):
     self._noteCreation(QAudioBufferInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN17QAudioBufferInputC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
+        self._valueOf(format), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,19 +343,3 @@ class QAudioBufferInput(QObject):
     self.uglySide.call(
         'ritual_ZN17QAudioBufferInput22readyToSendAudioBufferEv',
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAudioBufferInputPrivate *QAudioBufferInput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiobufferinput.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAudioBufferInputPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QAudioBufferInputPrivate *QAudioBufferInput::d_func()
-    return self.uglySide.call('ritual_ZN17QAudioBufferInput6d_funcEv')

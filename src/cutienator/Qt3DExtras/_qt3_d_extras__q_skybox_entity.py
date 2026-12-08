@@ -11,10 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,11 +38,11 @@ class QSkyboxEntity(Qt3DCore.QEntity):
   -----------
 
   Every function of Qt's Qt3DExtras::QSkyboxEntity that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'baseName',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'baseName',
   'extension', 'isGammaCorrectEnabled', 'setBaseName', 'setExtension',
   'setGammaCorrectEnabled', 'baseNameChanged', 'extensionChanged',
-  'gammaCorrectEnabledChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'gammaCorrectEnabledChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QSkyboxEntity(Qt3DCore.QEntity):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QSkyboxEntity::~QSkyboxEntity()': the destructor:
     Python never removes a C++ Qt3DExtras::QSkyboxEntity.
-  - Qt's 'const QSkyboxEntityPrivate *Qt3DExtras::QSkyboxEntity::d_func()
-    const': takes in Python what 'QSkyboxEntityPrivate
-    *Qt3DExtras::QSkyboxEntity::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -416,23 +412,3 @@ class QSkyboxEntity(Qt3DCore.QEntity):
         'ritual_ZN10Qt3DExtras13QSkyboxEntity26gammaCorrectEnabledChangedEb',
         enabled,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QSkyboxEntityPrivate]:
-    """
-    Calls Qt's 'QSkyboxEntityPrivate *Qt3DExtras::QSkyboxEntity::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qskyboxentity.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QSkyboxEntityPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSkyboxEntityPrivate *Qt3DExtras::QSkyboxEntity::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras13QSkyboxEntity6d_funcEv',
-    )
-    return Qt3DExtras.QSkyboxEntityPrivate._cuteAt(address)

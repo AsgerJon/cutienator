@@ -185,7 +185,7 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     #  QAction *QWhatsThis::createAction(QObject *parent)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QWhatsThis12createActionEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)

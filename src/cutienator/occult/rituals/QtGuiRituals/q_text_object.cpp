@@ -299,26 +299,8 @@ int ritual_ZNK11QTextObject11objectIndexEv(const QTextObject *self) {
   return self->objectIndex();
 }
 
-//  QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)
-extern "C" Q_DECL_EXPORT
-QTextObject *ritual_ZN11QTextObjectC1ER18QTextObjectPrivateP13QTextDocument(
-    QTextObjectPrivate *p,
-    QTextDocument *doc) {
-  return new CuteQTextObject(*p, doc);
-}
 
-//  QTextObjectPrivate *QTextObject::d_func()
-extern "C" Q_DECL_EXPORT
-QTextObjectPrivate *ritual_ZN11QTextObject6d_funcEv(QTextObject *self) {
-  return self->d_func();
-}
 
-//  const QTextObjectPrivate *QTextObject::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextObjectPrivate *ritual_ZNK11QTextObject6d_funcEv(
-    const QTextObject *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQTextObject, for the function named by
 //      the key

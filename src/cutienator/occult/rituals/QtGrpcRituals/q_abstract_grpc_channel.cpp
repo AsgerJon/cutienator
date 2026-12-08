@@ -58,59 +58,11 @@ const QGrpcInterceptorChain *ritual_ZNKR20QAbstractGrpcChannel16interceptorChain
   return &(self->interceptorChain());
 }
 
-//  void QAbstractGrpcChannel::call(QGrpcOperationContext *operationContext,
-//      QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractGrpcChannel4callEP21QGrpcOperationContextO10QByteArray(
-    QAbstractGrpcChannel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->call(operationContext, std::move(*messageData));
-}
 
-//  void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractGrpcChannel12serverStreamEP21QGrpcOperationContextO10QByteArray(
-    QAbstractGrpcChannel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->serverStream(operationContext, std::move(*messageData));
-}
 
-//  void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractGrpcChannel12clientStreamEP21QGrpcOperationContextO10QByteArray(
-    QAbstractGrpcChannel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->clientStream(operationContext, std::move(*messageData));
-}
 
-//  void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractGrpcChannel10bidiStreamEP21QGrpcOperationContextO10QByteArray(
-    QAbstractGrpcChannel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->bidiStream(operationContext, std::move(*messageData));
-}
 
-//  QAbstractGrpcChannelPrivate *QAbstractGrpcChannel::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractGrpcChannelPrivate *ritual_ZN20QAbstractGrpcChannel6d_funcEv(
-    QAbstractGrpcChannel *self) {
-  return self->d_func();
-}
 
-//  const QAbstractGrpcChannelPrivate *QAbstractGrpcChannel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractGrpcChannelPrivate *ritual_ZNK20QAbstractGrpcChannel6d_funcEv(
-    const QAbstractGrpcChannel *self) {
-  return self->d_func();
-}
 
 //  a std::shared_ptr<QAbstractProtobufSerializer> a ritual of
 //      QAbstractGrpcChannel gave

@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlDeclHandler that Python can take functions over in. Every QXmlDeclHandler
 //  Python makes is one. Each function below asks the Python
@@ -46,12 +47,12 @@ public:
       const QString &valueDefault,
       const QString &value) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlDeclHandlerCall0 call = reinterpret_cast<CuteQXmlDeclHandlerCall0>(taken[0]);
-      bool given = call(this, &eName, &aName, &type, &valueDefault, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlDeclHandlerCall0 cuteCall = reinterpret_cast<CuteQXmlDeclHandlerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &eName, &aName, &type, &valueDefault, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlDeclHandler::internalEntityDecl(const QString &name, const
@@ -60,12 +61,12 @@ public:
       const QString &name,
       const QString &value) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlDeclHandlerCall1 call = reinterpret_cast<CuteQXmlDeclHandlerCall1>(taken[1]);
-      bool given = call(this, &name, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlDeclHandlerCall1 cuteCall = reinterpret_cast<CuteQXmlDeclHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlDeclHandler::externalEntityDecl(const QString &name, const
@@ -75,27 +76,27 @@ public:
       const QString &publicId,
       const QString &systemId) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQXmlDeclHandlerCall2 call = reinterpret_cast<CuteQXmlDeclHandlerCall2>(taken[2]);
-      bool given = call(this, &name, &publicId, &systemId, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlDeclHandlerCall2 cuteCall = reinterpret_cast<CuteQXmlDeclHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &name, &publicId, &systemId, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QXmlDeclHandler::errorString() const
   QString errorString() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQXmlDeclHandlerCall3 call = reinterpret_cast<CuteQXmlDeclHandlerCall3>(taken[3]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlDeclHandlerCall3 cuteCall = reinterpret_cast<CuteQXmlDeclHandlerCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -147,6 +148,12 @@ QString *ritual_ZNK15QXmlDeclHandler11errorStringEv(
   return new QString(self->errorString());
 }
 
+//  QXmlDeclHandler::QXmlDeclHandler()
+extern "C" Q_DECL_EXPORT
+QXmlDeclHandler *ritual_ZN15QXmlDeclHandlerC1Ev() {
+  return new CuteQXmlDeclHandler();
+}
+
 //  a Python function taken by a CuteQXmlDeclHandler, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -156,22 +163,6 @@ bool ritual_take_QXmlDeclHandler(
     void *call) {
   return static_cast<CuteQXmlDeclHandler *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QXmlDeclHandler::QXmlDeclHandler()
-extern "C" Q_DECL_EXPORT
-QXmlDeclHandler *ritual_ZN15QXmlDeclHandlerC1Ev() {
-  return new CuteQXmlDeclHandler();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlDeclHandler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

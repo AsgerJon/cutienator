@@ -45,7 +45,7 @@ class QUndoView(QListView):
   -----------
 
   Every function of Qt's QUndoView that has a ritual and that Python can call
-  so far, 11 names in all: 'metaObject', 'tr', 'd_func', 'stack', 'group',
+  so far, 10 names in all: 'metaObject', 'tr', 'stack', 'group',
   'setEmptyLabel', 'emptyLabel', 'setCleanIcon', 'cleanIcon', 'setStack',
   'setGroup'. It can be made from Python, in 3 ways; see '__init__'.
 
@@ -56,15 +56,13 @@ class QUndoView(QListView):
     inner workings.
   - Qt's 'int QUndoView::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QUndoViewPrivate *QUndoView::d_func() const': takes in Python
-    what 'QUndoViewPrivate *QUndoView::d_func()' takes.
   - Qt's 'QUndoView::~QUndoView()': the destructor: Python never removes a
     C++ QUndoView.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 22 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -436,19 +434,3 @@ class QUndoView(QListView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QUndoViewPrivate *QUndoView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qundoview.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QUndoViewPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QUndoViewPrivate *QUndoView::d_func()
-    return self.uglySide.call('ritual_ZN9QUndoView6d_funcEv')

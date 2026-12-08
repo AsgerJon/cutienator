@@ -63,17 +63,6 @@
     "ritual_ZN12QQuickWidget15sceneGraphErrorEN12QQuickWindow15SceneGraphErrorERK7QString": [
       "nothing", "address", "int", "text"
     ],
-    "ritual_ZN12QQuickWidget15continueExecuteEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWidget23createFramebufferObjectEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QQuickWidget24destroyFramebufferObjectEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QQuickWidget13triggerUpdateEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWidget27propagateFocusObjectChangedEP7QObject": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN12QQuickWidget11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
     ],
@@ -132,8 +121,6 @@
     "ritual_ZN12QQuickWidget18focusNextPrevChildEb": [
       "bool", "address", "bool"
     ],
-    "ritual_ZN12QQuickWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QQuickWidget6d_funcEv": ["address", "address"],
     "ritual_take_QQuickWidget": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickWidget": ["address"],
     "ritual_own_ZNK12QQuickWidget8sizeHintEv": ["address", "address"],

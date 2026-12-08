@@ -56,9 +56,9 @@ class QWaylandSurface(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandSurface that has a ritual and that Python
-  can call so far, 54 names in all: 'metaObject', 'tr', 'd_func',
-  'initialize', 'isInitialized', 'client', 'waylandClient', 'setRole',
-  'role', 'hasContent', 'sourceGeometry', 'destinationSize', 'bufferSize',
+  can call so far, 53 names in all: 'metaObject', 'tr', 'initialize',
+  'isInitialized', 'client', 'waylandClient', 'setRole', 'role',
+  'hasContent', 'sourceGeometry', 'destinationSize', 'bufferSize',
   'bufferScale', 'contentOrientation', 'origin', 'compositor',
   'inputRegionContains', 'destroy', 'isDestroyed', 'frameStarted',
   'sendFrameCallbacks', 'primaryView', 'setPrimaryView', 'views',
@@ -80,11 +80,6 @@ class QWaylandSurface(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandSurface::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandSurfacePrivate *QWaylandSurface::d_func() const':
-    takes in Python what 'QWaylandSurfacePrivate *QWaylandSurface::d_func()'
-    takes.
-  - Qt's 'void QWaylandSurface::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QWaylandSurface::~QWaylandSurface()': the destructor: Python never
     removes a C++ QWaylandSurface.
   - Qt's 'QWaylandSurface::QWaylandSurface(QWaylandSurfacePrivate &dptr)':
@@ -93,7 +88,7 @@ class QWaylandSurface(QWaylandObject):
   What has no ritual
   ------------------
 
-  2 of the 65 functions Qt declares: 2 not a gap.
+  5 of the 65 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -122,15 +117,6 @@ class QWaylandSurface(QWaylandObject):
 
     OriginTopLeft = Kee[int](0)
     OriginBottomLeft = Kee[int](1)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandSurface::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,7 +487,7 @@ class QWaylandSurface(QWaylandObject):
     #      const
     return self.uglySide.call(
         'ritual_ZNK15QWaylandSurface19inputRegionContainsERK7QPointF',
-        self._valueOf(position, 'QPointF'),
+        self._valueOf(position),
     )
 
   def isDestroyed(self) -> bool:
@@ -774,22 +760,6 @@ class QWaylandSurface(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandSurfacePrivate *QWaylandSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandSurfacePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandSurfacePrivate *QWaylandSurface::d_func()
-    return self.uglySide.call('ritual_ZN15QWaylandSurface6d_funcEv')
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
   @overload(QWaylandCompositor, NoneType, int, int)

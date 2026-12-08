@@ -46,12 +46,6 @@
       "bool", "address", "address"
     ],
     "ritual_ZN6QQmlSA14SourceLocation14documentOriginEv": ["address"],
-    "ritual_ZN6QQmlSA14SourceLocation9qHashImplERKS0_x": [
-      "long long", "address", "long long"
-    ],
-    "ritual_ZN6QQmlSA14SourceLocation18operatorEqualsImplERKS0_S2_": [
-      "bool", "address", "address"
-    ],
     "ritual_meta_type_QQmlSA_SourceLocation": ["address"]
   }
 }

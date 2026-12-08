@@ -39,15 +39,6 @@
     "ritual_ZNK10Qt3DRender16QTechniqueFilter10parametersEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender16QTechniqueFilterC1ERNS_23QTechniqueFilterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender16QTechniqueFilter6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender16QTechniqueFilter6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QTechniqueFilter": [
       "bool", "address", "chars", "address"
     ],

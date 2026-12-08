@@ -211,6 +211,23 @@ class DependencyTree:
   #  A name as C++ writes it inside a type, as 'QMetaObject::Connection'.
   __name_pattern__ = re.compile(r'[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*')
 
+  #  Classes Qt writes in a namespace it names private, yet publishes
+  #  under a public name, and which are Qt's public API therefore (his
+  #  decision of 2026-12-08, "Include those particular objects"):
+  #  'QMetaSequence::Iterable' is 'QtMetaContainerPrivate::Sequence' and
+  #  'QMetaAssociation::Iterable' is 'QtMetaContainerPrivate::Association'
+  #  (qmetacontainer.h), with their iterators, what Qt's own
+  #  QSequentialIterable bids its users take instead ("Use QMetaSequence's
+  #  iterables and iterators instead."). See 'isPublicClass'.
+  __published_private__ = frozenset((
+      ('QtCore', 'QtMetaContainerPrivate::Sequence'),
+      ('QtCore', 'QtMetaContainerPrivate::SequentialIterator'),
+      ('QtCore', 'QtMetaContainerPrivate::SequentialConstIterator'),
+      ('QtCore', 'QtMetaContainerPrivate::Association'),
+      ('QtCore', 'QtMetaContainerPrivate::AssociativeIterator'),
+      ('QtCore', 'QtMetaContainerPrivate::AssociativeConstIterator'),
+  ))
+
   #  Fallback Variables
 
   #  Private Variables
@@ -228,6 +245,10 @@ class DependencyTree:
   __class_gives__ = None  # type: Optional[Dict[Key, Keys]]
   #  The header file each class is defined in.
   __class_places__ = None  # type: Optional[Dict[Key, str]]
+  #  Who may use each class where it is written: 'public' for a class
+  #  written in no class, else what the class around it declares it
+  #  as; see 'isPublicClass'.
+  __class_access__ = None  # type: Optional[Dict[Key, str]]
   __left_out_names__ = None  # type: Optional[Keys]
   __class_numbers__ = None  # type: Optional[Dict[Key, str]]
   #  The names of classes two or more parts have; see 'getSharedNames'.
@@ -422,6 +443,7 @@ class DependencyTree:
     taken = dict()  # type: Dict[Key, Set[str]]
     given = dict()  # type: Dict[Key, Set[str]]
     places = dict()  # type: Dict[Key, str]
+    access = dict()  # type: Dict[Key, str]
     numbers = dict()  # type: Dict[Key, str]
     enumNames = set()  # type: Set[Key]
     enumTypes = dict()  # type: Dict[Key, Tuple[str, str]]
@@ -528,9 +550,10 @@ class DependencyTree:
         parents[key] = entry['bases']
         taken[key], given[key] = entry['taken'], entry['given']
         places[key] = entry['headerPath']
+        access[key] = declared.get(name, 'public')
         numbers[key] = entryId
     for key in twice:
-      for kept in (parents, taken, given, places, numbers):
+      for kept in (parents, taken, given, places, access, numbers):
         kept.pop(key, None)
       byPart[key[0]].pop(key[1], None)
       leftOut.append(key)
@@ -588,6 +611,7 @@ class DependencyTree:
     self.__class_takes__ = takes
     self.__class_gives__ = gives
     self.__class_places__ = places
+    self.__class_access__ = access
 
   def getClasses(self, **kwargs) -> Keys:
     """
@@ -659,6 +683,9 @@ class DependencyTree:
       for enumPart, enumName in self.getEnumRecordNames():
         record = self.getEnumRecord(enumName, enumPart)
         if record['insideClass'] or not record['ownerName']:
+          continue
+        if not self.isPublicEnum(enumName, enumPart):
+          #  Qt's public API alone (his decision of 2026-12-08).
           continue
         found.setdefault(record['partName'], set()).add(
             record['ownerName'])
@@ -1030,6 +1057,93 @@ class DependencyTree:
       The tree has no class of that name.
     """
     return self._lookUp('__class_places__', className, partName)
+
+  def isPublicClass(self, className: str, partName: str) -> bool:
+    """
+    Says whether a class is of Qt's public API, which alone cutienator
+    covers (his decision of 2026-12-08; access to more is granted case
+    by case, as for Signal/Slot). Qt says so by where and how it writes
+    the class, and each mark below is Qt's own:
+
+    - the header file lies in the folder of its part, not in one Qt
+      keeps apart, as 'private', 'qpa' and 'rhi', whose headers warn
+      that they may change from one version of Qt to the next;
+    - the header file is not one Qt names private, as
+      'qpropertyprivate.h' and 'qqmlprivate.h';
+    - no namespace around the class is one Qt names private, as
+      'QtPrivate' and 'QtMetaContainerPrivate';
+    - a class written inside another is declared there 'public' or
+      'protected', and the class around it is of Qt's public API.
+
+    Six classes in 'QtMetaContainerPrivate' are public all the same: Qt
+    publishes them as 'QMetaSequence::Iterable' and
+    'QMetaAssociation::Iterable', with their iterators (his decision of
+    2026-12-08; see '__published_private__').
+
+    Raises
+    ------
+
+    LookupError
+      The tree has no class of that name.
+    """
+    key = self.getClassKey(className, partName)
+    if key in self.__published_private__:
+      return True
+    headerPath = os.path.normpath(self.getHeaderPath(*key[::-1]))
+    headerReader = self.getHeaderReader(*key[::-1])
+    partFolder = os.path.normpath(headerReader.getPartFolder())
+    if os.path.dirname(headerPath) != partFolder:
+      return False
+    if os.path.basename(headerPath).endswith('private.h'):
+      return False
+    if self._lookUp('__class_access__', *key[::-1]) == 'private':
+      return False
+    scopes = key[1].split('::')[:-1]
+    for depth in range(len(scopes), 0, -1):
+      owner = '::'.join(scopes[:depth])
+      if self._findPart('classes', owner, key[0]) is not None:
+        #  The nearest class around it decides for everything outside.
+        return self.isPublicClass(owner, key[0])
+      if scopes[depth - 1].endswith('Private'):
+        return False
+    return True
+
+  def isPublicEnum(self, enumName: str, partName: str) -> bool:
+    """
+    Says whether an enum is of Qt's public API, by Qt's own marks as
+    'isPublicClass' reads them for a class: the header file lies in
+    the folder of its part and is not one Qt names private; an enum in
+    a class is declared there 'public' or 'protected', in a class of
+    Qt's public API; an enum in a namespace is in none Qt names
+    private, as 'QtPrivate'.
+
+    Raises
+    ------
+
+    ValueError
+      The parts hold no enum of that name with names in it.
+    """
+    record = self.getEnumRecord(enumName, partName)
+    headerPath = os.path.normpath(record['headerPath'])
+    for headerReader in self.getHeaderReaders():
+      if headerReader.getPartName() == record['partName']:
+        partFolder = os.path.normpath(headerReader.getPartFolder())
+        break
+    else:
+      return False
+    if os.path.dirname(headerPath) != partFolder:
+      return False
+    if os.path.basename(headerPath).endswith('private.h'):
+      return False
+    if record['insideClass']:
+      if record.get('access') == 'private':
+        return False
+      try:
+        return self.isPublicClass(record['ownerName'], record['partName'])
+      except LookupError:
+        return False
+    scopes = record['ownerName'].split('::') if record['ownerName'] else []
+    return not any(scope.endswith('Private') for scope in scopes)
 
   def getHeaderReader(self, className: str, partName: str) -> HeaderReader:
     """
@@ -1615,6 +1729,7 @@ class DependencyTree:
     self.__class_takes__ = None
     self.__class_gives__ = None
     self.__class_places__ = None
+    self.__class_access__ = None
     self.__left_out_names__ = None
     self.__class_numbers__ = None
     self.__enum_names__ = None

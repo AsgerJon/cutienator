@@ -9,6 +9,7 @@
 #include <QtPrintSupport/qprintpreviewdialog.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1123,20 +1124,6 @@ QString *ritual_ZN19QPrintPreviewDialog2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QPrintPreviewDialog::tr(s, c, n));
-}
-
-//  QPrintPreviewDialogPrivate *QPrintPreviewDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QPrintPreviewDialogPrivate *ritual_ZN19QPrintPreviewDialog6d_funcEv(
-    QPrintPreviewDialog *self) {
-  return self->d_func();
-}
-
-//  const QPrintPreviewDialogPrivate *QPrintPreviewDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPrintPreviewDialogPrivate *ritual_ZNK19QPrintPreviewDialog6d_funcEv(
-    const QPrintPreviewDialog *self) {
-  return self->d_func();
 }
 
 //  QPrintPreviewDialog::QPrintPreviewDialog(QWidget *parent, Qt::WindowFlags

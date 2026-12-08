@@ -42,20 +42,7 @@ void ritual_ZN20QVariantConstPointerD1Ev(QVariantConstPointer *self) {
 
 #if QT_DEPRECATED_SINCE(6, 15)
 
-//  reads the data member QVariant QVariantConstPointer::m_variant
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_get_20QVariantConstPointer9m_variant(
-    QVariantConstPointer *self) {
-  return &self->m_variant;
-}
 
-//  writes the data member QVariant QVariantConstPointer::m_variant
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QVariantConstPointer9m_variant(
-    QVariantConstPointer *self,
-    const QVariant *value) {
-  self->m_variant = *value;
-}
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 

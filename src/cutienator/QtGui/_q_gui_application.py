@@ -19,10 +19,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QPoint
-  from ..QtCore import QPostEventList
-  from . import QClipboard, QCursor, QFont, QGuiApplicationPrivate, QIcon
-  from . import QInputMethod, QPalette, QPlatformNativeInterface, QScreen
-  from . import QSessionManager, QStyleHints, QWindow
+  from . import QClipboard, QCursor, QFont, QIcon, QInputMethod, QPalette
+  from . import QScreen, QSessionManager, QStyleHints, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,11 +29,9 @@ else:
   QCursor = WAIT['QCursor']
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
-  QGuiApplicationPrivate = WAIT['QGuiApplicationPrivate']
   QIcon = WAIT['QIcon']
   QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
-  QPostEventList = WAIT['QPostEventList']
   QScreen = WAIT['QScreen']
   QSessionManager = WAIT['QSessionManager']
   QWindow = WAIT['QWindow']
@@ -57,7 +53,7 @@ class QGuiApplication(QCoreApplication):
   -----------
 
   Every function of Qt's QGuiApplication that has a ritual and that Python
-  can call so far, 72 names in all: 'metaObject', 'tr',
+  can call so far, 69 names in all: 'metaObject', 'tr',
   'setApplicationDisplayName', 'applicationDisplayName', 'setBadgeNumber',
   'setDesktopFileName', 'desktopFileName', 'allWindows', 'topLevelWindows',
   'topLevelAt', 'setWindowIcon', 'windowIcon', 'platformName', 'modalWindow',
@@ -68,17 +64,16 @@ class QGuiApplication(QCoreApplication):
   'queryKeyboardModifiers', 'mouseButtons', 'setLayoutDirection',
   'layoutDirection', 'isRightToLeft', 'isLeftToRight', 'styleHints',
   'setDesktopSettingsAware', 'desktopSettingsAware', 'inputMethod',
-  'platformNativeInterface', 'platformFunction', 'setQuitOnLastWindowClosed',
-  'quitOnLastWindowClosed', 'applicationState',
-  'setHighDpiScaleFactorRoundingPolicy', 'highDpiScaleFactorRoundingPolicy',
-  'exec', 'notify', 'isSessionRestored', 'sessionId', 'sessionKey',
-  'isSavingSession', 'resolveInterface', 'sync', 'fontDatabaseChanged',
-  'screenAdded', 'screenRemoved', 'primaryScreenChanged', 'lastWindowClosed',
-  'focusObjectChanged', 'focusWindowChanged', 'applicationStateChanged',
-  'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
-  'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged', 'event',
-  'compressEvent', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'platformFunction', 'setQuitOnLastWindowClosed', 'quitOnLastWindowClosed',
+  'applicationState', 'setHighDpiScaleFactorRoundingPolicy',
+  'highDpiScaleFactorRoundingPolicy', 'exec', 'notify', 'isSessionRestored',
+  'sessionId', 'sessionKey', 'isSavingSession', 'resolveInterface', 'sync',
+  'fontDatabaseChanged', 'screenAdded', 'screenRemoved',
+  'primaryScreenChanged', 'lastWindowClosed', 'focusObjectChanged',
+  'focusWindowChanged', 'applicationStateChanged', 'layoutDirectionChanged',
+  'commitDataRequest', 'saveStateRequest', 'applicationDisplayNameChanged',
+  'paletteChanged', 'fontChanged', 'event'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,14 +84,14 @@ class QGuiApplication(QCoreApplication):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGuiApplication::~QGuiApplication()': the destructor: Python never
     removes a C++ QGuiApplication.
-  - Qt's 'const QGuiApplicationPrivate *QGuiApplication::d_func() const':
-    takes in Python what 'QGuiApplicationPrivate *QGuiApplication::d_func()'
-    takes.
+  - Qt's 'bool QGuiApplication::compressEvent(QEvent *a0, QObject *receiver,
+    QPostEventList *a2)': not a gap: names 'QPostEventList', which Qt keeps
+    out of its public API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  5 of the 83 functions Qt declares: 2 not a gap; 2 forbidden; 1 a template.
+  10 of the 83 functions Qt declares: 7 not a gap; 2 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -890,29 +885,6 @@ class QGuiApplication(QCoreApplication):
     return QInputMethod._cuteAt(address)
 
   @staticmethod
-  def platformNativeInterface() -> Optional[QPlatformNativeInterface]:
-    """
-    Calls Qt's 'QPlatformNativeInterface
-    *QGuiApplication::platformNativeInterface()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qguiapplication.html#platformNativeInterface
-
-    Returns
-    -------
-
-    Optional[QPlatformNativeInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformNativeInterface *QGuiApplication::platformNativeInterface()
-    address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QGuiApplication23platformNativeInterfaceEv',
-    )
-    from . import QPlatformNativeInterface
-    return QPlatformNativeInterface._cuteAt(address)
-
-  @staticmethod
   @overload(QByteArray)
   def platformFunction(function: QByteArray) -> Optional[int]:
     """
@@ -1088,12 +1060,6 @@ class QGuiApplication(QCoreApplication):
       'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
       'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged',
   )
-
-  #  What C++ makes a QGuiApplication of, unasked, where a QGuiApplication is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QGuiApplication is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QGuiApplicationPrivate',)
 
   #  A C++ QGuiApplication Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1296,30 +1262,6 @@ class QGuiApplication(QCoreApplication):
     ))
     self._getUglySide()
 
-  @overload(QGuiApplicationPrivate)
-  def __init__(self, p: QGuiApplicationPrivate) -> None:
-    """
-    Calls Qt's 'QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)'
-    at once: nearly every other object of Qt can only be made after the
-    application.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qguiapplication.html#QGuiApplication
-
-    Parameters
-    ----------
-
-    p : QGuiApplicationPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)
-    self._noteCreation(QGuiApplication, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QGuiApplicationC1ER22QGuiApplicationPrivate',
-        self._addressOf(p),
-    ))
-    self._getUglySide()
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1370,7 +1312,7 @@ class QGuiApplication(QCoreApplication):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGuiApplication6notifyEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
 
   def fontDatabaseChanged(self) -> None:
@@ -1477,7 +1419,7 @@ class QGuiApplication(QCoreApplication):
     #  void QGuiApplication::focusObjectChanged(QObject *focusObject)
     self.uglySide.call(
         'ritual_ZN15QGuiApplication18focusObjectChangedEP7QObject',
-        self._addressOf(focusObject, 'QObject'),
+        self._addressOf(focusObject),
     )
 
   @overload(QWindow)
@@ -1667,71 +1609,3 @@ class QGuiApplication(QCoreApplication):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGuiApplication5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  @overload(QEvent, QObject, QPostEventList)
-  @overload(QEvent, QObject, NoneType)
-  @overload(QEvent, NoneType, QPostEventList)
-  @overload(QEvent, NoneType, NoneType)
-  @overload(NoneType, QObject, QPostEventList)
-  @overload(NoneType, QObject, NoneType)
-  @overload(NoneType, NoneType, QPostEventList)
-  @overload(NoneType, NoneType, NoneType)
-  def compressEvent(
-      self,
-      event: Optional[QEvent],
-      receiver: Optional[QObject],
-      postedEvents: Optional[QPostEventList],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QGuiApplication::compressEvent(QEvent *a0, QObject
-    *receiver, QPostEventList *a2)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#compressEvent
-
-    Parameters
-    ----------
-
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    postedEvents : Optional[QPostEventList]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QGuiApplication::compressEvent(QEvent *a0, QObject *receiver,
-    #      QPostEventList *a2)
-    ritual = (
-        'ritual_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP14QPos'
-        'tEventList')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP'
-          '14QPostEventList')
-    return self.uglySide.call(
-        ritual,
-        self._addressOf(event), self._addressOf(receiver, 'QObject'),
-        self._addressOf(postedEvents),
-    )
-
-  def d_func(self) -> Optional[QGuiApplicationPrivate]:
-    """
-    Calls Qt's 'QGuiApplicationPrivate *QGuiApplication::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qguiapplication.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGuiApplicationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGuiApplicationPrivate *QGuiApplication::d_func()
-    address = self.uglySide.call('ritual_ZN15QGuiApplication6d_funcEv')
-    from . import QGuiApplicationPrivate
-    return QGuiApplicationPrivate._cuteAt(address)

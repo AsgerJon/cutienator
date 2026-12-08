@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QDirIterator::QDirIterator(const QDir &dir, IteratorFlags flags)
 extern "C" Q_DECL_EXPORT
@@ -101,12 +102,6 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK12QDirIterator4pathEv(const QDirIterator *self) {
   return new QString(self->path());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDirIterator, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

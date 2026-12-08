@@ -45,12 +45,12 @@ class QFontComboBox(QComboBox):
   -----------
 
   Every function of Qt's QFontComboBox that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'setWritingSystem',
+  call so far, 17 names in all: 'metaObject', 'tr', 'setWritingSystem',
   'writingSystem', 'setFontFilters', 'fontFilters', 'currentFont',
   'sizeHint', 'setSampleTextForSystem', 'sampleTextForSystem',
   'setSampleTextForFont', 'sampleTextForFont', 'setDisplayFont',
-  'displayFont', 'setCurrentFont', 'currentFontChanged', 'event', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'displayFont', 'setCurrentFont', 'currentFontChanged', 'event'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +61,11 @@ class QFontComboBox(QComboBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QFontComboBox::~QFontComboBox()': the destructor: Python never
     removes a C++ QFontComboBox.
-  - Qt's 'const QFontComboBoxPrivate *QFontComboBox::d_func() const': takes
-    in Python what 'QFontComboBoxPrivate *QFontComboBox::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 27 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -603,19 +601,3 @@ class QFontComboBox(QComboBox):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QFontComboBox5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QFontComboBoxPrivate *QFontComboBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfontcombobox.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QFontComboBoxPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QFontComboBoxPrivate *QFontComboBox::d_func()
-    return self.uglySide.call('ritual_ZN13QFontComboBox6d_funcEv')

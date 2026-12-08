@@ -57,11 +57,6 @@
     "ritual_ZNK11QPushButton9hitButtonERK6QPoint": [
       "bool", "address", "address"
     ],
-    "ritual_ZN11QPushButtonC1ER18QPushButtonPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN11QPushButton6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QPushButton6d_funcEv": ["address", "address"],
     "ritual_take_QPushButton": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPushButton": ["address"],
     "ritual_own_ZNK11QPushButton8sizeHintEv": ["address", "address"],

@@ -8,6 +8,7 @@
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qstringview.h>
 #include <QtCore/qlatin1stringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QJsonValueRef::QJsonValueRef(const QJsonValueRef &a0)
 extern "C" Q_DECL_EXPORT
@@ -303,31 +304,11 @@ bool ritual_ZneRK18QJsonValueConstRefRK13QJsonValueRef(
 }
 #endif
 
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QJsonValue QJsonValueRef::toValue() const
-extern "C" Q_DECL_EXPORT
-QJsonValue *ritual_ZNK13QJsonValueRef7toValueEv(const QJsonValueRef *self) {
-  return new QJsonValue(self->toValue());
-}
-#endif
-
-//  void QJsonValueRef::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QJsonValueRef6detachEv(QJsonValueRef *self) {
-  self->detach();
-}
-
 //  QJsonValueRef::~QJsonValueRef()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13QJsonValueRefD1Ev(QJsonValueRef *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QJsonValueRef, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

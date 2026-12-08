@@ -585,12 +585,6 @@ void ritual_ZN17QSslConfiguration17setKeyingMaterialERK5QListI18QSslKeyingMateri
   self->setKeyingMaterial(*keyMaterial);
 }
 
-//  QSslConfiguration::QSslConfiguration(QSslConfigurationPrivate *dd)
-extern "C" Q_DECL_EXPORT
-QSslConfiguration *ritual_ZN17QSslConfigurationC1EP24QSslConfigurationPrivate(
-    QSslConfigurationPrivate *dd) {
-  return new QSslConfiguration(dd);
-}
 
 //  a QMap<QByteArray, QVariant> a ritual of QSslConfiguration gave
 extern "C" Q_DECL_EXPORT

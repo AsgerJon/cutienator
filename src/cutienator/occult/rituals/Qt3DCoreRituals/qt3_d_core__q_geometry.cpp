@@ -352,28 +352,8 @@ void ritual_ZN8Qt3DCore9QGeometry16maxExtentChangedERK9QVector3D(
   self->maxExtentChanged(*maxExtent);
 }
 
-//  Qt3DCore::QGeometry::QGeometry(QGeometryPrivate &dd, Qt3DCore::QNode
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QGeometry *ritual_ZN8Qt3DCore9QGeometryC1ERNS_16QGeometryPrivateEPNS_5QNodeE(
-    Qt3DCore::QGeometryPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DCore_QGeometry(*dd, parent);
-}
 
-//  QGeometryPrivate *Qt3DCore::QGeometry::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QGeometryPrivate *ritual_ZN8Qt3DCore9QGeometry6d_funcEv(
-    Qt3DCore::QGeometry *self) {
-  return self->d_func();
-}
 
-//  const QGeometryPrivate *Qt3DCore::QGeometry::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QGeometryPrivate *ritual_ZNK8Qt3DCore9QGeometry6d_funcEv(
-    const Qt3DCore::QGeometry *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QGeometry, for the function
 //      named by the key

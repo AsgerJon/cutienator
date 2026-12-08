@@ -46,20 +46,7 @@ int ritual_ZN25QWaylandQtTextInputMethod11qt_metacallEN11QMetaObject4CallEiPPv(
   return self->qt_metacall(a0, a1, a2);
 }
 
-//  QWaylandQtTextInputMethodPrivate *QWaylandQtTextInputMethod::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandQtTextInputMethodPrivate *ritual_ZN25QWaylandQtTextInputMethod6d_funcEv(
-    QWaylandQtTextInputMethod *self) {
-  return self->d_func();
-}
 
-//  const QWaylandQtTextInputMethodPrivate
-//      *QWaylandQtTextInputMethod::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandQtTextInputMethodPrivate *ritual_ZNK25QWaylandQtTextInputMethod6d_funcEv(
-    const QWaylandQtTextInputMethod *self) {
-  return self->d_func();
-}
 
 //  QWaylandQtTextInputMethod::~QWaylandQtTextInputMethod()
 extern "C" Q_DECL_EXPORT

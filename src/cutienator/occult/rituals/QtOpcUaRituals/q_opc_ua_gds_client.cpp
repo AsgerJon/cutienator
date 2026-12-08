@@ -260,19 +260,7 @@ QString *ritual_ZN15QOpcUaGdsClient2trEPKcS1_i(
   return new QString(QOpcUaGdsClient::tr(s, c, n));
 }
 
-//  QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func()
-extern "C" Q_DECL_EXPORT
-QOpcUaGdsClientPrivate *ritual_ZN15QOpcUaGdsClient6d_funcEv(
-    QOpcUaGdsClient *self) {
-  return self->d_func();
-}
 
-//  const QOpcUaGdsClientPrivate *QOpcUaGdsClient::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpcUaGdsClientPrivate *ritual_ZNK15QOpcUaGdsClient6d_funcEv(
-    const QOpcUaGdsClient *self) {
-  return self->d_func();
-}
 
 //  QOpcUaGdsClient::QOpcUaGdsClient(QObject *parent)
 extern "C" Q_DECL_EXPORT

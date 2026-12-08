@@ -125,13 +125,6 @@ bool ritual_ZNK23QWebEngineExtensionInfo11isInstalledEv(
   return self->isInstalled();
 }
 
-//  QWebEngineExtensionInfo::QWebEngineExtensionInfo(QWebEngineExtensionInfoP
-//      rivate *d)
-extern "C" Q_DECL_EXPORT
-QWebEngineExtensionInfo *ritual_ZN23QWebEngineExtensionInfoC1EP30QWebEngineExtensionInfoPrivate(
-    QWebEngineExtensionInfoPrivate *d) {
-  return new QWebEngineExtensionInfo(d);
-}
 
 //  QList<QWebEngineExtensionInfo>::QList()
 extern "C" Q_DECL_EXPORT

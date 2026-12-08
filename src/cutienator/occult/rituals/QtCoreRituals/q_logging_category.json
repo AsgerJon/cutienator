@@ -28,13 +28,6 @@
     "ritual_ZN16QLoggingCategory14setFilterRulesERK7QString": [
       "nothing", "text"
     ],
-    "ritual_ZN16QLoggingCategoryC1ENS_26UnregisteredInitializationEPKc": [
-      "address", "address", "chars"
-    ],
-    "ritual_get_16QLoggingCategory1d": ["address", "address"],
-    "ritual_set_16QLoggingCategory1d": ["nothing", "address", "address"],
-    "ritual_get_16QLoggingCategory4name": ["chars", "address"],
-    "ritual_set_16QLoggingCategory4name": ["nothing", "address", "chars"],
     "ritual_meta_type_QLoggingCategory": ["address"]
   }
 }

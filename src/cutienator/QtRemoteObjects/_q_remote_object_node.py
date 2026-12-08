@@ -27,16 +27,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
   from . import QAbstractItemModelReplica
   from . import QRemoteObjectAbstractPersistedStore
-  from . import QRemoteObjectDynamicReplica, QRemoteObjectNodePrivate
-  from . import QRemoteObjectRegistry, QRemoteObjectReplica
+  from . import QRemoteObjectDynamicReplica, QRemoteObjectRegistry
+  from . import QRemoteObjectReplica
 else:
+  QByteArray = WAIT['QByteArray']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QRemoteObjectAbstractPersistedStore = WAIT['QRemoteObjectAbstractPersistedStore']
-  QRemoteObjectNodePrivate = WAIT['QRemoteObjectNodePrivate']
   QRemoteObjectReplica = WAIT['QRemoteObjectReplica']
   QTimerEvent = WAIT['QTimerEvent']
   QUrl = WAIT['QUrl']
@@ -673,7 +672,7 @@ class QRemoteObjectNode(QObject):
     #  QRemoteObjectNode::QRemoteObjectNode(QObject *parent)
     self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QUrl)
@@ -706,42 +705,7 @@ class QRemoteObjectNode(QObject):
     #      QObject *parent)
     self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectNodeC1ERK4QUrlP7QObject',
-        self._valueOf(registryAddress), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QRemoteObjectNodePrivate, QObject)
-  @overload(QRemoteObjectNodePrivate, NoneType)
-  def __init__(
-      self,
-      a0: QRemoteObjectNodePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectnode.html#QRemoteObjectNode
-
-    Parameters
-    ----------
-
-    a0 : QRemoteObjectNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
-    #      QObject *parent)
-    self._noteCreation(QRemoteObjectNode, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN17QRemoteObjectNodeC1ER24QRemoteObjectNodePrivateP7QObjec'
-        't',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._valueOf(registryAddress), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1024,136 +988,6 @@ class QRemoteObjectNode(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QRemoteObjectNode10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
-
-  @overload(QRemoteObjectReplica)
-  @overload(NoneType)
-  @overload(QRemoteObjectReplica, str)
-  @overload(NoneType, str)
-  def initializeReplica(
-      self,
-      instance: Optional[QRemoteObjectReplica],
-      name: str = '',
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QRemoteObjectNode::initializeReplica(QRemoteObjectReplica *instance,
-    const QString &name)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectnode.html#initializeReplica
-
-    Parameters
-    ----------
-
-    instance : Optional[QRemoteObjectReplica]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    name : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
-    """
-    #  void QRemoteObjectNode::initializeReplica(QRemoteObjectReplica
-    #      *instance, const QString &name)
-    self.uglySide.call(
-        'ritual_ZN17QRemoteObjectNode17initializeReplicaEP20QRemoteObjectRe'
-        'plicaRK7QString',
-        self._addressOf(instance), name,
-    )
-
-  @overload(str, QByteArray, QList[QVariant])
-  def persistProperties(
-      self,
-      repName: str,
-      repSig: QByteArray,
-      props: QList[QVariant],
-  ) -> None:
-    """
-    Calls Qt's 'void QRemoteObjectNode::persistProperties(const QString
-    &repName, const QByteArray &repSig, const QVariantList &props)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectnode.html#persistProperties
-
-    Parameters
-    ----------
-
-    repName : str
-      Passed on as it is: a QString is made of it for the call.
-
-    repSig : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    props : QList[QVariant]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  void QRemoteObjectNode::persistProperties(const QString &repName,
-    #      const QByteArray &repSig, const QVariantList &props)
-    self.uglySide.call(
-        'ritual_ZN17QRemoteObjectNode17persistPropertiesERK7QStringRK10QByt'
-        'eArrayRK5QListI8QVariantE',
-        repName, self._valueOf(repSig), self._valueOf(props),
-    )
-
-  @overload(str, QByteArray)
-  def retrieveProperties(
-      self,
-      repName: str,
-      repSig: QByteArray,
-  ) -> QList[QVariant]:
-    """
-    Calls Qt's 'QVariantList QRemoteObjectNode::retrieveProperties(const
-    QString &repName, const QByteArray &repSig)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectnode.html#retrieveProperties
-
-    Parameters
-    ----------
-
-    repName : str
-      Passed on as it is: a QString is made of it for the call.
-
-    repSig : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QList[QVariant]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  QVariantList QRemoteObjectNode::retrieveProperties(const QString
-    #      &repName, const QByteArray &repSig)
-    address = self.uglySide.call(
-        'ritual_ZN17QRemoteObjectNode18retrievePropertiesERK7QStringRK10QBy'
-        'teArray',
-        repName, self._valueOf(repSig),
-    )
-    from ..QtCore import QVariant
-    return QList[QVariant]._cuteOwning(address)
-
-  def d_func(self) -> Optional[QRemoteObjectNodePrivate]:
-    """
-    Calls Qt's 'QRemoteObjectNodePrivate *QRemoteObjectNode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qremoteobjectnode.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRemoteObjectNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRemoteObjectNodePrivate *QRemoteObjectNode::d_func()
-    address = self.uglySide.call('ritual_ZN17QRemoteObjectNode6d_funcEv')
-    from . import QRemoteObjectNodePrivate
-    return QRemoteObjectNodePrivate._cuteAt(address)
 
   @overload(type)
   def acquire(self, cls: type) -> Any:

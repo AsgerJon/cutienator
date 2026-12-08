@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -41,14 +41,14 @@ class QBlendEquationArguments(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QBlendEquationArguments that has a
-  ritual and that Python can call so far, 22 names in all: 'metaObject',
+  ritual and that Python can call so far, 21 names in all: 'metaObject',
   'tr', 'sourceRgb', 'destinationRgb', 'sourceAlpha', 'destinationAlpha',
   'bufferIndex', 'setSourceRgb', 'setDestinationRgb', 'setSourceAlpha',
   'setDestinationAlpha', 'setSourceRgba', 'setDestinationRgba',
   'setBufferIndex', 'sourceRgbChanged', 'sourceAlphaChanged',
   'destinationRgbChanged', 'destinationAlphaChanged', 'sourceRgbaChanged',
-  'destinationRgbaChanged', 'bufferIndexChanged', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'destinationRgbaChanged', 'bufferIndexChanged'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +61,11 @@ class QBlendEquationArguments(Qt3DRender.QRenderState):
   - Qt's 'Qt3DRender::QBlendEquationArguments::~QBlendEquationArguments()':
     the destructor: Python never removes a C++
     Qt3DRender::QBlendEquationArguments.
-  - Qt's 'const QBlendEquationArgumentsPrivate
-    *Qt3DRender::QBlendEquationArguments::d_func() const': takes in Python
-    what 'QBlendEquationArgumentsPrivate
-    *Qt3DRender::QBlendEquationArguments::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 30 functions Qt declares: 2 not a gap.
+  5 of the 30 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -524,45 +520,6 @@ class QBlendEquationArguments(Qt3DRender.QRenderState):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QBlendEquationArgumentsPrivate'])
-  @overload(
-      WAIT['Qt3DRender.QBlendEquationArgumentsPrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DRender.QBlendEquationArgumentsPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QBlendEquationArgumentsPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QBlendEquationArguments::QBlendEquationArguments(
-    QBlendEquationArgumentsPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qblendequationarguments.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QBlendEquationArgumentsPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QBlendEquationArguments::QBlendEquationArguments(
-    #      QBlendEquationArgumentsPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QBlendEquationArguments, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender23QBlendEquationArgumentsC1ERNS_30QBlendEquat'
-        'ionArgumentsPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,25 +706,3 @@ class QBlendEquationArguments(Qt3DRender.QRenderState):
         'Ei',
         index,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QBlendEquationArgumentsPrivate]:
-    """
-    Calls Qt's 'QBlendEquationArgumentsPrivate
-    *Qt3DRender::QBlendEquationArguments::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qblendequationarguments.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QBlendEquationArgumentsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBlendEquationArgumentsPrivate
-    #      *Qt3DRender::QBlendEquationArguments::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender23QBlendEquationArguments6d_funcEv',
-    )
-    return Qt3DRender.QBlendEquationArgumentsPrivate._cuteAt(address)

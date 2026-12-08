@@ -33,9 +33,6 @@
     "ritual_ZNK27QSslDiffieHellmanParameters11errorStringEv": [
       "text", "address"
     ],
-    "ritual_ZNK27QSslDiffieHellmanParameters7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_ZeqRK27QSslDiffieHellmanParametersS1_": [
       "bool", "address", "address"
     ],
@@ -44,10 +41,6 @@
     ],
     "ritual_Zls6QDebugRK27QSslDiffieHellmanParameters": [
       "address", "address", "address"
-    ],
-    "ritual_get_27QSslDiffieHellmanParameters1d": ["address", "address"],
-    "ritual_set_27QSslDiffieHellmanParameters1d": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QSslDiffieHellmanParameters": ["address"]
   }

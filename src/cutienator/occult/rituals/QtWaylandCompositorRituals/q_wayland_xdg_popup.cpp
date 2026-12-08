@@ -42,20 +42,6 @@ QString *ritual_ZN16QWaylandXdgPopup2trEPKcS1_i(
   return new QString(QWaylandXdgPopup::tr(s, c, n));
 }
 
-//  QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgPopupPrivate *ritual_ZN16QWaylandXdgPopup6d_funcEv(
-    QWaylandXdgPopup *self) {
-  return self->d_func();
-}
-
-//  const QWaylandXdgPopupPrivate *QWaylandXdgPopup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgPopupPrivate *ritual_ZNK16QWaylandXdgPopup6d_funcEv(
-    const QWaylandXdgPopup *self) {
-  return self->d_func();
-}
-
 //  QWaylandXdgSurface *QWaylandXdgPopup::xdgSurface() const
 extern "C" Q_DECL_EXPORT
 QWaylandXdgSurface *ritual_ZNK16QWaylandXdgPopup10xdgSurfaceEv(
@@ -164,20 +150,4 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QWaylandXdgPopup25configuredGeometryChangedEv(
     QWaylandXdgPopup *self) {
   self->configuredGeometryChanged();
-}
-
-//  QWaylandXdgPopup::QWaylandXdgPopup(QWaylandXdgSurface *xdgSurface,
-//      QWaylandXdgSurface *parentXdgSurface, QWaylandXdgPositioner
-//      *positioner, QWaylandResource &resource)
-extern "C" Q_DECL_EXPORT
-QWaylandXdgPopup *ritual_ZN16QWaylandXdgPopupC1EP18QWaylandXdgSurfaceS1_P21QWaylandXdgPositionerR16QWaylandResource(
-    QWaylandXdgSurface *xdgSurface,
-    QWaylandXdgSurface *parentXdgSurface,
-    QWaylandXdgPositioner *positioner,
-    QWaylandResource *resource) {
-  return new QWaylandXdgPopup(
-      xdgSurface,
-      parentXdgSurface,
-      positioner,
-      *resource);
 }

@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QQuickGraphicsConfiguration::QQuickGraphicsConfiguration()
 extern "C" Q_DECL_EXPORT
@@ -183,13 +184,6 @@ QString *ritual_ZNK27QQuickGraphicsConfiguration21pipelineCacheLoadFileEv(
   return new QString(self->pipelineCacheLoadFile());
 }
 
-//  void QQuickGraphicsConfiguration::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QQuickGraphicsConfiguration6detachEv(
-    QQuickGraphicsConfiguration *self) {
-  self->detach();
-}
-
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QQuickGraphicsConfiguration &config)
 extern "C" Q_DECL_EXPORT
@@ -199,33 +193,6 @@ QDebug *ritual_Zls6QDebugRK27QQuickGraphicsConfiguration(
   return new QDebug(operator<<(*dbg, *config));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QQuickGraphicsConfigurationPrivate *
-//      QQuickGraphicsConfiguration::d
-extern "C" Q_DECL_EXPORT
-QQuickGraphicsConfigurationPrivate *ritual_get_27QQuickGraphicsConfiguration1d(
-    QQuickGraphicsConfiguration *self) {
-  return self->d;
-}
-
-//  writes the data member QQuickGraphicsConfigurationPrivate *
-//      QQuickGraphicsConfiguration::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QQuickGraphicsConfiguration1d(
-    QQuickGraphicsConfiguration *self,
-    QQuickGraphicsConfigurationPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQuickGraphicsConfiguration, as QMetaType::fromType
 //      gives it

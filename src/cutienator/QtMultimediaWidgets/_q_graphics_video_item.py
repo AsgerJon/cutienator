@@ -55,11 +55,11 @@ class QGraphicsVideoItem(QGraphicsObject):
   -----------
 
   Every function of Qt's QGraphicsVideoItem that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'videoSink',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'videoSink',
   'aspectRatioMode', 'setAspectRatioMode', 'offset', 'setOffset', 'size',
   'setSize', 'nativeSize', 'boundingRect', 'paint', 'type',
-  'nativeSizeChanged', 'timerEvent', 'itemChange', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
+  'nativeSizeChanged', 'timerEvent', 'itemChange'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
   QGraphicsVideoItem that Python can read are attributes, 1 in all: 'd_ptr';
   see the section 'NAMESPACE'.
 
@@ -72,9 +72,6 @@ class QGraphicsVideoItem(QGraphicsObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsVideoItem::~QGraphicsVideoItem()': the destructor: Python
     never removes a C++ QGraphicsVideoItem.
-  - Qt's 'const QGraphicsVideoItemPrivate *QGraphicsVideoItem::d_func()
-    const': takes in Python what 'QGraphicsVideoItemPrivate
-    *QGraphicsVideoItem::d_func()' takes.
   - Qt's 'writes the data member QGraphicsVideoItemPrivate *
     QGraphicsVideoItem::d_ptr': a data member of a type Python has no way to
     hand over yet.
@@ -82,7 +79,7 @@ class QGraphicsVideoItem(QGraphicsObject):
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -381,7 +378,7 @@ class QGraphicsVideoItem(QGraphicsObject):
     #  void QGraphicsVideoItem::setOffset(const QPointF &offset)
     self.uglySide.call(
         'ritual_ZN18QGraphicsVideoItem9setOffsetERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        self._valueOf(offset),
     )
 
   @overload(QSizeF)
@@ -599,19 +596,3 @@ class QGraphicsVideoItem(QGraphicsObject):
     address = self.uglySide.call(ritual, change.value, self._valueOf(value))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsVideoItemPrivate *QGraphicsVideoItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsvideoitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsVideoItemPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsVideoItemPrivate *QGraphicsVideoItem::d_func()
-    return self.uglySide.call('ritual_ZN18QGraphicsVideoItem6d_funcEv')

@@ -29,13 +29,13 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttp2Configuration that has a ritual and that
-  Python can call so far, 16 names in all: 'setServerPushEnabled',
+  Python can call so far, 15 names in all: 'setServerPushEnabled',
   'serverPushEnabled', 'setHuffmanCompressionEnabled',
   'huffmanCompressionEnabled', 'setSessionReceiveWindowSize',
   'sessionReceiveWindowSize', 'setStreamReceiveWindowSize',
   'streamReceiveWindowSize', 'setMaxFrameSize', 'maxFrameSize',
-  'setMaxConcurrentStreams', 'maxConcurrentStreams', 'swap', 'isEqual',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  'setMaxConcurrentStreams', 'maxConcurrentStreams', 'swap', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,6 +51,11 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttp2Configuration::~QHttp2Configuration()': the destructor:
     Python removes its C++ QHttp2Configuration by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 22 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -168,27 +173,6 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     #  unsigned int QHttp2Configuration::maxConcurrentStreams() const
     return self.uglySide.call(
         'ritual_ZNK19QHttp2Configuration20maxConcurrentStreamsEv',
-    )
-
-  @overload(THIS)
-  def isEqual(self, other: QHttp2Configuration) -> bool:
-    """
-    Calls Qt's 'bool QHttp2Configuration::isEqual(const QHttp2Configuration
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttp2configuration.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QHttp2Configuration
-      Passed on as a value: Qt reads the C++ QHttp2Configuration, which stays
-      Python's own.
-    """
-    #  bool QHttp2Configuration::isEqual(const QHttp2Configuration &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK19QHttp2Configuration7isEqualERKS_', self._valueOf(other),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

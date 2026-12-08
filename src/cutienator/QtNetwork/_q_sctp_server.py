@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QSctpServerPrivate, QSctpSocket
+  from . import QSctpSocket
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,10 +39,9 @@ class QSctpServer(QTcpServer):
   -----------
 
   Every function of Qt's QSctpServer that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'setMaximumChannelCount',
+  call so far, 6 names in all: 'metaObject', 'tr', 'setMaximumChannelCount',
   'maximumChannelCount', 'nextPendingDatagramConnection',
-  'incomingConnection', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'incomingConnection'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,13 +52,11 @@ class QSctpServer(QTcpServer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSctpServer::~QSctpServer()': the destructor: Python never removes
     a C++ QSctpServer.
-  - Qt's 'const QSctpServerPrivate *QSctpServer::d_func() const': takes in
-    Python what 'QSctpServerPrivate *QSctpServer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -234,7 +231,7 @@ class QSctpServer(QTcpServer):
     #  QSctpServer::QSctpServer(QObject *parent)
     self._noteCreation(QSctpServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN11QSctpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,21 +294,3 @@ class QSctpServer(QTcpServer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSctpServer18incomingConnectionEx'
     self.uglySide.call(ritual, handle)
-
-  def d_func(self) -> Optional[QSctpServerPrivate]:
-    """
-    Calls Qt's 'QSctpServerPrivate *QSctpServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsctpserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSctpServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSctpServerPrivate *QSctpServer::d_func()
-    address = self.uglySide.call('ritual_ZN11QSctpServer6d_funcEv')
-    from . import QSctpServerPrivate
-    return QSctpServerPrivate._cuteAt(address)

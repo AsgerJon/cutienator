@@ -23,8 +23,6 @@
     "ritual_ZN24QCandlestickLegendMarkerD1Ev": ["nothing", "address"],
     "ritual_ZN24QCandlestickLegendMarker4typeEv": ["int", "address"],
     "ritual_ZN24QCandlestickLegendMarker6seriesEv": ["address", "address"],
-    "ritual_ZN24QCandlestickLegendMarker6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QCandlestickLegendMarker6d_funcEv": ["address", "address"],
     "ritual_take_QCandlestickLegendMarker": [
       "bool", "address", "chars", "address"
     ],

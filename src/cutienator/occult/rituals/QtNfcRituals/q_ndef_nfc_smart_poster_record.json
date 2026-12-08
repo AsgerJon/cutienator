@@ -106,16 +106,6 @@
     "ritual_ZN25QNdefNfcSmartPosterRecord11setTypeInfoERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN25QNdefNfcSmartPosterRecord7cleanupEv": ["nothing", "address"],
-    "ritual_ZN25QNdefNfcSmartPosterRecord16convertToPayloadEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN25QNdefNfcSmartPosterRecord16addTitleInternalERK18QNdefNfcTextRecord": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN25QNdefNfcSmartPosterRecord15addIconInternalERK18QNdefNfcIconRecord": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QNdefNfcSmartPosterRecord": ["address"]
   }
 }

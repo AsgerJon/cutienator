@@ -69,13 +69,13 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_11QObjectData6unused": ["unsigned int", "address"],
-    "ritual_set_11QObjectData6unused": ["nothing", "address", "unsigned int"],
+    "ritual_set_11QObjectData6unused": [
+      "nothing", "address", "unsigned int"
+    ],
     "ritual_get_11QObjectData12postedEvents": ["address", "address"],
     "ritual_set_11QObjectData12postedEvents": [
       "nothing", "address", "address"
     ],
-    "ritual_get_11QObjectData10metaObject": ["address", "address"],
-    "ritual_set_11QObjectData10metaObject": ["nothing", "address", "address"],
     "ritual_get_11QObjectData14bindingStorage": ["address", "address"],
     "ritual_set_11QObjectData14bindingStorage": [
       "nothing", "address", "address"

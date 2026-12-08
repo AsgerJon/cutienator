@@ -14,12 +14,6 @@
     "ritual_ZN10Qt3DRender15QRenderStateSet2trEPKcS2_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN10Qt3DRender15QRenderStateSet6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QRenderStateSet6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderStateSet": [
       "bool", "address", "chars", "address"
     ],

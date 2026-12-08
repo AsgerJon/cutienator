@@ -5,6 +5,7 @@
 #include <QtCore/qsystemsemaphore.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qtipccommon.h>
+#include <QtCore/qmetatype.h>
 
 //  QString QSystemSemaphore::tr(const char *sourceText, const char
 //      *disambiguation, int n)
@@ -139,16 +140,6 @@ QNativeIpcKey *ritual_ZN16QSystemSemaphore15legacyNativeKeyERK7QStringN13QNative
     QNativeIpcKey::Type type) {
   return new QNativeIpcKey(QSystemSemaphore::legacyNativeKey(*key, type));
 }
-
-#endif  // QT_CONFIG(systemsemaphore)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(systemsemaphore)
 
 //  the QMetaType of QSystemSemaphore, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

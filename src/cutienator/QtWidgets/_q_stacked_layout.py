@@ -45,7 +45,7 @@ class QStackedLayout(QLayout):
   -----------
 
   Every function of Qt's QStackedLayout that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'addWidget',
+  call so far, 23 names in all: 'metaObject', 'tr', 'addWidget',
   'insertWidget', 'currentWidget', 'currentIndex', 'widget', 'count',
   'stackingMode', 'setStackingMode', 'addItem', 'sizeHint', 'minimumSize',
   'itemAt', 'takeAt', 'setGeometry', 'hasHeightForWidth', 'heightForWidth',
@@ -59,15 +59,13 @@ class QStackedLayout(QLayout):
     inner workings.
   - Qt's 'int QStackedLayout::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QStackedLayoutPrivate *QStackedLayout::d_func() const': takes
-    in Python what 'QStackedLayoutPrivate *QStackedLayout::d_func()' takes.
   - Qt's 'QStackedLayout::~QStackedLayout()': the destructor: Python never
     removes a C++ QStackedLayout.
 
   What has no ritual
   ------------------
 
-  4 of the 35 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 35 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -546,22 +544,6 @@ class QStackedLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QStackedLayoutPrivate *QStackedLayout::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstackedlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QStackedLayoutPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QStackedLayoutPrivate *QStackedLayout::d_func()
-    return self.uglySide.call('ritual_ZN14QStackedLayout6d_funcEv')
 
   @overload(QWidget)
   @overload(NoneType)

@@ -5,18 +5,11 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QWaylandResource24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN16QWaylandResourceC1Ev": ["address"],
     "ritual_ZN16QWaylandResourceC1EP11wl_resource": ["address", "address"],
     "ritual_ZNK16QWaylandResource8resourceEv": ["address", "address"],
-    "ritual_ZN16QWaylandResourceD1Ev": ["nothing", "address"],
     "ritual_ZN16QWaylandResourceC1ERKS_": ["address", "address"],
-    "ritual_get_16QWaylandResource10m_resource": ["address", "address"],
-    "ritual_set_16QWaylandResource10m_resource": [
-      "nothing", "address", "address"
-    ],
+    "ritual_ZN16QWaylandResourceD1Ev": ["nothing", "address"],
     "ritual_meta_type_QWaylandResource": ["address"],
     "ritual_method_list_QWaylandResource": ["address"]
   }

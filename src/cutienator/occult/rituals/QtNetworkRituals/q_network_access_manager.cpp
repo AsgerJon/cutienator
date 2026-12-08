@@ -812,20 +812,6 @@ QList<QString> *ritual_ZNK21QNetworkAccessManager30supportedSchemesImplementatio
   return new QList<QString>(self->supportedSchemesImplementation());
 }
 
-//  QNetworkAccessManagerPrivate *QNetworkAccessManager::d_func()
-extern "C" Q_DECL_EXPORT
-QNetworkAccessManagerPrivate *ritual_ZN21QNetworkAccessManager6d_funcEv(
-    QNetworkAccessManager *self) {
-  return self->d_func();
-}
-
-//  const QNetworkAccessManagerPrivate *QNetworkAccessManager::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNetworkAccessManagerPrivate *ritual_ZNK21QNetworkAccessManager6d_funcEv(
-    const QNetworkAccessManager *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQNetworkAccessManager, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -843,6 +829,13 @@ const QMetaObject *ritual_method_list_QNetworkAccessManager() {
   return &QNetworkAccessManager::staticMetaObject;
 }
 
+//  QStringList QNetworkAccessManager::supportedSchemes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK21QNetworkAccessManager16supportedSchemesEv(
+    const QNetworkAccessManager *self) {
+  return new QList<QString>(self->QNetworkAccessManager::supportedSchemes());
+}
+
 //  QNetworkReply *QNetworkAccessManager::createRequest(Operation op, const
 //      QNetworkRequest &request, QIODevice *outgoingData)
 extern "C" Q_DECL_EXPORT
@@ -855,15 +848,4 @@ QNetworkReply *ritual_own_ZN21QNetworkAccessManager13createRequestENS_9Operation
       op,
       *request,
       outgoingData);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QStringList QNetworkAccessManager::supportedSchemes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK21QNetworkAccessManager16supportedSchemesEv(
-    const QNetworkAccessManager *self) {
-  return new QList<QString>(self->QNetworkAccessManager::supportedSchemes());
 }

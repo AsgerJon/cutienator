@@ -24,15 +24,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QString, QXmlStreamReader
   from . import QDomAttr, QDomCDATASection, QDomComment, QDomDocumentFragment
-  from . import QDomDocumentPrivate, QDomDocumentType, QDomElement
-  from . import QDomEntityReference, QDomImplementation, QDomNodeList
-  from . import QDomProcessingInstruction, QDomText
+  from . import QDomDocumentType, QDomElement, QDomEntityReference
+  from . import QDomImplementation, QDomNodeList, QDomProcessingInstruction
+  from . import QDomText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
   QDomDocumentType = WAIT['QDomDocumentType']
   QIODevice = WAIT['QIODevice']
   QString = WAIT['QString']
@@ -59,13 +58,13 @@ class QDomDocument(QDomNode):
   -----------
 
   Every function of Qt's QDomDocument that has a ritual and that Python can
-  call so far, 22 names in all: 'createElement', 'createDocumentFragment',
+  call so far, 21 names in all: 'createElement', 'createDocumentFragment',
   'createTextNode', 'createComment', 'createCDATASection',
   'createProcessingInstruction', 'createAttribute', 'createEntityReference',
   'elementsByTagName', 'importNode', 'createElementNS', 'createAttributeNS',
   'elementsByTagNameNS', 'elementById', 'doctype', 'implementation',
-  'documentElement', 'nodeType', 'setContent', 'toString', 'toByteArray',
-  'setContentImpl'. It can be made from Python, in 5 ways; see '__init__'.
+  'documentElement', 'nodeType', 'setContent', 'toString', 'toByteArray'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +77,7 @@ class QDomDocument(QDomNode):
   What has no ritual
   ------------------
 
-  1 of the 39 functions Qt declares: 1 a template.
+  3 of the 39 functions Qt declares: 2 not a gap; 1 a template.
 
   What to expect
   --------------
@@ -380,12 +379,6 @@ class QDomDocument(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomDocument'
-
-  #  What C++ makes a QDomDocument of, unasked, where a QDomDocument is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDomDocument is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomDocumentPrivate',)
 
   #  Qt's '~QDomDocument()'. Naming it makes this a value class: Python owns
   #  every C++ QDomDocument behind a cute one, and removes it by this ritual.
@@ -1003,44 +996,6 @@ class QDomDocument(QDomNode):
     )
     return QDomDocument.ParseResult._cuteOwning(address)
 
-  @overload(QByteArray, ParseOptions)
-  def setContentImpl(
-      self,
-      data: QByteArray,
-      options: ParseOptions,
-  ) -> ParseResult:
-    """
-    Calls Qt's 'ParseResult QDomDocument::setContentImpl(const QByteArray
-    &data, ParseOptions options)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContentImpl
-
-    Parameters
-    ----------
-
-    data : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    options : ParseOptions
-      Passed on as its number.
-
-    Returns
-    -------
-
-    ParseResult
-      A new cute QDomDocument::ParseResult around the copy Qt gave back.
-      Python owns it.
-    """
-    #  ParseResult QDomDocument::setContentImpl(const QByteArray &data,
-    #      ParseOptions options)
-    address = self.uglySide.call(
-        'ritual_ZN12QDomDocument14setContentImplERK10QByteArray6QFlagsINS_1'
-        '1ParseOptionEE',
-        self._valueOf(data), options.value,
-    )
-    return QDomDocument.ParseResult._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1135,29 +1090,6 @@ class QDomDocument(QDomNode):
     #  QDomDocument::QDomDocument(const QDomDocument &document)
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomDocumentC1ERKS_', self._valueOf(document),
-    ))
-
-  @overload(QDomDocumentPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomDocumentPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomDocument::QDomDocument(QDomDocumentPrivate *a0)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#QDomDocument
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomDocumentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomDocument::QDomDocument(QDomDocumentPrivate *a0)
-    self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN12QDomDocumentC1EP19QDomDocumentPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

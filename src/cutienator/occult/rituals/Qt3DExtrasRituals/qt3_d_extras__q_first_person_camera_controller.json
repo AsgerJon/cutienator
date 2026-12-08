@@ -23,9 +23,6 @@
     "ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerD1Ev": [
       "nothing", "address"
     ],
-    "ritual_ZN10Qt3DExtras28QFirstPersonCameraController10moveCameraERKNS_25QAbstractCameraController10InputStateEf": [
-      "nothing", "address", "address", "float"
-    ],
     "ritual_take_Qt3DExtras_QFirstPersonCameraController": [
       "bool", "address", "chars", "address"
     ],

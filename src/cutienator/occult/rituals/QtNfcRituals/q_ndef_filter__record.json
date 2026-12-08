@@ -4,15 +4,17 @@
     "QtNfc/qndeffilter.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QNdefFilter6RecordD1Ev": ["nothing", "address"],
     "ritual_ZN11QNdefFilter6RecordC1Ev": ["address"],
     "ritual_ZN11QNdefFilter6RecordC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QNdefFilter6RecordD1Ev": ["nothing", "address"],
     "ritual_get_11QNdefFilter6Record14typeNameFormat": ["int", "address"],
     "ritual_set_11QNdefFilter6Record14typeNameFormat": [
       "nothing", "address", "int"
     ],
     "ritual_get_11QNdefFilter6Record4type": ["address", "address"],
-    "ritual_set_11QNdefFilter6Record4type": ["nothing", "address", "address"],
+    "ritual_set_11QNdefFilter6Record4type": [
+      "nothing", "address", "address"
+    ],
     "ritual_get_11QNdefFilter6Record7minimum": ["unsigned int", "address"],
     "ritual_set_11QNdefFilter6Record7minimum": [
       "nothing", "address", "unsigned int"

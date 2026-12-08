@@ -106,12 +106,6 @@ QDomNode::NodeType ritual_ZNK17QDomCharacterData8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomCharacterData::QDomCharacterData(QDomCharacterDataPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomCharacterData *ritual_ZN17QDomCharacterDataC1EP24QDomCharacterDataPrivate(
-    QDomCharacterDataPrivate *a0) {
-  return new QDomCharacterData(a0);
-}
 
 //  QDomCharacterData::~QDomCharacterData()
 extern "C" Q_DECL_EXPORT

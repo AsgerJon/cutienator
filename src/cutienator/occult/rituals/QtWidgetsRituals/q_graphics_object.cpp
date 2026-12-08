@@ -1178,14 +1178,6 @@ void ritual_ZN15QGraphicsObject13heightChangedEv(QGraphicsObject *self) {
   self->heightChanged();
 }
 
-//  QGraphicsObject::QGraphicsObject(QGraphicsItemPrivate &dd, QGraphicsItem
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QGraphicsObject *ritual_ZN15QGraphicsObjectC1ER20QGraphicsItemPrivateP13QGraphicsItem(
-    QGraphicsItemPrivate *dd,
-    QGraphicsItem *parent) {
-  return new CuteQGraphicsObject(*dd, parent);
-}
 
 //  bool QGraphicsObject::event(QEvent *ev)
 extern "C" Q_DECL_EXPORT

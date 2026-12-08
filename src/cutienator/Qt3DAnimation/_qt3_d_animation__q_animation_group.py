@@ -38,11 +38,11 @@ class QAnimationGroup(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationGroup that has a ritual and
-  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'name',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr', 'name',
   'animationList', 'position', 'duration', 'setAnimations', 'addAnimation',
   'removeAnimation', 'setName', 'setPosition', 'nameChanged',
-  'positionChanged', 'durationChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'positionChanged', 'durationChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QAnimationGroup(QObject):
     one of Qt's own inner workings.
   - Qt's 'int Qt3DAnimation::QAnimationGroup::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAnimationGroupPrivate
-    *Qt3DAnimation::QAnimationGroup::d_func() const': takes in Python what
-    'QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -320,7 +317,7 @@ class QAnimationGroup(QObject):
     self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,27 +481,6 @@ class QAnimationGroup(QObject):
         'ritual_ZN13Qt3DAnimation15QAnimationGroup15durationChangedEf',
         duration,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAnimationGroupPrivate]:
-    """
-    Calls Qt's 'QAnimationGroupPrivate
-    *Qt3DAnimation::QAnimationGroup::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qanimationgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAnimationGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation15QAnimationGroup6d_funcEv',
-    )
-    return Qt3DAnimation.QAnimationGroupPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DAnimation::QAnimationGroup *>': the list of

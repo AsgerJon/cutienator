@@ -45,16 +45,11 @@
     "ritual_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequestR20QHttpServerResponder": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN19QAbstractHttpServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QAbstractHttpServer6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractHttpServer": [
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QAbstractHttpServer": ["address"],
     "ritual_drop_QAbstractHttpServer__QList_quint16": ["nothing", "address"],
-    "ritual_ZN19QAbstractHttpServerC1EP7QObject": ["address", "address"],
-    "ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QObject": [
-      "address", "address", "address"
-    ]
+    "ritual_ZN19QAbstractHttpServerC1EP7QObject": ["address", "address"]
   }
 }

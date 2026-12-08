@@ -2,6 +2,7 @@
 //  QtGui/qpaintdevice.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qpaintdevice.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QPaintDevice may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -57,10 +58,10 @@ public:
   //  int QPaintDevice::devType() const
   int devType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPaintDeviceCall0 call = reinterpret_cast<CuteQPaintDeviceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall0 cuteCall = reinterpret_cast<CuteQPaintDeviceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::devType();
   }
@@ -68,21 +69,21 @@ public:
   //  QPaintEngine *QPaintDevice::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPaintDeviceCall1 call = reinterpret_cast<CuteQPaintDeviceCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall1 cuteCall = reinterpret_cast<CuteQPaintDeviceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  int QPaintDevice::metric(PaintDeviceMetric metric) const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPaintDeviceCall2 call = reinterpret_cast<CuteQPaintDeviceCall2>(taken[2]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall2 cuteCall = reinterpret_cast<CuteQPaintDeviceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::metric(metric);
   }
@@ -90,10 +91,10 @@ public:
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPaintDeviceCall3 call = reinterpret_cast<CuteQPaintDeviceCall3>(taken[3]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall3 cuteCall = reinterpret_cast<CuteQPaintDeviceCall3>(taken[3]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
@@ -101,10 +102,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPaintDeviceCall4 call = reinterpret_cast<CuteQPaintDeviceCall4>(taken[4]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall4 cuteCall = reinterpret_cast<CuteQPaintDeviceCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -112,10 +113,10 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPaintDeviceCall5 call = reinterpret_cast<CuteQPaintDeviceCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQPaintDeviceCall5 cuteCall = reinterpret_cast<CuteQPaintDeviceCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
@@ -281,6 +282,18 @@ double ritual_ZNK12QPaintDevice17getDecodedMetricFENS_17PaintDeviceMetricES0_(
   return self->getDecodedMetricF(metricA, metricB);
 }
 
+//  reads the data member ushort QPaintDevice::painters
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_12QPaintDevice8painters(QPaintDevice *self) {
+  return self->painters;
+}
+
+//  writes the data member ushort QPaintDevice::painters
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintDevice8painters(QPaintDevice *self, ushort value) {
+  self->painters = value;
+}
+
 //  a Python function taken by a CuteQPaintDevice, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -289,6 +302,12 @@ bool ritual_take_QPaintDevice(
     const char *key,
     void *call) {
   return static_cast<CuteQPaintDevice *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPaintDevice, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPaintDevice() {
+  return new QMetaType(QMetaType::fromType<QPaintDevice>());
 }
 
 //  int QPaintDevice::devType() const
@@ -329,32 +348,4 @@ extern "C" Q_DECL_EXPORT
 QPainter *ritual_own_ZNK12QPaintDevice13sharedPainterEv(
     const QPaintDevice *self) {
   return static_cast<const OwnQPaintDevice *>(self)->OwnQPaintDevice::sharedPainter();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member ushort QPaintDevice::painters
-extern "C" Q_DECL_EXPORT
-ushort ritual_get_12QPaintDevice8painters(QPaintDevice *self) {
-  return self->painters;
-}
-
-//  writes the data member ushort QPaintDevice::painters
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintDevice8painters(QPaintDevice *self, ushort value) {
-  self->painters = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPaintDevice, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPaintDevice() {
-  return new QMetaType(QMetaType::fromType<QPaintDevice>());
 }

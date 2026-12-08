@@ -20,12 +20,15 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QPointF, QRectF
-  from . import QFont, QPainterPathPrivate, QPolygonF, QRegion, QTransform
+  from . import QFont, QPolygonF, QRegion, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,10 +40,6 @@ else:
   QRectF = WAIT['QRectF']
   QRegion = WAIT['QRegion']
   QTransform = WAIT['QTransform']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPainterPath(CuteMixin, metaclass=MetaCute):
@@ -115,19 +114,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     LineToElement = Kee[int](1)
     CurveToElement = Kee[int](2)
     CurveToDataElement = Kee[int](3)
-
-  #  Qt's 'QList<QPainterPath::ElementType>': the list of
-  #  QPainterPath::ElementType, which 'QList[ElementType]' gives. It is made
-  #  here, so that there is one as soon as there can be a
-  #  QPainterPath::ElementType.
-  QList.createSpecialization(
-      ElementType, 'enum',
-      make='ritual_list_make_QPainterPath__ElementType',
-      add='ritual_list_add_QPainterPath__ElementType',
-      size='ritual_list_size_QPainterPath__ElementType',
-      at='ritual_list_at_QPainterPath__ElementType',
-      drop='ritual_list_drop_QPainterPath__ElementType',
-  )
 
   #  The classes Qt writes inside QPainterPath, each a class in here as in
   #  C++.
@@ -433,18 +419,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  #  Qt's 'QList<QPainterPath::Element>': the list of QPainterPath::Element,
-  #  which 'QList[Element]' gives. It is made here, so that there is one as
-  #  soon as there can be a QPainterPath::Element.
-  QList.createSpecialization(
-      Element, 'value',
-      make='ritual_list_make_QPainterPath__Element',
-      add='ritual_list_add_QPainterPath__Element',
-      size='ritual_list_size_QPainterPath__Element',
-      at='ritual_list_at_QPainterPath__Element',
-      drop='ritual_list_drop_QPainterPath__Element',
-  )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,28 +440,12 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPainterPath, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QPainterPathPrivate]:
-    """
-    Reads Qt's data member 'QPainterPathPrivate * QPainterPath::d_ptr'.
-    """
-    #  reads the data member QPainterPathPrivate * QPainterPath::d_ptr
-    address = self.uglySide.call('ritual_get_12QPainterPath5d_ptr')
-    from . import QPainterPathPrivate
-    return QPainterPathPrivate._cuteAt(address)
 
   def capacity(self) -> int:
     """
@@ -533,8 +491,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPainterPath::contains(const QPointF &pt) const
     return self.uglySide.call(
-        'ritual_ZNK12QPainterPath8containsERK7QPointF',
-        self._valueOf(pt, 'QPointF'),
+        'ritual_ZNK12QPainterPath8containsERK7QPointF', self._valueOf(pt),
     )
 
   @overload(QRectF)
@@ -667,7 +624,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  QPainterPath QPainterPath::translated(const QPointF &offset) const
     address = self.uglySide.call(
         'ritual_ZNK12QPainterPath10translatedERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        self._valueOf(offset),
     )
     return QPainterPath._cuteOwning(address)
 
@@ -1127,41 +1084,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK12QPainterPath10simplifiedEv')
     return QPainterPath._cuteOwning(address)
 
-  def d_func(self) -> Optional[QPainterPathPrivate]:
-    """
-    Calls Qt's 'QPainterPathPrivate *QPainterPath::d_func() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPainterPathPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPainterPathPrivate *QPainterPath::d_func() const
-    address = self.uglySide.call('ritual_ZNK12QPainterPath6d_funcEv')
-    from . import QPainterPathPrivate
-    return QPainterPathPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QPainterPathPrivate) -> None:
-    """
-    Writes Qt's data member 'QPainterPathPrivate * QPainterPath::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPainterPathPrivate
-    if not isinstance(value, (QPainterPathPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QPainterPathPrivate, NoneType)
-    #  writes the data member QPainterPathPrivate * QPainterPath::d_ptr
-    self.uglySide.call(
-        'ritual_set_12QPainterPath5d_ptr', self._addressOf(value),
-    )
 
   @overload(Qt.FillRule)
   def setFillRule(self, fillRule: Qt.FillRule) -> None:
@@ -1226,22 +1151,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QPainterPath17setCachingEnabledEb', enabled,
     )
-
-  @overload(bool)
-  def setDirty(self, dirty: bool) -> None:
-    """
-    Calls Qt's 'void QPainterPath::setDirty(bool a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#setDirty
-
-    Parameters
-    ----------
-
-    dirty : bool
-      Passed on as it is.
-    """
-    #  void QPainterPath::setDirty(bool a0)
-    self.uglySide.call('ritual_ZN12QPainterPath8setDirtyEb', dirty)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1658,7 +1567,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  QPainterPath::QPainterPath(const QPointF &startPoint)
     self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPainterPathC1ERK7QPointF',
-        self._valueOf(startPoint, 'QPointF'),
+        self._valueOf(startPoint),
     ))
 
   @overload(THIS)
@@ -1770,8 +1679,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterPath::moveTo(const QPointF &p)
     self.uglySide.call(
-        'ritual_ZN12QPainterPath6moveToERK7QPointF',
-        self._valueOf(p, 'QPointF'),
+        'ritual_ZN12QPainterPath6moveToERK7QPointF', self._valueOf(p),
     )
 
   @overload(float, float)
@@ -1809,8 +1717,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterPath::lineTo(const QPointF &p)
     self.uglySide.call(
-        'ritual_ZN12QPainterPath6lineToERK7QPointF',
-        self._valueOf(p, 'QPointF'),
+        'ritual_ZN12QPainterPath6lineToERK7QPointF', self._valueOf(p),
     )
 
   @overload(float, float)
@@ -1999,8 +1906,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #      &ctrlPt2, const QPointF &endPt)
     self.uglySide.call(
         'ritual_ZN12QPainterPath7cubicToERK7QPointFS2_S2_',
-        self._valueOf(ctrlPt1, 'QPointF'), self._valueOf(ctrlPt2, 'QPointF'),
-        self._valueOf(endPt, 'QPointF'),
+        self._valueOf(ctrlPt1), self._valueOf(ctrlPt2), self._valueOf(endPt),
     )
 
   @overload(float, float, float, float, float, float)
@@ -2069,7 +1975,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  void QPainterPath::quadTo(const QPointF &ctrlPt, const QPointF &endPt)
     self.uglySide.call(
         'ritual_ZN12QPainterPath6quadToERK7QPointFS2_',
-        self._valueOf(ctrlPt, 'QPointF'), self._valueOf(endPt, 'QPointF'),
+        self._valueOf(ctrlPt), self._valueOf(endPt),
     )
 
   @overload(float, float, float, float)
@@ -2225,7 +2131,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #      ry)
     self.uglySide.call(
         'ritual_ZN12QPainterPath10addEllipseERK7QPointFdd',
-        self._valueOf(center, 'QPointF'), rx, ry,
+        self._valueOf(center), rx, ry,
     )
 
   @overload(QPolygonF)
@@ -2273,7 +2179,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #      QString &text)
     self.uglySide.call(
         'ritual_ZN12QPainterPath7addTextERK7QPointFRK5QFontRK7QString',
-        self._valueOf(point, 'QPointF'), self._valueOf(f), text,
+        self._valueOf(point), self._valueOf(f), text,
     )
 
   @overload(float, float, QFont, str)
@@ -2489,57 +2395,5 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  void QPainterPath::translate(const QPointF &offset)
     self.uglySide.call(
         'ritual_ZN12QPainterPath9translateERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        self._valueOf(offset),
     )
-
-  def ensureData(self) -> None:
-    """
-    Calls Qt's 'void QPainterPath::ensureData()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#ensureData
-    """
-    #  void QPainterPath::ensureData()
-    self.uglySide.call('ritual_ZN12QPainterPath10ensureDataEv')
-
-  def ensureData_helper(self) -> None:
-    """
-    Calls Qt's 'void QPainterPath::ensureData_helper()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpainterpath.html#ensureData_helper
-    """
-    #  void QPainterPath::ensureData_helper()
-    self.uglySide.call('ritual_ZN12QPainterPath17ensureData_helperEv')
-
-  def computeBoundingRect(self) -> None:
-    """
-    Calls Qt's 'void QPainterPath::computeBoundingRect() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpainterpath.html#computeBoundingRect
-    """
-    #  void QPainterPath::computeBoundingRect() const
-    self.uglySide.call('ritual_ZNK12QPainterPath19computeBoundingRectEv')
-
-  def computeControlPointRect(self) -> None:
-    """
-    Calls Qt's 'void QPainterPath::computeControlPointRect() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpainterpath.html#computeControlPointRect
-    """
-    #  void QPainterPath::computeControlPointRect() const
-    self.uglySide.call('ritual_ZNK12QPainterPath23computeControlPointRectEv')
-
-
-#  Qt's 'QList<QPainterPath>': the list of QPainterPath, which
-#  'QList[QPainterPath]' gives. It is made here, so that there is one as soon
-#  as there can be a QPainterPath.
-QList.createSpecialization(
-    QPainterPath, 'value',
-    make='ritual_list_make_QPainterPath',
-    add='ritual_list_add_QPainterPath',
-    size='ritual_list_size_QPainterPath',
-    at='ritual_list_at_QPainterPath',
-    drop='ritual_list_drop_QPainterPath',
-)

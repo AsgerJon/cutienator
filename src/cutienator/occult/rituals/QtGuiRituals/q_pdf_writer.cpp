@@ -172,10 +172,10 @@ public:
   //  bool QPdfWriter::newPage()
   bool newPage() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPdfWriterCall0 call = reinterpret_cast<CuteQPdfWriterCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall0 cuteCall = reinterpret_cast<CuteQPdfWriterCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPdfWriter::newPage();
   }
@@ -185,10 +185,10 @@ public:
   //  QPaintEngine *QPdfWriter::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPdfWriterCall1 call = reinterpret_cast<CuteQPdfWriterCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQPdfWriterCall1 cuteCall = reinterpret_cast<CuteQPdfWriterCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QPdfWriter::paintEngine();
   }
@@ -198,10 +198,10 @@ public:
   //  int QPdfWriter::metric(PaintDeviceMetric id) const
   int metric(QPaintDevice::PaintDeviceMetric id) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPdfWriterCall2 call = reinterpret_cast<CuteQPdfWriterCall2>(taken[2]);
-      int given = call(this, static_cast<int>(id), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall2 cuteCall = reinterpret_cast<CuteQPdfWriterCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, static_cast<int>(id), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPdfWriter::metric(id);
   }
@@ -210,10 +210,10 @@ public:
   //  bool QPagedPaintDevice::setPageLayout(const QPageLayout &pageLayout)
   bool setPageLayout(const QPageLayout &pageLayout) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPdfWriterCall3 call = reinterpret_cast<CuteQPdfWriterCall3>(taken[3]);
-      bool given = call(this, &pageLayout, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall3 cuteCall = reinterpret_cast<CuteQPdfWriterCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &pageLayout, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageLayout(pageLayout);
   }
@@ -221,10 +221,10 @@ public:
   //  bool QPagedPaintDevice::setPageSize(const QPageSize &pageSize)
   bool setPageSize(const QPageSize &pageSize) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPdfWriterCall4 call = reinterpret_cast<CuteQPdfWriterCall4>(taken[4]);
-      bool given = call(this, &pageSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall4 cuteCall = reinterpret_cast<CuteQPdfWriterCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &pageSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageSize(pageSize);
   }
@@ -233,10 +233,10 @@ public:
   //      orientation)
   bool setPageOrientation(QPageLayout::Orientation orientation) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPdfWriterCall5 call = reinterpret_cast<CuteQPdfWriterCall5>(taken[5]);
-      bool given = call(this, static_cast<int>(orientation), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall5 cuteCall = reinterpret_cast<CuteQPdfWriterCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(orientation), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageOrientation(orientation);
   }
@@ -247,10 +247,10 @@ public:
       const QMarginsF &margins,
       QPageLayout::Unit units) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPdfWriterCall6 call = reinterpret_cast<CuteQPdfWriterCall6>(taken[6]);
-      bool given = call(this, &margins, static_cast<int>(units), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall6 cuteCall = reinterpret_cast<CuteQPdfWriterCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &margins, static_cast<int>(units), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageMargins(margins, units);
   }
@@ -258,10 +258,10 @@ public:
   //  void QPagedPaintDevice::setPageRanges(const QPageRanges &ranges)
   void setPageRanges(const QPageRanges &ranges) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPdfWriterCall7 call = reinterpret_cast<CuteQPdfWriterCall7>(taken[7]);
-      call(this, &ranges, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall7 cuteCall = reinterpret_cast<CuteQPdfWriterCall7>(taken[7]);
+      cuteCall(this, &ranges, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPagedPaintDevice::setPageRanges(ranges);
   }
@@ -269,10 +269,10 @@ public:
   //  int QPaintDevice::devType() const
   int devType() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPdfWriterCall8 call = reinterpret_cast<CuteQPdfWriterCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall8 cuteCall = reinterpret_cast<CuteQPdfWriterCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::devType();
   }
@@ -280,10 +280,10 @@ public:
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPdfWriterCall9 call = reinterpret_cast<CuteQPdfWriterCall9>(taken[9]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall9 cuteCall = reinterpret_cast<CuteQPdfWriterCall9>(taken[9]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
@@ -291,10 +291,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPdfWriterCall10 call = reinterpret_cast<CuteQPdfWriterCall10>(taken[10]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQPdfWriterCall10 cuteCall = reinterpret_cast<CuteQPdfWriterCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -302,10 +302,10 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPdfWriterCall11 call = reinterpret_cast<CuteQPdfWriterCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQPdfWriterCall11 cuteCall = reinterpret_cast<CuteQPdfWriterCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
@@ -314,10 +314,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPdfWriterCall12 call = reinterpret_cast<CuteQPdfWriterCall12>(taken[12]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall12 cuteCall = reinterpret_cast<CuteQPdfWriterCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -327,10 +327,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQPdfWriterCall13 call = reinterpret_cast<CuteQPdfWriterCall13>(taken[13]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall13 cuteCall = reinterpret_cast<CuteQPdfWriterCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -340,10 +340,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQPdfWriterCall14 call = reinterpret_cast<CuteQPdfWriterCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall14 cuteCall = reinterpret_cast<CuteQPdfWriterCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -353,10 +353,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQPdfWriterCall15 call = reinterpret_cast<CuteQPdfWriterCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall15 cuteCall = reinterpret_cast<CuteQPdfWriterCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -366,10 +366,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQPdfWriterCall16 call = reinterpret_cast<CuteQPdfWriterCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall16 cuteCall = reinterpret_cast<CuteQPdfWriterCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -379,10 +379,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQPdfWriterCall17 call = reinterpret_cast<CuteQPdfWriterCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall17 cuteCall = reinterpret_cast<CuteQPdfWriterCall17>(taken[17]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -392,10 +392,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQPdfWriterCall18 call = reinterpret_cast<CuteQPdfWriterCall18>(taken[18]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPdfWriterCall18 cuteCall = reinterpret_cast<CuteQPdfWriterCall18>(taken[18]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -661,19 +661,6 @@ int ritual_ZNK10QPdfWriter6metricEN12QPaintDevice17PaintDeviceMetricE(
     const QPdfWriter *self,
     QPaintDevice::PaintDeviceMetric id) {
   return self->metric(id);
-}
-
-//  QPdfWriterPrivate *QPdfWriter::d_func()
-extern "C" Q_DECL_EXPORT
-QPdfWriterPrivate *ritual_ZN10QPdfWriter6d_funcEv(QPdfWriter *self) {
-  return self->d_func();
-}
-
-//  const QPdfWriterPrivate *QPdfWriter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPdfWriterPrivate *ritual_ZNK10QPdfWriter6d_funcEv(
-    const QPdfWriter *self) {
-  return self->d_func();
 }
 
 //  QPdfWriter as the QPagedPaintDevice it is built on

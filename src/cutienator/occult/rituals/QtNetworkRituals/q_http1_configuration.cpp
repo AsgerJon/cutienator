@@ -4,6 +4,7 @@
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
 #include <QtNetwork/qhttp1configuration.h>
+#include <QtCore/qmetatype.h>
 
 //  QHttp1Configuration::QHttp1Configuration()
 extern "C" Q_DECL_EXPORT
@@ -73,22 +74,6 @@ void ritual_ZN19QHttp1Configuration4swapERS_(
   self->swap(*other);
 }
 
-//  bool QHttp1Configuration::equals(const QHttp1Configuration &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK19QHttp1Configuration6equalsERKS_(
-    const QHttp1Configuration *self,
-    const QHttp1Configuration *other) {
-  return self->equals(*other);
-}
-
-//  size_t QHttp1Configuration::hash(size_t seed) const
-extern "C" Q_DECL_EXPORT
-size_t ritual_ZNK19QHttp1Configuration4hashEm(
-    const QHttp1Configuration *self,
-    size_t seed) {
-  return self->hash(seed);
-}
-
 //  bool operator==(const QHttp1Configuration &lhs, const QHttp1Configuration
 //      &rhs)
 extern "C" Q_DECL_EXPORT
@@ -106,18 +91,6 @@ bool ritual_ZneRK19QHttp1ConfigurationS1_(
     const QHttp1Configuration *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-#endif  // QT_CONFIG(http)
-#endif  // QT_CONFIG(http)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(http)
-#if QT_CONFIG(http)
 
 //  the QMetaType of QHttp1Configuration, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -40,20 +40,6 @@ QString *ritual_ZN19QNetworkInformation2trEPKcS1_i(
   return new QString(QNetworkInformation::tr(s, c, n));
 }
 
-//  QNetworkInformationPrivate *QNetworkInformation::d_func()
-extern "C" Q_DECL_EXPORT
-QNetworkInformationPrivate *ritual_ZN19QNetworkInformation6d_funcEv(
-    QNetworkInformation *self) {
-  return self->d_func();
-}
-
-//  const QNetworkInformationPrivate *QNetworkInformation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNetworkInformationPrivate *ritual_ZNK19QNetworkInformation6d_funcEv(
-    const QNetworkInformation *self) {
-  return self->d_func();
-}
-
 //  Reachability QNetworkInformation::reachability() const
 extern "C" Q_DECL_EXPORT
 QNetworkInformation::Reachability ritual_ZNK19QNetworkInformation12reachabilityEv(
@@ -189,18 +175,4 @@ void ritual_ZN19QNetworkInformation16isMeteredChangedEb(
     QNetworkInformation *self,
     bool isMetered) {
   self->isMeteredChanged(isMetered);
-}
-
-//  QNetworkInformation::QNetworkInformation(QNetworkInformationBackend
-//      *backend)
-extern "C" Q_DECL_EXPORT
-QNetworkInformation *ritual_ZN19QNetworkInformationC1EP26QNetworkInformationBackend(
-    QNetworkInformationBackend *backend) {
-  return new QNetworkInformation(backend);
-}
-
-//  QNetworkInformation::~QNetworkInformation()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QNetworkInformationD1Ev(QNetworkInformation *self) {
-  delete self;
 }

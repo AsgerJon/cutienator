@@ -20,14 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QSize
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DTextureDataPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,11 +44,11 @@ class QQuick3DTextureData(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DTextureData that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
-  'textureData', 'setTextureData', 'size', 'setSize', 'depth', 'setDepth',
-  'format', 'setFormat', 'hasTransparency', 'setHasTransparency',
-  'textureDataNodeDirty', 'updateSpatialNode', 'markAllDirty'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'textureData',
+  'setTextureData', 'size', 'setSize', 'depth', 'setDepth', 'format',
+  'setFormat', 'hasTransparency', 'setHasTransparency',
+  'textureDataNodeDirty', 'markAllDirty'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,18 +57,17 @@ class QQuick3DTextureData(QQuick3DObject):
     Qt's own inner workings.
   - Qt's 'int QQuick3DTextureData::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuick3DTextureDataPrivate *QQuick3DTextureData::d_func()
-    const': takes in Python what 'QQuick3DTextureDataPrivate
-    *QQuick3DTextureData::d_func()' takes.
-  - Qt's 'void QQuick3DTextureData::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QQuick3DTextureData::~QQuick3DTextureData()': the destructor:
     Python never removes a C++ QQuick3DTextureData.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DTextureData::updateSpatialNode(QSSGRenderGraphObject *node)':
+    not a gap: names 'QSSGRenderGraphObject', which Qt keeps out of its
+    public API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  6 of the 24 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -135,15 +131,6 @@ class QQuick3DTextureData(QQuick3DObject):
     ASTC_10x10 = Kee[int](34)
     ASTC_12x10 = Kee[int](35)
     ASTC_12x12 = Kee[int](36)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DTextureData::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,24 +467,6 @@ class QQuick3DTextureData(QQuick3DObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QQuick3DTextureDataPrivate]:
-    """
-    Calls Qt's 'QQuick3DTextureDataPrivate *QQuick3DTextureData::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquick3dtexturedata.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuick3DTextureDataPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuick3DTextureDataPrivate *QQuick3DTextureData::d_func()
-    address = self.uglySide.call('ritual_ZN19QQuick3DTextureData6d_funcEv')
-    from . import QQuick3DTextureDataPrivate
-    return QQuick3DTextureDataPrivate._cuteAt(address)
-
   def textureDataNodeDirty(self) -> None:
     """
     Calls Qt's 'void QQuick3DTextureData::textureDataNodeDirty()'.
@@ -509,47 +478,6 @@ class QQuick3DTextureData(QQuick3DObject):
     self.uglySide.call(
         'ritual_ZN19QQuick3DTextureData20textureDataNodeDirtyEv',
     )
-
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DTextureData::updateSpatialNode(QSSGRenderGraphObject *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dtexturedata.html#updateSpatialNode
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DTextureData::updateSpatialNode(QSSGRenderGraphObject
-    #      *node)
-    ritual = (
-        'ritual_ZN19QQuick3DTextureData17updateSpatialNodeEP21QSSGRenderGra'
-        'phObject')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN19QQuick3DTextureData17updateSpatialNodeEP21QSSGRen'
-          'derGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)
 
   def markAllDirty(self) -> None:
     """

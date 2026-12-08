@@ -9,24 +9,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QAbstractGrpcChannel, QGrpcCallOptions, QGrpcOperationContext
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstractGrpcChannel = WAIT['QAbstractGrpcChannel']
-  QGrpcOperationContext = WAIT['QGrpcOperationContext']
+  from . import QAbstractGrpcChannel, QGrpcCallOptions
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,10 +35,10 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGrpcInterceptionContext that has a ritual and that
   Python can call so far, 5 names in all: 'version', 'channel', 'descriptor',
-  'callOptions', 'operationId'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QGrpcInterceptionContext that Python
-  can read are attributes, 3 in all: 'm_version', 'm_channel',
-  'm_operationContext'; see the section 'NAMESPACE'.
+  'callOptions', 'operationId'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QGrpcInterceptionContext that Python can read are attributes, 2 in
+  all: 'm_channel', 'm_operationContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +49,7 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  11 of the 18 functions Qt declares: 11 forbidden.
+  12 of the 18 functions Qt declares: 11 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -94,7 +86,6 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  m_version = Field()
   m_channel = Field()
   m_operationContext = Field()
 
@@ -103,17 +94,6 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_version.GET
-  def _getM_version(self) -> int:
-    """
-    Reads Qt's data member 'quint32 QGrpcInterceptionContext::m_version'.
-    """
-    #  reads the data member const quint32
-    #      QGrpcInterceptionContext::m_version
-    return self.uglySide.call(
-        'ritual_get_24QGrpcInterceptionContext9m_version',
-    )
 
   @m_channel.GET
   def _getM_channel(self) -> Optional[QAbstractGrpcChannel]:
@@ -282,41 +262,6 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstractGrpcChannel, QGrpcOperationContext)
-  def __init__(
-      self,
-      channel: QAbstractGrpcChannel,
-      context: QGrpcOperationContext,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGrpcInterceptionContext::QGrpcInterceptionContext(const
-    QAbstractGrpcChannel &channel, QGrpcOperationContext &context)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgrpcinterceptioncontext.html
-
-    Parameters
-    ----------
-
-    channel : QAbstractGrpcChannel
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    context : QGrpcOperationContext
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QGrpcInterceptionContext::QGrpcInterceptionContext(const
-    #      QAbstractGrpcChannel &channel, QGrpcOperationContext &context)
-    self._noteCreation(QGrpcInterceptionContext, lambda: Rituals.callFrom(
-        'QtGrpc',
-        'ritual_ZN24QGrpcInterceptionContextC1ERK20QAbstractGrpcChannelR21Q'
-        'GrpcOperationContext',
-        self._addressOf(channel), self._addressOf(context),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

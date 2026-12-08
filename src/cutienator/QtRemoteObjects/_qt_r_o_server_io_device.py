@@ -219,7 +219,7 @@ class QtROServerIoDevice(QtROIoDeviceBase):
     #  QtROServerIoDevice::QtROServerIoDevice(QObject *parent)
     self._noteCreation(QtROServerIoDevice, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROServerIoDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,152 +145,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(QChar, int, QChar, int)
-  @overload(QChar, int, NoneType, int)
-  @overload(NoneType, int, QChar, int)
-  @overload(NoneType, int, NoneType, int)
-  @overload(QChar, int, QChar, int, Qt.CaseSensitivity)
-  @overload(QChar, int, NoneType, int, Qt.CaseSensitivity)
-  @overload(NoneType, int, QChar, int, Qt.CaseSensitivity)
-  @overload(NoneType, int, NoneType, int, Qt.CaseSensitivity)
-  def compare_helper(
-      data1: Optional[QChar],
-      length1: int,
-      data2: Optional[QChar],
-      length2: int,
-      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
-  ) -> int:
-    """
-    Calls Qt's 'int QStringRef::compare_helper(const QChar *data1, qsizetype
-    length1, const QChar *data2, qsizetype length2, Qt::CaseSensitivity cs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#compare_helper
-
-    Parameters
-    ----------
-
-    data1 : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    length1 : int
-      Passed on as it is.
-
-    data2 : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    length2 : int
-      Passed on as it is.
-
-    cs : Qt.CaseSensitivity
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.CaseSensitivity.CaseSensitive.
-    """
-    #  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-    #      const QChar *data2, qsizetype length2, Qt::CaseSensitivity cs)
-    return Rituals.callFrom(
-        'QtCore5Compat',
-        'ritual_ZN10QStringRef14compare_helperEPK5QCharxS2_xN2Qt15CaseSensi'
-        'tivityE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._addressOf(data2),
-        length2, cs.value,
-    )
-
-  @staticmethod
-  @overload(QChar, int, str, int)
-  @overload(NoneType, int, str, int)
-  @overload(QChar, int, str, int, Qt.CaseSensitivity)
-  @overload(NoneType, int, str, int, Qt.CaseSensitivity)
-  def compare_helper(
-      data1: Optional[QChar],
-      length1: int,
-      data2: Optional[str],
-      length2: int,
-      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
-  ) -> int:
-    """
-    Calls Qt's 'int QStringRef::compare_helper(const QChar *data1, qsizetype
-    length1, const char *data2, qsizetype length2, Qt::CaseSensitivity cs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#compare_helper
-
-    Parameters
-    ----------
-
-    data1 : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    length1 : int
-      Passed on as it is.
-
-    data2 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length2 : int
-      Passed on as it is.
-
-    cs : Qt.CaseSensitivity
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.CaseSensitivity.CaseSensitive.
-    """
-    #  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-    #      const char *data2, qsizetype length2, Qt::CaseSensitivity cs)
-    return Rituals.callFrom(
-        'QtCore5Compat',
-        'ritual_ZN10QStringRef14compare_helperEPK5QCharxPKcxN2Qt15CaseSensi'
-        'tivityE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._bytesOf(data2),
-        length2, cs.value,
-    )
-
-  @staticmethod
-  @overload(QChar, int, QLatin1String)
-  @overload(NoneType, int, QLatin1String)
-  @overload(QChar, int, QLatin1String, Qt.CaseSensitivity)
-  @overload(NoneType, int, QLatin1String, Qt.CaseSensitivity)
-  def compare_helper(
-      data1: Optional[QChar],
-      length1: int,
-      s2: QLatin1String,
-      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
-  ) -> int:
-    """
-    Calls Qt's 'int QStringRef::compare_helper(const QChar *data1, qsizetype
-    length1, QLatin1String s2, Qt::CaseSensitivity cs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#compare_helper
-
-    Parameters
-    ----------
-
-    data1 : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    length1 : int
-      Passed on as it is.
-
-    s2 : QLatin1String
-      Passed on as a value: Qt reads the C++ QLatin1String, which stays
-      Python's own.
-
-    cs : Qt.CaseSensitivity
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.CaseSensitivity.CaseSensitive.
-    """
-    #  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-    #      QLatin1String s2, Qt::CaseSensitivity cs)
-    return Rituals.callFrom(
-        'QtCore5Compat',
-        'ritual_ZN10QStringRef14compare_helperEPK5QCharx13QLatin1StringN2Qt'
-        '15CaseSensitivityE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._valueOf(s2),
-        cs.value,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,46 +168,12 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QStringRef, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_string = Field()
-  m_position = Field()
-  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_string.GET
-  def _getM_string(self) -> Optional[QString]:
-    """
-    Reads Qt's data member 'const QString * QStringRef::m_string'.
-    """
-    #  reads the data member const QString * QStringRef::m_string
-    address = self.uglySide.call('ritual_get_10QStringRef8m_string')
-    from ..QtCore import QString
-    return QString._cuteAt(address)
-
-  @m_position.GET
-  def _getM_position(self) -> int:
-    """
-    Reads Qt's data member 'int QStringRef::m_position'.
-    """
-    #  reads the data member int QStringRef::m_position
-    return self.uglySide.call('ritual_get_10QStringRef10m_position')
-
-  @m_size.GET
-  def _getM_size(self) -> int:
-    """
-    Reads Qt's data member 'int QStringRef::m_size'.
-    """
-    #  reads the data member int QStringRef::m_size
-    return self.uglySide.call('ritual_get_10QStringRef6m_size')
 
   def string(self) -> Optional[QString]:
     """
@@ -2358,42 +2178,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_string.SET
-  def _setM_string(self, value: QString) -> None:
-    """
-    Writes Qt's data member 'const QString * QStringRef::m_string'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QString
-    if not isinstance(value, (QString, NoneType)):
-      raise TypeException('m_string', value, QString, NoneType)
-    #  writes the data member const QString * QStringRef::m_string
-    self.uglySide.call(
-        'ritual_set_10QStringRef8m_string', self._addressOf(value),
-    )
-
-  @m_position.SET
-  def _setM_position(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QStringRef::m_position'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_position', value, int)
-    #  writes the data member int QStringRef::m_position
-    self.uglySide.call('ritual_set_10QStringRef10m_position', value)
-
-  @m_size.SET
-  def _setM_size(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QStringRef::m_size'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_size', value, int)
-    #  writes the data member int QStringRef::m_size
-    self.uglySide.call('ritual_set_10QStringRef6m_size', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

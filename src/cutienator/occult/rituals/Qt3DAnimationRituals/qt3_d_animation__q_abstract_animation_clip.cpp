@@ -281,30 +281,8 @@ void ritual_ZN13Qt3DAnimation22QAbstractAnimationClip15durationChangedEf(
   self->durationChanged(duration);
 }
 
-//  Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(QAbstractAn
-//      imationClipPrivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAbstractAnimationClip *ritual_ZN13Qt3DAnimation22QAbstractAnimationClipC1ERNS_29QAbstractAnimationClipPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DAnimation::QAbstractAnimationClipPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DAnimation_QAbstractAnimationClip(*dd, parent);
-}
 
-//  QAbstractAnimationClipPrivate
-//      *Qt3DAnimation::QAbstractAnimationClip::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAbstractAnimationClipPrivate *ritual_ZN13Qt3DAnimation22QAbstractAnimationClip6d_funcEv(
-    Qt3DAnimation::QAbstractAnimationClip *self) {
-  return self->d_func();
-}
 
-//  const QAbstractAnimationClipPrivate
-//      *Qt3DAnimation::QAbstractAnimationClip::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QAbstractAnimationClipPrivate *ritual_ZNK13Qt3DAnimation22QAbstractAnimationClip6d_funcEv(
-    const Qt3DAnimation::QAbstractAnimationClip *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DAnimation_QAbstractAnimationClip,
 //      for the function named by the key

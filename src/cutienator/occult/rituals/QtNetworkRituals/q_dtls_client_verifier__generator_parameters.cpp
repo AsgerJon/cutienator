@@ -5,6 +5,7 @@
 #if QT_CONFIG(dtls)
 #include <QtNetwork/qdtls.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters()
 extern "C" Q_DECL_EXPORT
@@ -21,29 +22,19 @@ QDtlsClientVerifier::GeneratorParameters *ritual_ZN19QDtlsClientVerifier19Genera
   return new QDtlsClientVerifier::GeneratorParameters(a, *s);
 }
 
-//  QDtlsClientVerifier::GeneratorParameters::~GeneratorParameters()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QDtlsClientVerifier19GeneratorParametersD1Ev(
-    QDtlsClientVerifier::GeneratorParameters *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(dtls)
-#endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(dtls) && QT_CONFIG(ssl)
-#if QT_CONFIG(dtls)
-
 //  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
 //      QDtlsClientVerifier::GeneratorParameters &other)
 extern "C" Q_DECL_EXPORT
 QDtlsClientVerifier::GeneratorParameters *ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_(
     const QDtlsClientVerifier::GeneratorParameters *other) {
   return new QDtlsClientVerifier::GeneratorParameters(*other);
+}
+
+//  QDtlsClientVerifier::GeneratorParameters::~GeneratorParameters()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDtlsClientVerifier19GeneratorParametersD1Ev(
+    QDtlsClientVerifier::GeneratorParameters *self) {
+  delete self;
 }
 
 //  reads the data member QCryptographicHash::Algorithm
@@ -79,18 +70,6 @@ void ritual_set_19QDtlsClientVerifier19GeneratorParameters6secret(
     const QByteArray *value) {
   self->secret = *value;
 }
-
-#endif  // QT_CONFIG(dtls)
-#endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dtls) && QT_CONFIG(ssl)
-#if QT_CONFIG(dtls)
 
 //  the QMetaType of QDtlsClientVerifier::GeneratorParameters, as
 //      QMetaType::fromType gives it

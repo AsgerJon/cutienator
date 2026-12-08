@@ -395,29 +395,8 @@ void ritual_ZN10Qt3DRender19QRenderTargetOutput11faceChangedENS_16QAbstractTextu
   self->faceChanged(face);
 }
 
-//  Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(QRenderTargetOutputP
-//      rivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderTargetOutput *ritual_ZN10Qt3DRender19QRenderTargetOutputC1ERNS_26QRenderTargetOutputPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QRenderTargetOutputPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QRenderTargetOutput(*dd, parent);
-}
 
-//  QRenderTargetOutputPrivate *Qt3DRender::QRenderTargetOutput::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderTargetOutputPrivate *ritual_ZN10Qt3DRender19QRenderTargetOutput6d_funcEv(
-    Qt3DRender::QRenderTargetOutput *self) {
-  return self->d_func();
-}
 
-//  const QRenderTargetOutputPrivate
-//      *Qt3DRender::QRenderTargetOutput::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderTargetOutputPrivate *ritual_ZNK10Qt3DRender19QRenderTargetOutput6d_funcEv(
-    const Qt3DRender::QRenderTargetOutput *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QRenderTargetOutput, for the
 //      function named by the key

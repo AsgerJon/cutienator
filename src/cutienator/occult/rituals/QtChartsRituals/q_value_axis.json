@@ -14,9 +14,6 @@
     "ritual_ZN10QValueAxis2trEPKcS1_i": ["text", "chars", "chars", "int"],
     "ritual_ZN10QValueAxisC1EP7QObject": ["address", "address"],
     "ritual_ZN10QValueAxisD1Ev": ["nothing", "address"],
-    "ritual_ZN10QValueAxisC1ER17QValueAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK10QValueAxis4typeEv": ["int", "address"],
     "ritual_ZN10QValueAxis6setMinEd": ["nothing", "address", "double"],
     "ritual_ZNK10QValueAxis3minEv": ["double", "address"],
@@ -71,8 +68,6 @@
     "ritual_ZN10QValueAxis15tickTypeChangedENS_8TickTypeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10QValueAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QValueAxis6d_funcEv": ["address", "address"],
     "ritual_take_QValueAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_QValueAxis": ["address"],
     "ritual_own_ZNK10QValueAxis4typeEv": ["int", "address"]

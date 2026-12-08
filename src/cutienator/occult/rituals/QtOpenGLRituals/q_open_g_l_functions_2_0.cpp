@@ -6,8 +6,8 @@
 #if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #include <QtOpenGL/QtOpenGL>
 #include <QtOpenGL/qopenglfunctions_2_0.h>
-#include <QtOpenGL/qopenglversionprofile.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QOpenGLFunctions_2_0 that Python can take functions over in. Every QOpenGLFunctions_2_0
 //  Python makes is one. Each function below asks the Python
@@ -39,10 +39,10 @@ public:
   //  bool QOpenGLFunctions_2_0::initializeOpenGLFunctions()
   bool initializeOpenGLFunctions() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQOpenGLFunctions_2_0Call0 call = reinterpret_cast<CuteQOpenGLFunctions_2_0Call0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOpenGLFunctions_2_0Call0 cuteCall = reinterpret_cast<CuteQOpenGLFunctions_2_0Call0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOpenGLFunctions_2_0::initializeOpenGLFunctions();
   }
@@ -6115,19 +6115,6 @@ void ritual_ZN20QOpenGLFunctions_2_016glVertexAttrib1dEjd(
   self->glVertexAttrib1d(index, x);
 }
 
-//  bool QOpenGLFunctions_2_0::isContextCompatible(QOpenGLContext *context)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QOpenGLFunctions_2_019isContextCompatibleEP14QOpenGLContext(
-    QOpenGLContext *context) {
-  return QOpenGLFunctions_2_0::isContextCompatible(context);
-}
-
-//  QOpenGLVersionProfile QOpenGLFunctions_2_0::versionProfile()
-extern "C" Q_DECL_EXPORT
-QOpenGLVersionProfile *ritual_ZN20QOpenGLFunctions_2_014versionProfileEv() {
-  return new QOpenGLVersionProfile(QOpenGLFunctions_2_0::versionProfile());
-}
-
 //  a Python function taken by a CuteQOpenGLFunctions_2_0, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -6138,260 +6125,17 @@ bool ritual_take_QOpenGLFunctions_2_0(
   return static_cast<CuteQOpenGLFunctions_2_0 *>(self)->take(key, call);
 }
 
+//  the QMetaType of QOpenGLFunctions_2_0, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLFunctions_2_0() {
+  return new QMetaType(QMetaType::fromType<QOpenGLFunctions_2_0>());
+}
+
 //  bool QOpenGLFunctions_2_0::initializeOpenGLFunctions()
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN20QOpenGLFunctions_2_025initializeOpenGLFunctionsEv(
     QOpenGLFunctions_2_0 *self) {
   return self->QOpenGLFunctions_2_0::initializeOpenGLFunctions();
-}
-
-#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
-#endif  // !QT_CONFIG(opengles2)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !QT_CONFIG(opengles2)
-#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
-
-//  reads the data member QOpenGLFunctions_1_0_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_0_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_0_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_0_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_0_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_0_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_0_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_0_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_0_CoreBackend *value) {
-  self->d_1_0_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_1_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_1_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_1_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_1_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_1_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_1_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_1_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_1_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_1_CoreBackend *value) {
-  self->d_1_1_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_2_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_2_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_2_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_2_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_2_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_2_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_2_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_2_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_2_CoreBackend *value) {
-  self->d_1_2_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_3_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_3_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_3_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_3_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_3_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_3_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_3_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_3_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_3_CoreBackend *value) {
-  self->d_1_3_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_4_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_4_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_4_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_4_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_4_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_4_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_4_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_4_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_4_CoreBackend *value) {
-  self->d_1_4_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_5_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_5_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_5_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_1_5_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_5_Core;
-}
-
-//  writes the data member QOpenGLFunctions_1_5_CoreBackend *
-//      QOpenGLFunctions_2_0::d_1_5_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_1_5_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_5_CoreBackend *value) {
-  self->d_1_5_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_2_0_CoreBackend *
-//      QOpenGLFunctions_2_0::d_2_0_Core
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_2_0_CoreBackend *ritual_get_20QOpenGLFunctions_2_010d_2_0_Core(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_2_0_Core;
-}
-
-//  writes the data member QOpenGLFunctions_2_0_CoreBackend *
-//      QOpenGLFunctions_2_0::d_2_0_Core
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_010d_2_0_Core(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_2_0_CoreBackend *value) {
-  self->d_2_0_Core = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_0_Deprecated
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_0_DeprecatedBackend *ritual_get_20QOpenGLFunctions_2_016d_1_0_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_0_Deprecated;
-}
-
-//  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_0_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_016d_1_0_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_0_DeprecatedBackend *value) {
-  self->d_1_0_Deprecated = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_1_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_1_Deprecated
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_1_DeprecatedBackend *ritual_get_20QOpenGLFunctions_2_016d_1_1_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_1_Deprecated;
-}
-
-//  writes the data member QOpenGLFunctions_1_1_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_1_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_016d_1_1_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_1_DeprecatedBackend *value) {
-  self->d_1_1_Deprecated = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_2_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_2_Deprecated
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_2_DeprecatedBackend *ritual_get_20QOpenGLFunctions_2_016d_1_2_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_2_Deprecated;
-}
-
-//  writes the data member QOpenGLFunctions_1_2_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_2_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_016d_1_2_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_2_DeprecatedBackend *value) {
-  self->d_1_2_Deprecated = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_3_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_3_Deprecated
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_3_DeprecatedBackend *ritual_get_20QOpenGLFunctions_2_016d_1_3_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_3_Deprecated;
-}
-
-//  writes the data member QOpenGLFunctions_1_3_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_3_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_016d_1_3_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_3_DeprecatedBackend *value) {
-  self->d_1_3_Deprecated = value;
-}
-
-//  reads the data member QOpenGLFunctions_1_4_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_4_Deprecated
-extern "C" Q_DECL_EXPORT
-QOpenGLFunctions_1_4_DeprecatedBackend *ritual_get_20QOpenGLFunctions_2_016d_1_4_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->d_1_4_Deprecated;
-}
-
-//  writes the data member QOpenGLFunctions_1_4_DeprecatedBackend *
-//      QOpenGLFunctions_2_0::d_1_4_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_016d_1_4_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    QOpenGLFunctions_1_4_DeprecatedBackend *value) {
-  self->d_1_4_Deprecated = value;
-}
-
-//  reads the data member void *
-//      QOpenGLFunctions_2_0::m_reserved_2_0_Deprecated
-extern "C" Q_DECL_EXPORT
-void *ritual_get_20QOpenGLFunctions_2_025m_reserved_2_0_Deprecated(
-    QOpenGLFunctions_2_0 *self) {
-  return self->m_reserved_2_0_Deprecated;
-}
-
-//  writes the data member void *
-//      QOpenGLFunctions_2_0::m_reserved_2_0_Deprecated
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QOpenGLFunctions_2_025m_reserved_2_0_Deprecated(
-    QOpenGLFunctions_2_0 *self,
-    void *value) {
-  self->m_reserved_2_0_Deprecated = value;
-}
-
-#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
-#endif  // !QT_CONFIG(opengles2)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !QT_CONFIG(opengles2)
-#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
-
-//  the QMetaType of QOpenGLFunctions_2_0, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpenGLFunctions_2_0() {
-  return new QMetaType(QMetaType::fromType<QOpenGLFunctions_2_0>());
 }
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)

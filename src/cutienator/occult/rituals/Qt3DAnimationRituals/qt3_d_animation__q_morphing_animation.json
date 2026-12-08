@@ -89,15 +89,6 @@
     "ritual_ZN13Qt3DAnimation18QMorphingAnimation13easingChangedERK12QEasingCurve": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation18QMorphingAnimation15updateAnimationEf": [
-      "nothing", "address", "float"
-    ],
-    "ritual_ZN13Qt3DAnimation18QMorphingAnimation6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation18QMorphingAnimation6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QMorphingAnimation__QVector_float": [
       "nothing", "address"
     ],

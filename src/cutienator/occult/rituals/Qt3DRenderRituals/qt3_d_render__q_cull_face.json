@@ -25,8 +25,6 @@
     "ritual_ZN10Qt3DRender9QCullFace11modeChangedENS0_11CullingModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender9QCullFace6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender9QCullFace6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QCullFace": [
       "bool", "address", "chars", "address"
     ],

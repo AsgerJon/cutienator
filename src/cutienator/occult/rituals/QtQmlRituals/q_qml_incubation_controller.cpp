@@ -3,6 +3,7 @@
 #include <QtQml/QtQml>
 #include <QtQml/qqmlincubator.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QQmlIncubationController may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -30,10 +31,10 @@ public:
   //  void QQmlIncubationController::incubatingObjectCountChanged(int a0)
   void incubatingObjectCountChanged(int a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlIncubationControllerCall0 call = reinterpret_cast<CuteQQmlIncubationControllerCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlIncubationControllerCall0 cuteCall = reinterpret_cast<CuteQQmlIncubationControllerCall0>(taken[0]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlIncubationController::incubatingObjectCountChanged(a0);
   }
@@ -102,6 +103,13 @@ bool ritual_take_QQmlIncubationController(
   return static_cast<CuteQQmlIncubationController *>(self)->take(key, call);
 }
 
+//  the QMetaType of QQmlIncubationController, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlIncubationController() {
+  return new QMetaType(QMetaType::fromType<QQmlIncubationController>());
+}
+
 //  void QQmlIncubationController::incubatingObjectCountChanged(int a0)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN24QQmlIncubationController28incubatingObjectCountChangedEi(
@@ -109,36 +117,4 @@ void ritual_own_ZN24QQmlIncubationController28incubatingObjectCountChangedEi(
     int a0) {
   static_cast<OwnQQmlIncubationController *>(self)->OwnQQmlIncubationController::incubatingObjectCountChanged(
       a0);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QQmlEnginePrivate * QQmlIncubationController::d
-extern "C" Q_DECL_EXPORT
-QQmlEnginePrivate *ritual_get_24QQmlIncubationController1d(
-    QQmlIncubationController *self) {
-  return self->d;
-}
-
-//  writes the data member QQmlEnginePrivate * QQmlIncubationController::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QQmlIncubationController1d(
-    QQmlIncubationController *self,
-    QQmlEnginePrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlIncubationController, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlIncubationController() {
-  return new QMetaType(QMetaType::fromType<QQmlIncubationController>());
 }

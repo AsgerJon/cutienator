@@ -9,6 +9,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1144,19 +1145,6 @@ void ritual_ZNK11QRubberBand15initStyleOptionEP22QStyleOptionRubberBand(
     const QRubberBand *self,
     QStyleOptionRubberBand *option) {
   self->initStyleOption(option);
-}
-
-//  QRubberBandPrivate *QRubberBand::d_func()
-extern "C" Q_DECL_EXPORT
-QRubberBandPrivate *ritual_ZN11QRubberBand6d_funcEv(QRubberBand *self) {
-  return self->d_func();
-}
-
-//  const QRubberBandPrivate *QRubberBand::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRubberBandPrivate *ritual_ZNK11QRubberBand6d_funcEv(
-    const QRubberBand *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQRubberBand, for the function named by

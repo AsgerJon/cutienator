@@ -401,38 +401,9 @@ void ritual_ZN13Qt3DAnimation16QAnimationAspectD1Ev(
   delete self;
 }
 
-//  std::vector<Qt3DCore::QAspectJobPtr>
-//      Qt3DAnimation::QAnimationAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN13Qt3DAnimation16QAnimationAspect13jobsToExecuteEx(
-    Qt3DAnimation::QAnimationAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  QAnimationAspectPrivate *Qt3DAnimation::QAnimationAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAnimationAspectPrivate *ritual_ZN13Qt3DAnimation16QAnimationAspect6d_funcEv(
-    Qt3DAnimation::QAnimationAspect *self) {
-  return self->d_func();
-}
 
-//  const QAnimationAspectPrivate *Qt3DAnimation::QAnimationAspect::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QAnimationAspectPrivate *ritual_ZNK13Qt3DAnimation16QAnimationAspect6d_funcEv(
-    const Qt3DAnimation::QAnimationAspect *self) {
-  return self->d_func();
-}
 
-//  Qt3DAnimation::QAnimationAspect::QAnimationAspect(QAnimationAspectPrivate
-//      &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAnimationAspect *ritual_ZN13Qt3DAnimation16QAnimationAspectC1ERNS_23QAnimationAspectPrivateEP7QObject(
-    Qt3DAnimation::QAnimationAspectPrivate *dd,
-    QObject *parent) {
-  return new CuteQt3DAnimation_QAnimationAspect(*dd, parent);
-}
 
 //  a Python function taken by a CuteQt3DAnimation_QAnimationAspect, for the
 //      function named by the key

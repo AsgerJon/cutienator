@@ -5,12 +5,11 @@
 #include <QtStateMachine/qabstracttransition.h>
 #include <QtCore/qstring.h>
 #include <QtStateMachine/qabstractstate.h>
-#if QT_CONFIG(animation)
 #include <QtCore/qabstractanimation.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QBindable>
 #include <QtStateMachine/QAbstractTransition>
 
@@ -108,21 +107,21 @@ public:
   //  bool QAbstractTransition::eventTest(QEvent *event)
   bool eventTest(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall0 call = reinterpret_cast<CuteQAbstractTransitionCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall0 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QAbstractTransition::onTransition(QEvent *event)
   void onTransition(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall1 call = reinterpret_cast<CuteQAbstractTransitionCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall1 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -130,10 +129,10 @@ public:
   //  bool QAbstractTransition::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall2 call = reinterpret_cast<CuteQAbstractTransitionCall2>(taken[2]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall2 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractTransition::event(e);
   }
@@ -143,10 +142,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall3 call = reinterpret_cast<CuteQAbstractTransitionCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall3 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -156,10 +155,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall4 call = reinterpret_cast<CuteQAbstractTransitionCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall4 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -169,10 +168,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall5 call = reinterpret_cast<CuteQAbstractTransitionCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall5 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -182,10 +181,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall6 call = reinterpret_cast<CuteQAbstractTransitionCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall6 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -195,10 +194,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall7 call = reinterpret_cast<CuteQAbstractTransitionCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall7 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -208,10 +207,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAbstractTransitionCall8 call = reinterpret_cast<CuteQAbstractTransitionCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractTransitionCall8 cuteCall = reinterpret_cast<CuteQAbstractTransitionCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -466,20 +465,6 @@ QAbstractTransition *ritual_ZN19QAbstractTransitionC1ER26QAbstractTransitionPriv
   return new CuteQAbstractTransition(*dd, parent);
 }
 
-//  QAbstractTransitionPrivate *QAbstractTransition::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractTransitionPrivate *ritual_ZN19QAbstractTransition6d_funcEv(
-    QAbstractTransition *self) {
-  return self->d_func();
-}
-
-//  const QAbstractTransitionPrivate *QAbstractTransition::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractTransitionPrivate *ritual_ZNK19QAbstractTransition6d_funcEv(
-    const QAbstractTransition *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractTransition, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -544,20 +529,6 @@ void ritual_list_drop_QAbstractTransition_ptr(
   delete self;
 }
 
-//  a QBindable<QAbstractTransition::TransitionType> a ritual of
-//      QAbstractTransition gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QAbstractTransition__QBindable_QAbstractTransition_TransitionType(
-    QBindable<QAbstractTransition::TransitionType> *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QList<QAbstractTransition *>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT
@@ -570,4 +541,12 @@ QMetaType *ritual_list_meta_type_QAbstractTransition_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QAbstractTransition_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractTransition *>>());
+}
+
+//  a QBindable<QAbstractTransition::TransitionType> a ritual of
+//      QAbstractTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAbstractTransition__QBindable_QAbstractTransition_TransitionType(
+    QBindable<QAbstractTransition::TransitionType> *self) {
+  delete self;
 }

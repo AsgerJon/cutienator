@@ -17,11 +17,6 @@
     "ritual_ZN21QVirtualKeyboardTrace2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN21QVirtualKeyboardTrace6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QVirtualKeyboardTrace6d_funcEv": ["address", "address"],
-    "ritual_ZN21QVirtualKeyboardTrace24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN21QVirtualKeyboardTraceC1EP7QObject": ["address", "address"],
     "ritual_ZN21QVirtualKeyboardTraceD1Ev": ["nothing", "address"],
     "ritual_ZNK21QVirtualKeyboardTrace7traceIdEv": ["int", "address"],

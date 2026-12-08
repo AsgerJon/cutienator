@@ -299,29 +299,8 @@ QList<Qt3DAnimation::QAbstractChannelMapping *> *ritual_ZNK13Qt3DAnimation14QCha
       self->mappings());
 }
 
-//  Qt3DAnimation::QChannelMapper::QChannelMapper(QChannelMapperPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QChannelMapper *ritual_ZN13Qt3DAnimation14QChannelMapperC1ERNS_21QChannelMapperPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DAnimation::QChannelMapperPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DAnimation_QChannelMapper(*dd, parent);
-}
 
-//  QChannelMapperPrivate *Qt3DAnimation::QChannelMapper::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QChannelMapperPrivate *ritual_ZN13Qt3DAnimation14QChannelMapper6d_funcEv(
-    Qt3DAnimation::QChannelMapper *self) {
-  return self->d_func();
-}
 
-//  const QChannelMapperPrivate *Qt3DAnimation::QChannelMapper::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QChannelMapperPrivate *ritual_ZNK13Qt3DAnimation14QChannelMapper6d_funcEv(
-    const Qt3DAnimation::QChannelMapper *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DAnimation_QChannelMapper, for the
 //      function named by the key

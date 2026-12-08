@@ -140,13 +140,6 @@ void ritual_ZN11QPageRanges6detachEv(QPageRanges *self) {
   self->detach();
 }
 
-//  bool QPageRanges::isEqual(const QPageRanges &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK11QPageRanges7isEqualERKS_(
-    const QPageRanges *self,
-    const QPageRanges *other) {
-  return self->isEqual(*other);
-}
 
 //  a QList<QPageRanges::Range> a ritual of QPageRanges gave
 extern "C" Q_DECL_EXPORT

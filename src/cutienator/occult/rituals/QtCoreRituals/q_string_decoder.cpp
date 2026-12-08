@@ -97,28 +97,8 @@ QStringDecoder *ritual_ZN14QStringDecoder14decoderForHtmlE14QByteArrayView(
   return new QStringDecoder(QStringDecoder::decoderForHtml(*data));
 }
 
-//  QString QStringDecoder::invalidateAndReturnNull()
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN14QStringDecoder23invalidateAndReturnNullEv(
-    QStringDecoder *self) {
-  return new QString(self->invalidateAndReturnNull());
-}
 
-//  QString QStringDecoder::decodeAsStringImpl(QByteArrayView in)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN14QStringDecoder18decodeAsStringImplE14QByteArrayView(
-    QStringDecoder *self,
-    const QByteArrayView *in) {
-  return new QString(self->decodeAsStringImpl(*in));
-}
 
-//  QString QStringDecoder::decodeAsString(QByteArrayView in)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN14QStringDecoder14decodeAsStringE14QByteArrayView(
-    QStringDecoder *self,
-    const QByteArrayView *in) {
-  return new QString(self->decodeAsString(*in));
-}
 
 //  a QStringDecoder::FinalizeResultQChar a ritual of QStringDecoder gave
 extern "C" Q_DECL_EXPORT

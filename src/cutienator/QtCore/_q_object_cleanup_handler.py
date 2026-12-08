@@ -10,12 +10,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from . import QList, QObject
+from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,11 +37,9 @@ class QObjectCleanupHandler(QObject):
   -----------
 
   Every function of Qt's QObjectCleanupHandler that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'add',
-  'remove', 'isEmpty', 'clear', 'objectDestroyed'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QObjectCleanupHandler that Python can read are attributes, 1 in all:
-  'cleanupObjects'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'add',
+  'remove', 'isEmpty', 'clear'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +54,7 @@ class QObjectCleanupHandler(QObject):
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  3 of the 13 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -141,33 +137,12 @@ class QObjectCleanupHandler(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QObjectCleanupHandler, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  cleanupObjects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @cleanupObjects.GET
-  def _getCleanupObjects(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QObjectList
-    QObjectCleanupHandler::cleanupObjects' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QObjectCleanupHandler. It keeps this object alive while it is held.
-    """
-    #  reads the data member QObjectList
-    #      QObjectCleanupHandler::cleanupObjects
-    address = self.uglySide.call(
-        'ritual_get_21QObjectCleanupHandler14cleanupObjects',
-    )
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -203,24 +178,6 @@ class QObjectCleanupHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @cleanupObjects.SET
-  def _setCleanupObjects(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QObjectList
-    QObjectCleanupHandler::cleanupObjects'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('cleanupObjects', value, QList[QObject])
-    #  writes the data member QObjectList
-    #      QObjectCleanupHandler::cleanupObjects
-    self.uglySide.call(
-        'ritual_set_21QObjectCleanupHandler14cleanupObjects',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +251,7 @@ class QObjectCleanupHandler(QObject):
     #  QObject *QObjectCleanupHandler::add(QObject *object)
     address = self.uglySide.call(
         'ritual_ZN21QObjectCleanupHandler3addEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
     return QObject._cuteAt(address)
 
@@ -316,7 +273,7 @@ class QObjectCleanupHandler(QObject):
     #  void QObjectCleanupHandler::remove(QObject *object)
     self.uglySide.call(
         'ritual_ZN21QObjectCleanupHandler6removeEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   def clear(self) -> None:
@@ -327,25 +284,3 @@ class QObjectCleanupHandler(QObject):
     """
     #  void QObjectCleanupHandler::clear()
     self.uglySide.call('ritual_ZN21QObjectCleanupHandler5clearEv')
-
-  @overload(QObject)
-  @overload(NoneType)
-  def objectDestroyed(self, object: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void QObjectCleanupHandler::objectDestroyed(QObject *a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qobjectcleanuphandler.html#objectDestroyed
-
-    Parameters
-    ----------
-
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QObjectCleanupHandler::objectDestroyed(QObject *a0)
-    self.uglySide.call(
-        'ritual_ZN21QObjectCleanupHandler15objectDestroyedEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )

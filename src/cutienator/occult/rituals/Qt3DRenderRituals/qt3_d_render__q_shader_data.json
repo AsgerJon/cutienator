@@ -26,11 +26,6 @@
     "ritual_ZN10Qt3DRender11QShaderData5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender11QShaderDataC1ERNS_18QShaderDataPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender11QShaderData6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender11QShaderData6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QShaderData": [
       "bool", "address", "chars", "address"
     ],

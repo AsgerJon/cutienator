@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QOAuthUriSchemeReplyHandlerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +45,10 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
   -----------
 
   Every function of Qt's QOAuthUriSchemeReplyHandler that has a ritual and
-  that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'callback', 'setRedirectUrl', 'redirectUrl', 'handleAuthorizationRedirect',
-  'listen', 'close', 'isListening', 'redirectUrlChanged', 'd_func'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'listen', 'close', 'isListening', 'redirectUrlChanged'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +59,11 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOAuthUriSchemeReplyHandler::~QOAuthUriSchemeReplyHandler()': the
     destructor: Python never removes a C++ QOAuthUriSchemeReplyHandler.
-  - Qt's 'const QOAuthUriSchemeReplyHandlerPrivate
-    *QOAuthUriSchemeReplyHandler::d_func() const': takes in Python what
-    'QOAuthUriSchemeReplyHandlerPrivate
-    *QOAuthUriSchemeReplyHandler::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 22 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -311,7 +306,7 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(QOAuthUriSchemeReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN27QOAuthUriSchemeReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QUrl)
@@ -345,7 +340,7 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(QOAuthUriSchemeReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN27QOAuthUriSchemeReplyHandlerC1ERK4QUrlP7QObject',
-        self._valueOf(redirectUrl), self._addressOf(parent, 'QObject'),
+        self._valueOf(redirectUrl), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,26 +420,3 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     self.uglySide.call(
         'ritual_ZN27QOAuthUriSchemeReplyHandler18redirectUrlChangedEv',
     )
-
-  def d_func(self) -> Optional[QOAuthUriSchemeReplyHandlerPrivate]:
-    """
-    Calls Qt's 'QOAuthUriSchemeReplyHandlerPrivate
-    *QOAuthUriSchemeReplyHandler::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoauthurischemereplyhandler.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOAuthUriSchemeReplyHandlerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOAuthUriSchemeReplyHandlerPrivate
-    #      *QOAuthUriSchemeReplyHandler::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QOAuthUriSchemeReplyHandler6d_funcEv',
-    )
-    from . import QOAuthUriSchemeReplyHandlerPrivate
-    return QOAuthUriSchemeReplyHandlerPrivate._cuteAt(address)

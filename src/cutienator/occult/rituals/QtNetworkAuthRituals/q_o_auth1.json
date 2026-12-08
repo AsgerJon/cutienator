@@ -105,8 +105,6 @@
     "ritual_ZN7QOAuth127generateAuthorizationHeaderERK4QMapI7QString8QVariantE": [
       "address", "address"
     ],
-    "ritual_ZN7QOAuth16d_funcEv": ["address", "address"],
-    "ritual_ZNK7QOAuth16d_funcEv": ["address", "address"],
     "ritual_own_ZN7QOAuth114prepareRequestEP15QNetworkRequestRK10QByteArrayS4_": [
       "nothing", "address", "address", "address", "address"
     ],

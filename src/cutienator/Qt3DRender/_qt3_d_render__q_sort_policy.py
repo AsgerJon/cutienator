@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
@@ -41,9 +41,9 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QSortPolicy that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'sortTypes',
-  'sortTypesInt', 'setSortTypes', 'sortTypesChanged', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'sortTypes',
+  'sortTypesInt', 'setSortTypes', 'sortTypesChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +54,11 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSortPolicy::~QSortPolicy()': the destructor: Python
     never removes a C++ Qt3DRender::QSortPolicy.
-  - Qt's 'const QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func() const':
-    takes in Python what 'QSortPolicyPrivate
-    *Qt3DRender::QSortPolicy::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -335,42 +332,6 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'])
-  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QSortPolicyPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#QSortPolicy
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QSortPolicyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSortPolicy, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,22 +400,3 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender11QSortPolicy16sortTypesChangedERK5QListIiE',
         self._valueOf(sortTypes),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QSortPolicyPrivate]:
-    """
-    Calls Qt's 'QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QSortPolicyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender11QSortPolicy6d_funcEv',
-    )
-    return Qt3DRender.QSortPolicyPrivate._cuteAt(address)

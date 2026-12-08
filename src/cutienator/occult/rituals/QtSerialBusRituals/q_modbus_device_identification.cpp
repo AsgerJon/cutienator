@@ -114,39 +114,9 @@ QModbusDeviceIdentification *ritual_ZN27QModbusDeviceIdentificationC1ERKS_(
   return new QModbusDeviceIdentification(*other);
 }
 
-//  reads the data member QMap<int, QByteArray>
-//      QModbusDeviceIdentification::m_objects
-extern "C" Q_DECL_EXPORT
-QMap<int, QByteArray> *ritual_get_27QModbusDeviceIdentification9m_objects(
-    QModbusDeviceIdentification *self) {
-  return &self->m_objects;
-}
 
-//  writes the data member QMap<int, QByteArray>
-//      QModbusDeviceIdentification::m_objects
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QModbusDeviceIdentification9m_objects(
-    QModbusDeviceIdentification *self,
-    const QMap<int, QByteArray> *value) {
-  self->m_objects = *value;
-}
 
-//  reads the data member ConformityLevel
-//      QModbusDeviceIdentification::m_conformityLevel
-extern "C" Q_DECL_EXPORT
-QModbusDeviceIdentification::ConformityLevel ritual_get_27QModbusDeviceIdentification17m_conformityLevel(
-    QModbusDeviceIdentification *self) {
-  return self->m_conformityLevel;
-}
 
-//  writes the data member ConformityLevel
-//      QModbusDeviceIdentification::m_conformityLevel
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QModbusDeviceIdentification17m_conformityLevel(
-    QModbusDeviceIdentification *self,
-    QModbusDeviceIdentification::ConformityLevel value) {
-  self->m_conformityLevel = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

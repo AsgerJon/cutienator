@@ -17,7 +17,6 @@
       "address", "address", "address"
     ],
     "ritual_ZN24QWebEngineFindTextResultD1Ev": ["nothing", "address"],
-    "ritual_ZN24QWebEngineFindTextResultC1Eii": ["address", "int", "int"],
     "ritual_meta_type_QWebEngineFindTextResult": ["address"],
     "ritual_method_list_QWebEngineFindTextResult": ["address"]
   }

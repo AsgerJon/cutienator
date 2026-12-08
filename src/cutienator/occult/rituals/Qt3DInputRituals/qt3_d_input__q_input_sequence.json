@@ -45,8 +45,6 @@
     "ritual_ZN9Qt3DInput14QInputSequence21buttonIntervalChangedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN9Qt3DInput14QInputSequence6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput14QInputSequence6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QInputSequence": [
       "bool", "address", "chars", "address"
     ],

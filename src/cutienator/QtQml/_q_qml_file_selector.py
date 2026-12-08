@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QFileSelector, QMetaObject
-  from . import QQmlEngine, QQmlFileSelectorPrivate
+  from . import QQmlEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,7 +44,7 @@ class QQmlFileSelector(QObject):
   -----------
 
   Every function of Qt's QQmlFileSelector that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'selector',
+  can call so far, 6 names in all: 'metaObject', 'tr', 'selector',
   'setSelector', 'setExtraSelectors', 'get'. It can be made from Python, in 1
   way; see '__init__'.
 
@@ -55,16 +55,13 @@ class QQmlFileSelector(QObject):
     own inner workings.
   - Qt's 'int QQmlFileSelector::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQmlFileSelectorPrivate *QQmlFileSelector::d_func() const':
-    takes in Python what 'QQmlFileSelectorPrivate
-    *QQmlFileSelector::d_func()' takes.
   - Qt's 'QQmlFileSelector::~QQmlFileSelector()': the destructor: Python
     never removes a C++ QQmlFileSelector.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -316,7 +313,7 @@ class QQmlFileSelector(QObject):
     #      *parent)
     self._noteCreation(QQmlFileSelector, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlFileSelectorC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+        self._addressOf(engine), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,21 +335,3 @@ class QQmlFileSelector(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlFileSelectorPrivate]:
-    """
-    Calls Qt's 'QQmlFileSelectorPrivate *QQmlFileSelector::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlfileselector.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlFileSelectorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlFileSelectorPrivate *QQmlFileSelector::d_func()
-    address = self.uglySide.call('ritual_ZN16QQmlFileSelector6d_funcEv')
-    from . import QQmlFileSelectorPrivate
-    return QQmlFileSelectorPrivate._cuteAt(address)

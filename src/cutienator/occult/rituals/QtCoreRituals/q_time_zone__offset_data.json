@@ -4,9 +4,9 @@
     "QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QTimeZone10OffsetDataD1Ev": ["nothing", "address"],
     "ritual_ZN9QTimeZone10OffsetDataC1Ev": ["address"],
     "ritual_ZN9QTimeZone10OffsetDataC1ERKS0_": ["address", "address"],
+    "ritual_ZN9QTimeZone10OffsetDataD1Ev": ["nothing", "address"],
     "ritual_get_9QTimeZone10OffsetData12abbreviation": ["text", "address"],
     "ritual_set_9QTimeZone10OffsetData12abbreviation": [
       "nothing", "address", "text"
@@ -31,6 +31,17 @@
     "ritual_set_9QTimeZone10OffsetData18daylightTimeOffset": [
       "nothing", "address", "int"
     ],
-    "ritual_meta_type_QTimeZone_OffsetData": ["address"]
+    "ritual_meta_type_QTimeZone_OffsetData": ["address"],
+    "ritual_list_make_QTimeZone__OffsetData": ["address"],
+    "ritual_list_add_QTimeZone__OffsetData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTimeZone__OffsetData": ["long long", "address"],
+    "ritual_list_at_QTimeZone__OffsetData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTimeZone__OffsetData": ["nothing", "address"],
+    "ritual_list_meta_type_QTimeZone__OffsetData": ["address"],
+    "ritual_list_meta_sequence_QTimeZone__OffsetData": ["address"]
   }
 }

@@ -16,8 +16,6 @@ from ..occult import Rituals
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QSizeF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,24 +37,19 @@ class QGraphicsSceneResizeEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneResizeEvent that has a ritual and that
-  Python can call so far, 5 names in all: 'd_func', 'oldSize', 'setOldSize',
-  'newSize', 'setNewSize'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 4 names in all: 'oldSize', 'setOldSize', 'newSize',
+  'setNewSize'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QGraphicsSceneResizeEventPrivate
-    *QGraphicsSceneResizeEvent::d_func() const': takes in Python what
-    'QGraphicsSceneResizeEventPrivate *QGraphicsSceneResizeEvent::d_func()'
-    takes.
   - Qt's 'QGraphicsSceneResizeEvent::~QGraphicsSceneResizeEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneResizeEvent.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 forbidden.
+  4 of the 10 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -234,23 +227,3 @@ class QGraphicsSceneResizeEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneResizeEventPrivate
-    *QGraphicsSceneResizeEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicssceneresizeevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneResizeEventPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneResizeEventPrivate *QGraphicsSceneResizeEvent::d_func()
-    return self.uglySide.call(
-        'ritual_ZN25QGraphicsSceneResizeEvent6d_funcEv',
-    )

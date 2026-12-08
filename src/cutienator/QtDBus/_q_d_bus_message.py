@@ -21,22 +21,19 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QDBusError
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QVariant
-  from . import QDBusMessagePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDBusMessagePrivate = WAIT['QDBusMessagePrivate']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDBusMessage(CuteMixin, metaclass=MetaCute):
@@ -347,28 +344,12 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusMessage, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QDBusMessagePrivate]:
-    """
-    Reads Qt's data member 'QDBusMessagePrivate * QDBusMessage::d_ptr'.
-    """
-    #  reads the data member QDBusMessagePrivate * QDBusMessage::d_ptr
-    address = self.uglySide.call('ritual_get_12QDBusMessage5d_ptr')
-    from . import QDBusMessagePrivate
-    return QDBusMessagePrivate._cuteAt(address)
 
   @overload()
   @overload(QList[QVariant])
@@ -743,20 +724,6 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QDBusMessagePrivate) -> None:
-    """
-    Writes Qt's data member 'QDBusMessagePrivate * QDBusMessage::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QDBusMessagePrivate
-    if not isinstance(value, (QDBusMessagePrivate, NoneType)):
-      raise TypeException('d_ptr', value, QDBusMessagePrivate, NoneType)
-    #  writes the data member QDBusMessagePrivate * QDBusMessage::d_ptr
-    self.uglySide.call(
-        'ritual_set_12QDBusMessage5d_ptr', self._addressOf(value),
-    )
-
   @overload(bool)
   def setDelayedReply(self, enable: bool) -> None:
     """
@@ -925,28 +892,6 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     #  QDBusMessage::QDBusMessage(const QDBusMessage &other)
     self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN12QDBusMessageC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QDBusMessagePrivate)
-  def __init__(self, dd: QDBusMessagePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#QDBusMessage
-
-    Parameters
-    ----------
-
-    dd : QDBusMessagePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)
-    self._noteCreation(QDBusMessage, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,25 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QObject
-  from ..QtGui import QAction, QActionGroup
-  from ..QtWidgets import QLayout, QLayoutItem, QWidget
+  from ..QtWidgets import QLayout, QWidget
   from ..QtUiPlugin import QDesignerCustomWidgetInterface
-  from . import DomAction, DomActionGroup, DomConnections, DomLayout
-  from . import DomLayoutItem, DomProperty, DomUI, DomWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  DomAction = WAIT['DomAction']
-  DomActionGroup = WAIT['DomActionGroup']
-  DomConnections = WAIT['DomConnections']
-  DomLayout = WAIT['DomLayout']
-  DomLayoutItem = WAIT['DomLayoutItem']
-  DomProperty = WAIT['DomProperty']
-  DomUI = WAIT['DomUI']
-  DomWidget = WAIT['DomWidget']
-  QLayout = WAIT['QLayout']
-  QLayoutItem = WAIT['QLayoutItem']
   QObject = WAIT['QObject']
   QWidget = WAIT['QWidget']
 
@@ -59,17 +46,52 @@ class QFormBuilder(QAbstractFormBuilder):
   -----------
 
   Every function of Qt's QFormBuilder that has a ritual and that Python can
-  call so far, 13 names in all: 'pluginPaths', 'clearPluginPaths',
-  'addPluginPath', 'setPluginPath', 'customWidgets', 'create',
-  'createWidget', 'createLayout', 'createConnections', 'addItem',
-  'updateCustomWidgets', 'applyProperties', 'widgetByName'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'pluginPaths', 'clearPluginPaths',
+  'addPluginPath', 'setPluginPath', 'customWidgets', 'createWidget',
+  'createLayout', 'updateCustomWidgets', 'widgetByName'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFormBuilder::~QFormBuilder()': the destructor: Python never
     removes a C++ QFormBuilder.
+  - Qt's 'QWidget *QFormBuilder::create(DomUI *ui, QWidget *parentWidget)':
+    not a gap: names 'DomUI', which Qt keeps out of its public API, and
+    cutienator covers that alone.
+  - Qt's 'QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
+    *parentWidget)': not a gap: names 'DomWidget', which Qt keeps out of its
+    public API, and cutienator covers that alone.
+  - Qt's 'QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout
+    *layout, QWidget *parentWidget)': not a gap: names 'DomLayout', which Qt
+    keeps out of its public API, and cutienator covers that alone.
+  - Qt's 'QLayoutItem *QFormBuilder::create(DomLayoutItem *ui_layoutItem,
+    QLayout *layout, QWidget *parentWidget)': not a gap: names
+    'DomLayoutItem', which Qt keeps out of its public API, and cutienator
+    covers that alone.
+  - Qt's 'QAction *QFormBuilder::create(DomAction *ui_action, QObject
+    *parent)': not a gap: names 'DomAction', which Qt keeps out of its public
+    API, and cutienator covers that alone.
+  - Qt's 'QActionGroup *QFormBuilder::create(DomActionGroup *ui_action_group,
+    QObject *parent)': not a gap: names 'DomActionGroup', which Qt keeps out
+    of its public API, and cutienator covers that alone.
+  - Qt's 'void QFormBuilder::createConnections(DomConnections *connections,
+    QWidget *widget)': not a gap: names 'DomConnections', which Qt keeps out
+    of its public API, and cutienator covers that alone.
+  - Qt's 'bool QFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem
+    *item, QLayout *layout)': not a gap: names 'DomLayoutItem', which Qt
+    keeps out of its public API, and cutienator covers that alone.
+  - Qt's 'bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
+    QWidget *parentWidget)': not a gap: names 'DomWidget', which Qt keeps out
+    of its public API, and cutienator covers that alone.
+  - Qt's 'void QFormBuilder::applyProperties(QObject *o, const
+    QList<DomProperty *> &properties)': names 'QList<DomProperty *>', which
+    has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  10 of the 21 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -298,288 +320,6 @@ class QFormBuilder(QAbstractFormBuilder):
         'ritual_ZN12QFormBuilder13addPluginPathERK7QString', pluginPath,
     )
 
-  @overload(DomUI, QWidget)
-  @overload(DomUI, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
-  def create(
-      self,
-      ui: Optional[DomUI],
-      parentWidget: Optional[QWidget],
-  ) -> Optional[QWidget]:
-    """
-    Calls Qt's 'QWidget *QFormBuilder::create(DomUI *ui, QWidget
-    *parentWidget)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui : Optional[DomUI]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parentWidget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QWidget]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWidget *QFormBuilder::create(DomUI *ui, QWidget *parentWidget)
-    ritual = 'ritual_ZN12QFormBuilder6createEP5DomUIP7QWidget'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QFormBuilder6createEP5DomUIP7QWidget'
-    address = self.uglySide.call(
-        ritual, self._addressOf(ui), self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
-
-  @overload(DomWidget, QWidget)
-  @overload(DomWidget, NoneType)
-  def create(
-      self,
-      ui_widget: Optional[DomWidget],
-      parentWidget: Optional[QWidget],
-  ) -> Optional[QWidget]:
-    """
-    Calls Qt's 'QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
-    *parentWidget)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui_widget : Optional[DomWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parentWidget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QWidget]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
-    #      *parentWidget)
-    ritual = 'ritual_ZN12QFormBuilder6createEP9DomWidgetP7QWidget'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QFormBuilder6createEP9DomWidgetP7QWidget'
-    address = self.uglySide.call(
-        ritual, self._addressOf(ui_widget), self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QWidget
-    return QWidget._cuteAt(address)
-
-  @overload(DomLayout, QLayout, QWidget)
-  @overload(DomLayout, QLayout, NoneType)
-  @overload(DomLayout, NoneType, QWidget)
-  @overload(DomLayout, NoneType, NoneType)
-  @overload(NoneType, QLayout, QWidget)
-  @overload(NoneType, QLayout, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  @overload(NoneType, NoneType, NoneType)
-  def create(
-      self,
-      ui_layout: Optional[DomLayout],
-      layout: Optional[QLayout],
-      parentWidget: Optional[QWidget],
-  ) -> Optional[QLayout]:
-    """
-    Calls Qt's 'QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout
-    *layout, QWidget *parentWidget)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui_layout : Optional[DomLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    layout : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parentWidget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QLayout]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout *layout,
-    #      QWidget *parentWidget)
-    ritual = 'ritual_ZN12QFormBuilder6createEP9DomLayoutP7QLayoutP7QWidget'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder6createEP9DomLayoutP7QLayoutP7QWidget')
-    address = self.uglySide.call(
-        ritual,
-        self._addressOf(ui_layout), self._addressOf(layout),
-        self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QLayout
-    return QLayout._cuteAt(address)
-
-  @overload(DomLayoutItem, QLayout, QWidget)
-  @overload(DomLayoutItem, QLayout, NoneType)
-  @overload(DomLayoutItem, NoneType, QWidget)
-  @overload(DomLayoutItem, NoneType, NoneType)
-  def create(
-      self,
-      ui_layoutItem: Optional[DomLayoutItem],
-      layout: Optional[QLayout],
-      parentWidget: Optional[QWidget],
-  ) -> Optional[QLayoutItem]:
-    """
-    Calls Qt's 'QLayoutItem *QFormBuilder::create(DomLayoutItem
-    *ui_layoutItem, QLayout *layout, QWidget *parentWidget)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui_layoutItem : Optional[DomLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    layout : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parentWidget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QLayoutItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLayoutItem *QFormBuilder::create(DomLayoutItem *ui_layoutItem,
-    #      QLayout *layout, QWidget *parentWidget)
-    ritual = (
-        'ritual_ZN12QFormBuilder6createEP13DomLayoutItemP7QLayoutP7QWidget')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder6createEP13DomLayoutItemP7QLayoutP7QW'
-          'idget')
-    address = self.uglySide.call(
-        ritual,
-        self._addressOf(ui_layoutItem), self._addressOf(layout),
-        self._addressOf(parentWidget),
-    )
-    from ..QtWidgets import QLayoutItem
-    return QLayoutItem._cuteAt(address)
-
-  @overload(DomAction, QObject)
-  @overload(DomAction, NoneType)
-  @overload(NoneType, QObject)
-  def create(
-      self,
-      ui_action: Optional[DomAction],
-      parent: Optional[QObject],
-  ) -> Optional[QAction]:
-    """
-    Calls Qt's 'QAction *QFormBuilder::create(DomAction *ui_action, QObject
-    *parent)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui_action : Optional[DomAction]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QAction]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAction *QFormBuilder::create(DomAction *ui_action, QObject *parent)
-    ritual = 'ritual_ZN12QFormBuilder6createEP9DomActionP7QObject'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QFormBuilder6createEP9DomActionP7QObject'
-    address = self.uglySide.call(
-        ritual,
-        self._addressOf(ui_action), self._addressOf(parent, 'QObject'),
-    )
-    from ..QtGui import QAction
-    return QAction._cuteAt(address)
-
-  @overload(DomActionGroup, QObject)
-  @overload(DomActionGroup, NoneType)
-  def create(
-      self,
-      ui_action_group: Optional[DomActionGroup],
-      parent: Optional[QObject],
-  ) -> Optional[QActionGroup]:
-    """
-    Calls Qt's 'QActionGroup *QFormBuilder::create(DomActionGroup
-    *ui_action_group, QObject *parent)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#create
-
-    Parameters
-    ----------
-
-    ui_action_group : Optional[DomActionGroup]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QActionGroup]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QActionGroup *QFormBuilder::create(DomActionGroup *ui_action_group,
-    #      QObject *parent)
-    ritual = 'ritual_ZN12QFormBuilder6createEP14DomActionGroupP7QObject'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder6createEP14DomActionGroupP7QObject')
-    address = self.uglySide.call(
-        ritual,
-        self._addressOf(ui_action_group), self._addressOf(parent, 'QObject'),
-    )
-    from ..QtGui import QActionGroup
-    return QActionGroup._cuteAt(address)
-
   @overload(str, QWidget, str)
   @overload(str, NoneType, str)
   def createWidget(
@@ -667,145 +407,10 @@ class QFormBuilder(QAbstractFormBuilder):
       ritual = (
           'ritual_own_ZN12QFormBuilder12createLayoutERK7QStringP7QObjectS2_')
     address = self.uglySide.call(
-        ritual, layoutName, self._addressOf(parent, 'QObject'), name,
+        ritual, layoutName, self._addressOf(parent), name,
     )
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
-
-  @overload(DomConnections, QWidget)
-  @overload(DomConnections, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
-  def createConnections(
-      self,
-      connections: Optional[DomConnections],
-      widget: Optional[QWidget],
-  ) -> None:
-    """
-    Calls Qt's 'void QFormBuilder::createConnections(DomConnections
-    *connections, QWidget *widget)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qformbuilder.html#createConnections
-
-    Parameters
-    ----------
-
-    connections : Optional[DomConnections]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QFormBuilder::createConnections(DomConnections *connections,
-    #      QWidget *widget)
-    ritual = (
-        'ritual_ZN12QFormBuilder17createConnectionsEP14DomConnectionsP7QWid'
-        'get')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder17createConnectionsEP14DomConnections'
-          'P7QWidget')
-    self.uglySide.call(
-        ritual, self._addressOf(connections), self._addressOf(widget),
-    )
-
-  @overload(DomLayoutItem, QLayoutItem, QLayout)
-  @overload(DomLayoutItem, QLayoutItem, NoneType)
-  @overload(DomLayoutItem, NoneType, QLayout)
-  @overload(DomLayoutItem, NoneType, NoneType)
-  @overload(NoneType, QLayoutItem, QLayout)
-  @overload(NoneType, QLayoutItem, NoneType)
-  @overload(NoneType, NoneType, QLayout)
-  @overload(NoneType, NoneType, NoneType)
-  def addItem(
-      self,
-      ui_item: Optional[DomLayoutItem],
-      item: Optional[QLayoutItem],
-      layout: Optional[QLayout],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QFormBuilder::addItem(DomLayoutItem *ui_item,
-    QLayoutItem *item, QLayout *layout)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#addItem
-
-    Parameters
-    ----------
-
-    ui_item : Optional[DomLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    item : Optional[QLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    layout : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem *item,
-    #      QLayout *layout)
-    ritual = (
-        'ritual_ZN12QFormBuilder7addItemEP13DomLayoutItemP11QLayoutItemP7QL'
-        'ayout')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder7addItemEP13DomLayoutItemP11QLayoutIt'
-          'emP7QLayout')
-    return self.uglySide.call(
-        ritual,
-        self._addressOf(ui_item), self._addressOf(item, 'QLayoutItem'),
-        self._addressOf(layout),
-    )
-
-  @overload(DomWidget, QWidget, QWidget)
-  @overload(DomWidget, QWidget, NoneType)
-  @overload(DomWidget, NoneType, QWidget)
-  @overload(DomWidget, NoneType, NoneType)
-  @overload(NoneType, QWidget, QWidget)
-  @overload(NoneType, QWidget, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  def addItem(
-      self,
-      ui_widget: Optional[DomWidget],
-      widget: Optional[QWidget],
-      parentWidget: Optional[QWidget],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget
-    *widget, QWidget *parentWidget)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#addItem
-
-    Parameters
-    ----------
-
-    ui_widget : Optional[DomWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parentWidget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
-    #      QWidget *parentWidget)
-    ritual = 'ritual_ZN12QFormBuilder7addItemEP9DomWidgetP7QWidgetS3_'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QFormBuilder7addItemEP9DomWidgetP7QWidgetS3_'
-    return self.uglySide.call(
-        ritual,
-        self._addressOf(ui_widget), self._addressOf(widget),
-        self._addressOf(parentWidget),
-    )
 
   def updateCustomWidgets(self) -> None:
     """
@@ -819,41 +424,3 @@ class QFormBuilder(QAbstractFormBuilder):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QFormBuilder19updateCustomWidgetsEv'
     self.uglySide.call(ritual)
-
-  @overload(QObject, QList[DomProperty])
-  @overload(NoneType, QList[DomProperty])
-  def applyProperties(
-      self,
-      o: Optional[QObject],
-      properties: QList[DomProperty],
-  ) -> None:
-    """
-    Calls Qt's 'void QFormBuilder::applyProperties(QObject *o, const
-    QList<DomProperty *> &properties)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformbuilder.html#applyProperties
-
-    Parameters
-    ----------
-
-    o : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    properties : QList[DomProperty]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  void QFormBuilder::applyProperties(QObject *o, const QList<DomProperty
-    #      *> &properties)
-    ritual = (
-        'ritual_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomP'
-        'ropertyE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP'
-          '11DomPropertyE')
-    self.uglySide.call(
-        ritual, self._addressOf(o, 'QObject'), self._valueOf(properties),
-    )

@@ -12,14 +12,6 @@
     "ritual_ZN14QSignalBlocker7reblockEv": ["nothing", "address"],
     "ritual_ZN14QSignalBlocker7unblockEv": ["nothing", "address"],
     "ritual_ZN14QSignalBlocker7dismissEv": ["nothing", "address"],
-    "ritual_get_14QSignalBlocker3m_o": ["address", "address"],
-    "ritual_set_14QSignalBlocker3m_o": ["nothing", "address", "address"],
-    "ritual_get_14QSignalBlocker9m_blocked": ["bool", "address"],
-    "ritual_set_14QSignalBlocker9m_blocked": ["nothing", "address", "bool"],
-    "ritual_get_14QSignalBlocker11m_inhibited": ["bool", "address"],
-    "ritual_set_14QSignalBlocker11m_inhibited": [
-      "nothing", "address", "bool"
-    ],
     "ritual_meta_type_QSignalBlocker": ["address"]
   }
 }

@@ -20,13 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtNetwork import QHttp2Configuration, QLocalServer, QTcpServer
-  from . import QAbstractHttpServerPrivate, QHttpServerConfiguration
-  from . import QHttpServerRequest, QHttpServerResponder
+  from . import QHttpServerConfiguration, QHttpServerRequest
+  from . import QHttpServerResponder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractHttpServerPrivate = WAIT['QAbstractHttpServerPrivate']
   QHttp2Configuration = WAIT['QHttp2Configuration']
   QHttpServerConfiguration = WAIT['QHttpServerConfiguration']
   QHttpServerRequest = WAIT['QHttpServerRequest']
@@ -51,11 +50,11 @@ class QAbstractHttpServer(QObject):
   -----------
 
   Every function of Qt's QAbstractHttpServer that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'serverPorts',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'serverPorts',
   'bind', 'servers', 'localServers', 'http2Configuration',
   'setHttp2Configuration', 'setConfiguration', 'configuration',
-  'handleRequest', 'missingHandler', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'handleRequest', 'missingHandler'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,14 +65,11 @@ class QAbstractHttpServer(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractHttpServer::~QAbstractHttpServer()': the destructor:
     Python never removes a C++ QAbstractHttpServer.
-  - Qt's 'const QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()
-    const': takes in Python what 'QAbstractHttpServerPrivate
-    *QAbstractHttpServer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  5 of the 22 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -145,12 +141,6 @@ class QAbstractHttpServer(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractHttpServer'
-
-  #  What C++ makes a QAbstractHttpServer of, unasked, where a
-  #  QAbstractHttpServer is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QAbstractHttpServer is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractHttpServerPrivate',)
 
   #  A C++ QAbstractHttpServer Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -405,43 +395,7 @@ class QAbstractHttpServer(QObject):
     #  QAbstractHttpServer::QAbstractHttpServer(QObject *parent)
     self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN19QAbstractHttpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractHttpServerPrivate)
-  @overload(QAbstractHttpServerPrivate, QObject)
-  @overload(QAbstractHttpServerPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractHttpServerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracthttpserver.html#QAbstractHttpServer
-
-    Parameters
-    ----------
-
-    dd : QAbstractHttpServerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate
-    #      &dd, QObject *parent)
-    self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,21 +516,3 @@ class QAbstractHttpServer(QObject):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
-
-  def d_func(self) -> Optional[QAbstractHttpServerPrivate]:
-    """
-    Calls Qt's 'QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstracthttpserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractHttpServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()
-    address = self.uglySide.call('ritual_ZN19QAbstractHttpServer6d_funcEv')
-    from . import QAbstractHttpServerPrivate
-    return QAbstractHttpServerPrivate._cuteAt(address)

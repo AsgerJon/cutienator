@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAbstractSeries, QXYSeries
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtCharts import QScatterSeriesPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QScatterSeriesPrivate = WAIT['QScatterSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,9 +38,8 @@ class QScatterSeries(QXYSeries):
   -----------
 
   Every function of Qt's QScatterSeries that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'type',
-  'componentComplete', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  call so far, 4 names in all: 'metaObject', 'tr', 'type',
+  'componentComplete'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,13 +50,11 @@ class QScatterSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QScatterSeries::~QScatterSeries()': the destructor: Python never
     removes a C++ QScatterSeries.
-  - Qt's 'const QScatterSeriesPrivate *QScatterSeries::d_func() const': takes
-    in Python what 'QScatterSeriesPrivate *QScatterSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 15 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -138,12 +129,6 @@ class QScatterSeries(QXYSeries):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
 
-  #  What C++ makes a QScatterSeries of, unasked, where a QScatterSeries is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QScatterSeries is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QScatterSeriesPrivate',)
-
   #  A C++ QScatterSeries Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -215,40 +200,6 @@ class QScatterSeries(QXYSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QScatterSeriesPrivate)
-  @overload(QScatterSeriesPrivate, QObject)
-  @overload(QScatterSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QScatterSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScatterSeries::QScatterSeries(QScatterSeriesPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterseries.html#QScatterSeries
-
-    Parameters
-    ----------
-
-    dd : QScatterSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScatterSeries::QScatterSeries(QScatterSeriesPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN14QScatterSeriesC1ER21QScatterSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -269,7 +220,7 @@ class QScatterSeries(QXYSeries):
     #  QScatterSeries::QScatterSeries(QObject *parent)
     self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,21 +255,3 @@ class QScatterSeries(QXYSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QScatterSeries17componentCompleteEv'
     self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[QScatterSeriesPrivate]:
-    """
-    Calls Qt's 'QScatterSeriesPrivate *QScatterSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScatterSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatterSeriesPrivate *QScatterSeries::d_func()
-    address = self.uglySide.call('ritual_ZN14QScatterSeries6d_funcEv')
-    from ..QtCharts import QScatterSeriesPrivate
-    return QScatterSeriesPrivate._cuteAt(address)

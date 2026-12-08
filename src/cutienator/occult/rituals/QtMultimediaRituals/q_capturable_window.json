@@ -22,9 +22,6 @@
     "ritual_Zls6QDebugRK17QCapturableWindow": [
       "address", "address", "address"
     ],
-    "ritual_ZN17QCapturableWindowC1EP24QCapturableWindowPrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QCapturableWindow": ["address"],
     "ritual_list_add_QCapturableWindow": ["nothing", "address", "address"],
     "ritual_list_size_QCapturableWindow": ["long long", "address"],

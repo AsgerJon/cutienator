@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaRelativePathElement::QOpcUaRelativePathElement()
 extern "C" Q_DECL_EXPORT
@@ -152,6 +153,13 @@ bool ritual_ZneRK25QOpcUaRelativePathElementS1_(
   return operator!=(*lhs, *rhs);
 }
 
+//  the QMetaType of QOpcUaRelativePathElement, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaRelativePathElement() {
+  return new QMetaType(QMetaType::fromType<QOpcUaRelativePathElement>());
+}
+
 //  QList<QOpcUaRelativePathElement>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaRelativePathElement> *ritual_list_make_QOpcUaRelativePathElement() {
@@ -188,19 +196,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaRelativePathElement(
     QList<QOpcUaRelativePathElement> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaRelativePathElement, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaRelativePathElement() {
-  return new QMetaType(QMetaType::fromType<QOpcUaRelativePathElement>());
 }
 
 //  the QMetaType of QList<QOpcUaRelativePathElement>, as QMetaType::fromType

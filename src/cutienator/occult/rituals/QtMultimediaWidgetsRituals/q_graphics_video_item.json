@@ -47,8 +47,10 @@
     "ritual_ZN18QGraphicsVideoItem10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant": [
       "address", "address", "int", "address"
     ],
-    "ritual_ZN18QGraphicsVideoItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QGraphicsVideoItem6d_funcEv": ["address", "address"],
+    "ritual_get_18QGraphicsVideoItem5d_ptr": ["address", "address"],
+    "ritual_set_18QGraphicsVideoItem5d_ptr": [
+      "nothing", "address", "address"
+    ],
     "ritual_take_QGraphicsVideoItem": [
       "bool", "address", "chars", "address"
     ],
@@ -65,10 +67,6 @@
     ],
     "ritual_own_ZN18QGraphicsVideoItem10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant": [
       "address", "address", "int", "address"
-    ],
-    "ritual_get_18QGraphicsVideoItem5d_ptr": ["address", "address"],
-    "ritual_set_18QGraphicsVideoItem5d_ptr": [
-      "nothing", "address", "address"
     ]
   }
 }

@@ -240,7 +240,7 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
     #      QObject *parent)
     address = self.uglySide.call(
         'ritual_ZN17QtROServerFactory6createERK4QUrlP7QObject',
-        self._valueOf(url), self._addressOf(parent, 'QObject'),
+        self._valueOf(url), self._addressOf(parent),
     )
     from . import QConnectionAbstractServer
     return QConnectionAbstractServer._cuteAt(address)

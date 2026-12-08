@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qbrush.h>
+#include <QtCore/qatomic.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qtransform.h>
+#include <QtCore/qmetatype.h>
 
 //  QBrushData::QBrushData()
 extern "C" Q_DECL_EXPORT
@@ -39,14 +43,6 @@ extern "C" Q_DECL_EXPORT
 QBrushData *ritual_ZN10QBrushDataaSEOS_(QBrushData *self, QBrushData *a0) {
   return &(self->operator=(std::move(*a0)));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qatomic.h>
-#include <QtGui/qcolor.h>
-#include <QtGui/qtransform.h>
 
 //  reads the data member QAtomicInt QBrushData::ref
 extern "C" Q_DECL_EXPORT
@@ -97,12 +93,6 @@ void ritual_set_10QBrushData9transform(
     const QTransform *value) {
   self->transform = *value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QBrushData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

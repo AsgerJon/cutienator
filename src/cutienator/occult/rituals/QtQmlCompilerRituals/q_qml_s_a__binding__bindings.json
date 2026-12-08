@@ -4,8 +4,6 @@
     "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QQmlSA7Binding8Bindings6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QQmlSA7Binding8Bindings6d_funcEv": ["address", "address"],
     "ritual_ZN6QQmlSA7Binding8BindingsC1Ev": ["address"],
     "ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_": ["address", "address"],
     "ritual_ZN6QQmlSA7Binding8BindingsD1Ev": ["nothing", "address"],
@@ -15,9 +13,9 @@
       "address", "address"
     ],
     "ritual_ZNK6QQmlSA7Binding8Bindings8constEndEv": ["address", "address"],
+    "ritual_meta_type_QQmlSA_Binding_Bindings": ["address"],
     "ritual_drop_QQmlSA_Binding_Bindings__QMultiHash_QString_QQmlSA_Binding_const_iterator": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QQmlSA_Binding_Bindings": ["address"]
+    ]
   }
 }

@@ -39,11 +39,11 @@ class QTechnique(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QTechnique that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr',
+  Python can call so far, 12 names in all: 'metaObject', 'tr',
   'addFilterKey', 'removeFilterKey', 'filterKeys', 'addParameter',
   'removeParameter', 'parameters', 'addRenderPass', 'removeRenderPass',
-  'renderPasses', 'graphicsApiFilter', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'renderPasses', 'graphicsApiFilter'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +57,11 @@ class QTechnique(Qt3DCore.QNode):
   - Qt's 'const QGraphicsApiFilter
     *Qt3DRender::QTechnique::graphicsApiFilter() const': takes in Python what
     'QGraphicsApiFilter *Qt3DRender::QTechnique::graphicsApiFilter()' takes.
-  - Qt's 'const QTechniquePrivate *Qt3DRender::QTechnique::d_func() const':
-    takes in Python what 'QTechniquePrivate
-    *Qt3DRender::QTechnique::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  5 of the 22 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -279,42 +276,6 @@ class QTechnique(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QTechniquePrivate'])
-  @overload(WAIT['Qt3DRender.QTechniquePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QTechniquePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QTechniquePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtechnique.html#QTechnique
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QTechniquePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QTechnique, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender10QTechniqueC1ERNS_17QTechniquePrivateEPN8Qt3'
-        'DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,25 +462,6 @@ class QTechnique(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender10QTechnique17graphicsApiFilterEv',
     )
     return Qt3DRender.QGraphicsApiFilter._cuteAt(address)
-
-  def d_func(self) -> Optional[Qt3DRender.QTechniquePrivate]:
-    """
-    Calls Qt's 'QTechniquePrivate *Qt3DRender::QTechnique::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qtechnique.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QTechniquePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTechniquePrivate *Qt3DRender::QTechnique::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QTechnique6d_funcEv',
-    )
-    return Qt3DRender.QTechniquePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QTechnique *>': the list of

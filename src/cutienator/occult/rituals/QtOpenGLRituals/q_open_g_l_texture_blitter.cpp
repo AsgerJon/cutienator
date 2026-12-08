@@ -4,6 +4,7 @@
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qmetatype.h>
 #include <QtGui/QMatrix3x3>
 #include <QtCore/QRectF>
 #include <QtCore/QSize>
@@ -133,34 +134,14 @@ QMatrix3x3 *ritual_ZN21QOpenGLTextureBlitter15sourceTransformERK6QRectFRK5QSizeN
           origin));
 }
 
-//  QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
+//  the QMetaType of QOpenGLTextureBlitter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QOpenGLTextureBlitterPrivate *ritual_ZN21QOpenGLTextureBlitter6d_funcEv(
-    QOpenGLTextureBlitter *self) {
-  return self->d_func();
-}
-
-//  const QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLTextureBlitterPrivate *ritual_ZNK21QOpenGLTextureBlitter6d_funcEv(
-    const QOpenGLTextureBlitter *self) {
-  return self->d_func();
+QMetaType *ritual_meta_type_QOpenGLTextureBlitter() {
+  return new QMetaType(QMetaType::fromType<QOpenGLTextureBlitter>());
 }
 
 //  a QMatrix3x3 a ritual of QOpenGLTextureBlitter gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QOpenGLTextureBlitter__QMatrix3x3(QMatrix3x3 *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpenGLTextureBlitter, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpenGLTextureBlitter() {
-  return new QMetaType(QMetaType::fromType<QOpenGLTextureBlitter>());
 }

@@ -77,9 +77,3 @@ QCanBusDevice *ritual_ZNK7QCanBus12createDeviceERK7QStringS2_PS0_(
     QString *errorMessage) {
   return self->createDevice(*plugin, *interfaceName, errorMessage);
 }
-
-//  QCanBus::QCanBus(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QCanBus *ritual_ZN7QCanBusC1EP7QObject(QObject *parent) {
-  return new QCanBus(parent);
-}

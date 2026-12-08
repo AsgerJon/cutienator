@@ -55,15 +55,9 @@
     "ritual_ZN21QBluetoothLocalDevice13errorOccurredENS_5ErrorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN21QBluetoothLocalDevice6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QBluetoothLocalDevice6d_funcEv": ["address", "address"],
     "ritual_take_QBluetoothLocalDevice": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QBluetoothLocalDevice": ["address"],
-    "ritual_get_21QBluetoothLocalDevice5d_ptr": ["address", "address"],
-    "ritual_set_21QBluetoothLocalDevice5d_ptr": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QBluetoothLocalDevice": ["address"]
   }
 }

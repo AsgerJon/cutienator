@@ -30,12 +30,12 @@
     ],
     "ritual_ZeqRK15QOpcUaEnumFieldS1_": ["bool", "address", "address"],
     "ritual_ZneRK15QOpcUaEnumFieldS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpcUaEnumField": ["address"],
     "ritual_list_make_QOpcUaEnumField": ["address"],
     "ritual_list_add_QOpcUaEnumField": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaEnumField": ["long long", "address"],
     "ritual_list_at_QOpcUaEnumField": ["address", "address", "long long"],
     "ritual_list_drop_QOpcUaEnumField": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaEnumField": ["address"],
     "ritual_list_meta_type_QOpcUaEnumField": ["address"],
     "ritual_list_meta_sequence_QOpcUaEnumField": ["address"]
   }

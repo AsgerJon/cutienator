@@ -8,6 +8,7 @@
 #include <QtGui/qimage.h>
 #include <QtGui/qtransform.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QBitmap that Python can take functions over in. Every QBitmap
 //  Python makes is one. Each function below asks the Python
@@ -55,10 +56,10 @@ public:
   //  int QPixmap::devType() const
   int devType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQBitmapCall0 call = reinterpret_cast<CuteQBitmapCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBitmapCall0 cuteCall = reinterpret_cast<CuteQBitmapCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPixmap::devType();
   }
@@ -66,10 +67,10 @@ public:
   //  QPaintEngine *QPixmap::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQBitmapCall1 call = reinterpret_cast<CuteQBitmapCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQBitmapCall1 cuteCall = reinterpret_cast<CuteQBitmapCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QPixmap::paintEngine();
   }
@@ -77,10 +78,10 @@ public:
   //  int QPixmap::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQBitmapCall2 call = reinterpret_cast<CuteQBitmapCall2>(taken[2]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBitmapCall2 cuteCall = reinterpret_cast<CuteQBitmapCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPixmap::metric(a0);
   }
@@ -88,10 +89,10 @@ public:
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQBitmapCall3 call = reinterpret_cast<CuteQBitmapCall3>(taken[3]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBitmapCall3 cuteCall = reinterpret_cast<CuteQBitmapCall3>(taken[3]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
@@ -99,10 +100,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQBitmapCall4 call = reinterpret_cast<CuteQBitmapCall4>(taken[4]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQBitmapCall4 cuteCall = reinterpret_cast<CuteQBitmapCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -110,10 +111,10 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQBitmapCall5 call = reinterpret_cast<CuteQBitmapCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQBitmapCall5 cuteCall = reinterpret_cast<CuteQBitmapCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
@@ -233,28 +234,18 @@ QBitmap *ritual_ZNK7QBitmap11transformedERK10QTransform(
   return new QBitmap(self->transformed(*matrix));
 }
 
-//  a Python function taken by a CuteQBitmap, for the function named by the
-//      key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QBitmap(QBitmap *self, const char *key, void *call) {
-  return static_cast<CuteQBitmap *>(self)->take(key, call);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QBitmap::QBitmap(const QBitmap &other)
 extern "C" Q_DECL_EXPORT
 QBitmap *ritual_ZN7QBitmapC1ERKS_(const QBitmap *other) {
   return new CuteQBitmap(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQBitmap, for the function named by the
+//      key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QBitmap(QBitmap *self, const char *key, void *call) {
+  return static_cast<CuteQBitmap *>(self)->take(key, call);
+}
 
 //  the QMetaType of QBitmap, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

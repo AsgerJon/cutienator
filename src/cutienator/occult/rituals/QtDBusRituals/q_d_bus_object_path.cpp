@@ -80,11 +80,6 @@ QDebug *ritual_Zls6QDebugRK15QDBusObjectPath(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  void QDBusObjectPath::doCheck()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QDBusObjectPath7doCheckEv(QDBusObjectPath *self) {
-  self->doCheck();
-}
 
 //  QDBusObjectPath::~QDBusObjectPath()
 extern "C" Q_DECL_EXPORT
@@ -142,19 +137,7 @@ QDBusObjectPath *ritual_ZN15QDBusObjectPathC1ERKS_(
   return new QDBusObjectPath(*other);
 }
 
-//  reads the data member QString QDBusObjectPath::m_path
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_15QDBusObjectPath6m_path(QDBusObjectPath *self) {
-  return new QString(self->m_path);
-}
 
-//  writes the data member QString QDBusObjectPath::m_path
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QDBusObjectPath6m_path(
-    QDBusObjectPath *self,
-    const QString *value) {
-  self->m_path = *value;
-}
 
 #endif  // !defined(QT_NO_DBUS)
 

@@ -255,17 +255,7 @@ QString *ritual_ZN7QBarSet2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QBarSet::tr(s, c, n));
 }
 
-//  QBarSetPrivate *QBarSet::d_func()
-extern "C" Q_DECL_EXPORT
-QBarSetPrivate *ritual_ZN7QBarSet6d_funcEv(QBarSet *self) {
-  return self->d_func();
-}
 
-//  const QBarSetPrivate *QBarSet::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBarSetPrivate *ritual_ZNK7QBarSet6d_funcEv(const QBarSet *self) {
-  return self->d_func();
-}
 
 //  QBarSet::QBarSet(QObject *parent)
 extern "C" Q_DECL_EXPORT

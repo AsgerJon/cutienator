@@ -30,15 +30,6 @@
     "ritual_ZNK13Qt3DAnimation14QChannelMapper8mappingsEv": [
       "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation14QChannelMapperC1ERNS_21QChannelMapperPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation14QChannelMapper6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation14QChannelMapper6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QChannelMapper": [
       "bool", "address", "chars", "address"
     ],

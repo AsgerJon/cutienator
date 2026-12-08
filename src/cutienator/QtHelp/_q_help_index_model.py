@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QStringListModel
 
@@ -21,11 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QModelIndex
   from . import QHelpEngineCore
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QHelpEngineCore = WAIT['QHelpEngineCore']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,12 +38,10 @@ class QHelpIndexModel(QStringListModel):
   -----------
 
   Every function of Qt's QHelpIndexModel that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr',
+  can call so far, 9 names in all: 'metaObject', 'tr',
   'createIndexForCurrentFilter', 'createIndex', 'filter', 'isCreatingIndex',
-  'helpEngine', 'indexCreationStarted', 'indexCreated', 'insertIndices'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QHelpIndexModel that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  'helpEngine', 'indexCreationStarted', 'indexCreated'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,16 +50,11 @@ class QHelpIndexModel(QStringListModel):
     own inner workings.
   - Qt's 'int QHelpIndexModel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QHelpIndexModel::~QHelpIndexModel()': the destructor: Python never
-    removes a C++ QHelpIndexModel.
-  - Qt's 'writes the data member QHelpIndexModelPrivate *
-    QHelpIndexModel::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  5 of the 16 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -143,37 +130,17 @@ class QHelpIndexModel(QStringListModel):
   #  each a 'Signal'.
   __qt_signals__ = ('indexCreationStarted', 'indexCreated')
 
-  #  What C++ makes a QHelpIndexModel of, unasked, where a QHelpIndexModel is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QHelpIndexModel is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QHelpEngineCore',)
-
   #  Fallback Variables
 
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpIndexModel, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpIndexModelPrivate * QHelpIndexModel::d'.
-    """
-    #  reads the data member QHelpIndexModelPrivate * QHelpIndexModel::d
-    return self.uglySide.call('ritual_get_15QHelpIndexModel1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -238,30 +205,6 @@ class QHelpIndexModel(QStringListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QHelpEngineCore)
-  @overload(NoneType)
-  def __init__(self, helpEngine: Optional[QHelpEngineCore]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHelpIndexModel::QHelpIndexModel(QHelpEngineCore *helpEngine)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpindexmodel.html#QHelpIndexModel
-
-    Parameters
-    ----------
-
-    helpEngine : Optional[QHelpEngineCore]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QHelpIndexModel::QHelpIndexModel(QHelpEngineCore *helpEngine)
-    self._noteCreation(QHelpIndexModel, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN15QHelpIndexModelC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,12 +309,3 @@ class QHelpIndexModel(QStringListModel):
     """
     #  void QHelpIndexModel::indexCreated()
     self.uglySide.call('ritual_ZN15QHelpIndexModel12indexCreatedEv')
-
-  def insertIndices(self) -> None:
-    """
-    Calls Qt's 'void QHelpIndexModel::insertIndices()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhelpindexmodel.html#insertIndices
-    """
-    #  void QHelpIndexModel::insertIndices()
-    self.uglySide.call('ritual_ZN15QHelpIndexModel13insertIndicesEv')

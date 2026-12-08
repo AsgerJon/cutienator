@@ -47,9 +47,9 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcSerializationFormat that has a ritual and that
-  Python can call so far, 7 names in all: 'swap', 'suffix', 'serializer',
-  '__eq__', '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in
-  3 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'swap', 'suffix', 'serializer',
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +68,11 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcSerializationFormat::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'const QGrpcSerializationFormatPrivate
-    *QGrpcSerializationFormat::d_func() const': takes in Python what
-    'QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()'
-    takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 16 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -422,21 +423,3 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QGrpcSerializationFormat4swapERS_',
         self._addressOf(other),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGrpcSerializationFormatPrivate
-    *QGrpcSerializationFormat::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgrpcserializationformat.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGrpcSerializationFormatPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()
-    return self.uglySide.call('ritual_ZN24QGrpcSerializationFormat6d_funcEv')

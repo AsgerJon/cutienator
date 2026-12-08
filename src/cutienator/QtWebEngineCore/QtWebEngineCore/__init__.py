@@ -38,10 +38,7 @@ else:
   #  The namespaces right inside this one, each a package.
   __space_packages__ = ()
   #  The same namespace in the other parts that write in it.
-  __also_in__ = (
-      '...QtWebEngineQuick.QtWebEngineCore',
-      '...QtWebEngineWidgets.QtWebEngineCore',
-  )
+  __also_in__ = ()
 
 
   def __getattr__(name: str) -> Any:

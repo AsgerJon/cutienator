@@ -29,8 +29,6 @@
     "ritual_ZN8Qt3DCore13QCoreSettings29boundingVolumesEnabledChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN8Qt3DCore13QCoreSettings6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore13QCoreSettings6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QCoreSettings": [
       "bool", "address", "chars", "address"
     ],

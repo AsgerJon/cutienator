@@ -97,10 +97,10 @@ public:
   //  void QGraphicsRotation::applyTo(QMatrix4x4 *matrix) const
   void applyTo(QMatrix4x4 *matrix) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall0 call = reinterpret_cast<CuteQGraphicsRotationCall0>(taken[0]);
-      call(this, matrix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall0 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall0>(taken[0]);
+      cuteCall(this, matrix, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsRotation::applyTo(matrix);
   }
@@ -110,10 +110,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall1 call = reinterpret_cast<CuteQGraphicsRotationCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall1 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -123,10 +123,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall2 call = reinterpret_cast<CuteQGraphicsRotationCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall2 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -136,10 +136,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall3 call = reinterpret_cast<CuteQGraphicsRotationCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall3 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -149,10 +149,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall4 call = reinterpret_cast<CuteQGraphicsRotationCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall4 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -162,10 +162,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall5 call = reinterpret_cast<CuteQGraphicsRotationCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall5 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -175,10 +175,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall6 call = reinterpret_cast<CuteQGraphicsRotationCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall6 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -188,10 +188,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsRotationCall7 call = reinterpret_cast<CuteQGraphicsRotationCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsRotationCall7 cuteCall = reinterpret_cast<CuteQGraphicsRotationCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -370,20 +370,6 @@ void ritual_ZN17QGraphicsRotation12angleChangedEv(QGraphicsRotation *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN17QGraphicsRotation11axisChangedEv(QGraphicsRotation *self) {
   self->axisChanged();
-}
-
-//  QGraphicsRotationPrivate *QGraphicsRotation::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsRotationPrivate *ritual_ZN17QGraphicsRotation6d_funcEv(
-    QGraphicsRotation *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsRotationPrivate *QGraphicsRotation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsRotationPrivate *ritual_ZNK17QGraphicsRotation6d_funcEv(
-    const QGraphicsRotation *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsRotation, for the function

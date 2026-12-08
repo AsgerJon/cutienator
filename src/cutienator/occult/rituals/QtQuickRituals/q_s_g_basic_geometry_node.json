@@ -21,35 +21,8 @@
     "ritual_ZN20QSGBasicGeometryNodeC1EN7QSGNode8NodeTypeE": [
       "address", "int"
     ],
-    "ritual_ZN20QSGBasicGeometryNodeC1ER27QSGBasicGeometryNodePrivateN7QSGNode8NodeTypeE": [
-      "address", "address", "int"
-    ],
     "ritual_take_QSGBasicGeometryNode": [
       "bool", "address", "chars", "address"
-    ],
-    "ritual_get_20QSGBasicGeometryNode10m_geometry": ["address", "address"],
-    "ritual_set_20QSGBasicGeometryNode10m_geometry": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QSGBasicGeometryNode22m_reserved_start_index": [
-      "int", "address"
-    ],
-    "ritual_set_20QSGBasicGeometryNode22m_reserved_start_index": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_20QSGBasicGeometryNode20m_reserved_end_index": [
-      "int", "address"
-    ],
-    "ritual_set_20QSGBasicGeometryNode20m_reserved_end_index": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_20QSGBasicGeometryNode8m_matrix": ["address", "address"],
-    "ritual_set_20QSGBasicGeometryNode8m_matrix": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QSGBasicGeometryNode11m_clip_list": ["address", "address"],
-    "ritual_set_20QSGBasicGeometryNode11m_clip_list": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QSGBasicGeometryNode": ["address"]
   }

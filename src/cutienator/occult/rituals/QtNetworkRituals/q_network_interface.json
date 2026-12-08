@@ -40,13 +40,13 @@
     ],
     "ritual_ZN17QNetworkInterface13allInterfacesEv": ["address"],
     "ritual_ZN17QNetworkInterface12allAddressesEv": ["address"],
+    "ritual_meta_type_QNetworkInterface": ["address"],
+    "ritual_method_list_QNetworkInterface": ["address"],
     "ritual_list_make_QNetworkInterface": ["address"],
     "ritual_list_add_QNetworkInterface": ["nothing", "address", "address"],
     "ritual_list_size_QNetworkInterface": ["long long", "address"],
     "ritual_list_at_QNetworkInterface": ["address", "address", "long long"],
     "ritual_list_drop_QNetworkInterface": ["nothing", "address"],
-    "ritual_meta_type_QNetworkInterface": ["address"],
-    "ritual_method_list_QNetworkInterface": ["address"],
     "ritual_list_meta_type_QNetworkInterface": ["address"],
     "ritual_list_meta_sequence_QNetworkInterface": ["address"]
   }

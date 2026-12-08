@@ -6,9 +6,7 @@
 #if QT_CONFIG(sqlmodel)
 #include <QtSql/qsqlquerymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtSql/qsqlrecord.h>
 #include <QtCore/qvariant.h>
 #include <QtSql/qsqlquery.h>
@@ -1298,20 +1296,6 @@ QString *ritual_ZN14QSqlQueryModel2trEPKcS1_i(
   return new QString(QSqlQueryModel::tr(s, c, n));
 }
 
-//  QSqlQueryModelPrivate *QSqlQueryModel::d_func()
-extern "C" Q_DECL_EXPORT
-QSqlQueryModelPrivate *ritual_ZN14QSqlQueryModel6d_funcEv(
-    QSqlQueryModel *self) {
-  return self->d_func();
-}
-
-//  const QSqlQueryModelPrivate *QSqlQueryModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSqlQueryModelPrivate *ritual_ZNK14QSqlQueryModel6d_funcEv(
-    const QSqlQueryModel *self) {
-  return self->d_func();
-}
-
 //  QSqlQueryModel::QSqlQueryModel(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QSqlQueryModel *ritual_ZN14QSqlQueryModelC1EP7QObject(QObject *parent) {
@@ -1588,15 +1572,6 @@ void ritual_ZN14QSqlQueryModel12setLastErrorERK9QSqlError(
   self->setLastError(*error);
 }
 
-//  QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QSqlQueryModel *ritual_ZN14QSqlQueryModelC1ER21QSqlQueryModelPrivateP7QObject(
-    QSqlQueryModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQSqlQueryModel(*dd, parent);
-}
-
 //  a Python function taken by a CuteQSqlQueryModel, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1714,6 +1689,13 @@ bool ritual_own_ZNK14QSqlQueryModel12canFetchMoreERK11QModelIndex(
   return self->QSqlQueryModel::canFetchMore(*parent);
 }
 
+//  QHash<int, QByteArray> QSqlQueryModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK14QSqlQueryModel9roleNamesEv(
+    const QSqlQueryModel *self) {
+  return new QHash<int, QByteArray>(self->QSqlQueryModel::roleNames());
+}
+
 //  void QSqlQueryModel::queryChange()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QSqlQueryModel11queryChangeEv(QSqlQueryModel *self) {
@@ -1728,23 +1710,6 @@ QModelIndex *ritual_own_ZNK14QSqlQueryModel12indexInQueryERK11QModelIndex(
   return new QModelIndex(
       static_cast<const OwnQSqlQueryModel *>(self)->OwnQSqlQueryModel::indexInQuery(
           *item));
-}
-
-#endif  // QT_CONFIG(sqlmodel)
-#endif  // QT_CONFIG(sqlmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(sqlmodel)
-#if QT_CONFIG(sqlmodel)
-
-//  QHash<int, QByteArray> QSqlQueryModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK14QSqlQueryModel9roleNamesEv(
-    const QSqlQueryModel *self) {
-  return new QHash<int, QByteArray>(self->QSqlQueryModel::roleNames());
 }
 
 #endif  // QT_CONFIG(sqlmodel)

@@ -11,6 +11,7 @@
 #include <QtCore/qtimezone.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1866,20 +1867,6 @@ QDateTimeEdit *ritual_ZN13QDateTimeEditC1ERK8QVariantN9QMetaType4TypeEP7QWidget(
   return new CuteQDateTimeEdit(*val, parserType, parent);
 }
 
-//  QDateTimeEditPrivate *QDateTimeEdit::d_func()
-extern "C" Q_DECL_EXPORT
-QDateTimeEditPrivate *ritual_ZN13QDateTimeEdit6d_funcEv(
-    QDateTimeEdit *self) {
-  return self->d_func();
-}
-
-//  const QDateTimeEditPrivate *QDateTimeEdit::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDateTimeEditPrivate *ritual_ZNK13QDateTimeEdit6d_funcEv(
-    const QDateTimeEdit *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQDateTimeEdit, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1960,6 +1947,26 @@ bool ritual_own_ZN13QDateTimeEdit18focusNextPrevChildEb(
       next);
 }
 
+//  QValidator::State QDateTimeEdit::validate(QString &input, int &pos) const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK13QDateTimeEdit8validateER7QStringRi(
+    const QDateTimeEdit *self,
+    QString *input,
+    int *pos) {
+  return static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::validate(
+      *input,
+      *pos);
+}
+
+//  void QDateTimeEdit::fixup(QString &input) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK13QDateTimeEdit5fixupER7QString(
+    const QDateTimeEdit *self,
+    QString *input) {
+  static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::fixup(
+      *input);
+}
+
 //  QDateTime QDateTimeEdit::dateTimeFromText(const QString &text) const
 extern "C" Q_DECL_EXPORT
 QDateTime *ritual_own_ZNK13QDateTimeEdit16dateTimeFromTextERK7QString(
@@ -2011,36 +2018,6 @@ void ritual_own_ZNK13QDateTimeEdit15initStyleOptionEP19QStyleOptionSpinBox(
     QStyleOptionSpinBox *option) {
   static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::initStyleOption(
       option);
-}
-
-#endif  // QT_CONFIG(datetimeedit)
-#endif  // QT_CONFIG(datetimeedit)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(datetimeedit)
-#if QT_CONFIG(datetimeedit)
-
-//  QValidator::State QDateTimeEdit::validate(QString &input, int &pos) const
-extern "C" Q_DECL_EXPORT
-QValidator::State ritual_own_ZNK13QDateTimeEdit8validateER7QStringRi(
-    const QDateTimeEdit *self,
-    QString *input,
-    int *pos) {
-  return static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::validate(
-      *input,
-      *pos);
-}
-
-//  void QDateTimeEdit::fixup(QString &input) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK13QDateTimeEdit5fixupER7QString(
-    const QDateTimeEdit *self,
-    QString *input) {
-  static_cast<const OwnQDateTimeEdit *>(self)->OwnQDateTimeEdit::fixup(
-      *input);
 }
 
 #endif  // QT_CONFIG(datetimeedit)

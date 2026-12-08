@@ -17,9 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 from . import QQmlSA
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
 
 class DocumentEdit(CuteMixin, metaclass=MetaCute):
   """
@@ -34,16 +31,13 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::DocumentEdit that has a ritual and that
-  Python can call so far, 6 names in all: 'd_func', '__eq__', '__ne__',
-  'filename', 'location', 'replacement'. It can be made from Python, in 2
-  ways; see '__init__'.
+  Python can call so far, 5 names in all: '__eq__', '__ne__', 'filename',
+  'location', 'replacement'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const DocumentEditPrivate *QQmlSA::DocumentEdit::d_func() const':
-    takes in Python what 'DocumentEditPrivate
-    *QQmlSA::DocumentEdit::d_func()' takes.
   - Qt's 'QQmlSA::DocumentEdit::DocumentEdit(DocumentEdit &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'DocumentEdit &QQmlSA::DocumentEdit::operator=(const DocumentEdit
@@ -52,6 +46,11 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::DocumentEdit::~DocumentEdit()': the destructor: Python
     removes its C++ QQmlSA::DocumentEdit by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  2 of the 13 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -316,23 +315,6 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.DocumentEditPrivate]:
-    """
-    Calls Qt's 'DocumentEditPrivate *QQmlSA::DocumentEdit::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-documentedit.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.DocumentEditPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  DocumentEditPrivate *QQmlSA::DocumentEdit::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA12DocumentEdit6d_funcEv')
-    return QQmlSA.DocumentEditPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QQmlSA::DocumentEdit>': the list of QQmlSA::DocumentEdit,

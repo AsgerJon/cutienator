@@ -19,7 +19,6 @@
     "ritual_ZN21QQmlImageProviderBaseD1Ev": ["nothing", "address"],
     "ritual_ZNK21QQmlImageProviderBase9imageTypeEv": ["int", "address"],
     "ritual_ZNK21QQmlImageProviderBase5flagsEv": ["int", "address"],
-    "ritual_ZN21QQmlImageProviderBaseC1Ev": ["address"],
     "ritual_take_QQmlImageProviderBase": [
       "bool", "address", "chars", "address"
     ],

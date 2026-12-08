@@ -306,12 +306,6 @@ QString *ritual_ZNK11QDomElement4textEv(const QDomElement *self) {
   return new QString(self->text());
 }
 
-//  QDomElement::QDomElement(QDomElementPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomElement *ritual_ZN11QDomElementC1EP18QDomElementPrivate(
-    QDomElementPrivate *a0) {
-  return new QDomElement(a0);
-}
 
 //  QDomElement::~QDomElement()
 extern "C" Q_DECL_EXPORT

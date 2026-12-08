@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslCertificateExtension::QSslCertificateExtension()
 extern "C" Q_DECL_EXPORT
@@ -89,6 +90,13 @@ bool ritual_ZNK24QSslCertificateExtension11isSupportedEv(
   return self->isSupported();
 }
 
+//  the QMetaType of QSslCertificateExtension, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslCertificateExtension() {
+  return new QMetaType(QMetaType::fromType<QSslCertificateExtension>());
+}
+
 //  QList<QSslCertificateExtension>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QSslCertificateExtension> *ritual_list_make_QSslCertificateExtension() {
@@ -125,19 +133,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSslCertificateExtension(
     QList<QSslCertificateExtension> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSslCertificateExtension, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSslCertificateExtension() {
-  return new QMetaType(QMetaType::fromType<QSslCertificateExtension>());
 }
 
 //  the QMetaType of QList<QSslCertificateExtension>, as QMetaType::fromType

@@ -91,10 +91,10 @@ public:
   //  QAbstractSeries::SeriesType QHorizontalStackedBarSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall0 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall0 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
     return QHorizontalStackedBarSeries::type();
   }
@@ -103,10 +103,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall1 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall1 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -116,10 +116,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall2 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall2 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -129,10 +129,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall3 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall3 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -142,10 +142,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall4 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall4 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall5 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall5 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall6 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall6 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQHorizontalStackedBarSeriesCall7 call = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHorizontalStackedBarSeriesCall7 cuteCall = reinterpret_cast<CuteQHorizontalStackedBarSeriesCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -294,21 +294,6 @@ extern "C" Q_DECL_EXPORT
 QAbstractSeries::SeriesType ritual_ZNK27QHorizontalStackedBarSeries4typeEv(
     const QHorizontalStackedBarSeries *self) {
   return self->type();
-}
-
-//  QHorizontalStackedBarSeriesPrivate *QHorizontalStackedBarSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QHorizontalStackedBarSeriesPrivate *ritual_ZN27QHorizontalStackedBarSeries6d_funcEv(
-    QHorizontalStackedBarSeries *self) {
-  return self->d_func();
-}
-
-//  const QHorizontalStackedBarSeriesPrivate
-//      *QHorizontalStackedBarSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHorizontalStackedBarSeriesPrivate *ritual_ZNK27QHorizontalStackedBarSeries6d_funcEv(
-    const QHorizontalStackedBarSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQHorizontalStackedBarSeries, for the

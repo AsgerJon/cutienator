@@ -38,19 +38,6 @@ QString *ritual_ZN11QStyleHints2trEPKcS1_i(
   return new QString(QStyleHints::tr(s, c, n));
 }
 
-//  QStyleHintsPrivate *QStyleHints::d_func()
-extern "C" Q_DECL_EXPORT
-QStyleHintsPrivate *ritual_ZN11QStyleHints6d_funcEv(QStyleHints *self) {
-  return self->d_func();
-}
-
-//  const QStyleHintsPrivate *QStyleHints::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStyleHintsPrivate *ritual_ZNK11QStyleHints6d_funcEv(
-    const QStyleHints *self) {
-  return self->d_func();
-}
-
 //  void QStyleHints::setMouseDoubleClickInterval(int
 //      mouseDoubleClickInterval)
 extern "C" Q_DECL_EXPORT
@@ -500,10 +487,4 @@ void ritual_ZN11QStyleHints31toolTipWakeUpDelayAsMSecChangedEi(
     QStyleHints *self,
     int toolTipWakeUpDelay) {
   self->toolTipWakeUpDelayAsMSecChanged(toolTipWakeUpDelay);
-}
-
-//  QStyleHints::QStyleHints()
-extern "C" Q_DECL_EXPORT
-QStyleHints *ritual_ZN11QStyleHintsC1Ev() {
-  return new QStyleHints();
 }

@@ -5,12 +5,12 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev": ["address"],
     "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10ReadBuffer": [
       "address", "address"

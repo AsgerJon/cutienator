@@ -15,8 +15,6 @@
     "ritual_ZN15QProgressDialog2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QProgressDialog6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QProgressDialog6d_funcEv": ["address", "address"],
     "ritual_ZN15QProgressDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
       "address", "address", "int"
     ],

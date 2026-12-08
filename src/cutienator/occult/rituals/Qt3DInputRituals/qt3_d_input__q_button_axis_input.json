@@ -55,10 +55,6 @@
     "ritual_ZN9Qt3DInput16QButtonAxisInput19decelerationChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN9Qt3DInput16QButtonAxisInput6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput16QButtonAxisInput6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DInput_QButtonAxisInput": [
       "bool", "address", "chars", "address"
     ],

@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandidleinhibitv1.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandIdleInhibitManagerV1 that Python can take functions over in. Every QWaylandIdleInhibitManagerV1
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QWaylandIdleInhibitManagerV1::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandIdleInhibitManagerV1Call0 call = reinterpret_cast<CuteQWaylandIdleInhibitManagerV1Call0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandIdleInhibitManagerV1Call0 cuteCall = reinterpret_cast<CuteQWaylandIdleInhibitManagerV1Call0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandIdleInhibitManagerV1::initialize();
   }
@@ -68,22 +69,6 @@ QString *ritual_ZN28QWaylandIdleInhibitManagerV12trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandIdleInhibitManagerV1::tr(s, c, n));
-}
-
-//  QWaylandIdleInhibitManagerV1Private
-//      *QWaylandIdleInhibitManagerV1::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandIdleInhibitManagerV1Private *ritual_ZN28QWaylandIdleInhibitManagerV16d_funcEv(
-    QWaylandIdleInhibitManagerV1 *self) {
-  return self->d_func();
-}
-
-//  const QWaylandIdleInhibitManagerV1Private
-//      *QWaylandIdleInhibitManagerV1::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandIdleInhibitManagerV1Private *ritual_ZNK28QWaylandIdleInhibitManagerV16d_funcEv(
-    const QWaylandIdleInhibitManagerV1 *self) {
-  return self->d_func();
 }
 
 //  QWaylandIdleInhibitManagerV1::QWaylandIdleInhibitManagerV1()
@@ -130,19 +115,6 @@ bool ritual_take_QWaylandIdleInhibitManagerV1(
   return static_cast<CuteQWaylandIdleInhibitManagerV1 *>(self)->take(key, call);
 }
 
-//  void QWaylandIdleInhibitManagerV1::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN28QWaylandIdleInhibitManagerV110initializeEv(
-    QWaylandIdleInhibitManagerV1 *self) {
-  self->QWaylandIdleInhibitManagerV1::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandIdleInhibitManagerV1, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT
@@ -155,4 +127,11 @@ QMetaType *ritual_meta_type_QWaylandIdleInhibitManagerV1() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandIdleInhibitManagerV1() {
   return &QWaylandIdleInhibitManagerV1::staticMetaObject;
+}
+
+//  void QWaylandIdleInhibitManagerV1::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN28QWaylandIdleInhibitManagerV110initializeEv(
+    QWaylandIdleInhibitManagerV1 *self) {
+  self->QWaylandIdleInhibitManagerV1::initialize();
 }

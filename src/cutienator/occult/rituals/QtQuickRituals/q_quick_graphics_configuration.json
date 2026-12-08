@@ -68,15 +68,8 @@
     "ritual_ZNK27QQuickGraphicsConfiguration21pipelineCacheLoadFileEv": [
       "text", "address"
     ],
-    "ritual_ZN27QQuickGraphicsConfiguration6detachEv": [
-      "nothing", "address"
-    ],
     "ritual_Zls6QDebugRK27QQuickGraphicsConfiguration": [
       "address", "address", "address"
-    ],
-    "ritual_get_27QQuickGraphicsConfiguration1d": ["address", "address"],
-    "ritual_set_27QQuickGraphicsConfiguration1d": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QQuickGraphicsConfiguration": ["address"]
   }

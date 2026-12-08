@@ -9,19 +9,7 @@
 #include <QtCore/qlist.h>
 #include <QtCore/QList>
 
-//  QSerialPortInfoPrivate *QSerialPortInfo::d_func()
-extern "C" Q_DECL_EXPORT
-QSerialPortInfoPrivate *ritual_ZN15QSerialPortInfo6d_funcEv(
-    QSerialPortInfo *self) {
-  return self->d_func();
-}
 
-//  const QSerialPortInfoPrivate *QSerialPortInfo::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSerialPortInfoPrivate *ritual_ZNK15QSerialPortInfo6d_funcEv(
-    const QSerialPortInfo *self) {
-  return self->d_func();
-}
 
 //  QSerialPortInfo::QSerialPortInfo()
 extern "C" Q_DECL_EXPORT
@@ -153,12 +141,6 @@ QList<QSerialPortInfo> *ritual_ZN15QSerialPortInfo14availablePortsEv() {
   return new QList<QSerialPortInfo>(QSerialPortInfo::availablePorts());
 }
 
-//  QSerialPortInfo::QSerialPortInfo(const QSerialPortInfoPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSerialPortInfo *ritual_ZN15QSerialPortInfoC1ERK22QSerialPortInfoPrivate(
-    const QSerialPortInfoPrivate *dd) {
-  return new QSerialPortInfo(*dd);
-}
 
 //  QList<QSerialPortInfo>::QList()
 extern "C" Q_DECL_EXPORT

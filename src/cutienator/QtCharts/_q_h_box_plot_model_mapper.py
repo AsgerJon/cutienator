@@ -426,7 +426,7 @@ class QHBoxPlotModelMapper(QBoxPlotModelMapper):
     #  QHBoxPlotModelMapper::QHBoxPlotModelMapper(QObject *parent)
     self._noteCreation(QHBoxPlotModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QHBoxPlotModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

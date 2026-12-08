@@ -441,12 +441,6 @@ bool ritual_ZN17QSGDynamicTexture13updateTextureEv(QSGDynamicTexture *self) {
   return self->updateTexture();
 }
 
-//  QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSGDynamicTexture *ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate(
-    QSGTexturePrivate *dd) {
-  return new CuteQSGDynamicTexture(*dd);
-}
 
 //  a Python function taken by a CuteQSGDynamicTexture, for the function
 //      named by the key

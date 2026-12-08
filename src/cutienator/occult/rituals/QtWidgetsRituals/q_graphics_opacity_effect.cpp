@@ -122,10 +122,10 @@ public:
   //  void QGraphicsOpacityEffect::draw(QPainter *painter)
   void draw(QPainter *painter) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall0 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall0>(taken[0]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall0 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall0>(taken[0]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsOpacityEffect::draw(painter);
   }
@@ -136,10 +136,10 @@ public:
   //      const
   QRectF boundingRectFor(const QRectF &sourceRect) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall1 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall1>(taken[1]);
-      const QRectF * given = call(this, &sourceRect, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall1 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall1>(taken[1]);
+      const QRectF * cuteGiven = cuteCall(this, &sourceRect, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsEffect::boundingRectFor(sourceRect);
   }
@@ -149,10 +149,10 @@ public:
   //  void QGraphicsEffect::sourceChanged(ChangeFlags flags)
   void sourceChanged(QGraphicsEffect::ChangeFlags flags) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall2 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall2>(taken[2]);
-      call(this, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall2 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsEffect::sourceChanged(flags);
   }
@@ -162,10 +162,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall3 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall3 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -175,10 +175,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall4 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall4 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -188,10 +188,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall5 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall5 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -201,10 +201,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall6 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall6 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -214,10 +214,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall7 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall7 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -227,10 +227,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall8 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall8 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -240,10 +240,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGraphicsOpacityEffectCall9 call = reinterpret_cast<CuteQGraphicsOpacityEffectCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsOpacityEffectCall9 cuteCall = reinterpret_cast<CuteQGraphicsOpacityEffectCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -398,21 +398,6 @@ void ritual_ZN22QGraphicsOpacityEffect4drawEP8QPainter(
     QGraphicsOpacityEffect *self,
     QPainter *painter) {
   self->draw(painter);
-}
-
-//  QGraphicsOpacityEffectPrivate *QGraphicsOpacityEffect::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsOpacityEffectPrivate *ritual_ZN22QGraphicsOpacityEffect6d_funcEv(
-    QGraphicsOpacityEffect *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsOpacityEffectPrivate *QGraphicsOpacityEffect::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QGraphicsOpacityEffectPrivate *ritual_ZNK22QGraphicsOpacityEffect6d_funcEv(
-    const QGraphicsOpacityEffect *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsOpacityEffect, for the function

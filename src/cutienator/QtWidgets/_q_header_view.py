@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QByteArray, QEvent, QItemSelection
   from ..QtCore import QMetaObject, QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QMouseEvent, QPaintEvent, QPainter, QRegion
-  from . import QHeaderViewPrivate, QStyleOptionFrame, QStyleOptionHeader
+  from . import QStyleOptionFrame, QStyleOptionHeader
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +31,6 @@ else:
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QByteArray = WAIT['QByteArray']
   QEvent = WAIT['QEvent']
-  QHeaderViewPrivate = WAIT['QHeaderViewPrivate']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
   QMouseEvent = WAIT['QMouseEvent']
@@ -59,7 +58,7 @@ class QHeaderView(QAbstractItemView):
   -----------
 
   Every function of Qt's QHeaderView that has a ritual and that Python can
-  call so far, 111 names in all: 'metaObject', 'tr', 'setModel',
+  call so far, 110 names in all: 'metaObject', 'tr', 'setModel',
   'orientation', 'offset', 'length', 'sizeHint', 'setVisible',
   'sectionSizeHint', 'visualIndexAt', 'logicalIndexAt', 'sectionSize',
   'sectionPosition', 'sectionViewportPosition', 'moveSection',
@@ -92,8 +91,7 @@ class QHeaderView(QAbstractItemView):
   'updateGeometries', 'scrollContentsBy', 'dataChanged', 'rowsInserted',
   'visualRect', 'scrollTo', 'indexAt', 'isIndexHidden', 'moveCursor',
   'setSelection', 'visualRegionForSelection', 'initStyleOptionForIndex',
-  'initStyleOption', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'initStyleOption'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,13 +102,11 @@ class QHeaderView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHeaderView::~QHeaderView()': the destructor: Python never removes
     a C++ QHeaderView.
-  - Qt's 'const QHeaderViewPrivate *QHeaderView::d_func() const': takes in
-    Python what 'QHeaderViewPrivate *QHeaderView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 127 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 127 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1496,45 +1492,6 @@ class QHeaderView(QAbstractItemView):
         orientation.value, self._addressOf(parent),
     ))
 
-  @overload(QHeaderViewPrivate, Qt.Orientation)
-  @overload(QHeaderViewPrivate, Qt.Orientation, QWidget)
-  @overload(QHeaderViewPrivate, Qt.Orientation, NoneType)
-  def __init__(
-      self,
-      dd: QHeaderViewPrivate,
-      orientation: Qt.Orientation,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
-    orientation, QWidget *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qheaderview.html#QHeaderView
-
-    Parameters
-    ----------
-
-    dd : QHeaderViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    orientation : Qt.Orientation
-      Passed on as its number.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
-    #      orientation, QWidget *parent)
-    self._noteCreation(QHeaderView, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7'
-        'QWidget',
-        self._addressOf(dd), orientation.value, self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2602,21 +2559,3 @@ class QHeaderView(QAbstractItemView):
           'ritual_own_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFram'
           'e')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QHeaderViewPrivate]:
-    """
-    Calls Qt's 'QHeaderViewPrivate *QHeaderView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qheaderview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHeaderViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHeaderViewPrivate *QHeaderView::d_func()
-    address = self.uglySide.call('ritual_ZN11QHeaderView6d_funcEv')
-    from . import QHeaderViewPrivate
-    return QHeaderViewPrivate._cuteAt(address)

@@ -40,6 +40,8 @@
     "ritual_ZN21QOpcUaUserTokenPolicy17setSecurityPolicyERK7QString": [
       "nothing", "address", "text"
     ],
+    "ritual_meta_type_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_method_list_QOpcUaUserTokenPolicy": ["address"],
     "ritual_list_make_QOpcUaUserTokenPolicy": ["address"],
     "ritual_list_add_QOpcUaUserTokenPolicy": [
       "nothing", "address", "address"
@@ -49,6 +51,8 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaUserTokenPolicy": ["nothing", "address"],
+    "ritual_list_meta_type_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_list_meta_sequence_QOpcUaUserTokenPolicy": ["address"],
     "ritual_list_make_QOpcUaUserTokenPolicy__TokenType": ["address"],
     "ritual_list_add_QOpcUaUserTokenPolicy__TokenType": [
       "nothing", "address", "int"
@@ -62,10 +66,6 @@
     "ritual_list_drop_QOpcUaUserTokenPolicy__TokenType": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QOpcUaUserTokenPolicy": ["address"],
-    "ritual_method_list_QOpcUaUserTokenPolicy": ["address"],
-    "ritual_list_meta_type_QOpcUaUserTokenPolicy": ["address"],
-    "ritual_list_meta_sequence_QOpcUaUserTokenPolicy": ["address"],
     "ritual_list_meta_type_QOpcUaUserTokenPolicy__TokenType": ["address"],
     "ritual_list_meta_sequence_QOpcUaUserTokenPolicy__TokenType": ["address"]
   }

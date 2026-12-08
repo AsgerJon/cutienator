@@ -5,8 +5,8 @@
   ],
   "sigils": {
     "ritual_ZN2Qt15Disambiguated_tC1Ev": ["address"],
-    "ritual_ZN2Qt15Disambiguated_tD1Ev": ["nothing", "address"],
     "ritual_ZN2Qt15Disambiguated_tC1ERKS0_": ["address", "address"],
+    "ritual_ZN2Qt15Disambiguated_tD1Ev": ["nothing", "address"],
     "ritual_meta_type_Qt_Disambiguated_t": ["address"]
   }
 }

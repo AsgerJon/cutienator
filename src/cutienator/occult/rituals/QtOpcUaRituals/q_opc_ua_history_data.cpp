@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtOpcUa/qopcuadatavalue.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaHistoryData::QOpcUaHistoryData()
 extern "C" Q_DECL_EXPORT
@@ -99,6 +100,12 @@ QOpcUaHistoryData *ritual_ZN17QOpcUaHistoryDataaSERKS_(
   return &(self->operator=(*other));
 }
 
+//  the QMetaType of QOpcUaHistoryData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaHistoryData() {
+  return new QMetaType(QMetaType::fromType<QOpcUaHistoryData>());
+}
+
 //  QList<QOpcUaHistoryData>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaHistoryData> *ritual_list_make_QOpcUaHistoryData() {
@@ -132,18 +139,6 @@ QOpcUaHistoryData *ritual_list_at_QOpcUaHistoryData(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaHistoryData(QList<QOpcUaHistoryData> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaHistoryData, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaHistoryData() {
-  return new QMetaType(QMetaType::fromType<QOpcUaHistoryData>());
 }
 
 //  the QMetaType of QList<QOpcUaHistoryData>, as QMetaType::fromType gives

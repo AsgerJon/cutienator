@@ -374,20 +374,7 @@ void ritual_ZN10Qt3DRender20QPaintedTextureImage5paintEP8QPainter(
   self->paint(painter);
 }
 
-//  QPaintedTextureImagePrivate *Qt3DRender::QPaintedTextureImage::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QPaintedTextureImagePrivate *ritual_ZN10Qt3DRender20QPaintedTextureImage6d_funcEv(
-    Qt3DRender::QPaintedTextureImage *self) {
-  return self->d_func();
-}
 
-//  const QPaintedTextureImagePrivate
-//      *Qt3DRender::QPaintedTextureImage::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QPaintedTextureImagePrivate *ritual_ZNK10Qt3DRender20QPaintedTextureImage6d_funcEv(
-    const Qt3DRender::QPaintedTextureImage *self) {
-  return self->d_func();
-}
 
 //  QTextureImageDataGeneratorPtr
 //      Qt3DRender::QPaintedTextureImage::dataGenerator() const

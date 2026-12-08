@@ -4,14 +4,9 @@
 #if QT_CONFIG(mimetype)
 #if QT_CONFIG(mimetype)
 #include <QtCore/qmimetype.h>
-#if QT_CONFIG(mimetype)
-#include <QtCore/QtCore>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/private/qmimetype_p.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-#endif
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QMimeType::QMimeType()
 extern "C" Q_DECL_EXPORT
@@ -43,13 +38,6 @@ QMimeType *ritual_ZN9QMimeTypeaSEOS_(QMimeType *self, QMimeType *other) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QMimeType4swapERS_(QMimeType *self, QMimeType *other) {
   self->swap(*other);
-}
-
-//  QMimeType::QMimeType(const QMimeTypePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QMimeType *ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate(
-    const QMimeTypePrivate *dd) {
-  return new QMimeType(*dd);
 }
 
 //  QMimeType::~QMimeType()
@@ -157,6 +145,18 @@ bool ritual_ZneRK9QMimeTypeS1_(const QMimeType *lhs, const QMimeType *rhs) {
   return operator!=(*lhs, *rhs);
 }
 
+//  the QMetaType of QMimeType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMimeType() {
+  return new QMetaType(QMetaType::fromType<QMimeType>());
+}
+
+//  the meta-object moc wrote for QMimeType, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMimeType() {
+  return &QMimeType::staticMetaObject;
+}
+
 //  QList<QMimeType>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QMimeType> *ritual_list_make_QMimeType() {
@@ -189,30 +189,6 @@ QMimeType *ritual_list_at_QMimeType(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMimeType(QList<QMimeType> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(mimetype)
-#endif  // QT_CONFIG(mimetype)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(mimetype)
-#if QT_CONFIG(mimetype)
-
-//  the QMetaType of QMimeType, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QMimeType() {
-  return new QMetaType(QMetaType::fromType<QMimeType>());
-}
-
-//  the meta-object moc wrote for QMimeType, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QMimeType() {
-  return &QMimeType::staticMetaObject;
 }
 
 //  the QMetaType of QList<QMimeType>, as QMetaType::fromType gives it

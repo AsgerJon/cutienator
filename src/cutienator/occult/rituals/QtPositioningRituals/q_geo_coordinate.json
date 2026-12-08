@@ -44,26 +44,11 @@
     "ritual_ZNK14QGeoCoordinate8toStringENS_16CoordinateFormatE": [
       "text", "address", "int"
     ],
-    "ritual_ZN14QGeoCoordinate6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN14QGeoCoordinateC1ER21QGeoCoordinatePrivate": [
-      "address", "address"
-    ],
     "ritual_Zls6QDebugRK14QGeoCoordinate": ["address", "address", "address"],
-    "ritual_ZN14QGeoCoordinate14debugStreamingE6QDebugRKS_": [
-      "address", "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK14QGeoCoordinate": [
       "address", "address", "address"
     ],
     "ritual_ZrsR11QDataStreamR14QGeoCoordinate": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN14QGeoCoordinate13dataStreamOutER11QDataStreamRKS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN14QGeoCoordinate12dataStreamInER11QDataStreamRS_": [
       "address", "address", "address"
     ],
     "ritual_list_make_QGeoCoordinate": ["address"],

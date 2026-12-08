@@ -90,10 +90,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall0 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -103,10 +103,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall1 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -116,10 +116,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall2 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall2 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -129,10 +129,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall3 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall3 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -142,10 +142,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall4 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall4 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall5 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall5 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandQuickSurfaceCall6 call = reinterpret_cast<CuteQWaylandQuickSurfaceCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickSurfaceCall6 cuteCall = reinterpret_cast<CuteQWaylandQuickSurfaceCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -259,20 +259,6 @@ QString *ritual_ZN20QWaylandQuickSurface2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandQuickSurface::tr(s, c, n));
-}
-
-//  QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandQuickSurfacePrivate *ritual_ZN20QWaylandQuickSurface6d_funcEv(
-    QWaylandQuickSurface *self) {
-  return self->d_func();
-}
-
-//  const QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandQuickSurfacePrivate *ritual_ZNK20QWaylandQuickSurface6d_funcEv(
-    const QWaylandQuickSurface *self) {
-  return self->d_func();
 }
 
 //  QQmlListProperty<QObject> QWaylandQuickSurface::data()
@@ -390,33 +376,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QWaylandQuickSurface__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(wayland_compositor_quick)
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(wayland_compositor_quick)
-#if QT_CONFIG(wayland_compositor_quick)
-#include <QtCore/qobject.h>
-#include <QtCore/qlist.h>
-
-//  reads the data member QList<QObject *> QWaylandQuickSurface::m_children
-extern "C" Q_DECL_EXPORT
-QList<QObject *> *ritual_get_20QWaylandQuickSurface10m_children(
-    QWaylandQuickSurface *self) {
-  return &self->m_children;
-}
-
-//  writes the data member QList<QObject *> QWaylandQuickSurface::m_children
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QWaylandQuickSurface10m_children(
-    QWaylandQuickSurface *self,
-    const QList<QObject *> *value) {
-  self->m_children = *value;
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)

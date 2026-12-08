@@ -35,7 +35,6 @@
     ],
     "ritual_ZNK9QMetaEnum19enclosingMetaObjectEv": ["address", "address"],
     "ritual_ZNK9QMetaEnum7isValidEv": ["bool", "address"],
-    "ritual_ZN9QMetaEnumC1EPK11QMetaObjecti": ["address", "address", "int"],
     "ritual_ZN9QMetaEnumD1Ev": ["nothing", "address"],
     "ritual_drop_QMetaEnum__std_optional_quint64": ["nothing", "address"],
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt11OrientationEEES_v": ["address"],
@@ -44,10 +43,6 @@
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt15CaseSensitivityEEES_v": ["address"],
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt14ConnectionTypeEEES_v": ["address"],
     "ritual_ZN9QMetaEnumC1ERKS_": ["address", "address"],
-    "ritual_get_9QMetaEnum4mobj": ["address", "address"],
-    "ritual_set_9QMetaEnum4mobj": ["nothing", "address", "address"],
-    "ritual_get_9QMetaEnum4data": ["address", "address"],
-    "ritual_set_9QMetaEnum4data": ["nothing", "address", "address"],
     "ritual_meta_type_QMetaEnum": ["address"]
   }
 }

@@ -54,12 +54,6 @@
     "ritual_ZN13Qt3DAnimation15QAnimationGroup15durationChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN13Qt3DAnimation15QAnimationGroup6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation15QAnimationGroup6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QAnimationGroup__QList_Qt3DAnimation_QAbstractAnimation": [
       "nothing", "address"
     ],

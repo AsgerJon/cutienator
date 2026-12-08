@@ -30,15 +30,6 @@
     "ritual_ZN10Qt3DRender15QCameraSelector13cameraChangedEPN8Qt3DCore7QEntityE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender15QCameraSelectorC1ERNS_22QCameraSelectorPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender15QCameraSelector6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QCameraSelector6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QCameraSelector": [
       "bool", "address", "chars", "address"
     ],

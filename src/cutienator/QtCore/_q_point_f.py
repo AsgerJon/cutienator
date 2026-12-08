@@ -121,7 +121,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  qreal QPointF::dotProduct(const QPointF &p1, const QPointF &p2)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QPointF10dotProductERKS_S1_',
-        CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'),
+        CuteMixin._valueOf(p1), CuteMixin._valueOf(p2),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,35 +148,12 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPointF, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  xp = Field()
-  yp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @xp.GET
-  def _getXp(self) -> float:
-    """
-    Reads Qt's data member 'qreal QPointF::xp'.
-    """
-    #  reads the data member qreal QPointF::xp
-    return self._callAs('QPointF', 'ritual_get_7QPointF2xp')
-
-  @yp.GET
-  def _getYp(self) -> float:
-    """
-    Reads Qt's data member 'qreal QPointF::yp'.
-    """
-    #  reads the data member qreal QPointF::yp
-    return self._callAs('QPointF', 'ritual_get_7QPointF2yp')
 
   def manhattanLength(self) -> float:
     """
@@ -185,7 +162,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpointf.html#manhattanLength
     """
     #  qreal QPointF::manhattanLength() const
-    return self._callAs('QPointF', 'ritual_ZNK7QPointF15manhattanLengthEv')
+    return self.uglySide.call('ritual_ZNK7QPointF15manhattanLengthEv')
 
   def isNull(self) -> bool:
     """
@@ -194,7 +171,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpointf.html#isNull
     """
     #  bool QPointF::isNull() const
-    return self._callAs('QPointF', 'ritual_ZNK7QPointF6isNullEv')
+    return self.uglySide.call('ritual_ZNK7QPointF6isNullEv')
 
   def x(self) -> float:
     """
@@ -203,7 +180,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpointf.html#x
     """
     #  qreal QPointF::x() const
-    return self._callAs('QPointF', 'ritual_ZNK7QPointF1xEv')
+    return self.uglySide.call('ritual_ZNK7QPointF1xEv')
 
   def y(self) -> float:
     """
@@ -212,7 +189,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qpointf.html#y
     """
     #  qreal QPointF::y() const
-    return self._callAs('QPointF', 'ritual_ZNK7QPointF1yEv')
+    return self.uglySide.call('ritual_ZNK7QPointF1yEv')
 
   def transposed(self) -> QPointF:
     """
@@ -227,7 +204,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
     #  QPointF QPointF::transposed() const
-    address = self._callAs('QPointF', 'ritual_ZNK7QPointF10transposedEv')
+    address = self.uglySide.call('ritual_ZNK7QPointF10transposedEv')
     return QPointF._cuteOwning(address)
 
   def toPoint(self) -> QPoint:
@@ -243,35 +220,13 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       A new cute QPoint around the copy Qt gave back. Python owns it.
     """
     #  QPoint QPointF::toPoint() const
-    address = self._callAs('QPointF', 'ritual_ZNK7QPointF7toPointEv')
+    address = self.uglySide.call('ritual_ZNK7QPointF7toPointEv')
     from . import QPoint
     return QPoint._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @xp.SET
-  def _setXp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QPointF::xp'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('xp', value, int, float)
-    #  writes the data member qreal QPointF::xp
-    self._callAs('QPointF', 'ritual_set_7QPointF2xp', value)
-
-  @yp.SET
-  def _setYp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QPointF::yp'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('yp', value, int, float)
-    #  writes the data member qreal QPointF::yp
-    self._callAs('QPointF', 'ritual_set_7QPointF2yp', value)
 
   @overload(float)
   def setX(self, x: float) -> None:
@@ -287,7 +242,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPointF::setX(qreal x)
-    self._callAs('QPointF', 'ritual_ZN7QPointF4setXEd', x)
+    self.uglySide.call('ritual_ZN7QPointF4setXEd', x)
 
   @overload(float)
   def setY(self, y: float) -> None:
@@ -303,7 +258,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPointF::setY(qreal y)
-    self._callAs('QPointF', 'ritual_ZN7QPointF4setYEd', y)
+    self.uglySide.call('ritual_ZN7QPointF4setYEd', y)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,9 +294,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPointF &QPointF::operator+=(const QPointF &p)
-    self._callAs(
-        'QPointF', 'ritual_ZN7QPointFpLERKS_', self._valueOf(p, 'QPointF'),
-    )
+    self.uglySide.call('ritual_ZN7QPointFpLERKS_', self._valueOf(p))
     return self
 
   @overload.fallback
@@ -368,9 +321,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QPointF &QPointF::operator-=(const QPointF &p)
-    self._callAs(
-        'QPointF', 'ritual_ZN7QPointFmIERKS_', self._valueOf(p, 'QPointF'),
-    )
+    self.uglySide.call('ritual_ZN7QPointFmIERKS_', self._valueOf(p))
     return self
 
   @overload.fallback
@@ -396,7 +347,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QPointF &QPointF::operator*=(qreal c)
-    self._callAs('QPointF', 'ritual_ZN7QPointFmLEd', c)
+    self.uglySide.call('ritual_ZN7QPointFmLEd', c)
     return self
 
   @overload.fallback
@@ -422,7 +373,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QPointF &QPointF::operator/=(qreal c)
-    self._callAs('QPointF', 'ritual_ZN7QPointFdVEd', c)
+    self.uglySide.call('ritual_ZN7QPointFdVEd', c)
     return self
 
   @overload.fallback
@@ -451,8 +402,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPointF &lhs, const QPointF &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK7QPointFS1_',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(rhs,
-        'QPointF'),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
   @overload(QPoint)
@@ -472,7 +422,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPointF &lhs, const QPoint &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK7QPointFRK6QPoint',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(rhs),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
   @overload.fallback
@@ -501,8 +451,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPointF &lhs, const QPointF &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK7QPointFS1_',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(rhs,
-        'QPointF'),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
   @overload(QPoint)
@@ -522,7 +471,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPointF &lhs, const QPoint &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK7QPointFRK6QPoint',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(rhs),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
     )
 
   @overload.fallback
@@ -557,8 +506,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  QPointF operator+(const QPointF &p1, const QPointF &p2)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZplRK7QPointFS1_',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(p2,
-        'QPointF'),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
     )
     return QPointF._cuteOwning(address)
 
@@ -594,8 +542,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  QPointF operator-(const QPointF &p1, const QPointF &p2)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZmiRK7QPointFS1_',
-        CuteMixin._valueOf(self, 'QPointF'), CuteMixin._valueOf(p2,
-        'QPointF'),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
     )
     return QPointF._cuteOwning(address)
 
@@ -629,8 +576,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF operator*(const QPointF &p, qreal c)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmlRK7QPointFd',
-        CuteMixin._valueOf(self, 'QPointF'), c,
+        'QtCore', 'ritual_ZmlRK7QPointFd', CuteMixin._valueOf(self), c,
     )
     return QPointF._cuteOwning(address)
 
@@ -664,8 +610,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF operator*(qreal c, const QPointF &p)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmldRK7QPointF',
-        c, CuteMixin._valueOf(self, 'QPointF'),
+        'QtCore', 'ritual_ZmldRK7QPointF', c, CuteMixin._valueOf(self),
     )
     return QPointF._cuteOwning(address)
 
@@ -692,8 +637,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF operator+(const QPointF &p)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZpsRK7QPointF',
-        CuteMixin._valueOf(self, 'QPointF'),
+        'QtCore', 'ritual_ZpsRK7QPointF', CuteMixin._valueOf(self),
     )
     return QPointF._cuteOwning(address)
 
@@ -711,8 +655,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF operator-(const QPointF &p)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZngRK7QPointF',
-        CuteMixin._valueOf(self, 'QPointF'),
+        'QtCore', 'ritual_ZngRK7QPointF', CuteMixin._valueOf(self),
     )
     return QPointF._cuteOwning(address)
 
@@ -737,8 +680,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF operator/(const QPointF &p, qreal divisor)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZdvRK7QPointFd',
-        CuteMixin._valueOf(self, 'QPointF'), divisor,
+        'QtCore', 'ritual_ZdvRK7QPointFd', CuteMixin._valueOf(self), divisor,
     )
     return QPointF._cuteOwning(address)
 
@@ -946,17 +888,4 @@ QList.createSpecialization(
     size='ritual_list_size_QPointF',
     at='ritual_list_at_QPointF',
     drop='ritual_list_drop_QPointF',
-)
-
-
-#  Qt's 'QList<QList<QPointF>>': the list of QList<QPointF>, which
-#  'QList[QList[QPointF]]' gives. It is made here, so that there is one as
-#  soon as there can be a QList<QPointF>.
-QList.createSpecialization(
-    QList[QPointF], 'list',
-    make='ritual_list_make_QList_QPointF',
-    add='ritual_list_add_QList_QPointF',
-    size='ritual_list_size_QList_QPointF',
-    at='ritual_list_at_QList_QPointF',
-    drop='ritual_list_drop_QList_QPointF',
 )

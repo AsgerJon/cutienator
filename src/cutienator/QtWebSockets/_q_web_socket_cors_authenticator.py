@@ -16,11 +16,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QWebSocketCorsAuthenticatorPrivate
-
 
 class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   """
@@ -36,17 +31,13 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebSocketCorsAuthenticator that has a ritual and
-  that Python can call so far, 5 names in all: 'd_func', 'swap', 'origin',
+  that Python can call so far, 4 names in all: 'swap', 'origin',
   'setAllowed', 'allowed'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QWebSocketCorsAuthenticatorPrivate
-    *QWebSocketCorsAuthenticator::d_func() const': takes in Python what
-    'QWebSocketCorsAuthenticatorPrivate
-    *QWebSocketCorsAuthenticator::d_func()' takes.
   - Qt's 'QWebSocketCorsAuthenticator::~QWebSocketCorsAuthenticator()': the
     destructor: Python removes its C++ QWebSocketCorsAuthenticator by it, and
     has no other use for it.
@@ -59,6 +50,11 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebSocketCorsAuthenticator
     &QWebSocketCorsAuthenticator::operator=(const QWebSocketCorsAuthenticator
     &other)': assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  2 of the 12 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -247,29 +243,6 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWebSocketCorsAuthenticatorPrivate]:
-    """
-    Calls Qt's 'QWebSocketCorsAuthenticatorPrivate
-    *QWebSocketCorsAuthenticator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebsocketcorsauthenticator.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebSocketCorsAuthenticatorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebSocketCorsAuthenticatorPrivate
-    #      *QWebSocketCorsAuthenticator::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QWebSocketCorsAuthenticator6d_funcEv',
-    )
-    from . import QWebSocketCorsAuthenticatorPrivate
-    return QWebSocketCorsAuthenticatorPrivate._cuteAt(address)
 
   @overload(THIS)
   def swap(self, other: QWebSocketCorsAuthenticator) -> None:

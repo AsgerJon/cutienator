@@ -17,10 +17,6 @@
     "ritual_ZN26QOpcUaGenericStructHandler2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN26QOpcUaGenericStructHandler6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QOpcUaGenericStructHandler6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN26QOpcUaGenericStructHandlerC1EP12QOpcUaClientP7QObject": [
       "address", "address", "address"
     ],

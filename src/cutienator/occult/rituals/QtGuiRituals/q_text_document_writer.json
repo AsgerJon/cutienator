@@ -31,9 +31,9 @@
     "ritual_ZN19QTextDocumentWriter5writeERK21QTextDocumentFragment": [
       "bool", "address", "address"
     ],
-    "ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv": ["address"],
-    "ritual_get_19QTextDocumentWriter1d": ["address", "address"],
-    "ritual_set_19QTextDocumentWriter1d": ["nothing", "address", "address"],
+    "ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv": [
+      "address"
+    ],
     "ritual_meta_type_QTextDocumentWriter": ["address"]
   }
 }

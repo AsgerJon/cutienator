@@ -48,28 +48,23 @@ class QGraphicsSceneDragDropEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneDragDropEvent that has a ritual and
-  that Python can call so far, 22 names in all: 'pos', 'setPos', 'scenePos',
+  that Python can call so far, 21 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'buttons', 'setButtons',
   'modifiers', 'setModifiers', 'possibleActions', 'setPossibleActions',
   'proposedAction', 'setProposedAction', 'acceptProposedAction',
   'dropAction', 'setDropAction', 'source', 'setSource', 'mimeData',
-  'setMimeData', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setMimeData'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSceneDragDropEvent::~QGraphicsSceneDragDropEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneDragDropEvent.
-  - Qt's 'const QGraphicsSceneDragDropEventPrivate
-    *QGraphicsSceneDragDropEvent::d_func() const': takes in Python what
-    'QGraphicsSceneDragDropEventPrivate
-    *QGraphicsSceneDragDropEvent::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 forbidden.
+  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -338,7 +333,7 @@ class QGraphicsSceneDragDropEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneDragDropEvent::setPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN27QGraphicsSceneDragDropEvent6setPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -360,7 +355,7 @@ class QGraphicsSceneDragDropEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneDragDropEvent::setScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN27QGraphicsSceneDragDropEvent11setScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -613,25 +608,4 @@ class QGraphicsSceneDragDropEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneDragDropEvent::acceptProposedAction()
     self.uglySide.call(
         'ritual_ZN27QGraphicsSceneDragDropEvent20acceptProposedActionEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneDragDropEventPrivate
-    *QGraphicsSceneDragDropEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsscenedragdropevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneDragDropEventPrivate *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneDragDropEventPrivate
-    #      *QGraphicsSceneDragDropEvent::d_func()
-    return self.uglySide.call(
-        'ritual_ZN27QGraphicsSceneDragDropEvent6d_funcEv',
     )

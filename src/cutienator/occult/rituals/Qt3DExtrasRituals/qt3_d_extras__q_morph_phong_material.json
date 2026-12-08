@@ -66,12 +66,6 @@
     "ritual_ZN10Qt3DExtras19QMorphPhongMaterial19interpolatorChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras19QMorphPhongMaterial6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras19QMorphPhongMaterial6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QMorphPhongMaterial": [
       "bool", "address", "chars", "address"
     ],

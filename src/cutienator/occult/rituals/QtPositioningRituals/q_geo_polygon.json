@@ -63,8 +63,6 @@
       "nothing", "address", "long long"
     ],
     "ritual_ZNK11QGeoPolygon8toStringEv": ["text", "address"],
-    "ritual_ZN11QGeoPolygon6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QGeoPolygon6d_funcEv": ["address", "address"],
     "ritual_ZlsR11QDataStreamRK11QGeoPolygon": [
       "address", "address", "address"
     ],

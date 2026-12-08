@@ -82,7 +82,6 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZNK14QMediaRecorder14captureSessionEv": ["address", "address"],
-    "ritual_ZNK14QMediaRecorder15platformRecoderEv": ["address", "address"],
     "ritual_ZN14QMediaRecorder6recordEv": ["nothing", "address"],
     "ritual_ZN14QMediaRecorder5pauseEv": ["nothing", "address"],
     "ritual_ZN14QMediaRecorder4stopEv": ["nothing", "address"],
@@ -129,14 +128,7 @@
       "nothing", "address"
     ],
     "ritual_ZN14QMediaRecorder15autoStopChangedEv": ["nothing", "address"],
-    "ritual_ZN14QMediaRecorder17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN14QMediaRecorder6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QMediaRecorder6d_funcEv": ["address", "address"],
     "ritual_take_QMediaRecorder": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QMediaRecorder": ["address"],
-    "ritual_get_14QMediaRecorder5d_ptr": ["address", "address"],
-    "ritual_set_14QMediaRecorder5d_ptr": ["nothing", "address", "address"]
+    "ritual_method_list_QMediaRecorder": ["address"]
   }
 }

@@ -91,8 +91,6 @@
     "ritual_Zls6QDebugRK19QGrpcChannelOptions": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QGrpcChannelOptions6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QGrpcChannelOptions6d_funcEv": ["address", "address"],
     "ritual_drop_QGrpcChannelOptions__std_optional_std_chrono_milliseconds": [
       "nothing", "address"
     ],

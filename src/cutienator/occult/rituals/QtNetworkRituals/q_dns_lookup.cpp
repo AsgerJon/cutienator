@@ -94,10 +94,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDnsLookupCall0 call = reinterpret_cast<CuteQDnsLookupCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall0 cuteCall = reinterpret_cast<CuteQDnsLookupCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -107,10 +107,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDnsLookupCall1 call = reinterpret_cast<CuteQDnsLookupCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall1 cuteCall = reinterpret_cast<CuteQDnsLookupCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -120,10 +120,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDnsLookupCall2 call = reinterpret_cast<CuteQDnsLookupCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall2 cuteCall = reinterpret_cast<CuteQDnsLookupCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -133,10 +133,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDnsLookupCall3 call = reinterpret_cast<CuteQDnsLookupCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall3 cuteCall = reinterpret_cast<CuteQDnsLookupCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -146,10 +146,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDnsLookupCall4 call = reinterpret_cast<CuteQDnsLookupCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall4 cuteCall = reinterpret_cast<CuteQDnsLookupCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -159,10 +159,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDnsLookupCall5 call = reinterpret_cast<CuteQDnsLookupCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall5 cuteCall = reinterpret_cast<CuteQDnsLookupCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -172,10 +172,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDnsLookupCall6 call = reinterpret_cast<CuteQDnsLookupCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDnsLookupCall6 cuteCall = reinterpret_cast<CuteQDnsLookupCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -624,19 +624,6 @@ void ritual_ZN10QDnsLookup25nameserverProtocolChangedENS_8ProtocolE(
     QDnsLookup *self,
     QDnsLookup::Protocol protocol) {
   self->nameserverProtocolChanged(protocol);
-}
-
-//  QDnsLookupPrivate *QDnsLookup::d_func()
-extern "C" Q_DECL_EXPORT
-QDnsLookupPrivate *ritual_ZN10QDnsLookup6d_funcEv(QDnsLookup *self) {
-  return self->d_func();
-}
-
-//  const QDnsLookupPrivate *QDnsLookup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDnsLookupPrivate *ritual_ZNK10QDnsLookup6d_funcEv(
-    const QDnsLookup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQDnsLookup, for the function named by

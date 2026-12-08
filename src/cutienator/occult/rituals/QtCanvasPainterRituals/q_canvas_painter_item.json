@@ -22,9 +22,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN18QCanvasPainterItem5debugEv": ["address", "address"],
-    "ritual_ZN18QCanvasPainterItemC1ER25QCanvasPainterItemPrivateP10QQuickItem": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK18QCanvasPainterItem18createItemRendererEv": [
       "address", "address"
     ],
@@ -38,8 +35,6 @@
       "nothing", "address"
     ],
     "ritual_ZN18QCanvasPainterItem12debugChangedEv": ["nothing", "address"],
-    "ritual_ZN18QCanvasPainterItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QCanvasPainterItem6d_funcEv": ["address", "address"],
     "ritual_take_QCanvasPainterItem": [
       "bool", "address", "chars", "address"
     ],

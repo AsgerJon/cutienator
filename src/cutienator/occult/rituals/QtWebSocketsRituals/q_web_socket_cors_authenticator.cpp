@@ -3,21 +3,7 @@
 //  are lost.
 #include <QtWebSockets/qwebsocketcorsauthenticator.h>
 #include <QtCore/qstring.h>
-
-//  QWebSocketCorsAuthenticatorPrivate *QWebSocketCorsAuthenticator::d_func()
-extern "C" Q_DECL_EXPORT
-QWebSocketCorsAuthenticatorPrivate *ritual_ZN27QWebSocketCorsAuthenticator6d_funcEv(
-    QWebSocketCorsAuthenticator *self) {
-  return self->d_func();
-}
-
-//  const QWebSocketCorsAuthenticatorPrivate
-//      *QWebSocketCorsAuthenticator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebSocketCorsAuthenticatorPrivate *ritual_ZNK27QWebSocketCorsAuthenticator6d_funcEv(
-    const QWebSocketCorsAuthenticator *self) {
-  return self->d_func();
-}
+#include <QtCore/qmetatype.h>
 
 //  QWebSocketCorsAuthenticator::QWebSocketCorsAuthenticator(const QString
 //      &origin)
@@ -99,12 +85,6 @@ bool ritual_ZNK27QWebSocketCorsAuthenticator7allowedEv(
     const QWebSocketCorsAuthenticator *self) {
   return self->allowed();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QWebSocketCorsAuthenticator, as QMetaType::fromType
 //      gives it

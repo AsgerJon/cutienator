@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,9 +38,9 @@ class QLayer(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QLayer that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'recursive',
-  'setRecursive', 'recursiveChanged', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  can call so far, 5 names in all: 'metaObject', 'tr', 'recursive',
+  'setRecursive', 'recursiveChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +51,11 @@ class QLayer(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLayer::~QLayer()': the destructor: Python never
     removes a C++ Qt3DRender::QLayer.
-  - Qt's 'const QLayerPrivate *Qt3DRender::QLayer::d_func() const': takes in
-    Python what 'QLayerPrivate *Qt3DRender::QLayer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -239,39 +236,6 @@ class QLayer(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QLayerPrivate'])
-  @overload(WAIT['Qt3DRender.QLayerPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QLayerPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QLayerPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'Qt3DRender::QLayer::QLayer(QLayerPrivate
-    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qlayer.html#QLayer
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QLayerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QLayer::QLayer(QLayerPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QLayer, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender6QLayerC1ERNS_13QLayerPrivateEPN8Qt3DCore5QNo'
-        'deE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,23 +265,6 @@ class QLayer(Qt3DCore.QComponent):
     """
     #  void Qt3DRender::QLayer::recursiveChanged()
     self.uglySide.call('ritual_ZN10Qt3DRender6QLayer16recursiveChangedEv')
-
-  def d_func(self) -> Optional[Qt3DRender.QLayerPrivate]:
-    """
-    Calls Qt's 'QLayerPrivate *Qt3DRender::QLayer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qlayer.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QLayerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLayerPrivate *Qt3DRender::QLayer::d_func()
-    address = self.uglySide.call('ritual_ZN10Qt3DRender6QLayer6d_funcEv')
-    return Qt3DRender.QLayerPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QLayer *>': the list of Qt3DRender::QLayer, which

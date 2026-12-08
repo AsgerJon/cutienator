@@ -384,25 +384,11 @@ QString *ritual_ZN18QQuick3DInstancing2trEPKcS1_i(
   return new QString(QQuick3DInstancing::tr(s, c, n));
 }
 
-//  QQuick3DInstancingPrivate *QQuick3DInstancing::d_func()
+//  QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)
 extern "C" Q_DECL_EXPORT
-QQuick3DInstancingPrivate *ritual_ZN18QQuick3DInstancing6d_funcEv(
-    QQuick3DInstancing *self) {
-  return self->d_func();
-}
-
-//  const QQuick3DInstancingPrivate *QQuick3DInstancing::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuick3DInstancingPrivate *ritual_ZNK18QQuick3DInstancing6d_funcEv(
-    const QQuick3DInstancing *self) {
-  return self->d_func();
-}
-
-//  void QQuick3DInstancing::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QQuick3DInstancing24qt_qmlMarker_uncreatableEv(
-    QQuick3DInstancing *self) {
-  self->qt_qmlMarker_uncreatable();
+QQuick3DInstancing *ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject(
+    QQuick3DObject *parent) {
+  return new CuteQQuick3DInstancing(parent);
 }
 
 //  QQuick3DInstancing::~QQuick3DInstancing()
@@ -639,23 +625,6 @@ QQuick3DInstancing::InstanceTableEntry *ritual_ZN18QQuick3DInstancing33calculate
           *customData));
 }
 
-//  QSSGRenderGraphObject
-//      *QQuick3DInstancing::updateSpatialNode(QSSGRenderGraphObject *node)
-extern "C" Q_DECL_EXPORT
-QSSGRenderGraphObject *ritual_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGraphObject(
-    QQuick3DInstancing *self,
-    QSSGRenderGraphObject *node) {
-  return self->updateSpatialNode(node);
-}
-
-//  const InstanceTableEntry *QQuick3DInstancing::getInstanceEntry(int index)
-extern "C" Q_DECL_EXPORT
-const QQuick3DInstancing::InstanceTableEntry *ritual_ZN18QQuick3DInstancing16getInstanceEntryEi(
-    QQuick3DInstancing *self,
-    int index) {
-  return self->getInstanceEntry(index);
-}
-
 //  a Python function taken by a CuteQQuick3DInstancing, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -681,15 +650,4 @@ QSSGRenderGraphObject *ritual_own_ZN18QQuick3DInstancing17updateSpatialNodeEP21Q
     QSSGRenderGraphObject *node) {
   return static_cast<OwnQQuick3DInstancing *>(self)->OwnQQuick3DInstancing::updateSpatialNode(
       node);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)
-extern "C" Q_DECL_EXPORT
-QQuick3DInstancing *ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject(
-    QQuick3DObject *parent) {
-  return new CuteQQuick3DInstancing(parent);
 }

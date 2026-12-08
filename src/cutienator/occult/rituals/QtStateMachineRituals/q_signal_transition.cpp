@@ -106,10 +106,10 @@ public:
   //  bool QSignalTransition::eventTest(QEvent *event)
   bool eventTest(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSignalTransitionCall0 call = reinterpret_cast<CuteQSignalTransitionCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall0 cuteCall = reinterpret_cast<CuteQSignalTransitionCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSignalTransition::eventTest(event);
   }
@@ -117,10 +117,10 @@ public:
   //  void QSignalTransition::onTransition(QEvent *event)
   void onTransition(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSignalTransitionCall1 call = reinterpret_cast<CuteQSignalTransitionCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall1 cuteCall = reinterpret_cast<CuteQSignalTransitionCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSignalTransition::onTransition(event);
   }
@@ -129,10 +129,10 @@ public:
   //  bool QSignalTransition::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSignalTransitionCall2 call = reinterpret_cast<CuteQSignalTransitionCall2>(taken[2]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall2 cuteCall = reinterpret_cast<CuteQSignalTransitionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSignalTransition::event(e);
   }
@@ -142,10 +142,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSignalTransitionCall3 call = reinterpret_cast<CuteQSignalTransitionCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall3 cuteCall = reinterpret_cast<CuteQSignalTransitionCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSignalTransitionCall4 call = reinterpret_cast<CuteQSignalTransitionCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall4 cuteCall = reinterpret_cast<CuteQSignalTransitionCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSignalTransitionCall5 call = reinterpret_cast<CuteQSignalTransitionCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall5 cuteCall = reinterpret_cast<CuteQSignalTransitionCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSignalTransitionCall6 call = reinterpret_cast<CuteQSignalTransitionCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall6 cuteCall = reinterpret_cast<CuteQSignalTransitionCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -194,10 +194,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSignalTransitionCall7 call = reinterpret_cast<CuteQSignalTransitionCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall7 cuteCall = reinterpret_cast<CuteQSignalTransitionCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -207,10 +207,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSignalTransitionCall8 call = reinterpret_cast<CuteQSignalTransitionCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSignalTransitionCall8 cuteCall = reinterpret_cast<CuteQSignalTransitionCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -403,20 +403,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QSignalTransition13signalChangedENS_14QPrivateSignalE(
     QSignalTransition *self) {
   self->signalChanged(QSignalTransition::QPrivateSignal());
-}
-
-//  QSignalTransitionPrivate *QSignalTransition::d_func()
-extern "C" Q_DECL_EXPORT
-QSignalTransitionPrivate *ritual_ZN17QSignalTransition6d_funcEv(
-    QSignalTransition *self) {
-  return self->d_func();
-}
-
-//  const QSignalTransitionPrivate *QSignalTransition::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSignalTransitionPrivate *ritual_ZNK17QSignalTransition6d_funcEv(
-    const QSignalTransition *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSignalTransition, for the function

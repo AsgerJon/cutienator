@@ -18,13 +18,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject, QStringList, QtPrivate
+from ..QtCore import QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, List, Never, Optional
 
   from ..QtCore import QLocale, QMetaObject, QVariant
-  from . import QTextToSpeechPrivate, QVoice
+  from . import QVoice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -668,7 +668,7 @@ class QTextToSpeech(QObject):
     #  QTextToSpeech::QTextToSpeech(QObject *parent)
     self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str)
@@ -694,7 +694,7 @@ class QTextToSpeech(QObject):
     #  QTextToSpeech::QTextToSpeech(const QString &engine, QObject *parent)
     self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1ERK7QStringP7QObject',
-        engine, self._addressOf(parent, 'QObject'),
+        engine, self._addressOf(parent),
     ))
 
   @overload(str, QMap[str, QVariant])
@@ -734,7 +734,7 @@ class QTextToSpeech(QObject):
         'QtTextToSpeech',
         'ritual_ZN13QTextToSpeechC1ERK7QStringRK4QMapIS0_8QVariantEP7QObjec'
         't',
-        engine, self._valueOf(params), self._addressOf(parent, 'QObject'),
+        engine, self._valueOf(params), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -756,24 +756,6 @@ class QTextToSpeech(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QTextToSpeechPrivate]:
-    """
-    Calls Qt's 'QTextToSpeechPrivate *QTextToSpeech::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextToSpeechPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextToSpeechPrivate *QTextToSpeech::d_func()
-    address = self.uglySide.call('ritual_ZN13QTextToSpeech6d_funcEv')
-    from . import QTextToSpeechPrivate
-    return QTextToSpeechPrivate._cuteAt(address)
 
   @overload(str)
   def say(self, text: str) -> None:
@@ -1058,55 +1040,6 @@ class QTextToSpeech(QObject):
     """
     #  void QTextToSpeech::aboutToSynthesize(qsizetype id)
     self.uglySide.call('ritual_ZN13QTextToSpeech17aboutToSynthesizeEx', id)
-
-  @overload(
-      str, WAIT['QtPrivate.QSlotObjectBase'], QObject, SynthesizeOverload,
-  )
-  @overload(
-      str, WAIT['QtPrivate.QSlotObjectBase'], NoneType, SynthesizeOverload,
-  )
-  @overload(str, NoneType, QObject, SynthesizeOverload)
-  @overload(str, NoneType, NoneType, SynthesizeOverload)
-  def synthesizeImpl(
-      self,
-      text: str,
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-      context: Optional[QObject],
-      overload: SynthesizeOverload,
-  ) -> None:
-    """
-    Calls Qt's 'void QTextToSpeech::synthesizeImpl(const QString &text,
-    QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
-    SynthesizeOverload overload)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#synthesizeImpl
-
-    Parameters
-    ----------
-
-    text : str
-      Passed on as it is: a QString is made of it for the call.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    overload : SynthesizeOverload
-      Passed on as its number.
-    """
-    #  void QTextToSpeech::synthesizeImpl(const QString &text,
-    #      QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
-    #      SynthesizeOverload overload)
-    self.uglySide.call(
-        'ritual_ZN13QTextToSpeech14synthesizeImplERK7QStringPN9QtPrivate15Q'
-        'SlotObjectBaseEPK7QObjectNS_18SynthesizeOverloadE',
-        text, self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        self._addressOf(context, 'QObject'), overload.value,
-    )
 
   def findVoices(self, *args: Any) -> QList[QVoice]:
     """

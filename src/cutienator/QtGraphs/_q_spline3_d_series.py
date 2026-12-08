@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QScatter3DSeries
@@ -22,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor
-  from . import QScatterDataProxy, QSpline3DSeriesPrivate
+  from . import QScatterDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QScatterDataProxy = WAIT['QtGraphs:QScatterDataProxy']
-  QSpline3DSeriesPrivate = WAIT['QSpline3DSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,13 +46,13 @@ class QSpline3DSeries(QScatter3DSeries):
   -----------
 
   Every function of Qt's QSpline3DSeries that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
-  'setSplineVisible', 'isSplineVisible', 'setSplineTension', 'splineTension',
+  can call so far, 20 names in all: 'metaObject', 'tr', 'setSplineVisible',
+  'isSplineVisible', 'setSplineTension', 'splineTension',
   'setSplineKnotting', 'splineKnotting', 'setSplineLooping',
   'isSplineLooping', 'setSplineColor', 'splineColor', 'setSplineResolution',
   'splineResolution', 'splineVisibilityChanged', 'splineTensionChanged',
   'splineKnottingChanged', 'splineLoopingChanged', 'splineColorChanged',
-  'splineResolutionChanged'. It can be made from Python, in 3 ways; see
+  'splineResolutionChanged'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -64,18 +62,13 @@ class QSpline3DSeries(QScatter3DSeries):
     own inner workings.
   - Qt's 'int QSpline3DSeries::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSpline3DSeriesPrivate *QSpline3DSeries::d_func() const':
-    takes in Python what 'QSpline3DSeriesPrivate *QSpline3DSeries::d_func()'
-    takes.
-  - Qt's 'void QSpline3DSeries::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QSpline3DSeries::~QSpline3DSeries()': the destructor: Python never
     removes a C++ QSpline3DSeries.
 
   What has no ritual
   ------------------
 
-  6 of the 35 functions Qt declares: 4 forbidden; 2 not a gap.
+  10 of the 35 functions Qt declares: 6 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -92,18 +85,6 @@ class QSpline3DSeries(QScatter3DSeries):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QSpline3DSeries, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QSpline3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +425,7 @@ class QSpline3DSeries(QScatter3DSeries):
     self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN15QSpline3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -468,42 +449,7 @@ class QSpline3DSeries(QScatter3DSeries):
     #  QSpline3DSeries::QSpline3DSeries(QObject *parent)
     self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QSpline3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSpline3DSeriesPrivate)
-  @overload(QSpline3DSeriesPrivate, QObject)
-  @overload(QSpline3DSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QSpline3DSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qspline3dseries.html#QSpline3DSeries
-
-    Parameters
-    ----------
-
-    d : QSpline3DSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QSpline3DSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN15QSpline3DSeriesC1ER22QSpline3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,24 +471,6 @@ class QSpline3DSeries(QScatter3DSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSpline3DSeriesPrivate]:
-    """
-    Calls Qt's 'QSpline3DSeriesPrivate *QSpline3DSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qspline3dseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSpline3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSpline3DSeriesPrivate *QSpline3DSeries::d_func()
-    address = self.uglySide.call('ritual_ZN15QSpline3DSeries6d_funcEv')
-    from . import QSpline3DSeriesPrivate
-    return QSpline3DSeriesPrivate._cuteAt(address)
 
   @overload(bool)
   def splineVisibilityChanged(self, visible: bool) -> None:

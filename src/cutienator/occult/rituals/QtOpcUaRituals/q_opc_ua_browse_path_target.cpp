@@ -3,6 +3,7 @@
 #include <QtOpcUa/qopcuabrowsepathtarget.h>
 #include <QtOpcUa/qopcuaexpandednodeid.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget()
 extern "C" Q_DECL_EXPORT
@@ -88,6 +89,12 @@ bool ritual_ZNK22QOpcUaBrowsePathTarget15isFullyResolvedEv(
   return self->isFullyResolved();
 }
 
+//  the QMetaType of QOpcUaBrowsePathTarget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaBrowsePathTarget() {
+  return new QMetaType(QMetaType::fromType<QOpcUaBrowsePathTarget>());
+}
+
 //  QList<QOpcUaBrowsePathTarget>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaBrowsePathTarget> *ritual_list_make_QOpcUaBrowsePathTarget() {
@@ -124,18 +131,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaBrowsePathTarget(
     QList<QOpcUaBrowsePathTarget> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaBrowsePathTarget, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaBrowsePathTarget() {
-  return new QMetaType(QMetaType::fromType<QOpcUaBrowsePathTarget>());
 }
 
 //  the QMetaType of QList<QOpcUaBrowsePathTarget>, as QMetaType::fromType

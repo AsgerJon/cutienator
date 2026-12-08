@@ -1852,12 +1852,6 @@ void ritual_ZN11QFileDialog15saveFileContentERK10QByteArrayRK7QStringP7QWidget(
   QFileDialog::saveFileContent(*fileContent, *fileNameHint, parent);
 }
 
-//  QFileDialog::QFileDialog(const QFileDialogArgs &args)
-extern "C" Q_DECL_EXPORT
-QFileDialog *ritual_ZN11QFileDialogC1ERK15QFileDialogArgs(
-    const QFileDialogArgs *args) {
-  return new CuteQFileDialog(*args);
-}
 
 //  void QFileDialog::done(int result)
 extern "C" Q_DECL_EXPORT
@@ -1879,18 +1873,7 @@ void ritual_ZN11QFileDialog11changeEventEP6QEvent(
   self->changeEvent(e);
 }
 
-//  QFileDialogPrivate *QFileDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QFileDialogPrivate *ritual_ZN11QFileDialog6d_funcEv(QFileDialog *self) {
-  return self->d_func();
-}
 
-//  const QFileDialogPrivate *QFileDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFileDialogPrivate *ritual_ZNK11QFileDialog6d_funcEv(
-    const QFileDialog *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQFileDialog, for the function named by
 //      the key

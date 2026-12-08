@@ -81,9 +81,6 @@
     "ritual_ZNK20QMediaCaptureSession11audioOutputEv": [
       "address", "address"
     ],
-    "ritual_ZNK20QMediaCaptureSession15platformSessionEv": [
-      "address", "address"
-    ],
     "ritual_ZN20QMediaCaptureSession17audioInputChangedEv": [
       "nothing", "address"
     ],
@@ -117,15 +114,9 @@
     "ritual_ZN20QMediaCaptureSession18audioOutputChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QMediaCaptureSession6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QMediaCaptureSession6d_funcEv": ["address", "address"],
     "ritual_take_QMediaCaptureSession": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QMediaCaptureSession": ["address"],
-    "ritual_get_20QMediaCaptureSession6unused": ["address", "address"],
-    "ritual_set_20QMediaCaptureSession6unused": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QMediaCaptureSession": ["address"]
   }
 }

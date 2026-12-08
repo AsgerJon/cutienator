@@ -5,6 +5,7 @@
 #if (QT_CONFIG(process)) || (!QT_CONFIG(process))
 #if QT_CONFIG(process)
 #include <QtTaskTree/qprocesstask.h>
+#include <QtCore/qmetatype.h>
 
 //  void QtTaskTree::QProcessTaskDeleter::syncAll()
 extern "C" Q_DECL_EXPORT
@@ -20,23 +21,6 @@ void ritual_ZNK10QtTaskTree19QProcessTaskDeleterclEP8QProcess(
   self->operator()(process);
 }
 
-//  QtTaskTree::QProcessTaskDeleter::~QProcessTaskDeleter()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree19QProcessTaskDeleterD1Ev(
-    QtTaskTree::QProcessTaskDeleter *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(process)
-#endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if (QT_CONFIG(process)) || (!QT_CONFIG(process))
-#if QT_CONFIG(process)
-
 //  QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter()
 extern "C" Q_DECL_EXPORT
 QtTaskTree::QProcessTaskDeleter *ritual_ZN10QtTaskTree19QProcessTaskDeleterC1Ev() {
@@ -51,17 +35,12 @@ QtTaskTree::QProcessTaskDeleter *ritual_ZN10QtTaskTree19QProcessTaskDeleterC1ERK
   return new QtTaskTree::QProcessTaskDeleter(*other);
 }
 
-#endif  // QT_CONFIG(process)
-#endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if (QT_CONFIG(process)) || (!QT_CONFIG(process))
-#if QT_CONFIG(process)
+//  QtTaskTree::QProcessTaskDeleter::~QProcessTaskDeleter()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree19QProcessTaskDeleterD1Ev(
+    QtTaskTree::QProcessTaskDeleter *self) {
+  delete self;
+}
 
 //  the QMetaType of QtTaskTree::QProcessTaskDeleter, as QMetaType::fromType
 //      gives it

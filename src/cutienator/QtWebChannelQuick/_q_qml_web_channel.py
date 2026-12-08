@@ -20,7 +20,6 @@ from ..QtCore import QMap
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlWebChannelAttached
   from ..QtCore import QMetaObject, QObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -137,319 +136,6 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
-  @staticmethod
-  @overload(QObject)
-  @overload(NoneType)
-  def qmlAttachedProperties(
-      obj: Optional[QObject],
-  ) -> Optional[QQmlWebChannelAttached]:
-    """
-    Calls Qt's 'QQmlWebChannelAttached
-    *QQmlWebChannel::qmlAttachedProperties(QObject *obj)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#qmlAttachedProperties
-
-    Parameters
-    ----------
-
-    obj : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QQmlWebChannelAttached]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlWebChannelAttached *QQmlWebChannel::qmlAttachedProperties(QObject
-    #      *obj)
-    address = Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
-    from . import QQmlWebChannelAttached
-    return QQmlWebChannelAttached._cuteAt(address)
-
-  @staticmethod
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def registeredObjects_append(
-      prop: Optional[int],
-      item: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject> *prop,
-    QObject *item)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_append
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    item : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void
-    #      QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject>
-    #      *prop, QObject *item)
-    Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel24registeredObjects_appendEP16QQmlListPro'
-        'pertyI7QObjectEPS1_',
-        prop, CuteMixin._addressOf(item, 'QObject'),
-    )
-
-  @staticmethod
-  @overload(int)
-  @overload(NoneType)
-  def registeredObjects_count(prop: Optional[int]) -> int:
-    """
-    Calls Qt's 'qsizetype
-    QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
-    *prop)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_count
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  qsizetype
-    #      QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
-    #      *prop)
-    return Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel23registeredObjects_countEP16QQmlListProp'
-        'ertyI7QObjectE',
-        prop,
-    )
-
-  @staticmethod
-  @overload(int, int)
-  @overload(NoneType, int)
-  def registeredObjects_at(
-      prop: Optional[int],
-      index: int,
-  ) -> Optional[QObject]:
-    """
-    Calls Qt's 'QObject
-    *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject> *prop,
-    qsizetype index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_at
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    index : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    Optional[QObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QObject
-    #      *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject>
-    #      *prop, qsizetype index)
-    address = Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel20registeredObjects_atEP16QQmlListPropert'
-        'yI7QObjectEx',
-        prop, index,
-    )
-    from ..QtCore import QObject
-    return QObject._cuteAt(address)
-
-  @staticmethod
-  @overload(int)
-  @overload(NoneType)
-  def registeredObjects_clear(prop: Optional[int]) -> None:
-    """
-    Calls Qt's 'void
-    QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
-    *prop)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#registeredObjects_clear
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  void QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
-    #      *prop)
-    Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel23registeredObjects_clearEP16QQmlListProp'
-        'ertyI7QObjectE',
-        prop,
-    )
-
-  @staticmethod
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def transports_append(
-      prop: Optional[int],
-      item: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QQmlWebChannel::transports_append(QQmlListProperty<QObject> *prop,
-    QObject *item)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_append
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    item : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQmlWebChannel::transports_append(QQmlListProperty<QObject>
-    #      *prop, QObject *item)
-    Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel17transports_appendEP16QQmlListPropertyI7'
-        'QObjectEPS1_',
-        prop, CuteMixin._addressOf(item, 'QObject'),
-    )
-
-  @staticmethod
-  @overload(int)
-  @overload(NoneType)
-  def transports_count(prop: Optional[int]) -> int:
-    """
-    Calls Qt's 'qsizetype
-    QQmlWebChannel::transports_count(QQmlListProperty<QObject> *prop)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_count
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  qsizetype QQmlWebChannel::transports_count(QQmlListProperty<QObject>
-    #      *prop)
-    return Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel16transports_countEP16QQmlListPropertyI7Q'
-        'ObjectE',
-        prop,
-    )
-
-  @staticmethod
-  @overload(int, int)
-  @overload(NoneType, int)
-  def transports_at(prop: Optional[int], index: int) -> Optional[QObject]:
-    """
-    Calls Qt's 'QObject
-    *QQmlWebChannel::transports_at(QQmlListProperty<QObject> *prop, qsizetype
-    index)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_at
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    index : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    Optional[QObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject>
-    #      *prop, qsizetype index)
-    address = Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel13transports_atEP16QQmlListPropertyI7QObj'
-        'ectEx',
-        prop, index,
-    )
-    from ..QtCore import QObject
-    return QObject._cuteAt(address)
-
-  @staticmethod
-  @overload(int)
-  @overload(NoneType)
-  def transports_clear(prop: Optional[int]) -> None:
-    """
-    Calls Qt's 'void
-    QQmlWebChannel::transports_clear(QQmlListProperty<QObject> *prop)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlwebchannel.html#transports_clear
-
-    Parameters
-    ----------
-
-    prop : Optional[int]
-      The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  void QQmlWebChannel::transports_clear(QQmlListProperty<QObject> *prop)
-    Rituals.callFrom(
-        'QtWebChannelQuick',
-        'ritual_ZN14QQmlWebChannel16transports_clearEP16QQmlListPropertyI7Q'
-        'ObjectE',
-        prop,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -529,7 +215,7 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  QQmlWebChannel::QQmlWebChannel(QObject *parent)
     self._noteCreation(QQmlWebChannel, lambda: Rituals.callFrom(
         'QtWebChannelQuick', 'ritual_ZN14QQmlWebChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,7 +280,7 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  void QQmlWebChannel::connectTo(QObject *transport)
     self.uglySide.call(
         'ritual_ZN14QQmlWebChannel9connectToEP7QObject',
-        self._addressOf(transport, 'QObject'),
+        self._addressOf(transport),
     )
 
   @overload(QObject)
@@ -615,24 +301,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  void QQmlWebChannel::disconnectFrom(QObject *transport)
     self.uglySide.call(
         'ritual_ZN14QQmlWebChannel14disconnectFromEP7QObject',
-        self._addressOf(transport, 'QObject'),
+        self._addressOf(transport),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlwebchannel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QQmlWebChannelPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QQmlWebChannelPrivate *QQmlWebChannel::d_func()
-    return self.uglySide.call('ritual_ZN14QQmlWebChannel6d_funcEv')
 
   def transports(self) -> QQmlListProperty:
     """

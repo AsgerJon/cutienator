@@ -978,18 +978,7 @@ void ritual_ZN9QIODevice14setErrorStringERK7QString(
   self->setErrorString(*errorString);
 }
 
-//  QIODevicePrivate *QIODevice::d_func()
-extern "C" Q_DECL_EXPORT
-QIODevicePrivate *ritual_ZN9QIODevice6d_funcEv(QIODevice *self) {
-  return self->d_func();
-}
 
-//  const QIODevicePrivate *QIODevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QIODevicePrivate *ritual_ZNK9QIODevice6d_funcEv(
-    const QIODevice *self) {
-  return self->d_func();
-}
 
 //  QIODevice as the QIODeviceBase it is built on
 extern "C" Q_DECL_EXPORT

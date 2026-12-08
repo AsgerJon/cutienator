@@ -322,63 +322,9 @@ QChar *ritual_ZN7QString4backEv(QString *self) {
   return &(self->back());
 }
 
-//  QString QString::arg_impl(qlonglong a, int fieldwidth, int base, QChar
-//      fillChar) const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK7QString8arg_implExii5QChar(
-    const QString *self,
-    qlonglong a,
-    int fieldwidth,
-    int base,
-    const QChar *fillChar) {
-  return new QString(self->arg_impl(a, fieldwidth, base, *fillChar));
-}
 
-//  QString QString::arg_impl(qulonglong a, int fieldwidth, int base, QChar
-//      fillChar) const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK7QString8arg_implEyii5QChar(
-    const QString *self,
-    qulonglong a,
-    int fieldwidth,
-    int base,
-    const QChar *fillChar) {
-  return new QString(self->arg_impl(a, fieldwidth, base, *fillChar));
-}
 
-//  QString QString::arg_impl(double a, int fieldWidth, char format, int
-//      precision, QChar fillChar) const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK7QString8arg_implEdici5QChar(
-    const QString *self,
-    double a,
-    int fieldWidth,
-    char format,
-    int precision,
-    const QChar *fillChar) {
-  return new QString(
-      self->arg_impl(
-          a,
-          fieldWidth,
-          format,
-          precision,
-          *fillChar));
-}
 
-//  QString QString::arg_impl(QAnyStringView a, int fieldWidth, QChar
-//      fillChar) const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK7QString8arg_implE14QAnyStringViewi5QChar(
-    const QString *self,
-    const QString *a,
-    int fieldWidth,
-    const QChar *fillChar) {
-  return new QString(
-      self->arg_impl(
-          QAnyStringView(*a),
-          fieldWidth,
-          *fillChar));
-}
 
 //  QString QString::vasprintf(const char *format, __va_list_tag *ap)
 extern "C" Q_DECL_EXPORT
@@ -3027,199 +2973,30 @@ QString *ritual_ZN7QStringC1EO17QArrayDataPointerIDsE(
   return new QString(std::move(*dd));
 }
 
-//  void QString::reallocData(qsizetype alloc, QArrayData::AllocationOption
-//      option)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QString11reallocDataExN10QArrayData16AllocationOptionE(
-    QString *self,
-    qsizetype alloc,
-    QArrayData::AllocationOption option) {
-  self->reallocData(alloc, option);
-}
 
-//  void QString::reallocGrowData(qsizetype n)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QString15reallocGrowDataEx(QString *self, qsizetype n) {
-  self->reallocGrowData(n);
-}
 
-//  QString &QString::assign_helper(const char32_t *data, qsizetype len)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString13assign_helperEPKDix(
-    QString *self,
-    const char32_t *data,
-    qsizetype len) {
-  return &(self->assign_helper(data, len));
-}
 
-//  int QString::compare_helper(const QChar *data1, qsizetype length1, const
-//      QChar *data2, qsizetype length2, Qt::CaseSensitivity cs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN7QString14compare_helperEPK5QCharxS2_xN2Qt15CaseSensitivityE(
-    const QChar *data1,
-    qsizetype length1,
-    const QChar *data2,
-    qsizetype length2,
-    Qt::CaseSensitivity cs) {
-  return QString::compare_helper(data1, length1, data2, length2, cs);
-}
 
-//  int QString::compare_helper(const QChar *data1, qsizetype length1, const
-//      char *data2, qsizetype length2, Qt::CaseSensitivity cs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN7QString14compare_helperEPK5QCharxPKcxN2Qt15CaseSensitivityE(
-    const QChar *data1,
-    qsizetype length1,
-    const char *data2,
-    qsizetype length2,
-    Qt::CaseSensitivity cs) {
-  return QString::compare_helper(data1, length1, data2, length2, cs);
-}
 
-//  int QString::localeAwareCompare_helper(const QChar *data1, qsizetype
-//      length1, const QChar *data2, qsizetype length2)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN7QString25localeAwareCompare_helperEPK5QCharxS2_x(
-    const QChar *data1,
-    qsizetype length1,
-    const QChar *data2,
-    qsizetype length2) {
-  return QString::localeAwareCompare_helper(data1, length1, data2, length2);
-}
 
-//  QString QString::sliced_helper(QString &str, qsizetype pos, qsizetype n)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString13sliced_helperERS_xx(
-    QString *str,
-    qsizetype pos,
-    qsizetype n) {
-  return new QString(QString::sliced_helper(*str, pos, n));
-}
 
-//  QString QString::toLower_helper(const QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14toLower_helperERKS_(const QString *str) {
-  return new QString(QString::toLower_helper(*str));
-}
 
-//  QString QString::toLower_helper(QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14toLower_helperERS_(QString *str) {
-  return new QString(QString::toLower_helper(*str));
-}
 
-//  QString QString::toUpper_helper(const QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14toUpper_helperERKS_(const QString *str) {
-  return new QString(QString::toUpper_helper(*str));
-}
 
-//  QString QString::toUpper_helper(QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14toUpper_helperERS_(QString *str) {
-  return new QString(QString::toUpper_helper(*str));
-}
 
-//  QString QString::toCaseFolded_helper(const QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString19toCaseFolded_helperERKS_(const QString *str) {
-  return new QString(QString::toCaseFolded_helper(*str));
-}
 
-//  QString QString::toCaseFolded_helper(QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString19toCaseFolded_helperERS_(QString *str) {
-  return new QString(QString::toCaseFolded_helper(*str));
-}
 
-//  QString QString::trimmed_helper(const QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14trimmed_helperERKS_(const QString *str) {
-  return new QString(QString::trimmed_helper(*str));
-}
 
-//  QString QString::trimmed_helper(QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString14trimmed_helperERS_(QString *str) {
-  return new QString(QString::trimmed_helper(*str));
-}
 
-//  QString QString::simplified_helper(const QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString17simplified_helperERKS_(const QString *str) {
-  return new QString(QString::simplified_helper(*str));
-}
 
-//  QString QString::simplified_helper(QString &str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN7QString17simplified_helperERS_(QString *str) {
-  return new QString(QString::simplified_helper(*str));
-}
 
-//  QByteArray QString::toLatin1_helper(const QString &a0)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN7QString15toLatin1_helperERKS_(const QString *a0) {
-  return new QByteArray(QString::toLatin1_helper(*a0));
-}
 
-//  QByteArray QString::toLatin1_helper_inplace(QString &a0)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN7QString23toLatin1_helper_inplaceERS_(QString *a0) {
-  return new QByteArray(QString::toLatin1_helper_inplace(*a0));
-}
 
-//  QByteArray QString::toUtf8_helper(const QString &a0)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN7QString13toUtf8_helperERKS_(const QString *a0) {
-  return new QByteArray(QString::toUtf8_helper(*a0));
-}
 
-//  QByteArray QString::toLocal8Bit_helper(const QChar *data, qsizetype size)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN7QString18toLocal8Bit_helperEPK5QCharx(
-    const QChar *data,
-    qsizetype size) {
-  return new QByteArray(QString::toLocal8Bit_helper(data, size));
-}
 
-//  qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype length,
-//      char32_t *out)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN7QString13toUcs4_helperEPKDsxPDi(
-    const char16_t *uc,
-    qsizetype length,
-    char32_t *out) {
-  return QString::toUcs4_helper(uc, length, out);
-}
 
-//  qlonglong QString::toIntegral_helper(QStringView string, bool *ok, int
-//      base)
-extern "C" Q_DECL_EXPORT
-qlonglong ritual_ZN7QString17toIntegral_helperE11QStringViewPbi(
-    const QString *string,
-    bool *ok,
-    int base) {
-  return QString::toIntegral_helper(QStringView(*string), ok, base);
-}
 
-//  qulonglong QString::toIntegral_helper(QStringView string, bool *ok, uint
-//      base)
-extern "C" Q_DECL_EXPORT
-qulonglong ritual_ZN7QString17toIntegral_helperE11QStringViewPbj(
-    const QString *string,
-    bool *ok,
-    uint base) {
-  return QString::toIntegral_helper(QStringView(*string), ok, base);
-}
 
-//  void QString::verify(qsizetype pos, qsizetype n) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK7QString6verifyExx(
-    const QString *self,
-    qsizetype pos,
-    qsizetype n) {
-  self->verify(pos, n);
-}
 
 //  DataPointer &QString::data_ptr()
 extern "C" Q_DECL_EXPORT

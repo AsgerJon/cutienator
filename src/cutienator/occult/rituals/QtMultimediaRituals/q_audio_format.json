@@ -51,29 +51,10 @@
     "ritual_ZN12QAudioFormat35defaultChannelConfigForChannelCountEi": [
       "unsigned int", "int"
     ],
-    "ritual_ZN12QAudioFormatD1Ev": ["nothing", "address"],
     "ritual_ZN12QAudioFormatC1Ev": ["address"],
     "ritual_ZN12QAudioFormatC1ERKS_": ["address", "address"],
-    "ritual_get_12QAudioFormat14m_sampleFormat": [
-      "unsigned short", "address"
-    ],
-    "ritual_set_12QAudioFormat14m_sampleFormat": [
-      "nothing", "address", "unsigned short"
-    ],
-    "ritual_get_12QAudioFormat14m_channelCount": ["short", "address"],
-    "ritual_set_12QAudioFormat14m_channelCount": [
-      "nothing", "address", "short"
-    ],
-    "ritual_get_12QAudioFormat15m_channelConfig": ["unsigned int", "address"],
-    "ritual_set_12QAudioFormat15m_channelConfig": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_12QAudioFormat12m_sampleRate": ["int", "address"],
-    "ritual_set_12QAudioFormat12m_sampleRate": ["nothing", "address", "int"],
-    "ritual_get_12QAudioFormat8reserved": ["unsigned long long", "address"],
-    "ritual_set_12QAudioFormat8reserved": [
-      "nothing", "address", "unsigned long long"
-    ],
+    "ritual_ZN12QAudioFormatD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QAudioFormat": ["address"],
     "ritual_list_make_QAudioFormat__SampleFormat": ["address"],
     "ritual_list_add_QAudioFormat__SampleFormat": [
       "nothing", "address", "unsigned short"
@@ -83,7 +64,6 @@
       "unsigned short", "address", "long long"
     ],
     "ritual_list_drop_QAudioFormat__SampleFormat": ["nothing", "address"],
-    "ritual_meta_type_QAudioFormat": ["address"],
     "ritual_list_meta_type_QAudioFormat__SampleFormat": ["address"],
     "ritual_list_meta_sequence_QAudioFormat__SampleFormat": ["address"]
   }

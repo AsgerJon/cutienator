@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsGridLayout that Python can take functions over in. Every QGraphicsGridLayout
 //  Python makes is one. Each function below asks the Python
@@ -662,20 +663,6 @@ QSizeF *ritual_ZNK19QGraphicsGridLayout8sizeHintEN2Qt8SizeHintERK6QSizeF(
   return new QSizeF(self->sizeHint(which, *constraint));
 }
 
-//  QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsGridLayoutPrivate *ritual_ZN19QGraphicsGridLayout6d_funcEv(
-    QGraphicsGridLayout *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsGridLayoutPrivate *QGraphicsGridLayout::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsGridLayoutPrivate *ritual_ZNK19QGraphicsGridLayout6d_funcEv(
-    const QGraphicsGridLayout *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsGridLayout, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -684,6 +671,12 @@ bool ritual_take_QGraphicsGridLayout(
     const char *key,
     void *call) {
   return static_cast<CuteQGraphicsGridLayout *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsGridLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsGridLayout() {
+  return new QMetaType(QMetaType::fromType<QGraphicsGridLayout>());
 }
 
 //  int QGraphicsGridLayout::count() const
@@ -732,24 +725,6 @@ QSizeF *ritual_own_ZNK19QGraphicsGridLayout8sizeHintEN2Qt8SizeHintERK6QSizeF(
     Qt::SizeHint which,
     const QSizeF *constraint) {
   return new QSizeF(self->QGraphicsGridLayout::sizeHint(which, *constraint));
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  the QMetaType of QGraphicsGridLayout, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGraphicsGridLayout() {
-  return new QMetaType(QMetaType::fromType<QGraphicsGridLayout>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

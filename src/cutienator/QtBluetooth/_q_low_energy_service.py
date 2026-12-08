@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -22,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QBluetoothUuid, QLowEnergyCharacteristic
-  from . import QLowEnergyDescriptor, QLowEnergyServicePrivate
+  from . import QLowEnergyDescriptor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +30,6 @@ else:
   QByteArray = WAIT['QByteArray']
   QLowEnergyCharacteristic = WAIT['QLowEnergyCharacteristic']
   QLowEnergyDescriptor = WAIT['QLowEnergyDescriptor']
-  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,16 +48,14 @@ class QLowEnergyService(QObject):
   -----------
 
   Every function of Qt's QLowEnergyService that has a ritual and that Python
-  can call so far, 24 names in all: 'metaObject', 'tr', 'includedServices',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'includedServices',
   'type', 'state', 'characteristic', 'characteristics', 'serviceUuid',
   'serviceName', 'discoverDetails', 'error', 'contains',
   'readCharacteristic', 'writeCharacteristic', 'readDescriptor',
   'writeDescriptor', 'stateChanged', 'characteristicChanged',
   'characteristicRead', 'characteristicWritten', 'descriptorRead',
-  'descriptorWritten', 'errorOccurred', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QLowEnergyService that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'descriptorWritten', 'errorOccurred'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,17 +66,11 @@ class QLowEnergyService(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QLowEnergyService::~QLowEnergyService()': the destructor: Python
     never removes a C++ QLowEnergyService.
-  - Qt's 'const QLowEnergyServicePrivate *QLowEnergyService::d_func() const':
-    takes in Python what 'QLowEnergyServicePrivate
-    *QLowEnergyService::d_func()' takes.
-  - Qt's 'writes the data member QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyService::d_ptr': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 not a gap.
+  5 of the 32 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -233,33 +223,12 @@ class QLowEnergyService(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLowEnergyService, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QLowEnergyServicePrivate]:
-    """
-    Reads Qt's data member 'QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyService::d_ptr'.
-    """
-    #  reads the data member QSharedPointer<QLowEnergyServicePrivate>
-    #      QLowEnergyService::d_ptr
-    address = self.uglySide.call('ritual_get_17QLowEnergyService5d_ptr')
-    from . import QLowEnergyServicePrivate
-    return QLowEnergyServicePrivate._cuteShared(
-        address,
-        'QtBluetooth',
-        'QLowEnergyService__qsp_QLowEnergyServicePrivate')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -507,49 +476,6 @@ class QLowEnergyService(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QLowEnergyServicePrivate)
-  @overload(NoneType)
-  @overload(QLowEnergyServicePrivate, QObject)
-  @overload(QLowEnergyServicePrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      p: Optional[QLowEnergyServicePrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QLowEnergyService::QLowEnergyService(
-    QSharedPointer<QLowEnergyServicePrivate> p, QObject *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergyservice.html#QLowEnergyService
-
-    Parameters
-    ----------
-
-    p : Optional[QLowEnergyServicePrivate]
-      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
-      object by: the one the object holds, or, for an object Python owned
-      alone, a first one, which takes the object over. None is passed on as
-      no object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLowEnergyService::QLowEnergyService(
-    #      QSharedPointer<QLowEnergyServicePrivate> p, QObject *parent)
-    self._noteCreation(QLowEnergyService, lambda: Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN17QLowEnergyServiceC1E14QSharedPointerI24QLowEnergyServic'
-        'ePrivateEP7QObject',
-        self._sharedOf(p, 'QtBluetooth',
-        'QLowEnergyService__qsp_QLowEnergyServicePrivate'),
-        self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -923,24 +849,6 @@ class QLowEnergyService(QObject):
         'ritual_ZN17QLowEnergyService13errorOccurredENS_12ServiceErrorE',
         error.value,
     )
-
-  def d_func(self) -> Optional[QLowEnergyServicePrivate]:
-    """
-    Calls Qt's 'QLowEnergyServicePrivate *QLowEnergyService::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlowenergyservice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLowEnergyServicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLowEnergyServicePrivate *QLowEnergyService::d_func()
-    address = self.uglySide.call('ritual_ZN17QLowEnergyService6d_funcEv')
-    from . import QLowEnergyServicePrivate
-    return QLowEnergyServicePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QLowEnergyService *>': the list of QLowEnergyService, which

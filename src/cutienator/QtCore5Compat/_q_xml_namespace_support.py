@@ -10,14 +10,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Tuple
 
 
 class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
@@ -31,18 +30,13 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlNamespaceSupport that has a ritual and that
   Python can call so far, 9 names in all: 'setPrefix', 'prefix', 'uri',
   'splitName', 'processName', 'prefixes', 'pushContext', 'popContext',
-  'reset'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QXmlNamespaceSupport that Python can read are attributes, 1
-  in all: 'd'; see the section 'NAMESPACE'.
+  'reset'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlNamespaceSupport::~QXmlNamespaceSupport()': the destructor:
     Python never removes a C++ QXmlNamespaceSupport.
-  - Qt's 'writes the data member QXmlNamespaceSupportPrivate *
-    QXmlNamespaceSupport::d': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -79,28 +73,12 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXmlNamespaceSupport, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QXmlNamespaceSupportPrivate *
-    QXmlNamespaceSupport::d'.
-    """
-    #  reads the data member QXmlNamespaceSupportPrivate *
-    #      QXmlNamespaceSupport::d
-    return self.uglySide.call('ritual_get_20QXmlNamespaceSupport1d')
 
   @overload(str)
   def prefix(self, uri: str) -> str:

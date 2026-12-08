@@ -18,12 +18,10 @@ from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
-  from . import QScrollerPropertiesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QScrollerPropertiesPrivate = WAIT['QScrollerPropertiesPrivate']
   QVariant = WAIT['QVariant']
 
 
@@ -42,7 +40,7 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QScrollerProperties that has a ritual and that
   Python can call so far, 6 names in all: '__eq__', '__ne__',
   'setDefaultScrollerProperties', 'unsetDefaultScrollerProperties',
-  'scrollMetric', 'setScrollMetric'. It can be made from Python, in 3 ways;
+  'scrollMetric', 'setScrollMetric'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,6 +52,11 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
   - Qt's 'QScrollerProperties::~QScrollerProperties()': the destructor:
     Python removes its C++ QScrollerProperties by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -171,12 +174,6 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScrollerProperties'
-
-  #  What C++ makes a QScrollerProperties of, unasked, where a
-  #  QScrollerProperties is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QScrollerProperties is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QScrollerPropertiesPrivate',)
 
   #  Qt's '~QScrollerProperties()'. Naming it makes this a value class:
   #  Python owns every C++ QScrollerProperties behind a cute one, and removes
@@ -378,31 +375,6 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1ERKS_',
         self._valueOf(sp),
-    ))
-
-  @overload(QScrollerPropertiesPrivate)
-  def __init__(self, dd: QScrollerPropertiesPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScrollerProperties::QScrollerProperties(QScrollerPropertiesPrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscrollerproperties.html#QScrollerProperties
-
-    Parameters
-    ----------
-
-    dd : QScrollerPropertiesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QScrollerProperties::QScrollerProperties(QScrollerPropertiesPrivate
-    #      &dd)
-    self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN19QScrollerPropertiesC1ER26QScrollerPropertiesPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

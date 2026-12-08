@@ -8,19 +8,7 @@
 #include <QtNetwork/QHttpHeaders>
 #include <QtCore/QList>
 
-//  QHttpServerResponderPrivate *QHttpServerResponder::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpServerResponderPrivate *ritual_ZN20QHttpServerResponder6d_funcEv(
-    QHttpServerResponder *self) {
-  return self->d_func();
-}
 
-//  const QHttpServerResponderPrivate *QHttpServerResponder::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpServerResponderPrivate *ritual_ZNK20QHttpServerResponder6d_funcEv(
-    const QHttpServerResponder *self) {
-  return self->d_func();
-}
 
 //  QHttpServerResponder::QHttpServerResponder(QHttpServerResponder &&other)
 extern "C" Q_DECL_EXPORT
@@ -208,33 +196,12 @@ bool ritual_ZNK20QHttpServerResponder18isResponseCanceledEv(
   return self->isResponseCanceled();
 }
 
-//  QHttpServerResponder::QHttpServerResponder(QHttpServerStream *stream)
-extern "C" Q_DECL_EXPORT
-QHttpServerResponder *ritual_ZN20QHttpServerResponderC1EP17QHttpServerStream(
-    QHttpServerStream *stream) {
-  return new QHttpServerResponder(stream);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QHttpServerResponderPrivate *
-//      QHttpServerResponder::d_ptr
-extern "C" Q_DECL_EXPORT
-QHttpServerResponderPrivate *ritual_get_20QHttpServerResponder5d_ptr(
-    QHttpServerResponder *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QHttpServerResponderPrivate *
-//      QHttpServerResponder::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QHttpServerResponder5d_ptr(
-    QHttpServerResponder *self,
-    QHttpServerResponderPrivate *value) {
-  self->d_ptr = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -16,9 +16,11 @@
     "ritual_ZneRKN10QByteArray16FromBase64ResultES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10QByteArray16FromBase64ResultD1Ev": ["nothing", "address"],
     "ritual_ZN10QByteArray16FromBase64ResultC1Ev": ["address"],
-    "ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_": ["address", "address"],
+    "ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN10QByteArray16FromBase64ResultD1Ev": ["nothing", "address"],
     "ritual_get_10QByteArray16FromBase64Result7decoded": [
       "address", "address"
     ],

@@ -537,20 +537,6 @@ QString *ritual_ZN16QBluetoothSocket2trEPKcS1_i(
   return new QString(QBluetoothSocket::tr(s, c, n));
 }
 
-//  QBluetoothSocketBasePrivate *QBluetoothSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QBluetoothSocketBasePrivate *ritual_ZN16QBluetoothSocket6d_funcEv(
-    QBluetoothSocket *self) {
-  return self->d_func();
-}
-
-//  const QBluetoothSocketBasePrivate *QBluetoothSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBluetoothSocketBasePrivate *ritual_ZNK16QBluetoothSocket6d_funcEv(
-    const QBluetoothSocket *self) {
-  return self->d_func();
-}
-
 //  QBluetoothSocket::QBluetoothSocket(QBluetoothServiceInfo::Protocol
 //      socketType, QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -860,34 +846,6 @@ void ritual_ZN16QBluetoothSocket17doDeviceDiscoveryERK21QBluetoothServiceInfo6QF
       QFlags<QIODeviceBase::OpenModeFlag>::fromInt(openMode));
 }
 
-//  void QBluetoothSocket::serviceDiscovered(const QBluetoothServiceInfo
-//      &service)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QBluetoothSocket17serviceDiscoveredERK21QBluetoothServiceInfo(
-    QBluetoothSocket *self,
-    const QBluetoothServiceInfo *service) {
-  self->serviceDiscovered(*service);
-}
-
-//  void QBluetoothSocket::discoveryFinished()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QBluetoothSocket17discoveryFinishedEv(
-    QBluetoothSocket *self) {
-  self->discoveryFinished();
-}
-
-#if QT_CONFIG(bluez)
-//  QBluetoothSocket::QBluetoothSocket(QBluetoothSocketBasePrivate *d,
-//      QBluetoothServiceInfo::Protocol socketType, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QBluetoothSocket *ritual_ZN16QBluetoothSocketC1EP27QBluetoothSocketBasePrivateN21QBluetoothServiceInfo8ProtocolEP7QObject(
-    QBluetoothSocketBasePrivate *d,
-    QBluetoothServiceInfo::Protocol socketType,
-    QObject *parent) {
-  return new CuteQBluetoothSocket(d, socketType, parent);
-}
-#endif  // QT_CONFIG(bluez)
-
 //  a Python function taken by a CuteQBluetoothSocket, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -949,31 +907,6 @@ qint64 ritual_own_ZN16QBluetoothSocket8readDataEPcx(
       data,
       maxSize);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QBluetoothSocketBasePrivate *
-//      QBluetoothSocket::d_ptr
-extern "C" Q_DECL_EXPORT
-QBluetoothSocketBasePrivate *ritual_get_16QBluetoothSocket5d_ptr(
-    QBluetoothSocket *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QBluetoothSocketBasePrivate *
-//      QBluetoothSocket::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QBluetoothSocket5d_ptr(
-    QBluetoothSocket *self,
-    QBluetoothSocketBasePrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  qint64 QBluetoothSocket::writeData(const char *data, qint64 maxSize)
 extern "C" Q_DECL_EXPORT

@@ -388,19 +388,7 @@ void ritual_ZN10Qt3DRender5Quick8QScene2D19mouseEnabledChangedEb(
   self->mouseEnabledChanged(enabled);
 }
 
-//  QScene2DPrivate *Qt3DRender::Quick::QScene2D::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::Quick::QScene2DPrivate *ritual_ZN10Qt3DRender5Quick8QScene2D6d_funcEv(
-    Qt3DRender::Quick::QScene2D *self) {
-  return self->d_func();
-}
 
-//  const QScene2DPrivate *Qt3DRender::Quick::QScene2D::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::Quick::QScene2DPrivate *ritual_ZNK10Qt3DRender5Quick8QScene2D6d_funcEv(
-    const Qt3DRender::Quick::QScene2D *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_Quick_QScene2D, for the
 //      function named by the key

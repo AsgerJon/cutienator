@@ -178,8 +178,6 @@
     "ritual_ZN10QSslSocket9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],
-    "ritual_ZN10QSslSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QSslSocket6d_funcEv": ["address", "address"],
     "ritual_take_QSslSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSslSocket": ["address"],
     "ritual_own_ZN10QSslSocket6resumeEv": ["nothing", "address"],

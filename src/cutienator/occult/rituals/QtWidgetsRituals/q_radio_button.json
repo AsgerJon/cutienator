@@ -32,8 +32,6 @@
     "ritual_ZNK12QRadioButton15initStyleOptionEP18QStyleOptionButton": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QRadioButton6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QRadioButton6d_funcEv": ["address", "address"],
     "ritual_take_QRadioButton": ["bool", "address", "chars", "address"],
     "ritual_method_list_QRadioButton": ["address"],
     "ritual_own_ZNK12QRadioButton8sizeHintEv": ["address", "address"],

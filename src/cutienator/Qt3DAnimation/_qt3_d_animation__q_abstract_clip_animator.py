@@ -41,13 +41,13 @@ class QAbstractClipAnimator(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAbstractClipAnimator that has a
-  ritual and that Python can call so far, 20 names in all: 'metaObject',
+  ritual and that Python can call so far, 19 names in all: 'metaObject',
   'tr', 'isRunning', 'channelMapper', 'loopCount', 'clock', 'normalizedTime',
   'setRunning', 'setChannelMapper', 'setLoopCount', 'setClock',
   'setNormalizedTime', 'start', 'stop', 'runningChanged',
   'channelMapperChanged', 'loopCountChanged', 'clockChanged',
-  'normalizedTimeChanged', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'normalizedTimeChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +60,11 @@ class QAbstractClipAnimator(Qt3DCore.QComponent):
   - Qt's 'Qt3DAnimation::QAbstractClipAnimator::~QAbstractClipAnimator()':
     the destructor: Python never removes a C++
     Qt3DAnimation::QAbstractClipAnimator.
-  - Qt's 'const QAbstractClipAnimatorPrivate
-    *Qt3DAnimation::QAbstractClipAnimator::d_func() const': takes in Python
-    what 'QAbstractClipAnimatorPrivate
-    *Qt3DAnimation::QAbstractClipAnimator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 not a gap.
+  5 of the 28 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -162,13 +158,6 @@ class QAbstractClipAnimator(Qt3DCore.QComponent):
       'runningChanged', 'channelMapperChanged', 'loopCountChanged',
       'clockChanged', 'normalizedTimeChanged',
   )
-
-  #  What C++ makes a Qt3DAnimation::QAbstractClipAnimator of, unasked, where
-  #  a Qt3DAnimation::QAbstractClipAnimator is taken: the one argument of
-  #  each constructor Qt does not declare 'explicit'. A call given one of
-  #  these where a Qt3DAnimation::QAbstractClipAnimator is taken makes one of
-  #  it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DAnimation.QAbstractClipAnimatorPrivate',)
 
   #  A C++ Qt3DAnimation::QAbstractClipAnimator Python makes is of a Cute++
   #  class, in which Python can take functions over. This ritual hands one
@@ -457,45 +446,6 @@ class QAbstractClipAnimator(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QAbstractClipAnimatorPrivate'])
-  @overload(
-      WAIT['Qt3DAnimation.QAbstractClipAnimatorPrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DAnimation.QAbstractClipAnimatorPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QAbstractClipAnimatorPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QAbstractClipAnimator::QAbstractClipAnimator(
-    QAbstractClipAnimatorPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractclipanimator.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QAbstractClipAnimatorPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QAbstractClipAnimator::QAbstractClipAnimator(
-    #      QAbstractClipAnimatorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractClipAnimator, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation21QAbstractClipAnimatorC1ERNS_28QAbstractC'
-        'lipAnimatorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,25 +612,3 @@ class QAbstractClipAnimator(Qt3DCore.QComponent):
         'ngedEf',
         index,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAbstractClipAnimatorPrivate]:
-    """
-    Calls Qt's 'QAbstractClipAnimatorPrivate
-    *Qt3DAnimation::QAbstractClipAnimator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractclipanimator.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAbstractClipAnimatorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractClipAnimatorPrivate
-    #      *Qt3DAnimation::QAbstractClipAnimator::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation21QAbstractClipAnimator6d_funcEv',
-    )
-    return Qt3DAnimation.QAbstractClipAnimatorPrivate._cuteAt(address)

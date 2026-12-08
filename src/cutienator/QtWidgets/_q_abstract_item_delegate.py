@@ -20,10 +20,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QModelIndex
-  from ..QtCore import QObjectPrivate, QSize
+  from ..QtCore import QSize
   from ..QtGui import QHelpEvent, QPainter
-  from . import QAbstractItemDelegatePrivate, QAbstractItemView
-  from . import QStyleOptionViewItem, QWidget
+  from . import QAbstractItemView, QStyleOptionViewItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +32,6 @@ else:
   QEvent = WAIT['QEvent']
   QHelpEvent = WAIT['QHelpEvent']
   QModelIndex = WAIT['QModelIndex']
-  QObjectPrivate = WAIT['QObjectPrivate']
   QPainter = WAIT['QPainter']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
   QWidget = WAIT['QWidget']
@@ -55,12 +53,11 @@ class QAbstractItemDelegate(QObject):
   -----------
 
   Every function of Qt's QAbstractItemDelegate that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'paint',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'paint',
   'sizeHint', 'createEditor', 'destroyEditor', 'setEditorData',
   'setModelData', 'updateEditorGeometry', 'editorEvent', 'handleEditorEvent',
   'helpEvent', 'paintingRoles', 'commitData', 'closeEditor',
-  'sizeHintChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'sizeHintChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,14 +68,11 @@ class QAbstractItemDelegate(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemDelegate::~QAbstractItemDelegate()': the destructor:
     Python never removes a C++ QAbstractItemDelegate.
-  - Qt's 'const QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func()
-    const': takes in Python what 'QAbstractItemDelegatePrivate
-    *QAbstractItemDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 27 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -168,12 +162,6 @@ class QAbstractItemDelegate(QObject):
   #  The signals Qt declares in QAbstractItemDelegate, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('commitData', 'closeEditor', 'sizeHintChanged')
-
-  #  What C++ makes a QAbstractItemDelegate of, unasked, where a
-  #  QAbstractItemDelegate is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QAbstractItemDelegate is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObjectPrivate',)
 
   #  A C++ QAbstractItemDelegate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -544,43 +532,7 @@ class QAbstractItemDelegate(QObject):
     #  QAbstractItemDelegate::QAbstractItemDelegate(QObject *parent)
     self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QAbstractItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QObjectPrivate)
-  @overload(QObjectPrivate, QObject)
-  @overload(QObjectPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QObjectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractitemdelegate.html#QAbstractItemDelegate
-
-    Parameters
-    ----------
-
-    dd : QObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0,
-    #      QObject *parent)
-    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -805,7 +757,7 @@ class QAbstractItemDelegate(QObject):
     return self.uglySide.call(
         'ritual_ZN21QAbstractItemDelegate17handleEditorEventEP7QObjectP6QEv'
         'ent',
-        self._addressOf(object, 'QObject'), self._addressOf(event),
+        self._addressOf(object), self._addressOf(event),
     )
 
   @overload(QHelpEvent, QAbstractItemView, QStyleOptionViewItem, QModelIndex)
@@ -940,22 +892,3 @@ class QAbstractItemDelegate(QObject):
         'ritual_ZN21QAbstractItemDelegate15sizeHintChangedERK11QModelIndex',
         self._valueOf(a0),
     )
-
-  def d_func(self) -> Optional[QAbstractItemDelegatePrivate]:
-    """
-    Calls Qt's 'QAbstractItemDelegatePrivate
-    *QAbstractItemDelegate::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractitemdelegate.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractItemDelegatePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func()
-    address = self.uglySide.call('ritual_ZN21QAbstractItemDelegate6d_funcEv')
-    from . import QAbstractItemDelegatePrivate
-    return QAbstractItemDelegatePrivate._cuteAt(address)

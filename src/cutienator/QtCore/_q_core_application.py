@@ -17,25 +17,22 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QEventLoop, QObject, QStringList, QtPrivate
+from . import Qt, QEventLoop, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from . import QAbstractEventDispatcher, QAbstractNativeEventFilter
-  from . import QCoreApplicationPrivate, QDeadlineTimer, QEvent, QMetaObject
-  from . import QPermission, QPostEventList, QTranslator
+  from . import QDeadlineTimer, QEvent, QMetaObject, QPermission, QTranslator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractEventDispatcher = WAIT['QAbstractEventDispatcher']
   QAbstractNativeEventFilter = WAIT['QAbstractNativeEventFilter']
-  QCoreApplicationPrivate = WAIT['QCoreApplicationPrivate']
   QDeadlineTimer = WAIT['QDeadlineTimer']
   QEvent = WAIT['QEvent']
   QPermission = WAIT['QPermission']
-  QPostEventList = WAIT['QPostEventList']
   QTranslator = WAIT['QTranslator']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -613,8 +610,7 @@ class QCoreApplication(QObject):
     #  bool QCoreApplication::sendEvent(QObject *receiver, QEvent *event)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication9sendEventEP7QObjectP6QEvent',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
+        CuteMixin._addressOf(receiver), CuteMixin._addressOf(event),
     )
 
   @staticmethod
@@ -655,8 +651,8 @@ class QCoreApplication(QObject):
     #      priority)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication9postEventEP7QObjectP6QEventi',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event), priority,
+        CuteMixin._addressOf(receiver), CuteMixin._addressOf(event),
+        priority,
     )
 
   @staticmethod
@@ -690,7 +686,7 @@ class QCoreApplication(QObject):
     #      event_type)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver, 'QObject'), event_type,
+        CuteMixin._addressOf(receiver), event_type,
     )
 
   @staticmethod
@@ -724,7 +720,7 @@ class QCoreApplication(QObject):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QCoreApplication18removePostedEventsEP7QObjecti',
-        CuteMixin._addressOf(receiver, 'QObject'), eventType,
+        CuteMixin._addressOf(receiver), eventType,
     )
 
   @staticmethod
@@ -1117,126 +1113,6 @@ class QCoreApplication(QObject):
     #  void QCoreApplication::exit(int retcode)
     Rituals.callFrom('QtCore', 'ritual_ZN16QCoreApplication4exitEi', retcode)
 
-  @staticmethod
-  @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
-  def sendSpontaneousEvent(
-      receiver: Optional[QObject],
-      event: Optional[QEvent],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QCoreApplication::sendSpontaneousEvent(QObject
-    *receiver, QEvent *event)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoreapplication.html#sendSpontaneousEvent
-
-    Parameters
-    ----------
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QCoreApplication::sendSpontaneousEvent(QObject *receiver, QEvent
-    #      *event)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QCoreApplication20sendSpontaneousEventEP7QObjectP6QEven'
-        't',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
-    )
-
-  @staticmethod
-  @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
-  def notifyInternal2(
-      receiver: Optional[QObject],
-      event: Optional[QEvent],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QCoreApplication::notifyInternal2(QObject *receiver,
-    QEvent *a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoreapplication.html#notifyInternal2
-
-    Parameters
-    ----------
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QCoreApplication::notifyInternal2(QObject *receiver, QEvent *a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QCoreApplication15notifyInternal2EP7QObjectP6QEvent',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event),
-    )
-
-  @staticmethod
-  @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
-  @overload(QObject, QEvent, QEvent)
-  @overload(QObject, QEvent, NoneType)
-  @overload(QObject, NoneType, QEvent)
-  @overload(QObject, NoneType, NoneType)
-  @overload(NoneType, QEvent, QEvent)
-  @overload(NoneType, QEvent, NoneType)
-  @overload(NoneType, NoneType, QEvent)
-  @overload(NoneType, NoneType, NoneType)
-  def forwardEvent(
-      receiver: Optional[QObject],
-      event: Optional[QEvent],
-      originatingEvent: Optional[QEvent] = None,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QCoreApplication::forwardEvent(QObject *receiver, QEvent
-    *event, QEvent *originatingEvent)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#forwardEvent
-
-    Parameters
-    ----------
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    originatingEvent : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  bool QCoreApplication::forwardEvent(QObject *receiver, QEvent *event,
-    #      QEvent *originatingEvent)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QCoreApplication12forwardEventEP7QObjectP6QEventS3_',
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event), CuteMixin._addressOf(originatingEvent),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1263,6 +1139,17 @@ class QCoreApplication(QObject):
   __take_ritual__ = 'ritual_take_QCoreApplication'
 
   #  The functions Qt calls itself that QCoreApplication is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'compressEvent': (
+          'bool QCoreApplication::compressEvent(QEvent *, QObject *, '
+          'QPostEventList *)',
+      ),
+  }
+
+  #  The functions Qt calls itself that QCoreApplication is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -1273,16 +1160,6 @@ class QCoreApplication(QObject):
            (
                ('address', 'address', 'QtCore:QObject'),
                ('address', 'address', 'QtCore:QEvent'),
-           )),
-      ),
-      'compressEvent': (
-          ('_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPostE'
-           'ventList',
-           ('bool', 'number', ''),
-           (
-               ('address', 'address', 'QtCore:QEvent'),
-               ('address', 'address', 'QtCore:QObject'),
-               ('address', 'address', 'QtCore:QPostEventList'),
            )),
       ),
   }
@@ -1400,30 +1277,6 @@ class QCoreApplication(QObject):
     ))
     self._getUglySide()
 
-  @overload(QCoreApplicationPrivate)
-  def __init__(self, p: QCoreApplicationPrivate) -> None:
-    """
-    Calls Qt's 'QCoreApplication::QCoreApplication(QCoreApplicationPrivate
-    &p)' at once: nearly every other object of Qt can only be made after the
-    application.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoreapplication.html#QCoreApplication
-
-    Parameters
-    ----------
-
-    p : QCoreApplicationPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCoreApplication::QCoreApplication(QCoreApplicationPrivate &p)
-    self._noteCreation(QCoreApplication, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QCoreApplicationC1ER23QCoreApplicationPrivate',
-        self._addressOf(p),
-    ))
-    self._getUglySide()
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1443,24 +1296,6 @@ class QCoreApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QCoreApplicationPrivate]:
-    """
-    Calls Qt's 'QCoreApplicationPrivate *QCoreApplication::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoreapplication.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoreApplicationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoreApplicationPrivate *QCoreApplication::d_func()
-    address = self.uglySide.call('ritual_ZN16QCoreApplication6d_funcEv')
-    from . import QCoreApplicationPrivate
-    return QCoreApplicationPrivate._cuteAt(address)
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
@@ -1492,7 +1327,7 @@ class QCoreApplication(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QCoreApplication6notifyEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(receiver, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(receiver), self._addressOf(event),
     )
 
   @overload(QPermission)
@@ -1663,100 +1498,6 @@ class QCoreApplication(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QCoreApplication5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  @overload(QEvent, QObject, QPostEventList)
-  @overload(QEvent, QObject, NoneType)
-  @overload(QEvent, NoneType, QPostEventList)
-  @overload(QEvent, NoneType, NoneType)
-  @overload(NoneType, QObject, QPostEventList)
-  @overload(NoneType, QObject, NoneType)
-  @overload(NoneType, NoneType, QPostEventList)
-  @overload(NoneType, NoneType, NoneType)
-  def compressEvent(
-      self,
-      event: Optional[QEvent],
-      receiver: Optional[QObject],
-      postedEvents: Optional[QPostEventList],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QCoreApplication::compressEvent(QEvent *a0, QObject
-    *receiver, QPostEventList *a2)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoreapplication.html#compressEvent
-
-    Parameters
-    ----------
-
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    postedEvents : Optional[QPostEventList]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QCoreApplication::compressEvent(QEvent *a0, QObject *receiver,
-    #      QPostEventList *a2)
-    ritual = (
-        'ritual_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPo'
-        'stEventList')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN16QCoreApplication13compressEventEP6QEventP7QObject'
-          'P14QPostEventList')
-    return self.uglySide.call(
-        ritual,
-        self._addressOf(event), self._addressOf(receiver, 'QObject'),
-        self._addressOf(postedEvents),
-    )
-
-  @overload(QPermission, WAIT['QtPrivate.QSlotObjectBase'], QObject)
-  @overload(QPermission, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
-  @overload(QPermission, NoneType, QObject)
-  @overload(QPermission, NoneType, NoneType)
-  def requestPermissionImpl(
-      self,
-      permission: QPermission,
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-      context: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'void QCoreApplication::requestPermissionImpl(const
-    QPermission &permission, QtPrivate::QSlotObjectBase *slotObj, const
-    QObject *context)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoreapplication.html#requestPermissionImpl
-
-    Parameters
-    ----------
-
-    permission : QPermission
-      Passed on as a value: Qt reads the C++ QPermission, which stays
-      Python's own.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QCoreApplication::requestPermissionImpl(const QPermission
-    #      &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
-    #      *context)
-    self.uglySide.call(
-        'ritual_ZN16QCoreApplication21requestPermissionImplERK11QPermission'
-        'PN9QtPrivate15QSlotObjectBaseEPK7QObject',
-        self._valueOf(permission), self._addressOf(slotObj,
-        'QtPrivate::QSlotObjectBase'), self._addressOf(context, 'QObject'),
-    )
 
   @overload(type)
   def nativeInterface(self, cls: type) -> Any:

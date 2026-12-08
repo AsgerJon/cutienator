@@ -27,9 +27,6 @@
     "ritual_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv": [
       "address", "address"
     ],
-    "ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK8Qt3DCore15QAbstractAspect12rootEntityIdEv": [
       "address", "address"
     ],
@@ -39,30 +36,6 @@
     "ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMetaObject": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv": ["nothing", "address"],
-    "ritual_ZN8Qt3DCore15QAbstractAspect9frameDoneEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QAbstractAspect6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore15QAbstractAspect6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QAbstractAspect": [
       "bool", "address", "chars", "address"
     ],

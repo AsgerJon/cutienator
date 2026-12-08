@@ -21,14 +21,13 @@ from ..QtCore import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QObjectPrivate
+  from ..QtCore import QByteArray, QMetaObject
   from . import QWaylandCompositorExtension
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QObjectPrivate = WAIT['QObjectPrivate']
   QWaylandCompositorExtension = WAIT['QWaylandCompositorExtension']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,7 +48,7 @@ class QWaylandObject(QObject):
 
   Every function of Qt's QWaylandObject that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'extension', 'extensions',
-  'addExtension', 'removeExtension'. It can be made from Python, in 2 ways;
+  'addExtension', 'removeExtension'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QWaylandObject that Python can
   read are attributes, 1 in all: 'extension_vector'; see the section
   'NAMESPACE'.
@@ -67,7 +66,7 @@ class QWaylandObject(QObject):
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  3 of the 14 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -144,7 +143,7 @@ class QWaylandObject(QObject):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QWaylandObject is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject', 'QObjectPrivate',)
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QWaylandObject Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -281,41 +280,7 @@ class QWaylandObject(QObject):
     #  QWaylandObject::QWaylandObject(QObject *parent)
     self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QObjectPrivate)
-  @overload(QObjectPrivate, QObject)
-  @overload(QObjectPrivate, NoneType)
-  def __init__(
-      self,
-      d: QObjectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandObject::QWaylandObject(QObjectPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandobject.html#QWaylandObject
-
-    Parameters
-    ----------
-
-    d : QObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWaylandObject::QWaylandObject(QObjectPrivate &d, QObject *parent)
-    self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN14QWaylandObjectC1ER14QObjectPrivateP7QObject',
-        self._addressOf(d, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

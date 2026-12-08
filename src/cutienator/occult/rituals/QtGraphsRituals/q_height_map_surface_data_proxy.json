@@ -20,10 +20,6 @@
     "ritual_ZN26QHeightMapSurfaceDataProxy2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN26QHeightMapSurfaceDataProxy6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QHeightMapSurfaceDataProxy6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN26QHeightMapSurfaceDataProxyC1EP7QObject": [
       "address", "address"
     ],
@@ -117,9 +113,6 @@
     ],
     "ritual_ZN26QHeightMapSurfaceDataProxy17autoScaleYChangedEb": [
       "nothing", "address", "bool"
-    ],
-    "ritual_ZN26QHeightMapSurfaceDataProxyC1ER33QHeightMapSurfaceDataProxyPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_ZN26QHeightMapSurfaceDataProxy20handlePendingResolveEv": [
       "nothing", "address"

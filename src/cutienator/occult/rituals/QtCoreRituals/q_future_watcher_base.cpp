@@ -6,7 +6,6 @@
 #include <QtCore/qfuturewatcher.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
-#include <QtCore/qfutureinterface.h>
 
 //  Only a class built on QFutureWatcherBase may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -48,20 +47,6 @@ QString *ritual_ZN18QFutureWatcherBase2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QFutureWatcherBase::tr(s, c, n));
-}
-
-//  QFutureWatcherBasePrivate *QFutureWatcherBase::d_func()
-extern "C" Q_DECL_EXPORT
-QFutureWatcherBasePrivate *ritual_ZN18QFutureWatcherBase6d_funcEv(
-    QFutureWatcherBase *self) {
-  return self->d_func();
-}
-
-//  const QFutureWatcherBasePrivate *QFutureWatcherBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFutureWatcherBasePrivate *ritual_ZNK18QFutureWatcherBase6d_funcEv(
-    const QFutureWatcherBase *self) {
-  return self->d_func();
 }
 
 //  int QFutureWatcherBase::progressValue() const
@@ -342,20 +327,6 @@ void ritual_ZN18QFutureWatcherBase25disconnectOutputInterfaceEb(
     QFutureWatcherBase *self,
     bool pendingAssignment) {
   self->disconnectOutputInterface(pendingAssignment);
-}
-
-//  const QFutureInterfaceBase &QFutureWatcherBase::futureInterface() const
-extern "C" Q_DECL_EXPORT
-QFutureInterfaceBase *ritual_ZNK18QFutureWatcherBase15futureInterfaceEv(
-    const QFutureWatcherBase *self) {
-  return new QFutureInterfaceBase(self->futureInterface());
-}
-
-//  QFutureInterfaceBase &QFutureWatcherBase::futureInterface()
-extern "C" Q_DECL_EXPORT
-QFutureInterfaceBase *ritual_ZN18QFutureWatcherBase15futureInterfaceEv(
-    QFutureWatcherBase *self) {
-  return &(self->futureInterface());
 }
 
 //  bool QFutureWatcherBase::event(QEvent *event)

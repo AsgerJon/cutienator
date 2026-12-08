@@ -32,11 +32,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK10Qt3DRender7QEffect10techniquesEv": ["address", "address"],
-    "ritual_ZN10Qt3DRender7QEffectC1ERNS_14QEffectPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender7QEffect6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender7QEffect6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QEffect": [
       "bool", "address", "chars", "address"
     ],

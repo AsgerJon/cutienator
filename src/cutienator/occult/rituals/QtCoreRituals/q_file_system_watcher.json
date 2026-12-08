@@ -15,8 +15,6 @@
     "ritual_ZN18QFileSystemWatcher2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QFileSystemWatcher6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QFileSystemWatcher6d_funcEv": ["address", "address"],
     "ritual_ZN18QFileSystemWatcherC1EP7QObject": ["address", "address"],
     "ritual_ZN18QFileSystemWatcherC1ERK5QListI7QStringEP7QObject": [
       "address", "address", "address"
@@ -42,7 +40,9 @@
     "ritual_ZN18QFileSystemWatcher16directoryChangedERK7QStringNS_14QPrivateSignalE": [
       "nothing", "address", "text"
     ],
-    "ritual_take_QFileSystemWatcher": ["bool", "address", "chars", "address"],
+    "ritual_take_QFileSystemWatcher": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_QFileSystemWatcher": ["address"]
   }
 }

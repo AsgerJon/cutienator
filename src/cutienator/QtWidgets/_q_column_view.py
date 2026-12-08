@@ -22,13 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QItemSelection, QMetaObject
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QRegion, QResizeEvent
-  from . import QColumnViewPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
-  QColumnViewPrivate = WAIT['QColumnViewPrivate']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
   QPoint = WAIT['QPoint']
@@ -52,7 +50,7 @@ class QColumnView(QAbstractItemView):
   -----------
 
   Every function of Qt's QColumnView that has a ritual and that Python can
-  call so far, 32 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
+  call so far, 31 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
   'indexAt', 'scrollTo', 'sizeHint', 'visualRect', 'setModel',
   'setSelectionModel', 'setRootIndex', 'selectAll', 'setResizeGripsVisible',
   'resizeGripsVisible', 'setPreviewColumnVisible', 'isPreviewColumnVisible',
@@ -60,8 +58,7 @@ class QColumnView(QAbstractItemView):
   'isIndexHidden', 'moveCursor', 'resizeEvent', 'setSelection',
   'visualRegionForSelection', 'horizontalOffset', 'verticalOffset',
   'rowsInserted', 'currentChanged', 'scrollContentsBy', 'createColumn',
-  'initializeColumn', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'initializeColumn'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,13 +69,11 @@ class QColumnView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QColumnView::~QColumnView()': the destructor: Python never removes
     a C++ QColumnView.
-  - Qt's 'const QColumnViewPrivate *QColumnView::d_func() const': takes in
-    Python what 'QColumnViewPrivate *QColumnView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 42 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 42 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -153,12 +148,6 @@ class QColumnView(QAbstractItemView):
   #  The signals Qt declares in QColumnView, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('updatePreviewWidget',)
-
-  #  What C++ makes a QColumnView of, unasked, where a QColumnView is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QColumnView is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QColumnViewPrivate',)
 
   #  A C++ QColumnView Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -644,39 +633,6 @@ class QColumnView(QAbstractItemView):
         self._addressOf(parent),
     ))
 
-  @overload(QColumnViewPrivate)
-  @overload(QColumnViewPrivate, QWidget)
-  @overload(QColumnViewPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QColumnViewPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#QColumnView
-
-    Parameters
-    ----------
-
-    dd : QColumnViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)
-    self._noteCreation(QColumnView, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN11QColumnViewC1ER18QColumnViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -964,21 +920,3 @@ class QColumnView(QAbstractItemView):
         'ritual_ZNK11QColumnView16initializeColumnEP17QAbstractItemView',
         self._addressOf(column),
     )
-
-  def d_func(self) -> Optional[QColumnViewPrivate]:
-    """
-    Calls Qt's 'QColumnViewPrivate *QColumnView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QColumnViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QColumnViewPrivate *QColumnView::d_func()
-    address = self.uglySide.call('ritual_ZN11QColumnView6d_funcEv')
-    from . import QColumnViewPrivate
-    return QColumnViewPrivate._cuteAt(address)

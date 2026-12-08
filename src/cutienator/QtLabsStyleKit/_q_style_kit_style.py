@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QPainter, QPalette
   from ..QtWidgets import QApplication, QStyleHintReturn, QStyleOption
   from ..QtWidgets import QStyleOptionComplex, QWidget
-  from . import QStyleKitStylePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -56,15 +55,15 @@ class QStyleKitStyle(QCommonStyle):
   -----------
 
   Every function of Qt's QStyleKitStyle that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'stylePath',
+  call so far, 26 names in all: 'metaObject', 'tr', 'stylePath',
   'setStylePath', 'themeName', 'setThemeName', 'availableThemeNames',
   'customThemeNames', 'drawPrimitive', 'drawControl', 'subElementRect',
   'drawComplexControl', 'hitTestComplexControl', 'subControlRect',
   'sizeFromContents', 'pixelMetric', 'styleHint', 'standardPalette',
   'polish', 'unpolish', 'eventFilter', 'event', 'stylePathChanged',
   'themeNameChanged', 'availableThemeNamesChanged',
-  'customThemeNamesChanged', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'customThemeNamesChanged'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,13 +74,11 @@ class QStyleKitStyle(QCommonStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStyleKitStyle::~QStyleKitStyle()': the destructor: Python never
     removes a C++ QStyleKitStyle.
-  - Qt's 'const QStyleKitStylePrivate *QStyleKitStyle::d_func() const': takes
-    in Python what 'QStyleKitStylePrivate *QStyleKitStyle::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 42 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 42 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -1043,7 +1040,7 @@ class QStyleKitStyle(QCommonStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStyleKitStyle11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(watched, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(watched), self._addressOf(event),
     )
 
   @overload(QEvent)
@@ -1159,21 +1156,3 @@ class QStyleKitStyle(QCommonStyle):
         'ngE',
         self._valueOf(customThemeNames),
     )
-
-  def d_func(self) -> Optional[QStyleKitStylePrivate]:
-    """
-    Calls Qt's 'QStyleKitStylePrivate *QStyleKitStyle::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstylekitstyle.html#d_func
-
-    Returns
-    -------
-
-    Optional[QStyleKitStylePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStyleKitStylePrivate *QStyleKitStyle::d_func()
-    address = self.uglySide.call('ritual_ZN14QStyleKitStyle6d_funcEv')
-    from . import QStyleKitStylePrivate
-    return QStyleKitStylePrivate._cuteAt(address)

@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtPdf import QPdfDocument
-  from . import QPdfPageSelectorPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +43,10 @@ class QPdfPageSelector(QWidget):
   -----------
 
   Every function of Qt's QPdfPageSelector that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'setDocument',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'setDocument',
   'document', 'currentPage', 'currentPageLabel', 'setCurrentPage',
-  'documentChanged', 'currentPageChanged', 'currentPageLabelChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'documentChanged', 'currentPageChanged', 'currentPageLabelChanged'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +57,11 @@ class QPdfPageSelector(QWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfPageSelector::~QPdfPageSelector()': the destructor: Python
     never removes a C++ QPdfPageSelector.
-  - Qt's 'const QPdfPageSelectorPrivate *QPdfPageSelector::d_func() const':
-    takes in Python what 'QPdfPageSelectorPrivate
-    *QPdfPageSelector::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -401,21 +397,3 @@ class QPdfPageSelector(QWidget):
         'ritual_ZN16QPdfPageSelector23currentPageLabelChangedERK7QString',
         label,
     )
-
-  def d_func(self) -> Optional[QPdfPageSelectorPrivate]:
-    """
-    Calls Qt's 'QPdfPageSelectorPrivate *QPdfPageSelector::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfpageselector.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPdfPageSelectorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPdfPageSelectorPrivate *QPdfPageSelector::d_func()
-    address = self.uglySide.call('ritual_ZN16QPdfPageSelector6d_funcEv')
-    from . import QPdfPageSelectorPrivate
-    return QPdfPageSelectorPrivate._cuteAt(address)

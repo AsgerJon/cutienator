@@ -7,8 +7,8 @@
     "ritual_ZN14MatchCandidateC1ERK7QStringS2_i": [
       "address", "text", "text", "int"
     ],
-    "ritual_ZN14MatchCandidateD1Ev": ["nothing", "address"],
     "ritual_ZN14MatchCandidateC1ERKS_": ["address", "address"],
+    "ritual_ZN14MatchCandidateD1Ev": ["nothing", "address"],
     "ritual_get_14MatchCandidate4name": ["text", "address"],
     "ritual_set_14MatchCandidate4name": ["nothing", "address", "text"],
     "ritual_get_14MatchCandidate9matchText": ["text", "address"],

@@ -1,12 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/qdbusconnectioninterface.h>
 #include <QtCore/qstring.h>
-#include <QtDBus/qdbusconnection.h>
 #include <QtDBus/qdbuserror.h>
 #include <QtDBus/qdbusmessage.h>
 #include <QtCore/qmetaobject.h>
@@ -15,36 +12,6 @@
 #include <QtCore/QString>
 #include <QtDBus/QDBusConnectionInterface>
 #include <QtCore/QVariantMap>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/qdbusconnectioninterface.h>
-#include <QtCore/QByteArray>
-#include <QtCore/QList>
-#include <QtCore/QMap>
-#include <QtCore/QMetaMethod>
-#include <QtCore/QString>
-#include <QtCore/QStringList>
-#include <QtCore/QVariant>
-#include <QtCore/QDebug>
-#include <QtDBus/private/qdbusutil_p.h>          // for the DBUS_* constants
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-using namespace Qt::StringLiterals;
-
-//  from src/dbus/qdbusconnectioninterface.cpp, line 122, as _ZN24QDBusConnectionInterface19staticInterfaceNameEv
-#if !defined(QT_NO_DBUS)
-inline const char *QDBusConnectionInterface::staticInterfaceName()
-{ return "org.freedesktop.DBus"; }
-#endif  // !defined(QT_NO_DBUS)
-//  -----------------------------------------------------------------------
 
 //  Only a class built on QDBusConnectionInterface may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -86,30 +53,6 @@ QString *ritual_ZN24QDBusConnectionInterface2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QDBusConnectionInterface::tr(s, c, n));
-}
-
-#if !defined(QT_NO_DBUS)
-//  const char *QDBusConnectionInterface::staticInterfaceName()
-extern "C" Q_DECL_EXPORT
-const char *ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv() {
-  return QDBusConnectionInterface::staticInterfaceName();
-}
-#endif  // !defined(QT_NO_DBUS)
-
-//  QDBusConnectionInterface::QDBusConnectionInterface(const QDBusConnection
-//      &connection, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QDBusConnectionInterface *ritual_ZN24QDBusConnectionInterfaceC1ERK15QDBusConnectionP7QObject(
-    const QDBusConnection *connection,
-    QObject *parent) {
-  return new QDBusConnectionInterface(*connection, parent);
-}
-
-//  QDBusConnectionInterface::~QDBusConnectionInterface()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QDBusConnectionInterfaceD1Ev(
-    QDBusConnectionInterface *self) {
-  delete self;
 }
 
 //  QDBusReply<QStringList>

@@ -39,20 +39,6 @@ QString *ritual_ZN15QWaylandPointer2trEPKcS1_i(
   return new QString(QWaylandPointer::tr(s, c, n));
 }
 
-//  QWaylandPointerPrivate *QWaylandPointer::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandPointerPrivate *ritual_ZN15QWaylandPointer6d_funcEv(
-    QWaylandPointer *self) {
-  return self->d_func();
-}
-
-//  const QWaylandPointerPrivate *QWaylandPointer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandPointerPrivate *ritual_ZNK15QWaylandPointer6d_funcEv(
-    const QWaylandPointer *self) {
-  return self->d_func();
-}
-
 //  QWaylandPointer::QWaylandPointer(QWaylandSeat *seat, QObject *parent)
 extern "C" Q_DECL_EXPORT
 QWaylandPointer *ritual_ZN15QWaylandPointerC1EP12QWaylandSeatP7QObject(
@@ -203,24 +189,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QWaylandPointer20buttonPressedChangedEv(
     QWaylandPointer *self) {
   self->buttonPressedChanged();
-}
-
-//  void QWaylandPointer::enteredSurfaceDestroyed(void *data)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QWaylandPointer23enteredSurfaceDestroyedEPv(
-    QWaylandPointer *self,
-    void *data) {
-  self->enteredSurfaceDestroyed(data);
-}
-
-//  void QWaylandPointer::pointerFocusChanged(QWaylandView *newFocus,
-//      QWaylandView *oldFocus)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QWaylandPointer19pointerFocusChangedEP12QWaylandViewS1_(
-    QWaylandPointer *self,
-    QWaylandView *newFocus,
-    QWaylandView *oldFocus) {
-  self->pointerFocusChanged(newFocus, oldFocus);
 }
 
 //  uint QWaylandPointer::sendMousePressEvent(Qt::MouseButton button)

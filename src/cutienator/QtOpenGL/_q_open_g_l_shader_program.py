@@ -58,7 +58,7 @@ class QOpenGLShaderProgram(QObject):
   -----------
 
   Every function of Qt's QOpenGLShaderProgram that has a ritual and that
-  Python can call so far, 38 names in all: 'metaObject', 'tr', 'addShader',
+  Python can call so far, 35 names in all: 'metaObject', 'tr', 'addShader',
   'removeShader', 'shaders', 'addShaderFromSourceCode',
   'addShaderFromSourceFile', 'addCacheableShaderFromSourceCode',
   'addCacheableShaderFromSourceFile', 'removeAllShaders', 'link', 'isLinked',
@@ -69,8 +69,8 @@ class QOpenGLShaderProgram(QObject):
   'bindAttributeLocation', 'attributeLocation', 'setAttributeValue',
   'setAttributeArray', 'setAttributeBuffer', 'enableAttributeArray',
   'disableAttributeArray', 'uniformLocation', 'setUniformValue',
-  'setUniformValueArray', 'hasOpenGLShaderPrograms', 'shaderDestroyed',
-  'd_func', 'init'. It can be made from Python, in 1 way; see '__init__'.
+  'setUniformValueArray', 'hasOpenGLShaderPrograms'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -204,15 +204,12 @@ class QOpenGLShaderProgram(QObject):
     const QMatrix4x3 *values, int count)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValueArray(const char *name, const
     QMatrix2x2 *values, int count)' takes.
-  - Qt's 'const QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()
-    const': takes in Python what 'QOpenGLShaderProgramPrivate
-    *QOpenGLShaderProgram::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  10 of the 168 functions Qt declares: 6 takes or gives a type that cannot be
-  passed yet; 2 not a gap; 2 forbidden.
+  14 of the 168 functions Qt declares: 6 not a gap; 6 takes or gives a type
+  that cannot be passed yet; 2 forbidden.
 
   What to expect
   --------------
@@ -2024,7 +2021,7 @@ class QOpenGLShaderProgram(QObject):
     #      &point)
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram15setUniformValueEiRK7QPointF',
-        location, self._valueOf(point, 'QPointF'),
+        location, self._valueOf(point),
     )
 
   @overload(int, QSize)
@@ -2450,7 +2447,7 @@ class QOpenGLShaderProgram(QObject):
     #      QPointF &point)
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcRK7QPointF',
-        self._bytesOf(name), self._valueOf(point, 'QPointF'),
+        self._bytesOf(name), self._valueOf(point),
     )
 
   @overload(str, QSize)
@@ -3090,7 +3087,7 @@ class QOpenGLShaderProgram(QObject):
     #  QOpenGLShaderProgram::QOpenGLShaderProgram(QObject *parent)
     self._noteCreation(QOpenGLShaderProgram, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLShaderProgramC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3537,38 +3534,3 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram21disableAttributeArrayEPKc',
         self._bytesOf(name),
     )
-
-  def shaderDestroyed(self) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::shaderDestroyed()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#shaderDestroyed
-    """
-    #  void QOpenGLShaderProgram::shaderDestroyed()
-    self.uglySide.call('ritual_ZN20QOpenGLShaderProgram15shaderDestroyedEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglshaderprogram.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLShaderProgramPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()
-    return self.uglySide.call('ritual_ZN20QOpenGLShaderProgram6d_funcEv')
-
-  def init(self) -> bool:
-    """
-    Calls Qt's 'bool QOpenGLShaderProgram::init()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglshaderprogram.html#init
-    """
-    #  bool QOpenGLShaderProgram::init()
-    return self.uglySide.call('ritual_ZN20QOpenGLShaderProgram4initEv')

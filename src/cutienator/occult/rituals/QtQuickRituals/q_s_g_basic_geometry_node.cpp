@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGBasicGeometryNode that Python can take functions over in. Every QSGBasicGeometryNode
 //  Python makes is one. Each function below asks the Python
@@ -29,10 +30,10 @@ public:
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGBasicGeometryNodeCall0 call = reinterpret_cast<CuteQSGBasicGeometryNodeCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGBasicGeometryNodeCall0 cuteCall = reinterpret_cast<CuteQSGBasicGeometryNodeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -40,10 +41,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGBasicGeometryNodeCall1 call = reinterpret_cast<CuteQSGBasicGeometryNodeCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGBasicGeometryNodeCall1 cuteCall = reinterpret_cast<CuteQSGBasicGeometryNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -114,15 +115,6 @@ QSGBasicGeometryNode *ritual_ZN20QSGBasicGeometryNodeC1EN7QSGNode8NodeTypeE(
   return new CuteQSGBasicGeometryNode(type);
 }
 
-//  QSGBasicGeometryNode::QSGBasicGeometryNode(QSGBasicGeometryNodePrivate
-//      &dd, NodeType type)
-extern "C" Q_DECL_EXPORT
-QSGBasicGeometryNode *ritual_ZN20QSGBasicGeometryNodeC1ER27QSGBasicGeometryNodePrivateN7QSGNode8NodeTypeE(
-    QSGBasicGeometryNodePrivate *dd,
-    QSGNode::NodeType type) {
-  return new CuteQSGBasicGeometryNode(*dd, type);
-}
-
 //  a Python function taken by a CuteQSGBasicGeometryNode, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -132,93 +124,6 @@ bool ritual_take_QSGBasicGeometryNode(
     void *call) {
   return static_cast<CuteQSGBasicGeometryNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
-extern "C" Q_DECL_EXPORT
-QSGGeometry *ritual_get_20QSGBasicGeometryNode10m_geometry(
-    QSGBasicGeometryNode *self) {
-  return self->m_geometry;
-}
-
-//  writes the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGBasicGeometryNode10m_geometry(
-    QSGBasicGeometryNode *self,
-    QSGGeometry *value) {
-  self->m_geometry = value;
-}
-
-//  reads the data member int QSGBasicGeometryNode::m_reserved_start_index
-extern "C" Q_DECL_EXPORT
-int ritual_get_20QSGBasicGeometryNode22m_reserved_start_index(
-    QSGBasicGeometryNode *self) {
-  return self->m_reserved_start_index;
-}
-
-//  writes the data member int QSGBasicGeometryNode::m_reserved_start_index
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGBasicGeometryNode22m_reserved_start_index(
-    QSGBasicGeometryNode *self,
-    int value) {
-  self->m_reserved_start_index = value;
-}
-
-//  reads the data member int QSGBasicGeometryNode::m_reserved_end_index
-extern "C" Q_DECL_EXPORT
-int ritual_get_20QSGBasicGeometryNode20m_reserved_end_index(
-    QSGBasicGeometryNode *self) {
-  return self->m_reserved_end_index;
-}
-
-//  writes the data member int QSGBasicGeometryNode::m_reserved_end_index
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGBasicGeometryNode20m_reserved_end_index(
-    QSGBasicGeometryNode *self,
-    int value) {
-  self->m_reserved_end_index = value;
-}
-
-//  reads the data member const QMatrix4x4 * QSGBasicGeometryNode::m_matrix
-extern "C" Q_DECL_EXPORT
-const QMatrix4x4 *ritual_get_20QSGBasicGeometryNode8m_matrix(
-    QSGBasicGeometryNode *self) {
-  return self->m_matrix;
-}
-
-//  writes the data member const QMatrix4x4 * QSGBasicGeometryNode::m_matrix
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGBasicGeometryNode8m_matrix(
-    QSGBasicGeometryNode *self,
-    const QMatrix4x4 *value) {
-  self->m_matrix = value;
-}
-
-//  reads the data member const QSGClipNode *
-//      QSGBasicGeometryNode::m_clip_list
-extern "C" Q_DECL_EXPORT
-const QSGClipNode *ritual_get_20QSGBasicGeometryNode11m_clip_list(
-    QSGBasicGeometryNode *self) {
-  return self->m_clip_list;
-}
-
-//  writes the data member const QSGClipNode *
-//      QSGBasicGeometryNode::m_clip_list
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGBasicGeometryNode11m_clip_list(
-    QSGBasicGeometryNode *self,
-    const QSGClipNode *value) {
-  self->m_clip_list = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGBasicGeometryNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

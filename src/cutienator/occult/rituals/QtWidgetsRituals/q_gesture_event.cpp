@@ -6,6 +6,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGestureEvent that Python can take functions over in. Every QGestureEvent
 //  Python makes is one. Each function below asks the Python
@@ -33,10 +34,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGestureEventCall0 call = reinterpret_cast<CuteQGestureEventCall0>(taken[0]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGestureEventCall0 cuteCall = reinterpret_cast<CuteQGestureEventCall0>(taken[0]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -44,10 +45,10 @@ public:
   //  QEvent *QEvent::clone() const
   QEvent *clone() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGestureEventCall1 call = reinterpret_cast<CuteQGestureEventCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QEvent *>(given);
+      int cuteHandled = 0;
+      CuteQGestureEventCall1 cuteCall = reinterpret_cast<CuteQGestureEventCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QEvent *>(cuteGiven);
     }
     return QEvent::clone();
   }
@@ -186,6 +187,12 @@ QPointF *ritual_ZNK13QGestureEvent18mapToGraphicsSceneERK7QPointF(
 }
 #endif  // QT_CONFIG(graphicsview)
 
+//  QGestureEvent::QGestureEvent(const QGestureEvent &other)
+extern "C" Q_DECL_EXPORT
+QGestureEvent *ritual_ZN13QGestureEventC1ERKS_(const QGestureEvent *other) {
+  return new CuteQGestureEvent(*other);
+}
+
 //  a Python function taken by a CuteQGestureEvent, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -195,59 +202,6 @@ bool ritual_take_QGestureEvent(
     void *call) {
   return static_cast<CuteQGestureEvent *>(self)->take(key, call);
 }
-
-#endif  // !defined(QT_NO_GESTURES)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_GESTURES)
-
-//  QGestureEvent::QGestureEvent(const QGestureEvent &other)
-extern "C" Q_DECL_EXPORT
-QGestureEvent *ritual_ZN13QGestureEventC1ERKS_(const QGestureEvent *other) {
-  return new CuteQGestureEvent(*other);
-}
-
-//  reads the data member QList<QGesture *> QGestureEvent::m_gestures
-extern "C" Q_DECL_EXPORT
-QList<QGesture *> *ritual_get_13QGestureEvent10m_gestures(
-    QGestureEvent *self) {
-  return &self->m_gestures;
-}
-
-//  writes the data member QList<QGesture *> QGestureEvent::m_gestures
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QGestureEvent10m_gestures(
-    QGestureEvent *self,
-    const QList<QGesture *> *value) {
-  self->m_gestures = *value;
-}
-
-//  reads the data member QWidget * QGestureEvent::m_widget
-extern "C" Q_DECL_EXPORT
-QWidget *ritual_get_13QGestureEvent8m_widget(QGestureEvent *self) {
-  return self->m_widget;
-}
-
-//  writes the data member QWidget * QGestureEvent::m_widget
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QGestureEvent8m_widget(
-    QGestureEvent *self,
-    QWidget *value) {
-  self->m_widget = value;
-}
-
-#endif  // !defined(QT_NO_GESTURES)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_GESTURES)
 
 //  the QMetaType of QGestureEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

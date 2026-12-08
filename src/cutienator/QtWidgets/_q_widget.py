@@ -12,12 +12,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QMap, QObject, QSet
+from ..QtCore import Qt, QList, QObject
 from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
@@ -36,14 +34,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QResizeEvent, QScreen, QShowEvent, QTabletEvent
   from ..QtGui import QWheelEvent, QWindow
   from . import QGraphicsEffect, QGraphicsProxyWidget, QLayout, QStyle
-  from . import QWidgetPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAction = WAIT['QAction']
   QActionEvent = WAIT['QActionEvent']
-  QBackingStore = WAIT['QBackingStore']
   QBitmap = WAIT['QBitmap']
   QByteArray = WAIT['QByteArray']
   QCloseEvent = WAIT['QCloseEvent']
@@ -81,7 +77,6 @@ else:
   QStyle = WAIT['QStyle']
   QTabletEvent = WAIT['QTabletEvent']
   QWheelEvent = WAIT['QWheelEvent']
-  QWidgetPrivate = WAIT['QWidgetPrivate']
   QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -103,7 +98,7 @@ class QWidget(QObject, QPaintDevice):
   -----------
 
   Every function of Qt's QWidget that has a ritual and that Python can call
-  so far, 273 names in all: 'metaObject', 'tr', 'd_func', 'devType', 'winId',
+  so far, 269 names in all: 'metaObject', 'tr', 'devType', 'winId',
   'createWinId', 'internalWinId', 'effectiveWinId', 'style', 'setStyle',
   'isTopLevel', 'isWindow', 'isModal', 'windowModality', 'setWindowModality',
   'isEnabled', 'isEnabledTo', 'setEnabled', 'setDisabled',
@@ -166,11 +161,8 @@ class QWidget(QObject, QPaintDevice):
   'changeEvent', 'metric', 'initPainter', 'redirected', 'sharedPainter',
   'inputMethodEvent', 'inputMethodQuery', 'inputMethodHints',
   'setInputMethodHints', 'updateMicroFocus', 'create', 'destroy',
-  'focusNextPrevChild', 'focusNextChild', 'focusPreviousChild',
-  'setBackingStore', 'testAttribute_helper', 'takeLayout'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's QWidget
-  that Python can read are attributes, 1 in all: 'data'; see the section
-  'NAMESPACE'.
+  'focusNextPrevChild', 'focusNextChild', 'focusPreviousChild'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -179,8 +171,6 @@ class QWidget(QObject, QPaintDevice):
     workings.
   - Qt's 'int QWidget::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QWidgetPrivate *QWidget::d_func() const': takes in Python
-    what 'QWidgetPrivate *QWidget::d_func()' takes.
   - Qt's 'QWidget::~QWidget()': the destructor: Python never removes a C++
     QWidget.
   - Qt's 'void QWidget::setTabOrder(std::initializer_list<QWidget *>
@@ -189,7 +179,8 @@ class QWidget(QObject, QPaintDevice):
   What has no ritual
   ------------------
 
-  8 of the 326 functions Qt declares: 4 a template; 2 not a gap; 2 forbidden.
+  14 of the 326 functions Qt declares: 8 not a gap; 4 a template; 2
+  forbidden.
 
   What to expect
   --------------
@@ -697,28 +688,12 @@ class QWidget(QObject, QPaintDevice):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWidget, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @data.GET
-  def _getData(self) -> Optional[QWidgetData]:
-    """
-    Reads Qt's data member 'QWidgetData * QWidget::data'.
-    """
-    #  reads the data member QWidgetData * QWidget::data
-    address = self.uglySide.call('ritual_get_7QWidget4data')
-    from . import QWidgetData
-    return QWidgetData._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1185,8 +1160,7 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPointF QWidget::mapToGlobal(const QPointF &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget11mapToGlobalERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWidget11mapToGlobalERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1240,8 +1214,7 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPointF QWidget::mapFromGlobal(const QPointF &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget13mapFromGlobalERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWidget13mapFromGlobalERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1295,8 +1268,7 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPointF QWidget::mapToParent(const QPointF &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget11mapToParentERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWidget11mapToParentERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1350,8 +1322,7 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPointF QWidget::mapFromParent(const QPointF &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget13mapFromParentERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWidget13mapFromParentERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1412,7 +1383,7 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapTo(const QWidget *a0, const QPointF &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget5mapToEPKS_RK7QPointF',
-        self._addressOf(parent), self._valueOf(pos, 'QPointF'),
+        self._addressOf(parent), self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1480,7 +1451,7 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapFrom(const QWidget *a0, const QPointF &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget7mapFromEPKS_RK7QPointF',
-        self._addressOf(parent), self._valueOf(pos, 'QPointF'),
+        self._addressOf(parent), self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2581,7 +2552,7 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QWidget *QWidget::childAt(const QPointF &p) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget7childAtERK7QPointF', self._valueOf(p, 'QPointF'),
+        'ritual_ZNK7QWidget7childAtERK7QPointF', self._valueOf(p),
     )
     return QWidget._cuteAt(address)
 
@@ -2825,41 +2796,9 @@ class QWidget(QObject, QPaintDevice):
         'ritual_ZNK7QWidget16inputMethodHintsEv',
     ))
 
-  @overload(Qt.WidgetAttribute)
-  def testAttribute_helper(self, attribute: Qt.WidgetAttribute) -> bool:
-    """
-    Calls Qt's 'bool QWidget::testAttribute_helper(Qt::WidgetAttribute a0)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#testAttribute_helper
-
-    Parameters
-    ----------
-
-    attribute : Qt.WidgetAttribute
-      Passed on as its number.
-    """
-    #  bool QWidget::testAttribute_helper(Qt::WidgetAttribute a0) const
-    return self.uglySide.call(
-        'ritual_ZNK7QWidget20testAttribute_helperEN2Qt15WidgetAttributeE',
-        attribute.value,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @data.SET
-  def _setData(self, value: QWidgetData) -> None:
-    """
-    Writes Qt's data member 'QWidgetData * QWidget::data'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QWidgetData
-    if not isinstance(value, (QWidgetData, NoneType)):
-      raise TypeException('data', value, QWidgetData, NoneType)
-    #  writes the data member QWidgetData * QWidget::data
-    self.uglySide.call('ritual_set_7QWidget4data', self._addressOf(value))
 
   @overload(QStyle)
   @overload(NoneType)
@@ -4041,7 +3980,7 @@ class QWidget(QObject, QPaintDevice):
     #  void QWidget::setContentsMargins(const QMargins &margins)
     self.uglySide.call(
         'ritual_ZN7QWidget18setContentsMarginsERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        self._valueOf(margins),
     )
 
   @overload(QLayout)
@@ -4250,27 +4189,6 @@ class QWidget(QObject, QPaintDevice):
         hints.value,
     )
 
-  @overload(QBackingStore)
-  @overload(NoneType)
-  def setBackingStore(self, store: Optional[QBackingStore]) -> None:
-    """
-    Calls Qt's 'void QWidget::setBackingStore(QBackingStore *store)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#setBackingStore
-
-    Parameters
-    ----------
-
-    store : Optional[QBackingStore]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWidget::setBackingStore(QBackingStore *store)
-    self.uglySide.call(
-        'ritual_ZN7QWidget15setBackingStoreEP13QBackingStore',
-        self._addressOf(store),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4316,42 +4234,6 @@ class QWidget(QObject, QPaintDevice):
         self._addressOf(parent), f.value,
     ))
 
-  @overload(QWidgetPrivate, THIS, Qt.WindowFlags)
-  @overload(QWidgetPrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      d: QWidgetPrivate,
-      parent: Optional[QWidget],
-      f: Qt.WindowFlags,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QWidget::QWidget(QWidgetPrivate &d,
-    QWidget *parent, Qt::WindowFlags f)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#QWidget
-
-    Parameters
-    ----------
-
-    d : QWidgetPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    f : Qt.WindowFlags
-      Passed on as its number.
-    """
-    #  QWidget::QWidget(QWidgetPrivate &d, QWidget *parent, Qt::WindowFlags
-    #      f)
-    self._noteCreation(QWidget, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(d), self._addressOf(parent), f.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4371,24 +4253,6 @@ class QWidget(QObject, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWidgetPrivate]:
-    """
-    Calls Qt's 'QWidgetPrivate *QWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWidgetPrivate *QWidget::d_func()
-    address = self.uglySide.call('ritual_ZN7QWidget6d_funcEv')
-    from . import QWidgetPrivate
-    return QWidgetPrivate._cuteAt(address)
 
   def createWinId(self) -> None:
     """
@@ -5293,8 +5157,7 @@ class QWidget(QObject, QPaintDevice):
     address = self.uglySide.call(
         'ritual_ZN7QWidget9addActionERK7QStringPK7QObjectPKcN2Qt14Connectio'
         'nTypeE',
-        text, self._addressOf(receiver, 'QObject'), self._bytesOf(member),
-        type.value,
+        text, self._addressOf(receiver), self._bytesOf(member), type.value,
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
@@ -5355,7 +5218,7 @@ class QWidget(QObject, QPaintDevice):
     address = self.uglySide.call(
         'ritual_ZN7QWidget9addActionERK5QIconRK7QStringPK7QObjectPKcN2Qt14C'
         'onnectionTypeE',
-        self._valueOf(icon), text, self._addressOf(receiver, 'QObject'),
+        self._valueOf(icon), text, self._addressOf(receiver),
         self._bytesOf(member), type.value,
     )
     from ..QtGui import QAction
@@ -5498,7 +5361,7 @@ class QWidget(QObject, QPaintDevice):
     address = self.uglySide.call(
         'ritual_ZN7QWidget9addActionERK7QStringRK12QKeySequencePK7QObjectPK'
         'cN2Qt14ConnectionTypeE',
-        text, self._valueOf(shortcut), self._addressOf(receiver, 'QObject'),
+        text, self._valueOf(shortcut), self._addressOf(receiver),
         self._bytesOf(member), type.value,
     )
     from ..QtGui import QAction
@@ -5566,8 +5429,7 @@ class QWidget(QObject, QPaintDevice):
         'ritual_ZN7QWidget9addActionERK5QIconRK7QStringRK12QKeySequencePK7Q'
         'ObjectPKcN2Qt14ConnectionTypeE',
         self._valueOf(icon), text, self._valueOf(shortcut),
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
-        type.value,
+        self._addressOf(receiver), self._bytesOf(member), type.value,
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
@@ -6538,24 +6400,6 @@ class QWidget(QObject, QPaintDevice):
     #  bool QWidget::focusPreviousChild()
     return self.uglySide.call('ritual_ZN7QWidget18focusPreviousChildEv')
 
-  def takeLayout(self) -> Optional[QLayout]:
-    """
-    Calls Qt's 'QLayout *QWidget::takeLayout()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#takeLayout
-
-    Returns
-    -------
-
-    Optional[QLayout]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLayout *QWidget::takeLayout()
-    address = self.uglySide.call('ritual_ZN7QWidget10takeLayoutEv')
-    from . import QLayout
-    return QLayout._cuteAt(address)
-
 
 #  Qt's 'QList<QWidget *>': the list of QWidget, which 'QList[QWidget]'
 #  gives. It is made here, so that there is one as soon as there can be a
@@ -6568,86 +6412,4 @@ QWidgetList = QList.createSpecialization(
     size='ritual_list_size_QWidget_ptr',
     at='ritual_list_at_QWidget_ptr',
     drop='ritual_list_drop_QWidget_ptr',
-)
-
-
-#  Qt's 'QSet<QWidget *>': the set of QWidget, which 'QSet[QWidget]' gives.
-#  It is made here, so that there is one as soon as there can be a QWidget.
-#  Qt has a name of its own for it.
-QWidgetSet = QSet.createSpecialization(
-    QWidget, 'address',
-    name='QWidgetSet',
-    make='ritual_qset_make_QWidget_ptr',
-    add='ritual_qset_add_QWidget_ptr',
-    size='ritual_qset_size_QWidget_ptr',
-    at='ritual_qset_at_QWidget_ptr',
-    drop='ritual_qset_drop_QWidget_ptr',
-)
-
-
-#  Qt's 'QHash<QWidget *, QRect>', which 'QHash[QWidget, QRect]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-from ..QtCore import QRect
-QHash.createSpecialization(
-    QWidget, QRect, 'value',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QWidget_ptr_QRect',
-    put='ritual_map_put_QHash_QWidget_ptr_QRect',
-    size='ritual_map_size_QHash_QWidget_ptr_QRect',
-    key='ritual_map_key_QHash_QWidget_ptr_QRect',
-    value='ritual_map_value_QHash_QWidget_ptr_QRect',
-    has='ritual_map_has_QHash_QWidget_ptr_QRect',
-    get='ritual_map_get_QHash_QWidget_ptr_QRect',
-    drop='ritual_map_drop_QHash_QWidget_ptr_QRect',
-)
-
-
-#  Qt's 'QHash<QAction *, QWidget *>', which 'QHash[QAction, QWidget]' gives.
-#  It is completed here, in the file of the class whose rituals it has.
-from ..QtGui import QAction
-QHash.createSpecialization(
-    QAction, QWidget, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QAction_ptr_QWidget_ptr',
-    put='ritual_map_put_QHash_QAction_ptr_QWidget_ptr',
-    size='ritual_map_size_QHash_QAction_ptr_QWidget_ptr',
-    key='ritual_map_key_QHash_QAction_ptr_QWidget_ptr',
-    value='ritual_map_value_QHash_QAction_ptr_QWidget_ptr',
-    has='ritual_map_has_QHash_QAction_ptr_QWidget_ptr',
-    get='ritual_map_get_QHash_QAction_ptr_QWidget_ptr',
-    drop='ritual_map_drop_QHash_QAction_ptr_QWidget_ptr',
-)
-
-
-#  Qt's 'QMap<int, QWidget *>', which 'QMap[int, QWidget]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QWidget, 'address',
-    make='ritual_map_make_QMap_int_QWidget_ptr',
-    put='ritual_map_put_QMap_int_QWidget_ptr',
-    size='ritual_map_size_QMap_int_QWidget_ptr',
-    key='ritual_map_key_QMap_int_QWidget_ptr',
-    value='ritual_map_value_QMap_int_QWidget_ptr',
-    has='ritual_map_has_QMap_int_QWidget_ptr',
-    get='ritual_map_get_QMap_int_QWidget_ptr',
-    drop='ritual_map_drop_QMap_int_QWidget_ptr',
-)
-
-
-#  Qt's 'QHash<QWidget *, QPersistentModelIndex>', which 'QHash[QWidget,
-#  QPersistentModelIndex]' gives. It is completed here, in the file of the
-#  class whose rituals it has. Qt has a name of its own for it.
-from ..QtCore import QPersistentModelIndex
-QEditorIndexHash = QHash.createSpecialization(
-    QWidget, QPersistentModelIndex, 'value',
-    keyCrossing='address',
-    name='QEditorIndexHash',
-    make='ritual_map_make_QHash_QWidget_ptr_QPersistentModelIndex',
-    put='ritual_map_put_QHash_QWidget_ptr_QPersistentModelIndex',
-    size='ritual_map_size_QHash_QWidget_ptr_QPersistentModelIndex',
-    key='ritual_map_key_QHash_QWidget_ptr_QPersistentModelIndex',
-    value='ritual_map_value_QHash_QWidget_ptr_QPersistentModelIndex',
-    has='ritual_map_has_QHash_QWidget_ptr_QPersistentModelIndex',
-    get='ritual_map_get_QHash_QWidget_ptr_QPersistentModelIndex',
-    drop='ritual_map_drop_QHash_QWidget_ptr_QPersistentModelIndex',
 )

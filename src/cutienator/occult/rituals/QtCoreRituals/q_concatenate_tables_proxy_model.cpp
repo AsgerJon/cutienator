@@ -6,9 +6,7 @@
 #if QT_CONFIG(concatenatetablesproxymodel)
 #include <QtCore/qconcatenatetablesproxymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qbytearray.h>
@@ -1479,22 +1477,6 @@ QHash<int, QByteArray> *ritual_ZNK28QConcatenateTablesProxyModel9roleNamesEv(
   return new QHash<int, QByteArray>(self->roleNames());
 }
 
-//  QConcatenateTablesProxyModelPrivate
-//      *QConcatenateTablesProxyModel::d_func()
-extern "C" Q_DECL_EXPORT
-QConcatenateTablesProxyModelPrivate *ritual_ZN28QConcatenateTablesProxyModel6d_funcEv(
-    QConcatenateTablesProxyModel *self) {
-  return self->d_func();
-}
-
-//  const QConcatenateTablesProxyModelPrivate
-//      *QConcatenateTablesProxyModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QConcatenateTablesProxyModelPrivate *ritual_ZNK28QConcatenateTablesProxyModel6d_funcEv(
-    const QConcatenateTablesProxyModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQConcatenateTablesProxyModel, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -1534,6 +1516,27 @@ bool ritual_own_ZN28QConcatenateTablesProxyModel7setDataERK11QModelIndexRK8QVari
     const QVariant *value,
     int role) {
   return self->QConcatenateTablesProxyModel::setData(*index, *value, role);
+}
+
+//  QMap<int, QVariant> QConcatenateTablesProxyModel::itemData(const
+//      QModelIndex &proxyIndex) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModelIndex(
+    const QConcatenateTablesProxyModel *self,
+    const QModelIndex *proxyIndex) {
+  return new QMap<int, QVariant>(
+      self->QConcatenateTablesProxyModel::itemData(
+          *proxyIndex));
+}
+
+//  bool QConcatenateTablesProxyModel::setItemData(const QModelIndex &index,
+//      const QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN28QConcatenateTablesProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QConcatenateTablesProxyModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QConcatenateTablesProxyModel::setItemData(*index, *roles);
 }
 
 //  Qt::ItemFlags QConcatenateTablesProxyModel::flags(const QModelIndex
@@ -1604,6 +1607,22 @@ int ritual_own_ZNK28QConcatenateTablesProxyModel11columnCountERK11QModelIndex(
   return self->QConcatenateTablesProxyModel::columnCount(*parent);
 }
 
+//  QStringList QConcatenateTablesProxyModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK28QConcatenateTablesProxyModel9mimeTypesEv(
+    const QConcatenateTablesProxyModel *self) {
+  return new QList<QString>(self->QConcatenateTablesProxyModel::mimeTypes());
+}
+
+//  QMimeData *QConcatenateTablesProxyModel::mimeData(const QModelIndexList
+//      &indexes) const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QModelIndexE(
+    const QConcatenateTablesProxyModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QConcatenateTablesProxyModel::mimeData(*indexes);
+}
+
 //  bool QConcatenateTablesProxyModel::canDropMimeData(const QMimeData *data,
 //      Qt::DropAction action, int row, int column, const QModelIndex
 //      &parent) const
@@ -1648,53 +1667,6 @@ QSize *ritual_own_ZNK28QConcatenateTablesProxyModel4spanERK11QModelIndex(
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *index) {
   return new QSize(self->QConcatenateTablesProxyModel::span(*index));
-}
-
-#endif  // QT_CONFIG(concatenatetablesproxymodel)
-#endif  // QT_CONFIG(concatenatetablesproxymodel) && QT_CONFIG(proxymodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(concatenatetablesproxymodel) && QT_CONFIG(proxymodel)
-#if QT_CONFIG(concatenatetablesproxymodel)
-
-//  QMap<int, QVariant> QConcatenateTablesProxyModel::itemData(const
-//      QModelIndex &proxyIndex) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModelIndex(
-    const QConcatenateTablesProxyModel *self,
-    const QModelIndex *proxyIndex) {
-  return new QMap<int, QVariant>(
-      self->QConcatenateTablesProxyModel::itemData(
-          *proxyIndex));
-}
-
-//  bool QConcatenateTablesProxyModel::setItemData(const QModelIndex &index,
-//      const QMap<int, QVariant> &roles)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN28QConcatenateTablesProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QConcatenateTablesProxyModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *roles) {
-  return self->QConcatenateTablesProxyModel::setItemData(*index, *roles);
-}
-
-//  QStringList QConcatenateTablesProxyModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK28QConcatenateTablesProxyModel9mimeTypesEv(
-    const QConcatenateTablesProxyModel *self) {
-  return new QList<QString>(self->QConcatenateTablesProxyModel::mimeTypes());
-}
-
-//  QMimeData *QConcatenateTablesProxyModel::mimeData(const QModelIndexList
-//      &indexes) const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QModelIndexE(
-    const QConcatenateTablesProxyModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QConcatenateTablesProxyModel::mimeData(*indexes);
 }
 
 //  QHash<int, QByteArray> QConcatenateTablesProxyModel::roleNames() const

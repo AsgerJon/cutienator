@@ -160,21 +160,7 @@ QGeoManeuver *ritual_ZNK16QGeoRouteSegment8maneuverEv(
   return new QGeoManeuver(self->maneuver());
 }
 
-//  QGeoRouteSegment::QGeoRouteSegment(QExplicitlySharedDataPointer<QGeoRoute
-//      SegmentPrivate> &&dd)
-extern "C" Q_DECL_EXPORT
-QGeoRouteSegment *ritual_ZN16QGeoRouteSegmentC1EO28QExplicitlySharedDataPointerI23QGeoRouteSegmentPrivateE(
-    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> *dd) {
-  return new QGeoRouteSegment(std::move(*dd));
-}
 
-//  bool QGeoRouteSegment::isEqual(const QGeoRouteSegment &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK16QGeoRouteSegment7isEqualERKS_(
-    const QGeoRouteSegment *self,
-    const QGeoRouteSegment *other) {
-  return self->isEqual(*other);
-}
 
 //  QList<QGeoRouteSegment>::QList()
 extern "C" Q_DECL_EXPORT

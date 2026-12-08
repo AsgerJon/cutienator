@@ -11,11 +11,11 @@
     ],
     "ritual_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"],
     "ritual_ZNK20QAbstractVideoBuffer6formatEv": ["address", "address"],
+    "ritual_ZN20QAbstractVideoBufferC1Ev": ["address"],
     "ritual_take_QAbstractVideoBuffer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"],
-    "ritual_ZN20QAbstractVideoBufferC1Ev": ["address"],
-    "ritual_meta_type_QAbstractVideoBuffer": ["address"]
+    "ritual_meta_type_QAbstractVideoBuffer": ["address"],
+    "ritual_own_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"]
   }
 }

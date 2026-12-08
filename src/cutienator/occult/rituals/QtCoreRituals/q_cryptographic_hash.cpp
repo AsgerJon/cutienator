@@ -278,20 +278,7 @@ QByteArrayView *ritual_cute_hash_into_parts(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QCryptographicHashPrivate * QCryptographicHash::d
-extern "C" Q_DECL_EXPORT
-QCryptographicHashPrivate *ritual_get_18QCryptographicHash1d(
-    QCryptographicHash *self) {
-  return self->d;
-}
 
-//  writes the data member QCryptographicHashPrivate * QCryptographicHash::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QCryptographicHash1d(
-    QCryptographicHash *self,
-    QCryptographicHashPrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

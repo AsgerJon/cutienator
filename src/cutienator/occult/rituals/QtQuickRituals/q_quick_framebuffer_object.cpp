@@ -49,21 +49,6 @@ QString *ritual_ZN23QQuickFramebufferObject2trEPKcS1_i(
   return new QString(QQuickFramebufferObject::tr(s, c, n));
 }
 
-//  QQuickFramebufferObjectPrivate *QQuickFramebufferObject::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickFramebufferObjectPrivate *ritual_ZN23QQuickFramebufferObject6d_funcEv(
-    QQuickFramebufferObject *self) {
-  return self->d_func();
-}
-
-//  const QQuickFramebufferObjectPrivate *QQuickFramebufferObject::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QQuickFramebufferObjectPrivate *ritual_ZNK23QQuickFramebufferObject6d_funcEv(
-    const QQuickFramebufferObject *self) {
-  return self->d_func();
-}
-
 //  bool QQuickFramebufferObject::textureFollowsItemSize() const
 extern "C" Q_DECL_EXPORT
 bool ritual_ZNK23QQuickFramebufferObject22textureFollowsItemSizeEv(
@@ -156,13 +141,6 @@ void ritual_ZN23QQuickFramebufferObject23mirrorVerticallyChangedEb(
     QQuickFramebufferObject *self,
     bool a0) {
   self->mirrorVerticallyChanged(a0);
-}
-
-//  void QQuickFramebufferObject::invalidateSceneGraph()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QQuickFramebufferObject20invalidateSceneGraphEv(
-    QQuickFramebufferObject *self) {
-  self->invalidateSceneGraph();
 }
 
 //  bool QQuickFramebufferObject::isTextureProvider() const

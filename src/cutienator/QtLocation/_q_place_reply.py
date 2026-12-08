@@ -10,11 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -22,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QPlaceReplyPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QPlaceReplyPrivate = WAIT['QPlaceReplyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,8 +41,7 @@ class QPlaceReply(QObject):
   call so far, 13 names in all: 'metaObject', 'tr', 'isFinished', 'type',
   'errorString', 'error', 'abort', 'finished', 'contentUpdated', 'aborted',
   'errorOccurred', 'setFinished', 'setError'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QPlaceReply that Python
-  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +56,7 @@ class QPlaceReply(QObject):
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 22 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -200,28 +191,12 @@ class QPlaceReply(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPlaceReply, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QPlaceReplyPrivate]:
-    """
-    Reads Qt's data member 'QPlaceReplyPrivate * QPlaceReply::d_ptr'.
-    """
-    #  reads the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
-    address = self.uglySide.call('ritual_get_11QPlaceReply5d_ptr')
-    from . import QPlaceReplyPrivate
-    return QPlaceReplyPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -306,20 +281,6 @@ class QPlaceReply(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QPlaceReplyPrivate) -> None:
-    """
-    Writes Qt's data member 'QPlaceReplyPrivate * QPlaceReply::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPlaceReplyPrivate
-    if not isinstance(value, (QPlaceReplyPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QPlaceReplyPrivate, NoneType)
-    #  writes the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
-    self.uglySide.call(
-        'ritual_set_11QPlaceReply5d_ptr', self._addressOf(value),
-    )
-
   @overload(bool)
   def setFinished(self, finished: bool) -> None:
     """
@@ -392,42 +353,7 @@ class QPlaceReply(QObject):
     #  QPlaceReply::QPlaceReply(QObject *parent)
     self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN11QPlaceReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QPlaceReplyPrivate)
-  @overload(QPlaceReplyPrivate, QObject)
-  @overload(QPlaceReplyPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      dd: Optional[QPlaceReplyPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPlaceReply::QPlaceReply(QPlaceReplyPrivate *a0, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacereply.html#QPlaceReply
-
-    Parameters
-    ----------
-
-    dd : Optional[QPlaceReplyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QPlaceReply::QPlaceReply(QPlaceReplyPrivate *a0, QObject *parent)
-    self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
-        'QtLocation',
-        'ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

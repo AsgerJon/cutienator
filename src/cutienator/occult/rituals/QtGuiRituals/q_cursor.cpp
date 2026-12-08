@@ -199,17 +199,7 @@ bool ritual_ZneRK7QCursorS1_(const QCursor *lhs, const QCursor *rhs) {
 #if !defined(QT_NO_CURSOR)
 #include <QtCore/qlist.h>
 
-//  reads the data member QCursorData * QCursor::d
-extern "C" Q_DECL_EXPORT
-QCursorData *ritual_get_7QCursor1d(QCursor *self) {
-  return self->d;
-}
 
-//  writes the data member QCursorData * QCursor::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QCursor1d(QCursor *self, QCursorData *value) {
-  self->d = value;
-}
 
 //  QList<QCursor>::QList()
 extern "C" Q_DECL_EXPORT

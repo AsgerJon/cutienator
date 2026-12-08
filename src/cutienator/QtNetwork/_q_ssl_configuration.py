@@ -22,25 +22,19 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QVariant
-  from . import QSslCipher, QSslConfigurationPrivate
-  from . import QSslDiffieHellmanParameters, QSslEllipticCurve, QSslKey
-  from . import QSslKeyingMaterial
+  from . import QSslCipher, QSslDiffieHellmanParameters, QSslEllipticCurve
+  from . import QSslKey, QSslKeyingMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QSslCipher = WAIT['QSslCipher']
-  QSslConfigurationPrivate = WAIT['QSslConfigurationPrivate']
   QSslDiffieHellmanParameters = WAIT['QSslDiffieHellmanParameters']
   QSslEllipticCurve = WAIT['QSslEllipticCurve']
   QSslKey = WAIT['QSslKey']
   QSslKeyingMaterial = WAIT['QSslKeyingMaterial']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QSslConfiguration(CuteMixin, metaclass=MetaCute):
@@ -78,7 +72,7 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   'setOcspStaplingEnabled', 'ocspStaplingEnabled', 'setAllowedNextProtocols',
   'allowedNextProtocols', 'nextNegotiatedProtocol',
   'nextProtocolNegotiationStatus', 'takeKeyingMaterial', 'setKeyingMaterial'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +84,11 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslConfiguration &QSslConfiguration::operator=(const
     QSslConfiguration &other)': assignment: Python binds a name and has no
     operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 71 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -288,12 +287,6 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSslConfiguration'
-
-  #  What C++ makes a QSslConfiguration of, unasked, where a
-  #  QSslConfiguration is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QSslConfiguration is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QSslConfigurationPrivate',)
 
   #  Qt's '~QSslConfiguration()'. Naming it makes this a value class: Python
   #  owns every C++ QSslConfiguration behind a cute one, and removes it by
@@ -1474,31 +1467,6 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QSslConfigurationC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QSslConfigurationPrivate)
-  @overload(NoneType)
-  def __init__(self, dd: Optional[QSslConfigurationPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSslConfiguration::QSslConfiguration(QSslConfigurationPrivate *dd)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsslconfiguration.html#QSslConfiguration
-
-    Parameters
-    ----------
-
-    dd : Optional[QSslConfigurationPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QSslConfiguration::QSslConfiguration(QSslConfigurationPrivate *dd)
-    self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN17QSslConfigurationC1EP24QSslConfigurationPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

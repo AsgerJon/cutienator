@@ -65,15 +65,6 @@
     "ritual_ZN13Qt3DAnimation21QVertexBlendAnimation17targetNameChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15updateAnimationEf": [
-      "nothing", "address", "float"
-    ],
-    "ritual_ZN13Qt3DAnimation21QVertexBlendAnimation6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation21QVertexBlendAnimation6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QVertexBlendAnimation__QList_float": [
       "nothing", "address"
     ],

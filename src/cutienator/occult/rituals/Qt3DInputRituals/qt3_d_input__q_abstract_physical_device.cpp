@@ -445,30 +445,8 @@ QList<Qt3DInput::QAxisSetting *> *ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice1
   return new QList<Qt3DInput::QAxisSetting *>(self->axisSettings());
 }
 
-//  Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(QAbstractPhys
-//      icalDevicePrivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QAbstractPhysicalDevice *ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1ERNS_30QAbstractPhysicalDevicePrivateEPN8Qt3DCore5QNodeE(
-    Qt3DInput::QAbstractPhysicalDevicePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DInput_QAbstractPhysicalDevice(*dd, parent);
-}
 
-//  QAbstractPhysicalDevicePrivate
-//      *Qt3DInput::QAbstractPhysicalDevice::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QAbstractPhysicalDevicePrivate *ritual_ZN9Qt3DInput23QAbstractPhysicalDevice6d_funcEv(
-    Qt3DInput::QAbstractPhysicalDevice *self) {
-  return self->d_func();
-}
 
-//  const QAbstractPhysicalDevicePrivate
-//      *Qt3DInput::QAbstractPhysicalDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QAbstractPhysicalDevicePrivate *ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice6d_funcEv(
-    const Qt3DInput::QAbstractPhysicalDevice *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QAbstractPhysicalDevice, for
 //      the function named by the key

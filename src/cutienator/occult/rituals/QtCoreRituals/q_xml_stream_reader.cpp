@@ -442,36 +442,9 @@ QXmlStreamEntityResolver *ritual_ZNK16QXmlStreamReader14entityResolverEv(
   return self->entityResolver();
 }
 
-//  QXmlStreamReader::QXmlStreamReader(const QByteArray &data,
-//      PrivateConstructorTag a1)
-extern "C" Q_DECL_EXPORT
-QXmlStreamReader *ritual_ZN16QXmlStreamReaderC1ERK10QByteArrayNS_21PrivateConstructorTagE(
-    const QByteArray *data,
-    const QXmlStreamReader::PrivateConstructorTag *a1) {
-  return new QXmlStreamReader(*data, *a1);
-}
 
-//  void QXmlStreamReader::addDataImpl(const QByteArray &data)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QXmlStreamReader11addDataImplERK10QByteArray(
-    QXmlStreamReader *self,
-    const QByteArray *data) {
-  self->addDataImpl(*data);
-}
 
-//  QXmlStreamReaderPrivate *QXmlStreamReader::d_func()
-extern "C" Q_DECL_EXPORT
-QXmlStreamReaderPrivate *ritual_ZN16QXmlStreamReader6d_funcEv(
-    QXmlStreamReader *self) {
-  return self->d_func();
-}
 
-//  const QXmlStreamReaderPrivate *QXmlStreamReader::d_func() const
-extern "C" Q_DECL_EXPORT
-const QXmlStreamReaderPrivate *ritual_ZNK16QXmlStreamReader6d_funcEv(
-    const QXmlStreamReader *self) {
-  return self->d_func();
-}
 
 #if !(QT_CORE_REMOVED_SINCE(6, 5))
 //  explicit QXmlStreamReader::QXmlStreamReader<void>(

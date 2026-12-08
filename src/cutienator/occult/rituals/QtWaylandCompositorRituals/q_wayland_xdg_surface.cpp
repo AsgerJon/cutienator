@@ -44,19 +44,7 @@ QString *ritual_ZN18QWaylandXdgSurface2trEPKcS1_i(
   return new QString(QWaylandXdgSurface::tr(s, c, n));
 }
 
-//  QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgSurfacePrivate *ritual_ZN18QWaylandXdgSurface6d_funcEv(
-    QWaylandXdgSurface *self) {
-  return self->d_func();
-}
 
-//  const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgSurfacePrivate *ritual_ZNK18QWaylandXdgSurface6d_funcEv(
-    const QWaylandXdgSurface *self) {
-  return self->d_func();
-}
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QQmlListProperty<QObject> QWaylandXdgSurface::data()
@@ -244,25 +232,8 @@ void ritual_ZN18QWaylandXdgSurface21windowGeometryChangedEv(
   self->windowGeometryChanged();
 }
 
-//  void QWaylandXdgSurface::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandXdgSurface10initializeEv(QWaylandXdgSurface *self) {
-  self->initialize();
-}
 
-//  void QWaylandXdgSurface::handleSurfaceSizeChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandXdgSurface24handleSurfaceSizeChangedEv(
-    QWaylandXdgSurface *self) {
-  self->handleSurfaceSizeChanged();
-}
 
-//  void QWaylandXdgSurface::handleBufferScaleChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandXdgSurface24handleBufferScaleChangedEv(
-    QWaylandXdgSurface *self) {
-  self->handleBufferScaleChanged();
-}
 
 //  Qt::WindowType QWaylandXdgSurface::windowType() const
 extern "C" Q_DECL_EXPORT
@@ -305,22 +276,9 @@ void ritual_drop_QWaylandXdgSurface__QQmlListProperty_QObject(
 #include <QtCore/qlist.h>
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  reads the data member QList<QObject *> QWaylandXdgSurface::m_children
-extern "C" Q_DECL_EXPORT
-QList<QObject *> *ritual_get_18QWaylandXdgSurface10m_children(
-    QWaylandXdgSurface *self) {
-  return &self->m_children;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  writes the data member QList<QObject *> QWaylandXdgSurface::m_children
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QWaylandXdgSurface10m_children(
-    QWaylandXdgSurface *self,
-    const QList<QObject *> *value) {
-  self->m_children = *value;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

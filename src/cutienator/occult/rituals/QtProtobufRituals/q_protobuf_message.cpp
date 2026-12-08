@@ -65,29 +65,8 @@ bool ritual_ZN16QProtobufMessage11deserializeEP27QAbstractProtobufSerializer14QB
   return self->deserialize(serializer, *data);
 }
 
-//  const QtProtobufPrivate::QProtobufPropertyOrdering
-//      *QProtobufMessage::propertyOrdering() const
-extern "C" Q_DECL_EXPORT
-const QtProtobufPrivate::QProtobufPropertyOrdering *ritual_ZNK16QProtobufMessage16propertyOrderingEv(
-    const QProtobufMessage *self) {
-  return self->propertyOrdering();
-}
 
-//  QProtobufMessage::QProtobufMessage(const QMetaObject *metaObject, const
-//      QtProtobufPrivate::QProtobufPropertyOrdering *ordering)
-extern "C" Q_DECL_EXPORT
-QProtobufMessage *ritual_ZN16QProtobufMessageC1EPK11QMetaObjectPKN17QtProtobufPrivate25QProtobufPropertyOrderingE(
-    const QMetaObject *metaObject,
-    const QtProtobufPrivate::QProtobufPropertyOrdering *ordering) {
-  return new QProtobufMessage(metaObject, ordering);
-}
 
-//  QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QProtobufMessage *ritual_ZN16QProtobufMessageC1ER23QProtobufMessagePrivate(
-    QProtobufMessagePrivate *dd) {
-  return new QProtobufMessage(*dd);
-}
 
 //  QProtobufMessage::~QProtobufMessage()
 extern "C" Q_DECL_EXPORT
@@ -134,12 +113,6 @@ void ritual_ZN16QProtobufMessage4swapERS_(
   self->swap(*other);
 }
 
-//  const QMetaObject *QProtobufMessage::metaObject() const
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_ZNK16QProtobufMessage10metaObjectEv(
-    const QProtobufMessage *self) {
-  return self->metaObject();
-}
 
 //  bool operator==(const QProtobufMessage &lhs, const QProtobufMessage &rhs)
 extern "C" Q_DECL_EXPORT
@@ -157,19 +130,7 @@ bool ritual_ZneRK16QProtobufMessageS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QProtobufMessagePrivate *QProtobufMessage::d_func()
-extern "C" Q_DECL_EXPORT
-QProtobufMessagePrivate *ritual_ZN16QProtobufMessage6d_funcEv(
-    QProtobufMessage *self) {
-  return self->d_func();
-}
 
-//  const QProtobufMessagePrivate *QProtobufMessage::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProtobufMessagePrivate *ritual_ZNK16QProtobufMessage6d_funcEv(
-    const QProtobufMessage *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-30: the rituals
 //  the cute class calls that this file, edited by hand before the

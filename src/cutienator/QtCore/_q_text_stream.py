@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QByteArray, QChar, QIODevice, QLatin1String, QLocale, QString
-  from . import QTextStreamPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +49,7 @@ class QTextStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QTextStream that has a ritual and that Python can
-  call so far, 43 names in all: 'd_func', 'setEncoding', 'encoding',
+  call so far, 42 names in all: 'setEncoding', 'encoding',
   'setAutoDetectUnicode', 'autoDetectUnicode', 'setGenerateByteOrderMark',
   'generateByteOrderMark', 'setLocale', 'locale', 'setDevice', 'device',
   'setString', 'string', 'status', 'setStatus', 'resetStatus', 'atEnd',
@@ -65,8 +64,6 @@ class QTextStream(QIODeviceBase):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QTextStreamPrivate *QTextStream::d_func() const': takes in
-    Python what 'QTextStreamPrivate *QTextStream::d_func()' takes.
   - Qt's 'QTextStream::QTextStream(const QByteArray &array, OpenMode
     openMode)': takes in Python what 'QTextStream::QTextStream(QByteArray
     *array, OpenMode openMode)' takes.
@@ -124,7 +121,7 @@ class QTextStream(QIODeviceBase):
   What has no ritual
   ------------------
 
-  2 of the 86 functions Qt declares: 2 forbidden.
+  4 of the 86 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1209,24 +1206,6 @@ class QTextStream(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QTextStreamPrivate]:
-    """
-    Calls Qt's 'QTextStreamPrivate *QTextStream::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextStreamPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextStreamPrivate *QTextStream::d_func()
-    address = self.uglySide.call('ritual_ZN11QTextStream6d_funcEv')
-    from . import QTextStreamPrivate
-    return QTextStreamPrivate._cuteAt(address)
 
   def resetStatus(self) -> None:
     """

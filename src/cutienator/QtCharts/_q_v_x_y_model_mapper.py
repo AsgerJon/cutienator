@@ -391,7 +391,7 @@ class QVXYModelMapper(QXYModelMapper):
     #  QVXYModelMapper::QVXYModelMapper(QObject *parent)
     self._noteCreation(QVXYModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QVXYModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

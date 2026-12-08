@@ -40,11 +40,6 @@
     "ritual_ZN10QCoapReply9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],
-    "ritual_ZN10QCoapReply6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QCoapReply6d_funcEv": ["address", "address"],
-    "ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QCoapReply": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCoapReply": ["address"],
     "ritual_own_ZN10QCoapReply8readDataEPcx": [

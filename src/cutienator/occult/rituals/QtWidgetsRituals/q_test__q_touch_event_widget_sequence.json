@@ -21,12 +21,6 @@
     "ritual_ZN5QTest25QTouchEventWidgetSequence6commitEb": [
       "bool", "address", "bool"
     ],
-    "ritual_ZN5QTest25QTouchEventWidgetSequenceC1EP7QWidgetP15QPointingDeviceb": [
-      "address", "address", "address", "bool"
-    ],
-    "ritual_ZN5QTest25QTouchEventWidgetSequence11mapToScreenEP7QWidgetRK6QPoint": [
-      "address", "address", "address", "address"
-    ],
     "ritual_take_QTest_QTouchEventWidgetSequence": [
       "bool", "address", "chars", "address"
     ],
@@ -35,12 +29,6 @@
     ],
     "ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_": [
       "address", "address"
-    ],
-    "ritual_get_5QTest25QTouchEventWidgetSequence12targetWidget": [
-      "address", "address"
-    ],
-    "ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QTest_QTouchEventWidgetSequence": ["address"]
   }

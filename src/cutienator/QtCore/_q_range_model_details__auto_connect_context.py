@@ -200,7 +200,7 @@ class AutoConnectContext(QObject):
     self._noteCreation(AutoConnectContext, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRangeModelDetails18AutoConnectContextC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

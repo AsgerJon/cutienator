@@ -567,9 +567,9 @@ class QNativeGestureEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN19QNativeGestureEventC1EN2Qt17NativeGestureTypeEPK15QPoin'
         'tingDeviceRK7QPointFS7_S7_dyy',
-        type.value, self._addressOf(dev), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
-        'QPointF'), value, sequenceId, intArgument,
+        type.value, self._addressOf(dev), self._valueOf(localPos),
+        self._valueOf(scenePos), self._valueOf(globalPos), value, sequenceId,
+        intArgument,
     ))
 
   @overload(
@@ -655,9 +655,8 @@ class QNativeGestureEvent(QSinglePointEvent):
         'ritual_ZN19QNativeGestureEventC1EN2Qt17NativeGestureTypeEPK15QPoin'
         'tingDeviceiRK7QPointFS7_S7_dS7_y',
         type.value, self._addressOf(dev), fingerCount,
-        self._valueOf(localPos, 'QPointF'), self._valueOf(scenePos,
-        'QPointF'), self._valueOf(globalPos, 'QPointF'), value,
-        self._valueOf(delta, 'QPointF'), sequenceId,
+        self._valueOf(localPos), self._valueOf(scenePos),
+        self._valueOf(globalPos), value, self._valueOf(delta), sequenceId,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

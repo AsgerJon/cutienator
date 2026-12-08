@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlContentHandler that Python can take functions over in. Every QXmlContentHandler
 //  Python makes is one. Each function below asks the Python
@@ -79,33 +80,33 @@ public:
   //  void QXmlContentHandler::setDocumentLocator(QXmlLocator *locator)
   void setDocumentLocator(QXmlLocator *locator) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall0 call = reinterpret_cast<CuteQXmlContentHandlerCall0>(taken[0]);
-      call(this, locator, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall0 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall0>(taken[0]);
+      cuteCall(this, locator, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QXmlContentHandler::startDocument()
   bool startDocument() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall1 call = reinterpret_cast<CuteQXmlContentHandlerCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall1 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::endDocument()
   bool endDocument() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall2 call = reinterpret_cast<CuteQXmlContentHandlerCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall2 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::startPrefixMapping(const QString &prefix,
@@ -114,23 +115,23 @@ public:
       const QString &prefix,
       const QString &uri) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall3 call = reinterpret_cast<CuteQXmlContentHandlerCall3>(taken[3]);
-      bool given = call(this, &prefix, &uri, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall3 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &prefix, &uri, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::endPrefixMapping(const QString &prefix)
   bool endPrefixMapping(const QString &prefix) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall4 call = reinterpret_cast<CuteQXmlContentHandlerCall4>(taken[4]);
-      bool given = call(this, &prefix, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall4 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &prefix, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::startElement(const QString &namespaceURI,
@@ -142,12 +143,12 @@ public:
       const QString &qName,
       const QXmlAttributes &atts) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall5 call = reinterpret_cast<CuteQXmlContentHandlerCall5>(taken[5]);
-      bool given = call(this, &namespaceURI, &localName, &qName, &atts, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall5 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &namespaceURI, &localName, &qName, &atts, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::endElement(const QString &namespaceURI,
@@ -157,34 +158,34 @@ public:
       const QString &localName,
       const QString &qName) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall6 call = reinterpret_cast<CuteQXmlContentHandlerCall6>(taken[6]);
-      bool given = call(this, &namespaceURI, &localName, &qName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall6 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &namespaceURI, &localName, &qName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::characters(const QString &ch)
   bool characters(const QString &ch) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall7 call = reinterpret_cast<CuteQXmlContentHandlerCall7>(taken[7]);
-      bool given = call(this, &ch, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall7 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &ch, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::ignorableWhitespace(const QString &ch)
   bool ignorableWhitespace(const QString &ch) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall8 call = reinterpret_cast<CuteQXmlContentHandlerCall8>(taken[8]);
-      bool given = call(this, &ch, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall8 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &ch, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::processingInstruction(const QString &target,
@@ -193,38 +194,38 @@ public:
       const QString &target,
       const QString &data) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall9 call = reinterpret_cast<CuteQXmlContentHandlerCall9>(taken[9]);
-      bool given = call(this, &target, &data, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall9 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &target, &data, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlContentHandler::skippedEntity(const QString &name)
   bool skippedEntity(const QString &name) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall10 call = reinterpret_cast<CuteQXmlContentHandlerCall10>(taken[10]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall10 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QXmlContentHandler::errorString() const
   QString errorString() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQXmlContentHandlerCall11 call = reinterpret_cast<CuteQXmlContentHandlerCall11>(taken[11]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlContentHandlerCall11 cuteCall = reinterpret_cast<CuteQXmlContentHandlerCall11>(taken[11]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -337,6 +338,12 @@ QString *ritual_ZNK18QXmlContentHandler11errorStringEv(
   return new QString(self->errorString());
 }
 
+//  QXmlContentHandler::QXmlContentHandler()
+extern "C" Q_DECL_EXPORT
+QXmlContentHandler *ritual_ZN18QXmlContentHandlerC1Ev() {
+  return new CuteQXmlContentHandler();
+}
+
 //  a Python function taken by a CuteQXmlContentHandler, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -346,22 +353,6 @@ bool ritual_take_QXmlContentHandler(
     void *call) {
   return static_cast<CuteQXmlContentHandler *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QXmlContentHandler::QXmlContentHandler()
-extern "C" Q_DECL_EXPORT
-QXmlContentHandler *ritual_ZN18QXmlContentHandlerC1Ev() {
-  return new CuteQXmlContentHandler();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlContentHandler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

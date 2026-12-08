@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtNetwork import QHostAddress, QSslConfiguration
-  from . import QOAuthHttpServerReplyHandlerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,11 +47,11 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
   -----------
 
   Every function of Qt's QOAuthHttpServerReplyHandler that has a ritual and
-  that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'callback', 'callbackPath', 'setCallbackPath', 'callbackHost',
   'setCallbackHost', 'callbackText', 'setCallbackText', 'port', 'listen',
-  'close', 'isListening', 'd_func'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'close', 'isListening'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +62,11 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOAuthHttpServerReplyHandler::~QOAuthHttpServerReplyHandler()': the
     destructor: Python never removes a C++ QOAuthHttpServerReplyHandler.
-  - Qt's 'const QOAuthHttpServerReplyHandlerPrivate
-    *QOAuthHttpServerReplyHandler::d_func() const': takes in Python what
-    'QOAuthHttpServerReplyHandlerPrivate
-    *QOAuthHttpServerReplyHandler::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -393,7 +388,7 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
         QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN28QOAuthHttpServerReplyHandlerC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   @overload(int)
@@ -424,7 +419,7 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
         QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN28QOAuthHttpServerReplyHandlerC1EtP7QObject',
-            port, self._addressOf(parent, 'QObject'),
+            port, self._addressOf(parent),
         ))
 
   @overload(QHostAddress, int)
@@ -466,7 +461,7 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
             'QtNetworkAuth',
             'ritual_ZN28QOAuthHttpServerReplyHandlerC1ERK12QHostAddresstP7Q'
             'Object',
-            self._valueOf(address), port, self._addressOf(parent, 'QObject'),
+            self._valueOf(address), port, self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,26 +558,3 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     """
     #  void QOAuthHttpServerReplyHandler::close()
     self.uglySide.call('ritual_ZN28QOAuthHttpServerReplyHandler5closeEv')
-
-  def d_func(self) -> Optional[QOAuthHttpServerReplyHandlerPrivate]:
-    """
-    Calls Qt's 'QOAuthHttpServerReplyHandlerPrivate
-    *QOAuthHttpServerReplyHandler::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoauthhttpserverreplyhandler.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOAuthHttpServerReplyHandlerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOAuthHttpServerReplyHandlerPrivate
-    #      *QOAuthHttpServerReplyHandler::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN28QOAuthHttpServerReplyHandler6d_funcEv',
-    )
-    from . import QOAuthHttpServerReplyHandlerPrivate
-    return QOAuthHttpServerReplyHandlerPrivate._cuteAt(address)

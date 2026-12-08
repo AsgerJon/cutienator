@@ -42,11 +42,6 @@
     "ritual_ZN16QScatter3DSeries15itemSizeChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN16QScatter3DSeriesC1EP23QScatter3DSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QScatter3DSeries4dptrEv": ["address", "address"],
-    "ritual_ZNK16QScatter3DSeries5dptrcEv": ["address", "address"],
     "ritual_take_QScatter3DSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QScatter3DSeries": ["address"],
     "ritual_list_make_QScatter3DSeries_ptr": ["address"],

@@ -249,19 +249,7 @@ bool ritual_own_ZN12QUndoCommand9mergeWithEPKS_(
 #if QT_CONFIG(undocommand)
 #include <QtCore/qlist.h>
 
-//  reads the data member QUndoCommandPrivate * QUndoCommand::d
-extern "C" Q_DECL_EXPORT
-QUndoCommandPrivate *ritual_get_12QUndoCommand1d(QUndoCommand *self) {
-  return self->d;
-}
 
-//  writes the data member QUndoCommandPrivate * QUndoCommand::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QUndoCommand1d(
-    QUndoCommand *self,
-    QUndoCommandPrivate *value) {
-  self->d = value;
-}
 
 //  QList<QUndoCommand *>::QList()
 extern "C" Q_DECL_EXPORT

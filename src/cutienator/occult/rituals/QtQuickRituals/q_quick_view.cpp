@@ -11,6 +11,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qsurfaceformat.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
@@ -860,12 +861,6 @@ void ritual_ZN10QQuickView13statusChangedENS_6StatusE(
   self->statusChanged(a0);
 }
 
-//  void QQuickView::continueExecute()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QQuickView15continueExecuteEv(QQuickView *self) {
-  self->continueExecute();
-}
-
 //  void QQuickView::resizeEvent(QResizeEvent *a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QQuickView11resizeEventEP12QResizeEvent(
@@ -920,19 +915,6 @@ void ritual_ZN10QQuickView14mouseMoveEventEP11QMouseEvent(
     QQuickView *self,
     QMouseEvent *a0) {
   self->mouseMoveEvent(a0);
-}
-
-//  QQuickViewPrivate *QQuickView::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickViewPrivate *ritual_ZN10QQuickView6d_funcEv(QQuickView *self) {
-  return self->d_func();
-}
-
-//  const QQuickViewPrivate *QQuickView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickViewPrivate *ritual_ZNK10QQuickView6d_funcEv(
-    const QQuickView *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQQuickView, for the function named by

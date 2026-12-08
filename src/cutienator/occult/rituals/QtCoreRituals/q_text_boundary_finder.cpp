@@ -3,6 +3,7 @@
 #include <QtCore/qtextboundaryfinder.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextBoundaryFinder::QTextBoundaryFinder()
 extern "C" Q_DECL_EXPORT
@@ -169,103 +170,6 @@ int ritual_ZNK19QTextBoundaryFinder15boundaryReasonsEv(
     const QTextBoundaryFinder *self) {
   return static_cast<int>(self->boundaryReasons().toInt());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member BoundaryType QTextBoundaryFinder::t
-extern "C" Q_DECL_EXPORT
-QTextBoundaryFinder::BoundaryType ritual_get_19QTextBoundaryFinder1t(
-    QTextBoundaryFinder *self) {
-  return self->t;
-}
-
-//  writes the data member BoundaryType QTextBoundaryFinder::t
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder1t(
-    QTextBoundaryFinder *self,
-    QTextBoundaryFinder::BoundaryType value) {
-  self->t = value;
-}
-
-//  reads the data member QString QTextBoundaryFinder::s
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_19QTextBoundaryFinder1s(QTextBoundaryFinder *self) {
-  return new QString(self->s);
-}
-
-//  writes the data member QString QTextBoundaryFinder::s
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder1s(
-    QTextBoundaryFinder *self,
-    const QString *value) {
-  self->s = *value;
-}
-
-//  reads the data member QStringView QTextBoundaryFinder::sv
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_19QTextBoundaryFinder2sv(QTextBoundaryFinder *self) {
-  return new QString(self->sv.toString());
-}
-
-//  writes the data member QStringView QTextBoundaryFinder::sv
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder2sv(
-    QTextBoundaryFinder *self,
-    const QString *value) {
-  self->sv = QStringView(*value);
-}
-
-//  reads the data member qsizetype QTextBoundaryFinder::pos
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_19QTextBoundaryFinder3pos(QTextBoundaryFinder *self) {
-  return self->pos;
-}
-
-//  writes the data member qsizetype QTextBoundaryFinder::pos
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder3pos(
-    QTextBoundaryFinder *self,
-    qsizetype value) {
-  self->pos = value;
-}
-
-//  reads the data member uint QTextBoundaryFinder::freeBuffer
-extern "C" Q_DECL_EXPORT
-uint ritual_get_19QTextBoundaryFinder10freeBuffer(
-    QTextBoundaryFinder *self) {
-  return self->freeBuffer;
-}
-
-//  writes the data member uint QTextBoundaryFinder::freeBuffer
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder10freeBuffer(
-    QTextBoundaryFinder *self,
-    uint value) {
-  self->freeBuffer = value;
-}
-
-//  reads the data member QCharAttributes * QTextBoundaryFinder::attributes
-extern "C" Q_DECL_EXPORT
-QCharAttributes *ritual_get_19QTextBoundaryFinder10attributes(
-    QTextBoundaryFinder *self) {
-  return self->attributes;
-}
-
-//  writes the data member QCharAttributes * QTextBoundaryFinder::attributes
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QTextBoundaryFinder10attributes(
-    QTextBoundaryFinder *self,
-    QCharAttributes *value) {
-  self->attributes = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QTextBoundaryFinder, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

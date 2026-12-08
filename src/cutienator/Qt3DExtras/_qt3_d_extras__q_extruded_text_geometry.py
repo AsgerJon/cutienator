@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,11 +44,11 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
   -----------
 
   Every function of Qt's Qt3DExtras::QExtrudedTextGeometry that has a ritual
-  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'positionAttribute', 'normalAttribute', 'indexAttribute', 'text', 'font',
   'extrusionLength', 'setText', 'setFont', 'setDepth', 'textChanged',
-  'fontChanged', 'depthChanged', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'fontChanged', 'depthChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +60,11 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QExtrudedTextGeometry::~QExtrudedTextGeometry()': the
     destructor: Python never removes a C++ Qt3DExtras::QExtrudedTextGeometry.
-  - Qt's 'const QExtrudedTextGeometryPrivate
-    *Qt3DExtras::QExtrudedTextGeometry::d_func() const': takes in Python what
-    'QExtrudedTextGeometryPrivate
-    *Qt3DExtras::QExtrudedTextGeometry::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  5 of the 23 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -412,43 +407,6 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'])
-  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QExtrudedTextGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
-    QExtrudedTextGeometryPrivate &dd, QNode *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qextrudedtextgeometry.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QExtrudedTextGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
-    #      QExtrudedTextGeometryPrivate &dd, QNode *parent)
-    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras21QExtrudedTextGeometryC1ERNS_28QExtrudedText'
-        'GeometryPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,25 +492,3 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
         'ritual_ZN10Qt3DExtras21QExtrudedTextGeometry12depthChangedEf',
         extrusionLength,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QExtrudedTextGeometryPrivate]:
-    """
-    Calls Qt's 'QExtrudedTextGeometryPrivate
-    *Qt3DExtras::QExtrudedTextGeometry::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qextrudedtextgeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QExtrudedTextGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QExtrudedTextGeometryPrivate
-    #      *Qt3DExtras::QExtrudedTextGeometry::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras21QExtrudedTextGeometry6d_funcEv',
-    )
-    return Qt3DExtras.QExtrudedTextGeometryPrivate._cuteAt(address)

@@ -65,19 +65,7 @@ std::unique_ptr<QHttpMultiPart> *ritual_ZN16QFormDataBuilder14buildMultiPartE6QF
           QFlags<QFormDataBuilder::Option>::fromInt(options)));
 }
 
-//  QFormDataBuilderPrivate *QFormDataBuilder::d_func()
-extern "C" Q_DECL_EXPORT
-QFormDataBuilderPrivate *ritual_ZN16QFormDataBuilder6d_funcEv(
-    QFormDataBuilder *self) {
-  return self->d_func();
-}
 
-//  const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFormDataBuilderPrivate *ritual_ZNK16QFormDataBuilder6d_funcEv(
-    const QFormDataBuilder *self) {
-  return self->d_func();
-}
 
 //  a std::unique_ptr<QHttpMultiPart> a ritual of QFormDataBuilder gave
 extern "C" Q_DECL_EXPORT
@@ -96,20 +84,7 @@ void ritual_drop_QFormDataBuilder__std_unique_ptr_QHttpMultiPart(
 #if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
 #if QT_CONFIG(http)
 
-//  reads the data member QFormDataBuilderPrivate * QFormDataBuilder::d_ptr
-extern "C" Q_DECL_EXPORT
-QFormDataBuilderPrivate *ritual_get_16QFormDataBuilder5d_ptr(
-    QFormDataBuilder *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QFormDataBuilderPrivate * QFormDataBuilder::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QFormDataBuilder5d_ptr(
-    QFormDataBuilder *self,
-    QFormDataBuilderPrivate *value) {
-  self->d_ptr = value;
-}
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -23,8 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QLocale, QMetaObject, QVariant
   from ..QtQml import QQmlEngine
-  from . import QGeoCodingManager, QGeoMappingManager, QGeoRoutingManager
-  from . import QPlaceManager
+  from . import QGeoCodingManager, QGeoRoutingManager, QPlaceManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,18 +47,16 @@ class QGeoServiceProvider(QObject):
   -----------
 
   Every function of Qt's QGeoServiceProvider that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'tr',
+  Python can call so far, 27 names in all: 'metaObject', 'tr',
   'availableServiceProviders', 'routingFeatures', 'geocodingFeatures',
   'mappingFeatures', 'placesFeatures', 'navigationFeatures',
-  'geocodingManager', 'mappingManager', 'routingManager', 'placeManager',
-  'error', 'errorString', 'mappingError', 'mappingErrorString',
-  'geocodingError', 'geocodingErrorString', 'routingError',
-  'routingErrorString', 'placesError', 'placesErrorString',
-  'navigationError', 'navigationErrorString', 'setParameters', 'setLocale',
+  'geocodingManager', 'routingManager', 'placeManager', 'error',
+  'errorString', 'mappingError', 'mappingErrorString', 'geocodingError',
+  'geocodingErrorString', 'routingError', 'routingErrorString',
+  'placesError', 'placesErrorString', 'navigationError',
+  'navigationErrorString', 'setParameters', 'setLocale',
   'setAllowExperimental', 'setQmlEngine'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QGeoServiceProvider that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +71,7 @@ class QGeoServiceProvider(QObject):
   What has no ritual
   ------------------
 
-  2 of the 34 functions Qt declares: 2 not a gap.
+  3 of the 34 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -289,30 +284,12 @@ class QGeoServiceProvider(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGeoServiceProvider, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QGeoServiceProviderPrivate]:
-    """
-    Reads Qt's data member 'QGeoServiceProviderPrivate *
-    QGeoServiceProvider::d_ptr'.
-    """
-    #  reads the data member QGeoServiceProviderPrivate *
-    #      QGeoServiceProvider::d_ptr
-    address = self.uglySide.call('ritual_get_19QGeoServiceProvider5d_ptr')
-    from . import QGeoServiceProviderPrivate
-    return QGeoServiceProviderPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -450,28 +427,6 @@ class QGeoServiceProvider(QObject):
     )
     from . import QGeoCodingManager
     return QGeoCodingManager._cuteAt(address)
-
-  def mappingManager(self) -> Optional[QGeoMappingManager]:
-    """
-    Calls Qt's 'QGeoMappingManager *QGeoServiceProvider::mappingManager()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoserviceprovider.html#mappingManager
-
-    Returns
-    -------
-
-    Optional[QGeoMappingManager]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoMappingManager *QGeoServiceProvider::mappingManager() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QGeoServiceProvider14mappingManagerEv',
-    )
-    from . import QGeoMappingManager
-    return QGeoMappingManager._cuteAt(address)
 
   def routingManager(self) -> Optional[QGeoRoutingManager]:
     """
@@ -740,23 +695,6 @@ class QGeoServiceProvider(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QGeoServiceProviderPrivate) -> None:
-    """
-    Writes Qt's data member 'QGeoServiceProviderPrivate *
-    QGeoServiceProvider::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QGeoServiceProviderPrivate
-    if not isinstance(value, (QGeoServiceProviderPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QGeoServiceProviderPrivate, NoneType)
-    #  writes the data member QGeoServiceProviderPrivate *
-    #      QGeoServiceProvider::d_ptr
-    self.uglySide.call(
-        'ritual_set_19QGeoServiceProvider5d_ptr', self._addressOf(value),
-    )
 
   @overload(QMap[str, QVariant])
   def setParameters(self, parameters: QMap[str, QVariant]) -> None:

@@ -454,6 +454,13 @@ QString *ritual_ZN21QGeoAreaMonitorSource2trEPKcS1_i(
   return new QString(QGeoAreaMonitorSource::tr(s, c, n));
 }
 
+//  QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QGeoAreaMonitorSource *ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject(
+    QObject *parent) {
+  return new CuteQGeoAreaMonitorSource(parent);
+}
+
 //  QGeoAreaMonitorSource::~QGeoAreaMonitorSource()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QGeoAreaMonitorSourceD1Ev(QGeoAreaMonitorSource *self) {
@@ -622,20 +629,6 @@ void ritual_ZN21QGeoAreaMonitorSource13errorOccurredENS_5ErrorE(
   self->errorOccurred(error);
 }
 
-//  QGeoAreaMonitorSourcePrivate *QGeoAreaMonitorSource::d_func()
-extern "C" Q_DECL_EXPORT
-QGeoAreaMonitorSourcePrivate *ritual_ZN21QGeoAreaMonitorSource6d_funcEv(
-    QGeoAreaMonitorSource *self) {
-  return self->d_func();
-}
-
-//  const QGeoAreaMonitorSourcePrivate *QGeoAreaMonitorSource::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGeoAreaMonitorSourcePrivate *ritual_ZNK21QGeoAreaMonitorSource6d_funcEv(
-    const QGeoAreaMonitorSource *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGeoAreaMonitorSource, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -686,15 +679,4 @@ QVariant *ritual_own_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString(
     const QGeoAreaMonitorSource *self,
     const QString *name) {
   return new QVariant(self->QGeoAreaMonitorSource::backendProperty(*name));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGeoAreaMonitorSource *ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject(
-    QObject *parent) {
-  return new CuteQGeoAreaMonitorSource(parent);
 }

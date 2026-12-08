@@ -497,12 +497,6 @@ int ritual_ZNK15QListWidgetItem4typeEv(const QListWidgetItem *self) {
   return self->type();
 }
 
-//  QListModel *QListWidgetItem::listModel() const
-extern "C" Q_DECL_EXPORT
-QListModel *ritual_ZNK15QListWidgetItem9listModelEv(
-    const QListWidgetItem *self) {
-  return self->listModel();
-}
 
 //  a Python function taken by a CuteQListWidgetItem, for the function named
 //      by the key
@@ -583,60 +577,13 @@ void ritual_list_drop_QListWidgetItem_ptr(QList<QListWidgetItem *> *self) {
 #if QT_CONFIG(listwidget)
 #if QT_CONFIG(listwidget)
 
-//  reads the data member int QListWidgetItem::rtti
-extern "C" Q_DECL_EXPORT
-int ritual_get_15QListWidgetItem4rtti(QListWidgetItem *self) {
-  return self->rtti;
-}
 
-//  writes the data member int QListWidgetItem::rtti
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QListWidgetItem4rtti(QListWidgetItem *self, int value) {
-  self->rtti = value;
-}
 
-//  reads the data member QListWidget * QListWidgetItem::view
-extern "C" Q_DECL_EXPORT
-QListWidget *ritual_get_15QListWidgetItem4view(QListWidgetItem *self) {
-  return self->view;
-}
 
-//  writes the data member QListWidget * QListWidgetItem::view
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QListWidgetItem4view(
-    QListWidgetItem *self,
-    QListWidget *value) {
-  self->view = value;
-}
 
-//  reads the data member QListWidgetItemPrivate * QListWidgetItem::d
-extern "C" Q_DECL_EXPORT
-QListWidgetItemPrivate *ritual_get_15QListWidgetItem1d(
-    QListWidgetItem *self) {
-  return self->d;
-}
 
-//  writes the data member QListWidgetItemPrivate * QListWidgetItem::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QListWidgetItem1d(
-    QListWidgetItem *self,
-    QListWidgetItemPrivate *value) {
-  self->d = value;
-}
 
-//  reads the data member Qt::ItemFlags QListWidgetItem::itemFlags
-extern "C" Q_DECL_EXPORT
-int ritual_get_15QListWidgetItem9itemFlags(QListWidgetItem *self) {
-  return static_cast<int>(self->itemFlags.toInt());
-}
 
-//  writes the data member Qt::ItemFlags QListWidgetItem::itemFlags
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QListWidgetItem9itemFlags(
-    QListWidgetItem *self,
-    int value) {
-  self->itemFlags = QFlags<Qt::ItemFlag>::fromInt(value);
-}
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)

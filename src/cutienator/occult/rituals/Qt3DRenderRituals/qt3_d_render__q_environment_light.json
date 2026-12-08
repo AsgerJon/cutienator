@@ -33,20 +33,11 @@
     "ritual_ZN10Qt3DRender17QEnvironmentLight11setSpecularEPNS_16QAbstractTextureE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender17QEnvironmentLightC1ERNS_24QEnvironmentLightPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10Qt3DRender17QEnvironmentLight17irradianceChangedEPNS_16QAbstractTextureE": [
       "nothing", "address", "address"
     ],
     "ritual_ZN10Qt3DRender17QEnvironmentLight15specularChangedEPNS_16QAbstractTextureE": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender17QEnvironmentLight6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender17QEnvironmentLight6d_funcEv": [
-      "address", "address"
     ],
     "ritual_take_Qt3DRender_QEnvironmentLight": [
       "bool", "address", "chars", "address"

@@ -40,11 +40,11 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRouteSegment that has a ritual and that Python
-  can call so far, 16 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  can call so far, 15 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'isLegLastSegment', 'setNextRouteSegment', 'nextRouteSegment',
   'setTravelTime', 'travelTime', 'setDistance', 'distance', 'setPath',
-  'path', 'setManeuver', 'maneuver', 'isEqual'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'path', 'setManeuver', 'maneuver'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +58,11 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoRouteSegment &QGeoRouteSegment::operator=(QGeoRouteSegment
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QGeoRouteSegment::QGeoRouteSegment(
-    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &&dd)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 3 not a gap.
+  5 of the 26 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -202,26 +199,6 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK16QGeoRouteSegment8maneuverEv')
     from . import QGeoManeuver
     return QGeoManeuver._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QGeoRouteSegment) -> bool:
-    """
-    Calls Qt's 'bool QGeoRouteSegment::isEqual(const QGeoRouteSegment &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoroutesegment.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QGeoRouteSegment
-      Passed on as a value: Qt reads the C++ QGeoRouteSegment, which stays
-      Python's own.
-    """
-    #  bool QGeoRouteSegment::isEqual(const QGeoRouteSegment &other) const
-    return self.uglySide.call(
-        'ritual_ZNK16QGeoRouteSegment7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

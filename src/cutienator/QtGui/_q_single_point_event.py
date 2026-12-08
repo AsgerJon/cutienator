@@ -516,7 +516,7 @@ class QSinglePointEvent(QPointerEvent):
     #      *exclusiveGrabber)
     self.uglySide.call(
         'ritual_ZN17QSinglePointEvent24setExclusivePointGrabberEP7QObject',
-        self._addressOf(exclusiveGrabber, 'QObject'),
+        self._addressOf(exclusiveGrabber),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -717,10 +717,9 @@ class QSinglePointEvent(QPointerEvent):
         'ritual_ZN17QSinglePointEventC1EN6QEvent4TypeEPK15QPointingDeviceRK'
         '7QPointFS7_S7_N2Qt11MouseButtonE6QFlagsIS9_ESA_INS8_16KeyboardModi'
         'fierEENS8_16MouseEventSourceE',
-        type.value, self._addressOf(dev), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
-        'QPointF'), button.value, buttons.value, modifiers.value,
-        source.value,
+        type.value, self._addressOf(dev), self._valueOf(localPos),
+        self._valueOf(scenePos), self._valueOf(globalPos), button.value,
+        buttons.value, modifiers.value, source.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

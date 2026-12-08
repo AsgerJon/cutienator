@@ -262,18 +262,7 @@ QString *ritual_ZN12QActionGroup2trEPKcS1_i(
   return new QString(QActionGroup::tr(s, c, n));
 }
 
-//  QActionGroupPrivate *QActionGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QActionGroupPrivate *ritual_ZN12QActionGroup6d_funcEv(QActionGroup *self) {
-  return self->d_func();
-}
 
-//  const QActionGroupPrivate *QActionGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QActionGroupPrivate *ritual_ZNK12QActionGroup6d_funcEv(
-    const QActionGroup *self) {
-  return self->d_func();
-}
 
 //  QActionGroup::QActionGroup(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -407,31 +396,9 @@ void ritual_ZN12QActionGroup7hoveredEP7QAction(
   self->hovered(a0);
 }
 
-//  void QActionGroup::_q_actionTriggered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QActionGroup18_q_actionTriggeredEv(QActionGroup *self) {
-  self->_q_actionTriggered();
-}
 
-//  void QActionGroup::_q_actionHovered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QActionGroup16_q_actionHoveredEv(QActionGroup *self) {
-  self->_q_actionHovered();
-}
 
-//  void QActionGroup::_q_actionChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QActionGroup16_q_actionChangedEv(QActionGroup *self) {
-  self->_q_actionChanged();
-}
 
-//  QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QActionGroup *ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject(
-    QActionGroupPrivate *dd,
-    QObject *parent) {
-  return new CuteQActionGroup(*dd, parent);
-}
 
 //  a Python function taken by a CuteQActionGroup, for the function named by
 //      the key

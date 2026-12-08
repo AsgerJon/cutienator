@@ -21,6 +21,7 @@
       "unsigned int", "address"
     ],
     "ritual_ZNK20QDnsDomainNameRecord5valueEv": ["text", "address"],
+    "ritual_meta_type_QDnsDomainNameRecord": ["address"],
     "ritual_list_make_QDnsDomainNameRecord": ["address"],
     "ritual_list_add_QDnsDomainNameRecord": [
       "nothing", "address", "address"
@@ -30,7 +31,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QDnsDomainNameRecord": ["nothing", "address"],
-    "ritual_meta_type_QDnsDomainNameRecord": ["address"],
     "ritual_list_meta_type_QDnsDomainNameRecord": ["address"],
     "ritual_list_meta_sequence_QDnsDomainNameRecord": ["address"]
   }

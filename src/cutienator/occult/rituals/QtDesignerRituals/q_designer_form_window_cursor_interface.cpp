@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerFormWindowCursorInterface that Python can take functions over in. Every QDesignerFormWindowCursorInterface
 //  Python makes is one. Each function below asks the Python
@@ -87,12 +88,12 @@ public:
   //      *QDesignerFormWindowCursorInterface::formWindow() const
   QDesignerFormWindowInterface *formWindow() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall0 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QDesignerFormWindowInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerFormWindowInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QDesignerFormWindowCursorInterface::movePosition(MoveOperation
@@ -101,23 +102,23 @@ public:
       QDesignerFormWindowCursorInterface::MoveOperation op,
       QDesignerFormWindowCursorInterface::MoveMode mode) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall1 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall1>(taken[1]);
-      bool given = call(this, static_cast<int>(op), static_cast<int>(mode), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(op), static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  int QDesignerFormWindowCursorInterface::position() const
   int position() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall2 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  void QDesignerFormWindowCursorInterface::setPosition(int pos,
@@ -126,88 +127,88 @@ public:
       int pos,
       QDesignerFormWindowCursorInterface::MoveMode mode) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall3 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall3>(taken[3]);
-      call(this, pos, static_cast<int>(mode), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall3>(taken[3]);
+      cuteCall(this, pos, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QWidget *QDesignerFormWindowCursorInterface::current() const
   QWidget *current() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall4 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall4>(taken[4]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  int QDesignerFormWindowCursorInterface::widgetCount() const
   int widgetCount() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall5 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall5>(taken[5]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QWidget *QDesignerFormWindowCursorInterface::widget(int index) const
   QWidget *widget(int index) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall6 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall6>(taken[6]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QDesignerFormWindowCursorInterface::hasSelection() const
   bool hasSelection() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall7 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  int QDesignerFormWindowCursorInterface::selectedWidgetCount() const
   int selectedWidgetCount() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall8 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall8 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QWidget *QDesignerFormWindowCursorInterface::selectedWidget(int
   //      index) const
   QWidget *selectedWidget(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall9 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall9>(taken[9]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall9 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QDesignerFormWindowCursorInterface::setProperty(const QString
   //      &name, const QVariant &value)
   void setProperty(const QString &name, const QVariant &value) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall10 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall10>(taken[10]);
-      call(this, &name, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall10 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall10>(taken[10]);
+      cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -218,10 +219,10 @@ public:
       const QString &name,
       const QVariant &value) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall11 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall11>(taken[11]);
-      call(this, widget, &name, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall11>(taken[11]);
+      cuteCall(this, widget, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -229,10 +230,10 @@ public:
   //      *widget, const QString &name)
   void resetWidgetProperty(QWidget *widget, const QString &name) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerFormWindowCursorInterfaceCall12 call = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall12>(taken[12]);
-      call(this, widget, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowCursorInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerFormWindowCursorInterfaceCall12>(taken[12]);
+      cuteCall(this, widget, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -379,12 +380,6 @@ bool ritual_take_QDesignerFormWindowCursorInterface(
     void *call) {
   return static_cast<CuteQDesignerFormWindowCursorInterface *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerFormWindowCursorInterface, as
 //      QMetaType::fromType gives it

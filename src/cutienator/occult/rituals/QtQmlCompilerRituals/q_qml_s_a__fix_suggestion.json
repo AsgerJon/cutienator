@@ -4,8 +4,6 @@
     "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QQmlSA13FixSuggestion6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QQmlSA13FixSuggestion6d_funcEv": ["address", "address"],
     "ritual_ZN6QQmlSA13FixSuggestionC1ERK7QStringRKNS_14SourceLocationERKNS_12DocumentEditE": [
       "address", "text", "address", "address"
     ],
@@ -43,9 +41,6 @@
       "bool", "address", "address"
     ],
     "ritual_ZN6QQmlSAneERKNS_13FixSuggestionES2_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN6QQmlSA13FixSuggestion18operatorEqualsImplERKS0_S2_": [
       "bool", "address", "address"
     ],
     "ritual_drop_QQmlSA_FixSuggestion__QList_QQmlSA_DocumentEdit": [

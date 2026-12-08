@@ -15,9 +15,6 @@
     "ritual_ZN20QQmlTypeNotAvailable2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN20QQmlTypeNotAvailable24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_cute_qml_type_not_available_new": ["address"]
   }
 }

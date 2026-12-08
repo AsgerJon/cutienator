@@ -58,9 +58,6 @@
       "nothing", "address", "int"
     ],
     "ritual_ZNK18QAbstractBarSeries15labelsPrecisionEv": ["int", "address"],
-    "ritual_ZN18QAbstractBarSeriesC1ER25QAbstractBarSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN18QAbstractBarSeries7clickedEiP7QBarSet": [
       "nothing", "address", "int", "address"
     ],
@@ -98,9 +95,9 @@
     "ritual_ZN18QAbstractBarSeries14barsetsRemovedERK5QListIP7QBarSetE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QAbstractBarSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QAbstractBarSeries6d_funcEv": ["address", "address"],
-    "ritual_take_QAbstractBarSeries": ["bool", "address", "chars", "address"],
+    "ritual_take_QAbstractBarSeries": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_QAbstractBarSeries": ["address"]
   }
 }

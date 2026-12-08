@@ -126,10 +126,10 @@ public:
   QSSGRenderGraphObject *updateSpatialNode(
       QSSGRenderGraphObject *node) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall0 call = reinterpret_cast<CuteQQuick3DTextureDataCall0>(taken[0]);
-      void * given = call(this, node, &handled);
-      if (handled) return static_cast<QSSGRenderGraphObject *>(given);
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall0 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, node, &cuteHandled);
+      if (cuteHandled) return static_cast<QSSGRenderGraphObject *>(cuteGiven);
     }
     return QQuick3DTextureData::updateSpatialNode(node);
   }
@@ -137,10 +137,10 @@ public:
   //  void QQuick3DTextureData::markAllDirty()
   void markAllDirty() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall1 call = reinterpret_cast<CuteQQuick3DTextureDataCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall1 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DTextureData::markAllDirty();
   }
@@ -151,10 +151,10 @@ public:
       QQuick3DObject::ItemChange a0,
       const QQuick3DObject::ItemChangeData &a1) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall2 call = reinterpret_cast<CuteQQuick3DTextureDataCall2>(taken[2]);
-      call(this, static_cast<int>(a0), &a1, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall2 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(a0), &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::itemChange(a0, a1);
   }
@@ -162,10 +162,10 @@ public:
   //  void QQuick3DObject::classBegin()
   void classBegin() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall3 call = reinterpret_cast<CuteQQuick3DTextureDataCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall3 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::classBegin();
   }
@@ -173,10 +173,10 @@ public:
   //  void QQuick3DObject::componentComplete()
   void componentComplete() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall4 call = reinterpret_cast<CuteQQuick3DTextureDataCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall4 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::componentComplete();
   }
@@ -184,10 +184,10 @@ public:
   //  void QQuick3DObject::preSync()
   void preSync() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall5 call = reinterpret_cast<CuteQQuick3DTextureDataCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall5 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::preSync();
   }
@@ -196,10 +196,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall6 call = reinterpret_cast<CuteQQuick3DTextureDataCall6>(taken[6]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall6 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -209,10 +209,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall7 call = reinterpret_cast<CuteQQuick3DTextureDataCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall7 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -222,10 +222,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall8 call = reinterpret_cast<CuteQQuick3DTextureDataCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall8 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -235,10 +235,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall9 call = reinterpret_cast<CuteQQuick3DTextureDataCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall9 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -248,10 +248,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall10 call = reinterpret_cast<CuteQQuick3DTextureDataCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall10 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -261,10 +261,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall11 call = reinterpret_cast<CuteQQuick3DTextureDataCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall11 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -274,10 +274,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQQuick3DTextureDataCall12 call = reinterpret_cast<CuteQQuick3DTextureDataCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DTextureDataCall12 cuteCall = reinterpret_cast<CuteQQuick3DTextureDataCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -365,27 +365,6 @@ QString *ritual_ZN19QQuick3DTextureData2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QQuick3DTextureData::tr(s, c, n));
-}
-
-//  QQuick3DTextureDataPrivate *QQuick3DTextureData::d_func()
-extern "C" Q_DECL_EXPORT
-QQuick3DTextureDataPrivate *ritual_ZN19QQuick3DTextureData6d_funcEv(
-    QQuick3DTextureData *self) {
-  return self->d_func();
-}
-
-//  const QQuick3DTextureDataPrivate *QQuick3DTextureData::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuick3DTextureDataPrivate *ritual_ZNK19QQuick3DTextureData6d_funcEv(
-    const QQuick3DTextureData *self) {
-  return self->d_func();
-}
-
-//  void QQuick3DTextureData::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QQuick3DTextureData24qt_qmlMarker_uncreatableEv(
-    QQuick3DTextureData *self) {
-  self->qt_qmlMarker_uncreatable();
 }
 
 //  QQuick3DTextureData::QQuick3DTextureData(QQuick3DObject *parent)
@@ -481,15 +460,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QQuick3DTextureData20textureDataNodeDirtyEv(
     QQuick3DTextureData *self) {
   self->textureDataNodeDirty();
-}
-
-//  QSSGRenderGraphObject
-//      *QQuick3DTextureData::updateSpatialNode(QSSGRenderGraphObject *node)
-extern "C" Q_DECL_EXPORT
-QSSGRenderGraphObject *ritual_ZN19QQuick3DTextureData17updateSpatialNodeEP21QSSGRenderGraphObject(
-    QQuick3DTextureData *self,
-    QSSGRenderGraphObject *node) {
-  return self->updateSpatialNode(node);
 }
 
 //  void QQuick3DTextureData::markAllDirty()

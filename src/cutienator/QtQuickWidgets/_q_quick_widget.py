@@ -29,7 +29,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QResizeEvent, QShowEvent, QSurfaceFormat, QWheelEvent
   from ..QtQml import QQmlComponent, QQmlContext, QQmlEngine, QQmlError
   from ..QtQuick import QQuickItem
-  from . import QQuickWidgetPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -72,19 +71,18 @@ class QQuickWidget(QWidget):
   -----------
 
   Every function of Qt's QQuickWidget that has a ritual and that Python can
-  call so far, 49 names in all: 'metaObject', 'tr', 'source', 'engine',
+  call so far, 43 names in all: 'metaObject', 'tr', 'source', 'engine',
   'rootContext', 'rootObject', 'resizeMode', 'setResizeMode', 'status',
   'errors', 'sizeHint', 'initialSize', 'setFormat', 'format',
   'grabFramebuffer', 'setClearColor', 'quickWindow', 'setSource',
   'setContent', 'setInitialProperties', 'loadFromModule', 'statusChanged',
-  'sceneGraphError', 'continueExecute', 'createFramebufferObject',
-  'destroyFramebufferObject', 'triggerUpdate', 'propagateFocusObjectChanged',
-  'resizeEvent', 'timerEvent', 'keyPressEvent', 'keyReleaseEvent',
-  'mousePressEvent', 'mouseReleaseEvent', 'mouseMoveEvent',
-  'mouseDoubleClickEvent', 'showEvent', 'hideEvent', 'focusInEvent',
-  'focusOutEvent', 'wheelEvent', 'dragEnterEvent', 'dragMoveEvent',
-  'dragLeaveEvent', 'dropEvent', 'event', 'paintEvent', 'focusNextPrevChild',
-  'd_func'. It can be made from Python, in 4 ways; see '__init__'.
+  'sceneGraphError', 'resizeEvent', 'timerEvent', 'keyPressEvent',
+  'keyReleaseEvent', 'mousePressEvent', 'mouseReleaseEvent',
+  'mouseMoveEvent', 'mouseDoubleClickEvent', 'showEvent', 'hideEvent',
+  'focusInEvent', 'focusOutEvent', 'wheelEvent', 'dragEnterEvent',
+  'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'event', 'paintEvent',
+  'focusNextPrevChild'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,13 +93,11 @@ class QQuickWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickWidget::~QQuickWidget()': the destructor: Python never
     removes a C++ QQuickWidget.
-  - Qt's 'const QQuickWidgetPrivate *QQuickWidget::d_func() const': takes in
-    Python what 'QQuickWidgetPrivate *QQuickWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 61 functions Qt declares: 2 not a gap; 2 forbidden.
+  11 of the 61 functions Qt declares: 9 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -565,8 +561,8 @@ class QQuickWidget(QWidget):
     self.uglySide.call(
         'ritual_ZN12QQuickWidget10setContentERK4QUrlP13QQmlComponentP7QObje'
         'ct',
-        self._valueOf(url), self._addressOf(component), self._addressOf(item,
-        'QObject'),
+        self._valueOf(url), self._addressOf(component),
+        self._addressOf(item),
     )
 
   @overload(QMap[str, QVariant])
@@ -817,70 +813,6 @@ class QQuickWidget(QWidget):
         'ritual_ZN12QQuickWidget15sceneGraphErrorEN12QQuickWindow15SceneGra'
         'phErrorERK7QString',
         error.value, message,
-    )
-
-  def continueExecute(self) -> None:
-    """
-    Calls Qt's 'void QQuickWidget::continueExecute()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#continueExecute
-    """
-    #  void QQuickWidget::continueExecute()
-    self.uglySide.call('ritual_ZN12QQuickWidget15continueExecuteEv')
-
-  def createFramebufferObject(self) -> None:
-    """
-    Calls Qt's 'void QQuickWidget::createFramebufferObject()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwidget.html#createFramebufferObject
-    """
-    #  void QQuickWidget::createFramebufferObject()
-    self.uglySide.call('ritual_ZN12QQuickWidget23createFramebufferObjectEv')
-
-  def destroyFramebufferObject(self) -> None:
-    """
-    Calls Qt's 'void QQuickWidget::destroyFramebufferObject()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwidget.html#destroyFramebufferObject
-    """
-    #  void QQuickWidget::destroyFramebufferObject()
-    self.uglySide.call('ritual_ZN12QQuickWidget24destroyFramebufferObjectEv')
-
-  def triggerUpdate(self) -> None:
-    """
-    Calls Qt's 'void QQuickWidget::triggerUpdate()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#triggerUpdate
-    """
-    #  void QQuickWidget::triggerUpdate()
-    self.uglySide.call('ritual_ZN12QQuickWidget13triggerUpdateEv')
-
-  @overload(QObject)
-  @overload(NoneType)
-  def propagateFocusObjectChanged(
-      self,
-      focusObject: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'void QQuickWidget::propagateFocusObjectChanged(QObject
-    *focusObject)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwidget.html#propagateFocusObjectChanged
-
-    Parameters
-    ----------
-
-    focusObject : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickWidget::propagateFocusObjectChanged(QObject *focusObject)
-    self.uglySide.call(
-        'ritual_ZN12QQuickWidget27propagateFocusObjectChangedEP7QObject',
-        self._addressOf(focusObject, 'QObject'),
     )
 
   @overload(QResizeEvent)
@@ -1308,21 +1240,3 @@ class QQuickWidget(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWidget18focusNextPrevChildEb'
     return self.uglySide.call(ritual, next)
-
-  def d_func(self) -> Optional[QQuickWidgetPrivate]:
-    """
-    Calls Qt's 'QQuickWidgetPrivate *QQuickWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickWidgetPrivate *QQuickWidget::d_func()
-    address = self.uglySide.call('ritual_ZN12QQuickWidget6d_funcEv')
-    from . import QQuickWidgetPrivate
-    return QQuickWidgetPrivate._cuteAt(address)

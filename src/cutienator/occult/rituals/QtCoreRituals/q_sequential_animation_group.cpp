@@ -139,10 +139,10 @@ public:
   //  int QSequentialAnimationGroup::duration() const
   int duration() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall0 call = reinterpret_cast<CuteQSequentialAnimationGroupCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall0 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSequentialAnimationGroup::duration();
   }
@@ -153,10 +153,10 @@ public:
   //  bool QSequentialAnimationGroup::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall1 call = reinterpret_cast<CuteQSequentialAnimationGroupCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall1 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSequentialAnimationGroup::event(event);
   }
@@ -167,10 +167,10 @@ public:
   //  void QSequentialAnimationGroup::updateCurrentTime(int a0)
   void updateCurrentTime(int a0) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall2 call = reinterpret_cast<CuteQSequentialAnimationGroupCall2>(taken[2]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall2 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSequentialAnimationGroup::updateCurrentTime(a0);
   }
@@ -183,10 +183,10 @@ public:
       QAbstractAnimation::State newState,
       QAbstractAnimation::State oldState) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall3 call = reinterpret_cast<CuteQSequentialAnimationGroupCall3>(taken[3]);
-      call(this, static_cast<int>(newState), static_cast<int>(oldState), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall3 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(newState), static_cast<int>(oldState), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSequentialAnimationGroup::updateState(newState, oldState);
   }
@@ -197,10 +197,10 @@ public:
   //      irection direction)
   void updateDirection(QAbstractAnimation::Direction direction) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall4 call = reinterpret_cast<CuteQSequentialAnimationGroupCall4>(taken[4]);
-      call(this, static_cast<int>(direction), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall4 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall4>(taken[4]);
+      cuteCall(this, static_cast<int>(direction), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSequentialAnimationGroup::updateDirection(direction);
   }
@@ -210,10 +210,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall5 call = reinterpret_cast<CuteQSequentialAnimationGroupCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall5 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -223,10 +223,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall6 call = reinterpret_cast<CuteQSequentialAnimationGroupCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall6 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -236,10 +236,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall7 call = reinterpret_cast<CuteQSequentialAnimationGroupCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall7 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -249,10 +249,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall8 call = reinterpret_cast<CuteQSequentialAnimationGroupCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall8 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -262,10 +262,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall9 call = reinterpret_cast<CuteQSequentialAnimationGroupCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall9 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -275,10 +275,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSequentialAnimationGroupCall10 call = reinterpret_cast<CuteQSequentialAnimationGroupCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSequentialAnimationGroupCall10 cuteCall = reinterpret_cast<CuteQSequentialAnimationGroupCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -434,15 +434,6 @@ void ritual_ZN25QSequentialAnimationGroup23currentAnimationChangedEP18QAbstractA
   self->currentAnimationChanged(current);
 }
 
-//  QSequentialAnimationGroup::QSequentialAnimationGroup(QSequentialAnimation
-//      GroupPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QSequentialAnimationGroup *ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGroupPrivateP7QObject(
-    QSequentialAnimationGroupPrivate *dd,
-    QObject *parent) {
-  return new CuteQSequentialAnimationGroup(*dd, parent);
-}
-
 //  bool QSequentialAnimationGroup::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN25QSequentialAnimationGroup5eventEP6QEvent(
@@ -477,21 +468,6 @@ void ritual_ZN25QSequentialAnimationGroup15updateDirectionEN18QAbstractAnimation
     QSequentialAnimationGroup *self,
     QAbstractAnimation::Direction direction) {
   self->updateDirection(direction);
-}
-
-//  QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QSequentialAnimationGroupPrivate *ritual_ZN25QSequentialAnimationGroup6d_funcEv(
-    QSequentialAnimationGroup *self) {
-  return self->d_func();
-}
-
-//  const QSequentialAnimationGroupPrivate
-//      *QSequentialAnimationGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSequentialAnimationGroupPrivate *ritual_ZNK25QSequentialAnimationGroup6d_funcEv(
-    const QSequentialAnimationGroup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSequentialAnimationGroup, for the

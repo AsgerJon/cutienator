@@ -178,12 +178,6 @@ PFN_vkVoidFunction *ritual_ZN15QVulkanInstance19getInstanceProcAddrEPKc(
   return new PFN_vkVoidFunction(self->getInstanceProcAddr(name));
 }
 
-//  QPlatformVulkanInstance *QVulkanInstance::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformVulkanInstance *ritual_ZNK15QVulkanInstance6handleEv(
-    const QVulkanInstance *self) {
-  return self->handle();
-}
 
 //  QVulkanFunctions *QVulkanInstance::functions() const
 extern "C" Q_DECL_EXPORT

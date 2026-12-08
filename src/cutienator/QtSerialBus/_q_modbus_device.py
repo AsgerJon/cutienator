@@ -20,12 +20,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QIODevice, QMetaObject, QVariant
-  from . import QModbusDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QModbusDevicePrivate = WAIT['QModbusDevicePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,11 +43,11 @@ class QModbusDevice(QObject):
   -----------
 
   Every function of Qt's QModbusDevice that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'd_func',
-  'connectionParameter', 'setConnectionParameter', 'connectDevice',
-  'disconnectDevice', 'state', 'error', 'errorString', 'device',
-  'errorOccurred', 'stateChanged', 'setState', 'setError', 'open', 'close'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 16 names in all: 'metaObject', 'tr', 'connectionParameter',
+  'setConnectionParameter', 'connectDevice', 'disconnectDevice', 'state',
+  'error', 'errorString', 'device', 'errorOccurred', 'stateChanged',
+  'setState', 'setError', 'open', 'close'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +56,13 @@ class QModbusDevice(QObject):
     inner workings.
   - Qt's 'int QModbusDevice::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QModbusDevicePrivate *QModbusDevice::d_func() const': takes
-    in Python what 'QModbusDevicePrivate *QModbusDevice::d_func()' takes.
   - Qt's 'QModbusDevice::~QModbusDevice()': the destructor: Python never
     removes a C++ QModbusDevice.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  5 of the 25 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -206,12 +202,6 @@ class QModbusDevice(QObject):
   #  The signals Qt declares in QModbusDevice, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('errorOccurred', 'stateChanged')
-
-  #  What C++ makes a QModbusDevice of, unasked, where a QModbusDevice is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QModbusDevice is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QModbusDevicePrivate',)
 
   #  A C++ QModbusDevice Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -475,41 +465,7 @@ class QModbusDevice(QObject):
     #  QModbusDevice::QModbusDevice(QObject *parent)
     self._noteCreation(QModbusDevice, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QModbusDevicePrivate)
-  @overload(QModbusDevicePrivate, QObject)
-  @overload(QModbusDevicePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QModbusDevicePrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QModbusDevice::QModbusDevice(QModbusDevicePrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#QModbusDevice
-
-    Parameters
-    ----------
-
-    dd : QModbusDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QModbusDevice::QModbusDevice(QModbusDevicePrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QModbusDevice, lambda: Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN13QModbusDeviceC1ER20QModbusDevicePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,24 +487,6 @@ class QModbusDevice(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QModbusDevicePrivate]:
-    """
-    Calls Qt's 'QModbusDevicePrivate *QModbusDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QModbusDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QModbusDevicePrivate *QModbusDevice::d_func()
-    address = self.uglySide.call('ritual_ZN13QModbusDevice6d_funcEv')
-    from . import QModbusDevicePrivate
-    return QModbusDevicePrivate._cuteAt(address)
 
   def connectDevice(self) -> bool:
     """

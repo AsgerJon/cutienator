@@ -19,13 +19,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QXYModelMapperPrivate, QXYSeries
+  from . import QXYSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
-  QXYModelMapperPrivate = WAIT['QtGraphs:QXYModelMapperPrivate']
   QXYSeries = WAIT['QtGraphs:QXYSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,13 +44,12 @@ class QXYModelMapper(QObject):
   -----------
 
   Every function of Qt's QXYModelMapper that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'model',
-  'setModel', 'series', 'setSeries', 'first', 'setFirst', 'count',
-  'setCount', 'orientation', 'setOrientation', 'xSection', 'setXSection',
-  'ySection', 'setYSection', 'seriesChanged', 'modelChanged',
-  'xSectionChanged', 'ySectionChanged', 'firstChanged', 'countChanged',
-  'orientationChanged'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  call so far, 23 names in all: 'metaObject', 'tr', 'model', 'setModel',
+  'series', 'setSeries', 'first', 'setFirst', 'count', 'setCount',
+  'orientation', 'setOrientation', 'xSection', 'setXSection', 'ySection',
+  'setYSection', 'seriesChanged', 'modelChanged', 'xSectionChanged',
+  'ySectionChanged', 'firstChanged', 'countChanged', 'orientationChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +58,13 @@ class QXYModelMapper(QObject):
     inner workings.
   - Qt's 'int QXYModelMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QXYModelMapperPrivate *QXYModelMapper::d_func() const': takes
-    in Python what 'QXYModelMapperPrivate *QXYModelMapper::d_func()' takes.
   - Qt's 'QXYModelMapper::~QXYModelMapper()': the destructor: Python never
     removes a C++ QXYModelMapper.
 
   What has no ritual
   ------------------
 
-  6 of the 36 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 36 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -148,12 +144,6 @@ class QXYModelMapper(QObject):
       'seriesChanged', 'modelChanged', 'xSectionChanged', 'ySectionChanged',
       'firstChanged', 'countChanged', 'orientationChanged',
   )
-
-  #  What C++ makes a QXYModelMapper of, unasked, where a QXYModelMapper is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QXYModelMapper is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QXYModelMapperPrivate',)
 
   #  A C++ QXYModelMapper Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -443,41 +433,7 @@ class QXYModelMapper(QObject):
     #  QXYModelMapper::QXYModelMapper(QObject *parent)
     self._noteCreation(QXYModelMapper, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QXYModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QXYModelMapperPrivate)
-  @overload(QXYModelMapperPrivate, QObject)
-  @overload(QXYModelMapperPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QXYModelMapperPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QXYModelMapper::QXYModelMapper(QXYModelMapperPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxymodelmapper.html#QXYModelMapper
-
-    Parameters
-    ----------
-
-    dd : QXYModelMapperPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QXYModelMapper::QXYModelMapper(QXYModelMapperPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QXYModelMapper, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN14QXYModelMapperC1ER21QXYModelMapperPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,24 +455,6 @@ class QXYModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QXYModelMapperPrivate]:
-    """
-    Calls Qt's 'QXYModelMapperPrivate *QXYModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxymodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXYModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXYModelMapperPrivate *QXYModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN14QXYModelMapper6d_funcEv')
-    from . import QXYModelMapperPrivate
-    return QXYModelMapperPrivate._cuteAt(address)
 
   def seriesChanged(self) -> None:
     """

@@ -9,16 +9,13 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qbytearray.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <cstring>
 
 //  Only a class built on QHeaderView may call these functions of it.
@@ -2928,16 +2925,6 @@ void ritual_ZN11QHeaderView24sectionsAboutToBeRemovedERK11QModelIndexii(
   self->sectionsAboutToBeRemoved(*parent, logicalFirst, logicalLast);
 }
 
-//  QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
-//      orientation, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QHeaderView *ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7QWidget(
-    QHeaderViewPrivate *dd,
-    Qt::Orientation orientation,
-    QWidget *parent) {
-  return new CuteQHeaderView(*dd, orientation, parent);
-}
-
 //  void QHeaderView::initialize()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QHeaderView10initializeEv(QHeaderView *self) {
@@ -3184,19 +3171,6 @@ void ritual_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame(
   self->initStyleOption(option);
 }
 
-//  QHeaderViewPrivate *QHeaderView::d_func()
-extern "C" Q_DECL_EXPORT
-QHeaderViewPrivate *ritual_ZN11QHeaderView6d_funcEv(QHeaderView *self) {
-  return self->d_func();
-}
-
-//  const QHeaderViewPrivate *QHeaderView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHeaderViewPrivate *ritual_ZNK11QHeaderView6d_funcEv(
-    const QHeaderView *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQHeaderView, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -3370,6 +3344,20 @@ void ritual_own_ZN11QHeaderView16scrollContentsByEii(
       dy);
 }
 
+//  void QHeaderView::dataChanged(const QModelIndex &topLeft, const
+//      QModelIndex &bottomRight, const QList<int> &roles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE(
+    QHeaderView *self,
+    const QModelIndex *topLeft,
+    const QModelIndex *bottomRight,
+    const QList<int> *roles) {
+  static_cast<OwnQHeaderView *>(self)->OwnQHeaderView::dataChanged(
+      *topLeft,
+      *bottomRight,
+      *roles);
+}
+
 //  void QHeaderView::rowsInserted(const QModelIndex &parent, int start, int
 //      end)
 extern "C" Q_DECL_EXPORT
@@ -3424,6 +3412,19 @@ bool ritual_own_ZNK11QHeaderView13isIndexHiddenERK11QModelIndex(
       *index);
 }
 
+//  QModelIndex QHeaderView::moveCursor(CursorAction a0,
+//      Qt::KeyboardModifiers a1)
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
+    QHeaderView *self,
+    QAbstractItemView::CursorAction a0,
+    int a1) {
+  return new QModelIndex(
+      static_cast<OwnQHeaderView *>(self)->OwnQHeaderView::moveCursor(
+          a0,
+          QFlags<Qt::KeyboardModifier>::fromInt(a1)));
+}
+
 //  void QHeaderView::setSelection(const QRect &rect,
 //      QItemSelectionModel::SelectionFlags flags)
 extern "C" Q_DECL_EXPORT
@@ -3465,52 +3466,6 @@ void ritual_own_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame(
     const QHeaderView *self,
     QStyleOptionFrame *option) {
   self->QHeaderView::initStyleOption(option);
-}
-
-#endif  // QT_CONFIG(itemviews)
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-
-//  QModelIndex QHeaderView::moveCursor(CursorAction a0,
-//      Qt::KeyboardModifiers a1)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
-    QHeaderView *self,
-    QAbstractItemView::CursorAction a0,
-    int a1) {
-  return new QModelIndex(
-      static_cast<OwnQHeaderView *>(self)->OwnQHeaderView::moveCursor(
-          a0,
-          QFlags<Qt::KeyboardModifier>::fromInt(a1)));
-}
-
-#endif  // QT_CONFIG(itemviews)
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-
-//  void QHeaderView::dataChanged(const QModelIndex &topLeft, const
-//      QModelIndex &bottomRight, const QList<int> &roles)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE(
-    QHeaderView *self,
-    const QModelIndex *topLeft,
-    const QModelIndex *bottomRight,
-    const QList<int> *roles) {
-  static_cast<OwnQHeaderView *>(self)->OwnQHeaderView::dataChanged(
-      *topLeft,
-      *bottomRight,
-      *roles);
 }
 
 #endif  // QT_CONFIG(itemviews)

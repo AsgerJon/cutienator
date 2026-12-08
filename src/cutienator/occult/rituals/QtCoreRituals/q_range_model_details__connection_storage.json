@@ -8,6 +8,9 @@
       "nothing", "address"
     ],
     "ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev": ["address"],
+    "ritual_ZN18QRangeModelDetails17ConnectionStorageC1ERKS0_": [
+      "address", "address"
+    ],
     "ritual_get_18QRangeModelDetails17ConnectionStorage7context": [
       "address", "address"
     ],

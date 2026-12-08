@@ -5,6 +5,7 @@
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessible::ActivationObserver that Python can take functions over in. Every QAccessible::ActivationObserver
 //  Python makes is one. Each function below asks the Python
@@ -32,10 +33,10 @@ public:
   //      active)
   void accessibilityActiveChanged(bool active) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessible_ActivationObserverCall0 call = reinterpret_cast<CuteQAccessible_ActivationObserverCall0>(taken[0]);
-      call(this, active, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessible_ActivationObserverCall0 cuteCall = reinterpret_cast<CuteQAccessible_ActivationObserverCall0>(taken[0]);
+      cuteCall(this, active, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -57,6 +58,12 @@ void ritual_ZN11QAccessible18ActivationObserver26accessibilityActiveChangedEb(
   self->accessibilityActiveChanged(active);
 }
 
+//  QAccessible::ActivationObserver::ActivationObserver()
+extern "C" Q_DECL_EXPORT
+QAccessible::ActivationObserver *ritual_ZN11QAccessible18ActivationObserverC1Ev() {
+  return new CuteQAccessible_ActivationObserver();
+}
+
 //  a Python function taken by a CuteQAccessible_ActivationObserver, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -66,34 +73,6 @@ bool ritual_take_QAccessible_ActivationObserver(
     void *call) {
   return static_cast<CuteQAccessible_ActivationObserver *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-
-//  QAccessible::ActivationObserver::ActivationObserver()
-extern "C" Q_DECL_EXPORT
-QAccessible::ActivationObserver *ritual_ZN11QAccessible18ActivationObserverC1Ev() {
-  return new CuteQAccessible_ActivationObserver();
-}
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessible::ActivationObserver, as QMetaType::fromType
 //      gives it

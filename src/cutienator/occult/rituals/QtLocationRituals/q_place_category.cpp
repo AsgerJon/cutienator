@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtLocation/qplaceicon.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QPlaceCategory::QPlaceCategory()
 extern "C" Q_DECL_EXPORT
@@ -134,12 +135,10 @@ bool ritual_ZNK14QPlaceCategory7isEmptyEv(const QPlaceCategory *self) {
   return self->isEmpty();
 }
 
-//  bool QPlaceCategory::isEqual(const QPlaceCategory &other) const
+//  the QMetaType of QPlaceCategory, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QPlaceCategory7isEqualERKS_(
-    const QPlaceCategory *self,
-    const QPlaceCategory *other) {
-  return self->isEqual(*other);
+QMetaType *ritual_meta_type_QPlaceCategory() {
+  return new QMetaType(QMetaType::fromType<QPlaceCategory>());
 }
 
 //  QList<QPlaceCategory>::QList()
@@ -175,18 +174,6 @@ QPlaceCategory *ritual_list_at_QPlaceCategory(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlaceCategory(QList<QPlaceCategory> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPlaceCategory, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPlaceCategory() {
-  return new QMetaType(QMetaType::fromType<QPlaceCategory>());
 }
 
 //  the QMetaType of QList<QPlaceCategory>, as QMetaType::fromType gives it

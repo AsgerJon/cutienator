@@ -189,15 +189,11 @@
     "ritual_ZN18QStandardItemModel11itemChangedEP13QStandardItem": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QStandardItemModelC1ER25QStandardItemModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN18QStandardItemModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QStandardItemModel6d_funcEv": ["address", "address"],
     "ritual_take_QStandardItemModel": [
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QStandardItemModel": ["address"],
+    "ritual_own_ZNK18QStandardItemModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZNK18QStandardItemModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],
@@ -249,23 +245,22 @@
     "ritual_own_ZNK18QStandardItemModel20supportedDropActionsEv": [
       "int", "address"
     ],
-    "ritual_own_ZN18QStandardItemModel4sortEiN2Qt9SortOrderE": [
-      "nothing", "address", "int", "int"
-    ],
-    "ritual_own_ZN18QStandardItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex": [
-      "bool", "address", "address", "int", "int", "int", "address"
-    ],
-    "ritual_drop_QStandardItemModel__QBindable_int": ["nothing", "address"],
-    "ritual_own_ZNK18QStandardItemModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZNK18QStandardItemModel8itemDataERK11QModelIndex": [
       "address", "address", "address"
     ],
     "ritual_own_ZN18QStandardItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
       "bool", "address", "address", "address"
     ],
+    "ritual_own_ZN18QStandardItemModel4sortEiN2Qt9SortOrderE": [
+      "nothing", "address", "int", "int"
+    ],
     "ritual_own_ZNK18QStandardItemModel9mimeTypesEv": ["address", "address"],
     "ritual_own_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN18QStandardItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex": [
+      "bool", "address", "address", "int", "int", "int", "address"
+    ],
+    "ritual_drop_QStandardItemModel__QBindable_int": ["nothing", "address"]
   }
 }

@@ -19,13 +19,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QBarModelMapperPrivate, QBarSeries
+  from . import QBarSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
-  QBarModelMapperPrivate = WAIT['QtGraphs:QBarModelMapperPrivate']
   QBarSeries = WAIT['QtGraphs:QBarSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,14 +44,13 @@ class QBarModelMapper(QObject):
   -----------
 
   Every function of Qt's QBarModelMapper that has a ritual and that Python
-  can call so far, 27 names in all: 'metaObject', 'tr', 'd_func', 'model',
-  'setModel', 'series', 'setSeries', 'firstBarSetSection',
-  'setFirstBarSetSection', 'lastBarSetSection', 'setLastBarSetSection',
-  'count', 'setCount', 'first', 'setFirst', 'orientation', 'setOrientation',
-  'seriesChanged', 'modelChanged', 'firstBarSetSectionChanged',
-  'lastBarSetSectionChanged', 'firstChanged', 'countChanged',
-  'orientationChanged', 'onValuesAdded', 'onBarLabelChanged',
-  'onBarValueChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 23 names in all: 'metaObject', 'tr', 'model', 'setModel',
+  'series', 'setSeries', 'firstBarSetSection', 'setFirstBarSetSection',
+  'lastBarSetSection', 'setLastBarSetSection', 'count', 'setCount', 'first',
+  'setFirst', 'orientation', 'setOrientation', 'seriesChanged',
+  'modelChanged', 'firstBarSetSectionChanged', 'lastBarSetSectionChanged',
+  'firstChanged', 'countChanged', 'orientationChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,16 +59,13 @@ class QBarModelMapper(QObject):
     own inner workings.
   - Qt's 'int QBarModelMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBarModelMapperPrivate *QBarModelMapper::d_func() const':
-    takes in Python what 'QBarModelMapperPrivate *QBarModelMapper::d_func()'
-    takes.
   - Qt's 'QBarModelMapper::~QBarModelMapper()': the destructor: Python never
     removes a C++ QBarModelMapper.
 
   What has no ritual
   ------------------
 
-  6 of the 39 functions Qt declares: 4 forbidden; 2 not a gap.
+  12 of the 39 functions Qt declares: 8 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -151,12 +146,6 @@ class QBarModelMapper(QObject):
       'lastBarSetSectionChanged', 'firstChanged', 'countChanged',
       'orientationChanged',
   )
-
-  #  What C++ makes a QBarModelMapper of, unasked, where a QBarModelMapper is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QBarModelMapper is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QBarModelMapperPrivate',)
 
   #  A C++ QBarModelMapper Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -466,42 +455,7 @@ class QBarModelMapper(QObject):
     #  QBarModelMapper::QBarModelMapper(QObject *parent)
     self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QBarModelMapperPrivate)
-  @overload(QBarModelMapperPrivate, QObject)
-  @overload(QBarModelMapperPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QBarModelMapperPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarmodelmapper.html#QBarModelMapper
-
-    Parameters
-    ----------
-
-    dd : QBarModelMapperPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN15QBarModelMapperC1ER22QBarModelMapperPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,24 +477,6 @@ class QBarModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBarModelMapperPrivate]:
-    """
-    Calls Qt's 'QBarModelMapperPrivate *QBarModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarmodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBarModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarModelMapperPrivate *QBarModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN15QBarModelMapper6d_funcEv')
-    from . import QBarModelMapperPrivate
-    return QBarModelMapperPrivate._cuteAt(address)
 
   def seriesChanged(self) -> None:
     """
@@ -611,54 +547,3 @@ class QBarModelMapper(QObject):
     """
     #  void QBarModelMapper::orientationChanged()
     self.uglySide.call('ritual_ZN15QBarModelMapper18orientationChangedEv')
-
-  @overload(int, int)
-  def onValuesAdded(self, index: int, count: int) -> None:
-    """
-    Calls Qt's 'void QBarModelMapper::onValuesAdded(qsizetype index,
-    qsizetype count)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarmodelmapper.html#onValuesAdded
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QBarModelMapper::onValuesAdded(qsizetype index, qsizetype count)
-    self.uglySide.call(
-        'ritual_ZN15QBarModelMapper13onValuesAddedExx', index, count,
-    )
-
-  def onBarLabelChanged(self) -> None:
-    """
-    Calls Qt's 'void QBarModelMapper::onBarLabelChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarmodelmapper.html#onBarLabelChanged
-    """
-    #  void QBarModelMapper::onBarLabelChanged()
-    self.uglySide.call('ritual_ZN15QBarModelMapper17onBarLabelChangedEv')
-
-  @overload(int)
-  def onBarValueChanged(self, index: int) -> None:
-    """
-    Calls Qt's 'void QBarModelMapper::onBarValueChanged(qsizetype index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarmodelmapper.html#onBarValueChanged
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-    """
-    #  void QBarModelMapper::onBarValueChanged(qsizetype index)
-    self.uglySide.call(
-        'ritual_ZN15QBarModelMapper17onBarValueChangedEx', index,
-    )

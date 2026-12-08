@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QAudioDevice, QPlatformAudioInput
+  from . import QAudioDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -159,28 +159,12 @@ class QAudioInput(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioInput, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPlatformAudioInput]:
-    """
-    Reads Qt's data member 'QPlatformAudioInput * QAudioInput::d'.
-    """
-    #  reads the data member QPlatformAudioInput * QAudioInput::d
-    address = self.uglySide.call('ritual_get_11QAudioInput1d')
-    from . import QPlatformAudioInput
-    return QPlatformAudioInput._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -235,39 +219,9 @@ class QAudioInput(QObject):
     #  bool QAudioInput::isMuted() const
     return self.uglySide.call('ritual_ZNK11QAudioInput7isMutedEv')
 
-  def handle(self) -> Optional[QPlatformAudioInput]:
-    """
-    Calls Qt's 'QPlatformAudioInput *QAudioInput::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudioinput.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformAudioInput]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformAudioInput *QAudioInput::handle() const
-    address = self.uglySide.call('ritual_ZNK11QAudioInput6handleEv')
-    from . import QPlatformAudioInput
-    return QPlatformAudioInput._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QPlatformAudioInput) -> None:
-    """
-    Writes Qt's data member 'QPlatformAudioInput * QAudioInput::d'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPlatformAudioInput
-    if not isinstance(value, (QPlatformAudioInput, NoneType)):
-      raise TypeException('d', value, QPlatformAudioInput, NoneType)
-    #  writes the data member QPlatformAudioInput * QAudioInput::d
-    self.uglySide.call('ritual_set_11QAudioInput1d', self._addressOf(value))
 
   @overload(QAudioDevice)
   def setDevice(self, device: QAudioDevice) -> None:
@@ -353,7 +307,7 @@ class QAudioInput(QObject):
     #  QAudioInput::QAudioInput(QObject *parent)
     self._noteCreation(QAudioInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QAudioInputC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAudioDevice)
@@ -386,7 +340,7 @@ class QAudioInput(QObject):
     #      *parent)
     self._noteCreation(QAudioInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QAudioInputC1ERK12QAudioDeviceP7QObject',
-        self._valueOf(deviceInfo), self._addressOf(parent, 'QObject'),
+        self._valueOf(deviceInfo), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

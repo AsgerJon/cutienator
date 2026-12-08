@@ -89,15 +89,11 @@
       "nothing", "address"
     ],
     "ritual_ZN14QSurfaceFormat13defaultFormatEv": ["address"],
-    "ritual_ZN14QSurfaceFormat6detachEv": ["nothing", "address"],
-    "ritual_ZNK14QSurfaceFormat6equalsERKS_": ["bool", "address", "address"],
     "ritual_ZeqRK14QSurfaceFormatS1_": ["bool", "address", "address"],
     "ritual_ZneRK14QSurfaceFormatS1_": ["bool", "address", "address"],
     "ritual_Zls6QDebugRK14QSurfaceFormat": ["address", "address", "address"],
-    "ritual_drop_QSurfaceFormat__std_pair_int_int": ["nothing", "address"],
-    "ritual_get_14QSurfaceFormat1d": ["address", "address"],
-    "ritual_set_14QSurfaceFormat1d": ["nothing", "address", "address"],
     "ritual_meta_type_QSurfaceFormat": ["address"],
-    "ritual_method_list_QSurfaceFormat": ["address"]
+    "ritual_method_list_QSurfaceFormat": ["address"],
+    "ritual_drop_QSurfaceFormat__std_pair_int_int": ["nothing", "address"]
   }
 }

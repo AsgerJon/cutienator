@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpcUa/qopcuaerrorstate.h, Qt 6.12.0. Changes made here are lost.
 #include <QtOpcUa/qopcuaerrorstate.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaErrorState::QOpcUaErrorState()
 extern "C" Q_DECL_EXPORT
@@ -89,12 +90,6 @@ bool ritual_ZNK16QOpcUaErrorState11ignoreErrorEv(
     const QOpcUaErrorState *self) {
   return self->ignoreError();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QOpcUaErrorState, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

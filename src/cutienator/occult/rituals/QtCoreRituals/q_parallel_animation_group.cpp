@@ -136,10 +136,10 @@ public:
   //  int QParallelAnimationGroup::duration() const
   int duration() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall0 call = reinterpret_cast<CuteQParallelAnimationGroupCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall0 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QParallelAnimationGroup::duration();
   }
@@ -150,10 +150,10 @@ public:
   //  bool QParallelAnimationGroup::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall1 call = reinterpret_cast<CuteQParallelAnimationGroupCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall1 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QParallelAnimationGroup::event(event);
   }
@@ -164,10 +164,10 @@ public:
   //  void QParallelAnimationGroup::updateCurrentTime(int currentTime)
   void updateCurrentTime(int currentTime) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall2 call = reinterpret_cast<CuteQParallelAnimationGroupCall2>(taken[2]);
-      call(this, currentTime, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall2 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall2>(taken[2]);
+      cuteCall(this, currentTime, &cuteHandled);
+      if (cuteHandled) return;
     }
     QParallelAnimationGroup::updateCurrentTime(currentTime);
   }
@@ -180,10 +180,10 @@ public:
       QAbstractAnimation::State newState,
       QAbstractAnimation::State oldState) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall3 call = reinterpret_cast<CuteQParallelAnimationGroupCall3>(taken[3]);
-      call(this, static_cast<int>(newState), static_cast<int>(oldState), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall3 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(newState), static_cast<int>(oldState), &cuteHandled);
+      if (cuteHandled) return;
     }
     QParallelAnimationGroup::updateState(newState, oldState);
   }
@@ -194,10 +194,10 @@ public:
   //      ection direction)
   void updateDirection(QAbstractAnimation::Direction direction) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall4 call = reinterpret_cast<CuteQParallelAnimationGroupCall4>(taken[4]);
-      call(this, static_cast<int>(direction), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall4 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall4>(taken[4]);
+      cuteCall(this, static_cast<int>(direction), &cuteHandled);
+      if (cuteHandled) return;
     }
     QParallelAnimationGroup::updateDirection(direction);
   }
@@ -207,10 +207,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall5 call = reinterpret_cast<CuteQParallelAnimationGroupCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall5 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -220,10 +220,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall6 call = reinterpret_cast<CuteQParallelAnimationGroupCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall6 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -233,10 +233,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall7 call = reinterpret_cast<CuteQParallelAnimationGroupCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall7 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -246,10 +246,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall8 call = reinterpret_cast<CuteQParallelAnimationGroupCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall8 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -259,10 +259,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall9 call = reinterpret_cast<CuteQParallelAnimationGroupCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall9 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -272,10 +272,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQParallelAnimationGroupCall10 call = reinterpret_cast<CuteQParallelAnimationGroupCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQParallelAnimationGroupCall10 cuteCall = reinterpret_cast<CuteQParallelAnimationGroupCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -385,15 +385,6 @@ int ritual_ZNK23QParallelAnimationGroup8durationEv(
   return self->duration();
 }
 
-//  QParallelAnimationGroup::QParallelAnimationGroup(QParallelAnimationGroupP
-//      rivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QParallelAnimationGroup *ritual_ZN23QParallelAnimationGroupC1ER30QParallelAnimationGroupPrivateP7QObject(
-    QParallelAnimationGroupPrivate *dd,
-    QObject *parent) {
-  return new CuteQParallelAnimationGroup(*dd, parent);
-}
-
 //  bool QParallelAnimationGroup::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN23QParallelAnimationGroup5eventEP6QEvent(
@@ -428,21 +419,6 @@ void ritual_ZN23QParallelAnimationGroup15updateDirectionEN18QAbstractAnimation9D
     QParallelAnimationGroup *self,
     QAbstractAnimation::Direction direction) {
   self->updateDirection(direction);
-}
-
-//  QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QParallelAnimationGroupPrivate *ritual_ZN23QParallelAnimationGroup6d_funcEv(
-    QParallelAnimationGroup *self) {
-  return self->d_func();
-}
-
-//  const QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QParallelAnimationGroupPrivate *ritual_ZNK23QParallelAnimationGroup6d_funcEv(
-    const QParallelAnimationGroup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQParallelAnimationGroup, for the

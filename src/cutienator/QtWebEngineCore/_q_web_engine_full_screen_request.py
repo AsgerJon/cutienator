@@ -53,15 +53,11 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineFullScreenRequest::~QWebEngineFullScreenRequest()': the
     destructor: Python removes its C++ QWebEngineFullScreenRequest by it, and
     has no other use for it.
-  - Qt's 'QWebEngineFullScreenRequest::QWebEngineFullScreenRequest(const QUrl
-    &origin, bool toggleOn, const std::function<void (bool)>
-    &setFullScreenCallback)': names 'std::function<void (bool)>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 14 functions Qt declares: 3 not a gap.
+  4 of the 14 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

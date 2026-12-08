@@ -23,8 +23,6 @@
     "ritual_ZNK20QDBusAbstractAdaptor16autoRelaySignalsEv": [
       "bool", "address"
     ],
-    "ritual_ZN20QDBusAbstractAdaptor6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QDBusAbstractAdaptor6d_funcEv": ["address", "address"],
     "ritual_take_QDBusAbstractAdaptor": [
       "bool", "address", "chars", "address"
     ],

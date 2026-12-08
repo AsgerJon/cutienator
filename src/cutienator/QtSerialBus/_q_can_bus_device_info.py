@@ -12,17 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QCanBusDeviceInfoPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QCanBusDeviceInfoPrivate = WAIT['QCanBusDeviceInfoPrivate']
 
 
 class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
@@ -40,7 +32,7 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCanBusDeviceInfo that has a ritual and that Python
   can call so far, 9 names in all: 'swap', 'plugin', 'name', 'description',
   'serialNumber', 'alias', 'channel', 'hasFlexibleDataRate', 'isVirtual'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +50,7 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 16 functions Qt declares: 1 forbidden.
+  2 of the 16 functions Qt declares: 1 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -260,30 +252,6 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN17QCanBusDeviceInfoC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QCanBusDeviceInfoPrivate)
-  def __init__(self, dd: QCanBusDeviceInfoPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanBusDeviceInfo::QCanBusDeviceInfo(QCanBusDeviceInfoPrivate &dd)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanbusdeviceinfo.html#QCanBusDeviceInfo
-
-    Parameters
-    ----------
-
-    dd : QCanBusDeviceInfoPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCanBusDeviceInfo::QCanBusDeviceInfo(QCanBusDeviceInfoPrivate &dd)
-    self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN17QCanBusDeviceInfoC1ER24QCanBusDeviceInfoPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,10 +16,6 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'Q3DGraphsWidgetItemPrivate',
-    'Q3DBarsWidgetItemPrivate',
-    'Q3DScatterWidgetItemPrivate',
-    'Q3DSurfaceWidgetItemPrivate',
     'Q3DGraphsWidgetItem',
     'Q3DBarsWidgetItem',
     'Q3DScatterWidgetItem',
@@ -29,10 +25,6 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q3_d_graphs_widget_item_private import Q3DGraphsWidgetItemPrivate
-  from ._q3_d_bars_widget_item_private import Q3DBarsWidgetItemPrivate
-  from ._q3_d_scatter_widget_item_private import Q3DScatterWidgetItemPrivate
-  from ._q3_d_surface_widget_item_private import Q3DSurfaceWidgetItemPrivate
   from ._q3_d_graphs_widget_item import Q3DGraphsWidgetItem
   from ._q3_d_bars_widget_item import Q3DBarsWidgetItem
   from ._q3_d_scatter_widget_item import Q3DScatterWidgetItem
@@ -41,10 +33,6 @@ else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'Q3DGraphsWidgetItemPrivate': '_q3_d_graphs_widget_item_private',
-      'Q3DBarsWidgetItemPrivate': '_q3_d_bars_widget_item_private',
-      'Q3DScatterWidgetItemPrivate': '_q3_d_scatter_widget_item_private',
-      'Q3DSurfaceWidgetItemPrivate': '_q3_d_surface_widget_item_private',
       'Q3DGraphsWidgetItem': '_q3_d_graphs_widget_item',
       'Q3DBarsWidgetItem': '_q3_d_bars_widget_item',
       'Q3DScatterWidgetItem': '_q3_d_scatter_widget_item',

@@ -219,15 +219,6 @@
     "ritual_ZgtPKcRK10QStringRef": ["bool", "chars", "address"],
     "ritual_ZlePKcRK10QStringRef": ["bool", "chars", "address"],
     "ritual_ZgePKcRK10QStringRef": ["bool", "chars", "address"],
-    "ritual_ZN10QStringRef14compare_helperEPK5QCharxS2_xN2Qt15CaseSensitivityE": [
-      "int", "address", "long long", "address", "long long", "int"
-    ],
-    "ritual_ZN10QStringRef14compare_helperEPK5QCharxPKcxN2Qt15CaseSensitivityE": [
-      "int", "address", "long long", "chars", "long long", "int"
-    ],
-    "ritual_ZN10QStringRef14compare_helperEPK5QCharx13QLatin1StringN2Qt15CaseSensitivityE": [
-      "int", "address", "long long", "address", "int"
-    ],
     "ritual_ZN10QStringRefD1Ev": ["nothing", "address"],
     "ritual_list_make_QStringRef": ["address"],
     "ritual_list_add_QStringRef": ["nothing", "address", "address"],
@@ -239,12 +230,6 @@
     ],
     "ritual_drop_QStringRef__QList_uint": ["nothing", "address"],
     "ritual_ZN10QStringRefC1ERKS_": ["address", "address"],
-    "ritual_get_10QStringRef8m_string": ["address", "address"],
-    "ritual_set_10QStringRef8m_string": ["nothing", "address", "address"],
-    "ritual_get_10QStringRef10m_position": ["int", "address"],
-    "ritual_set_10QStringRef10m_position": ["nothing", "address", "int"],
-    "ritual_get_10QStringRef6m_size": ["int", "address"],
-    "ritual_set_10QStringRef6m_size": ["nothing", "address", "int"],
     "ritual_cute_string_ref_string_view": ["address", "address"],
     "ritual_cute_string_ref_any_string_view": ["address", "address"],
     "ritual_meta_type_QStringRef": ["address"],

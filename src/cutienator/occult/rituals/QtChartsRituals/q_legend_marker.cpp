@@ -462,13 +462,6 @@ void ritual_ZN13QLegendMarker12shapeChangedEv(QLegendMarker *self) {
   self->shapeChanged();
 }
 
-//  QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QLegendMarker *ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject(
-    QLegendMarkerPrivate *d,
-    QObject *parent) {
-  return new CuteQLegendMarker(*d, parent);
-}
 
 //  a Python function taken by a CuteQLegendMarker, for the function named by
 //      the key

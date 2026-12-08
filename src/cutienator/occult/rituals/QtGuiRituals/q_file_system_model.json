@@ -161,17 +161,12 @@
     "ritual_ZN16QFileSystemModel6removeERK11QModelIndex": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN16QFileSystemModel10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
     "ritual_ZN16QFileSystemModel5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QFileSystemModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QFileSystemModel6d_funcEv": ["address", "address"],
     "ritual_take_QFileSystemModel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QFileSystemModel": ["address"],
     "ritual_own_ZNK16QFileSystemModel5indexEiiRK11QModelIndex": [

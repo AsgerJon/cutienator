@@ -3,7 +3,6 @@ The namespace 'Qt3DCore' of Qt, a package of 'cutienator.Qt3DQuick':
 what Qt writes inside it, under the names C++ has for it.
 
   from cutienator.Qt3DQuick import Qt3DCore
-  Qt3DCore.QuickNodeFactory
 
 A class is brought in the first time it is asked for.
 """
@@ -17,20 +16,17 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QuickNodeFactory',
     'Quick',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from .._qt3_d_core__quick_node_factory import QuickNodeFactory
   from . import Quick
 else:
   #  Where each class is: the file in the folder of the part
   #  that is brought in the first time the class is asked for.
   __class_files__ = {
-      'QuickNodeFactory': '_qt3_d_core__quick_node_factory',
   }
   #  The namespaces right inside this one, each a package.
   __space_packages__ = ('Quick',)
@@ -43,9 +39,9 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class or a namespace of this namespace the first time it is
-    asked for, as by 'Qt3DCore.QuickNodeFactory'. Python calls this for a
-    name the package does not hold yet, and what it gives is kept here for
-    the next time.
+    asked for, as by 'from cutienator.Qt3DQuick import Qt3DCore'. Python
+    calls this for a name the package does not hold yet, and what it gives is
+    kept here for the next time.
 
     Raises
     ------

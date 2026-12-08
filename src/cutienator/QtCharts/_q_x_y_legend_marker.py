@@ -20,13 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QLegend, QXYLegendMarkerPrivate, QXYSeries
+  from . import QLegend, QXYSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLegend = WAIT['QLegend']
-  QXYLegendMarkerPrivate = WAIT['QXYLegendMarkerPrivate']
   QXYSeries = WAIT['QtCharts:QXYSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,8 +45,8 @@ class QXYLegendMarker(QLegendMarker):
   -----------
 
   Every function of Qt's QXYLegendMarker that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'type', 'series',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'metaObject', 'tr', 'type', 'series'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +57,11 @@ class QXYLegendMarker(QLegendMarker):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QXYLegendMarker::~QXYLegendMarker()': the destructor: Python never
     removes a C++ QXYLegendMarker.
-  - Qt's 'const QXYLegendMarkerPrivate *QXYLegendMarker::d_func() const':
-    takes in Python what 'QXYLegendMarkerPrivate *QXYLegendMarker::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 15 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -137,12 +133,6 @@ class QXYLegendMarker(QLegendMarker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXYLegendMarker'
-
-  #  What C++ makes a QXYLegendMarker of, unasked, where a QXYLegendMarker is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QXYLegendMarker is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QXYLegendMarkerPrivate',)
 
   #  A C++ QXYLegendMarker Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -242,42 +232,7 @@ class QXYLegendMarker(QLegendMarker):
         'QtCharts',
         'ritual_ZN15QXYLegendMarkerC1EP9QXYSeriesP7QLegendP7QObject',
         self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QXYLegendMarkerPrivate)
-  @overload(QXYLegendMarkerPrivate, QObject)
-  @overload(QXYLegendMarkerPrivate, NoneType)
-  def __init__(
-      self,
-      d: QXYLegendMarkerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QXYLegendMarker::QXYLegendMarker(QXYLegendMarkerPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qxylegendmarker.html#QXYLegendMarker
-
-    Parameters
-    ----------
-
-    d : QXYLegendMarkerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QXYLegendMarker::QXYLegendMarker(QXYLegendMarkerPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QXYLegendMarker, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN15QXYLegendMarkerC1ER22QXYLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,21 +295,3 @@ class QXYLegendMarker(QLegendMarker):
     address = self.uglySide.call(ritual)
     from . import QXYSeries
     return QXYSeries._cuteAt(address)
-
-  def d_func(self) -> Optional[QXYLegendMarkerPrivate]:
-    """
-    Calls Qt's 'QXYLegendMarkerPrivate *QXYLegendMarker::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxylegendmarker.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXYLegendMarkerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXYLegendMarkerPrivate *QXYLegendMarker::d_func()
-    address = self.uglySide.call('ritual_ZN15QXYLegendMarker6d_funcEv')
-    from . import QXYLegendMarkerPrivate
-    return QXYLegendMarkerPrivate._cuteAt(address)

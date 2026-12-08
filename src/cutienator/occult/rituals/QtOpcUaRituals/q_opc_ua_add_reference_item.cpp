@@ -3,6 +3,7 @@
 #include <QtOpcUa/qopcuaaddreferenceitem.h>
 #include <QtCore/qstring.h>
 #include <QtOpcUa/qopcuaexpandednodeid.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaAddReferenceItem::QOpcUaAddReferenceItem()
 extern "C" Q_DECL_EXPORT
@@ -127,12 +128,6 @@ void ritual_ZN22QOpcUaAddReferenceItem18setTargetServerUriERK7QString(
     const QString *targetServerUri) {
   self->setTargetServerUri(*targetServerUri);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QOpcUaAddReferenceItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

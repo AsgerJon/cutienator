@@ -285,12 +285,6 @@ QString *ritual_ZN15QQmlPropertyMap2trEPKcS1_i(
   return new QString(QQmlPropertyMap::tr(s, c, n));
 }
 
-//  void QQmlPropertyMap::qt_qmlMarker_anonymous()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QQmlPropertyMap22qt_qmlMarker_anonymousEv(
-    QQmlPropertyMap *self) {
-  self->qt_qmlMarker_anonymous();
-}
 
 #if QT_DEPRECATED_SINCE(6, 11)
 //  QQmlPropertyMap::QQmlPropertyMap(QObject *parent)
@@ -421,28 +415,8 @@ QVariant *ritual_ZN15QQmlPropertyMap11updateValueERK7QStringRK8QVariant(
   return new QVariant(self->updateValue(*key, *input));
 }
 
-//  QQmlPropertyMap::QQmlPropertyMap(const QMetaObject *staticMetaObject,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQmlPropertyMap *ritual_ZN15QQmlPropertyMapC1EPK11QMetaObjectP7QObject(
-    const QMetaObject *staticMetaObject,
-    QObject *parent) {
-  return new CuteQQmlPropertyMap(staticMetaObject, parent);
-}
 
-//  QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlPropertyMapPrivate *ritual_ZN15QQmlPropertyMap6d_funcEv(
-    QQmlPropertyMap *self) {
-  return self->d_func();
-}
 
-//  const QQmlPropertyMapPrivate *QQmlPropertyMap::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlPropertyMapPrivate *ritual_ZNK15QQmlPropertyMap6d_funcEv(
-    const QQmlPropertyMap *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQQmlPropertyMap, for the function named
 //      by the key

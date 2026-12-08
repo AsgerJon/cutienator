@@ -16,7 +16,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
 
 
 class EvaluatorInfo(CuteMixin, metaclass=MetaCute):
@@ -240,17 +239,3 @@ class EvaluatorInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<QScxmlExecutableContent::EvaluatorInfo>': the list of
-#  QScxmlExecutableContent::EvaluatorInfo, which 'QList[EvaluatorInfo]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QScxmlExecutableContent::EvaluatorInfo.
-QList.createSpecialization(
-    EvaluatorInfo, 'value',
-    make='ritual_list_make_QScxmlExecutableContent__EvaluatorInfo',
-    add='ritual_list_add_QScxmlExecutableContent__EvaluatorInfo',
-    size='ritual_list_size_QScxmlExecutableContent__EvaluatorInfo',
-    at='ritual_list_at_QScxmlExecutableContent__EvaluatorInfo',
-    drop='ritual_list_drop_QScxmlExecutableContent__EvaluatorInfo',
-)

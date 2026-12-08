@@ -17,15 +17,6 @@
     "ritual_ZN33QVirtualKeyboardDictionaryManager2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN33QVirtualKeyboardDictionaryManager6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK33QVirtualKeyboardDictionaryManager6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN33QVirtualKeyboardDictionaryManagerC1EP7QObject": [
-      "address", "address"
-    ],
     "ritual_ZN33QVirtualKeyboardDictionaryManager8instanceEv": ["address"],
     "ritual_ZNK33QVirtualKeyboardDictionaryManager21availableDictionariesEv": [
       "address", "address"

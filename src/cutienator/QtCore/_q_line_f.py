@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,8 +51,6 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   'unitVector', 'normalVector', 'intersects', 'pointAt', 'translate',
   'translated', 'center', 'setP1', 'setP2', 'setPoints', 'setLine', 'toLine',
   '__eq__', '__ne__'. It can be made from Python, in 5 ways; see '__init__'.
-  The data members of Qt's QLineF that Python can read are attributes, 2 in
-  all: 'pt1', 'pt2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,43 +144,12 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLineF, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  pt1 = Field()
-  pt2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @pt1.GET
-  def _getPt1(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QLineF::pt1' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QLineF. It keeps this object alive while it is held.
-    """
-    #  reads the data member QPointF QLineF::pt1
-    address = self.uglySide.call('ritual_get_6QLineF3pt1')
-    from . import QPointF
-    return QPointF._cuteInside(address, self)
-
-  @pt2.GET
-  def _getPt2(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QLineF::pt2' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QLineF. It keeps this object alive while it is held.
-    """
-    #  reads the data member QPointF QLineF::pt2
-    address = self.uglySide.call('ritual_get_6QLineF3pt2')
-    from . import QPointF
-    return QPointF._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -389,7 +354,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     #      *intersectionPoint) const
     return QLineF.IntersectionType(self.uglySide.call(
         'ritual_ZNK6QLineF10intersectsERKS_P7QPointF',
-        self._valueOf(l), self._addressOf(intersectionPoint, 'QPointF'),
+        self._valueOf(l), self._addressOf(intersectionPoint),
     ))
 
   @overload(float)
@@ -438,8 +403,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     """
     #  QLineF QLineF::translated(const QPointF &p) const
     address = self.uglySide.call(
-        'ritual_ZNK6QLineF10translatedERK7QPointF',
-        self._valueOf(p, 'QPointF'),
+        'ritual_ZNK6QLineF10translatedERK7QPointF', self._valueOf(p),
     )
     return QLineF._cuteOwning(address)
 
@@ -507,34 +471,6 @@ class QLineF(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @pt1.SET
-  def _setPt1(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QLineF::pt1'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from . import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('pt1', value, QPointF)
-    #  writes the data member QPointF QLineF::pt1
-    self.uglySide.call(
-        'ritual_set_6QLineF3pt1', self._valueOf(value, 'QPointF'),
-    )
-
-  @pt2.SET
-  def _setPt2(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QLineF::pt2'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from . import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('pt2', value, QPointF)
-    #  writes the data member QPointF QLineF::pt2
-    self.uglySide.call(
-        'ritual_set_6QLineF3pt2', self._valueOf(value, 'QPointF'),
-    )
-
   @overload(float)
   def setLength(self, len: float) -> None:
     """
@@ -583,7 +519,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     """
     #  void QLineF::setP1(const QPointF &p1)
     self.uglySide.call(
-        'ritual_ZN6QLineF5setP1ERK7QPointF', self._valueOf(p1, 'QPointF'),
+        'ritual_ZN6QLineF5setP1ERK7QPointF', self._valueOf(p1),
     )
 
   @overload(QPointF)
@@ -602,7 +538,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     """
     #  void QLineF::setP2(const QPointF &p2)
     self.uglySide.call(
-        'ritual_ZN6QLineF5setP2ERK7QPointF', self._valueOf(p2, 'QPointF'),
+        'ritual_ZN6QLineF5setP2ERK7QPointF', self._valueOf(p2),
     )
 
   @overload(QPointF, QPointF)
@@ -627,7 +563,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     #  void QLineF::setPoints(const QPointF &p1, const QPointF &p2)
     self.uglySide.call(
         'ritual_ZN6QLineF9setPointsERK7QPointFS2_',
-        self._valueOf(p1, 'QPointF'), self._valueOf(p2, 'QPointF'),
+        self._valueOf(p1), self._valueOf(p2),
     )
 
   @overload(float, float, float, float)
@@ -810,7 +746,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     #  QLineF::QLineF(const QPointF &pt1, const QPointF &pt2)
     self._noteCreation(QLineF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QLineFC1ERK7QPointFS2_',
-        self._valueOf(pt1, 'QPointF'), self._valueOf(pt2, 'QPointF'),
+        self._valueOf(pt1), self._valueOf(pt2),
     ))
 
   @overload(float, float, float, float)
@@ -916,7 +852,7 @@ class QLineF(CuteMixin, metaclass=MetaCute):
     """
     #  void QLineF::translate(const QPointF &p)
     self.uglySide.call(
-        'ritual_ZN6QLineF9translateERK7QPointF', self._valueOf(p, 'QPointF'),
+        'ritual_ZN6QLineF9translateERK7QPointF', self._valueOf(p),
     )
 
   @overload(float, float)

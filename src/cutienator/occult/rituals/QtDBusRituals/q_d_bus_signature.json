@@ -14,13 +14,8 @@
       "nothing", "address", "text"
     ],
     "ritual_ZNK14QDBusSignature9signatureEv": ["text", "address"],
-    "ritual_ZN14QDBusSignature7doCheckEv": ["nothing", "address"],
-    "ritual_ZN14QDBusSignatureD1Ev": ["nothing", "address"],
     "ritual_ZN14QDBusSignatureC1ERKS_": ["address", "address"],
-    "ritual_get_14QDBusSignature11m_signature": ["text", "address"],
-    "ritual_set_14QDBusSignature11m_signature": [
-      "nothing", "address", "text"
-    ],
+    "ritual_ZN14QDBusSignatureD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDBusSignature": ["address"]
   }
 }

@@ -16,28 +16,26 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug, QPointF, QSizeF
   from ..QtGui import QColor
-  from . import QCanvasImage, QCanvasImagePatternPrivate
+  from . import QCanvasImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCanvasImage = WAIT['QCanvasImage']
-  QCanvasImagePatternPrivate = WAIT['QCanvasImagePatternPrivate']
   QColor = WAIT['QColor']
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
   QSizeF = WAIT['QSizeF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
@@ -266,7 +264,7 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #  void QCanvasImagePattern::setStartPosition(QPointF point)
     self.uglySide.call(
         'ritual_ZN19QCanvasImagePattern16setStartPositionE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   @overload(float, float)
@@ -607,7 +605,7 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage7QPointF6QSizeF',
-        self._valueOf(image), self._valueOf(startPosition, 'QPointF'),
+        self._valueOf(image), self._valueOf(startPosition),
         self._valueOf(imageSize),
     ))
 
@@ -680,32 +678,6 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         self._valueOf(a0),
     ))
 
-  @overload(QCanvasImagePatternPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCanvasImagePatternPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasImagePattern::QCanvasImagePattern(QCanvasImagePatternPrivate
-    *p)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasimagepattern.html#QCanvasImagePattern
-
-    Parameters
-    ----------
-
-    p : Optional[QCanvasImagePatternPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCanvasImagePattern::QCanvasImagePattern(QCanvasImagePatternPrivate
-    #      *p)
-    self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN19QCanvasImagePatternC1EP26QCanvasImagePatternPrivate',
-        self._addressOf(p),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,12 +716,3 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QCanvasImagePattern4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCanvasImagePattern::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvasimagepattern.html#detach
-    """
-    #  void QCanvasImagePattern::detach()
-    self.uglySide.call('ritual_ZN19QCanvasImagePattern6detachEv')

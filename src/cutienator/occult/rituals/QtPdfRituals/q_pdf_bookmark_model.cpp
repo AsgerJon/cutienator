@@ -1314,10 +1314,6 @@ int ritual_own_ZNK17QPdfBookmarkModel11columnCountERK11QModelIndex(
   return self->QPdfBookmarkModel::columnCount(*parent);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
 //  QHash<int, QByteArray> QPdfBookmarkModel::roleNames() const
 extern "C" Q_DECL_EXPORT
 QHash<int, QByteArray> *ritual_own_ZNK17QPdfBookmarkModel9roleNamesEv(

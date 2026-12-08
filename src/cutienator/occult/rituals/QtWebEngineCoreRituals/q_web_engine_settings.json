@@ -57,10 +57,6 @@
     "ritual_ZN18QWebEngineSettings25resetImageAnimationPolicyEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QWebEngineSettingsC1EPS_": ["address", "address"],
-    "ritual_ZN18QWebEngineSettings17setParentSettingsEPS_": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QWebEngineSettings": ["address"]
   }
 }

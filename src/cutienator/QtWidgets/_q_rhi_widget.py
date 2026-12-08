@@ -21,10 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QSize
-  from ..QtGui import QImage, QPaintEvent, QResizeEvent, QRhi
-  from ..QtGui import QRhiCommandBuffer, QRhiRenderBuffer, QRhiRenderTarget
-  from ..QtGui import QRhiTexture
-  from . import QRhiWidgetPrivate
+  from ..QtGui import QImage, QPaintEvent, QResizeEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,8 +29,6 @@ else:
   QEvent = WAIT['QEvent']
   QPaintEvent = WAIT['QPaintEvent']
   QResizeEvent = WAIT['QResizeEvent']
-  QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
-  QRhiWidgetPrivate = WAIT['QRhiWidgetPrivate']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,18 +48,16 @@ class QRhiWidget(QWidget):
   -----------
 
   Every function of Qt's QRhiWidget that has a ritual and that Python can
-  call so far, 36 names in all: 'metaObject', 'tr', 'd_func', 'api',
-  'setApi', 'isDebugLayerEnabled', 'setDebugLayerEnabled', 'sampleCount',
+  call so far, 27 names in all: 'metaObject', 'tr', 'api', 'setApi',
+  'isDebugLayerEnabled', 'setDebugLayerEnabled', 'sampleCount',
   'setSampleCount', 'colorBufferFormat', 'setColorBufferFormat',
   'fixedColorBufferSize', 'setFixedColorBufferSize',
   'isMirrorVerticallyEnabled', 'setMirrorVertically', 'grabFramebuffer',
-  'isAutoRenderTargetEnabled', 'setAutoRenderTarget', 'initialize', 'render',
-  'releaseResources', 'rhi', 'colorTexture', 'msaaColorBuffer',
-  'resolveTexture', 'depthStencilBuffer', 'renderTarget', 'resizeEvent',
-  'paintEvent', 'event', 'frameSubmitted', 'renderFailed',
+  'isAutoRenderTargetEnabled', 'setAutoRenderTarget', 'releaseResources',
+  'resizeEvent', 'paintEvent', 'event', 'frameSubmitted', 'renderFailed',
   'sampleCountChanged', 'colorBufferFormatChanged',
   'fixedColorBufferSizeChanged', 'mirrorVerticallyChanged'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,15 +66,19 @@ class QRhiWidget(QWidget):
     inner workings.
   - Qt's 'int QRhiWidget::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QRhiWidgetPrivate *QRhiWidget::d_func() const': takes in
-    Python what 'QRhiWidgetPrivate *QRhiWidget::d_func()' takes.
   - Qt's 'QRhiWidget::~QRhiWidget()': the destructor: Python never removes a
     C++ QRhiWidget.
+  - Qt's 'void QRhiWidget::initialize(QRhiCommandBuffer *cb)': not a gap:
+    names 'QRhiCommandBuffer', which Qt keeps out of its public API, and
+    cutienator covers that alone.
+  - Qt's 'void QRhiWidget::render(QRhiCommandBuffer *cb)': not a gap: names
+    'QRhiCommandBuffer', which Qt keeps out of its public API, and cutienator
+    covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 45 functions Qt declares: 2 not a gap.
+  13 of the 45 functions Qt declares: 13 not a gap.
 
   What to expect
   --------------
@@ -193,25 +190,24 @@ class QRhiWidget(QWidget):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiWidget'
 
+  #  The functions Qt calls itself that QRhiWidget is the first to declare
+  #  and that cannot be handed to Python yet, each as Qt declares it. A class
+  #  of a program that writes one of them anew is refused, since Qt would
+  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'initialize': (
+          'void QRhiWidget::initialize(QRhiCommandBuffer *)',
+      ),
+      'render': (
+          'void QRhiWidget::render(QRhiCommandBuffer *)',
+      ),
+  }
+
   #  The functions Qt calls itself that QRhiWidget is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
-      'initialize': (
-          ('_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
-           )),
-      ),
-      'render': (
-          ('_ZN10QRhiWidget6renderEP17QRhiCommandBuffer',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
-           )),
-      ),
       'releaseResources': (
           ('_ZN10QRhiWidget16releaseResourcesEv',
            ('nothing', 'nothing', ''),
@@ -365,116 +361,6 @@ class QRhiWidget(QWidget):
     return self.uglySide.call(
         'ritual_ZNK10QRhiWidget25isAutoRenderTargetEnabledEv',
     )
-
-  def rhi(self) -> Optional[QRhi]:
-    """
-    Calls Qt's 'QRhi *QRhiWidget::rhi() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#rhi
-
-    Returns
-    -------
-
-    Optional[QRhi]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhi *QRhiWidget::rhi() const
-    address = self.uglySide.call('ritual_ZNK10QRhiWidget3rhiEv')
-    from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
-
-  def colorTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QRhiWidget::colorTexture() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#colorTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QRhiWidget::colorTexture() const
-    address = self.uglySide.call('ritual_ZNK10QRhiWidget12colorTextureEv')
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
-
-  def msaaColorBuffer(self) -> Optional[QRhiRenderBuffer]:
-    """
-    Calls Qt's 'QRhiRenderBuffer *QRhiWidget::msaaColorBuffer() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#msaaColorBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiRenderBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderBuffer *QRhiWidget::msaaColorBuffer() const
-    address = self.uglySide.call('ritual_ZNK10QRhiWidget15msaaColorBufferEv')
-    from ..QtGui import QRhiRenderBuffer
-    return QRhiRenderBuffer._cuteAt(address)
-
-  def resolveTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QRhiWidget::resolveTexture() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#resolveTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QRhiWidget::resolveTexture() const
-    address = self.uglySide.call('ritual_ZNK10QRhiWidget14resolveTextureEv')
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
-
-  def depthStencilBuffer(self) -> Optional[QRhiRenderBuffer]:
-    """
-    Calls Qt's 'QRhiRenderBuffer *QRhiWidget::depthStencilBuffer() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#depthStencilBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiRenderBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderBuffer *QRhiWidget::depthStencilBuffer() const
-    address = self.uglySide.call(
-        'ritual_ZNK10QRhiWidget18depthStencilBufferEv',
-    )
-    from ..QtGui import QRhiRenderBuffer
-    return QRhiRenderBuffer._cuteAt(address)
-
-  def renderTarget(self) -> Optional[QRhiRenderTarget]:
-    """
-    Calls Qt's 'QRhiRenderTarget *QRhiWidget::renderTarget() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#renderTarget
-
-    Returns
-    -------
-
-    Optional[QRhiRenderTarget]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderTarget *QRhiWidget::renderTarget() const
-    address = self.uglySide.call('ritual_ZNK10QRhiWidget12renderTargetEv')
-    from ..QtGui import QRhiRenderTarget
-    return QRhiRenderTarget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,48 +563,6 @@ class QRhiWidget(QWidget):
         self._addressOf(parent), f.value,
     ))
 
-  @overload(QRhiWidgetPrivate)
-  @overload(QRhiWidgetPrivate, QWidget)
-  @overload(QRhiWidgetPrivate, NoneType)
-  @overload(QRhiWidgetPrivate, QWidget, Qt.WindowFlags)
-  @overload(QRhiWidgetPrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      dd: QRhiWidgetPrivate,
-      parent: Optional[QWidget] = None,
-      f: Qt.WindowFlags = Qt.WindowFlags(),
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QRhiWidget::QRhiWidget(QRhiWidgetPrivate
-    &dd, QWidget *parent, Qt::WindowFlags f)', which is called at the first
-    use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#QRhiWidget
-
-    Parameters
-    ----------
-
-    dd : QRhiWidgetPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-
-    f : Qt.WindowFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.WindowFlags().
-    """
-    #  QRhiWidget::QRhiWidget(QRhiWidgetPrivate &dd, QWidget *parent,
-    #      Qt::WindowFlags f)
-    self._noteCreation(QRhiWidget, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN10QRhiWidgetC1ER17QRhiWidgetPrivateP7QWidget6QFlagsIN2Qt1'
-        '0WindowTypeEE',
-        self._addressOf(dd), self._addressOf(parent), f.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,66 +582,6 @@ class QRhiWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QRhiWidgetPrivate]:
-    """
-    Calls Qt's 'QRhiWidgetPrivate *QRhiWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRhiWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiWidgetPrivate *QRhiWidget::d_func()
-    address = self.uglySide.call('ritual_ZN10QRhiWidget6d_funcEv')
-    from . import QRhiWidgetPrivate
-    return QRhiWidgetPrivate._cuteAt(address)
-
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  def initialize(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Calls Qt's 'void QRhiWidget::initialize(QRhiCommandBuffer *cb)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#initialize
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QRhiWidget::initialize(QRhiCommandBuffer *cb)
-    ritual = 'ritual_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer'
-    self.uglySide.call(ritual, self._addressOf(cb))
-
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  def render(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Calls Qt's 'void QRhiWidget::render(QRhiCommandBuffer *cb)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#render
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QRhiWidget::render(QRhiCommandBuffer *cb)
-    ritual = 'ritual_ZN10QRhiWidget6renderEP17QRhiCommandBuffer'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10QRhiWidget6renderEP17QRhiCommandBuffer'
-    self.uglySide.call(ritual, self._addressOf(cb))
 
   def releaseResources(self) -> None:
     """

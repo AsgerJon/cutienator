@@ -3,6 +3,7 @@
 #include <QtUiPlugin/customwidget.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerCustomWidgetCollectionInterface that Python can take functions over in. Every QDesignerCustomWidgetCollectionInterface
 //  Python makes is one. Each function below asks the Python
@@ -49,12 +50,6 @@ QList<QDesignerCustomWidgetInterface *> *ritual_ZNK40QDesignerCustomWidgetCollec
     const QDesignerCustomWidgetCollectionInterface *self) {
   return new QList<QDesignerCustomWidgetInterface *>(self->customWidgets());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  QDesignerCustomWidgetCollectionInterface::QDesignerCustomWidgetCollection
 //      Interface()

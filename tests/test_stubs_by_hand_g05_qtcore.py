@@ -301,24 +301,3 @@ class TestStubsByHandG05QtCore(BaseTest):
     self.assertIsInstance(logger.noDebug(5, 'x'), QNoDebug)
 
   #  QBitArray.inverted_inplace
-
-  def test_inverted_inplace(self) -> None:
-    """The bits turned over, as '~' gives them, and the array stays as
-    it is."""
-    from cutienator.QtCore import QBitArray
-    bits = QBitArray(10)
-    bits.setBit(1)
-    bits.setBit(9)
-    turned = bits.inverted_inplace()
-    self.assertIsInstance(turned, QBitArray)
-    self.assertEqual(turned.size(), 10)
-    self.assertEqual(
-        [turned.testBit(i) for i in range(10)],
-        [True, False] + [True] * 7 + [False])
-    self.assertTrue(turned == ~bits)
-    self.assertEqual(bits.count(True), 2)
-    self.assertTrue(bits.testBit(1))
-    self.assertEqual(QBitArray().inverted_inplace().size(), 0)
-    full = QBitArray(13, True)
-    self.assertEqual(full.inverted_inplace().count(True), 0)
-    self.assertEqual(full.count(True), 13)

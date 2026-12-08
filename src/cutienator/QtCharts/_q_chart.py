@@ -986,8 +986,7 @@ class QChart(QGraphicsWidget):
     """
     #  void QChart::setMargins(const QMargins &margins)
     self.uglySide.call(
-        'ritual_ZN6QChart10setMarginsERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        'ritual_ZN6QChart10setMarginsERK8QMargins', self._valueOf(margins),
     )
 
   @overload(QRectF)
@@ -1446,7 +1445,7 @@ class QChart(QGraphicsWidget):
     #      *series)
     address = self.uglySide.call(
         'ritual_ZN6QChart10mapToValueERK7QPointFP15QAbstractSeries',
-        self._valueOf(position, 'QPointF'), self._addressOf(series),
+        self._valueOf(position), self._addressOf(series),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1486,7 +1485,7 @@ class QChart(QGraphicsWidget):
     #      *series)
     address = self.uglySide.call(
         'ritual_ZN6QChart13mapToPositionERK7QPointFP15QAbstractSeries',
-        self._valueOf(value, 'QPointF'), self._addressOf(series),
+        self._valueOf(value), self._addressOf(series),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)

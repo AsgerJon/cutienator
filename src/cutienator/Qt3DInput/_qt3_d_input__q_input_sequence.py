@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
@@ -40,11 +40,11 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::QInputSequence that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'timeout',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'timeout',
   'buttonInterval', 'addSequence', 'removeSequence', 'sequences',
   'setTimeout', 'setButtonInterval', 'timeoutChanged',
-  'buttonIntervalChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'buttonIntervalChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QInputSequence::~QInputSequence()': the destructor:
     Python never removes a C++ Qt3DInput::QInputSequence.
-  - Qt's 'const QInputSequencePrivate *Qt3DInput::QInputSequence::d_func()
-    const': takes in Python what 'QInputSequencePrivate
-    *Qt3DInput::QInputSequence::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -421,23 +418,3 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
         'ritual_ZN9Qt3DInput14QInputSequence21buttonIntervalChangedEi',
         buttonInterval,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QInputSequencePrivate]:
-    """
-    Calls Qt's 'QInputSequencePrivate *Qt3DInput::QInputSequence::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputsequence.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QInputSequencePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputSequencePrivate *Qt3DInput::QInputSequence::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput14QInputSequence6d_funcEv',
-    )
-    return Qt3DInput.QInputSequencePrivate._cuteAt(address)

@@ -4,6 +4,7 @@
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QHelpSearchResult::QHelpSearchResult()
 extern "C" Q_DECL_EXPORT
@@ -63,6 +64,12 @@ QString *ritual_ZNK17QHelpSearchResult7snippetEv(
   return new QString(self->snippet());
 }
 
+//  the QMetaType of QHelpSearchResult, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHelpSearchResult() {
+  return new QMetaType(QMetaType::fromType<QHelpSearchResult>());
+}
+
 //  QList<QHelpSearchResult>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QHelpSearchResult> *ritual_list_make_QHelpSearchResult() {
@@ -96,18 +103,6 @@ QHelpSearchResult *ritual_list_at_QHelpSearchResult(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QHelpSearchResult(QList<QHelpSearchResult> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QHelpSearchResult, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QHelpSearchResult() {
-  return new QMetaType(QMetaType::fromType<QHelpSearchResult>());
 }
 
 //  the QMetaType of QList<QHelpSearchResult>, as QMetaType::fromType gives

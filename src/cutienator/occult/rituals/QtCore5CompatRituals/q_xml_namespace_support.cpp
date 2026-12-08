@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlNamespaceSupport::QXmlNamespaceSupport()
 extern "C" Q_DECL_EXPORT
@@ -99,33 +100,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QXmlNamespaceSupport5resetEv(QXmlNamespaceSupport *self) {
   self->reset();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QXmlNamespaceSupportPrivate *
-//      QXmlNamespaceSupport::d
-extern "C" Q_DECL_EXPORT
-QXmlNamespaceSupportPrivate *ritual_get_20QXmlNamespaceSupport1d(
-    QXmlNamespaceSupport *self) {
-  return self->d;
-}
-
-//  writes the data member QXmlNamespaceSupportPrivate *
-//      QXmlNamespaceSupport::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QXmlNamespaceSupport1d(
-    QXmlNamespaceSupport *self,
-    QXmlNamespaceSupportPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlNamespaceSupport, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

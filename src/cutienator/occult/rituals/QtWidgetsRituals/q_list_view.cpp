@@ -7,16 +7,13 @@
 #include <QtWidgets/qlistview.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2557,14 +2554,6 @@ void ritual_ZN9QListView12indexesMovedERK5QListI11QModelIndexE(
   self->indexesMoved(*indexes);
 }
 
-//  QListView::QListView(QListViewPrivate &a0, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QListView *ritual_ZN9QListViewC1ER16QListViewPrivateP7QWidget(
-    QListViewPrivate *a0,
-    QWidget *parent) {
-  return new CuteQListView(*a0, parent);
-}
-
 //  bool QListView::event(QEvent *e)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QListView5eventEP6QEvent(QListView *self, QEvent *e) {
@@ -2837,27 +2826,6 @@ QSize *ritual_ZNK9QListView16viewportSizeHintEv(const QListView *self) {
   return new QSize(self->viewportSizeHint());
 }
 
-//  int QListView::visualIndex(const QModelIndex &index) const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK9QListView11visualIndexERK11QModelIndex(
-    const QListView *self,
-    const QModelIndex *index) {
-  return self->visualIndex(*index);
-}
-
-//  QListViewPrivate *QListView::d_func()
-extern "C" Q_DECL_EXPORT
-QListViewPrivate *ritual_ZN9QListView6d_funcEv(QListView *self) {
-  return self->d_func();
-}
-
-//  const QListViewPrivate *QListView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QListViewPrivate *ritual_ZNK9QListView6d_funcEv(
-    const QListView *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQListView, for the function named by the
 //      key
 extern "C" Q_DECL_EXPORT
@@ -2930,6 +2898,20 @@ void ritual_own_ZN9QListView16scrollContentsByEii(
     int dx,
     int dy) {
   static_cast<OwnQListView *>(self)->OwnQListView::scrollContentsBy(dx, dy);
+}
+
+//  void QListView::dataChanged(const QModelIndex &topLeft, const QModelIndex
+//      &bottomRight, const QList<int> &roles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE(
+    QListView *self,
+    const QModelIndex *topLeft,
+    const QModelIndex *bottomRight,
+    const QList<int> *roles) {
+  static_cast<OwnQListView *>(self)->OwnQListView::dataChanged(
+      *topLeft,
+      *bottomRight,
+      *roles);
 }
 
 //  void QListView::rowsInserted(const QModelIndex &parent, int start, int
@@ -3072,6 +3054,19 @@ int ritual_own_ZNK9QListView14verticalOffsetEv(const QListView *self) {
   return static_cast<const OwnQListView *>(self)->OwnQListView::verticalOffset();
 }
 
+//  QModelIndex QListView::moveCursor(CursorAction cursorAction,
+//      Qt::KeyboardModifiers modifiers)
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
+    QListView *self,
+    QAbstractItemView::CursorAction cursorAction,
+    int modifiers) {
+  return new QModelIndex(
+      static_cast<OwnQListView *>(self)->OwnQListView::moveCursor(
+          cursorAction,
+          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
+}
+
 //  void QListView::setSelection(const QRect &rect,
 //      QItemSelectionModel::SelectionFlags command)
 extern "C" Q_DECL_EXPORT
@@ -3093,6 +3088,14 @@ QRegion *ritual_own_ZNK9QListView24visualRegionForSelectionERK14QItemSelection(
   return new QRegion(
       static_cast<const OwnQListView *>(self)->OwnQListView::visualRegionForSelection(
           *selection));
+}
+
+//  QModelIndexList QListView::selectedIndexes() const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK9QListView15selectedIndexesEv(
+    const QListView *self) {
+  return new QList<QModelIndex>(
+      static_cast<const OwnQListView *>(self)->OwnQListView::selectedIndexes());
 }
 
 //  void QListView::updateGeometries()
@@ -3139,60 +3142,6 @@ extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK9QListView16viewportSizeHintEv(const QListView *self) {
   return new QSize(
       static_cast<const OwnQListView *>(self)->OwnQListView::viewportSizeHint());
-}
-
-#endif  // QT_CONFIG(listview)
-#endif  // QT_CONFIG(listview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(listview)
-#if QT_CONFIG(listview)
-
-//  QModelIndex QListView::moveCursor(CursorAction cursorAction,
-//      Qt::KeyboardModifiers modifiers)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
-    QListView *self,
-    QAbstractItemView::CursorAction cursorAction,
-    int modifiers) {
-  return new QModelIndex(
-      static_cast<OwnQListView *>(self)->OwnQListView::moveCursor(
-          cursorAction,
-          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
-}
-
-#endif  // QT_CONFIG(listview)
-#endif  // QT_CONFIG(listview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(listview)
-#if QT_CONFIG(listview)
-
-//  void QListView::dataChanged(const QModelIndex &topLeft, const QModelIndex
-//      &bottomRight, const QList<int> &roles)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE(
-    QListView *self,
-    const QModelIndex *topLeft,
-    const QModelIndex *bottomRight,
-    const QList<int> *roles) {
-  static_cast<OwnQListView *>(self)->OwnQListView::dataChanged(
-      *topLeft,
-      *bottomRight,
-      *roles);
-}
-
-//  QModelIndexList QListView::selectedIndexes() const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK9QListView15selectedIndexesEv(
-    const QListView *self) {
-  return new QList<QModelIndex>(
-      static_cast<const OwnQListView *>(self)->OwnQListView::selectedIndexes());
 }
 
 #endif  // QT_CONFIG(listview)

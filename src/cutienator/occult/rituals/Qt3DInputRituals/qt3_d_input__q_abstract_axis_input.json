@@ -27,15 +27,6 @@
     "ritual_ZN9Qt3DInput18QAbstractAxisInput19sourceDeviceChangedEPNS_23QAbstractPhysicalDeviceE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9Qt3DInput18QAbstractAxisInputC1ERNS_25QAbstractAxisInputPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN9Qt3DInput18QAbstractAxisInput6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK9Qt3DInput18QAbstractAxisInput6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DInput_QAbstractAxisInput": [
       "bool", "address", "chars", "address"
     ],

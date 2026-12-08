@@ -212,7 +212,7 @@ class QGenericPlugin(QObject):
     #  QGenericPlugin::QGenericPlugin(QObject *parent)
     self._noteCreation(QGenericPlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QGenericPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

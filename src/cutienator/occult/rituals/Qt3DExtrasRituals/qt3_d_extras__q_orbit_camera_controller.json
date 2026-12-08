@@ -86,18 +86,6 @@
     "ritual_ZN10Qt3DExtras22QOrbitCameraController30zoomTranslateViewCenterChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1ERNS_29QOrbitCameraControllerPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras22QOrbitCameraController10moveCameraERKNS_25QAbstractCameraController10InputStateEf": [
-      "nothing", "address", "address", "float"
-    ],
-    "ritual_ZN10Qt3DExtras22QOrbitCameraController6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras22QOrbitCameraController6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QOrbitCameraController": [
       "bool", "address", "chars", "address"
     ],

@@ -43,10 +43,10 @@ class QBuffer(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QBuffer that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'usage',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'usage',
   'accessType', 'setData', 'data', 'updateData', 'setUsage', 'setAccessType',
-  'dataChanged', 'usageChanged', 'accessTypeChanged', 'dataAvailable',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'dataChanged', 'usageChanged', 'accessTypeChanged', 'dataAvailable'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,13 +57,11 @@ class QBuffer(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QBuffer::~QBuffer()': the destructor: Python never
     removes a C++ Qt3DCore::QBuffer.
-  - Qt's 'const QBufferPrivate *Qt3DCore::QBuffer::d_func() const': takes in
-    Python what 'QBufferPrivate *Qt3DCore::QBuffer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -472,20 +470,3 @@ class QBuffer(Qt3DCore.QNode):
     """
     #  void Qt3DCore::QBuffer::dataAvailable()
     self.uglySide.call('ritual_ZN8Qt3DCore7QBuffer13dataAvailableEv')
-
-  def d_func(self) -> Optional[Qt3DCore.QBufferPrivate]:
-    """
-    Calls Qt's 'QBufferPrivate *Qt3DCore::QBuffer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qbuffer.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QBufferPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBufferPrivate *Qt3DCore::QBuffer::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore7QBuffer6d_funcEv')
-    return Qt3DCore.QBufferPrivate._cuteAt(address)

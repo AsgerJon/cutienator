@@ -89,34 +89,12 @@ QDebug *ritual_Zls6QDebugRK19QWebViewLoadingInfo(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QWebViewLoadingInfo::QWebViewLoadingInfo(const QUrl &url, LoadStatus
-//      status, const QString &errorString)
-extern "C" Q_DECL_EXPORT
-QWebViewLoadingInfo *ritual_ZN19QWebViewLoadingInfoC1ERK4QUrlNS_10LoadStatusERK7QString(
-    const QUrl *url,
-    QWebViewLoadingInfo::LoadStatus status,
-    const QString *errorString) {
-  return new QWebViewLoadingInfo(*url, status, *errorString);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member LoadStatus QWebViewLoadingInfo::m_status
-extern "C" Q_DECL_EXPORT
-QWebViewLoadingInfo::LoadStatus ritual_get_19QWebViewLoadingInfo8m_status(
-    QWebViewLoadingInfo *self) {
-  return self->m_status;
-}
 
-//  writes the data member LoadStatus QWebViewLoadingInfo::m_status
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QWebViewLoadingInfo8m_status(
-    QWebViewLoadingInfo *self,
-    QWebViewLoadingInfo::LoadStatus value) {
-  self->m_status = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

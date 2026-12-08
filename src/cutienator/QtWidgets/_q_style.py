@@ -9,13 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QObject
+from ..QtCore import Qt, QObject
 from ..QtGui import QIcon, QPalette
 from . import QSizePolicy
 
@@ -25,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPoint, QRect, QSize
   from ..QtGui import QFontMetrics, QPainter, QPixmap
   from . import QApplication, QStyleHintReturn, QStyleOption
-  from . import QStyleOptionComplex, QStylePrivate, QWidget
+  from . import QStyleOptionComplex, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,7 +39,6 @@ else:
   QStyleHintReturn = WAIT['QStyleHintReturn']
   QStyleOption = WAIT['QStyleOption']
   QStyleOptionComplex = WAIT['QStyleOptionComplex']
-  QStylePrivate = WAIT['QStylePrivate']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -60,16 +58,15 @@ class QStyle(QObject):
   -----------
 
   Every function of Qt's QStyle that has a ritual and that Python can call so
-  far, 34 names in all: 'metaObject', 'tr', 'd_func', 'name', 'polish',
-  'unpolish', 'itemTextRect', 'itemPixmapRect', 'drawItemText',
-  'drawItemPixmap', 'standardPalette', 'drawPrimitive', 'drawControl',
-  'subElementRect', 'drawComplexControl', 'hitTestComplexControl',
-  'subControlRect', 'pixelMetric', 'sizeFromContents', 'styleHint',
-  'standardPixmap', 'standardIcon', 'generatedIconPixmap', 'visualRect',
-  'visualPos', 'sliderPositionFromValue', 'sliderValueFromPosition',
-  'visualAlignment', 'alignedRect', 'layoutSpacing', 'combinedLayoutSpacing',
-  'proxy', 'setName', 'setProxy'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  far, 31 names in all: 'metaObject', 'tr', 'name', 'polish', 'unpolish',
+  'itemTextRect', 'itemPixmapRect', 'drawItemText', 'drawItemPixmap',
+  'standardPalette', 'drawPrimitive', 'drawControl', 'subElementRect',
+  'drawComplexControl', 'hitTestComplexControl', 'subControlRect',
+  'pixelMetric', 'sizeFromContents', 'styleHint', 'standardPixmap',
+  'standardIcon', 'generatedIconPixmap', 'visualRect', 'visualPos',
+  'sliderPositionFromValue', 'sliderValueFromPosition', 'visualAlignment',
+  'alignedRect', 'layoutSpacing', 'combinedLayoutSpacing', 'proxy'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,15 +75,13 @@ class QStyle(QObject):
     workings.
   - Qt's 'int QStyle::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QStylePrivate *QStyle::d_func() const': takes in Python what
-    'QStylePrivate *QStyle::d_func()' takes.
   - Qt's 'QStyle::~QStyle()': the destructor: Python never removes a C++
     QStyle.
 
   What has no ritual
   ------------------
 
-  4 of the 47 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 47 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1059,12 +1054,6 @@ class QStyle(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyle'
 
-  #  What C++ makes a QStyle of, unasked, where a QStyle is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QStyle is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QStylePrivate',)
-
   #  A C++ QStyle Python makes is of a Cute++ class, in which Python can take
   #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QStyle'
@@ -1972,42 +1961,6 @@ class QStyle(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str)
-  def setName(self, name: str) -> None:
-    """
-    Calls Qt's 'void QStyle::setName(const QString &name)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#setName
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QStyle::setName(const QString &name)
-    self.uglySide.call('ritual_ZN6QStyle7setNameERK7QString', name)
-
-  @overload(THIS)
-  @overload(NoneType)
-  def setProxy(self, style: Optional[QStyle]) -> None:
-    """
-    Calls Qt's 'void QStyle::setProxy(QStyle *style)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#setProxy
-
-    Parameters
-    ----------
-
-    style : Optional[QStyle]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QStyle::setProxy(QStyle *style)
-    self.uglySide.call(
-        'ritual_ZN6QStyle8setProxyEPS_', self._addressOf(style),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2019,27 +1972,6 @@ class QStyle(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QStylePrivate)
-  def __init__(self, dd: QStylePrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QStyle::QStyle(QStylePrivate &dd)', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#QStyle
-
-    Parameters
-    ----------
-
-    dd : QStylePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QStyle::QStyle(QStylePrivate &dd)
-    self._noteCreation(QStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QStyleC1ER13QStylePrivate',
-        self._addressOf(dd),
-    ))
 
   @overload()
   def __init__(self) -> None:
@@ -2073,24 +2005,6 @@ class QStyle(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QStylePrivate]:
-    """
-    Calls Qt's 'QStylePrivate *QStyle::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#d_func
-
-    Returns
-    -------
-
-    Optional[QStylePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStylePrivate *QStyle::d_func()
-    address = self.uglySide.call('ritual_ZN6QStyle6d_funcEv')
-    from . import QStylePrivate
-    return QStylePrivate._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -2433,36 +2347,3 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-
-
-#  Qt's 'QHash<QString, QStyle *>', which 'QHash[str, QStyle]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    str, QStyle, 'address',
-    make='ritual_map_make_QHash_QString_QStyle_ptr',
-    put='ritual_map_put_QHash_QString_QStyle_ptr',
-    size='ritual_map_size_QHash_QString_QStyle_ptr',
-    key='ritual_map_key_QHash_QString_QStyle_ptr',
-    value='ritual_map_value_QHash_QString_QStyle_ptr',
-    has='ritual_map_has_QHash_QString_QStyle_ptr',
-    get='ritual_map_get_QHash_QString_QStyle_ptr',
-    drop='ritual_map_drop_QHash_QString_QStyle_ptr',
-)
-
-
-#  Qt's 'QHash<QStyle::SubControl, QRect>', which 'QHash[QStyle.SubControl,
-#  QRect]' gives. It is completed here, in the file of the class whose
-#  rituals it has.
-from ..QtCore import QRect
-QHash.createSpecialization(
-    QStyle.SubControl, QRect, 'value',
-    keyCrossing='enum',
-    make='ritual_map_make_QHash_QStyle__SubControl_QRect',
-    put='ritual_map_put_QHash_QStyle__SubControl_QRect',
-    size='ritual_map_size_QHash_QStyle__SubControl_QRect',
-    key='ritual_map_key_QHash_QStyle__SubControl_QRect',
-    value='ritual_map_value_QHash_QStyle__SubControl_QRect',
-    has='ritual_map_has_QHash_QStyle__SubControl_QRect',
-    get='ritual_map_get_QHash_QStyle__SubControl_QRect',
-    drop='ritual_map_drop_QHash_QStyle__SubControl_QRect',
-)

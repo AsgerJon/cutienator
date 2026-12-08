@@ -17,8 +17,6 @@
     "ritual_ZNK14QShortcutEvent3keyEv": ["address", "address"],
     "ritual_ZNK14QShortcutEvent10shortcutIdEv": ["int", "address"],
     "ritual_ZNK14QShortcutEvent11isAmbiguousEv": ["bool", "address"],
-    "ritual_take_QShortcutEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK14QShortcutEvent5cloneEv": ["address", "address"],
     "ritual_get_14QShortcutEvent10m_sequence": ["address", "address"],
     "ritual_set_14QShortcutEvent10m_sequence": [
       "nothing", "address", "address"
@@ -31,6 +29,8 @@
     "ritual_set_14QShortcutEvent11m_ambiguous": [
       "nothing", "address", "bool"
     ],
-    "ritual_meta_type_QShortcutEvent": ["address"]
+    "ritual_take_QShortcutEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QShortcutEvent": ["address"],
+    "ritual_own_ZNK14QShortcutEvent5cloneEv": ["address", "address"]
   }
 }

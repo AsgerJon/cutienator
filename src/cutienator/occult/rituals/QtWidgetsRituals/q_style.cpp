@@ -709,23 +709,8 @@ QString *ritual_ZN6QStyle2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QStyle::tr(s, c, n));
 }
 
-//  QStylePrivate *QStyle::d_func()
-extern "C" Q_DECL_EXPORT
-QStylePrivate *ritual_ZN6QStyle6d_funcEv(QStyle *self) {
-  return self->d_func();
-}
 
-//  const QStylePrivate *QStyle::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStylePrivate *ritual_ZNK6QStyle6d_funcEv(const QStyle *self) {
-  return self->d_func();
-}
 
-//  QStyle::QStyle(QStylePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QStyle *ritual_ZN6QStyleC1ER13QStylePrivate(QStylePrivate *dd) {
-  return new CuteQStyle(*dd);
-}
 
 //  QStyle::QStyle()
 extern "C" Q_DECL_EXPORT
@@ -1101,17 +1086,7 @@ const QStyle *ritual_ZNK6QStyle5proxyEv(const QStyle *self) {
   return self->proxy();
 }
 
-//  void QStyle::setName(const QString &name)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QStyle7setNameERK7QString(QStyle *self, const QString *name) {
-  self->setName(*name);
-}
 
-//  void QStyle::setProxy(QStyle *style)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QStyle8setProxyEPS_(QStyle *self, QStyle *style) {
-  self->setProxy(style);
-}
 
 //  a Python function taken by a CuteQStyle, for the function named by the
 //      key

@@ -101,10 +101,10 @@ public:
   //  void QFinalState::onEntry(QEvent *event)
   void onEntry(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFinalStateCall0 call = reinterpret_cast<CuteQFinalStateCall0>(taken[0]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall0 cuteCall = reinterpret_cast<CuteQFinalStateCall0>(taken[0]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFinalState::onEntry(event);
   }
@@ -112,10 +112,10 @@ public:
   //  void QFinalState::onExit(QEvent *event)
   void onExit(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFinalStateCall1 call = reinterpret_cast<CuteQFinalStateCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall1 cuteCall = reinterpret_cast<CuteQFinalStateCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFinalState::onExit(event);
   }
@@ -124,10 +124,10 @@ public:
   //  bool QFinalState::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQFinalStateCall2 call = reinterpret_cast<CuteQFinalStateCall2>(taken[2]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFinalStateCall2 cuteCall = reinterpret_cast<CuteQFinalStateCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFinalState::event(e);
   }
@@ -137,10 +137,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQFinalStateCall3 call = reinterpret_cast<CuteQFinalStateCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFinalStateCall3 cuteCall = reinterpret_cast<CuteQFinalStateCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQFinalStateCall4 call = reinterpret_cast<CuteQFinalStateCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall4 cuteCall = reinterpret_cast<CuteQFinalStateCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQFinalStateCall5 call = reinterpret_cast<CuteQFinalStateCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall5 cuteCall = reinterpret_cast<CuteQFinalStateCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -176,10 +176,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQFinalStateCall6 call = reinterpret_cast<CuteQFinalStateCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall6 cuteCall = reinterpret_cast<CuteQFinalStateCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -189,10 +189,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQFinalStateCall7 call = reinterpret_cast<CuteQFinalStateCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall7 cuteCall = reinterpret_cast<CuteQFinalStateCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -202,10 +202,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQFinalStateCall8 call = reinterpret_cast<CuteQFinalStateCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFinalStateCall8 cuteCall = reinterpret_cast<CuteQFinalStateCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -334,19 +334,6 @@ QFinalState *ritual_ZN11QFinalStateC1ER18QFinalStatePrivateP6QState(
     QFinalStatePrivate *dd,
     QState *parent) {
   return new CuteQFinalState(*dd, parent);
-}
-
-//  QFinalStatePrivate *QFinalState::d_func()
-extern "C" Q_DECL_EXPORT
-QFinalStatePrivate *ritual_ZN11QFinalState6d_funcEv(QFinalState *self) {
-  return self->d_func();
-}
-
-//  const QFinalStatePrivate *QFinalState::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFinalStatePrivate *ritual_ZNK11QFinalState6d_funcEv(
-    const QFinalState *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQFinalState, for the function named by

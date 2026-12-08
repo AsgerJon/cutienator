@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtGui import QImage
@@ -40,10 +40,10 @@ class QWebEngineNotification(QObject):
   -----------
 
   Every function of Qt's QWebEngineNotification that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'matches',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'matches',
   'origin', 'icon', 'title', 'message', 'tag', 'language', 'direction',
-  'show', 'click', 'close', 'closed', 'd_func'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'show', 'click', 'close', 'closed'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,19 +54,11 @@ class QWebEngineNotification(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineNotification::~QWebEngineNotification()': the destructor:
     Python never removes a C++ QWebEngineNotification.
-  - Qt's 'const QWebEngineNotificationPrivate
-    *QWebEngineNotification::d_func() const': takes in Python what
-    'QWebEngineNotificationPrivate *QWebEngineNotification::d_func()' takes.
-  - Qt's 'QWebEngineNotification::QWebEngineNotification(const
-    QSharedPointer<QtWebEngineCore::UserNotificationController>
-    &controller)': names
-    'QSharedPointer<QtWebEngineCore::UserNotificationController>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 24 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -82,9 +74,6 @@ class QWebEngineNotification(QObject):
   - Qt tells when it has removed the C++ QWebEngineNotification. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineNotification that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,23 +335,6 @@ class QWebEngineNotification(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineNotification::QWebEngineNotification(const
-    QSharedPointer<QtWebEngineCore::UserNotificationController>
-    &controller)': names
-    'QSharedPointer<QtWebEngineCore::UserNotificationController>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineNotification.__init__' has no cute function yet. Qt's "
-        "'QWebEngineNotification::QWebEngineNotification(const "
-        "QSharedPointer<QtWebEngineCore::UserNotificationController> "
-        "&controller)': names "
-        "'QSharedPointer<QtWebEngineCore::UserNotificationController>', "
-        "which has no cute class yet.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,20 +390,3 @@ class QWebEngineNotification(QObject):
     """
     #  void QWebEngineNotification::closed()
     self.uglySide.call('ritual_ZN22QWebEngineNotification6closedEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEngineNotificationPrivate
-    *QWebEngineNotification::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginenotification.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEngineNotificationPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWebEngineNotificationPrivate *QWebEngineNotification::d_func()
-    return self.uglySide.call('ritual_ZN22QWebEngineNotification6d_funcEv')

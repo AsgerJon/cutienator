@@ -2,6 +2,7 @@
 //  QtQuick/qsggeometry.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsggeometry.h>
+#include <QtCore/qmetatype.h>
 
 //  void QSGGeometry::TexturedPoint2D::set(float nx, float ny, float ntx,
 //      float nty)
@@ -15,17 +16,6 @@ void ritual_ZN11QSGGeometry15TexturedPoint2D3setEffff(
   self->set(nx, ny, ntx, nty);
 }
 
-//  QSGGeometry::TexturedPoint2D::~TexturedPoint2D()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QSGGeometry15TexturedPoint2DD1Ev(
-    QSGGeometry::TexturedPoint2D *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QSGGeometry::TexturedPoint2D::TexturedPoint2D()
 extern "C" Q_DECL_EXPORT
 QSGGeometry::TexturedPoint2D *ritual_ZN11QSGGeometry15TexturedPoint2DC1Ev() {
@@ -38,6 +28,13 @@ extern "C" Q_DECL_EXPORT
 QSGGeometry::TexturedPoint2D *ritual_ZN11QSGGeometry15TexturedPoint2DC1ERKS0_(
     const QSGGeometry::TexturedPoint2D *other) {
   return new QSGGeometry::TexturedPoint2D(*other);
+}
+
+//  QSGGeometry::TexturedPoint2D::~TexturedPoint2D()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QSGGeometry15TexturedPoint2DD1Ev(
+    QSGGeometry::TexturedPoint2D *self) {
+  delete self;
 }
 
 //  reads the data member float QSGGeometry::TexturedPoint2D::x
@@ -99,12 +96,6 @@ void ritual_set_11QSGGeometry15TexturedPoint2D2ty(
     float value) {
   self->ty = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGGeometry::TexturedPoint2D, as QMetaType::fromType
 //      gives it

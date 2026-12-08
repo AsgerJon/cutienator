@@ -7,6 +7,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo()
 extern "C" Q_DECL_EXPORT
@@ -41,11 +42,56 @@ bool ritual_ZNK31QRemoteObjectSourceLocationInfoneERKS_(
   return self->operator!=(*other);
 }
 
+//  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
+//      QRemoteObjectSourceLocationInfo &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceLocationInfo *ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_(
+    const QRemoteObjectSourceLocationInfo *other) {
+  return new QRemoteObjectSourceLocationInfo(*other);
+}
+
 //  QRemoteObjectSourceLocationInfo::~QRemoteObjectSourceLocationInfo()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN31QRemoteObjectSourceLocationInfoD1Ev(
     QRemoteObjectSourceLocationInfo *self) {
   delete self;
+}
+
+//  reads the data member QString QRemoteObjectSourceLocationInfo::typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_31QRemoteObjectSourceLocationInfo8typeName(
+    QRemoteObjectSourceLocationInfo *self) {
+  return new QString(self->typeName);
+}
+
+//  writes the data member QString QRemoteObjectSourceLocationInfo::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QRemoteObjectSourceLocationInfo8typeName(
+    QRemoteObjectSourceLocationInfo *self,
+    const QString *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_31QRemoteObjectSourceLocationInfo7hostUrl(
+    QRemoteObjectSourceLocationInfo *self) {
+  return &self->hostUrl;
+}
+
+//  writes the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl(
+    QRemoteObjectSourceLocationInfo *self,
+    const QUrl *value) {
+  self->hostUrl = *value;
+}
+
+//  the QMetaType of QRemoteObjectSourceLocationInfo, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRemoteObjectSourceLocationInfo() {
+  return new QMetaType(QMetaType::fromType<QRemoteObjectSourceLocationInfo>());
 }
 
 //  QHash<QString, QRemoteObjectSourceLocationInfo>: QHash<QString,
@@ -111,61 +157,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QString_QRemoteObjectSourceLocationInfo(
     QHash<QString, QRemoteObjectSourceLocationInfo> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
-//      QRemoteObjectSourceLocationInfo &other)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectSourceLocationInfo *ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_(
-    const QRemoteObjectSourceLocationInfo *other) {
-  return new QRemoteObjectSourceLocationInfo(*other);
-}
-
-//  reads the data member QString QRemoteObjectSourceLocationInfo::typeName
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_31QRemoteObjectSourceLocationInfo8typeName(
-    QRemoteObjectSourceLocationInfo *self) {
-  return new QString(self->typeName);
-}
-
-//  writes the data member QString QRemoteObjectSourceLocationInfo::typeName
-extern "C" Q_DECL_EXPORT
-void ritual_set_31QRemoteObjectSourceLocationInfo8typeName(
-    QRemoteObjectSourceLocationInfo *self,
-    const QString *value) {
-  self->typeName = *value;
-}
-
-//  reads the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
-extern "C" Q_DECL_EXPORT
-QUrl *ritual_get_31QRemoteObjectSourceLocationInfo7hostUrl(
-    QRemoteObjectSourceLocationInfo *self) {
-  return &self->hostUrl;
-}
-
-//  writes the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
-extern "C" Q_DECL_EXPORT
-void ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl(
-    QRemoteObjectSourceLocationInfo *self,
-    const QUrl *value) {
-  self->hostUrl = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QRemoteObjectSourceLocationInfo, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QRemoteObjectSourceLocationInfo() {
-  return new QMetaType(QMetaType::fromType<QRemoteObjectSourceLocationInfo>());
 }
 
 //  the QMetaType of QHash<QString, QRemoteObjectSourceLocationInfo>, as

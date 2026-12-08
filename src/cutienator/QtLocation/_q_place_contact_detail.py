@@ -30,9 +30,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContactDetail that has a ritual and that
-  Python can call so far, 9 names in all: 'swap', '__eq__', '__ne__',
-  'label', 'setLabel', 'value', 'setValue', 'clear', 'isEqual'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 8 names in all: 'swap', '__eq__', '__ne__',
+  'label', 'setLabel', 'value', 'setValue', 'clear'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +52,7 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 18 functions Qt declares: 3 not a gap.
+  4 of the 18 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -126,27 +126,6 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  QString QPlaceContactDetail::value() const
     return self.uglySide.call('ritual_ZNK19QPlaceContactDetail5valueEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceContactDetail) -> bool:
-    """
-    Calls Qt's 'bool QPlaceContactDetail::isEqual(const QPlaceContactDetail
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecontactdetail.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceContactDetail
-      Passed on as a value: Qt reads the C++ QPlaceContactDetail, which stays
-      Python's own.
-    """
-    #  bool QPlaceContactDetail::isEqual(const QPlaceContactDetail &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK19QPlaceContactDetail7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -46,10 +46,6 @@
     "ritual_ZN14QXmlAttributes6appendERK7QStringS2_S2_S2_": [
       "nothing", "address", "text", "text", "text", "text"
     ],
-    "ritual_get_14QXmlAttributes8unusable": ["address", "address"],
-    "ritual_set_14QXmlAttributes8unusable": ["nothing", "address", "address"],
-    "ritual_get_14QXmlAttributes7attList": ["address", "address"],
-    "ritual_set_14QXmlAttributes7attList": ["nothing", "address", "address"],
     "ritual_meta_type_QXmlAttributes": ["address"]
   }
 }

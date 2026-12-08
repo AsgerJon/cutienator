@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QFont
-  from . import QPieSeries, QPieSlicePrivate
+  from . import QPieSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -778,7 +778,7 @@ class QPieSlice(QObject):
     #  QPieSlice::QPieSlice(QObject *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN9QPieSliceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, float)
@@ -813,7 +813,7 @@ class QPieSlice(QObject):
     #      *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN9QPieSliceC1ERK7QStringdP7QObject',
-        label, value, self._addressOf(parent, 'QObject'),
+        label, value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1376,24 +1376,6 @@ class QPieSlice(QObject):
     self.uglySide.call(
         'ritual_ZN9QPieSlice21subSlicesRatioChangedEd', newSubSlicesRatio,
     )
-
-  def d_func(self) -> Optional[QPieSlicePrivate]:
-    """
-    Calls Qt's 'QPieSlicePrivate *QPieSlice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpieslice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPieSlicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPieSlicePrivate *QPieSlice::d_func()
-    address = self.uglySide.call('ritual_ZN9QPieSlice6d_funcEv')
-    from . import QPieSlicePrivate
-    return QPieSlicePrivate._cuteAt(address)
 
   def sliceChildren(self) -> QQmlListProperty:
     """

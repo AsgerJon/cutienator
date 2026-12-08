@@ -244,21 +244,7 @@ void ritual_ZN26QCanvasPainterItemRenderer15synchronizeDataEP18QCanvasPainterIte
   self->synchronizeData(item);
 }
 
-//  void QCanvasPainterItemRenderer::initialize(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN26QCanvasPainterItemRenderer10initializeEP17QRhiCommandBuffer(
-    QCanvasPainterItemRenderer *self,
-    QRhiCommandBuffer *cb) {
-  self->initialize(cb);
-}
 
-//  void QCanvasPainterItemRenderer::render(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN26QCanvasPainterItemRenderer6renderEP17QRhiCommandBuffer(
-    QCanvasPainterItemRenderer *self,
-    QRhiCommandBuffer *cb) {
-  self->render(cb);
-}
 
 //  void QCanvasPainterItemRenderer::synchronize(QQuickRhiItem *item)
 extern "C" Q_DECL_EXPORT
@@ -285,32 +271,8 @@ void ritual_ZN26QCanvasPainterItemRenderer17endCanvasPaintingEv(
   self->endCanvasPainting();
 }
 
-//  QCanvasPainterItemRendererPrivate *QCanvasPainterItemRenderer::d_func()
-extern "C" Q_DECL_EXPORT
-QCanvasPainterItemRendererPrivate *ritual_ZN26QCanvasPainterItemRenderer6d_funcEv(
-    QCanvasPainterItemRenderer *self) {
-  return self->d_func();
-}
 
-//  const QCanvasPainterItemRendererPrivate
-//      *QCanvasPainterItemRenderer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCanvasPainterItemRendererPrivate *ritual_ZNK26QCanvasPainterItemRenderer6d_funcEv(
-    const QCanvasPainterItemRenderer *self) {
-  return self->d_func();
-}
 
-//  void QCanvasPainterItemRenderer::grabCanvasImpl(const
-//      QCanvasOffscreenCanvas &canvas, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slotObj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN26QCanvasPainterItemRenderer14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QCanvasPainterItemRenderer *self,
-    const QCanvasOffscreenCanvas *canvas,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj) {
-  self->grabCanvasImpl(*canvas, context, slotObj);
-}
 
 //  a Python function taken by a CuteQCanvasPainterItemRenderer, for the
 //      function named by the key

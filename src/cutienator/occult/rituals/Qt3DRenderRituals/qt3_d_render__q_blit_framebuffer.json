@@ -84,15 +84,6 @@
     "ritual_ZN10Qt3DRender16QBlitFramebuffer26interpolationMethodChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10Qt3DRender16QBlitFramebufferC1ERNS_23QBlitFramebufferPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender16QBlitFramebuffer6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender16QBlitFramebuffer6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QBlitFramebuffer": [
       "bool", "address", "chars", "address"
     ],

@@ -46,12 +46,12 @@ class QStatusBar(QWidget):
   -----------
 
   Every function of Qt's QStatusBar that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'addWidget',
+  call so far, 19 names in all: 'metaObject', 'tr', 'addWidget',
   'insertWidget', 'addPermanentWidget', 'insertPermanentWidget',
   'removeWidget', 'setSizeGripEnabled', 'isSizeGripEnabled',
   'currentMessage', 'showMessage', 'clearMessage', 'messageChanged',
   'showEvent', 'paintEvent', 'resizeEvent', 'reformat', 'hideOrShow',
-  'event', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'event'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +62,11 @@ class QStatusBar(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStatusBar::~QStatusBar()': the destructor: Python never removes a
     C++ QStatusBar.
-  - Qt's 'const QStatusBarPrivate *QStatusBar::d_func() const': takes in
-    Python what 'QStatusBarPrivate *QStatusBar::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -579,19 +577,3 @@ class QStatusBar(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QStatusBar5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QStatusBarPrivate *QStatusBar::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstatusbar.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QStatusBarPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QStatusBarPrivate *QStatusBar::d_func()
-    return self.uglySide.call('ritual_ZN10QStatusBar6d_funcEv')

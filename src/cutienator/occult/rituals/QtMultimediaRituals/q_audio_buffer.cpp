@@ -122,23 +122,8 @@ qint64 ritual_ZNK12QAudioBuffer9startTimeEv(const QAudioBuffer *self) {
   return self->startTime();
 }
 
-//  const void *QAudioBuffer::constData() const
-extern "C" Q_DECL_EXPORT
-const void *ritual_ZNK12QAudioBuffer9constDataEv(const QAudioBuffer *self) {
-  return self->constData();
-}
 
-//  const void *QAudioBuffer::data() const
-extern "C" Q_DECL_EXPORT
-const void *ritual_ZNK12QAudioBuffer4dataEv(const QAudioBuffer *self) {
-  return self->data();
-}
 
-//  void *QAudioBuffer::data()
-extern "C" Q_DECL_EXPORT
-void *ritual_ZN12QAudioBuffer4dataEv(QAudioBuffer *self) {
-  return self->data();
-}
 
 //  const T *QAudioBuffer::constData<unsigned char>() const
 extern "C" Q_DECL_EXPORT

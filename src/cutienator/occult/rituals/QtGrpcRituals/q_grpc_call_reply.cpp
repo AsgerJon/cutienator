@@ -46,18 +46,6 @@ QString *ritual_ZN14QGrpcCallReply2trEPKcS1_i(
   return new QString(QGrpcCallReply::tr(s, c, n));
 }
 
-//  QGrpcCallReply::QGrpcCallReply(QLatin1StringView service,
-//      QLatin1StringView method, const QGrpcCallOptions &options,
-//      std::weak_ptr<QAbstractGrpcChannel> channel, PrivateConstructor a4)
-extern "C" Q_DECL_EXPORT
-QGrpcCallReply *ritual_ZN14QGrpcCallReplyC1E13QLatin1StringS0_RK16QGrpcCallOptionsSt8weak_ptrI20QAbstractGrpcChannelENS_18PrivateConstructorE(
-    const QLatin1String *service,
-    const QLatin1String *method,
-    const QGrpcCallOptions *options,
-    const std::weak_ptr<QAbstractGrpcChannel> *channel,
-    const QGrpcCallReply::PrivateConstructor *a4) {
-  return new QGrpcCallReply(*service, *method, *options, *channel, *a4);
-}
 
 //  QGrpcCallReply::~QGrpcCallReply()
 extern "C" Q_DECL_EXPORT

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -31,9 +30,7 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlSA::LoggerWarningId that has a ritual and that
   Python can call so far, 3 names in all: 'name', '__eq__', '__ne__'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlSA::LoggerWarningId that Python can read are attributes, 1 in all:
-  'm_name'; see the section 'NAMESPACE'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,27 +81,12 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQmlSA::LoggerWarningId, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_name.GET
-  def _getM_name(self) -> str:
-    """
-    Reads Qt's data member 'QAnyStringView QQmlSA::LoggerWarningId::m_name'.
-    """
-    #  reads the data member const QAnyStringView
-    #      QQmlSA::LoggerWarningId::m_name
-    return self.uglySide.call('ritual_get_6QQmlSA15LoggerWarningId6m_name')
 
   def name(self) -> str:
     """

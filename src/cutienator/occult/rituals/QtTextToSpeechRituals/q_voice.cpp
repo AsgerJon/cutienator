@@ -123,51 +123,14 @@ QString *ritual_ZN6QVoice7ageNameENS_3AgeE(QVoice::Age age) {
   return new QString(QVoice::ageName(age));
 }
 
-//  QVoice::QVoice(const QString &name, const QLocale &loc, Gender gender,
-//      Age age, const QVariant &data)
-extern "C" Q_DECL_EXPORT
-QVoice *ritual_ZN6QVoiceC1ERK7QStringRK7QLocaleNS_6GenderENS_3AgeERK8QVariant(
-    const QString *name,
-    const QLocale *loc,
-    QVoice::Gender gender,
-    QVoice::Age age,
-    const QVariant *data) {
-  return new QVoice(*name, *loc, gender, age, *data);
-}
 
-//  bool QVoice::isEqual(const QVoice &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK6QVoice7isEqualERKS_(
-    const QVoice *self,
-    const QVoice *other) {
-  return self->isEqual(*other);
-}
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QVoice::writeTo(QDataStream &a0) const
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZNK6QVoice7writeToER11QDataStream(
-    const QVoice *self,
-    QDataStream *a0) {
-  return &(self->writeTo(*a0));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QVoice::readFrom(QDataStream &a0)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN6QVoice8readFromER11QDataStream(
-    QVoice *self,
-    QDataStream *a0) {
-  return &(self->readFrom(*a0));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
-//  QVariant QVoice::data() const
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZNK6QVoice4dataEv(const QVoice *self) {
-  return new QVariant(self->data());
-}
 
 //  QDebug operator<<(QDebug a0, const QVoice &a1)
 extern "C" Q_DECL_EXPORT

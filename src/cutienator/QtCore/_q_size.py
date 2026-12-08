@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMap
+from . import Qt, QList, QHash, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -304,7 +304,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize QSize::grownBy(QMargins m) const
     address = self.uglySide.call(
-        'ritual_ZNK5QSize7grownByE8QMargins', self._valueOf(m, 'QMargins'),
+        'ritual_ZNK5QSize7grownByE8QMargins', self._valueOf(m),
     )
     return QSize._cuteOwning(address)
 
@@ -330,7 +330,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize QSize::shrunkBy(QMargins m) const
     address = self.uglySide.call(
-        'ritual_ZNK5QSize8shrunkByE8QMargins', self._valueOf(m, 'QMargins'),
+        'ritual_ZNK5QSize8shrunkByE8QMargins', self._valueOf(m),
     )
     return QSize._cuteOwning(address)
 
@@ -945,34 +945,4 @@ QList.createSpecialization(
     size='ritual_list_size_QSize',
     at='ritual_list_at_QSize',
     drop='ritual_list_drop_QSize',
-)
-
-
-#  Qt's 'QMap<int, QSize>', which 'QMap[int, QSize]' gives. It is completed
-#  here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QSize, 'value',
-    make='ritual_map_make_QMap_int_QSize',
-    put='ritual_map_put_QMap_int_QSize',
-    size='ritual_map_size_QMap_int_QSize',
-    key='ritual_map_key_QMap_int_QSize',
-    value='ritual_map_value_QMap_int_QSize',
-    has='ritual_map_has_QMap_int_QSize',
-    get='ritual_map_get_QMap_int_QSize',
-    drop='ritual_map_drop_QMap_int_QSize',
-)
-
-
-#  Qt's 'QHash<QString, QSize>', which 'QHash[str, QSize]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    str, QSize, 'value',
-    make='ritual_map_make_QHash_QString_QSize',
-    put='ritual_map_put_QHash_QString_QSize',
-    size='ritual_map_size_QHash_QString_QSize',
-    key='ritual_map_key_QHash_QString_QSize',
-    value='ritual_map_value_QHash_QString_QSize',
-    has='ritual_map_has_QHash_QString_QSize',
-    get='ritual_map_get_QHash_QString_QSize',
-    drop='ritual_map_drop_QHash_QString_QSize',
 )

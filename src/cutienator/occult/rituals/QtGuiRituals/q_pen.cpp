@@ -266,19 +266,7 @@ QDataStream *ritual_ZlsR11QDataStreamRK4QPen(
   return &(operator<<(*a0, *a1));
 }
 
-//  bool QPen::isSolidDefaultLine() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK4QPen18isSolidDefaultLineEv(const QPen *self) {
-  return self->isSolidDefaultLine();
-}
 
-//  bool QPen::doCompareEqualColor(QColor rhs) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK4QPen19doCompareEqualColorE6QColor(
-    const QPen *self,
-    const QColor *rhs) {
-  return self->doCompareEqualColor(*rhs);
-}
 
 //  bool operator==(const QPen &lhs, const QColor &rhs)
 extern "C" Q_DECL_EXPORT
@@ -304,13 +292,6 @@ bool ritual_ZneRK6QColorRK4QPen(const QColor *lhs, const QPen *rhs) {
   return operator!=(*lhs, *rhs);
 }
 
-//  bool QPen::doCompareEqualStyle(Qt::PenStyle rhs) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK4QPen19doCompareEqualStyleEN2Qt8PenStyleE(
-    const QPen *self,
-    Qt::PenStyle rhs) {
-  return self->doCompareEqualStyle(rhs);
-}
 
 //  bool operator==(const QPen &lhs, const Qt::PenStyle &rhs)
 extern "C" Q_DECL_EXPORT
@@ -344,11 +325,6 @@ bool ritual_ZneRKN2Qt8PenStyleERK4QPen(
   return operator!=(*lhs, *rhs);
 }
 
-//  void QPen::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN4QPen6detachEv(QPen *self) {
-  self->detach();
-}
 
 //  DataPtr &QPen::data_ptr()
 extern "C" Q_DECL_EXPORT

@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleTextRemoveEvent that Python can take functions over in. Every QAccessibleTextRemoveEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  QAccessibleInterface *QAccessibleEvent::accessibleInterface() const
   QAccessibleInterface *accessibleInterface() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleTextRemoveEventCall0 call = reinterpret_cast<CuteQAccessibleTextRemoveEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleTextRemoveEventCall0 cuteCall = reinterpret_cast<CuteQAccessibleTextRemoveEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleEvent::accessibleInterface();
   }
@@ -82,24 +83,6 @@ int ritual_ZNK26QAccessibleTextRemoveEvent14changePositionEv(
   return self->changePosition();
 }
 
-//  a Python function taken by a CuteQAccessibleTextRemoveEvent, for the
-//      function named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QAccessibleTextRemoveEvent(
-    QAccessibleTextRemoveEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQAccessibleTextRemoveEvent *>(self)->take(key, call);
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-
 //  reads the data member int QAccessibleTextRemoveEvent::m_position
 extern "C" Q_DECL_EXPORT
 int ritual_get_26QAccessibleTextRemoveEvent10m_position(
@@ -130,15 +113,15 @@ void ritual_set_26QAccessibleTextRemoveEvent6m_text(
   self->m_text = *value;
 }
 
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
+//  a Python function taken by a CuteQAccessibleTextRemoveEvent, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAccessibleTextRemoveEvent(
+    QAccessibleTextRemoveEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAccessibleTextRemoveEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QAccessibleTextRemoveEvent, as QMetaType::fromType gives
 //      it

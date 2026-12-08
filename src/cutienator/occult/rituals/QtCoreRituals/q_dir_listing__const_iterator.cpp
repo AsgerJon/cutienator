@@ -54,12 +54,6 @@ void ritual_ZN11QDirListing14const_iteratorppEi(
   self->operator++(a0);
 }
 
-//  bool QDirListing::const_iterator::atEnd() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK11QDirListing14const_iterator5atEndEv(
-    const QDirListing::const_iterator *self) {
-  return self->atEnd();
-}
 
 //  bool operator==(const const_iterator &lhs, sentinel a0)
 extern "C" Q_DECL_EXPORT
@@ -115,20 +109,7 @@ QDirListing::const_iterator *ritual_ZN11QDirListing14const_iteratoraSEOS0_(
   return &(self->operator=(std::move(*a0)));
 }
 
-//  reads the data member DirEntry QDirListing::const_iterator::dirEntry
-extern "C" Q_DECL_EXPORT
-QDirListing::DirEntry *ritual_get_11QDirListing14const_iterator8dirEntry(
-    QDirListing::const_iterator *self) {
-  return &self->dirEntry;
-}
 
-//  writes the data member DirEntry QDirListing::const_iterator::dirEntry
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDirListing14const_iterator8dirEntry(
-    QDirListing::const_iterator *self,
-    const QDirListing::DirEntry *value) {
-  self->dirEntry = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

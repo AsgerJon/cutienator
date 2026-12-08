@@ -326,18 +326,7 @@ bool ritual_ZneRK18QCanvasGridPatternS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  void QCanvasGridPattern::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QCanvasGridPattern6detachEv(QCanvasGridPattern *self) {
-  self->detach();
-}
 
-//  QCanvasGridPattern::QCanvasGridPattern(QCanvasGridPatternPrivate *p)
-extern "C" Q_DECL_EXPORT
-QCanvasGridPattern *ritual_ZN18QCanvasGridPatternC1EP25QCanvasGridPatternPrivate(
-    QCanvasGridPatternPrivate *p) {
-  return new QCanvasGridPattern(p);
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern &a1)

@@ -29,11 +29,6 @@
     "ritual_ZNK19QAbstractTableModel5flagsERK11QModelIndex": [
       "int", "address", "address"
     ],
-    "ritual_ZN19QAbstractTableModelC1ER25QAbstractItemModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN19QAbstractTableModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QAbstractTableModel6d_funcEv": ["address", "address"],
     "ritual_ZNK19QAbstractTableModel6parentERK11QModelIndex": [
       "address", "address", "address"
     ],

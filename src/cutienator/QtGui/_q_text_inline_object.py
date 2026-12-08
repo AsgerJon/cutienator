@@ -11,27 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QRectF
-  from . import QTextEngine, QTextFormat
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QTextEngine = WAIT['QTextEngine']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from . import QTextFormat
 
 
 class QTextInlineObject(CuteMixin, metaclass=MetaCute):
@@ -50,15 +37,18 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   can call so far, 13 names in all: 'isValid', 'rect', 'width', 'ascent',
   'descent', 'height', 'textDirection', 'setWidth', 'setAscent',
   'setDescent', 'textPosition', 'formatIndex', 'format'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's
-  QTextInlineObject that Python can read are attributes, 2 in all: 'itm',
-  'eng'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextInlineObject::~QTextInlineObject()': the destructor: Python
     removes its C++ QTextInlineObject by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 17 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -96,37 +86,12 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextInlineObject, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  itm = Field()
-  eng = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @itm.GET
-  def _getItm(self) -> int:
-    """
-    Reads Qt's data member 'int QTextInlineObject::itm'.
-    """
-    #  reads the data member int QTextInlineObject::itm
-    return self.uglySide.call('ritual_get_17QTextInlineObject3itm')
-
-  @eng.GET
-  def _getEng(self) -> Optional[QTextEngine]:
-    """
-    Reads Qt's data member 'QTextEngine * QTextInlineObject::eng'.
-    """
-    #  reads the data member QTextEngine * QTextInlineObject::eng
-    address = self.uglySide.call('ritual_get_17QTextInlineObject3eng')
-    from . import QTextEngine
-    return QTextEngine._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -253,31 +218,6 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @itm.SET
-  def _setItm(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextInlineObject::itm'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('itm', value, int)
-    #  writes the data member int QTextInlineObject::itm
-    self.uglySide.call('ritual_set_17QTextInlineObject3itm', value)
-
-  @eng.SET
-  def _setEng(self, value: QTextEngine) -> None:
-    """
-    Writes Qt's data member 'QTextEngine * QTextInlineObject::eng'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTextEngine
-    if not isinstance(value, (QTextEngine, NoneType)):
-      raise TypeException('eng', value, QTextEngine, NoneType)
-    #  writes the data member QTextEngine * QTextInlineObject::eng
-    self.uglySide.call(
-        'ritual_set_17QTextInlineObject3eng', self._addressOf(value),
-    )
-
   @overload(float)
   def setWidth(self, w: float) -> None:
     """
@@ -349,32 +289,6 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int, QTextEngine)
-  @overload(int, NoneType)
-  def __init__(self, i: int, e: Optional[QTextEngine]) -> None:
-    """
-    Notes what was given, for Qt's 'QTextInlineObject::QTextInlineObject(int
-    i, QTextEngine *e)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtextinlineobject.html#QTextInlineObject
-
-    Parameters
-    ----------
-
-    i : int
-      Passed on as it is.
-
-    e : Optional[QTextEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextInlineObject::QTextInlineObject(int i, QTextEngine *e)
-    self._noteCreation(QTextInlineObject, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextInlineObjectC1EiP11QTextEngine',
-        i, self._addressOf(e),
-    ))
 
   @overload()
   def __init__(self) -> None:

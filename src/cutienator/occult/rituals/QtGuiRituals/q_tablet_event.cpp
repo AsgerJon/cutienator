@@ -5,6 +5,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTabletEvent that Python can take functions over in. Every QTabletEvent
 //  Python makes is one. Each function below asks the Python
@@ -57,10 +58,10 @@ public:
   //  QTabletEvent *QTabletEvent::clone() const
   QTabletEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTabletEventCall0 call = reinterpret_cast<CuteQTabletEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QTabletEvent *>(given);
+      int cuteHandled = 0;
+      CuteQTabletEventCall0 cuteCall = reinterpret_cast<CuteQTabletEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QTabletEvent *>(cuteGiven);
     }
     return QTabletEvent::clone();
   }
@@ -69,10 +70,10 @@ public:
   //  bool QSinglePointEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTabletEventCall1 call = reinterpret_cast<CuteQTabletEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTabletEventCall1 cuteCall = reinterpret_cast<CuteQTabletEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isBeginEvent();
   }
@@ -80,10 +81,10 @@ public:
   //  bool QSinglePointEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTabletEventCall2 call = reinterpret_cast<CuteQTabletEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTabletEventCall2 cuteCall = reinterpret_cast<CuteQTabletEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isUpdateEvent();
   }
@@ -91,10 +92,10 @@ public:
   //  bool QSinglePointEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTabletEventCall3 call = reinterpret_cast<CuteQTabletEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTabletEventCall3 cuteCall = reinterpret_cast<CuteQTabletEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isEndEvent();
   }
@@ -102,10 +103,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTabletEventCall4 call = reinterpret_cast<CuteQTabletEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTabletEventCall4 cuteCall = reinterpret_cast<CuteQTabletEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -113,10 +114,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTabletEventCall5 call = reinterpret_cast<CuteQTabletEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTabletEventCall5 cuteCall = reinterpret_cast<CuteQTabletEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -309,31 +310,6 @@ qreal ritual_ZNK12QTabletEvent5yTiltEv(const QTabletEvent *self) {
   return self->yTilt();
 }
 
-//  a Python function taken by a CuteQTabletEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QTabletEvent(
-    QTabletEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQTabletEvent *>(self)->take(key, call);
-}
-
-//  QTabletEvent *QTabletEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QTabletEvent *ritual_own_ZNK12QTabletEvent5cloneEv(
-    const QTabletEvent *self) {
-  return self->QTabletEvent::clone();
-}
-
-#endif  // QT_CONFIG(tabletevent)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(tabletevent)
-
 //  reads the data member float QTabletEvent::m_tangential
 extern "C" Q_DECL_EXPORT
 float ritual_get_12QTabletEvent12m_tangential(QTabletEvent *self) {
@@ -384,20 +360,27 @@ void ritual_set_12QTabletEvent3m_z(QTabletEvent *self, float value) {
   self->m_z = value;
 }
 
-#endif  // QT_CONFIG(tabletevent)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(tabletevent)
+//  a Python function taken by a CuteQTabletEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QTabletEvent(
+    QTabletEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQTabletEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QTabletEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTabletEvent() {
   return new QMetaType(QMetaType::fromType<QTabletEvent>());
+}
+
+//  QTabletEvent *QTabletEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QTabletEvent *ritual_own_ZNK12QTabletEvent5cloneEv(
+    const QTabletEvent *self) {
+  return self->QTabletEvent::clone();
 }
 
 #endif  // QT_CONFIG(tabletevent)

@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -21,8 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QRect, QRectF
-  from ..QtGui import QMatrix4x4, QRegion, QRhiCommandBuffer
-  from ..QtGui import QRhiRenderTarget
+  from ..QtGui import QMatrix4x4, QRegion
   from . import QSGClipNode
 
 #  The class of None, for a signature that takes None in the place of an
@@ -42,18 +39,21 @@ class QSGRenderNode(QSGNode):
   -----------
 
   Every function of Qt's QSGRenderNode that has a ritual and that Python can
-  call so far, 12 names in all: 'changedStates', 'prepare', 'render',
+  call so far, 10 names in all: 'changedStates', 'prepare', 'render',
   'releaseResources', 'flags', 'rect', 'projectionMatrix', 'matrix',
-  'clipList', 'inheritedOpacity', 'renderTarget', 'commandBuffer'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGRenderNode that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  'clipList', 'inheritedOpacity'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGRenderNode::~QSGRenderNode()': the destructor: Python never
     removes a C++ QSGRenderNode.
+
+  What has no ritual
+  ------------------
+
+  2 of the 15 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -447,28 +447,12 @@ class QSGRenderNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGRenderNode, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QSGRenderNodePrivate]:
-    """
-    Reads Qt's data member 'QSGRenderNodePrivate * QSGRenderNode::d'.
-    """
-    #  reads the data member QSGRenderNodePrivate * QSGRenderNode::d
-    address = self.uglySide.call('ritual_get_13QSGRenderNode1d')
-    from . import QSGRenderNodePrivate
-    return QSGRenderNodePrivate._cuteAt(address)
 
   def changedStates(self) -> StateFlags:
     """
@@ -626,61 +610,9 @@ class QSGRenderNode(QSGNode):
         'ritual_ZNK13QSGRenderNode16inheritedOpacityEv',
     )
 
-  def renderTarget(self) -> Optional[QRhiRenderTarget]:
-    """
-    Calls Qt's 'QRhiRenderTarget *QSGRenderNode::renderTarget() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#renderTarget
-
-    Returns
-    -------
-
-    Optional[QRhiRenderTarget]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderTarget *QSGRenderNode::renderTarget() const
-    address = self.uglySide.call('ritual_ZNK13QSGRenderNode12renderTargetEv')
-    from ..QtGui import QRhiRenderTarget
-    return QRhiRenderTarget._cuteAt(address)
-
-  def commandBuffer(self) -> Optional[QRhiCommandBuffer]:
-    """
-    Calls Qt's 'QRhiCommandBuffer *QSGRenderNode::commandBuffer() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgrendernode.html#commandBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiCommandBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiCommandBuffer *QSGRenderNode::commandBuffer() const
-    address = self.uglySide.call(
-        'ritual_ZNK13QSGRenderNode13commandBufferEv',
-    )
-    from ..QtGui import QRhiCommandBuffer
-    return QRhiCommandBuffer._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QSGRenderNodePrivate) -> None:
-    """
-    Writes Qt's data member 'QSGRenderNodePrivate * QSGRenderNode::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QSGRenderNodePrivate
-    if not isinstance(value, (QSGRenderNodePrivate, NoneType)):
-      raise TypeException('d', value, QSGRenderNodePrivate, NoneType)
-    #  writes the data member QSGRenderNodePrivate * QSGRenderNode::d
-    self.uglySide.call(
-        'ritual_set_13QSGRenderNode1d', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

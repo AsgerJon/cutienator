@@ -17,8 +17,6 @@ from ..QtCore import Qt, QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,27 +39,23 @@ class QGraphicsSceneWheelEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneWheelEvent that has a ritual and that
-  Python can call so far, 21 names in all: 'pos', 'setPos', 'scenePos',
+  Python can call so far, 20 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'buttons', 'setButtons',
   'modifiers', 'setModifiers', 'delta', 'setDelta', 'orientation',
   'setOrientation', 'phase', 'setPhase', 'pixelDelta', 'setPixelDelta',
-  'isInverted', 'setInverted', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'isInverted', 'setInverted'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSceneWheelEvent::~QGraphicsSceneWheelEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneWheelEvent.
-  - Qt's 'const QGraphicsSceneWheelEventPrivate
-    *QGraphicsSceneWheelEvent::d_func() const': takes in Python what
-    'QGraphicsSceneWheelEventPrivate *QGraphicsSceneWheelEvent::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 forbidden.
+  4 of the 26 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -306,7 +300,7 @@ class QGraphicsSceneWheelEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneWheelEvent::setPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneWheelEvent6setPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -328,7 +322,7 @@ class QGraphicsSceneWheelEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneWheelEvent::setScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneWheelEvent11setScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -556,21 +550,3 @@ class QGraphicsSceneWheelEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneWheelEventPrivate
-    *QGraphicsSceneWheelEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsscenewheelevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneWheelEventPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneWheelEventPrivate *QGraphicsSceneWheelEvent::d_func()
-    return self.uglySide.call('ritual_ZN24QGraphicsSceneWheelEvent6d_funcEv')

@@ -39,9 +39,9 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceCategory that has a ritual and that Python can
-  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'categoryId',
+  call so far, 12 names in all: 'swap', '__eq__', '__ne__', 'categoryId',
   'setCategoryId', 'name', 'setName', 'visibility', 'setVisibility', 'icon',
-  'setIcon', 'isEmpty', 'isEqual'. It can be made from Python, in 2 ways; see
+  'setIcon', 'isEmpty'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -55,6 +55,11 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceCategory &QPlaceCategory::operator=(QPlaceCategory &&other)':
     assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 19 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -173,26 +178,6 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlaceCategory::isEmpty() const
     return self.uglySide.call('ritual_ZNK14QPlaceCategory7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceCategory) -> bool:
-    """
-    Calls Qt's 'bool QPlaceCategory::isEqual(const QPlaceCategory &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecategory.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceCategory
-      Passed on as a value: Qt reads the C++ QPlaceCategory, which stays
-      Python's own.
-    """
-    #  bool QPlaceCategory::isEqual(const QPlaceCategory &other) const
-    return self.uglySide.call(
-        'ritual_ZNK14QPlaceCategory7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

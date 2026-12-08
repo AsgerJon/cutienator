@@ -85,22 +85,12 @@
     "ritual_ZN24QGeoRoutingManagerEngine27setSupportedManeuverDetailsE6QFlagsIN16QGeoRouteRequest14ManeuverDetailEE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN24QGeoRoutingManagerEngine14setManagerNameERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN24QGeoRoutingManagerEngine17setManagerVersionEi": [
-      "nothing", "address", "int"
-    ],
     "ritual_take_QGeoRoutingManagerEngine": [
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QGeoRoutingManagerEngine": ["address"],
     "ritual_own_ZN24QGeoRoutingManagerEngine11updateRouteERK9QGeoRouteRK14QGeoCoordinate": [
       "address", "address", "address", "address"
-    ],
-    "ritual_get_24QGeoRoutingManagerEngine5d_ptr": ["address", "address"],
-    "ritual_set_24QGeoRoutingManagerEngine5d_ptr": [
-      "nothing", "address", "address"
     ]
   }
 }

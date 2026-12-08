@@ -1727,19 +1727,6 @@ class QTextCharFormat(QTextFormat):
     return kind(pairs)
 
 
-#  Qt's 'QList<QTextCharFormat>': the list of QTextCharFormat, which
-#  'QList[QTextCharFormat]' gives. It is made here, so that there is one as
-#  soon as there can be a QTextCharFormat.
-QList.createSpecialization(
-    QTextCharFormat, 'value',
-    make='ritual_list_make_QTextCharFormat',
-    add='ritual_list_add_QTextCharFormat',
-    size='ritual_list_size_QTextCharFormat',
-    at='ritual_list_at_QTextCharFormat',
-    drop='ritual_list_drop_QTextCharFormat',
-)
-
-
 #  Qt's 'QMap<QDate, QTextCharFormat>', which 'QMap[QDate, QTextCharFormat]'
 #  gives. It is completed here, in the file of the class whose rituals it
 #  has.

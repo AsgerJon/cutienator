@@ -147,22 +147,7 @@ void ritual_ZN18QWebEngineSettings25resetImageAnimationPolicyEv(
   self->resetImageAnimationPolicy();
 }
 
-//  QWebEngineSettings::QWebEngineSettings(QWebEngineSettings
-//      *parentSettings)
-extern "C" Q_DECL_EXPORT
-QWebEngineSettings *ritual_ZN18QWebEngineSettingsC1EPS_(
-    QWebEngineSettings *parentSettings) {
-  return new QWebEngineSettings(parentSettings);
-}
 
-//  void QWebEngineSettings::setParentSettings(QWebEngineSettings
-//      *parentSettings)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWebEngineSettings17setParentSettingsEPS_(
-    QWebEngineSettings *self,
-    QWebEngineSettings *parentSettings) {
-  self->setParentSettings(parentSettings);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

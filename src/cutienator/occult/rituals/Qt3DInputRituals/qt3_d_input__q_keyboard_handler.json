@@ -157,10 +157,6 @@
     "ritual_ZN9Qt3DInput16QKeyboardHandler8releasedEPNS_9QKeyEventE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9Qt3DInput16QKeyboardHandler6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput16QKeyboardHandler6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DInput_QKeyboardHandler": [
       "bool", "address", "chars", "address"
     ],

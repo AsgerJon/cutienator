@@ -10,6 +10,7 @@
 #include <QtGui/qpixmap.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1237,19 +1238,6 @@ void ritual_ZN11QWizardPage13registerFieldERK7QStringP7QWidgetPKcS6_(
 extern "C" Q_DECL_EXPORT
 QWizard *ritual_ZNK11QWizardPage6wizardEv(const QWizardPage *self) {
   return self->wizard();
-}
-
-//  QWizardPagePrivate *QWizardPage::d_func()
-extern "C" Q_DECL_EXPORT
-QWizardPagePrivate *ritual_ZN11QWizardPage6d_funcEv(QWizardPage *self) {
-  return self->d_func();
-}
-
-//  const QWizardPagePrivate *QWizardPage::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWizardPagePrivate *ritual_ZNK11QWizardPage6d_funcEv(
-    const QWizardPage *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQWizardPage, for the function named by

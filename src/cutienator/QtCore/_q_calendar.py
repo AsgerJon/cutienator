@@ -20,8 +20,6 @@ from ..occult import Rituals
 from . import QLocale, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from . import QDate, QDateTime, QTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -30,10 +28,6 @@ else:
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
   QTime = WAIT['QTime']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCalendar(CuteMixin, metaclass=MetaCute):
@@ -56,8 +50,7 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   'dateFromParts', 'matchCenturyToWeekday', 'partsFromDate', 'dayOfWeek',
   'monthName', 'standaloneMonthName', 'weekDayName', 'standaloneWeekDayName',
   'dateTimeToString', 'availableCalendars'. It can be made from Python, in 5
-  ways; see '__init__'. The data members of Qt's QCalendar that Python can
-  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,18 +109,19 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCalendar::SystemId that has a ritual and that
-    Python can call so far, 3 names in all: 'isInEnum', 'index', 'isValid'.
-    It can be made from Python, in 3 ways; see '__init__'. The data members
-    of Qt's QCalendar::SystemId that Python can read are attributes, 1 in
-    all: 'id'; see the section 'NAMESPACE'.
+    Python can call so far, 2 names in all: 'index', 'isValid'. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QCalendar::SystemId::SystemId(QCalendar::System e)': names the
-      enum 'QCalendar::System', whose class cannot be named here.
     - Qt's 'QCalendar::SystemId::~SystemId()': the destructor: Python removes
       its C++ QCalendar::SystemId by it, and has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    3 of the 8 functions Qt declares: 3 not a gap.
 
     What to expect
     --------------
@@ -165,35 +159,12 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QCalendar::SystemId, each read and written by
-    #  rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    id = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @id.GET
-    def _getId(self) -> int:
-      """
-      Reads Qt's data member 'size_t QCalendar::SystemId::id'.
-      """
-      #  reads the data member size_t QCalendar::SystemId::id
-      return self.uglySide.call('ritual_get_9QCalendar8SystemId2id')
-
-    def isInEnum(self) -> bool:
-      """
-      Calls Qt's 'bool QCalendar::SystemId::isInEnum() const'.
-
-      Qt's own words: https://doc.qt.io/qt-6/qcalendar-systemid.html#isInEnum
-      """
-      #  bool QCalendar::SystemId::isInEnum() const
-      return self.uglySide.call('ritual_ZNK9QCalendar8SystemId8isInEnumEv')
 
     def index(self) -> int:
       """
@@ -216,17 +187,6 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @id.SET
-    def _setId(self, value: int) -> None:
-      """
-      Writes Qt's data member 'size_t QCalendar::SystemId::id'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('id', value, int)
-      #  writes the data member size_t QCalendar::SystemId::id
-      self.uglySide.call('ritual_set_9QCalendar8SystemId2id', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,25 +211,6 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload(int)
-    def __init__(self, i: int) -> None:
-      """
-      Notes what was given, for Qt's 'QCalendar::SystemId::SystemId(size_t
-      i)', which is called at the first use.
-
-      Qt's own words: https://doc.qt.io/qt-6/qcalendar-systemid.html#SystemId
-
-      Parameters
-      ----------
-
-      i : int
-        Passed on as it is.
-      """
-      #  QCalendar::SystemId::SystemId(size_t i)
-      self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Em', i,
-      ))
 
     @overload()
     def __init__(self) -> None:
@@ -633,28 +574,12 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCalendar, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QCalendarBackend]:
-    """
-    Reads Qt's data member 'const QCalendarBackend * QCalendar::d_ptr'.
-    """
-    #  reads the data member const QCalendarBackend * QCalendar::d_ptr
-    address = self.uglySide.call('ritual_get_9QCalendar5d_ptr')
-    from . import QCalendarBackend
-    return QCalendarBackend._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -1228,18 +1153,6 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QCalendarBackend) -> None:
-    """
-    Writes Qt's data member 'const QCalendarBackend * QCalendar::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QCalendarBackend
-    if not isinstance(value, (QCalendarBackend, NoneType)):
-      raise TypeException('d_ptr', value, QCalendarBackend, NoneType)
-    #  writes the data member const QCalendarBackend * QCalendar::d_ptr
-    self.uglySide.call('ritual_set_9QCalendar5d_ptr', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

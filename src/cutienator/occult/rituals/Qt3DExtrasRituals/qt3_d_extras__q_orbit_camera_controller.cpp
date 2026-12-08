@@ -465,40 +465,9 @@ void ritual_ZN10Qt3DExtras22QOrbitCameraController30zoomTranslateViewCenterChang
   self->zoomTranslateViewCenterChanged(isTranslate);
 }
 
-//  Qt3DExtras::QOrbitCameraController::QOrbitCameraController(QOrbitCameraCo
-//      ntrollerPrivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QOrbitCameraController *ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1ERNS_29QOrbitCameraControllerPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DExtras::QOrbitCameraControllerPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DExtras_QOrbitCameraController(*dd, parent);
-}
 
-//  void Qt3DExtras::QOrbitCameraController::moveCamera(const
-//      QAbstractCameraController::InputState &state, float dt)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras22QOrbitCameraController10moveCameraERKNS_25QAbstractCameraController10InputStateEf(
-    Qt3DExtras::QOrbitCameraController *self,
-    const Qt3DExtras::QAbstractCameraController::InputState *state,
-    float dt) {
-  self->moveCamera(*state, dt);
-}
 
-//  QOrbitCameraControllerPrivate
-//      *Qt3DExtras::QOrbitCameraController::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QOrbitCameraControllerPrivate *ritual_ZN10Qt3DExtras22QOrbitCameraController6d_funcEv(
-    Qt3DExtras::QOrbitCameraController *self) {
-  return self->d_func();
-}
 
-//  const QOrbitCameraControllerPrivate
-//      *Qt3DExtras::QOrbitCameraController::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::QOrbitCameraControllerPrivate *ritual_ZNK10Qt3DExtras22QOrbitCameraController6d_funcEv(
-    const Qt3DExtras::QOrbitCameraController *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DExtras_QOrbitCameraController, for
 //      the function named by the key

@@ -154,20 +154,6 @@ class PassManager(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlSA::PassManager::PassManager()',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlsa-passmanager.html#PassManager
-    """
-    #  QQmlSA::PassManager::PassManager()
-    self._noteCreation(PassManager, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA11PassManagerC1Ev',
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,23 +173,6 @@ class PassManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.PassManagerPrivate]:
-    """
-    Calls Qt's 'PassManagerPrivate *QQmlSA::PassManager::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-passmanager.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.PassManagerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  PassManagerPrivate *QQmlSA::PassManager::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA11PassManager6d_funcEv')
-    return QQmlSA.PassManagerPrivate._cuteAt(address)
 
   @overload(WAIT['QQmlSA.ElementPass'])
   @overload(NoneType)

@@ -51,26 +51,8 @@
     "ritual_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv": [
       "bool", "address"
     ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase19startThreadInternalEv": [
-      "bool", "address"
-    ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase12startThreadsEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase10threadExitEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase18threadThrottleExitEv": [
-      "bool", "address"
-    ],
     "ritual_ZN12QtConcurrent16ThreadEngineBase3runEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase18asynchronousFinishEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QtConcurrent16ThreadEngineBase15handleExceptionERK10QException": [
-      "nothing", "address", "address"
     ],
     "ritual_take_QtConcurrent_ThreadEngineBase": [
       "bool", "address", "chars", "address"
@@ -103,12 +85,6 @@
       "address", "address"
     ],
     "ritual_set_12QtConcurrent16ThreadEngineBase10threadPool": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_12QtConcurrent16ThreadEngineBase14exceptionStore": [
-      "address", "address"
-    ],
-    "ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore": [
       "nothing", "address", "address"
     ],
     "ritual_meta_type_QtConcurrent_ThreadEngineBase": ["address"]

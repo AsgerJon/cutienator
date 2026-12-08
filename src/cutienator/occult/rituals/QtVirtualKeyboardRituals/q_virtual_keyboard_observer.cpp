@@ -41,21 +41,6 @@ QString *ritual_ZN24QVirtualKeyboardObserver2trEPKcS1_i(
   return new QString(QVirtualKeyboardObserver::tr(s, c, n));
 }
 
-//  QVirtualKeyboardObserverPrivate *QVirtualKeyboardObserver::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardObserverPrivate *ritual_ZN24QVirtualKeyboardObserver6d_funcEv(
-    QVirtualKeyboardObserver *self) {
-  return self->d_func();
-}
-
-//  const QVirtualKeyboardObserverPrivate *QVirtualKeyboardObserver::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardObserverPrivate *ritual_ZNK24QVirtualKeyboardObserver6d_funcEv(
-    const QVirtualKeyboardObserver *self) {
-  return self->d_func();
-}
-
 //  QVirtualKeyboardObserver::QVirtualKeyboardObserver(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QVirtualKeyboardObserver *ritual_ZN24QVirtualKeyboardObserverC1EP7QObject(
@@ -75,11 +60,4 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN24QVirtualKeyboardObserver13layoutChangedEv(
     QVirtualKeyboardObserver *self) {
   self->layoutChanged();
-}
-
-//  void QVirtualKeyboardObserver::invalidateLayout()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QVirtualKeyboardObserver16invalidateLayoutEv(
-    QVirtualKeyboardObserver *self) {
-  self->invalidateLayout();
 }

@@ -1568,12 +1568,6 @@ QString *ritual_ZN7QLegend2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QLegend::tr(s, c, n));
 }
 
-//  QLegend::QLegend(QChart *chart)
-extern "C" Q_DECL_EXPORT
-QLegend *ritual_ZN7QLegendC1EP6QChart(QChart *chart) {
-  return new CuteQLegend(chart);
-}
-
 //  QLegend::~QLegend()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN7QLegendD1Ev(QLegend *self) {

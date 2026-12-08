@@ -27,11 +27,6 @@
     "ritual_ZN13Qt3DAnimation6QClock19playbackRateChangedEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN13Qt3DAnimation6QClockC1ERNS_13QClockPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation6QClock6d_funcEv": ["address", "address"],
-    "ritual_ZNK13Qt3DAnimation6QClock6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DAnimation_QClock": [
       "bool", "address", "chars", "address"
     ],

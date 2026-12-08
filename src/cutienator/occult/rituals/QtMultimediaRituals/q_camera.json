@@ -155,12 +155,6 @@
     "ritual_ZN7QCamera15contrastChangedEv": ["nothing", "address"],
     "ritual_ZN7QCamera17saturationChangedEv": ["nothing", "address"],
     "ritual_ZN7QCamera10hueChangedEv": ["nothing", "address"],
-    "ritual_ZN7QCamera14platformCameraEv": ["address", "address"],
-    "ritual_ZN7QCamera17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN7QCamera6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QCamera6d_funcEv": ["address", "address"],
     "ritual_take_QCamera": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCamera": ["address"]
   }

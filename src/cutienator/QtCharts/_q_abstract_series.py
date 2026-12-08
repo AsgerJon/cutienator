@@ -14,19 +14,18 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
+  from . import QAbstractAxis, QChart
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
-  QAbstractSeriesPrivate = WAIT['QAbstractSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,7 +48,8 @@ class QAbstractSeries(QObject):
   'name', 'setVisible', 'isVisible', 'opacity', 'setOpacity', 'setUseOpenGL',
   'useOpenGL', 'chart', 'attachAxis', 'detachAxis', 'attachedAxes', 'show',
   'hide', 'nameChanged', 'visibleChanged', 'opacityChanged',
-  'useOpenGLChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'useOpenGLChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QAbstractSeries(QObject):
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 not a gap.
+  3 of the 27 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -166,12 +166,6 @@ class QAbstractSeries(QObject):
   __qt_signals__ = (
       'nameChanged', 'visibleChanged', 'opacityChanged', 'useOpenGLChanged',
   )
-
-  #  What C++ makes a QAbstractSeries of, unasked, where a QAbstractSeries is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QAbstractSeries is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractSeriesPrivate',)
 
   #  A C++ QAbstractSeries Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -381,41 +375,6 @@ class QAbstractSeries(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractSeriesPrivate)
-  @overload(QAbstractSeriesPrivate, QObject)
-  @overload(QAbstractSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstractSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractseries.html#QAbstractSeries
-
-    Parameters
-    ----------
-
-    d : QAbstractSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QAbstractSeries, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,21 +524,4 @@ QList.createSpecialization(
     size='ritual_list_size_QAbstractSeries_ptr',
     at='ritual_list_at_QAbstractSeries_ptr',
     drop='ritual_list_drop_QAbstractSeries_ptr',
-)
-
-
-#  Qt's 'QHash<QAbstractSeries *, int>', which 'QHash[QAbstractSeries, int]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QHash.createSpecialization(
-    QAbstractSeries, int, 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QAbstractSeries_ptr_int',
-    put='ritual_map_put_QHash_QAbstractSeries_ptr_int',
-    size='ritual_map_size_QHash_QAbstractSeries_ptr_int',
-    key='ritual_map_key_QHash_QAbstractSeries_ptr_int',
-    value='ritual_map_value_QHash_QAbstractSeries_ptr_int',
-    has='ritual_map_has_QHash_QAbstractSeries_ptr_int',
-    get='ritual_map_get_QHash_QAbstractSeries_ptr_int',
-    drop='ritual_map_drop_QHash_QAbstractSeries_ptr_int',
 )

@@ -84,10 +84,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall0 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -97,10 +97,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall1 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall1 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -110,10 +110,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall2 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall2 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -123,10 +123,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall3 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall3 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -136,10 +136,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall4 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall4 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -149,10 +149,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall5 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall5 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -162,10 +162,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_QProximityFilterCall6 call = reinterpret_cast<CuteQt3DRender_QProximityFilterCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QProximityFilterCall6 cuteCall = reinterpret_cast<CuteQt3DRender_QProximityFilterCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -317,30 +317,6 @@ void ritual_ZN10Qt3DRender16QProximityFilter24distanceThresholdChangedEf(
     Qt3DRender::QProximityFilter *self,
     float distanceThreshold) {
   self->distanceThresholdChanged(distanceThreshold);
-}
-
-//  Qt3DRender::QProximityFilter::QProximityFilter(QProximityFilterPrivate
-//      &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QProximityFilter *ritual_ZN10Qt3DRender16QProximityFilterC1ERNS_23QProximityFilterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QProximityFilterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QProximityFilter(*dd, parent);
-}
-
-//  QProximityFilterPrivate *Qt3DRender::QProximityFilter::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QProximityFilterPrivate *ritual_ZN10Qt3DRender16QProximityFilter6d_funcEv(
-    Qt3DRender::QProximityFilter *self) {
-  return self->d_func();
-}
-
-//  const QProximityFilterPrivate *Qt3DRender::QProximityFilter::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QProximityFilterPrivate *ritual_ZNK10Qt3DRender16QProximityFilter6d_funcEv(
-    const Qt3DRender::QProximityFilter *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DRender_QProximityFilter, for the

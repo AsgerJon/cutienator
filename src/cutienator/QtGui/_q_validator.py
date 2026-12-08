@@ -21,13 +21,12 @@ from ..QtCore import QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
-  from ..QtCore import QLocale, QMetaObject, QObjectPrivate
+  from ..QtCore import QLocale, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLocale = WAIT['QLocale']
-  QObjectPrivate = WAIT['QObjectPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -377,19 +376,3 @@ class QValidator(QObject):
     """
     #  void QValidator::changed()
     self.uglySide.call('ritual_ZN10QValidator7changedEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QValidatorPrivate *QValidator::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QValidatorPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QValidatorPrivate *QValidator::d_func()
-    return self.uglySide.call('ritual_ZN10QValidator6d_funcEv')

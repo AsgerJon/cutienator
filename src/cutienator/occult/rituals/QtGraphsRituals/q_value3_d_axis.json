@@ -15,8 +15,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QValue3DAxis2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QValue3DAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QValue3DAxis6d_funcEv": ["address", "address"],
     "ritual_ZN12QValue3DAxisC1EP7QObject": ["address", "address"],
     "ritual_ZN12QValue3DAxisD1Ev": ["nothing", "address"],
     "ritual_ZN12QValue3DAxis15setSegmentCountEx": [

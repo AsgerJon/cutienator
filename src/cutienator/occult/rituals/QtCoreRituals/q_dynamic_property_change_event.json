@@ -21,13 +21,9 @@
     "ritual_take_QDynamicPropertyChangeEvent": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QDynamicPropertyChangeEvent": ["address"],
     "ritual_own_ZNK27QDynamicPropertyChangeEvent5cloneEv": [
       "address", "address"
-    ],
-    "ritual_get_27QDynamicPropertyChangeEvent1n": ["address", "address"],
-    "ritual_set_27QDynamicPropertyChangeEvent1n": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QDynamicPropertyChangeEvent": ["address"]
+    ]
   }
 }

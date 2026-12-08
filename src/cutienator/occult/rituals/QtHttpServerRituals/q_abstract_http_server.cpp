@@ -404,19 +404,7 @@ void ritual_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequestR20QHt
   self->missingHandler(*request, *responder);
 }
 
-//  QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractHttpServerPrivate *ritual_ZN19QAbstractHttpServer6d_funcEv(
-    QAbstractHttpServer *self) {
-  return self->d_func();
-}
 
-//  const QAbstractHttpServerPrivate *QAbstractHttpServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractHttpServerPrivate *ritual_ZNK19QAbstractHttpServer6d_funcEv(
-    const QAbstractHttpServer *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractHttpServer, for the function
 //      named by the key
@@ -452,11 +440,3 @@ QAbstractHttpServer *ritual_ZN19QAbstractHttpServerC1EP7QObject(
   return new CuteQAbstractHttpServer(parent);
 }
 
-//  QAbstractHttpServer::QAbstractHttpServer(QAbstractHttpServerPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractHttpServer *ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QObject(
-    QAbstractHttpServerPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractHttpServer(*dd, parent);
-}

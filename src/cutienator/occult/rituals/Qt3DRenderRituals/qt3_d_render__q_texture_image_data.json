@@ -80,23 +80,8 @@
     "ritual_ZNK10Qt3DRender17QTextureImageData4dataEiii": [
       "address", "address", "int", "int", "int"
     ],
-    "ritual_ZN10Qt3DRender17QTextureImageDataC1ERNS_24QTextureImageDataPrivateE": [
-      "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender17QTextureImageData6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender17QTextureImageData6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_": [
       "address", "address"
-    ],
-    "ritual_get_10Qt3DRender17QTextureImageData5d_ptr": [
-      "address", "address"
-    ],
-    "ritual_set_10Qt3DRender17QTextureImageData5d_ptr": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_Qt3DRender_QTextureImageData": ["address"]
   }

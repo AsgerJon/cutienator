@@ -142,9 +142,6 @@
     "ritual_ZNK10QTabWidget15initStyleOptionEP26QStyleOptionTabWidgetFrame": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QTabWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QTabWidget6d_funcEv": ["address", "address"],
-    "ritual_ZN10QTabWidget11setUpLayoutEb": ["nothing", "address", "bool"],
     "ritual_take_QTabWidget": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTabWidget": ["address"],
     "ritual_own_ZNK10QTabWidget8sizeHintEv": ["address", "address"],

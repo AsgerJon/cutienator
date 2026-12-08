@@ -22,11 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
   from ..QtNetwork import QSslConfiguration
-  from . import QMqttAuthenticationProperties, QMqttClientPrivate
-  from . import QMqttConnectionProperties, QMqttLastWillProperties
-  from . import QMqttMessageStatusProperties, QMqttPublishProperties
-  from . import QMqttServerConnectionProperties, QMqttSubscription
-  from . import QMqttSubscriptionProperties, QMqttTopicFilter, QMqttTopicName
+  from . import QMqttAuthenticationProperties, QMqttConnectionProperties
+  from . import QMqttLastWillProperties, QMqttMessageStatusProperties
+  from . import QMqttPublishProperties, QMqttServerConnectionProperties
+  from . import QMqttSubscription, QMqttSubscriptionProperties
+  from . import QMqttTopicFilter, QMqttTopicName
   from . import QMqttUnsubscriptionProperties
   from ..QtWebSockets import QWebSocket
 else:
@@ -64,7 +64,7 @@ class QMqttClient(QObject):
   -----------
 
   Every function of Qt's QMqttClient that has a ritual and that Python can
-  call so far, 74 names in all: 'metaObject', 'tr', 'setTransport',
+  call so far, 73 names in all: 'metaObject', 'tr', 'setTransport',
   'transport', 'subscribe', 'unsubscribe', 'publish', 'requestPing',
   'hostname', 'port', 'clientId', 'keepAlive', 'protocolVersion',
   'connectToHost', 'connectToHostEncrypted', 'connectToHostWebSocket',
@@ -83,8 +83,8 @@ class QMqttClient(QObject):
   'authenticationFinished', 'setHostname', 'setPort', 'setClientId',
   'setKeepAlive', 'setProtocolVersion', 'setState', 'setError',
   'setUsername', 'setPassword', 'setCleanSession', 'setWillTopic',
-  'setWillQoS', 'setWillMessage', 'setWillRetain', 'setAutoKeepAlive',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'setWillQoS', 'setWillMessage', 'setWillRetain', 'setAutoKeepAlive'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,13 +95,11 @@ class QMqttClient(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMqttClient::~QMqttClient()': the destructor: Python never removes
     a C++ QMqttClient.
-  - Qt's 'const QMqttClientPrivate *QMqttClient::d_func() const': takes in
-    Python what 'QMqttClientPrivate *QMqttClient::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 87 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 87 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -944,7 +942,7 @@ class QMqttClient(QObject):
     #  QMqttClient::QMqttClient(QObject *parent)
     self._noteCreation(QMqttClient, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN11QMqttClientC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1210,7 +1208,6 @@ class QMqttClient(QObject):
     #  bool QMqttClient::requestPing()
     return self.uglySide.call('ritual_ZN11QMqttClient11requestPingEv')
 
-  @overload()
   def connectToHost(self) -> None:
     """
     Calls Qt's 'void QMqttClient::connectToHost()'.
@@ -1219,30 +1216,6 @@ class QMqttClient(QObject):
     """
     #  void QMqttClient::connectToHost()
     self.uglySide.call('ritual_ZN11QMqttClient13connectToHostEv')
-
-  @overload(bool, str)
-  def connectToHost(self, encrypted: bool, sslPeerName: str) -> None:
-    """
-    Calls Qt's 'void QMqttClient::connectToHost(bool encrypted, const QString
-    &sslPeerName)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttclient.html#connectToHost
-
-    Parameters
-    ----------
-
-    encrypted : bool
-      Passed on as it is.
-
-    sslPeerName : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QMqttClient::connectToHost(bool encrypted, const QString
-    #      &sslPeerName)
-    self.uglySide.call(
-        'ritual_ZN11QMqttClient13connectToHostEbRK7QString',
-        encrypted, sslPeerName,
-    )
 
   @overload(QSslConfiguration)
   def connectToHostEncrypted(self, conf: QSslConfiguration) -> None:
@@ -1806,21 +1779,3 @@ class QMqttClient(QObject):
         'tionProperties',
         self._valueOf(p),
     )
-
-  def d_func(self) -> Optional[QMqttClientPrivate]:
-    """
-    Calls Qt's 'QMqttClientPrivate *QMqttClient::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttclient.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMqttClientPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMqttClientPrivate *QMqttClient::d_func()
-    address = self.uglySide.call('ritual_ZN11QMqttClient6d_funcEv')
-    from . import QMqttClientPrivate
-    return QMqttClientPrivate._cuteAt(address)

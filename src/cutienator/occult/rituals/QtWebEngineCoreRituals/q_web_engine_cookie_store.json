@@ -48,9 +48,6 @@
     "ritual_ZN21QWebEngineCookieStore13cookieRemovedERK14QNetworkCookie": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QWebEngineCookieStoreC1EP7QObject": ["address", "address"],
-    "ritual_ZN21QWebEngineCookieStore6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QWebEngineCookieStore6d_funcEv": ["address", "address"],
     "ritual_take_QWebEngineCookieStore": [
       "bool", "address", "chars", "address"
     ],

@@ -106,19 +106,7 @@ int ritual_ZN17QWaylandTextInput11qt_metacallEN11QMetaObject4CallEiPPv(
   return self->qt_metacall(a0, a1, a2);
 }
 
-//  QWaylandTextInputPrivate *QWaylandTextInput::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandTextInputPrivate *ritual_ZN17QWaylandTextInput6d_funcEv(
-    QWaylandTextInput *self) {
-  return self->d_func();
-}
 
-//  const QWaylandTextInputPrivate *QWaylandTextInput::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandTextInputPrivate *ritual_ZNK17QWaylandTextInput6d_funcEv(
-    const QWaylandTextInput *self) {
-  return self->d_func();
-}
 
 #if __has_include(<wayland-server-core.h>)
 //  Added by hand on 2026-12-06. Qt's library keeps all of QWaylandTextInput

@@ -1,17 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtScxml/qscxmlexecutablecontent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtScxml/qscxmlexecutablecontent.h>
-
-//  QScxmlExecutableContent::InvokeInfo::~InvokeInfo()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QScxmlExecutableContent10InvokeInfoD1Ev(
-    QScxmlExecutableContent::InvokeInfo *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
+#include <QtCore/qmetatype.h>
 
 //  QScxmlExecutableContent::InvokeInfo::InvokeInfo()
 extern "C" Q_DECL_EXPORT
@@ -25,6 +15,13 @@ extern "C" Q_DECL_EXPORT
 QScxmlExecutableContent::InvokeInfo *ritual_ZN23QScxmlExecutableContent10InvokeInfoC1ERKS0_(
     const QScxmlExecutableContent::InvokeInfo *other) {
   return new QScxmlExecutableContent::InvokeInfo(*other);
+}
+
+//  QScxmlExecutableContent::InvokeInfo::~InvokeInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QScxmlExecutableContent10InvokeInfoD1Ev(
+    QScxmlExecutableContent::InvokeInfo *self) {
+  delete self;
 }
 
 //  reads the data member StringId QScxmlExecutableContent::InvokeInfo::id
@@ -143,12 +140,6 @@ void ritual_set_23QScxmlExecutableContent10InvokeInfo11autoforward(
     bool value) {
   self->autoforward = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QScxmlExecutableContent::InvokeInfo, as
 //      QMetaType::fromType gives it

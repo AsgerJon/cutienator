@@ -5,16 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qglyphrun.h>
 #include <QtCore/qlist.h>
-
-//  QTextFragment::QTextFragment(const QTextDocumentPrivate *priv, int f, int
-//      fe)
-extern "C" Q_DECL_EXPORT
-QTextFragment *ritual_ZN13QTextFragmentC1EPK20QTextDocumentPrivateii(
-    const QTextDocumentPrivate *priv,
-    int f,
-    int fe) {
-  return new QTextFragment(priv, f, fe);
-}
+#include <QtCore/qmetatype.h>
 
 //  QTextFragment::QTextFragment()
 extern "C" Q_DECL_EXPORT
@@ -121,55 +112,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QTextFragmentD1Ev(QTextFragment *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member const QTextDocumentPrivate * QTextFragment::p
-extern "C" Q_DECL_EXPORT
-const QTextDocumentPrivate *ritual_get_13QTextFragment1p(
-    QTextFragment *self) {
-  return self->p;
-}
-
-//  writes the data member const QTextDocumentPrivate * QTextFragment::p
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTextFragment1p(
-    QTextFragment *self,
-    const QTextDocumentPrivate *value) {
-  self->p = value;
-}
-
-//  reads the data member int QTextFragment::n
-extern "C" Q_DECL_EXPORT
-int ritual_get_13QTextFragment1n(QTextFragment *self) {
-  return self->n;
-}
-
-//  writes the data member int QTextFragment::n
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTextFragment1n(QTextFragment *self, int value) {
-  self->n = value;
-}
-
-//  reads the data member int QTextFragment::ne
-extern "C" Q_DECL_EXPORT
-int ritual_get_13QTextFragment2ne(QTextFragment *self) {
-  return self->ne;
-}
-
-//  writes the data member int QTextFragment::ne
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTextFragment2ne(QTextFragment *self, int value) {
-  self->ne = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QTextFragment, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

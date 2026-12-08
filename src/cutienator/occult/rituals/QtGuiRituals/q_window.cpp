@@ -702,17 +702,7 @@ QString *ritual_ZN7QWindow2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QWindow::tr(s, c, n));
 }
 
-//  QWindowPrivate *QWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QWindowPrivate *ritual_ZN7QWindow6d_funcEv(QWindow *self) {
-  return self->d_func();
-}
 
-//  const QWindowPrivate *QWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWindowPrivate *ritual_ZNK7QWindow6d_funcEv(const QWindow *self) {
-  return self->d_func();
-}
 
 //  QWindow::QWindow(QScreen *screen)
 extern "C" Q_DECL_EXPORT
@@ -1203,11 +1193,6 @@ void ritual_ZN7QWindow7destroyEv(QWindow *self) {
   self->destroy();
 }
 
-//  QPlatformWindow *QWindow::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformWindow *ritual_ZNK7QWindow6handleEv(const QWindow *self) {
-  return self->handle();
-}
 
 //  bool QWindow::setKeyboardGrabEnabled(bool grab)
 extern "C" Q_DECL_EXPORT
@@ -1816,19 +1801,7 @@ bool ritual_ZN7QWindow11nativeEventERK10QByteArrayPvPx(
   return self->nativeEvent(*eventType, message, result);
 }
 
-//  QWindow::QWindow(QWindowPrivate &dd, QWindow *parent)
-extern "C" Q_DECL_EXPORT
-QWindow *ritual_ZN7QWindowC1ER14QWindowPrivatePS_(
-    QWindowPrivate *dd,
-    QWindow *parent) {
-  return new CuteQWindow(*dd, parent);
-}
 
-//  QPlatformSurface *QWindow::surfaceHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurface *ritual_ZNK7QWindow13surfaceHandleEv(const QWindow *self) {
-  return self->surfaceHandle();
-}
 
 //  QWindow as the QSurface it is built on
 extern "C" Q_DECL_EXPORT

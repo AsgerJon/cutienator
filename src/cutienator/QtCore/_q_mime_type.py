@@ -12,17 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QList, QStringList
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QMimeTypePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QMimeTypePrivate = WAIT['QMimeTypePrivate']
 
 
 class QMimeType(CuteMixin, metaclass=MetaCute):
@@ -41,7 +33,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   so far, 17 names in all: 'swap', 'isValid', 'isDefault', 'name', 'comment',
   'genericIconName', 'iconName', 'globPatterns', 'parentMimeTypes',
   'allAncestors', 'aliases', 'suffixes', 'preferredSuffix', 'inherits',
-  'filterString', '__eq__', '__ne__'. It can be made from Python, in 3 ways;
+  'filterString', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,7 +49,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 3 not a gap.
+  4 of the 26 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -422,27 +414,6 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     #  QMimeType::QMimeType(const QMimeType &other)
     self._noteCreation(QMimeType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QMimeTypePrivate)
-  def __init__(self, dd: QMimeTypePrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QMimeType::QMimeType(const
-    QMimeTypePrivate &dd)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmimetype.html#QMimeType
-
-    Parameters
-    ----------
-
-    dd : QMimeTypePrivate
-      Passed on as a value: Qt reads the C++ QMimeTypePrivate, which stays
-      Python's own.
-    """
-    #  QMimeType::QMimeType(const QMimeTypePrivate &dd)
-    self._noteCreation(QMimeType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate',
-        self._valueOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

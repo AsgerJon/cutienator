@@ -21,18 +21,14 @@
     "ritual_ZNK13QSGRenderNode6matrixEv": ["address", "address"],
     "ritual_ZNK13QSGRenderNode8clipListEv": ["address", "address"],
     "ritual_ZNK13QSGRenderNode16inheritedOpacityEv": ["double", "address"],
-    "ritual_ZNK13QSGRenderNode12renderTargetEv": ["address", "address"],
-    "ritual_ZNK13QSGRenderNode13commandBufferEv": ["address", "address"],
     "ritual_take_QSGRenderNode": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSGRenderNode": ["address"],
     "ritual_own_ZNK13QSGRenderNode13changedStatesEv": ["int", "address"],
     "ritual_own_ZN13QSGRenderNode7prepareEv": ["nothing", "address"],
     "ritual_own_ZN13QSGRenderNode16releaseResourcesEv": [
       "nothing", "address"
     ],
     "ritual_own_ZNK13QSGRenderNode5flagsEv": ["int", "address"],
-    "ritual_own_ZNK13QSGRenderNode4rectEv": ["address", "address"],
-    "ritual_get_13QSGRenderNode1d": ["address", "address"],
-    "ritual_set_13QSGRenderNode1d": ["nothing", "address", "address"],
-    "ritual_meta_type_QSGRenderNode": ["address"]
+    "ritual_own_ZNK13QSGRenderNode4rectEv": ["address", "address"]
   }
 }

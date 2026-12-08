@@ -21,11 +21,6 @@
     "ritual_ZN20QBoxPlotLegendMarkerD1Ev": ["nothing", "address"],
     "ritual_ZN20QBoxPlotLegendMarker4typeEv": ["int", "address"],
     "ritual_ZN20QBoxPlotLegendMarker6seriesEv": ["address", "address"],
-    "ritual_ZN20QBoxPlotLegendMarkerC1ER27QBoxPlotLegendMarkerPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN20QBoxPlotLegendMarker6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QBoxPlotLegendMarker6d_funcEv": ["address", "address"],
     "ritual_take_QBoxPlotLegendMarker": [
       "bool", "address", "chars", "address"
     ],

@@ -30,28 +30,14 @@
     "ritual_ZNK16QScatterDataItem1xEv": ["float", "address"],
     "ritual_ZNK16QScatterDataItem1yEv": ["float", "address"],
     "ritual_ZNK16QScatterDataItem1zEv": ["float", "address"],
+    "ritual_ZN16QScatterDataItemC1ERKS_": ["address", "address"],
     "ritual_ZN16QScatterDataItemD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QScatterDataItem": ["address"],
     "ritual_list_make_QScatterDataItem": ["address"],
     "ritual_list_add_QScatterDataItem": ["nothing", "address", "address"],
     "ritual_list_size_QScatterDataItem": ["long long", "address"],
     "ritual_list_at_QScatterDataItem": ["address", "address", "long long"],
     "ritual_list_drop_QScatterDataItem": ["nothing", "address"],
-    "ritual_ZN16QScatterDataItemC1ERKS_": ["address", "address"],
-    "ritual_get_16QScatterDataItem10m_position": ["address", "address"],
-    "ritual_set_16QScatterDataItem10m_position": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_16QScatterDataItem10m_rotation": ["address", "address"],
-    "ritual_set_16QScatterDataItem10m_rotation": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_16QScatterDataItem8reserved": [
-      "unsigned long long", "address"
-    ],
-    "ritual_set_16QScatterDataItem8reserved": [
-      "nothing", "address", "unsigned long long"
-    ],
-    "ritual_meta_type_QScatterDataItem": ["address"],
     "ritual_list_meta_type_QScatterDataItem": ["address"],
     "ritual_list_meta_sequence_QScatterDataItem": ["address"]
   }

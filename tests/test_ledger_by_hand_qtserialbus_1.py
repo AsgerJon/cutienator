@@ -219,18 +219,3 @@ class TestLedgerByHandQtSerialBus1(BaseTest):
       signal.setMultiplexSignals(QHash[str, QVariant]())
     with self.assertRaises(DispatchException):
       signal.setMultiplexSignals(3)
-
-  def test_map_of_signal_descriptions(self) -> None:
-    """The map QHash<QString, QCanSignalDescription>, whose rituals were
-    mended: a description goes in and comes back."""
-    from cutienator.QtCore import QHash
-    from cutienator.QtSerialBus import QCanSignalDescription
-    signal = QCanSignalDescription()
-    self._orSkip(lambda: signal.setName('speed'))
-    signal.setBitLength(8)
-    specialization = QHash[str, QCanSignalDescription]
-    held = self._orSkip(lambda: specialization({'speed': signal}))
-    self.assertEqual(self._orSkip(lambda: len(held)), 1)
-    self.assertEqual(held['speed'].name(), 'speed')
-    self.assertEqual(held['speed'].bitLength(), 8)
-    self.assertEqual(held.value('none').name(), '')

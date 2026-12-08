@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -64,16 +63,13 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
   'unparsedEntityDecl', 'startDTD', 'endDTD', 'startEntity', 'endEntity',
   'startCDATA', 'endCDATA', 'comment', 'attributeDecl', 'internalEntityDecl',
   'externalEntityDecl', 'errorString'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QXmlDefaultHandler that Python can
-  read are attributes, 1 in all: 'unusable'; see the section 'NAMESPACE'.
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlDefaultHandler::~QXmlDefaultHandler()': the destructor: Python
     never removes a C++ QXmlDefaultHandler.
-  - Qt's 'writes the data member void * QXmlDefaultHandler::unusable': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -130,26 +126,12 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXmlDefaultHandler, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  unusable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unusable.GET
-  def _getUnusable(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QXmlDefaultHandler::unusable'.
-    """
-    #  reads the data member void * QXmlDefaultHandler::unusable
-    return self.uglySide.call('ritual_get_18QXmlDefaultHandler8unusable')
 
   def errorString(self) -> str:
     """

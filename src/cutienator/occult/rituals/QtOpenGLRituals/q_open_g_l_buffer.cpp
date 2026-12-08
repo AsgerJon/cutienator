@@ -3,6 +3,7 @@
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopenglbuffer.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLBuffer::QOpenGLBuffer()
 extern "C" Q_DECL_EXPORT
@@ -191,52 +192,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN13QOpenGLBuffer5unmapEv(QOpenGLBuffer *self) {
   return self->unmap();
 }
-
-//  QOpenGLBufferPrivate *QOpenGLBuffer::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLBufferPrivate *ritual_ZN13QOpenGLBuffer6d_funcEv(
-    QOpenGLBuffer *self) {
-  return self->d_func();
-}
-
-//  const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLBufferPrivate *ritual_ZNK13QOpenGLBuffer6d_funcEv(
-    const QOpenGLBuffer *self) {
-  return self->d_func();
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
-
-//  reads the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr
-extern "C" Q_DECL_EXPORT
-QOpenGLBufferPrivate *ritual_get_13QOpenGLBuffer5d_ptr(QOpenGLBuffer *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QOpenGLBuffer5d_ptr(
-    QOpenGLBuffer *self,
-    QOpenGLBufferPrivate *value) {
-  self->d_ptr = value;
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
 
 //  the QMetaType of QOpenGLBuffer, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

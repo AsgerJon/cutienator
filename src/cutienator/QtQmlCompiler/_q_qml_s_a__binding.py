@@ -18,7 +18,7 @@ from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
 
 class Binding(CuteMixin, metaclass=MetaCute):
@@ -34,7 +34,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Binding that has a ritual and that Python
-  can call so far, 19 names in all: 'd_func', 'groupType', 'bindingScope',
+  can call so far, 18 names in all: 'groupType', 'bindingScope',
   'bindingType', 'stringValue', 'propertyName', 'isAttached', 'attachedType',
   'attachingType', 'sourceLocation', 'numberValue', 'scriptKind',
   'hasObject', 'objectType', 'hasUndefinedScriptValue',
@@ -44,8 +44,6 @@ class Binding(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const BindingPrivate *QQmlSA::Binding::d_func() const': takes in
-    Python what 'BindingPrivate *QQmlSA::Binding::d_func()' takes.
   - Qt's 'QQmlSA::Binding::Binding(Binding &&a0)': takes a type Python has no
     way to hand over yet.
   - Qt's 'Binding &QQmlSA::Binding::operator=(const Binding &a0)':
@@ -54,8 +52,11 @@ class Binding(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::Binding::~Binding()': the destructor: Python removes its
     C++ QQmlSA::Binding by it, and has no other use for it.
-  - Qt's 'bool QQmlSA::Binding::operatorEqualsImpl(const Binding &a0, const
-    Binding &a1)': an operator Python has no name for.
+
+  What has no ritual
+  ------------------
+
+  3 of the 27 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -87,16 +88,12 @@ class Binding(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    Every function of Qt's QQmlSA::Binding::Bindings that has a ritual and
-    that Python can call so far, 1 name in all: 'd_func'. It can be made from
+    No function of Qt's QQmlSA::Binding::Bindings yet. It can be made from
     Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'const BindingsPrivate *QQmlSA::Binding::Bindings::d_func()
-      const': takes in Python what 'BindingsPrivate
-      *QQmlSA::Binding::Bindings::d_func()' takes.
     - Qt's 'QQmlSA::Binding::Bindings::~Bindings()': the destructor: Python
       removes its C++ QQmlSA::Binding::Bindings by it, and has no other use
       for it.
@@ -120,6 +117,11 @@ class Binding(CuteMixin, metaclass=MetaCute):
       'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which has no
       cute class: '__iter__' goes through the elements where the class has
       'at' and 'size'.
+
+    What has no ritual
+    ------------------
+
+    2 of the 9 functions Qt declares: 2 not a gap.
 
     What to expect
     --------------
@@ -251,26 +253,6 @@ class Binding(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def d_func(self) -> Optional[QQmlSA.BindingsPrivate]:
-      """
-      Calls Qt's 'BindingsPrivate *QQmlSA::Binding::Bindings::d_func()'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qqmlsa-binding-bindings.html#d_func
-
-      Returns
-      -------
-
-      Optional[QQmlSA.BindingsPrivate]
-        The cute object standing for what Qt gave back. None when Qt gave
-        back no object.
-      """
-      #  BindingsPrivate *QQmlSA::Binding::Bindings::d_func()
-      address = self.uglySide.call(
-          'ritual_ZN6QQmlSA7Binding8Bindings6d_funcEv',
-      )
-      return QQmlSA.BindingsPrivate._cuteAt(address)
 
     @staticmethod
     def begin(*__, **_) -> Never:
@@ -757,23 +739,6 @@ class Binding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.BindingPrivate]:
-    """
-    Calls Qt's 'BindingPrivate *QQmlSA::Binding::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-binding.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.BindingPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  BindingPrivate *QQmlSA::Binding::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA7Binding6d_funcEv')
-    return QQmlSA.BindingPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QQmlSA::Binding>': the list of QQmlSA::Binding, which

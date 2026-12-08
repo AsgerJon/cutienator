@@ -27,8 +27,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QContextMenuEvent, QFocusEvent, QHideEvent, QIcon
   from ..QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent, QPaintEvent
   from ..QtGui import QResizeEvent, QShowEvent, QValidator, QWheelEvent
-  from . import QAbstractItemDelegate, QAbstractItemView, QComboBoxPrivate
-  from . import QCompleter, QLineEdit, QStyleOptionComboBox
+  from . import QAbstractItemDelegate, QAbstractItemView, QCompleter
+  from . import QLineEdit, QStyleOptionComboBox
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +36,6 @@ else:
   QAbstractItemDelegate = WAIT['QAbstractItemDelegate']
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QAbstractItemView = WAIT['QAbstractItemView']
-  QComboBoxPrivate = WAIT['QComboBoxPrivate']
   QCompleter = WAIT['QCompleter']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QEvent = WAIT['QEvent']
@@ -1581,36 +1580,6 @@ class QComboBox(QWidget):
         self._addressOf(parent),
     ))
 
-  @overload(QComboBoxPrivate, QWidget)
-  @overload(QComboBoxPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QComboBoxPrivate,
-      parent: Optional[QWidget],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QComboBox::QComboBox(QComboBoxPrivate
-    &a0, QWidget *a1)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcombobox.html#QComboBox
-
-    Parameters
-    ----------
-
-    dd : QComboBoxPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QComboBox::QComboBox(QComboBoxPrivate &a0, QWidget *a1)
-    self._noteCreation(QComboBox, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QComboBoxC1ER16QComboBoxPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2348,21 +2317,3 @@ class QComboBox(QWidget):
           'ritual_own_ZNK9QComboBox15initStyleOptionEP20QStyleOptionComboBo'
           'x')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QComboBoxPrivate]:
-    """
-    Calls Qt's 'QComboBoxPrivate *QComboBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcombobox.html#d_func
-
-    Returns
-    -------
-
-    Optional[QComboBoxPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QComboBoxPrivate *QComboBox::d_func()
-    address = self.uglySide.call('ritual_ZN9QComboBox6d_funcEv')
-    from . import QComboBoxPrivate
-    return QComboBoxPrivate._cuteAt(address)

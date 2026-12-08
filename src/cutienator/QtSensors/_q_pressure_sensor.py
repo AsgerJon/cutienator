@@ -218,7 +218,7 @@ class QPressureSensor(QSensor):
     #  QPressureSensor::QPressureSensor(QObject *parent)
     self._noteCreation(QPressureSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN15QPressureSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -271,20 +271,7 @@ QString *ritual_ZN26QWaylandInputMethodControl2trEPKcS1_i(
   return new QString(QWaylandInputMethodControl::tr(s, c, n));
 }
 
-//  QWaylandInputMethodControlPrivate *QWaylandInputMethodControl::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandInputMethodControlPrivate *ritual_ZN26QWaylandInputMethodControl6d_funcEv(
-    QWaylandInputMethodControl *self) {
-  return self->d_func();
-}
 
-//  const QWaylandInputMethodControlPrivate
-//      *QWaylandInputMethodControl::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandInputMethodControlPrivate *ritual_ZNK26QWaylandInputMethodControl6d_funcEv(
-    const QWaylandInputMethodControl *self) {
-  return self->d_func();
-}
 
 //  bool QWaylandInputMethodControl::enabled() const
 extern "C" Q_DECL_EXPORT
@@ -357,22 +344,7 @@ void ritual_ZN26QWaylandInputMethodControl17updateInputMethodE6QFlagsIN2Qt16Inpu
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
 
-//  void QWaylandInputMethodControl::surfaceEnabled(QWaylandSurface *surface)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN26QWaylandInputMethodControl14surfaceEnabledEP15QWaylandSurface(
-    QWaylandInputMethodControl *self,
-    QWaylandSurface *surface) {
-  self->surfaceEnabled(surface);
-}
 
-//  void QWaylandInputMethodControl::surfaceDisabled(QWaylandSurface
-//      *surface)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN26QWaylandInputMethodControl15surfaceDisabledEP15QWaylandSurface(
-    QWaylandInputMethodControl *self,
-    QWaylandSurface *surface) {
-  self->surfaceDisabled(surface);
-}
 
 #if __has_include(<wayland-server-core.h>)
 //  Added by hand on 2026-12-07. Qt's library keeps

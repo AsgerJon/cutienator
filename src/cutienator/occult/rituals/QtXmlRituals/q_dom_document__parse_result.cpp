@@ -4,6 +4,8 @@
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
 #include <QtXml/qdom.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  bool QDomDocument::ParseResult::operator bool() const
 extern "C" Q_DECL_EXPORT
@@ -11,24 +13,6 @@ bool ritual_ZNK12QDomDocument11ParseResultcvbEv(
     const QDomDocument::ParseResult *self) {
   return self->operator bool();
 }
-
-//  QDomDocument::ParseResult::~ParseResult()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QDomDocument11ParseResultD1Ev(
-    QDomDocument::ParseResult *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(dom)
-#endif  // QT_CONFIG(dom)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(dom)
-#if QT_CONFIG(dom)
-#include <QtCore/qstring.h>
 
 //  QDomDocument::ParseResult::ParseResult()
 extern "C" Q_DECL_EXPORT
@@ -42,6 +26,13 @@ extern "C" Q_DECL_EXPORT
 QDomDocument::ParseResult *ritual_ZN12QDomDocument11ParseResultC1ERKS0_(
     const QDomDocument::ParseResult *other) {
   return new QDomDocument::ParseResult(*other);
+}
+
+//  QDomDocument::ParseResult::~ParseResult()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QDomDocument11ParseResultD1Ev(
+    QDomDocument::ParseResult *self) {
+  delete self;
 }
 
 //  reads the data member QString QDomDocument::ParseResult::errorMessage
@@ -88,18 +79,6 @@ void ritual_set_12QDomDocument11ParseResult11errorColumn(
     qsizetype value) {
   self->errorColumn = value;
 }
-
-#endif  // QT_CONFIG(dom)
-#endif  // QT_CONFIG(dom)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dom)
-#if QT_CONFIG(dom)
 
 //  the QMetaType of QDomDocument::ParseResult, as QMetaType::fromType gives
 //      it

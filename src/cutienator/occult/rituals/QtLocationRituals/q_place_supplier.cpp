@@ -133,13 +133,6 @@ bool ritual_ZNK14QPlaceSupplier7isEmptyEv(const QPlaceSupplier *self) {
   return self->isEmpty();
 }
 
-//  bool QPlaceSupplier::isEqual(const QPlaceSupplier &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QPlaceSupplier7isEqualERKS_(
-    const QPlaceSupplier *self,
-    const QPlaceSupplier *other) {
-  return self->isEqual(*other);
-}
 
 //  Added by hand on 2026-11-30: the rituals of QMap<QString,
 //  QPlaceSupplier>, which the cute class calls; written as the generator

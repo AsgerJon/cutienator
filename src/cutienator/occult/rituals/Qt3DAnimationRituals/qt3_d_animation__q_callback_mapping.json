@@ -36,15 +36,6 @@
     "ritual_ZN13Qt3DAnimation16QCallbackMapping18channelNameChangedE7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN13Qt3DAnimation16QCallbackMappingC1ERNS_23QCallbackMappingPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation16QCallbackMapping6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation16QCallbackMapping6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QCallbackMapping": [
       "bool", "address", "chars", "address"
     ],

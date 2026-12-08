@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -23,24 +21,19 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaType, QVariant
-  from . import QDBusArgumentPrivate, QDBusObjectPath, QDBusSignature
-  from . import QDBusUnixFileDescriptor, QDBusVariant
+  from . import QDBusObjectPath, QDBusSignature, QDBusUnixFileDescriptor
+  from . import QDBusVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QDBusArgumentPrivate = WAIT['QDBusArgumentPrivate']
   QDBusObjectPath = WAIT['QDBusObjectPath']
   QDBusSignature = WAIT['QDBusSignature']
   QDBusUnixFileDescriptor = WAIT['QDBusUnixFileDescriptor']
   QDBusVariant = WAIT['QDBusVariant']
   QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDBusArgument(CuteMixin, metaclass=MetaCute):
@@ -60,9 +53,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   'endStructure', 'beginArray', 'endArray', 'beginMap', 'endMap',
   'beginMapEntry', 'endMapEntry', 'appendVariant', 'currentSignature',
   'currentType', '__rshift__', 'atEnd', 'asVariant'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QDBusArgument
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +113,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QDBusArgument::endMapEntry() const': takes in Python what
     'void QDBusArgument::endMapEntry()' takes.
 
+  What has no ritual
+  ------------------
+
+  1 of the 63 functions Qt declares: 1 not a gap.
+
   What to expect
   --------------
 
@@ -165,12 +161,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusArgument'
 
-  #  What C++ makes a QDBusArgument of, unasked, where a QDBusArgument is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDBusArgument is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDBusArgumentPrivate',)
-
   #  Qt's '~QDBusArgument()'. Naming it makes this a value class: Python owns
   #  every C++ QDBusArgument behind a cute one, and removes it by this
   #  ritual.
@@ -181,28 +171,12 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusArgument, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QDBusArgumentPrivate]:
-    """
-    Reads Qt's data member 'QDBusArgumentPrivate * QDBusArgument::d'.
-    """
-    #  reads the data member QDBusArgumentPrivate * QDBusArgument::d
-    address = self.uglySide.call('ritual_get_13QDBusArgument1d')
-    from . import QDBusArgumentPrivate
-    return QDBusArgumentPrivate._cuteAt(address)
 
   def currentSignature(self) -> str:
     """
@@ -270,20 +244,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QDBusArgumentPrivate) -> None:
-    """
-    Writes Qt's data member 'QDBusArgumentPrivate * QDBusArgument::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QDBusArgumentPrivate
-    if not isinstance(value, (QDBusArgumentPrivate, NoneType)):
-      raise TypeException('d', value, QDBusArgumentPrivate, NoneType)
-    #  writes the data member QDBusArgumentPrivate * QDBusArgument::d
-    self.uglySide.call(
-        'ritual_set_13QDBusArgument1d', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -772,29 +732,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     #  QDBusArgument::QDBusArgument(const QDBusArgument &other)
     self._noteCreation(QDBusArgument, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN13QDBusArgumentC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QDBusArgumentPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QDBusArgumentPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusArgument::QDBusArgument(QDBusArgumentPrivate *d)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#QDBusArgument
-
-    Parameters
-    ----------
-
-    d : Optional[QDBusArgumentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusArgument::QDBusArgument(QDBusArgumentPrivate *d)
-    self._noteCreation(QDBusArgument, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN13QDBusArgumentC1EP20QDBusArgumentPrivate',
-        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

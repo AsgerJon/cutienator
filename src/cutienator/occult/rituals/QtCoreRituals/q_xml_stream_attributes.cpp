@@ -7,6 +7,7 @@
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlStreamAttributes::QXmlStreamAttributes()
 extern "C" Q_DECL_EXPORT
@@ -78,22 +79,6 @@ bool ritual_ZNK20QXmlStreamAttributes12hasAttributeE14QAnyStringViewS0_(
       QAnyStringView(*name));
 }
 
-//  QXmlStreamAttributes::~QXmlStreamAttributes()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QXmlStreamAttributesD1Ev(QXmlStreamAttributes *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-
 //  QXmlStreamAttributes::QXmlStreamAttributes(const QXmlStreamAttributes
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -102,17 +87,11 @@ QXmlStreamAttributes *ritual_ZN20QXmlStreamAttributesC1ERKS_(
   return new QXmlStreamAttributes(*other);
 }
 
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
+//  QXmlStreamAttributes::~QXmlStreamAttributes()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QXmlStreamAttributesD1Ev(QXmlStreamAttributes *self) {
+  delete self;
+}
 
 //  the QMetaType of QXmlStreamAttributes, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

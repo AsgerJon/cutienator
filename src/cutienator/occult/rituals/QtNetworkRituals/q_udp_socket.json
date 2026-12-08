@@ -53,8 +53,6 @@
     "ritual_ZN10QUdpSocket13writeDatagramERK10QByteArrayRK12QHostAddresst": [
       "long long", "address", "address", "address", "unsigned short"
     ],
-    "ritual_ZN10QUdpSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QUdpSocket6d_funcEv": ["address", "address"],
     "ritual_take_QUdpSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QUdpSocket": ["address"]
   }

@@ -17,19 +17,12 @@ from ..occult import Rituals
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomAttr, QDomElementPrivate, QDomNamedNodeMap, QDomNodeList
+  from . import QDomAttr, QDomNamedNodeMap, QDomNodeList
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDomAttr = WAIT['QDomAttr']
-  QDomElementPrivate = WAIT['QDomElementPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomElement(QDomNode):
@@ -54,7 +47,7 @@ class QDomElement(QDomNode):
   'setAttributeNS', 'removeAttributeNS', 'attributeNodeNS',
   'setAttributeNodeNS', 'elementsByTagNameNS', 'hasAttributeNS', 'tagName',
   'setTagName', 'attributes', 'nodeType', 'text'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +81,11 @@ class QDomElement(QDomNode):
   - Qt's 'QDomElement::~QDomElement()': the destructor: Python removes its
     C++ QDomElement by it, and has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  1 of the 36 functions Qt declares: 1 not a gap.
+
   What to expect
   --------------
 
@@ -113,12 +111,6 @@ class QDomElement(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomElement'
-
-  #  What C++ makes a QDomElement of, unasked, where a QDomElement is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QDomElement is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QDomElementPrivate',)
 
   #  Qt's '~QDomElement()'. Naming it makes this a value class: Python owns
   #  every C++ QDomElement behind a cute one, and removes it by this ritual.
@@ -658,29 +650,6 @@ class QDomElement(QDomNode):
     #  QDomElement::QDomElement(const QDomElement &element)
     self._noteCreation(QDomElement, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN11QDomElementC1ERKS_', self._valueOf(element),
-    ))
-
-  @overload(QDomElementPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomElementPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomElement::QDomElement(QDomElementPrivate *a0)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomelement.html#QDomElement
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomElementPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomElement::QDomElement(QDomElementPrivate *a0)
-    self._noteCreation(QDomElement, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN11QDomElementC1EP18QDomElementPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,7 @@
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAbstractFileIconProvider that Python can take functions over in. Every QAbstractFileIconProvider
 //  Python makes is one. Each function below asks the Python
@@ -46,10 +47,10 @@ public:
   //  QIcon QAbstractFileIconProvider::icon(IconType a0) const
   QIcon icon(QAbstractFileIconProvider::IconType a0) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractFileIconProviderCall0 call = reinterpret_cast<CuteQAbstractFileIconProviderCall0>(taken[0]);
-      const QIcon * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractFileIconProviderCall0 cuteCall = reinterpret_cast<CuteQAbstractFileIconProviderCall0>(taken[0]);
+      const QIcon * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractFileIconProvider::icon(a0);
   }
@@ -57,10 +58,10 @@ public:
   //  QIcon QAbstractFileIconProvider::icon(const QFileInfo &a0) const
   QIcon icon(const QFileInfo &a0) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractFileIconProviderCall1 call = reinterpret_cast<CuteQAbstractFileIconProviderCall1>(taken[1]);
-      const QIcon * given = call(this, &a0, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractFileIconProviderCall1 cuteCall = reinterpret_cast<CuteQAbstractFileIconProviderCall1>(taken[1]);
+      const QIcon * cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractFileIconProvider::icon(a0);
   }
@@ -68,13 +69,13 @@ public:
   //  QString QAbstractFileIconProvider::type(const QFileInfo &a0) const
   QString type(const QFileInfo &a0) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractFileIconProviderCall2 call = reinterpret_cast<CuteQAbstractFileIconProviderCall2>(taken[2]);
-      QString * given = call(this, &a0, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQAbstractFileIconProviderCall2 cuteCall = reinterpret_cast<CuteQAbstractFileIconProviderCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAbstractFileIconProvider::type(a0);
@@ -83,10 +84,10 @@ public:
   //  void QAbstractFileIconProvider::setOptions(Options a0)
   void setOptions(QAbstractFileIconProvider::Options a0) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractFileIconProviderCall3 call = reinterpret_cast<CuteQAbstractFileIconProviderCall3>(taken[3]);
-      call(this, static_cast<int>(a0.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractFileIconProviderCall3 cuteCall = reinterpret_cast<CuteQAbstractFileIconProviderCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(a0.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFileIconProvider::setOptions(a0);
   }
@@ -94,10 +95,10 @@ public:
   //  Options QAbstractFileIconProvider::options() const
   QAbstractFileIconProvider::Options options() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractFileIconProviderCall4 call = reinterpret_cast<CuteQAbstractFileIconProviderCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QAbstractFileIconProvider::Option>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQAbstractFileIconProviderCall4 cuteCall = reinterpret_cast<CuteQAbstractFileIconProviderCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QAbstractFileIconProvider::Option>::fromInt(cuteGiven);
     }
     return QAbstractFileIconProvider::options();
   }
@@ -155,29 +156,6 @@ int ritual_ZNK25QAbstractFileIconProvider7optionsEv(
   return static_cast<int>(self->options().toInt());
 }
 
-//  QAbstractFileIconProvider::QAbstractFileIconProvider(QAbstractFileIconPro
-//      viderPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QAbstractFileIconProvider *ritual_ZN25QAbstractFileIconProviderC1ER32QAbstractFileIconProviderPrivate(
-    QAbstractFileIconProviderPrivate *dd) {
-  return new CuteQAbstractFileIconProvider(*dd);
-}
-
-//  QAbstractFileIconProviderPrivate *QAbstractFileIconProvider::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractFileIconProviderPrivate *ritual_ZN25QAbstractFileIconProvider6d_funcEv(
-    QAbstractFileIconProvider *self) {
-  return self->d_func();
-}
-
-//  const QAbstractFileIconProviderPrivate
-//      *QAbstractFileIconProvider::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractFileIconProviderPrivate *ritual_ZNK25QAbstractFileIconProvider6d_funcEv(
-    const QAbstractFileIconProvider *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractFileIconProvider, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -186,6 +164,20 @@ bool ritual_take_QAbstractFileIconProvider(
     const char *key,
     void *call) {
   return static_cast<CuteQAbstractFileIconProvider *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAbstractFileIconProvider, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractFileIconProvider() {
+  return new QMetaType(QMetaType::fromType<QAbstractFileIconProvider>());
+}
+
+//  the meta-object moc wrote for QAbstractFileIconProvider, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAbstractFileIconProvider() {
+  return &QAbstractFileIconProvider::staticMetaObject;
 }
 
 //  QIcon QAbstractFileIconProvider::icon(IconType a0) const
@@ -227,24 +219,4 @@ int ritual_own_ZNK25QAbstractFileIconProvider7optionsEv(
     const QAbstractFileIconProvider *self) {
   return static_cast<int>(
       self->QAbstractFileIconProvider::options().toInt());
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QAbstractFileIconProvider, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAbstractFileIconProvider() {
-  return new QMetaType(QMetaType::fromType<QAbstractFileIconProvider>());
-}
-
-//  the meta-object moc wrote for QAbstractFileIconProvider, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QAbstractFileIconProvider() {
-  return &QAbstractFileIconProvider::staticMetaObject;
 }

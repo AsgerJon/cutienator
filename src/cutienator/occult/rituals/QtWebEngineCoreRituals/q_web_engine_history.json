@@ -43,13 +43,6 @@
     "ritual_ZNK17QWebEngineHistory17forwardItemsModelEv": [
       "address", "address"
     ],
-    "ritual_ZN17QWebEngineHistoryC1EP24QWebEngineHistoryPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN17QWebEngineHistoryD1Ev": ["nothing", "address"],
-    "ritual_ZN17QWebEngineHistory6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QWebEngineHistory6d_funcEv": ["address", "address"],
-    "ritual_ZN17QWebEngineHistory5resetEv": ["nothing", "address"],
     "ritual_ZrsR11QDataStreamR17QWebEngineHistory": [
       "address", "address", "address"
     ],

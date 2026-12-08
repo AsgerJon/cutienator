@@ -95,10 +95,10 @@ public:
   //  void QSensorReading::copyValuesFrom(QSensorReading *other)
   void copyValuesFrom(QSensorReading *other) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSensorReadingCall0 call = reinterpret_cast<CuteQSensorReadingCall0>(taken[0]);
-      call(this, other, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall0 cuteCall = reinterpret_cast<CuteQSensorReadingCall0>(taken[0]);
+      cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSensorReading::copyValuesFrom(other);
   }
@@ -107,10 +107,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSensorReadingCall1 call = reinterpret_cast<CuteQSensorReadingCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall1 cuteCall = reinterpret_cast<CuteQSensorReadingCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -120,10 +120,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSensorReadingCall2 call = reinterpret_cast<CuteQSensorReadingCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall2 cuteCall = reinterpret_cast<CuteQSensorReadingCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -133,10 +133,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSensorReadingCall3 call = reinterpret_cast<CuteQSensorReadingCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall3 cuteCall = reinterpret_cast<CuteQSensorReadingCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -146,10 +146,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSensorReadingCall4 call = reinterpret_cast<CuteQSensorReadingCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall4 cuteCall = reinterpret_cast<CuteQSensorReadingCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -159,10 +159,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSensorReadingCall5 call = reinterpret_cast<CuteQSensorReadingCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall5 cuteCall = reinterpret_cast<CuteQSensorReadingCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -172,10 +172,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSensorReadingCall6 call = reinterpret_cast<CuteQSensorReadingCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall6 cuteCall = reinterpret_cast<CuteQSensorReadingCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -185,10 +185,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSensorReadingCall7 call = reinterpret_cast<CuteQSensorReadingCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorReadingCall7 cuteCall = reinterpret_cast<CuteQSensorReadingCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -309,21 +309,6 @@ QVariant *ritual_ZNK14QSensorReading5valueEi(
     const QSensorReading *self,
     int index) {
   return new QVariant(self->value(index));
-}
-
-//  QSensorReading::QSensorReading(QObject *parent, QSensorReadingPrivate *d)
-extern "C" Q_DECL_EXPORT
-QSensorReading *ritual_ZN14QSensorReadingC1EP7QObjectP21QSensorReadingPrivate(
-    QObject *parent,
-    QSensorReadingPrivate *d) {
-  return new CuteQSensorReading(parent, d);
-}
-
-//  QScopedPointer<QSensorReadingPrivate> *QSensorReading::d_ptr()
-extern "C" Q_DECL_EXPORT
-QScopedPointer<QSensorReadingPrivate> *ritual_ZN14QSensorReading5d_ptrEv(
-    QSensorReading *self) {
-  return self->d_ptr();
 }
 
 //  void QSensorReading::copyValuesFrom(QSensorReading *other)

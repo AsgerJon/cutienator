@@ -4,6 +4,7 @@
 #include <QtQmlCompiler/qqmlsasourcelocation.h>
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QQmlSA::SourceLocation::SourceLocation(quint32 offset, quint32 length,
 //      quint32 line, quint32 column)
@@ -142,30 +143,6 @@ QQmlSA::SourceLocation *ritual_ZN6QQmlSA14SourceLocation14documentOriginEv() {
   return new QQmlSA::SourceLocation(
       QQmlSA::SourceLocation::documentOrigin());
 }
-
-//  qsizetype QQmlSA::SourceLocation::qHashImpl(const SourceLocation
-//      &location, qsizetype seed)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN6QQmlSA14SourceLocation9qHashImplERKS0_x(
-    const QQmlSA::SourceLocation *location,
-    qsizetype seed) {
-  return QQmlSA::SourceLocation::qHashImpl(*location, seed);
-}
-
-//  bool QQmlSA::SourceLocation::operatorEqualsImpl(const SourceLocation &a0,
-//      const SourceLocation &a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA14SourceLocation18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::SourceLocation *a0,
-    const QQmlSA::SourceLocation *a1) {
-  return QQmlSA::SourceLocation::operatorEqualsImpl(*a0, *a1);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlSA::SourceLocation, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

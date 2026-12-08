@@ -348,18 +348,7 @@ void ritual_ZN10QValidator7changedEv(QValidator *self) {
   self->changed();
 }
 
-//  QValidatorPrivate *QValidator::d_func()
-extern "C" Q_DECL_EXPORT
-QValidatorPrivate *ritual_ZN10QValidator6d_funcEv(QValidator *self) {
-  return self->d_func();
-}
 
-//  const QValidatorPrivate *QValidator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QValidatorPrivate *ritual_ZNK10QValidator6d_funcEv(
-    const QValidator *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQValidator, for the function named by
 //      the key

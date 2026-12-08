@@ -97,27 +97,8 @@ void ritual_ZN21QWebEngineHistoryItem4swapERS_(
   self->swap(*other);
 }
 
-//  QWebEngineHistoryItem::QWebEngineHistoryItem(QWebEngineHistoryItemPrivate
-//      *priv)
-extern "C" Q_DECL_EXPORT
-QWebEngineHistoryItem *ritual_ZN21QWebEngineHistoryItemC1EP28QWebEngineHistoryItemPrivate(
-    QWebEngineHistoryItemPrivate *priv) {
-  return new QWebEngineHistoryItem(priv);
-}
 
-//  QWebEngineHistoryItemPrivate *QWebEngineHistoryItem::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineHistoryItemPrivate *ritual_ZN21QWebEngineHistoryItem6d_funcEv(
-    QWebEngineHistoryItem *self) {
-  return self->d_func();
-}
 
-//  const QWebEngineHistoryItemPrivate *QWebEngineHistoryItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEngineHistoryItemPrivate *ritual_ZNK21QWebEngineHistoryItem6d_funcEv(
-    const QWebEngineHistoryItem *self) {
-  return self->d_func();
-}
 
 //  QList<QWebEngineHistoryItem>::QList()
 extern "C" Q_DECL_EXPORT

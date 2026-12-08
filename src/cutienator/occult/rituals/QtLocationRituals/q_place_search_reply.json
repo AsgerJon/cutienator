@@ -38,8 +38,6 @@
     "ritual_ZN17QPlaceSearchReply18setNextPageRequestERK19QPlaceSearchRequest": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QPlaceSearchReply6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QPlaceSearchReply6d_funcEv": ["address", "address"],
     "ritual_take_QPlaceSearchReply": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPlaceSearchReply": ["address"],
     "ritual_own_ZNK17QPlaceSearchReply4typeEv": ["int", "address"]

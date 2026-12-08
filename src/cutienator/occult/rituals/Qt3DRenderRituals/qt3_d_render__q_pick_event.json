@@ -45,11 +45,6 @@
     "ritual_ZN10Qt3DRender10QPickEvent15acceptedChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DRender10QPickEventC1ER14QObjectPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender10QPickEvent6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QPickEvent6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QPickEvent": [
       "bool", "address", "chars", "address"
     ],

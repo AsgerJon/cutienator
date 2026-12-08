@@ -13,24 +13,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QDateTime, QUrl
-  from . import QWebEngineHistoryItemPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWebEngineHistoryItemPrivate = WAIT['QWebEngineHistoryItemPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
@@ -46,9 +34,9 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHistoryItem that has a ritual and that
-  Python can call so far, 8 names in all: 'originalUrl', 'url', 'title',
-  'lastVisited', 'iconUrl', 'isValid', 'swap', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'originalUrl', 'url', 'title',
+  'lastVisited', 'iconUrl', 'isValid', 'swap'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +52,11 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineHistoryItem::~QWebEngineHistoryItem()': the destructor:
     Python removes its C++ QWebEngineHistoryItem by it, and has no other use
     for it.
-  - Qt's 'const QWebEngineHistoryItemPrivate *QWebEngineHistoryItem::d_func()
-    const': takes in Python what 'QWebEngineHistoryItemPrivate
-    *QWebEngineHistoryItem::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 15 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -93,12 +83,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistoryItem'
-
-  #  What C++ makes a QWebEngineHistoryItem of, unasked, where a
-  #  QWebEngineHistoryItem is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QWebEngineHistoryItem is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWebEngineHistoryItemPrivate',)
 
   #  Qt's '~QWebEngineHistoryItem()'. Naming it makes this a value class:
   #  Python owns every C++ QWebEngineHistoryItem behind a cute one, and
@@ -269,32 +253,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  @overload(QWebEngineHistoryItemPrivate)
-  @overload(NoneType)
-  def __init__(self, priv: Optional[QWebEngineHistoryItemPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineHistoryItem::QWebEngineHistoryItem(
-    QWebEngineHistoryItemPrivate *priv)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginehistoryitem.html#QWebEngineHistoryItem
-
-    Parameters
-    ----------
-
-    priv : Optional[QWebEngineHistoryItemPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineHistoryItem::QWebEngineHistoryItem(
-    #      QWebEngineHistoryItemPrivate *priv)
-    self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN21QWebEngineHistoryItemC1EP28QWebEngineHistoryItemPrivate',
-        self._addressOf(priv),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,25 +292,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN21QWebEngineHistoryItem4swapERS_', self._addressOf(other),
     )
-
-  def d_func(self) -> Optional[QWebEngineHistoryItemPrivate]:
-    """
-    Calls Qt's 'QWebEngineHistoryItemPrivate
-    *QWebEngineHistoryItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginehistoryitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineHistoryItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineHistoryItemPrivate *QWebEngineHistoryItem::d_func()
-    address = self.uglySide.call('ritual_ZN21QWebEngineHistoryItem6d_funcEv')
-    from . import QWebEngineHistoryItemPrivate
-    return QWebEngineHistoryItemPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QWebEngineHistoryItem>': the list of QWebEngineHistoryItem,

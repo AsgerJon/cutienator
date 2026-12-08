@@ -21,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QImage, QQuaternion, QVector3D
-  from . import QCustom3DItemPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCustom3DItemPrivate = WAIT['QtDataVisualization:QCustom3DItemPrivate']
   QImage = WAIT['QImage']
   QQuaternion = WAIT['QQuaternion']
   QVector3D = WAIT['QVector3D']
@@ -57,7 +55,7 @@ class QCustom3DItem(QObject):
   'textureFileChanged', 'positionChanged', 'positionAbsoluteChanged',
   'scalingChanged', 'rotationChanged', 'visibleChanged',
   'shadowCastingChanged', 'scalingAbsoluteChanged'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +70,7 @@ class QCustom3DItem(QObject):
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 41 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -153,12 +151,6 @@ class QCustom3DItem(QObject):
       'positionAbsoluteChanged', 'scalingChanged', 'rotationChanged',
       'visibleChanged', 'shadowCastingChanged', 'scalingAbsoluteChanged',
   )
-
-  #  What C++ makes a QCustom3DItem of, unasked, where a QCustom3DItem is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QCustom3DItem is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QCustom3DItemPrivate',)
 
   #  A C++ QCustom3DItem Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -537,41 +529,6 @@ class QCustom3DItem(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QCustom3DItemPrivate)
-  @overload(QCustom3DItemPrivate, QObject)
-  @overload(QCustom3DItemPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QCustom3DItemPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate *d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3ditem.html#QCustom3DItem
-
-    Parameters
-    ----------
-
-    d : Optional[QCustom3DItemPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate *d, QObject *parent)
-    self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN13QCustom3DItemC1EP20QCustom3DItemPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -592,7 +549,7 @@ class QCustom3DItem(QObject):
     #  QCustom3DItem::QCustom3DItem(QObject *parent)
     self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13QCustom3DItemC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, QVector3D, QVector3D, QQuaternion, QImage)
@@ -650,7 +607,7 @@ class QCustom3DItem(QObject):
         'nRK6QImageP7QObject',
         meshFile, self._valueOf(position), self._valueOf(scaling),
         self._valueOf(rotation), self._valueOf(texture),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

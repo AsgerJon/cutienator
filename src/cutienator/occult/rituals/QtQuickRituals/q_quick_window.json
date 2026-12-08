@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QQuickWindow2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QQuickWindow6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QQuickWindow6d_funcEv": ["address", "address"],
     "ritual_ZN12QQuickWindowC1EP7QWindow": ["address", "address"],
     "ritual_ZN12QQuickWindowC1EP19QQuickRenderControl": [
       "address", "address"
@@ -41,9 +39,6 @@
       "address", "address", "address"
     ],
     "ritual_ZNK12QQuickWindow22createTextureFromImageERK6QImage6QFlagsINS_19CreateTextureOptionEE": [
-      "address", "address", "address", "int"
-    ],
-    "ritual_ZNK12QQuickWindow27createTextureFromRhiTextureEP11QRhiTexture6QFlagsINS_19CreateTextureOptionEE": [
       "address", "address", "address", "int"
     ],
     "ritual_ZN12QQuickWindow8setColorERK6QColor": [
@@ -102,8 +97,6 @@
     "ritual_ZN12QQuickWindow17setTextRenderTypeENS_14TextRenderTypeE": [
       "nothing", "int"
     ],
-    "ritual_ZNK12QQuickWindow3rhiEv": ["address", "address"],
-    "ritual_ZNK12QQuickWindow9swapChainEv": ["address", "address"],
     "ritual_ZN12QQuickWindow12frameSwappedEv": ["nothing", "address"],
     "ritual_ZN12QQuickWindow21sceneGraphInitializedEv": [
       "nothing", "address"
@@ -118,9 +111,6 @@
     "ritual_ZN12QQuickWindow14afterAnimatingEv": ["nothing", "address"],
     "ritual_ZN12QQuickWindow21sceneGraphAboutToStopEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN12QQuickWindow7closingEP16QQuickCloseEvent": [
-      "nothing", "address", "address"
     ],
     "ritual_ZN12QQuickWindow12colorChangedERK6QColor": [
       "nothing", "address", "address"
@@ -146,12 +136,6 @@
     ],
     "ritual_ZN12QQuickWindow6updateEv": ["nothing", "address"],
     "ritual_ZN12QQuickWindow16releaseResourcesEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP7QWindow": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP19QQuickRenderControl": [
-      "address", "address", "address"
-    ],
     "ritual_ZN12QQuickWindow11exposeEventEP12QExposeEvent": [
       "nothing", "address", "address"
     ],
@@ -197,19 +181,6 @@
     ],
     "ritual_ZN12QQuickWindow11tabletEventEP12QTabletEvent": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN12QQuickWindow11maybeUpdateEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWindow17cleanupSceneGraphEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWindow18physicalDpiChangedEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWindow19handleScreenChangedEP7QScreen": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QQuickWindow16runJobsAfterSwapEv": ["nothing", "address"],
-    "ritual_ZN12QQuickWindow29handleApplicationStateChangedEN2Qt16ApplicationStateE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN12QQuickWindow25handleFontDatabaseChangedEv": [
-      "nothing", "address"
     ],
     "ritual_Zls8QQmlInfoPK12QQuickWindow": ["address", "address", "address"],
     "ritual_take_QQuickWindow": ["bool", "address", "chars", "address"],

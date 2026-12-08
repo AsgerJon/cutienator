@@ -38,11 +38,6 @@
     "ritual_ZN10Qt3DRender11QSortPolicy16sortTypesChangedERK5QListIiE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender11QSortPolicy6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender11QSortPolicy6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QSortPolicy": [
       "bool", "address", "chars", "address"
     ],

@@ -22,8 +22,6 @@
     "ritual_ZN12QLightSensor18fieldOfViewChangedEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN12QLightSensor6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QLightSensor6d_funcEv": ["address", "address"],
     "ritual_take_QLightSensor": ["bool", "address", "chars", "address"],
     "ritual_method_list_QLightSensor": ["address"]
   }

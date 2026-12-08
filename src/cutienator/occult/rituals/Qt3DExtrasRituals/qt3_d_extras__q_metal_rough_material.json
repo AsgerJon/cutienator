@@ -75,15 +75,6 @@
     "ritual_ZN10Qt3DExtras19QMetalRoughMaterial19textureScaleChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras19QMetalRoughMaterialC1ERNS_26QMetalRoughMaterialPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras19QMetalRoughMaterial6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras19QMetalRoughMaterial6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QMetalRoughMaterial": [
       "bool", "address", "chars", "address"
     ],

@@ -7,14 +7,14 @@
     "ritual_ZN18QRangeModelDetailseqERKNS_17ConnectionStorage10ConnectionES3_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionC1Ev": [
       "address"
     ],
     "ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_18QRangeModelDetails17ConnectionStorage10Connection6sender": [
       "address", "address"
@@ -27,6 +27,9 @@
     ],
     "ritual_set_18QRangeModelDetails17ConnectionStorage10Connection4role": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QRangeModelDetails_ConnectionStorage_Connection": [
+      "address"
     ],
     "ritual_qset_make_QRangeModelDetails__ConnectionStorage__Connection": [
       "address"
@@ -42,9 +45,6 @@
     ],
     "ritual_qset_drop_QRangeModelDetails__ConnectionStorage__Connection": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QRangeModelDetails_ConnectionStorage_Connection": [
-      "address"
     ],
     "ritual_qset_meta_type_QRangeModelDetails__ConnectionStorage__Connection": [
       "address"

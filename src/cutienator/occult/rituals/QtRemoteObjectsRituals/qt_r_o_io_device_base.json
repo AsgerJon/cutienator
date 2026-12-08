@@ -45,13 +45,8 @@
     "ritual_ZNK16QtROIoDeviceBase13remoteObjectsEv": ["address", "address"],
     "ritual_ZN16QtROIoDeviceBase9readyReadEv": ["nothing", "address"],
     "ritual_ZN16QtROIoDeviceBase12disconnectedEv": ["nothing", "address"],
-    "ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK16QtROIoDeviceBase10deviceTypeEv": ["text", "address"],
     "ritual_ZN16QtROIoDeviceBase7doCloseEv": ["nothing", "address"],
-    "ritual_ZN16QtROIoDeviceBase6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QtROIoDeviceBase6d_funcEv": ["address", "address"],
     "ritual_take_QtROIoDeviceBase": ["bool", "address", "chars", "address"],
     "ritual_method_list_QtROIoDeviceBase": ["address"],
     "ritual_own_ZN16QtROIoDeviceBase5writeERK10QByteArray": [

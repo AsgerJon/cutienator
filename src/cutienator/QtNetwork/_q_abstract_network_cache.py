@@ -19,12 +19,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QIODevice, QMetaObject, QUrl
-  from . import QAbstractNetworkCachePrivate, QNetworkCacheMetaData
+  from . import QNetworkCacheMetaData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractNetworkCachePrivate = WAIT['QAbstractNetworkCachePrivate']
   QIODevice = WAIT['QIODevice']
   QNetworkCacheMetaData = WAIT['QNetworkCacheMetaData']
   QUrl = WAIT['QUrl']
@@ -46,9 +45,9 @@ class QAbstractNetworkCache(QObject):
   -----------
 
   Every function of Qt's QAbstractNetworkCache that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'metaData',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'metaData',
   'updateMetaData', 'data', 'remove', 'cacheSize', 'prepare', 'insert',
-  'clear', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'clear'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +58,11 @@ class QAbstractNetworkCache(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractNetworkCache::~QAbstractNetworkCache()': the destructor:
     Python never removes a C++ QAbstractNetworkCache.
-  - Qt's 'const QAbstractNetworkCachePrivate *QAbstractNetworkCache::d_func()
-    const': takes in Python what 'QAbstractNetworkCachePrivate
-    *QAbstractNetworkCache::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 21 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -288,43 +284,7 @@ class QAbstractNetworkCache(QObject):
     #  QAbstractNetworkCache::QAbstractNetworkCache(QObject *parent)
     self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QAbstractNetworkCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractNetworkCachePrivate, QObject)
-  @overload(QAbstractNetworkCachePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractNetworkCachePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractNetworkCache::QAbstractNetworkCache(
-    QAbstractNetworkCachePrivate &dd, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractnetworkcache.html#QAbstractNetworkCache
-
-    Parameters
-    ----------
-
-    dd : QAbstractNetworkCachePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAbstractNetworkCache::QAbstractNetworkCache(
-    #      QAbstractNetworkCachePrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN21QAbstractNetworkCacheC1ER28QAbstractNetworkCachePrivate'
-        'P7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,22 +452,3 @@ class QAbstractNetworkCache(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#clear
     """
-
-  def d_func(self) -> Optional[QAbstractNetworkCachePrivate]:
-    """
-    Calls Qt's 'QAbstractNetworkCachePrivate
-    *QAbstractNetworkCache::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractnetworkcache.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractNetworkCachePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractNetworkCachePrivate *QAbstractNetworkCache::d_func()
-    address = self.uglySide.call('ritual_ZN21QAbstractNetworkCache6d_funcEv')
-    from . import QAbstractNetworkCachePrivate
-    return QAbstractNetworkCachePrivate._cuteAt(address)

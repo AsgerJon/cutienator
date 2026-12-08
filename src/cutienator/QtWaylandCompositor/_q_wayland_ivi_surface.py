@@ -170,7 +170,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface14appendFunctionEP16QQmlListPropertyI'
         '7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -377,6 +377,16 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   __qt_signals__ = ('surfaceChanged', 'iviIdChanged')
 
   #  The functions Qt calls itself that QWaylandIviSurface is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'initialize': (
+          'void QWaylandIviSurface::initialize()',
+      ),
+  }
+
+  #  The functions Qt calls itself that QWaylandIviSurface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -391,11 +401,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
                 'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
            )),
       ),
-      'initialize': (
-          ('_ZN18QWaylandIviSurface10initializeEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
   }
 
   #  Fallback Variables
@@ -403,33 +408,12 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandIviSurface, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *> QWaylandIviSurface::m_children'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QWaylandIviSurface. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QList<QObject *> QWaylandIviSurface::m_children
-    address = self.uglySide.call(
-        'ritual_get_18QWaylandIviSurface10m_children',
-    )
-    from ..QtCore import QObject
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -481,23 +465,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *>
-    QWaylandIviSurface::m_children'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from ..QtCore import QObject
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *> QWaylandIviSurface::m_children
-    self.uglySide.call(
-        'ritual_set_18QWaylandIviSurface10m_children', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,22 +562,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandIviSurfacePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
-    return self.uglySide.call('ritual_ZN18QWaylandIviSurface6d_funcEv')
-
   @overload(QWaylandIviApplication, QWaylandSurface, int, QWaylandResource)
   @overload(QWaylandIviApplication, NoneType, int, QWaylandResource)
   @overload(NoneType, QWaylandSurface, int, QWaylandResource)
@@ -656,19 +607,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         self._addressOf(iviApplication), self._addressOf(surface), iviId,
         self._valueOf(resource),
     )
-
-  @overload()
-  def initialize(self) -> None:
-    """
-    Calls Qt's 'void QWaylandIviSurface::initialize()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#initialize
-    """
-    #  void QWaylandIviSurface::initialize()
-    ritual = 'ritual_ZN18QWaylandIviSurface10initializeEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN18QWaylandIviSurface10initializeEv'
-    self.uglySide.call(ritual)
 
   @overload(QSize)
   def sendConfigure(self, size: QSize) -> None:

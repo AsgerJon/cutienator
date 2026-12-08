@@ -1189,30 +1189,6 @@ void ritual_ZN15QAbstractSocket11setPeerNameERK7QString(
   self->setPeerName(*name);
 }
 
-//  QAbstractSocket::QAbstractSocket(SocketType socketType,
-//      QAbstractSocketPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractSocket *ritual_ZN15QAbstractSocketC1ENS_10SocketTypeER22QAbstractSocketPrivateP7QObject(
-    QAbstractSocket::SocketType socketType,
-    QAbstractSocketPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractSocket(socketType, *dd, parent);
-}
-
-//  QAbstractSocketPrivate *QAbstractSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractSocketPrivate *ritual_ZN15QAbstractSocket6d_funcEv(
-    QAbstractSocket *self) {
-  return self->d_func();
-}
-
-//  const QAbstractSocketPrivate *QAbstractSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractSocketPrivate *ritual_ZNK15QAbstractSocket6d_funcEv(
-    const QAbstractSocket *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractSocket, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1410,10 +1386,6 @@ qint64 ritual_own_ZN15QAbstractSocket8skipDataEx(
   return static_cast<OwnQAbstractSocket *>(self)->OwnQAbstractSocket::skipData(
       maxSize);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  qint64 QAbstractSocket::writeData(const char *data, qint64 len)
 extern "C" Q_DECL_EXPORT

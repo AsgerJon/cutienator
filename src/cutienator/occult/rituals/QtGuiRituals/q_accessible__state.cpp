@@ -4,6 +4,7 @@
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
+#include <QtCore/qmetatype.h>
 
 //  QAccessible::State::State()
 extern "C" Q_DECL_EXPORT
@@ -20,27 +21,17 @@ bool ritual_ZeqRKN11QAccessible5StateES2_(
   return operator==(*first, *second);
 }
 
-//  QAccessible::State::~State()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAccessible5StateD1Ev(QAccessible::State *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-
 //  QAccessible::State::State(const QAccessible::State &other)
 extern "C" Q_DECL_EXPORT
 QAccessible::State *ritual_ZN11QAccessible5StateC1ERKS0_(
     const QAccessible::State *other) {
   return new QAccessible::State(*other);
+}
+
+//  QAccessible::State::~State()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QAccessible5StateD1Ev(QAccessible::State *self) {
+  delete self;
 }
 
 //  reads the data member quint64 QAccessible::State::disabled
@@ -587,18 +578,6 @@ void ritual_set_11QAccessible5State11qt_reserved(
     quint64 value) {
   self->qt_reserved = value;
 }
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessible::State, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

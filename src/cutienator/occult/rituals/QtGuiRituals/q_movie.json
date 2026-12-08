@@ -10,8 +10,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN6QMovie2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN6QMovie6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QMovie6d_funcEv": ["address", "address"],
     "ritual_ZN6QMovieC1EP7QObject": ["address", "address"],
     "ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject": [
       "address", "address", "address", "address"

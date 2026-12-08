@@ -459,28 +459,8 @@ void ritual_ZN17QLowEnergyService13errorOccurredENS_12ServiceErrorE(
   self->errorOccurred(error);
 }
 
-//  QLowEnergyServicePrivate *QLowEnergyService::d_func()
-extern "C" Q_DECL_EXPORT
-QLowEnergyServicePrivate *ritual_ZN17QLowEnergyService6d_funcEv(
-    QLowEnergyService *self) {
-  return self->d_func();
-}
 
-//  const QLowEnergyServicePrivate *QLowEnergyService::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLowEnergyServicePrivate *ritual_ZNK17QLowEnergyService6d_funcEv(
-    const QLowEnergyService *self) {
-  return self->d_func();
-}
 
-//  QLowEnergyService::QLowEnergyService(QSharedPointer<QLowEnergyServicePriv
-//      ate> p, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QLowEnergyService *ritual_ZN17QLowEnergyServiceC1E14QSharedPointerI24QLowEnergyServicePrivateEP7QObject(
-    const QSharedPointer<QLowEnergyServicePrivate> *p,
-    QObject *parent) {
-  return new CuteQLowEnergyService(*p, parent);
-}
 
 //  a Python function taken by a CuteQLowEnergyService, for the function
 //      named by the key
@@ -543,22 +523,7 @@ void ritual_list_drop_QLowEnergyService_ptr(
 #include <QtBluetooth/QtBluetooth>
 #include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
-//  reads the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyService::d_ptr
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QLowEnergyServicePrivate> *ritual_get_17QLowEnergyService5d_ptr(
-    QLowEnergyService *self) {
-  return new QSharedPointer<QLowEnergyServicePrivate>(self->d_ptr);
-}
 
-//  writes the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyService::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QLowEnergyService5d_ptr(
-    QLowEnergyService *self,
-    const QSharedPointer<QLowEnergyServicePrivate> *value) {
-  self->d_ptr = value ? *value : QSharedPointer<QLowEnergyServicePrivate>();
-}
 
 //  a QSharedPointer<QLowEnergyServicePrivate> Python holds (get)
 extern "C" Q_DECL_EXPORT

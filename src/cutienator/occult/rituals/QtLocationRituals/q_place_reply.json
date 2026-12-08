@@ -25,9 +25,6 @@
     "ritual_ZN11QPlaceReply13errorOccurredENS_5ErrorERK7QString": [
       "nothing", "address", "int", "text"
     ],
-    "ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN11QPlaceReply11setFinishedEb": ["nothing", "address", "bool"],
     "ritual_ZN11QPlaceReply8setErrorENS_5ErrorERK7QString": [
       "nothing", "address", "int", "text"
@@ -35,8 +32,6 @@
     "ritual_take_QPlaceReply": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPlaceReply": ["address"],
     "ritual_own_ZNK11QPlaceReply4typeEv": ["int", "address"],
-    "ritual_own_ZN11QPlaceReply5abortEv": ["nothing", "address"],
-    "ritual_get_11QPlaceReply5d_ptr": ["address", "address"],
-    "ritual_set_11QPlaceReply5d_ptr": ["nothing", "address", "address"]
+    "ritual_own_ZN11QPlaceReply5abortEv": ["nothing", "address"]
   }
 }

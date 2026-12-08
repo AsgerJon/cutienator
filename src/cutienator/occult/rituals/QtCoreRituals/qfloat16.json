@@ -26,7 +26,6 @@
     "ritual_ZN8qfloat16ppEv": ["address", "address"],
     "ritual_ZN8qfloat16mmEi": ["address", "address", "int"],
     "ritual_ZN8qfloat16mmEv": ["address", "address"],
-    "ritual_ZN8qfloat16C1ENS_4WrapE": ["address", "address"],
     "ritual_Zps8qfloat16": ["address", "address"],
     "ritual_Zng8qfloat16": ["address", "address"],
     "ritual_Zpl8qfloat16S_": ["address", "address", "address"],

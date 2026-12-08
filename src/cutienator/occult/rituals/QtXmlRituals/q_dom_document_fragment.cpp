@@ -35,13 +35,6 @@ QDomNode::NodeType ritual_ZNK20QDomDocumentFragment8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomDocumentFragment::QDomDocumentFragment(QDomDocumentFragmentPrivate
-//      *a0)
-extern "C" Q_DECL_EXPORT
-QDomDocumentFragment *ritual_ZN20QDomDocumentFragmentC1EP27QDomDocumentFragmentPrivate(
-    QDomDocumentFragmentPrivate *a0) {
-  return new QDomDocumentFragment(a0);
-}
 
 //  QDomDocumentFragment::~QDomDocumentFragment()
 extern "C" Q_DECL_EXPORT

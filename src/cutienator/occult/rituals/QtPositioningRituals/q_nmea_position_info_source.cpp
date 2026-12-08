@@ -707,31 +707,6 @@ void ritual_own_ZN23QNmeaPositionInfoSource13requestUpdateEi(
   self->QNmeaPositionInfoSource::requestUpdate(timeout);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QNmeaPositionInfoSourcePrivate *
-//      QNmeaPositionInfoSource::d
-extern "C" Q_DECL_EXPORT
-QNmeaPositionInfoSourcePrivate *ritual_get_23QNmeaPositionInfoSource1d(
-    QNmeaPositionInfoSource *self) {
-  return self->d;
-}
-
-//  writes the data member QNmeaPositionInfoSourcePrivate *
-//      QNmeaPositionInfoSource::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QNmeaPositionInfoSource1d(
-    QNmeaPositionInfoSource *self,
-    QNmeaPositionInfoSourcePrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
 #if QT_DEPRECATED_SINCE(7, 0)
 //  bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char *data,
 //      int size, QGeoPositionInfo *posInfo, bool *hasFix)

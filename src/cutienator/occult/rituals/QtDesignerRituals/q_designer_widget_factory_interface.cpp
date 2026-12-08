@@ -120,36 +120,36 @@ public:
   //      const
   QDesignerFormEditorInterface *core() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall0 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QDesignerFormEditorInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerFormEditorInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QWidget *QDesignerWidgetFactoryInterface::containerOfWidget(QWidget
   //      *w) const
   QWidget *containerOfWidget(QWidget *w) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall1 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall1>(taken[1]);
-      void * given = call(this, w, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, w, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QWidget *QDesignerWidgetFactoryInterface::widgetOfContainer(QWidget
   //      *w) const
   QWidget *widgetOfContainer(QWidget *w) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall2 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall2>(taken[2]);
-      void * given = call(this, w, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, w, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QWidget *QDesignerWidgetFactoryInterface::createWidget(const QString
@@ -158,12 +158,12 @@ public:
       const QString &name,
       QWidget *parentWidget) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall3 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall3>(taken[3]);
-      void * given = call(this, &name, parentWidget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &name, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QLayout *QDesignerWidgetFactoryInterface::createLayout(QWidget
@@ -173,34 +173,34 @@ public:
       QLayout *layout,
       int type) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall4 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall4>(taken[4]);
-      void * given = call(this, widget, layout, type, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, widget, layout, type, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QDesignerWidgetFactoryInterface::isPassiveInteractor(QWidget
   //      *widget)
   bool isPassiveInteractor(QWidget *widget) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall5 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall5>(taken[5]);
-      bool given = call(this, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerWidgetFactoryInterface::initialize(QObject *object)
   //      const
   void initialize(QObject *object) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall6 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall6>(taken[6]);
-      call(this, object, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall6>(taken[6]);
+      cuteCall(this, object, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -208,10 +208,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall7 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall7>(taken[7]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -221,10 +221,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall8 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall8>(taken[8]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall8 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -234,10 +234,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall9 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall9 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -247,10 +247,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall10 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall10 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -260,10 +260,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall11 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -273,10 +273,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall12 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -286,10 +286,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerWidgetFactoryInterfaceCall13 call = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetFactoryInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerWidgetFactoryInterfaceCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

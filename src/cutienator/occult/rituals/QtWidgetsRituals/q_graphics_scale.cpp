@@ -97,10 +97,10 @@ public:
   //  void QGraphicsScale::applyTo(QMatrix4x4 *matrix) const
   void applyTo(QMatrix4x4 *matrix) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall0 call = reinterpret_cast<CuteQGraphicsScaleCall0>(taken[0]);
-      call(this, matrix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall0 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall0>(taken[0]);
+      cuteCall(this, matrix, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsScale::applyTo(matrix);
   }
@@ -110,10 +110,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall1 call = reinterpret_cast<CuteQGraphicsScaleCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall1 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -123,10 +123,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall2 call = reinterpret_cast<CuteQGraphicsScaleCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall2 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -136,10 +136,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall3 call = reinterpret_cast<CuteQGraphicsScaleCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall3 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -149,10 +149,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall4 call = reinterpret_cast<CuteQGraphicsScaleCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall4 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -162,10 +162,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall5 call = reinterpret_cast<CuteQGraphicsScaleCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall5 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -175,10 +175,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall6 call = reinterpret_cast<CuteQGraphicsScaleCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall6 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -188,10 +188,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsScaleCall7 call = reinterpret_cast<CuteQGraphicsScaleCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsScaleCall7 cuteCall = reinterpret_cast<CuteQGraphicsScaleCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -378,20 +378,6 @@ void ritual_ZN14QGraphicsScale13zScaleChangedEv(QGraphicsScale *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QGraphicsScale12scaleChangedEv(QGraphicsScale *self) {
   self->scaleChanged();
-}
-
-//  QGraphicsScalePrivate *QGraphicsScale::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsScalePrivate *ritual_ZN14QGraphicsScale6d_funcEv(
-    QGraphicsScale *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsScalePrivate *QGraphicsScale::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsScalePrivate *ritual_ZNK14QGraphicsScale6d_funcEv(
-    const QGraphicsScale *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsScale, for the function named

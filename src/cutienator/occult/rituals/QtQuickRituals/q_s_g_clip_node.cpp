@@ -4,6 +4,7 @@
 #include <QtQuick/qsgnode.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGClipNode that Python can take functions over in. Every QSGClipNode
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGClipNodeCall0 call = reinterpret_cast<CuteQSGClipNodeCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGClipNodeCall0 cuteCall = reinterpret_cast<CuteQSGClipNodeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -41,10 +42,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGClipNodeCall1 call = reinterpret_cast<CuteQSGClipNodeCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGClipNodeCall1 cuteCall = reinterpret_cast<CuteQSGClipNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -99,56 +100,6 @@ bool ritual_take_QSGClipNode(
     void *call) {
   return static_cast<CuteQSGClipNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member uint QSGClipNode::m_is_rectangular
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGClipNode16m_is_rectangular(QSGClipNode *self) {
-  return self->m_is_rectangular;
-}
-
-//  writes the data member uint QSGClipNode::m_is_rectangular
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGClipNode16m_is_rectangular(
-    QSGClipNode *self,
-    uint value) {
-  self->m_is_rectangular = value;
-}
-
-//  reads the data member uint QSGClipNode::m_reserved
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGClipNode10m_reserved(QSGClipNode *self) {
-  return self->m_reserved;
-}
-
-//  writes the data member uint QSGClipNode::m_reserved
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGClipNode10m_reserved(QSGClipNode *self, uint value) {
-  self->m_reserved = value;
-}
-
-//  reads the data member QRectF QSGClipNode::m_clip_rect
-extern "C" Q_DECL_EXPORT
-QRectF *ritual_get_11QSGClipNode11m_clip_rect(QSGClipNode *self) {
-  return &self->m_clip_rect;
-}
-
-//  writes the data member QRectF QSGClipNode::m_clip_rect
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGClipNode11m_clip_rect(
-    QSGClipNode *self,
-    const QRectF *value) {
-  self->m_clip_rect = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGClipNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

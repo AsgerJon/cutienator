@@ -50,24 +50,21 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsRectItem that has a ritual and that Python
-  can call so far, 13 names in all: 'rect', 'setRect', 'boundingRect',
+  can call so far, 12 names in all: 'rect', 'setRect', 'boundingRect',
   'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type',
-  'supportsExtension', 'setExtension', 'extension', 'd_func'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'supportsExtension', 'setExtension', 'extension'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsRectItem::~QGraphicsRectItem()': the destructor: Python
     never removes a C++ QGraphicsRectItem.
-  - Qt's 'const QGraphicsRectItemPrivate *QGraphicsRectItem::d_func() const':
-    takes in Python what 'QGraphicsRectItemPrivate
-    *QGraphicsRectItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 forbidden.
+  4 of the 21 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -124,9 +121,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QGraphicsRectItem::rect() const
-    address = self._callAs(
-        'QGraphicsRectItem', 'ritual_ZNK17QGraphicsRectItem4rectEv',
-    )
+    address = self.uglySide.call('ritual_ZNK17QGraphicsRectItem4rectEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -147,7 +142,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem12boundingRectEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem12boundingRectEv'
-    address = self._callAs('QGraphicsRectItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -167,7 +162,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem5shapeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem5shapeEv'
-    address = self._callAs('QGraphicsRectItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QPainterPath
     return QPainterPath._cuteOwning(address)
 
@@ -190,9 +185,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem8containsERK7QPointF'
-    return self._callAs(
-        'QGraphicsRectItem', ritual, self._valueOf(point, 'QPointF'),
-    )
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -217,9 +210,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       ritual = (
           'ritual_own_ZNK17QGraphicsRectItem12isObscuredByEPK13QGraphicsIte'
           'm')
-    return self._callAs(
-        'QGraphicsRectItem', ritual, self._addressOf(item, 'QGraphicsItem'),
-    )
+    return self.uglySide.call(ritual, self._addressOf(item, 'QGraphicsItem'))
 
   def opaqueArea(self) -> QPainterPath:
     """
@@ -237,7 +228,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem10opaqueAreaEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem10opaqueAreaEv'
-    address = self._callAs('QGraphicsRectItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QPainterPath
     return QPainterPath._cuteOwning(address)
 
@@ -251,7 +242,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem4typeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem4typeEv'
-    return self._callAs('QGraphicsRectItem', ritual)
+    return self.uglySide.call(ritual)
 
   @overload(QGraphicsItem.Extension)
   def supportsExtension(self, extension: QGraphicsItem.Extension) -> bool:
@@ -276,7 +267,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       ritual = (
           'ritual_own_ZNK17QGraphicsRectItem17supportsExtensionEN13QGraphic'
           'sItem9ExtensionE')
-    return self._callAs('QGraphicsRectItem', ritual, extension.value)
+    return self.uglySide.call(ritual, extension.value)
 
   @overload(QVariant)
   def extension(self, variant: QVariant) -> QVariant:
@@ -303,9 +294,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsRectItem9extensionERK8QVariant'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsRectItem9extensionERK8QVariant'
-    address = self._callAs(
-        'QGraphicsRectItem', ritual, self._valueOf(variant),
-    )
+    address = self.uglySide.call(ritual, self._valueOf(variant))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -328,8 +317,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       own.
     """
     #  void QGraphicsRectItem::setRect(const QRectF &rect)
-    self._callAs(
-        'QGraphicsRectItem',
+    self.uglySide.call(
         'ritual_ZN17QGraphicsRectItem7setRectERK6QRectF',
         self._valueOf(rect),
     )
@@ -358,9 +346,8 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       Passed on as it is.
     """
     #  void QGraphicsRectItem::setRect(qreal x, qreal y, qreal w, qreal h)
-    self._callAs(
-        'QGraphicsRectItem', 'ritual_ZN17QGraphicsRectItem7setRectEdddd',
-        x, y, w, h,
+    self.uglySide.call(
+        'ritual_ZN17QGraphicsRectItem7setRectEdddd', x, y, w, h,
     )
 
   @overload(QGraphicsItem.Extension, QVariant)
@@ -395,9 +382,7 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       ritual = (
           'ritual_own_ZN17QGraphicsRectItem12setExtensionEN13QGraphicsItem9'
           'ExtensionERK8QVariant')
-    self._callAs(
-        'QGraphicsRectItem', ritual, extension.value, self._valueOf(variant),
-    )
+    self.uglySide.call(ritual, extension.value, self._valueOf(variant))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,26 +569,8 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
       ritual = (
           'ritual_own_ZN17QGraphicsRectItem5paintEP8QPainterPK24QStyleOptio'
           'nGraphicsItemP7QWidget')
-    self._callAs(
-        'QGraphicsRectItem', ritual,
+    self.uglySide.call(
+        ritual,
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsRectItemPrivate *QGraphicsRectItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsrectitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsRectItemPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsRectItemPrivate *QGraphicsRectItem::d_func()
-    return self._callAs(
-        'QGraphicsRectItem', 'ritual_ZN17QGraphicsRectItem6d_funcEv',
     )

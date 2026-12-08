@@ -455,27 +455,8 @@ bool ritual_ZNK20QFutureInterfaceBase12hasExceptionEv(
   return self->hasException();
 }
 
-//  QtPrivate::ExceptionStore &QFutureInterfaceBase::exceptionStore()
-extern "C" Q_DECL_EXPORT
-QtPrivate::ExceptionStore *ritual_ZN20QFutureInterfaceBase14exceptionStoreEv(
-    QFutureInterfaceBase *self) {
-  return &(self->exceptionStore());
-}
 
-//  QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()
-extern "C" Q_DECL_EXPORT
-QtPrivate::ResultStoreBase *ritual_ZN20QFutureInterfaceBase15resultStoreBaseEv(
-    QFutureInterfaceBase *self) {
-  return &(self->resultStoreBase());
-}
 
-//  const QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()
-//      const
-extern "C" Q_DECL_EXPORT
-QtPrivate::ResultStoreBase *ritual_ZNK20QFutureInterfaceBase15resultStoreBaseEv(
-    const QFutureInterfaceBase *self) {
-  return new QtPrivate::ResultStoreBase(self->resultStoreBase());
-}
 
 //  bool QFutureInterfaceBase::operator==(const QFutureInterfaceBase &other)
 //      const
@@ -722,22 +703,7 @@ void ritual_cute_future_set_continuation_context(
 #if QT_CONFIG(future)
 #if QT_CONFIG(future)
 
-//  reads the data member QFutureInterfaceBasePrivate *
-//      QFutureInterfaceBase::d
-extern "C" Q_DECL_EXPORT
-QFutureInterfaceBasePrivate *ritual_get_20QFutureInterfaceBase1d(
-    QFutureInterfaceBase *self) {
-  return self->d;
-}
 
-//  writes the data member QFutureInterfaceBasePrivate *
-//      QFutureInterfaceBase::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QFutureInterfaceBase1d(
-    QFutureInterfaceBase *self,
-    QFutureInterfaceBasePrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)

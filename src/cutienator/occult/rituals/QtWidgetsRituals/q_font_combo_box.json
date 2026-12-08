@@ -51,8 +51,6 @@
     "ritual_ZN13QFontComboBox5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13QFontComboBox6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QFontComboBox6d_funcEv": ["address", "address"],
     "ritual_take_QFontComboBox": ["bool", "address", "chars", "address"],
     "ritual_method_list_QFontComboBox": ["address"],
     "ritual_own_ZNK13QFontComboBox8sizeHintEv": ["address", "address"],

@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from . import QAbstractObjectRegistryRefPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractObjectRegistryRefPrivate = WAIT['QAbstractObjectRegistryRefPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -90,10 +88,6 @@ class QAbstractObjectRegistryRef(QObject):
     QObject, which reads as a sequence of Python and holds the object
     alive; see 'QQmlListProperty'.
   """
-
-  #  The enums Qt writes inside QAbstractObjectRegistryRef, each a class in
-  #  here as in C++, and the names Qt has for the combinations of its flags
-  #  enums.
 
   class QmlIsUncreatable(CuteNum, scoped=True):
     """
@@ -254,43 +248,6 @@ class QAbstractObjectRegistryRef(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractObjectRegistryRefPrivate)
-  @overload(QAbstractObjectRegistryRefPrivate, QObject)
-  @overload(QAbstractObjectRegistryRefPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractObjectRegistryRefPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
-    QAbstractObjectRegistryRefPrivate &dd, QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractobjectregistryref.html
-
-    Parameters
-    ----------
-
-    dd : QAbstractObjectRegistryRefPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
-    #      QAbstractObjectRegistryRefPrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractObjectRegistryRef, lambda: Rituals.callFrom(
-        'QtQmlDesignSupport',
-        'ritual_ZN26QAbstractObjectRegistryRefC1ER33QAbstractObjectRegistry'
-        'RefPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,29 +267,6 @@ class QAbstractObjectRegistryRef(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractObjectRegistryRefPrivate]:
-    """
-    Calls Qt's 'QAbstractObjectRegistryRefPrivate
-    *QAbstractObjectRegistryRef::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractobjectregistryref.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractObjectRegistryRefPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractObjectRegistryRefPrivate
-    #      *QAbstractObjectRegistryRef::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QAbstractObjectRegistryRef6d_funcEv',
-    )
-    from . import QAbstractObjectRegistryRefPrivate
-    return QAbstractObjectRegistryRefPrivate._cuteAt(address)
 
   @overload(QEvent)
   @overload(NoneType)

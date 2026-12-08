@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlAttributes::QXmlAttributes()
 extern "C" Q_DECL_EXPORT
@@ -191,55 +192,6 @@ void ritual_ZN14QXmlAttributes6appendERK7QStringS2_S2_S2_(
     const QString *value) {
   self->append(*qName, *uri, *localPart, *value);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  reads the data member void * QXmlAttributes::unusable
-extern "C" Q_DECL_EXPORT
-void *ritual_get_14QXmlAttributes8unusable(QXmlAttributes *self) {
-  return self->unusable;
-}
-#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  writes the data member void * QXmlAttributes::unusable
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QXmlAttributes8unusable(
-    QXmlAttributes *self,
-    void *value) {
-  self->unusable = value;
-}
-#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qlist.h>
-
-//  reads the data member AttributeList QXmlAttributes::attList
-extern "C" Q_DECL_EXPORT
-QList<QXmlAttributes::Attribute> *ritual_get_14QXmlAttributes7attList(
-    QXmlAttributes *self) {
-  return &self->attList;
-}
-
-//  writes the data member AttributeList QXmlAttributes::attList
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QXmlAttributes7attList(
-    QXmlAttributes *self,
-    const QList<QXmlAttributes::Attribute> *value) {
-  self->attList = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlAttributes, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

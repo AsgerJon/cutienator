@@ -5,6 +5,7 @@
 #if QT_CONFIG(tablewidget)
 #include <QtWidgets/qtablewidget.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QTableWidgetSelectionRange::QTableWidgetSelectionRange()
 extern "C" Q_DECL_EXPORT
@@ -83,11 +84,26 @@ int ritual_ZNK26QTableWidgetSelectionRange11columnCountEv(
   return self->columnCount();
 }
 
+//  QTableWidgetSelectionRange::QTableWidgetSelectionRange(const
+//      QTableWidgetSelectionRange &other)
+extern "C" Q_DECL_EXPORT
+QTableWidgetSelectionRange *ritual_ZN26QTableWidgetSelectionRangeC1ERKS_(
+    const QTableWidgetSelectionRange *other) {
+  return new QTableWidgetSelectionRange(*other);
+}
+
 //  QTableWidgetSelectionRange::~QTableWidgetSelectionRange()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN26QTableWidgetSelectionRangeD1Ev(
     QTableWidgetSelectionRange *self) {
   delete self;
+}
+
+//  the QMetaType of QTableWidgetSelectionRange, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTableWidgetSelectionRange() {
+  return new QMetaType(QMetaType::fromType<QTableWidgetSelectionRange>());
 }
 
 //  QList<QTableWidgetSelectionRange>::QList()
@@ -126,103 +142,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTableWidgetSelectionRange(
     QList<QTableWidgetSelectionRange> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-
-//  QTableWidgetSelectionRange::QTableWidgetSelectionRange(const
-//      QTableWidgetSelectionRange &other)
-extern "C" Q_DECL_EXPORT
-QTableWidgetSelectionRange *ritual_ZN26QTableWidgetSelectionRangeC1ERKS_(
-    const QTableWidgetSelectionRange *other) {
-  return new QTableWidgetSelectionRange(*other);
-}
-
-//  reads the data member int QTableWidgetSelectionRange::m_top
-extern "C" Q_DECL_EXPORT
-int ritual_get_26QTableWidgetSelectionRange5m_top(
-    QTableWidgetSelectionRange *self) {
-  return self->m_top;
-}
-
-//  writes the data member int QTableWidgetSelectionRange::m_top
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QTableWidgetSelectionRange5m_top(
-    QTableWidgetSelectionRange *self,
-    int value) {
-  self->m_top = value;
-}
-
-//  reads the data member int QTableWidgetSelectionRange::m_left
-extern "C" Q_DECL_EXPORT
-int ritual_get_26QTableWidgetSelectionRange6m_left(
-    QTableWidgetSelectionRange *self) {
-  return self->m_left;
-}
-
-//  writes the data member int QTableWidgetSelectionRange::m_left
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QTableWidgetSelectionRange6m_left(
-    QTableWidgetSelectionRange *self,
-    int value) {
-  self->m_left = value;
-}
-
-//  reads the data member int QTableWidgetSelectionRange::m_bottom
-extern "C" Q_DECL_EXPORT
-int ritual_get_26QTableWidgetSelectionRange8m_bottom(
-    QTableWidgetSelectionRange *self) {
-  return self->m_bottom;
-}
-
-//  writes the data member int QTableWidgetSelectionRange::m_bottom
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QTableWidgetSelectionRange8m_bottom(
-    QTableWidgetSelectionRange *self,
-    int value) {
-  self->m_bottom = value;
-}
-
-//  reads the data member int QTableWidgetSelectionRange::m_right
-extern "C" Q_DECL_EXPORT
-int ritual_get_26QTableWidgetSelectionRange7m_right(
-    QTableWidgetSelectionRange *self) {
-  return self->m_right;
-}
-
-//  writes the data member int QTableWidgetSelectionRange::m_right
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QTableWidgetSelectionRange7m_right(
-    QTableWidgetSelectionRange *self,
-    int value) {
-  self->m_right = value;
-}
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-
-//  the QMetaType of QTableWidgetSelectionRange, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTableWidgetSelectionRange() {
-  return new QMetaType(QMetaType::fromType<QTableWidgetSelectionRange>());
 }
 
 //  the QMetaType of QList<QTableWidgetSelectionRange>, as

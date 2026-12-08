@@ -53,7 +53,6 @@
     "ritual_ZN10QQuickView13statusChangedENS_6StatusE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10QQuickView15continueExecuteEv": ["nothing", "address"],
     "ritual_ZN10QQuickView11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
     ],
@@ -75,8 +74,6 @@
     "ritual_ZN10QQuickView14mouseMoveEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QQuickView6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QQuickView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickView": ["address"],
     "ritual_own_ZN10QQuickView11resizeEventEP12QResizeEvent": [

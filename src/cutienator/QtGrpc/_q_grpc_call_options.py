@@ -44,13 +44,12 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcCallOptions that has a ritual and that Python
-  can call so far, 16 names in all: 'swap', 'deadlineTimeout',
+  can call so far, 15 names in all: 'swap', 'deadlineTimeout',
   'setDeadlineTimeout', 'metadata', 'setMetadata', 'addMetadata',
   'filterServerMetadata', 'setFilterServerMetadata',
   'maximumReceiveMessageSize', 'setMaximumReceiveMessageSize',
   'requestCompression', 'setRequestCompression', '__eq__', '__ne__',
-  '__rlshift__', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,14 +75,11 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcCallOptions::setMetadata(std::initializer_list<std::
     pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const':
-    takes in Python what 'QGrpcCallOptionsPrivate
-    *QGrpcCallOptions::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 33 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -723,19 +719,3 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), self._valueOf(value),
     )
     return QGrpcCallOptions._cuteAt(address)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgrpccalloptions.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGrpcCallOptionsPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()
-    return self.uglySide.call('ritual_ZN16QGrpcCallOptions6d_funcEv')

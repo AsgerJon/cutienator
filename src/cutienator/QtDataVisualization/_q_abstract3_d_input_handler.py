@@ -494,7 +494,7 @@ class QAbstract3DInputHandler(QObject):
     self._noteCreation(QAbstract3DInputHandler, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN23QAbstract3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

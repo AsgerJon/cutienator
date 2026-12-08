@@ -4,12 +4,9 @@
     "QtSql/qsqlresult.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QSqlResult6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QSqlResult6d_funcEv": ["address", "address"],
     "ritual_ZN10QSqlResultD1Ev": ["nothing", "address"],
     "ritual_ZNK10QSqlResult6handleEv": ["address", "address"],
     "ritual_ZN10QSqlResultC1EPK10QSqlDriver": ["address", "address"],
-    "ritual_ZN10QSqlResultC1ER17QSqlResultPrivate": ["address", "address"],
     "ritual_ZNK10QSqlResult2atEv": ["int", "address"],
     "ritual_ZNK10QSqlResult9lastQueryEv": ["text", "address"],
     "ritual_ZNK10QSqlResult9lastErrorEv": ["address", "address"],
@@ -95,6 +92,7 @@
     "ritual_ZN10QSqlResult10nextResultEv": ["bool", "address"],
     "ritual_ZN10QSqlResult14resetBindCountEv": ["nothing", "address"],
     "ritual_take_QSqlResult": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSqlResult": ["address"],
     "ritual_own_ZNK10QSqlResult6handleEv": ["address", "address"],
     "ritual_own_ZN10QSqlResult5setAtEi": ["nothing", "address", "int"],
     "ritual_own_ZN10QSqlResult9setActiveEb": ["nothing", "address", "bool"],
@@ -135,9 +133,6 @@
     "ritual_own_ZN10QSqlResult27setNumericalPrecisionPolicyEN4QSql24NumericalPrecisionPolicyE": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZN10QSqlResult10nextResultEv": ["bool", "address"],
-    "ritual_get_10QSqlResult5d_ptr": ["address", "address"],
-    "ritual_set_10QSqlResult5d_ptr": ["nothing", "address", "address"],
-    "ritual_meta_type_QSqlResult": ["address"]
+    "ritual_own_ZN10QSqlResult10nextResultEv": ["bool", "address"]
   }
 }

@@ -537,19 +537,6 @@ QString *ritual_ZN12QQnxNativeIo2trEPKcS1_i(
   return new QString(QQnxNativeIo::tr(s, c, n));
 }
 
-//  QQnxNativeIoPrivate *QQnxNativeIo::d_func()
-extern "C" Q_DECL_EXPORT
-QQnxNativeIoPrivate *ritual_ZN12QQnxNativeIo6d_funcEv(QQnxNativeIo *self) {
-  return self->d_func();
-}
-
-//  const QQnxNativeIoPrivate *QQnxNativeIo::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQnxNativeIoPrivate *ritual_ZNK12QQnxNativeIo6d_funcEv(
-    const QQnxNativeIo *self) {
-  return self->d_func();
-}
-
 //  QQnxNativeIo::QQnxNativeIo(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QQnxNativeIo *ritual_ZN12QQnxNativeIoC1EP7QObject(QObject *parent) {
@@ -788,14 +775,6 @@ qint64 ritual_own_ZN12QQnxNativeIo8readDataEPcx(
       a0,
       a1);
 }
-
-#endif  // defined(Q_OS_QNX)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if defined(Q_OS_QNX)
 
 //  qint64 QQnxNativeIo::writeData(const char *a0, qint64 a1)
 extern "C" Q_DECL_EXPORT

@@ -57,16 +57,13 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK9QGeoRoute12overallRouteEv": ["address", "address"],
-    "ritual_ZN9QGeoRoute1dEv": ["address", "address"],
-    "ritual_ZNK9QGeoRoute7const_dEv": ["address", "address"],
-    "ritual_ZNK9QGeoRoute7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QGeoRoute": ["address"],
+    "ritual_method_list_QGeoRoute": ["address"],
     "ritual_list_make_QGeoRoute": ["address"],
     "ritual_list_add_QGeoRoute": ["nothing", "address", "address"],
     "ritual_list_size_QGeoRoute": ["long long", "address"],
     "ritual_list_at_QGeoRoute": ["address", "address", "long long"],
     "ritual_list_drop_QGeoRoute": ["nothing", "address"],
-    "ritual_meta_type_QGeoRoute": ["address"],
-    "ritual_method_list_QGeoRoute": ["address"],
     "ritual_list_meta_type_QGeoRoute": ["address"],
     "ritual_list_meta_sequence_QGeoRoute": ["address"]
   }

@@ -10,19 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
-from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
@@ -34,14 +25,14 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineSettings that has a ritual and that Python
-  can call so far, 18 names in all: 'setFontFamily', 'fontFamily',
+  can call so far, 17 names in all: 'setFontFamily', 'fontFamily',
   'resetFontFamily', 'setFontSize', 'fontSize', 'resetFontSize',
   'setAttribute', 'testAttribute', 'resetAttribute',
   'setDefaultTextEncoding', 'defaultTextEncoding', 'unknownUrlSchemePolicy',
   'setUnknownUrlSchemePolicy', 'resetUnknownUrlSchemePolicy',
   'setImageAnimationPolicy', 'imageAnimationPolicy',
-  'resetImageAnimationPolicy', 'setParentSettings'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'resetImageAnimationPolicy'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +43,7 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 forbidden.
+  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -465,33 +456,6 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
         policy.value,
     )
 
-  @overload(THIS)
-  @overload(NoneType)
-  def setParentSettings(
-      self,
-      parentSettings: Optional[QWebEngineSettings],
-  ) -> None:
-    """
-    Calls Qt's 'void QWebEngineSettings::setParentSettings(QWebEngineSettings
-    *parentSettings)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginesettings.html#setParentSettings
-
-    Parameters
-    ----------
-
-    parentSettings : Optional[QWebEngineSettings]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWebEngineSettings::setParentSettings(QWebEngineSettings
-    #      *parentSettings)
-    self.uglySide.call(
-        'ritual_ZN18QWebEngineSettings17setParentSettingsEPS_',
-        self._addressOf(parentSettings),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,35 +467,6 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  @overload(THIS)
-  @overload(NoneType)
-  def __init__(
-      self,
-      parentSettings: Optional[QWebEngineSettings] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineSettings::QWebEngineSettings(QWebEngineSettings
-    *parentSettings)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginesettings.html#QWebEngineSettings
-
-    Parameters
-    ----------
-
-    parentSettings : Optional[QWebEngineSettings]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebEngineSettings::QWebEngineSettings(QWebEngineSettings
-    #      *parentSettings)
-    self._noteCreation(QWebEngineSettings, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN18QWebEngineSettingsC1EPS_',
-        self._addressOf(parentSettings),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,14 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DTextureProviderExtensionPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,10 +45,9 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   -----------
 
   Every function of Qt's QQuick3DTextureProviderExtension that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'd_func', 'samplerHint', 'setSamplerHint', 'samplerHintChanged',
-  'surfaceChanged', 'event', 'updateSpatialNode'. It can be made from Python,
-  in 1 way; see '__init__'.
+  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'samplerHint', 'setSamplerHint', 'samplerHintChanged', 'surfaceChanged',
+  'event'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,21 +56,19 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QQuick3DTextureProviderExtension::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuick3DTextureProviderExtensionPrivate
-    *QQuick3DTextureProviderExtension::d_func() const': takes in Python what
-    'QQuick3DTextureProviderExtensionPrivate
-    *QQuick3DTextureProviderExtension::d_func()' takes.
-  - Qt's 'void QQuick3DTextureProviderExtension::qt_qmlMarker_uncreatable()':
-    one of Qt's own inner workings.
   - Qt's
     'QQuick3DTextureProviderExtension::~QQuick3DTextureProviderExtension()':
     the destructor: Python never removes a C++
     QQuick3DTextureProviderExtension.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DTextureProviderExtension::updateSpatialNode(
+    QSSGRenderGraphObject *node)': not a gap: names 'QSSGRenderGraphObject',
+    which Qt keeps out of its public API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  6 of the 17 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -95,15 +89,6 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   #  The enums Qt writes inside QQuick3DTextureProviderExtension, each a
   #  class in here as in C++, and the names Qt has for the combinations of
   #  its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DTextureProviderExtension::QmlIsUncreatable' of Qt, with
-    the 1 names Qt gives in it. C++ keeps these names inside the enum, so the
-    class that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class SamplerHint(CuteNum, scoped=True):
     """
@@ -330,29 +315,6 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QQuick3DTextureProviderExtensionPrivate]:
-    """
-    Calls Qt's 'QQuick3DTextureProviderExtensionPrivate
-    *QQuick3DTextureProviderExtension::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dtextureproviderextension.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuick3DTextureProviderExtensionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuick3DTextureProviderExtensionPrivate
-    #      *QQuick3DTextureProviderExtension::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN32QQuick3DTextureProviderExtension6d_funcEv',
-    )
-    from . import QQuick3DTextureProviderExtensionPrivate
-    return QQuick3DTextureProviderExtensionPrivate._cuteAt(address)
-
   def samplerHintChanged(self) -> None:
     """
     Calls Qt's 'void QQuick3DTextureProviderExtension::samplerHintChanged()'.
@@ -399,45 +361,3 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
       ritual = (
           'ritual_own_ZN32QQuick3DTextureProviderExtension5eventEP6QEvent')
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DTextureProviderExtension::updateSpatialNode(
-    QSSGRenderGraphObject *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dtextureproviderextension.html
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DTextureProviderExtension::updateSpatialNode(
-    #      QSSGRenderGraphObject *node)
-    ritual = (
-        'ritual_ZN32QQuick3DTextureProviderExtension17updateSpatialNodeEP21'
-        'QSSGRenderGraphObject')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN32QQuick3DTextureProviderExtension17updateSpatialNo'
-          'deEP21QSSGRenderGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)

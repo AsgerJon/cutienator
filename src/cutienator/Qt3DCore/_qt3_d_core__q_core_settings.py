@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from . import Qt3DCore
 
@@ -38,10 +38,10 @@ class QCoreSettings(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DCore::QCoreSettings that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  Python can call so far, 5 names in all: 'metaObject', 'tr',
   'boundingVolumesEnabled', 'setBoundingVolumesEnabled',
-  'boundingVolumesEnabledChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'boundingVolumesEnabledChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,14 +52,11 @@ class QCoreSettings(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QCoreSettings::~QCoreSettings()': the destructor: Python
     never removes a C++ Qt3DCore::QCoreSettings.
-  - Qt's 'const QCoreSettingsPrivate *Qt3DCore::QCoreSettings::d_func()
-    const': takes in Python what 'QCoreSettingsPrivate
-    *Qt3DCore::QCoreSettings::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -296,22 +293,3 @@ class QCoreSettings(Qt3DCore.QComponent):
         'ritual_ZN8Qt3DCore13QCoreSettings29boundingVolumesEnabledChangedEb',
         boundingVolumesEnabled,
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QCoreSettingsPrivate]:
-    """
-    Calls Qt's 'QCoreSettingsPrivate *Qt3DCore::QCoreSettings::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qcoresettings.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QCoreSettingsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoreSettingsPrivate *Qt3DCore::QCoreSettings::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore13QCoreSettings6d_funcEv',
-    )
-    return Qt3DCore.QCoreSettingsPrivate._cuteAt(address)

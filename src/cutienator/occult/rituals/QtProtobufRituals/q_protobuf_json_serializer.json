@@ -13,12 +13,6 @@
     "ritual_ZNK23QProtobufJsonSerializer15lastErrorStringEv": [
       "text", "address"
     ],
-    "ritual_ZNK23QProtobufJsonSerializer16serializeMessageEPK16QProtobufMessage": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK23QProtobufJsonSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView": [
-      "bool", "address", "address", "address"
-    ],
     "ritual_meta_type_QProtobufJsonSerializer": ["address"]
   }
 }

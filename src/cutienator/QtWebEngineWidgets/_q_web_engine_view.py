@@ -1402,22 +1402,6 @@ class QWebEngineView(QWidget):
       ritual = 'ritual_own_ZN14QWebEngineView9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEngineViewPrivate *QWebEngineView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEngineViewPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWebEngineViewPrivate *QWebEngineView::d_func()
-    return self.uglySide.call('ritual_ZN14QWebEngineView6d_funcEv')
-
   @overload(str)
   @overload(str, QWebEnginePage.FindFlags)
   @overload(str, QWebEnginePage.FindFlags, object)

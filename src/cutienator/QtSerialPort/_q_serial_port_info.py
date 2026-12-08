@@ -17,15 +17,12 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QSerialPort, QSerialPortInfoPrivate
+  from . import QSerialPort
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSerialPort = WAIT['QSerialPort']
-  QSerialPortInfoPrivate = WAIT['QSerialPortInfoPrivate']
 
 
 class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
@@ -41,22 +38,24 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSerialPortInfo that has a ritual and that Python
-  can call so far, 14 names in all: 'd_func', 'swap', 'portName',
-  'systemLocation', 'description', 'manufacturer', 'serialNumber',
-  'vendorIdentifier', 'productIdentifier', 'hasVendorIdentifier',
-  'hasProductIdentifier', 'isNull', 'standardBaudRates', 'availablePorts'. It
-  can be made from Python, in 5 ways; see '__init__'.
+  can call so far, 13 names in all: 'swap', 'portName', 'systemLocation',
+  'description', 'manufacturer', 'serialNumber', 'vendorIdentifier',
+  'productIdentifier', 'hasVendorIdentifier', 'hasProductIdentifier',
+  'isNull', 'standardBaudRates', 'availablePorts'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QSerialPortInfoPrivate *QSerialPortInfo::d_func() const':
-    takes in Python what 'QSerialPortInfoPrivate *QSerialPortInfo::d_func()'
-    takes.
   - Qt's 'QSerialPortInfo::~QSerialPortInfo()': the destructor: Python
     removes its C++ QSerialPortInfo by it, and has no other use for it.
   - Qt's 'QSerialPortInfo &QSerialPortInfo::operator=(const QSerialPortInfo
     &other)': assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  3 of the 22 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -123,12 +122,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSerialPortInfo'
-
-  #  What C++ makes a QSerialPortInfo of, unasked, where a QSerialPortInfo is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QSerialPortInfo is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QSerialPortInfoPrivate',)
 
   #  Qt's '~QSerialPortInfo()'. Naming it makes this a value class: Python
   #  owns every C++ QSerialPortInfo behind a cute one, and removes it by this
@@ -388,29 +381,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  @overload(QSerialPortInfoPrivate)
-  def __init__(self, dd: QSerialPortInfoPrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QSerialPortInfo::QSerialPortInfo(const
-    QSerialPortInfoPrivate &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qserialportinfo.html#QSerialPortInfo
-
-    Parameters
-    ----------
-
-    dd : QSerialPortInfoPrivate
-      Passed on as a value: Qt reads the C++ QSerialPortInfoPrivate, which
-      stays Python's own.
-    """
-    #  QSerialPortInfo::QSerialPortInfo(const QSerialPortInfoPrivate &dd)
-    self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
-        'QtSerialPort',
-        'ritual_ZN15QSerialPortInfoC1ERK22QSerialPortInfoPrivate',
-        self._valueOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,24 +400,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSerialPortInfoPrivate]:
-    """
-    Calls Qt's 'QSerialPortInfoPrivate *QSerialPortInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qserialportinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSerialPortInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSerialPortInfoPrivate *QSerialPortInfo::d_func()
-    address = self.uglySide.call('ritual_ZN15QSerialPortInfo6d_funcEv')
-    from . import QSerialPortInfoPrivate
-    return QSerialPortInfoPrivate._cuteAt(address)
 
   @overload(THIS)
   def swap(self, other: QSerialPortInfo) -> None:

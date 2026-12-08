@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QScxmlEvent, QScxmlInvokableServiceFactory
-  from . import QScxmlInvokableServicePrivate, QScxmlStateMachine
+  from . import QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +46,7 @@ class QScxmlInvokableService(QObject):
   -----------
 
   Every function of Qt's QScxmlInvokableService that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
   'parentStateMachine', 'start', 'id', 'name', 'postEvent'. It can be made
   from Python, in 1 way; see '__init__'.
 
@@ -57,14 +57,11 @@ class QScxmlInvokableService(QObject):
     Qt's own inner workings.
   - Qt's 'int QScxmlInvokableService::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlInvokableServicePrivate
-    *QScxmlInvokableService::d_func() const': takes in Python what
-    'QScxmlInvokableServicePrivate *QScxmlInvokableService::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  4 of the 14 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -335,27 +332,6 @@ class QScxmlInvokableService(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlInvokableServicePrivate]:
-    """
-    Calls Qt's 'QScxmlInvokableServicePrivate
-    *QScxmlInvokableService::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmlinvokableservice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlInvokableServicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlInvokableServicePrivate *QScxmlInvokableService::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QScxmlInvokableService6d_funcEv',
-    )
-    from . import QScxmlInvokableServicePrivate
-    return QScxmlInvokableServicePrivate._cuteAt(address)
 
   @abstract
   def start(self) -> bool:

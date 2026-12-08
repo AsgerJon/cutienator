@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QUndoStack
   from . import QDesignerFormEditorInterface
   from . import QDesignerFormWindowCursorInterface
-  from . import QDesignerFormWindowToolInterface, QtResourceSet
+  from . import QDesignerFormWindowToolInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,7 +34,6 @@ else:
   QIODevice = WAIT['QIODevice']
   QPoint = WAIT['QPoint']
   QString = WAIT['QString']
-  QtResourceSet = WAIT['QtResourceSet']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,18 +52,17 @@ class QDesignerFormWindowInterface(QWidget):
   -----------
 
   Every function of Qt's QDesignerFormWindowInterface that has a ritual and
-  that Python can call so far, 75 names in all: 'metaObject', 'tr',
+  that Python can call so far, 73 names in all: 'metaObject', 'tr',
   'fileName', 'absoluteDir', 'contents', 'checkContents', 'setContents',
   'features', 'hasFeature', 'author', 'setAuthor', 'comment', 'setComment',
   'layoutDefault', 'setLayoutDefault', 'layoutFunction', 'setLayoutFunction',
   'pixmapFunction', 'setPixmapFunction', 'exportMacro', 'setExportMacro',
   'includeHints', 'setIncludeHints', 'resourceFileSaveMode',
-  'setResourceFileSaveMode', 'resourceSet', 'setResourceSet',
-  'activeResourceFilePaths', 'core', 'cursor', 'toolCount', 'currentTool',
-  'setCurrentTool', 'tool', 'registerTool', 'grid', 'mainContainer',
-  'setMainContainer', 'formContainer', 'isManaged', 'isDirty',
-  'findFormWindow', 'commandHistory', 'beginCommand', 'endCommand',
-  'simplifySelection', 'emitSelectionChanged', 'resourceFiles',
+  'setResourceFileSaveMode', 'activeResourceFilePaths', 'core', 'cursor',
+  'toolCount', 'currentTool', 'setCurrentTool', 'tool', 'registerTool',
+  'grid', 'mainContainer', 'setMainContainer', 'formContainer', 'isManaged',
+  'isDirty', 'findFormWindow', 'commandHistory', 'beginCommand',
+  'endCommand', 'simplifySelection', 'emitSelectionChanged', 'resourceFiles',
   'addResourceFile', 'removeResourceFile', 'ensureUniqueObjectName',
   'manageWidget', 'unmanageWidget', 'setFeatures', 'setDirty',
   'clearSelection', 'selectWidget', 'setGrid', 'setFileName', 'editWidgets',
@@ -87,7 +85,7 @@ class QDesignerFormWindowInterface(QWidget):
   What has no ritual
   ------------------
 
-  2 of the 83 functions Qt declares: 2 not a gap.
+  4 of the 83 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -256,7 +254,7 @@ class QDesignerFormWindowInterface(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._addressOf(obj),
     )
     return QDesignerFormWindowInterface._cuteAt(address)
 
@@ -288,6 +286,13 @@ class QDesignerFormWindowInterface(QWidget):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
+      'resourceSet': (
+          'QtResourceSet *QDesignerFormWindowInterface::resourceSet() const',
+      ),
+      'setResourceSet': (
+          'void QDesignerFormWindowInterface::setResourceSet(QtResourceSet '
+          '*)',
+      ),
       'simplifySelection': (
           'void '
           'QDesignerFormWindowInterface::simplifySelection(QList<QWidget '
@@ -456,19 +461,6 @@ class QDesignerFormWindowInterface(QWidget):
            (
                ('int', 'enum',
                 'QtDesigner:QDesignerFormWindowInterface.ResourceFileSaveMode'),
-           )),
-      ),
-      'resourceSet': (
-          ('_ZNK28QDesignerFormWindowInterface11resourceSetEv',
-           ('address', 'address', 'QtDesigner:QtResourceSet'),
-           ()),
-      ),
-      'setResourceSet': (
-          ('_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResource'
-           'Set',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtDesigner:QtResourceSet'),
            )),
       ),
       'core': (
@@ -912,25 +904,6 @@ class QDesignerFormWindowInterface(QWidget):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'ResourceFileSaveMode(number)' gives.
-    """
-
-  @abstract
-  def resourceSet(self) -> Optional[QtResourceSet]:
-    """
-    Qt's 'QtResourceSet *QDesignerFormWindowInterface::resourceSet() const',
-    an abstract method: a class built on QDesignerFormWindowInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#resourceSet
-
-    Returns
-    -------
-
-    Optional[QtResourceSet]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
     """
 
   def activeResourceFilePaths(self) -> QStringList:
@@ -1401,28 +1374,6 @@ class QDesignerFormWindowInterface(QWidget):
 
     behaviour : ResourceFileSaveMode
       Passed on as its number.
-    """
-
-  @overload(QtResourceSet)
-  @overload(NoneType)
-  @abstract
-  def setResourceSet(self, resourceSet: Optional[QtResourceSet]) -> None:
-    """
-    Qt's 'void QDesignerFormWindowInterface::setResourceSet(QtResourceSet
-    *resourceSet)', an abstract method: a class built on
-    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setResourceSet
-
-    Parameters
-    ----------
-
-    resourceSet : Optional[QtResourceSet]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
     """
 
   @overload(int)
@@ -2241,5 +2192,5 @@ class QDesignerFormWindowInterface(QWidget):
     #  void QDesignerFormWindowInterface::objectRemoved(QObject *o)
     self.uglySide.call(
         'ritual_ZN28QDesignerFormWindowInterface13objectRemovedEP7QObject',
-        self._addressOf(o, 'QObject'),
+        self._addressOf(o),
     )

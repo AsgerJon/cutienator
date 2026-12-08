@@ -26,7 +26,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QHash, QList, Qt, QtPrivate
+from . import QHash, QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Never, Optional, Tuple
@@ -1091,53 +1091,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(type),
     )
 
-  @staticmethod
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def registerHelper(iface: Optional[QtPrivate.QMetaTypeInterface]) -> int:
-    """
-    Calls Qt's 'int QMetaType::registerHelper(const
-    QtPrivate::QMetaTypeInterface *iface)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#registerHelper
-
-    Parameters
-    ----------
-
-    iface : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  int QMetaType::registerHelper(const QtPrivate::QMetaTypeInterface
-    #      *iface)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QMetaType14registerHelperEPKN9QtPrivate18QMetaTypeInterf'
-        'aceE',
-        CuteMixin._addressOf(iface),
-    )
-
-  @overload()
-  def registerHelper(self) -> int:
-    """
-    Calls Qt's 'int QMetaType::registerHelper() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#registerHelper
-    """
-    #  int QMetaType::registerHelper() const
-    return self.uglySide.call('ritual_ZNK9QMetaType14registerHelperEv')
-
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def registerHelper(self, *args: object, **kwargs: object) -> int:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QMetaType.registerHelper(...)',
-    which calls Qt's 'static int QMetaType::registerHelper(const
-    QtPrivate::QMetaTypeInterface *iface)'.
-    """
-    return QMetaType.registerHelper(*args, **kwargs)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1177,29 +1130,12 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMetaType, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QtPrivate.QMetaTypeInterface]:
-    """
-    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
-    QMetaType::d_ptr'.
-    """
-    #  reads the data member const QtPrivate::QMetaTypeInterface *
-    #      QMetaType::d_ptr
-    address = self.uglySide.call('ritual_get_9QMetaType5d_ptr')
-    return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @overload(WAIT['Qt.Disambiguated_t'])
   def isValid(self, a0: Qt.Disambiguated_t) -> bool:
@@ -1485,7 +1421,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     return QMetaType.equals(*args, **kwargs)
 
-  @overload()
   def isDefaultConstructible(self) -> bool:
     """
     Calls Qt's 'bool QMetaType::isDefaultConstructible() const'.
@@ -1498,48 +1433,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9QMetaType22isDefaultConstructibleEv',
     )
 
-  @staticmethod
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isDefaultConstructible(
-      iface: Optional[QtPrivate.QMetaTypeInterface],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QMetaType::isDefaultConstructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmetatype.html#isDefaultConstructible
-
-    Parameters
-    ----------
-
-    iface : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QMetaType::isDefaultConstructible(const
-    #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QMetaType22isDefaultConstructibleEPKN9QtPrivate18QMetaTy'
-        'peInterfaceE',
-        CuteMixin._addressOf(iface),
-    )
-
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isDefaultConstructible(self, *args: object, **kwargs: object) -> bool:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as
-    'QMetaType.isDefaultConstructible(...)', which calls Qt's 'static bool
-    QMetaType::isDefaultConstructible(const QtPrivate::QMetaTypeInterface
-    *a0)'.
-    """
-    return QMetaType.isDefaultConstructible(*args, **kwargs)
-
-  @overload()
   def isCopyConstructible(self) -> bool:
     """
     Calls Qt's 'bool QMetaType::isCopyConstructible() const'.
@@ -1549,46 +1442,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QMetaType::isCopyConstructible() const
     return self.uglySide.call('ritual_ZNK9QMetaType19isCopyConstructibleEv')
 
-  @staticmethod
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isCopyConstructible(
-      iface: Optional[QtPrivate.QMetaTypeInterface],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QMetaType::isCopyConstructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#isCopyConstructible
-
-    Parameters
-    ----------
-
-    iface : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QMetaType::isCopyConstructible(const
-    #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QMetaType19isCopyConstructibleEPKN9QtPrivate18QMetaTypeI'
-        'nterfaceE',
-        CuteMixin._addressOf(iface),
-    )
-
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isCopyConstructible(self, *args: object, **kwargs: object) -> bool:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QMetaType.isCopyConstructible(...)',
-    which calls Qt's 'static bool QMetaType::isCopyConstructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-    """
-    return QMetaType.isCopyConstructible(*args, **kwargs)
-
-  @overload()
   def isMoveConstructible(self) -> bool:
     """
     Calls Qt's 'bool QMetaType::isMoveConstructible() const'.
@@ -1598,46 +1451,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QMetaType::isMoveConstructible() const
     return self.uglySide.call('ritual_ZNK9QMetaType19isMoveConstructibleEv')
 
-  @staticmethod
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isMoveConstructible(
-      iface: Optional[QtPrivate.QMetaTypeInterface],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QMetaType::isMoveConstructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#isMoveConstructible
-
-    Parameters
-    ----------
-
-    iface : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QMetaType::isMoveConstructible(const
-    #      QtPrivate::QMetaTypeInterface *a0)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QMetaType19isMoveConstructibleEPKN9QtPrivate18QMetaTypeI'
-        'nterfaceE',
-        CuteMixin._addressOf(iface),
-    )
-
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isMoveConstructible(self, *args: object, **kwargs: object) -> bool:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QMetaType.isMoveConstructible(...)',
-    which calls Qt's 'static bool QMetaType::isMoveConstructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-    """
-    return QMetaType.isMoveConstructible(*args, **kwargs)
-
-  @overload()
   def isDestructible(self) -> bool:
     """
     Calls Qt's 'bool QMetaType::isDestructible() const'.
@@ -1646,43 +1459,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaType::isDestructible() const
     return self.uglySide.call('ritual_ZNK9QMetaType14isDestructibleEv')
-
-  @staticmethod
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isDestructible(iface: Optional[QtPrivate.QMetaTypeInterface]) -> bool:
-    """
-    Calls Qt's 'bool QMetaType::isDestructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#isDestructible
-
-    Parameters
-    ----------
-
-    iface : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QMetaType::isDestructible(const QtPrivate::QMetaTypeInterface
-    #      *a0)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QMetaType14isDestructibleEPKN9QtPrivate18QMetaTypeInterf'
-        'aceE',
-        CuteMixin._addressOf(iface),
-    )
-
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def isDestructible(self, *args: object, **kwargs: object) -> bool:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QMetaType.isDestructible(...)',
-    which calls Qt's 'static bool QMetaType::isDestructible(const
-    QtPrivate::QMetaTypeInterface *a0)'.
-    """
-    return QMetaType.isDestructible(*args, **kwargs)
 
   def isEqualityComparable(self) -> bool:
     """
@@ -1925,20 +1701,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QtPrivate.QMetaTypeInterface) -> None:
-    """
-    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
-    QMetaType::d_ptr'. Anything but what the member holds is refused with
-    'TypeException'.
-    """
-    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QtPrivate.QMetaTypeInterface, NoneType)
-    #  writes the data member const QtPrivate::QMetaTypeInterface *
-    #      QMetaType::d_ptr
-    self.uglySide.call('ritual_set_9QMetaType5d_ptr', self._addressOf(value))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2076,28 +1838,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaTypeC1Ei', type,
     ))
 
-  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
-  @overload(NoneType)
-  def __init__(self, d: Optional[QtPrivate.QMetaTypeInterface]) -> None:
-    """
-    Notes what was given, for Qt's 'QMetaType::QMetaType(const
-    QtPrivate::QMetaTypeInterface *d)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#QMetaType
-
-    Parameters
-    ----------
-
-    d : Optional[QtPrivate.QMetaTypeInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QMetaType::QMetaType(const QtPrivate::QMetaTypeInterface *d)
-    self._noteCreation(QMetaType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMetaTypeC1EPKN9QtPrivate18QMetaTypeInterfaceE',
-        self._addressOf(d),
-    ))
-
   @overload()
   def __init__(self) -> None:
     """
@@ -2228,23 +1968,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     *rhs, int typeId)'.
     """
     return QMetaType.debugStream(*args, **kwargs)
-
-  def iface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
-    """
-    Calls Qt's 'const QtPrivate::QMetaTypeInterface *QMetaType::iface()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#iface
-
-    Returns
-    -------
-
-    Optional[QtPrivate.QMetaTypeInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtPrivate::QMetaTypeInterface *QMetaType::iface()
-    address = self.uglySide.call('ritual_ZN9QMetaType5ifaceEv')
-    return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @staticmethod
   @overload(builtins.type)
@@ -2933,19 +2656,6 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QMetaType25registerNormalizedTypedefERK10QByteArrayS_',
         CuteMixin._valueOf(normalizedTypeName), CuteMixin._valueOf(type),
     )
-
-
-#  Qt's 'QList<QMetaType>': the list of QMetaType, which 'QList[QMetaType]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QMetaType.
-QList.createSpecialization(
-    QMetaType, 'value',
-    make='ritual_list_make_QMetaType',
-    add='ritual_list_add_QMetaType',
-    size='ritual_list_size_QMetaType',
-    at='ritual_list_at_QMetaType',
-    drop='ritual_list_drop_QMetaType',
-)
 
 
 #  Qt's 'QHash<QMetaType, QString>', which 'QHash[QMetaType, str]' gives. It

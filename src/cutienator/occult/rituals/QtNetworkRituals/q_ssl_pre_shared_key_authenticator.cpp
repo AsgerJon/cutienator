@@ -6,6 +6,7 @@
 #if QT_CONFIG(ssl)
 #include <QtNetwork/qsslpresharedkeyauthenticator.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslPreSharedKeyAuthenticator::QSslPreSharedKeyAuthenticator()
 extern "C" Q_DECL_EXPORT
@@ -110,15 +111,6 @@ int ritual_ZNK29QSslPreSharedKeyAuthenticator25maximumPreSharedKeyLengthEv(
   return self->maximumPreSharedKeyLength();
 }
 
-//  bool QSslPreSharedKeyAuthenticator::isEqual(const
-//      QSslPreSharedKeyAuthenticator &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK29QSslPreSharedKeyAuthenticator7isEqualERKS_(
-    const QSslPreSharedKeyAuthenticator *self,
-    const QSslPreSharedKeyAuthenticator *other) {
-  return self->isEqual(*other);
-}
-
 //  bool operator==(const QSslPreSharedKeyAuthenticator &lhs, const
 //      QSslPreSharedKeyAuthenticator &rhs)
 extern "C" Q_DECL_EXPORT
@@ -136,18 +128,6 @@ bool ritual_ZneRK29QSslPreSharedKeyAuthenticatorS1_(
     const QSslPreSharedKeyAuthenticator *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-#endif  // QT_CONFIG(ssl)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(ssl)
-#if QT_CONFIG(ssl)
 
 //  the QMetaType of QSslPreSharedKeyAuthenticator, as QMetaType::fromType
 //      gives it

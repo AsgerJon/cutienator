@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QVariant
-  from . import QGeoCoordinate, QGeoPathPrivate
+  from . import QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,12 +47,11 @@ class QGeoPath(QGeoShape):
   -----------
 
   Every function of Qt's QGeoPath that has a ritual and that Python can call
-  so far, 20 names in all: 'setPath', 'path', 'clearPath', 'setVariantPath',
+  so far, 19 names in all: 'setPath', 'path', 'clearPath', 'setVariantPath',
   'variantPath', 'setWidth', 'width', 'translate', 'translated', 'length',
   'size', 'addCoordinate', 'insertCoordinate', 'replaceCoordinate',
   'coordinateAt', 'containsCoordinate', 'removeCoordinate', 'toString',
-  'd_func', '__rlshift__'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +60,13 @@ class QGeoPath(QGeoShape):
     QGeoPath by it, and has no other use for it.
   - Qt's 'QGeoPath &QGeoPath::operator=(const QGeoPath &other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'const QGeoPathPrivate *QGeoPath::d_func() const': takes in Python
-    what 'QGeoPathPrivate *QGeoPath::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoPath &path)': an
     operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  3 of the 32 functions Qt declares: 3 not a gap.
+  5 of the 32 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -671,21 +668,3 @@ class QGeoPath(QGeoShape):
     """
     #  void QGeoPath::removeCoordinate(qsizetype index)
     self.uglySide.call('ritual_ZN8QGeoPath16removeCoordinateEx', index)
-
-  def d_func(self) -> Optional[QGeoPathPrivate]:
-    """
-    Calls Qt's 'QGeoPathPrivate *QGeoPath::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoPathPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoPathPrivate *QGeoPath::d_func()
-    address = self.uglySide.call('ritual_ZN8QGeoPath6d_funcEv')
-    from . import QGeoPathPrivate
-    return QGeoPathPrivate._cuteAt(address)

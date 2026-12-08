@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qstringconverter.h>
+#include <QtCore/qmetatype.h>
 
 //  QStringConverterBase::State::State(Flags f)
 extern "C" Q_DECL_EXPORT
@@ -45,10 +46,6 @@ void ritual_ZN20QStringConverterBase5State5resetEv(
     QStringConverterBase::State *self) {
   self->reset();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
 
 //  reads the data member Flags QStringConverterBase::State::flags
 extern "C" Q_DECL_EXPORT
@@ -127,12 +124,6 @@ void ritual_set_20QStringConverterBase5State7clearFn(
     void *value) {
   self->clearFn = reinterpret_cast<QStringConverterBase::State::ClearDataFn>(value);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QStringConverterBase::State, as QMetaType::fromType
 //      gives it

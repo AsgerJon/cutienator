@@ -74,15 +74,6 @@
     "ritual_ZN13Qt3DAnimation21QAbstractClipAnimatorC1EPN8Qt3DCore5QNodeE": [
       "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation21QAbstractClipAnimatorC1ERNS_28QAbstractClipAnimatorPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation21QAbstractClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation21QAbstractClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAbstractClipAnimator": [
       "bool", "address", "chars", "address"
     ],

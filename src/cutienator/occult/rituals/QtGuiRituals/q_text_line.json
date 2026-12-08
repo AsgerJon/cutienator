@@ -51,17 +51,8 @@
     "ritual_ZNK9QTextLine9glyphRunsEii": [
       "address", "address", "int", "int"
     ],
-    "ritual_ZN9QTextLineC1EiP11QTextEngine": ["address", "int", "address"],
-    "ritual_ZN9QTextLine13layout_helperEi": ["nothing", "address", "int"],
-    "ritual_ZNK9QTextLine13draw_internalEP8QPainterRK7QPointFPKN11QTextLayout11FormatRangeE": [
-      "nothing", "address", "address", "address", "address"
-    ],
     "ritual_ZN9QTextLineD1Ev": ["nothing", "address"],
     "ritual_ZN9QTextLineC1ERKS_": ["address", "address"],
-    "ritual_get_9QTextLine5index": ["int", "address"],
-    "ritual_set_9QTextLine5index": ["nothing", "address", "int"],
-    "ritual_get_9QTextLine3eng": ["address", "address"],
-    "ritual_set_9QTextLine3eng": ["nothing", "address", "address"],
     "ritual_meta_type_QTextLine": ["address"]
   }
 }

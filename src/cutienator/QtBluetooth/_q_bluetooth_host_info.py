@@ -11,26 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QBluetoothAddress, QBluetoothHostInfoPrivate
+  from . import QBluetoothAddress
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
@@ -46,11 +38,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothHostInfo that has a ritual and that Python
-  can call so far, 8 names in all: '__eq__', '__ne__', 'address',
-  'setAddress', 'name', 'setName', 'equals', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QBluetoothHostInfo that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  can call so far, 6 names in all: '__eq__', '__ne__', 'address',
+  'setAddress', 'name', 'setName'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +50,11 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothHostInfo &QBluetoothHostInfo::operator=(const
     QBluetoothHostInfo &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'const QBluetoothHostInfoPrivate *QBluetoothHostInfo::d_func()
-    const': takes in Python what 'QBluetoothHostInfoPrivate
-    *QBluetoothHostInfo::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 13 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -82,33 +74,6 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(a: QBluetoothHostInfo, b: QBluetoothHostInfo) -> bool:
-    """
-    Calls Qt's 'bool QBluetoothHostInfo::equals(const QBluetoothHostInfo &a,
-    const QBluetoothHostInfo &b)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothhostinfo.html#equals
-
-    Parameters
-    ----------
-
-    a : QBluetoothHostInfo
-      Passed on as a value: Qt reads the C++ QBluetoothHostInfo, which stays
-      Python's own.
-
-    b : QBluetoothHostInfo
-      Passed on as a value: Qt reads the C++ QBluetoothHostInfo, which stays
-      Python's own.
-    """
-    #  bool QBluetoothHostInfo::equals(const QBluetoothHostInfo &a, const
-    #      QBluetoothHostInfo &b)
-    return Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,30 +92,12 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothHostInfo, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBluetoothHostInfoPrivate]:
-    """
-    Reads Qt's data member 'QBluetoothHostInfoPrivate *
-    QBluetoothHostInfo::d_ptr'.
-    """
-    #  reads the data member QBluetoothHostInfoPrivate *
-    #      QBluetoothHostInfo::d_ptr
-    address = self.uglySide.call('ritual_get_18QBluetoothHostInfo5d_ptr')
-    from . import QBluetoothHostInfoPrivate
-    return QBluetoothHostInfoPrivate._cuteAt(address)
 
   def address(self) -> QBluetoothAddress:
     """
@@ -188,23 +135,6 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QBluetoothHostInfoPrivate) -> None:
-    """
-    Writes Qt's data member 'QBluetoothHostInfoPrivate *
-    QBluetoothHostInfo::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QBluetoothHostInfoPrivate
-    if not isinstance(value, (QBluetoothHostInfoPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QBluetoothHostInfoPrivate, NoneType)
-    #  writes the data member QBluetoothHostInfoPrivate *
-    #      QBluetoothHostInfo::d_ptr
-    self.uglySide.call(
-        'ritual_set_18QBluetoothHostInfo5d_ptr', self._addressOf(value),
-    )
 
   @overload(QBluetoothAddress)
   def setAddress(self, address: QBluetoothAddress) -> None:
@@ -389,24 +319,6 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBluetoothHostInfoPrivate]:
-    """
-    Calls Qt's 'QBluetoothHostInfoPrivate *QBluetoothHostInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothhostinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBluetoothHostInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBluetoothHostInfoPrivate *QBluetoothHostInfo::d_func()
-    address = self.uglySide.call('ritual_ZN18QBluetoothHostInfo6d_funcEv')
-    from . import QBluetoothHostInfoPrivate
-    return QBluetoothHostInfoPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QBluetoothHostInfo>': the list of QBluetoothHostInfo, which

@@ -19,13 +19,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QMediaCaptureSession, QPlatformVideoFrameInput, QVideoFrame
-  from . import QVideoFrameFormat
+  from . import QMediaCaptureSession, QVideoFrame, QVideoFrameFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
   QVideoFrame = WAIT['QVideoFrame']
   QVideoFrameFormat = WAIT['QVideoFrameFormat']
 
@@ -46,10 +44,9 @@ class QVideoFrameInput(QObject):
   -----------
 
   Every function of Qt's QVideoFrameInput that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'sendVideoFrame',
-  'format', 'captureSession', 'readyToSendVideoFrame', 'setCaptureSession',
-  'platformVideoFrameInput', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'sendVideoFrame',
+  'format', 'captureSession', 'readyToSendVideoFrame'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +57,11 @@ class QVideoFrameInput(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoFrameInput::~QVideoFrameInput()': the destructor: Python
     never removes a C++ QVideoFrameInput.
-  - Qt's 'const QVideoFrameInputPrivate *QVideoFrameInput::d_func() const':
-    takes in Python what 'QVideoFrameInputPrivate
-    *QVideoFrameInput::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 19 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -220,60 +214,9 @@ class QVideoFrameInput(QObject):
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
 
-  def platformVideoFrameInput(self) -> Optional[QPlatformVideoFrameInput]:
-    """
-    Calls Qt's 'QPlatformVideoFrameInput
-    *QVideoFrameInput::platformVideoFrameInput() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvideoframeinput.html#platformVideoFrameInput
-
-    Returns
-    -------
-
-    Optional[QPlatformVideoFrameInput]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformVideoFrameInput *QVideoFrameInput::platformVideoFrameInput()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK16QVideoFrameInput23platformVideoFrameInputEv',
-    )
-    from . import QPlatformVideoFrameInput
-    return QPlatformVideoFrameInput._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      captureSession: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void QVideoFrameInput::setCaptureSession(QMediaCaptureSession
-    *captureSession)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvideoframeinput.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    captureSession : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QVideoFrameInput::setCaptureSession(QMediaCaptureSession
-    #      *captureSession)
-    self.uglySide.call(
-        'ritual_ZN16QVideoFrameInput17setCaptureSessionEP20QMediaCaptureSes'
-        'sion',
-        self._addressOf(captureSession),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,7 +252,7 @@ class QVideoFrameInput(QObject):
     #  QVideoFrameInput::QVideoFrameInput(QObject *parent)
     self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QVideoFrameInputC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QVideoFrameFormat)
@@ -344,7 +287,7 @@ class QVideoFrameInput(QObject):
     self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN16QVideoFrameInputC1ERK17QVideoFrameFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
+        self._valueOf(format), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,19 +343,3 @@ class QVideoFrameInput(QObject):
     self.uglySide.call(
         'ritual_ZN16QVideoFrameInput21readyToSendVideoFrameEv',
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QVideoFrameInputPrivate *QVideoFrameInput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideoframeinput.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QVideoFrameInputPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QVideoFrameInputPrivate *QVideoFrameInput::d_func()
-    return self.uglySide.call('ritual_ZN16QVideoFrameInput6d_funcEv')

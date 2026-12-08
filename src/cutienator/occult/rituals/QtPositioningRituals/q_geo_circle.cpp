@@ -1,42 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qgeocircle.h, Qt 6.12.0. Changes made here are lost.
-#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/qgeocircle.h>
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtPositioning/qgeoshape.h>
 #include <QtCore/qstring.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/qgeocircle.h>
-#include <QtPositioning/private/qgeocircle_p.h>
-#include <QtPositioning/qgeocoordinate.h>
-#include <QtCore/qnumeric.h>
-#include <QtPositioning/private/qlocationutils_p.h>
-#include <QtPositioning/private/qdoublevector2d_p.h>
-#include <QtPositioning/private/qdoublevector3d_p.h>
-#include <cmath>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtpositioning/src/positioning/qgeocircle.cpp, line 67, as _ZN10QGeoCircle6d_funcEv
-inline QGeoCirclePrivate *QGeoCircle::d_func()
-{
-    return static_cast<QGeoCirclePrivate *>(d_ptr.data());
-}
-
-//  from ../qtpositioning/src/positioning/qgeocircle.cpp, line 72, as _ZNK10QGeoCircle6d_funcEv
-inline const QGeoCirclePrivate *QGeoCircle::d_func() const
-{
-    return static_cast<const QGeoCirclePrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QGeoCircle::QGeoCircle()
 extern "C" Q_DECL_EXPORT
@@ -138,19 +106,6 @@ QString *ritual_ZNK10QGeoCircle8toStringEv(const QGeoCircle *self) {
   return new QString(self->toString());
 }
 
-//  QGeoCirclePrivate *QGeoCircle::d_func()
-extern "C" Q_DECL_EXPORT
-QGeoCirclePrivate *ritual_ZN10QGeoCircle6d_funcEv(QGeoCircle *self) {
-  return self->d_func();
-}
-
-//  const QGeoCirclePrivate *QGeoCircle::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGeoCirclePrivate *ritual_ZNK10QGeoCircle6d_funcEv(
-    const QGeoCircle *self) {
-  return self->d_func();
-}
-
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &stream, const QGeoCircle &circle)
 extern "C" Q_DECL_EXPORT
@@ -170,12 +125,6 @@ QDataStream *ritual_ZrsR11QDataStreamR10QGeoCircle(
   return &(operator>>(*stream, *circle));
 }
 #endif  // !defined(QT_NO_DATASTREAM)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QGeoCircle, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

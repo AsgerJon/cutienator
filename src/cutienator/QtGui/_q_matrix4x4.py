@@ -148,28 +148,12 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMatrix4x4, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  flagBits = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @flagBits.GET
-  def _getFlagBits(self) -> Flags:
-    """
-    Reads Qt's data member 'QMatrix4x4::Flags QMatrix4x4::flagBits'.
-    """
-    #  reads the data member Flags QMatrix4x4::flagBits
-    return QMatrix4x4.Flags(self.uglySide.call(
-        'ritual_get_10QMatrix4x48flagBits',
-    ))
 
   @overload(int)
   def column(self, index: int) -> QVector4D:
@@ -377,8 +361,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF QMatrix4x4::map(const QPointF &point) const
     address = self.uglySide.call(
-        'ritual_ZNK10QMatrix4x43mapERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZNK10QMatrix4x43mapERK7QPointF', self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -568,38 +551,9 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK10QMatrix4x45flagsEv',
     ))
 
-  def orthonormalInverse(self) -> QMatrix4x4:
-    """
-    Calls Qt's 'QMatrix4x4 QMatrix4x4::orthonormalInverse() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#orthonormalInverse
-
-    Returns
-    -------
-
-    QMatrix4x4
-      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
-    """
-    #  QMatrix4x4 QMatrix4x4::orthonormalInverse() const
-    address = self.uglySide.call(
-        'ritual_ZNK10QMatrix4x418orthonormalInverseEv',
-    )
-    return QMatrix4x4._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @flagBits.SET
-  def _setFlagBits(self, value: Flags) -> None:
-    """
-    Writes Qt's data member 'QMatrix4x4::Flags QMatrix4x4::flagBits'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QMatrix4x4.Flags):
-      raise TypeException('flagBits', value, QMatrix4x4.Flags)
-    #  writes the data member Flags QMatrix4x4::flagBits
-    self.uglySide.call('ritual_set_10QMatrix4x48flagBits', value.value)
 
   @overload(int, QVector4D)
   def setColumn(self, index: int, value: QVector4D) -> None:
@@ -1089,7 +1043,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  QPointF operator*(const QMatrix4x4 &matrix, const QPointF &point)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZmlRK10QMatrix4x4RK7QPointF',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(point, 'QPointF'),
+        CuteMixin._valueOf(self), CuteMixin._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1183,7 +1137,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  QPointF operator*(const QPointF &point, const QMatrix4x4 &matrix)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZmlRK7QPointFRK10QMatrix4x4',
-        CuteMixin._valueOf(point, 'QPointF'), CuteMixin._valueOf(self),
+        CuteMixin._valueOf(point), CuteMixin._valueOf(self),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2148,38 +2102,6 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QMatrix4x415projectedRotateEffff', angle, x, y, z,
     )
-
-  @overload(int, int)
-  def toGenericMatrix_impl(self, n: int, m: int) -> float:
-    """
-    Calls Qt's 'void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int
-    m) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmatrix4x4.html#toGenericMatrix_impl
-
-    Parameters
-    ----------
-
-    n : int
-      Passed on as it is.
-
-    m : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    float
-      What Qt left in 'dst', in that order.
-    """
-    #  void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m) const
-    dst = ctypes.c_float()
-    self.uglySide.call(
-        'ritual_ZNK10QMatrix4x420toGenericMatrix_implEPfii',
-        ctypes.addressof(dst), n, m,
-    )
-    return dst.value
 
   def normalMatrix(self) -> QMatrix3x3:
     """

@@ -47,10 +47,10 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
   -----------
 
   Every function of Qt's Qt3DRender::QPaintedTextureImage that has a ritual
-  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'width', 'height', 'size', 'update', 'setWidth', 'setHeight', 'setSize',
-  'widthChanged', 'heightChanged', 'sizeChanged', 'paint', 'd_func',
-  'dataGenerator'. It can be made from Python, in 1 way; see '__init__'.
+  'widthChanged', 'heightChanged', 'sizeChanged', 'paint', 'dataGenerator'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +61,11 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPaintedTextureImage::~QPaintedTextureImage()': the
     destructor: Python never removes a C++ Qt3DRender::QPaintedTextureImage.
-  - Qt's 'const QPaintedTextureImagePrivate
-    *Qt3DRender::QPaintedTextureImage::d_func() const': takes in Python what
-    'QPaintedTextureImagePrivate *Qt3DRender::QPaintedTextureImage::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -501,25 +497,3 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-
-  def d_func(self) -> Optional[Qt3DRender.QPaintedTextureImagePrivate]:
-    """
-    Calls Qt's 'QPaintedTextureImagePrivate
-    *Qt3DRender::QPaintedTextureImage::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimage.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPaintedTextureImagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPaintedTextureImagePrivate
-    #      *Qt3DRender::QPaintedTextureImage::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender20QPaintedTextureImage6d_funcEv',
-    )
-    return Qt3DRender.QPaintedTextureImagePrivate._cuteAt(address)

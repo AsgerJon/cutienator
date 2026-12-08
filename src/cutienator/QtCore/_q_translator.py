@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QList, QObject
+from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -43,9 +43,9 @@ class QTranslator(QObject):
   -----------
 
   Every function of Qt's QTranslator that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'translate', 'isEmpty',
-  'language', 'filePath', 'load', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 7 names in all: 'metaObject', 'tr', 'translate', 'isEmpty',
+  'language', 'filePath', 'load'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,13 +56,11 @@ class QTranslator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTranslator::~QTranslator()': the destructor: Python never removes
     a C++ QTranslator.
-  - Qt's 'const QTranslatorPrivate *QTranslator::d_func() const': takes in
-    Python what 'QTranslatorPrivate *QTranslator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 19 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -342,7 +340,7 @@ class QTranslator(QObject):
     #  QTranslator::QTranslator(QObject *parent)
     self._noteCreation(QTranslator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QTranslatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,33 +488,3 @@ class QTranslator(QObject):
         'ritual_ZN11QTranslator4loadEPKhiRK7QString',
         data[0], len, directory,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QTranslatorPrivate *QTranslator::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtranslator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QTranslatorPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QTranslatorPrivate *QTranslator::d_func()
-    return self.uglySide.call('ritual_ZN11QTranslator6d_funcEv')
-
-
-#  Qt's 'QList<QTranslator *>': the list of QTranslator, which
-#  'QList[QTranslator]' gives. It is made here, so that there is one as soon
-#  as there can be a QTranslator. Qt has a name of its own for it.
-QTranslatorList = QList.createSpecialization(
-    QTranslator, 'address',
-    name='QTranslatorList',
-    make='ritual_list_make_QTranslator_ptr',
-    add='ritual_list_add_QTranslator_ptr',
-    size='ritual_list_size_QTranslator_ptr',
-    at='ritual_list_at_QTranslator_ptr',
-    drop='ritual_list_drop_QTranslator_ptr',
-)

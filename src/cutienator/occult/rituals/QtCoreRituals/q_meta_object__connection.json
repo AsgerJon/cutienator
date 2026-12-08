@@ -5,10 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN11QMetaObject10ConnectionC1EPv": ["address", "address"],
-    "ritual_ZNK11QMetaObject10Connection18isConnected_helperEv": [
-      "bool", "address"
-    ],
     "ritual_ZN11QMetaObject10ConnectionD1Ev": ["nothing", "address"],
     "ritual_ZN11QMetaObject10ConnectionC1Ev": ["address"],
     "ritual_ZN11QMetaObject10ConnectionC1ERKS0_": ["address", "address"],
@@ -21,10 +17,6 @@
       "address", "address", "address"
     ],
     "ritual_ZN11QMetaObject10Connection4swapERS0_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_11QMetaObject10Connection5d_ptr": ["address", "address"],
-    "ritual_set_11QMetaObject10Connection5d_ptr": [
       "nothing", "address", "address"
     ],
     "ritual_list_make_QMetaObject__Connection": ["address"],

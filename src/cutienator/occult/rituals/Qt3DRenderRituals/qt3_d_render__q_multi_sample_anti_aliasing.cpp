@@ -249,21 +249,7 @@ QString *ritual_ZN10Qt3DRender24QMultiSampleAntiAliasing2trEPKcS2_i(
   return new QString(Qt3DRender::QMultiSampleAntiAliasing::tr(s, c, n));
 }
 
-//  Qt3DRender::QMultiSampleAntiAliasingPrivate
-//      *Qt3DRender::QMultiSampleAntiAliasing::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QMultiSampleAntiAliasingPrivate *ritual_ZN10Qt3DRender24QMultiSampleAntiAliasing6d_funcEv(
-    Qt3DRender::QMultiSampleAntiAliasing *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QMultiSampleAntiAliasingPrivate
-//      *Qt3DRender::QMultiSampleAntiAliasing::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QMultiSampleAntiAliasingPrivate *ritual_ZNK10Qt3DRender24QMultiSampleAntiAliasing6d_funcEv(
-    const Qt3DRender::QMultiSampleAntiAliasing *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QMultiSampleAntiAliasing, for
 //      the function named by the key

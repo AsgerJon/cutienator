@@ -1498,19 +1498,7 @@ void ritual_ZN14QWebEngineView9dropEventEP10QDropEvent(
 }
 #endif  // QT_CONFIG(draganddrop)
 
-//  QWebEngineViewPrivate *QWebEngineView::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineViewPrivate *ritual_ZN14QWebEngineView6d_funcEv(
-    QWebEngineView *self) {
-  return self->d_func();
-}
 
-//  const QWebEngineViewPrivate *QWebEngineView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEngineViewPrivate *ritual_ZNK14QWebEngineView6d_funcEv(
-    const QWebEngineView *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQWebEngineView, for the function named
 //      by the key

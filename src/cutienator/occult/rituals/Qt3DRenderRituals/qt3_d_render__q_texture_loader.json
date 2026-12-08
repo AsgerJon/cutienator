@@ -38,10 +38,6 @@
     "ritual_ZN10Qt3DRender14QTextureLoader15mirroredChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DRender14QTextureLoader6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QTextureLoader6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QTextureLoader": [
       "bool", "address", "chars", "address"
     ],

@@ -188,13 +188,6 @@ QPointF *ritual_ZNK6QPoint8toPointFEv(const QPoint *self) {
   return new QPointF(self->toPointF());
 }
 
-//  QPoint::QPoint(Representation xpos, Representation ypos)
-extern "C" Q_DECL_EXPORT
-QPoint *ritual_ZN6QPointC1EN9QtPrivate16QCheckedIntegers11QCheckedIntIiNS1_13SafeCheckImplIiEENS1_18AssertReportPolicyEEES6_(
-    const QPoint::Representation *xpos,
-    const QPoint::Representation *ypos) {
-  return new QPoint(*xpos, *ypos);
-}
 
 //  QPoint::~QPoint()
 extern "C" Q_DECL_EXPORT

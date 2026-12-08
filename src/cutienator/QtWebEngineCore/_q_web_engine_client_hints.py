@@ -49,7 +49,8 @@ class QWebEngineClientHints(QObject):
   'setPlatform', 'setModel', 'setIsMobile', 'setFullVersion',
   'setPlatformVersion', 'setBitness', 'setFullVersionList', 'setIsWow64',
   'setFormFactors', 'isAllClientHintsEnabled', 'setAllClientHintsEnabled',
-  'resetAll'. It can be made from Python, in 1 way; see '__init__'.
+  'resetAll'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +65,7 @@ class QWebEngineClientHints(QObject):
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 33 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -570,34 +571,6 @@ class QWebEngineClientHints(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, profileAdapter: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
-    ProfileAdapter *profileAdapter)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineclienthints.html#QWebEngineClientHints
-
-    Parameters
-    ----------
-
-    profileAdapter : Optional[int]
-      The address of a 'QtWebEngineCore::ProfileAdapter', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  QWebEngineClientHints::QWebEngineClientHints(QtWebEngineCore::
-    #      ProfileAdapter *profileAdapter)
-    self._noteCreation(QWebEngineClientHints, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN21QWebEngineClientHintsC1EPN15QtWebEngineCore14ProfileAda'
-        'pterE',
-        profileAdapter,
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtNetwork/qsslcertificate.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QWebEngineProfileBuilder::QWebEngineProfileBuilder()
 extern "C" Q_DECL_EXPORT
@@ -106,12 +107,6 @@ QWebEngineProfileBuilder *ritual_ZN24QWebEngineProfileBuilder32setAdditionalTrus
       self->setAdditionalTrustedCertificates(
           *additionalTrustedCertificates));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QWebEngineProfileBuilder, as QMetaType::fromType gives
 //      it

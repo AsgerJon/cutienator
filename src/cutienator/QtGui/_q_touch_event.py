@@ -277,8 +277,7 @@ class QTouchEvent(QPointerEvent):
       raise TypeException('m_target', value, QObject, NoneType)
     #  writes the data member QObject * QTouchEvent::m_target
     self.uglySide.call(
-        'ritual_set_11QTouchEvent8m_target',
-        self._addressOf(value, 'QObject'),
+        'ritual_set_11QTouchEvent8m_target', self._addressOf(value),
     )
 
   @m_touchPointStates.SET

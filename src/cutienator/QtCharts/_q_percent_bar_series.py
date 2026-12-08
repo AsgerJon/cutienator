@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QPercentBarSeriesPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,8 +38,8 @@ class QPercentBarSeries(QAbstractBarSeries):
   -----------
 
   Every function of Qt's QPercentBarSeries that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'type', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'type'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +50,11 @@ class QPercentBarSeries(QAbstractBarSeries):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPercentBarSeries::~QPercentBarSeries()': the destructor: Python
     never removes a C++ QPercentBarSeries.
-  - Qt's 'const QPercentBarSeriesPrivate *QPercentBarSeries::d_func() const':
-    takes in Python what 'QPercentBarSeriesPrivate
-    *QPercentBarSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 13 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 13 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -226,7 +222,7 @@ class QPercentBarSeries(QAbstractBarSeries):
     #  QPercentBarSeries::QPercentBarSeries(QObject *parent)
     self._noteCreation(QPercentBarSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QPercentBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,21 +244,3 @@ class QPercentBarSeries(QAbstractBarSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPercentBarSeriesPrivate]:
-    """
-    Calls Qt's 'QPercentBarSeriesPrivate *QPercentBarSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpercentbarseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPercentBarSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPercentBarSeriesPrivate *QPercentBarSeries::d_func()
-    address = self.uglySide.call('ritual_ZN17QPercentBarSeries6d_funcEv')
-    from . import QPercentBarSeriesPrivate
-    return QPercentBarSeriesPrivate._cuteAt(address)

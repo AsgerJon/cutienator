@@ -3,12 +3,6 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN10QtTaskTree19QThreadFunctionBase6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10QtTaskTree19QThreadFunctionBase6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN10QtTaskTree19QThreadFunctionBaseD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree19QThreadFunctionBaseC1Ev": ["address"],
     "ritual_ZN10QtTaskTree19QThreadFunctionBase13setThreadPoolEP11QThreadPool": [

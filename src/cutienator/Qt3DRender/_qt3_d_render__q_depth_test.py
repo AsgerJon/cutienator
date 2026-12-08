@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,9 +40,9 @@ class QDepthTest(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QDepthTest that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'depthFunction', 'setDepthFunction', 'depthFunctionChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'depthFunction', 'setDepthFunction', 'depthFunctionChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QDepthTest(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QDepthTest::~QDepthTest()': the destructor: Python
     never removes a C++ Qt3DRender::QDepthTest.
-  - Qt's 'const QDepthTestPrivate *Qt3DRender::QDepthTest::d_func() const':
-    takes in Python what 'QDepthTestPrivate
-    *Qt3DRender::QDepthTest::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -322,22 +319,3 @@ class QDepthTest(Qt3DRender.QRenderState):
         'hFunctionE',
         depthFunction.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QDepthTestPrivate]:
-    """
-    Calls Qt's 'QDepthTestPrivate *Qt3DRender::QDepthTest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qdepthtest.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QDepthTestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDepthTestPrivate *Qt3DRender::QDepthTest::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QDepthTest6d_funcEv',
-    )
-    return Qt3DRender.QDepthTestPrivate._cuteAt(address)

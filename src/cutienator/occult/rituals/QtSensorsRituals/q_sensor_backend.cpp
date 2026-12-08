@@ -418,30 +418,8 @@ void ritual_ZN14QSensorBackend11sensorErrorEi(
   self->sensorError(error);
 }
 
-//  void QSensorBackend::setReadings(QSensorReading *device, QSensorReading
-//      *filter, QSensorReading *cache)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QSensorBackend11setReadingsEP14QSensorReadingS1_S1_(
-    QSensorBackend *self,
-    QSensorReading *device,
-    QSensorReading *filter,
-    QSensorReading *cache) {
-  self->setReadings(device, filter, cache);
-}
 
-//  QSensorBackendPrivate *QSensorBackend::d_func()
-extern "C" Q_DECL_EXPORT
-QSensorBackendPrivate *ritual_ZN14QSensorBackend6d_funcEv(
-    QSensorBackend *self) {
-  return self->d_func();
-}
 
-//  const QSensorBackendPrivate *QSensorBackend::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSensorBackendPrivate *ritual_ZNK14QSensorBackend6d_funcEv(
-    const QSensorBackend *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQSensorBackend, for the function named
 //      by the key

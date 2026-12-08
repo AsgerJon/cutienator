@@ -38,8 +38,6 @@
     "ritual_ZN15QGrpcClientBase28setOperationResponseMetaTypeEP14QGrpcOperation9QMetaType": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QGrpcClientBase6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QGrpcClientBase6d_funcEv": ["address", "address"],
     "ritual_ZN15QGrpcClientBase5eventEP6QEvent": [
       "bool", "address", "address"
     ],

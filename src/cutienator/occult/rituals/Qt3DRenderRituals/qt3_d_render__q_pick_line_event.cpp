@@ -279,21 +279,7 @@ Qt3DRender::QPickLineEvent *ritual_ZN10Qt3DRender14QPickLineEventC1ERK7QPointFRK
       modifiers);
 }
 
-//  Qt3DRender::QPickLineEventPrivate *
-//      Qt3DRender::QPickLineEvent::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QPickLineEventPrivate *ritual_ZN10Qt3DRender14QPickLineEvent6d_funcEv(
-    Qt3DRender::QPickLineEvent *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QPickLineEventPrivate *
-//      Qt3DRender::QPickLineEvent::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QPickLineEventPrivate *ritual_ZNK10Qt3DRender14QPickLineEvent6d_funcEv(
-    const Qt3DRender::QPickLineEvent *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QPickLineEvent, for the
 //      function named by the key

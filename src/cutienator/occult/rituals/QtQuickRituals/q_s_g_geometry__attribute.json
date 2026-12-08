@@ -10,9 +10,9 @@
     "ritual_ZN11QSGGeometry9Attribute23createWithAttributeTypeEiiiNS_13AttributeTypeE": [
       "address", "int", "int", "int", "int"
     ],
-    "ritual_ZN11QSGGeometry9AttributeD1Ev": ["nothing", "address"],
     "ritual_ZN11QSGGeometry9AttributeC1Ev": ["address"],
     "ritual_ZN11QSGGeometry9AttributeC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QSGGeometry9AttributeD1Ev": ["nothing", "address"],
     "ritual_get_11QSGGeometry9Attribute8position": ["int", "address"],
     "ritual_set_11QSGGeometry9Attribute8position": [
       "nothing", "address", "int"

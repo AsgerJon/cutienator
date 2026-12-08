@@ -11,9 +11,6 @@
     ],
     "ritual_ZN16QGeoPositionInfoC1ERKS_": ["address", "address"],
     "ritual_ZN16QGeoPositionInfoC1EOS_": ["address", "address"],
-    "ritual_ZN16QGeoPositionInfoC1ER23QGeoPositionInfoPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN16QGeoPositionInfoD1Ev": ["nothing", "address"],
     "ritual_ZN16QGeoPositionInfoaSERKS_": ["address", "address", "address"],
     "ritual_ZN16QGeoPositionInfoaSEOS_": ["address", "address", "address"],
@@ -44,13 +41,7 @@
       "bool", "address", "int"
     ],
     "ritual_ZN16QGeoPositionInfo6detachEv": ["nothing", "address"],
-    "ritual_ZN16QGeoPositionInfo6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
     "ritual_Zls6QDebugRK16QGeoPositionInfo": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QGeoPositionInfo14debugStreamingE6QDebugRKS_": [
       "address", "address", "address"
     ],
     "ritual_ZlsR11QDataStreamRK16QGeoPositionInfo": [
@@ -59,22 +50,10 @@
     "ritual_ZrsR11QDataStreamR16QGeoPositionInfo": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamRKS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRS_": [
-      "address", "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamN16QGeoPositionInfo9AttributeE": [
       "address", "address", "int"
     ],
     "ritual_ZrsR11QDataStreamRN16QGeoPositionInfo9AttributeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamNS_9AttributeE": [
-      "address", "address", "int"
-    ],
-    "ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRNS_9AttributeE": [
       "address", "address", "address"
     ],
     "ritual_map_make_QHash_QGeoPositionInfo__Attribute_qreal": ["address"],

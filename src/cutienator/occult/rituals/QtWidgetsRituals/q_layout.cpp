@@ -212,10 +212,10 @@ public:
   //  int QLayout::spacing() const
   int spacing() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQLayoutCall0 call = reinterpret_cast<CuteQLayoutCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall0 cuteCall = reinterpret_cast<CuteQLayoutCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayout::spacing();
   }
@@ -223,10 +223,10 @@ public:
   //  void QLayout::setSpacing(int a0)
   void setSpacing(int a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQLayoutCall1 call = reinterpret_cast<CuteQLayoutCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall1 cuteCall = reinterpret_cast<CuteQLayoutCall1>(taken[1]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLayout::setSpacing(a0);
   }
@@ -234,10 +234,10 @@ public:
   //  void QLayout::invalidate()
   void invalidate() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQLayoutCall2 call = reinterpret_cast<CuteQLayoutCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall2 cuteCall = reinterpret_cast<CuteQLayoutCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLayout::invalidate();
   }
@@ -245,10 +245,10 @@ public:
   //  QRect QLayout::geometry() const
   QRect geometry() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQLayoutCall3 call = reinterpret_cast<CuteQLayoutCall3>(taken[3]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQLayoutCall3 cuteCall = reinterpret_cast<CuteQLayoutCall3>(taken[3]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QLayout::geometry();
   }
@@ -256,20 +256,20 @@ public:
   //  void QLayout::addItem(QLayoutItem *a0)
   void addItem(QLayoutItem *a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQLayoutCall4 call = reinterpret_cast<CuteQLayoutCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall4 cuteCall = reinterpret_cast<CuteQLayoutCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  Qt::Orientations QLayout::expandingDirections() const
   Qt::Orientations expandingDirections() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQLayoutCall5 call = reinterpret_cast<CuteQLayoutCall5>(taken[5]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::Orientation>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall5 cuteCall = reinterpret_cast<CuteQLayoutCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::Orientation>::fromInt(cuteGiven);
     }
     return QLayout::expandingDirections();
   }
@@ -277,10 +277,10 @@ public:
   //  QSize QLayout::minimumSize() const
   QSize minimumSize() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQLayoutCall6 call = reinterpret_cast<CuteQLayoutCall6>(taken[6]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQLayoutCall6 cuteCall = reinterpret_cast<CuteQLayoutCall6>(taken[6]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QLayout::minimumSize();
   }
@@ -288,10 +288,10 @@ public:
   //  QSize QLayout::maximumSize() const
   QSize maximumSize() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQLayoutCall7 call = reinterpret_cast<CuteQLayoutCall7>(taken[7]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQLayoutCall7 cuteCall = reinterpret_cast<CuteQLayoutCall7>(taken[7]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QLayout::maximumSize();
   }
@@ -299,10 +299,10 @@ public:
   //  void QLayout::setGeometry(const QRect &a0)
   void setGeometry(const QRect &a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQLayoutCall8 call = reinterpret_cast<CuteQLayoutCall8>(taken[8]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall8 cuteCall = reinterpret_cast<CuteQLayoutCall8>(taken[8]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLayout::setGeometry(a0);
   }
@@ -310,32 +310,32 @@ public:
   //  QLayoutItem *QLayout::itemAt(int index) const
   QLayoutItem *itemAt(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQLayoutCall9 call = reinterpret_cast<CuteQLayoutCall9>(taken[9]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QLayoutItem *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall9 cuteCall = reinterpret_cast<CuteQLayoutCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayoutItem *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QLayoutItem *QLayout::takeAt(int index)
   QLayoutItem *takeAt(int index) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQLayoutCall10 call = reinterpret_cast<CuteQLayoutCall10>(taken[10]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QLayoutItem *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall10 cuteCall = reinterpret_cast<CuteQLayoutCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayoutItem *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  int QLayout::indexOf(const QWidget *a0) const
   int indexOf(const QWidget *a0) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQLayoutCall11 call = reinterpret_cast<CuteQLayoutCall11>(taken[11]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall11 cuteCall = reinterpret_cast<CuteQLayoutCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayout::indexOf(a0);
   }
@@ -343,10 +343,10 @@ public:
   //  int QLayout::indexOf(const QLayoutItem *a0) const
   int indexOf(const QLayoutItem *a0) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQLayoutCall12 call = reinterpret_cast<CuteQLayoutCall12>(taken[12]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall12 cuteCall = reinterpret_cast<CuteQLayoutCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayout::indexOf(a0);
   }
@@ -354,21 +354,21 @@ public:
   //  int QLayout::count() const
   int count() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQLayoutCall13 call = reinterpret_cast<CuteQLayoutCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall13 cuteCall = reinterpret_cast<CuteQLayoutCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  bool QLayout::isEmpty() const
   bool isEmpty() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQLayoutCall14 call = reinterpret_cast<CuteQLayoutCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall14 cuteCall = reinterpret_cast<CuteQLayoutCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayout::isEmpty();
   }
@@ -376,10 +376,10 @@ public:
   //  QSizePolicy::ControlTypes QLayout::controlTypes() const
   QSizePolicy::ControlTypes controlTypes() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQLayoutCall15 call = reinterpret_cast<CuteQLayoutCall15>(taken[15]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSizePolicy::ControlType>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall15 cuteCall = reinterpret_cast<CuteQLayoutCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSizePolicy::ControlType>::fromInt(cuteGiven);
     }
     return QLayout::controlTypes();
   }
@@ -391,10 +391,10 @@ public:
       QWidget *to,
       Qt::FindChildOptions options) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQLayoutCall16 call = reinterpret_cast<CuteQLayoutCall16>(taken[16]);
-      void * given = call(this, from, to, static_cast<int>(options.toInt()), &handled);
-      if (handled) return static_cast<QLayoutItem *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall16 cuteCall = reinterpret_cast<CuteQLayoutCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, from, to, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled) return static_cast<QLayoutItem *>(cuteGiven);
     }
     return QLayout::replaceWidget(from, to, options);
   }
@@ -402,10 +402,10 @@ public:
   //  QLayout *QLayout::layout()
   QLayout *layout() override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQLayoutCall17 call = reinterpret_cast<CuteQLayoutCall17>(taken[17]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall17 cuteCall = reinterpret_cast<CuteQLayoutCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
     return QLayout::layout();
   }
@@ -414,10 +414,10 @@ public:
   //  void QLayout::childEvent(QChildEvent *e)
   void childEvent(QChildEvent *e) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQLayoutCall18 call = reinterpret_cast<CuteQLayoutCall18>(taken[18]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall18 cuteCall = reinterpret_cast<CuteQLayoutCall18>(taken[18]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLayout::childEvent(e);
   }
@@ -427,10 +427,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQLayoutCall19 call = reinterpret_cast<CuteQLayoutCall19>(taken[19]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall19 cuteCall = reinterpret_cast<CuteQLayoutCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -440,10 +440,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQLayoutCall20 call = reinterpret_cast<CuteQLayoutCall20>(taken[20]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall20 cuteCall = reinterpret_cast<CuteQLayoutCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -453,10 +453,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQLayoutCall21 call = reinterpret_cast<CuteQLayoutCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall21 cuteCall = reinterpret_cast<CuteQLayoutCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -466,10 +466,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQLayoutCall22 call = reinterpret_cast<CuteQLayoutCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall22 cuteCall = reinterpret_cast<CuteQLayoutCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -479,10 +479,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQLayoutCall23 call = reinterpret_cast<CuteQLayoutCall23>(taken[23]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall23 cuteCall = reinterpret_cast<CuteQLayoutCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -492,10 +492,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQLayoutCall24 call = reinterpret_cast<CuteQLayoutCall24>(taken[24]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLayoutCall24 cuteCall = reinterpret_cast<CuteQLayoutCall24>(taken[24]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -504,21 +504,21 @@ public:
   //  QSize QLayoutItem::sizeHint() const
   QSize sizeHint() const override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQLayoutCall25 call = reinterpret_cast<CuteQLayoutCall25>(taken[25]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQLayoutCall25 cuteCall = reinterpret_cast<CuteQLayoutCall25>(taken[25]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSize();
   }
 
   //  bool QLayoutItem::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQLayoutCall26 call = reinterpret_cast<CuteQLayoutCall26>(taken[26]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall26 cuteCall = reinterpret_cast<CuteQLayoutCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayoutItem::hasHeightForWidth();
   }
@@ -526,10 +526,10 @@ public:
   //  int QLayoutItem::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQLayoutCall27 call = reinterpret_cast<CuteQLayoutCall27>(taken[27]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall27 cuteCall = reinterpret_cast<CuteQLayoutCall27>(taken[27]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayoutItem::heightForWidth(a0);
   }
@@ -537,10 +537,10 @@ public:
   //  int QLayoutItem::minimumHeightForWidth(int a0) const
   int minimumHeightForWidth(int a0) const override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQLayoutCall28 call = reinterpret_cast<CuteQLayoutCall28>(taken[28]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLayoutCall28 cuteCall = reinterpret_cast<CuteQLayoutCall28>(taken[28]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLayoutItem::minimumHeightForWidth(a0);
   }
@@ -548,10 +548,10 @@ public:
   //  QWidget *QLayoutItem::widget() const
   QWidget *widget() const override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQLayoutCall29 call = reinterpret_cast<CuteQLayoutCall29>(taken[29]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall29 cuteCall = reinterpret_cast<CuteQLayoutCall29>(taken[29]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QLayoutItem::widget();
   }
@@ -559,10 +559,10 @@ public:
   //  QSpacerItem *QLayoutItem::spacerItem()
   QSpacerItem *spacerItem() override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQLayoutCall30 call = reinterpret_cast<CuteQLayoutCall30>(taken[30]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSpacerItem *>(given);
+      int cuteHandled = 0;
+      CuteQLayoutCall30 cuteCall = reinterpret_cast<CuteQLayoutCall30>(taken[30]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSpacerItem *>(cuteGiven);
     }
     return QLayoutItem::spacerItem();
   }
@@ -642,18 +642,6 @@ int ritual_ZN7QLayout11qt_metacallEN11QMetaObject4CallEiPPv(
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZN7QLayout2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QLayout::tr(s, c, n));
-}
-
-//  QLayoutPrivate *QLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QLayoutPrivate *ritual_ZN7QLayout6d_funcEv(QLayout *self) {
-  return self->d_func();
-}
-
-//  const QLayoutPrivate *QLayout::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLayoutPrivate *ritual_ZNK7QLayout6d_funcEv(const QLayout *self) {
-  return self->d_func();
 }
 
 //  QLayout::QLayout(QWidget *parent)
@@ -1059,22 +1047,6 @@ QRect *ritual_ZNK7QLayout13alignmentRectERK5QRect(
     const QLayout *self,
     const QRect *a0) {
   return new QRect(self->alignmentRect(*a0));
-}
-
-//  QLayout::QLayout(QLayoutPrivate &d, QLayout *a1, QWidget *a2)
-extern "C" Q_DECL_EXPORT
-QLayout *ritual_ZN7QLayoutC1ER14QLayoutPrivatePS_P7QWidget(
-    QLayoutPrivate *d,
-    QLayout *a1,
-    QWidget *a2) {
-  return new CuteQLayout(*d, a1, a2);
-}
-
-//  void QLayout::activateRecursiveHelper(QLayoutItem *item)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QLayout23activateRecursiveHelperEP11QLayoutItem(
-    QLayoutItem *item) {
-  QLayout::activateRecursiveHelper(item);
 }
 
 //  QLayout as the QLayoutItem it is built on

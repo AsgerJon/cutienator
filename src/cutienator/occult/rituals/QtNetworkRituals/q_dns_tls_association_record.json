@@ -31,6 +31,8 @@
       "unsigned char", "address"
     ],
     "ritual_ZNK24QDnsTlsAssociationRecord5valueEv": ["address", "address"],
+    "ritual_meta_type_QDnsTlsAssociationRecord": ["address"],
+    "ritual_method_list_QDnsTlsAssociationRecord": ["address"],
     "ritual_list_make_QDnsTlsAssociationRecord": ["address"],
     "ritual_list_add_QDnsTlsAssociationRecord": [
       "nothing", "address", "address"
@@ -40,8 +42,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QDnsTlsAssociationRecord": ["nothing", "address"],
-    "ritual_meta_type_QDnsTlsAssociationRecord": ["address"],
-    "ritual_method_list_QDnsTlsAssociationRecord": ["address"],
     "ritual_list_meta_type_QDnsTlsAssociationRecord": ["address"],
     "ritual_list_meta_sequence_QDnsTlsAssociationRecord": ["address"]
   }

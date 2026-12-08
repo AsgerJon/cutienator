@@ -8,10 +8,10 @@
     "ritual_ZNK21QSqlDriverCreatorBase12createObjectEv": [
       "address", "address"
     ],
+    "ritual_ZN21QSqlDriverCreatorBaseC1Ev": ["address"],
     "ritual_take_QSqlDriverCreatorBase": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN21QSqlDriverCreatorBaseC1Ev": ["address"],
     "ritual_meta_type_QSqlDriverCreatorBase": ["address"]
   }
 }

@@ -15,13 +15,6 @@ QMetaAssociation *ritual_ZN16QMetaAssociationC1Ev() {
   return new QMetaAssociation();
 }
 
-//  QMetaAssociation::QMetaAssociation(const
-//      QtMetaContainerPrivate::QMetaAssociationInterface *d)
-extern "C" Q_DECL_EXPORT
-QMetaAssociation *ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAssociationInterfaceE(
-    const QtMetaContainerPrivate::QMetaAssociationInterface *d) {
-  return new QMetaAssociation(d);
-}
 
 //  QMetaType QMetaAssociation::keyMetaType() const
 extern "C" Q_DECL_EXPORT
@@ -241,13 +234,6 @@ void *ritual_ZNK16QMetaAssociation24createConstIteratorAtKeyEPKvS1_(
   return self->createConstIteratorAtKey(container, key);
 }
 
-//  const QtMetaContainerPrivate::QMetaAssociationInterface
-//      *QMetaAssociation::iface() const
-extern "C" Q_DECL_EXPORT
-const QtMetaContainerPrivate::QMetaAssociationInterface *ritual_ZNK16QMetaAssociation5ifaceEv(
-    const QMetaAssociation *self) {
-  return self->iface();
-}
 
 //  bool operator==(const QMetaAssociation &lhs, const QMetaAssociation &rhs)
 extern "C" Q_DECL_EXPORT
@@ -265,13 +251,6 @@ bool ritual_ZneRK16QMetaAssociationS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  const QtMetaContainerPrivate::QMetaAssociationInterface
-//      *QMetaAssociation::d() const
-extern "C" Q_DECL_EXPORT
-const QtMetaContainerPrivate::QMetaAssociationInterface *ritual_ZNK16QMetaAssociation1dEv(
-    const QMetaAssociation *self) {
-  return self->d();
-}
 
 //  QMetaAssociation::~QMetaAssociation()
 extern "C" Q_DECL_EXPORT

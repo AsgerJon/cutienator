@@ -284,7 +284,7 @@ class QOpenGLTimeMonitor(QObject):
     #  QOpenGLTimeMonitor::QOpenGLTimeMonitor(QObject *parent)
     self._noteCreation(QOpenGLTimeMonitor, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLTimeMonitorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,22 +345,6 @@ class QOpenGLTimeMonitor(QObject):
     """
     #  void QOpenGLTimeMonitor::reset()
     self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor5resetEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopengltimemonitor.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLTimeMonitorPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
-    return self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor6d_funcEv')
 
   def waitForIntervals(self) -> QList['quint64']:
     """

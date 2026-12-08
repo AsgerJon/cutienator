@@ -12,17 +12,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QBindingStatus(CuteMixin, metaclass=MetaCute):
@@ -39,9 +34,8 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QBindingStatus yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QBindingStatus that Python
-  can read are attributes, 4 in all: 'currentlyEvaluatingBinding',
-  'currentCompatProperty', 'threadId', 'groupUpdateData'; see the section
-  'NAMESPACE'.
+  can read are attributes, 2 in all: 'threadId', 'groupUpdateData'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,8 +89,6 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  currentlyEvaluatingBinding = Field()
-  currentCompatProperty = Field()
   threadId = Field()
   groupUpdateData = Field()
 
@@ -105,36 +97,6 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @currentlyEvaluatingBinding.GET
-  def _getCurrentlyEvaluatingBinding(
-      self,
-  ) -> Optional[QtPrivate.BindingEvaluationState]:
-    """
-    Reads Qt's data member 'QtPrivate::BindingEvaluationState *
-    QBindingStatus::currentlyEvaluatingBinding'.
-    """
-    #  reads the data member QtPrivate::BindingEvaluationState *
-    #      QBindingStatus::currentlyEvaluatingBinding
-    address = self.uglySide.call(
-        'ritual_get_14QBindingStatus26currentlyEvaluatingBinding',
-    )
-    return QtPrivate.BindingEvaluationState._cuteAt(address)
-
-  @currentCompatProperty.GET
-  def _getCurrentCompatProperty(
-      self,
-  ) -> Optional[QtPrivate.CompatPropertySafePoint]:
-    """
-    Reads Qt's data member 'QtPrivate::CompatPropertySafePoint *
-    QBindingStatus::currentCompatProperty'.
-    """
-    #  reads the data member QtPrivate::CompatPropertySafePoint *
-    #      QBindingStatus::currentCompatProperty
-    address = self.uglySide.call(
-        'ritual_get_14QBindingStatus21currentCompatProperty',
-    )
-    return QtPrivate.CompatPropertySafePoint._cuteAt(address)
 
   @threadId.GET
   def _getThreadId(self) -> Optional[int]:
@@ -157,46 +119,6 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @currentlyEvaluatingBinding.SET
-  def _setCurrentlyEvaluatingBinding(
-      self,
-      value: QtPrivate.BindingEvaluationState,
-  ) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::BindingEvaluationState *
-    QBindingStatus::currentlyEvaluatingBinding'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QtPrivate.BindingEvaluationState, NoneType)):
-      raise TypeException(
-          'currentlyEvaluatingBinding', value, QtPrivate.BindingEvaluationState, NoneType)
-    #  writes the data member QtPrivate::BindingEvaluationState *
-    #      QBindingStatus::currentlyEvaluatingBinding
-    self.uglySide.call(
-        'ritual_set_14QBindingStatus26currentlyEvaluatingBinding',
-        self._addressOf(value),
-    )
-
-  @currentCompatProperty.SET
-  def _setCurrentCompatProperty(
-      self,
-      value: QtPrivate.CompatPropertySafePoint,
-  ) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::CompatPropertySafePoint *
-    QBindingStatus::currentCompatProperty'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QtPrivate.CompatPropertySafePoint, NoneType)):
-      raise TypeException(
-          'currentCompatProperty', value, QtPrivate.CompatPropertySafePoint, NoneType)
-    #  writes the data member QtPrivate::CompatPropertySafePoint *
-    #      QBindingStatus::currentCompatProperty
-    self.uglySide.call(
-        'ritual_set_14QBindingStatus21currentCompatProperty',
-        self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

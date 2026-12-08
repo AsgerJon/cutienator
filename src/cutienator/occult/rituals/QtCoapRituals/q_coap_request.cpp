@@ -1,32 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCoap/qcoaprequest.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/private/qglobal_p.h>
 #include <QtCoap/qcoaprequest.h>
 #include <QtCore/qurl.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCoap/private/qcoaprequest_p.h>
-#include <QtCore/qmath.h>
-#include <QtCore/qdatetime.h>
-#include <QtCore/qloggingcategory.h>
-#include <QtCore/QDebug>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-using namespace Qt::StringLiterals;
-
-//  from ../qtcoap/src/coap/qcoaprequest.cpp, line 287, as _ZN12QCoapRequest6d_funcEv
-inline QCoapRequestPrivate* QCoapRequest::d_func()
-{
-    return static_cast<QCoapRequestPrivate*>(d_ptr.data());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QCoapRequest::QCoapRequest(const QUrl &url, Type type, const QUrl
 //      &proxyUrl)
@@ -111,25 +87,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QCoapRequest13enableObserveEv(QCoapRequest *self) {
   self->enableObserve();
 }
-
-//  QCoapRequestPrivate *QCoapRequest::d_func()
-extern "C" Q_DECL_EXPORT
-QCoapRequestPrivate *ritual_ZN12QCoapRequest6d_funcEv(QCoapRequest *self) {
-  return self->d_func();
-}
-
-//  const QCoapRequestPrivate *QCoapRequest::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCoapRequestPrivate *ritual_ZNK12QCoapRequest6d_funcEv(
-    const QCoapRequest *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCoapRequest, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

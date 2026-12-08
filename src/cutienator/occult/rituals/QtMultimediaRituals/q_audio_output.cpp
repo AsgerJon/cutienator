@@ -342,21 +342,7 @@ void ritual_ZN12QAudioOutput12mutedChangedEb(
   self->mutedChanged(muted);
 }
 
-//  QPlatformAudioOutput *QAudioOutput::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformAudioOutput *ritual_ZNK12QAudioOutput6handleEv(
-    const QAudioOutput *self) {
-  return self->handle();
-}
 
-//  void QAudioOutput::setDisconnectFunction(std::function<void ()>
-//      disconnectFunction)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QAudioOutput21setDisconnectFunctionESt8functionIFvvEE(
-    QAudioOutput *self,
-    const std::function<void ()> *disconnectFunction) {
-  self->setDisconnectFunction(*disconnectFunction);
-}
 
 //  a Python function taken by a CuteQAudioOutput, for the function named by
 //      the key
@@ -392,19 +378,7 @@ void ritual_callback_ZN12QAudioOutput21setDisconnectFunctionESt8functionIFvvEE(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QPlatformAudioOutput * QAudioOutput::d
-extern "C" Q_DECL_EXPORT
-QPlatformAudioOutput *ritual_get_12QAudioOutput1d(QAudioOutput *self) {
-  return self->d;
-}
 
-//  writes the data member QPlatformAudioOutput * QAudioOutput::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioOutput1d(
-    QAudioOutput *self,
-    QPlatformAudioOutput *value) {
-  self->d = value;
-}
 
 //  void QAudioOutput::setDisconnectFunction(std::function<void ()>
 //      disconnectFunction), written by hand on 2026-12-06, for

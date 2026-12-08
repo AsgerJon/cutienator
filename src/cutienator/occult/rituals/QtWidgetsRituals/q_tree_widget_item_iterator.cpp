@@ -104,29 +104,8 @@ QTreeWidgetItem *ritual_ZNK23QTreeWidgetItemIteratordeEv(
   return self->operator*();
 }
 
-//  bool QTreeWidgetItemIterator::matchesFlags(const QTreeWidgetItem *item)
-//      const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK23QTreeWidgetItemIterator12matchesFlagsEPK15QTreeWidgetItem(
-    const QTreeWidgetItemIterator *self,
-    const QTreeWidgetItem *item) {
-  return self->matchesFlags(item);
-}
 
-//  QTreeWidgetItemIteratorPrivate *QTreeWidgetItemIterator::d_func()
-extern "C" Q_DECL_EXPORT
-QTreeWidgetItemIteratorPrivate *ritual_ZN23QTreeWidgetItemIterator6d_funcEv(
-    QTreeWidgetItemIterator *self) {
-  return self->d_func();
-}
 
-//  const QTreeWidgetItemIteratorPrivate *QTreeWidgetItemIterator::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QTreeWidgetItemIteratorPrivate *ritual_ZNK23QTreeWidgetItemIterator6d_funcEv(
-    const QTreeWidgetItemIterator *self) {
-  return self->d_func();
-}
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
@@ -139,35 +118,9 @@ const QTreeWidgetItemIteratorPrivate *ritual_ZNK23QTreeWidgetItemIterator6d_func
 #if QT_CONFIG(treewidget)
 #include <QtCore/qlist.h>
 
-//  reads the data member QTreeWidgetItem * QTreeWidgetItemIterator::current
-extern "C" Q_DECL_EXPORT
-QTreeWidgetItem *ritual_get_23QTreeWidgetItemIterator7current(
-    QTreeWidgetItemIterator *self) {
-  return self->current;
-}
 
-//  writes the data member QTreeWidgetItem * QTreeWidgetItemIterator::current
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QTreeWidgetItemIterator7current(
-    QTreeWidgetItemIterator *self,
-    QTreeWidgetItem *value) {
-  self->current = value;
-}
 
-//  reads the data member IteratorFlags QTreeWidgetItemIterator::flags
-extern "C" Q_DECL_EXPORT
-int ritual_get_23QTreeWidgetItemIterator5flags(
-    QTreeWidgetItemIterator *self) {
-  return static_cast<int>(self->flags.toInt());
-}
 
-//  writes the data member IteratorFlags QTreeWidgetItemIterator::flags
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QTreeWidgetItemIterator5flags(
-    QTreeWidgetItemIterator *self,
-    int value) {
-  self->flags = QFlags<QTreeWidgetItemIterator::IteratorFlag>::fromInt(value);
-}
 
 //  QList<QTreeWidgetItemIterator *>::QList()
 extern "C" Q_DECL_EXPORT

@@ -43,20 +43,7 @@ void ritual_ZN32QWebEngineClientCertificateStore5clearEv(
   self->clear();
 }
 
-//  QWebEngineClientCertificateStore::QWebEngineClientCertificateStore(QtWebE
-//      ngineCore::ClientCertificateStoreData *storeData)
-extern "C" Q_DECL_EXPORT
-QWebEngineClientCertificateStore *ritual_ZN32QWebEngineClientCertificateStoreC1EPN15QtWebEngineCore26ClientCertificateStoreDataE(
-    QtWebEngineCore::ClientCertificateStoreData *storeData) {
-  return new QWebEngineClientCertificateStore(storeData);
-}
 
-//  QWebEngineClientCertificateStore::~QWebEngineClientCertificateStore()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN32QWebEngineClientCertificateStoreD1Ev(
-    QWebEngineClientCertificateStore *self) {
-  delete self;
-}
 
 #endif  // QT_CONFIG(ssl)
 
@@ -66,22 +53,7 @@ void ritual_ZN32QWebEngineClientCertificateStoreD1Ev(
 
 #if QT_CONFIG(ssl)
 
-//  reads the data member QtWebEngineCore::ClientCertificateStoreData *
-//      QWebEngineClientCertificateStore::m_storeData
-extern "C" Q_DECL_EXPORT
-QtWebEngineCore::ClientCertificateStoreData *ritual_get_32QWebEngineClientCertificateStore11m_storeData(
-    QWebEngineClientCertificateStore *self) {
-  return self->m_storeData;
-}
 
-//  writes the data member QtWebEngineCore::ClientCertificateStoreData *
-//      QWebEngineClientCertificateStore::m_storeData
-extern "C" Q_DECL_EXPORT
-void ritual_set_32QWebEngineClientCertificateStore11m_storeData(
-    QWebEngineClientCertificateStore *self,
-    QtWebEngineCore::ClientCertificateStoreData *value) {
-  self->m_storeData = value;
-}
 
 #endif  // QT_CONFIG(ssl)
 

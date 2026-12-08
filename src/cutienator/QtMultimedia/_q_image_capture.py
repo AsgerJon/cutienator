@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -28,7 +27,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
   QMediaMetaData = WAIT['QMediaMetaData']
   QSize = WAIT['QSize']
   QVideoFrame = WAIT['QVideoFrame']
@@ -50,7 +48,7 @@ class QImageCapture(QObject):
   -----------
 
   Every function of Qt's QImageCapture that has a ritual and that Python can
-  call so far, 36 names in all: 'metaObject', 'tr', 'isAvailable',
+  call so far, 33 names in all: 'metaObject', 'tr', 'isAvailable',
   'captureSession', 'error', 'errorString', 'isReadyForCapture',
   'fileFormat', 'setFileFormat', 'supportedFormats', 'fileFormatName',
   'fileFormatDescription', 'resolution', 'setResolution', 'quality',
@@ -58,11 +56,8 @@ class QImageCapture(QObject):
   'capture', 'errorChanged', 'errorOccurred', 'readyForCaptureChanged',
   'metaDataChanged', 'fileFormatChanged', 'qualityChanged',
   'resolutionChanged', 'imageExposed', 'imageCaptured',
-  'imageMetadataAvailable', 'imageAvailable', 'imageSaved',
-  'platformImageCapture', 'setCaptureSession', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QImageCapture
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'imageMetadataAvailable', 'imageAvailable', 'imageSaved'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,16 +68,11 @@ class QImageCapture(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QImageCapture::~QImageCapture()': the destructor: Python never
     removes a C++ QImageCapture.
-  - Qt's 'const QImageCapturePrivate *QImageCapture::d_func() const': takes
-    in Python what 'QImageCapturePrivate *QImageCapture::d_func()' takes.
-  - Qt's 'writes the data member QImageCapturePrivate *
-    QImageCapture::d_ptr': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
 
-  5 of the 47 functions Qt declares: 3 forbidden; 2 not a gap.
+  9 of the 47 functions Qt declares: 6 not a gap; 3 forbidden.
 
   What to expect
   --------------
@@ -300,26 +290,12 @@ class QImageCapture(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QImageCapture, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QImageCapturePrivate * QImageCapture::d_ptr'.
-    """
-    #  reads the data member QImageCapturePrivate * QImageCapture::d_ptr
-    return self.uglySide.call('ritual_get_13QImageCapture5d_ptr')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -586,33 +562,6 @@ class QImageCapture(QObject):
         self._valueOf(metaData),
     )
 
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      session: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void QImageCapture::setCaptureSession(QMediaCaptureSession
-    *session)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qimagecapture.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    session : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QImageCapture::setCaptureSession(QMediaCaptureSession *session)
-    self.uglySide.call(
-        'ritual_ZN13QImageCapture17setCaptureSessionEP20QMediaCaptureSessio'
-        'n',
-        self._addressOf(session),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -645,7 +594,7 @@ class QImageCapture(QObject):
     #  QImageCapture::QImageCapture(QObject *parent)
     self._noteCreation(QImageCapture, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QImageCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -927,39 +876,3 @@ class QImageCapture(QObject):
     self.uglySide.call(
         'ritual_ZN13QImageCapture10imageSavedEiRK7QString', id, fileName,
     )
-
-  def platformImageCapture(self) -> Optional[int]:
-    """
-    Calls Qt's 'class QPlatformImageCapture
-    *QImageCapture::platformImageCapture()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qimagecapture.html#platformImageCapture
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'class QPlatformImageCapture *', as a
-      number; None when Qt gave back no address.
-    """
-    #  class QPlatformImageCapture *QImageCapture::platformImageCapture()
-    return self.uglySide.call(
-        'ritual_ZN13QImageCapture20platformImageCaptureEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QImageCapturePrivate *QImageCapture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qimagecapture.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QImageCapturePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QImageCapturePrivate *QImageCapture::d_func()
-    return self.uglySide.call('ritual_ZN13QImageCapture6d_funcEv')

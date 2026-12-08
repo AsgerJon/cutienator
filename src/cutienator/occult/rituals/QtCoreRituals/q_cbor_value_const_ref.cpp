@@ -6,9 +6,7 @@
 #include <QtCore/qanystringview.h>
 #include <QtCore/qdatetime.h>
 #include <QtCore/qurl.h>
-#if QT_CONFIG(regularexpression)
 #include <QtCore/qregularexpression.h>
-#endif
 #include <QtCore/quuid.h>
 #include <QtCore/qcborarray.h>
 #include <QtCore/qcbormap.h>
@@ -16,6 +14,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qjsonvalue.h>
 #include <QtCore/qcompare.h>
+#include <QtCore/qmetatype.h>
 
 //  QCborValueConstRef::QCborValueConstRef(const QCborValueConstRef &a0)
 extern "C" Q_DECL_EXPORT
@@ -696,38 +695,10 @@ QCborValueConstRef *ritual_ZN18QCborValueConstRefC1Ev() {
   return new QCborValueConstRef();
 }
 
-//  QCborValueConstRef::QCborValueConstRef(QCborContainerPrivate *dd,
-//      qsizetype ii)
-extern "C" Q_DECL_EXPORT
-QCborValueConstRef *ritual_ZN18QCborValueConstRefC1EP21QCborContainerPrivatex(
-    QCborContainerPrivate *dd,
-    qsizetype ii) {
-  return new QCborValueConstRef(dd, ii);
-}
-
 //  QCborValueConstRef::~QCborValueConstRef()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN18QCborValueConstRefD1Ev(QCborValueConstRef *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QCborContainerPrivate * QCborValueConstRef::d
-extern "C" Q_DECL_EXPORT
-QCborContainerPrivate *ritual_get_18QCborValueConstRef1d(
-    QCborValueConstRef *self) {
-  return self->d;
-}
-
-//  writes the data member QCborContainerPrivate * QCborValueConstRef::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QCborValueConstRef1d(
-    QCborValueConstRef *self,
-    QCborContainerPrivate *value) {
-  self->d = value;
 }
 
 //  reads the data member qsizetype QCborValueConstRef::i
@@ -743,12 +714,6 @@ void ritual_set_18QCborValueConstRef1i(
     qsizetype value) {
   self->i = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCborValueConstRef, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

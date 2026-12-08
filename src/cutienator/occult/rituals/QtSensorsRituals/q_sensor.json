@@ -101,13 +101,7 @@
     ],
     "ritual_ZN7QSensor17bufferSizeChangedEi": ["nothing", "address", "int"],
     "ritual_ZN7QSensor17identifierChangedEv": ["nothing", "address"],
-    "ritual_ZN7QSensorC1ERK10QByteArrayR14QSensorPrivateP7QObject": [
-      "address", "address", "address", "address"
-    ],
     "ritual_ZNK7QSensor7backendEv": ["address", "address"],
-    "ritual_ZN7QSensor16registerInstanceEv": ["nothing", "address"],
-    "ritual_ZN7QSensor6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QSensor6d_funcEv": ["address", "address"],
     "ritual_take_QSensor": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSensor": ["address"],
     "ritual_drop_QSensor__qrangelist": ["nothing", "address"]

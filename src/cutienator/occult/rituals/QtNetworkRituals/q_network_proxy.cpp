@@ -8,6 +8,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QNetworkProxy::QNetworkProxy()
 extern "C" Q_DECL_EXPORT
@@ -263,6 +264,18 @@ void ritual_ZN13QNetworkProxy12setRawHeaderERK10QByteArrayS2_(
   self->setRawHeader(*headerName, *value);
 }
 
+//  the QMetaType of QNetworkProxy, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNetworkProxy() {
+  return new QMetaType(QMetaType::fromType<QNetworkProxy>());
+}
+
+//  the meta-object moc wrote for QNetworkProxy, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNetworkProxy() {
+  return &QNetworkProxy::staticMetaObject;
+}
+
 //  QList<QNetworkProxy>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QNetworkProxy> *ritual_list_make_QNetworkProxy() {
@@ -295,28 +308,6 @@ QNetworkProxy *ritual_list_at_QNetworkProxy(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QNetworkProxy(QList<QNetworkProxy> *self) {
   delete self;
-}
-
-#endif  // !defined(QT_NO_NETWORKPROXY)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_NETWORKPROXY)
-
-//  the QMetaType of QNetworkProxy, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QNetworkProxy() {
-  return new QMetaType(QMetaType::fromType<QNetworkProxy>());
-}
-
-//  the meta-object moc wrote for QNetworkProxy, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QNetworkProxy() {
-  return &QNetworkProxy::staticMetaObject;
 }
 
 //  the QMetaType of QList<QNetworkProxy>, as QMetaType::fromType gives it

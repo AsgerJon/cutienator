@@ -3,21 +3,7 @@
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglextrafunctions.h>
-
-//  QOpenGLExtraFunctionsPrivate::~QOpenGLExtraFunctionsPrivate()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QOpenGLExtraFunctionsPrivateD1Ev(
-    QOpenGLExtraFunctionsPrivate *self) {
-  delete self;
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLExtraFunctionsPrivate::QOpenGLExtraFunctionsPrivate(const
 //      QOpenGLExtraFunctionsPrivate &other)
@@ -27,15 +13,12 @@ QOpenGLExtraFunctionsPrivate *ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_(
   return new QOpenGLExtraFunctionsPrivate(*other);
 }
 
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
+//  QOpenGLExtraFunctionsPrivate::~QOpenGLExtraFunctionsPrivate()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGLExtraFunctionsPrivateD1Ev(
+    QOpenGLExtraFunctionsPrivate *self) {
+  delete self;
+}
 
 //  the QMetaType of QOpenGLExtraFunctionsPrivate, as QMetaType::fromType
 //      gives it

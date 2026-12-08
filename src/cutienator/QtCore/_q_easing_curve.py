@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -53,9 +52,7 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   'addCubicBezierSegment', 'addTCBSegment', 'toCubicSpline', 'type',
   'setType', 'setCustomType', 'customType', 'valueForProgress',
   'fromCubicBezier', '__rlshift__', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QEasingCurve
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +67,6 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QEasingCurve &a1)': an
     operator between other classes, written inside this one.
-  - Qt's 'writes the data member QEasingCurvePrivate * QEasingCurve::d_ptr':
-    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -183,7 +178,7 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     #  QEasingCurve QEasingCurve::fromCubicBezier(QPointF c1, QPointF c2)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN12QEasingCurve15fromCubicBezierE7QPointFS0_',
-        CuteMixin._valueOf(c1, 'QPointF'), CuteMixin._valueOf(c2, 'QPointF'),
+        CuteMixin._valueOf(c1), CuteMixin._valueOf(c2),
     )
     return QEasingCurve._cuteOwning(address)
 
@@ -210,26 +205,12 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QEasingCurve, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QEasingCurvePrivate * QEasingCurve::d_ptr'.
-    """
-    #  reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr
-    return self.uglySide.call('ritual_get_12QEasingCurve5d_ptr')
 
   def amplitude(self) -> float:
     """
@@ -678,8 +659,7 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     #      QPointF &c2, const QPointF &endPoint)
     self.uglySide.call(
         'ritual_ZN12QEasingCurve21addCubicBezierSegmentERK7QPointFS2_S2_',
-        self._valueOf(c1, 'QPointF'), self._valueOf(c2, 'QPointF'),
-        self._valueOf(endPoint, 'QPointF'),
+        self._valueOf(c1), self._valueOf(c2), self._valueOf(endPoint),
     )
 
   @overload(QPointF, float, float, float)
@@ -716,5 +696,5 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     #      qreal c, qreal b)
     self.uglySide.call(
         'ritual_ZN12QEasingCurve13addTCBSegmentERK7QPointFddd',
-        self._valueOf(nextPoint, 'QPointF'), t, c, b,
+        self._valueOf(nextPoint), t, c, b,
     )

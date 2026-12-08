@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -24,9 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QLocale, QMetaObject
   from . import QPlace, QPlaceCategory, QPlaceContentReply
   from . import QPlaceContentRequest, QPlaceDetailsReply, QPlaceIdReply
-  from . import QPlaceManagerEngine, QPlaceMatchReply, QPlaceMatchRequest
-  from . import QPlaceSearchReply, QPlaceSearchRequest
-  from . import QPlaceSearchSuggestionReply
+  from . import QPlaceMatchReply, QPlaceMatchRequest, QPlaceSearchReply
+  from . import QPlaceSearchRequest, QPlaceSearchSuggestionReply
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +32,6 @@ else:
   QPlace = WAIT['QPlace']
   QPlaceCategory = WAIT['QPlaceCategory']
   QPlaceContentRequest = WAIT['QPlaceContentRequest']
-  QPlaceManagerEngine = WAIT['QPlaceManagerEngine']
   QPlaceMatchRequest = WAIT['QPlaceMatchRequest']
   QPlaceSearchRequest = WAIT['QPlaceSearchRequest']
 
@@ -63,10 +59,9 @@ class QPlaceManager(QObject):
   'childCategoryIds', 'category', 'childCategories', 'locales', 'setLocale',
   'setLocales', 'compatiblePlace', 'matchingPlaces', 'finished',
   'errorOccurred', 'placeAdded', 'placeUpdated', 'placeRemoved',
-  'categoryAdded', 'categoryUpdated', 'categoryRemoved', 'dataChanged'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QPlaceManager that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  'categoryAdded', 'categoryUpdated', 'categoryRemoved', 'dataChanged'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,7 +76,7 @@ class QPlaceManager(QObject):
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 39 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -171,28 +166,12 @@ class QPlaceManager(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPlaceManager, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPlaceManagerEngine]:
-    """
-    Reads Qt's data member 'QPlaceManagerEngine * QPlaceManager::d'.
-    """
-    #  reads the data member QPlaceManagerEngine * QPlaceManager::d
-    address = self.uglySide.call('ritual_get_13QPlaceManager1d')
-    from . import QPlaceManagerEngine
-    return QPlaceManagerEngine._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -570,20 +549,6 @@ class QPlaceManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QPlaceManagerEngine) -> None:
-    """
-    Writes Qt's data member 'QPlaceManagerEngine * QPlaceManager::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPlaceManagerEngine
-    if not isinstance(value, (QPlaceManagerEngine, NoneType)):
-      raise TypeException('d', value, QPlaceManagerEngine, NoneType)
-    #  writes the data member QPlaceManagerEngine * QPlaceManager::d
-    self.uglySide.call(
-        'ritual_set_13QPlaceManager1d', self._addressOf(value),
-    )
-
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:
     """
@@ -637,43 +602,6 @@ class QPlaceManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QPlaceManagerEngine)
-  @overload(NoneType)
-  @overload(QPlaceManagerEngine, QObject)
-  @overload(QPlaceManagerEngine, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      engine: Optional[QPlaceManagerEngine],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPlaceManager::QPlaceManager(QPlaceManagerEngine *engine, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacemanager.html#QPlaceManager
-
-    Parameters
-    ----------
-
-    engine : Optional[QPlaceManagerEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QPlaceManager::QPlaceManager(QPlaceManagerEngine *engine, QObject
-    #      *parent)
-    self._noteCreation(QPlaceManager, lambda: Rituals.callFrom(
-        'QtLocation',
-        'ritual_ZN13QPlaceManagerC1EP19QPlaceManagerEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

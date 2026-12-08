@@ -308,7 +308,7 @@ class QConnectionAbstractServer(QObject):
     self._noteCreation(QConnectionAbstractServer, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN25QConnectionAbstractServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

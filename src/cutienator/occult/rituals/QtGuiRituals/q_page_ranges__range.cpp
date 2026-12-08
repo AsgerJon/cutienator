@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qpageranges.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qpageranges.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  bool QPageRanges::Range::contains(int pageNumber) const
 extern "C" Q_DECL_EXPORT
@@ -34,18 +36,6 @@ bool ritual_ZltN11QPageRanges5RangeES0_(
   return operator<(*lhs, *rhs);
 }
 
-//  QPageRanges::Range::~Range()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QPageRanges5RangeD1Ev(QPageRanges::Range *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QPageRanges::Range::Range()
 extern "C" Q_DECL_EXPORT
 QPageRanges::Range *ritual_ZN11QPageRanges5RangeC1Ev() {
@@ -57,6 +47,12 @@ extern "C" Q_DECL_EXPORT
 QPageRanges::Range *ritual_ZN11QPageRanges5RangeC1ERKS0_(
     const QPageRanges::Range *other) {
   return new QPageRanges::Range(*other);
+}
+
+//  QPageRanges::Range::~Range()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QPageRanges5RangeD1Ev(QPageRanges::Range *self) {
+  delete self;
 }
 
 //  reads the data member int QPageRanges::Range::from
@@ -83,6 +79,12 @@ int ritual_get_11QPageRanges5Range2to(QPageRanges::Range *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_11QPageRanges5Range2to(QPageRanges::Range *self, int value) {
   self->to = value;
+}
+
+//  the QMetaType of QPageRanges::Range, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPageRanges_Range() {
+  return new QMetaType(QMetaType::fromType<QPageRanges::Range>());
 }
 
 //  QList<QPageRanges::Range>::QList()
@@ -119,18 +121,6 @@ QPageRanges::Range *ritual_list_at_QPageRanges__Range(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPageRanges__Range(QList<QPageRanges::Range> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPageRanges::Range, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPageRanges_Range() {
-  return new QMetaType(QMetaType::fromType<QPageRanges::Range>());
 }
 
 //  the QMetaType of QList<QPageRanges::Range>, as QMetaType::fromType gives

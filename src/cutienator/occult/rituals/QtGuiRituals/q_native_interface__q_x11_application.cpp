@@ -4,6 +4,7 @@
 #if QT_CONFIG(xcb) || defined(Q_QDOC)
 #include <QtGui/qguiapplication.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeInterface::QX11Application that Python can take functions over in. Every QNativeInterface::QX11Application
 //  Python makes is one. Each function below asks the Python
@@ -39,12 +40,12 @@ public:
   //  Display *QNativeInterface::QX11Application::display() const
   Display *display() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_QX11ApplicationCall0 call = reinterpret_cast<CuteQNativeInterface_QX11ApplicationCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Display *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QX11ApplicationCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_QX11ApplicationCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Display *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(xcb) || defined(Q_QDOC)
 
@@ -53,12 +54,12 @@ public:
   //      const
   xcb_connection_t *connection() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNativeInterface_QX11ApplicationCall1 call = reinterpret_cast<CuteQNativeInterface_QX11ApplicationCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<xcb_connection_t *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QX11ApplicationCall1 cuteCall = reinterpret_cast<CuteQNativeInterface_QX11ApplicationCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<xcb_connection_t *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(xcb) || defined(Q_QDOC)
 };
@@ -99,16 +100,6 @@ bool ritual_take_QNativeInterface_QX11Application(
     void *call) {
   return static_cast<CuteQNativeInterface_QX11Application *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(xcb) || defined(Q_QDOC)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xcb) || defined(Q_QDOC)
 
 //  the QMetaType of QNativeInterface::QX11Application, as
 //      QMetaType::fromType gives it

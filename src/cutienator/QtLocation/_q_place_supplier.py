@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QUrl
@@ -40,9 +39,9 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceSupplier that has a ritual and that Python can
-  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'name',
+  call so far, 12 names in all: 'swap', '__eq__', '__ne__', 'name',
   'setName', 'supplierId', 'setSupplierId', 'url', 'setUrl', 'icon',
-  'setIcon', 'isEmpty', 'isEqual'. It can be made from Python, in 2 ways; see
+  'setIcon', 'isEmpty'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -60,7 +59,7 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 22 functions Qt declares: 3 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -177,26 +176,6 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlaceSupplier::isEmpty() const
     return self.uglySide.call('ritual_ZNK14QPlaceSupplier7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceSupplier) -> bool:
-    """
-    Calls Qt's 'bool QPlaceSupplier::isEqual(const QPlaceSupplier &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacesupplier.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceSupplier
-      Passed on as a value: Qt reads the C++ QPlaceSupplier, which stays
-      Python's own.
-    """
-    #  bool QPlaceSupplier::isEqual(const QPlaceSupplier &other) const
-    return self.uglySide.call(
-        'ritual_ZNK14QPlaceSupplier7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,19 +410,3 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QPlaceSupplier4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QMap<QString, QPlaceSupplier>', which 'QMap[str, QPlaceSupplier]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QMap.createSpecialization(
-    str, QPlaceSupplier, 'value',
-    make='ritual_map_make_QMap_QString_QPlaceSupplier',
-    put='ritual_map_put_QMap_QString_QPlaceSupplier',
-    size='ritual_map_size_QMap_QString_QPlaceSupplier',
-    key='ritual_map_key_QMap_QString_QPlaceSupplier',
-    value='ritual_map_value_QMap_QString_QPlaceSupplier',
-    has='ritual_map_has_QMap_QString_QPlaceSupplier',
-    get='ritual_map_get_QMap_QString_QPlaceSupplier',
-    drop='ritual_map_drop_QMap_QString_QPlaceSupplier',
-)

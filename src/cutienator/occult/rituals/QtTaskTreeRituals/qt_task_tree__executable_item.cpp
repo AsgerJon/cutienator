@@ -87,27 +87,7 @@ QtTaskTree::Group *ritual_ZN10QtTaskTreeooERKNS_14ExecutableItemENS_10DoneResult
   return new QtTaskTree::Group(operator||(*item, result));
 }
 
-//  Group QtTaskTree::ExecutableItem::withCancelImpl(const ConnectWrapper
-//      &connectWrapper, const GroupItems &postCancelRecipe) const
-extern "C" Q_DECL_EXPORT
-QtTaskTree::Group *ritual_ZNK10QtTaskTree14ExecutableItem14withCancelImplERKSt8functionIFvP7QObjectRKS1_IFvvEEEERK5QListINS_9GroupItemEE(
-    const QtTaskTree::ExecutableItem *self,
-    const QtTaskTree::ExecutableItem::ConnectWrapper *connectWrapper,
-    const QtTaskTree::GroupItems *postCancelRecipe) {
-  return new QtTaskTree::Group(
-      self->withCancelImpl(
-          *connectWrapper,
-          *postCancelRecipe));
-}
 
-//  Group QtTaskTree::ExecutableItem::withAcceptImpl(const ConnectWrapper
-//      &connectWrapper) const
-extern "C" Q_DECL_EXPORT
-QtTaskTree::Group *ritual_ZNK10QtTaskTree14ExecutableItem14withAcceptImplERKSt8functionIFvP7QObjectRKS1_IFvvEEEE(
-    const QtTaskTree::ExecutableItem *self,
-    const QtTaskTree::ExecutableItem::ConnectWrapper *connectWrapper) {
-  return new QtTaskTree::Group(self->withAcceptImpl(*connectWrapper));
-}
 
 //  QtTaskTree::ExecutableItem::~ExecutableItem()
 extern "C" Q_DECL_EXPORT

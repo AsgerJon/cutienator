@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslError::QSslError()
 extern "C" Q_DECL_EXPORT
@@ -104,6 +105,18 @@ QDebug *ritual_Zls6QDebugN9QSslError8SslErrorE(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
+//  the QMetaType of QSslError, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslError() {
+  return new QMetaType(QMetaType::fromType<QSslError>());
+}
+
+//  the meta-object moc wrote for QSslError, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSslError() {
+  return &QSslError::staticMetaObject;
+}
+
 //  QList<QSslError>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QSslError> *ritual_list_make_QSslError() {
@@ -136,28 +149,6 @@ QSslError *ritual_list_at_QSslError(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSslError(QList<QSslError> *self) {
   delete self;
-}
-
-#endif  // !defined(QT_NO_SSL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_SSL)
-
-//  the QMetaType of QSslError, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSslError() {
-  return new QMetaType(QMetaType::fromType<QSslError>());
-}
-
-//  the meta-object moc wrote for QSslError, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QSslError() {
-  return &QSslError::staticMetaObject;
 }
 
 //  the QMetaType of QList<QSslError>, as QMetaType::fromType gives it

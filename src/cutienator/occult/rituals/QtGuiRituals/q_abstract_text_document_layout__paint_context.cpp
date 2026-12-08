@@ -2,6 +2,10 @@
 //  QtGui/qabstracttextdocumentlayout.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtGui/qabstracttextdocumentlayout.h>
+#include <QtGui/qpalette.h>
+#include <QtCore/qrect.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QAbstractTextDocumentLayout::PaintContext::PaintContext()
 extern "C" Q_DECL_EXPORT
@@ -9,27 +13,19 @@ QAbstractTextDocumentLayout::PaintContext *ritual_ZN27QAbstractTextDocumentLayou
   return new QAbstractTextDocumentLayout::PaintContext();
 }
 
-//  QAbstractTextDocumentLayout::PaintContext::~PaintContext()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QAbstractTextDocumentLayout12PaintContextD1Ev(
-    QAbstractTextDocumentLayout::PaintContext *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtGui/qpalette.h>
-#include <QtCore/qrect.h>
-#include <QtCore/qlist.h>
-
 //  QAbstractTextDocumentLayout::PaintContext::PaintContext(const
 //      QAbstractTextDocumentLayout::PaintContext &other)
 extern "C" Q_DECL_EXPORT
 QAbstractTextDocumentLayout::PaintContext *ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1ERKS0_(
     const QAbstractTextDocumentLayout::PaintContext *other) {
   return new QAbstractTextDocumentLayout::PaintContext(*other);
+}
+
+//  QAbstractTextDocumentLayout::PaintContext::~PaintContext()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QAbstractTextDocumentLayout12PaintContextD1Ev(
+    QAbstractTextDocumentLayout::PaintContext *self) {
+  delete self;
 }
 
 //  reads the data member int
@@ -99,12 +95,6 @@ void ritual_set_27QAbstractTextDocumentLayout12PaintContext10selections(
     const QList<QAbstractTextDocumentLayout::Selection> *value) {
   self->selections = *value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QAbstractTextDocumentLayout::PaintContext, as
 //      QMetaType::fromType gives it

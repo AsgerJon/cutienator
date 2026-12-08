@@ -13,6 +13,7 @@
 #include <QtGui/qaction.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1088,18 +1089,6 @@ QString *ritual_ZN5QMenu2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QMenu::tr(s, c, n));
 }
 
-//  QMenuPrivate *QMenu::d_func()
-extern "C" Q_DECL_EXPORT
-QMenuPrivate *ritual_ZN5QMenu6d_funcEv(QMenu *self) {
-  return self->d_func();
-}
-
-//  const QMenuPrivate *QMenu::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMenuPrivate *ritual_ZNK5QMenu6d_funcEv(const QMenu *self) {
-  return self->d_func();
-}
-
 //  QMenu::QMenu(QWidget *parent)
 extern "C" Q_DECL_EXPORT
 QMenu *ritual_ZN5QMenuC1EP7QWidget(QWidget *parent) {
@@ -1411,20 +1400,6 @@ void ritual_ZN5QMenu14setNoReplayForEP7QWidget(
   self->setNoReplayFor(widget);
 }
 
-//  QPlatformMenu *QMenu::platformMenu()
-extern "C" Q_DECL_EXPORT
-QPlatformMenu *ritual_ZN5QMenu12platformMenuEv(QMenu *self) {
-  return self->platformMenu();
-}
-
-//  void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN5QMenu15setPlatformMenuEP13QPlatformMenu(
-    QMenu *self,
-    QPlatformMenu *platformMenu) {
-  self->setPlatformMenu(platformMenu);
-}
-
 //  bool QMenu::separatorsCollapsible() const
 extern "C" Q_DECL_EXPORT
 bool ritual_ZNK5QMenu21separatorsCollapsibleEv(const QMenu *self) {
@@ -1591,20 +1566,6 @@ void ritual_ZNK5QMenu15initStyleOptionEP20QStyleOptionMenuItemPK7QAction(
     QStyleOptionMenuItem *option,
     const QAction *action) {
   self->initStyleOption(option, action);
-}
-
-//  void QMenu::internalDelayedPopup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN5QMenu20internalDelayedPopupEv(QMenu *self) {
-  self->internalDelayedPopup();
-}
-
-//  QMenu::QMenu(QMenuPrivate &dd, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QMenu *ritual_ZN5QMenuC1ER12QMenuPrivateP7QWidget(
-    QMenuPrivate *dd,
-    QWidget *parent) {
-  return new CuteQMenu(*dd, parent);
 }
 
 //  a Python function taken by a CuteQMenu, for the function named by the key

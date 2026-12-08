@@ -4,6 +4,7 @@
 #include <QtCore/qlocale.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QCollator::QCollator()
 extern "C" Q_DECL_EXPORT
@@ -188,34 +189,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZneRK9QCollatorS1_(const QCollator *lhs, const QCollator *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-//  void QCollator::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QCollator6detachEv(QCollator *self) {
-  self->detach();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QCollatorPrivate * QCollator::d
-extern "C" Q_DECL_EXPORT
-QCollatorPrivate *ritual_get_9QCollator1d(QCollator *self) {
-  return self->d;
-}
-
-//  writes the data member QCollatorPrivate * QCollator::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QCollator1d(QCollator *self, QCollatorPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCollator, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

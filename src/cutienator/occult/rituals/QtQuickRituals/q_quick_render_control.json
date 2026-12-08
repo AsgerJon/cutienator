@@ -38,19 +38,10 @@
       "address", "address", "address"
     ],
     "ritual_ZNK19QQuickRenderControl6windowEv": ["address", "address"],
-    "ritual_ZNK19QQuickRenderControl3rhiEv": ["address", "address"],
-    "ritual_ZNK19QQuickRenderControl13commandBufferEv": [
-      "address", "address"
-    ],
-    "ritual_ZN19QQuickRenderControlC1ER26QQuickRenderControlPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN19QQuickRenderControl15renderRequestedEv": [
       "nothing", "address"
     ],
     "ritual_ZN19QQuickRenderControl12sceneChangedEv": ["nothing", "address"],
-    "ritual_ZN19QQuickRenderControl6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QQuickRenderControl6d_funcEv": ["address", "address"],
     "ritual_take_QQuickRenderControl": [
       "bool", "address", "chars", "address"
     ],

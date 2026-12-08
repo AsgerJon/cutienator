@@ -4,12 +4,12 @@
     "QtGui/qiconengine.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QIconEngine20ScaledPixmapArgumentD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev": ["address"],
     "ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN11QIconEngine20ScaledPixmapArgumentD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_11QIconEngine20ScaledPixmapArgument4size": [
       "address", "address"
@@ -17,7 +17,9 @@
     "ritual_set_11QIconEngine20ScaledPixmapArgument4size": [
       "nothing", "address", "address"
     ],
-    "ritual_get_11QIconEngine20ScaledPixmapArgument4mode": ["int", "address"],
+    "ritual_get_11QIconEngine20ScaledPixmapArgument4mode": [
+      "int", "address"
+    ],
     "ritual_set_11QIconEngine20ScaledPixmapArgument4mode": [
       "nothing", "address", "int"
     ],

@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QNetworkInterface::QNetworkInterface()
 extern "C" Q_DECL_EXPORT
@@ -152,6 +153,18 @@ QList<QHostAddress> *ritual_ZN17QNetworkInterface12allAddressesEv() {
   return new QList<QHostAddress>(QNetworkInterface::allAddresses());
 }
 
+//  the QMetaType of QNetworkInterface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNetworkInterface() {
+  return new QMetaType(QMetaType::fromType<QNetworkInterface>());
+}
+
+//  the meta-object moc wrote for QNetworkInterface, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNetworkInterface() {
+  return &QNetworkInterface::staticMetaObject;
+}
+
 //  QList<QNetworkInterface>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QNetworkInterface> *ritual_list_make_QNetworkInterface() {
@@ -185,28 +198,6 @@ QNetworkInterface *ritual_list_at_QNetworkInterface(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QNetworkInterface(QList<QNetworkInterface> *self) {
   delete self;
-}
-
-#endif  // !defined(QT_NO_NETWORKINTERFACE)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_NETWORKINTERFACE)
-
-//  the QMetaType of QNetworkInterface, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QNetworkInterface() {
-  return new QMetaType(QMetaType::fromType<QNetworkInterface>());
-}
-
-//  the meta-object moc wrote for QNetworkInterface, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QNetworkInterface() {
-  return &QNetworkInterface::staticMetaObject;
 }
 
 //  the QMetaType of QList<QNetworkInterface>, as QMetaType::fromType gives

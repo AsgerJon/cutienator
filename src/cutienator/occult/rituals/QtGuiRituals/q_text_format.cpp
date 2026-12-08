@@ -10,6 +10,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QTextFormat::QTextFormat()
 extern "C" Q_DECL_EXPORT
@@ -414,6 +415,18 @@ QDataStream *ritual_ZrsR11QDataStreamR11QTextFormat(
   return &(operator>>(*a0, *a1));
 }
 
+//  the QMetaType of QTextFormat, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextFormat() {
+  return new QMetaType(QMetaType::fromType<QTextFormat>());
+}
+
+//  the meta-object moc wrote for QTextFormat, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QTextFormat() {
+  return &QTextFormat::staticMetaObject;
+}
+
 //  QList<QTextFormat>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QTextFormat> *ritual_list_make_QTextFormat() {
@@ -446,40 +459,6 @@ QTextFormat *ritual_list_at_QTextFormat(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextFormat(QList<QTextFormat> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member qint32 QTextFormat::format_type
-extern "C" Q_DECL_EXPORT
-qint32 ritual_get_11QTextFormat11format_type(QTextFormat *self) {
-  return self->format_type;
-}
-
-//  writes the data member qint32 QTextFormat::format_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextFormat11format_type(QTextFormat *self, qint32 value) {
-  self->format_type = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QTextFormat, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTextFormat() {
-  return new QMetaType(QMetaType::fromType<QTextFormat>());
-}
-
-//  the meta-object moc wrote for QTextFormat, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QTextFormat() {
-  return &QTextFormat::staticMetaObject;
 }
 
 //  the QMetaType of QList<QTextFormat>, as QMetaType::fromType gives it

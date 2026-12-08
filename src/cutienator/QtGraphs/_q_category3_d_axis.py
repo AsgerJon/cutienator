@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QCategory3DAxisPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +38,9 @@ class QCategory3DAxis(QAbstract3DAxis):
   -----------
 
   Every function of Qt's QCategory3DAxis that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'setLabels',
-  'labels', 'rowLabelsChanged', 'columnLabelsChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'setLabels', 'labels',
+  'rowLabelsChanged', 'columnLabelsChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,16 +49,13 @@ class QCategory3DAxis(QAbstract3DAxis):
     own inner workings.
   - Qt's 'int QCategory3DAxis::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCategory3DAxisPrivate *QCategory3DAxis::d_func() const':
-    takes in Python what 'QCategory3DAxisPrivate *QCategory3DAxis::d_func()'
-    takes.
   - Qt's 'QCategory3DAxis::~QCategory3DAxis()': the destructor: Python never
     removes a C++ QCategory3DAxis.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -246,7 +242,7 @@ class QCategory3DAxis(QAbstract3DAxis):
     #  QCategory3DAxis::QCategory3DAxis(QObject *parent)
     self._noteCreation(QCategory3DAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCategory3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,24 +264,6 @@ class QCategory3DAxis(QAbstract3DAxis):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QCategory3DAxisPrivate]:
-    """
-    Calls Qt's 'QCategory3DAxisPrivate *QCategory3DAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcategory3daxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCategory3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCategory3DAxisPrivate *QCategory3DAxis::d_func()
-    address = self.uglySide.call('ritual_ZN15QCategory3DAxis6d_funcEv')
-    from . import QCategory3DAxisPrivate
-    return QCategory3DAxisPrivate._cuteAt(address)
 
   def rowLabelsChanged(self) -> None:
     """

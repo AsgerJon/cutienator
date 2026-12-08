@@ -179,30 +179,8 @@ void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation17targetNameChangedERK7QStri
   self->targetNameChanged(*name);
 }
 
-//  void Qt3DAnimation::QVertexBlendAnimation::updateAnimation(float
-//      position)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15updateAnimationEf(
-    Qt3DAnimation::QVertexBlendAnimation *self,
-    float position) {
-  self->updateAnimation(position);
-}
 
-//  QVertexBlendAnimationPrivate
-//      *Qt3DAnimation::QVertexBlendAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QVertexBlendAnimationPrivate *ritual_ZN13Qt3DAnimation21QVertexBlendAnimation6d_funcEv(
-    Qt3DAnimation::QVertexBlendAnimation *self) {
-  return self->d_func();
-}
 
-//  const QVertexBlendAnimationPrivate
-//      *Qt3DAnimation::QVertexBlendAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QVertexBlendAnimationPrivate *ritual_ZNK13Qt3DAnimation21QVertexBlendAnimation6d_funcEv(
-    const Qt3DAnimation::QVertexBlendAnimation *self) {
-  return self->d_func();
-}
 
 //  a QList<float> a ritual of Qt3DAnimation::QVertexBlendAnimation gave
 extern "C" Q_DECL_EXPORT

@@ -18,9 +18,7 @@ from ..QtCore import QList
 from . import QFont
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from ..QtCore import QByteArray, QDebug
+  from ..QtCore import QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,18 +39,14 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontVariableAxis that has a ritual and that Python
-  can call so far, 15 names in all: 'd_func', 'swap', 'tag', 'setTag',
-  'name', 'setName', 'minimumValue', 'setMinimumValue', 'maximumValue',
-  'setMaximumValue', 'defaultValue', 'setDefaultValue', 'tagString',
-  'detach', '__rlshift__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 12 names in all: 'swap', 'tag', 'setTag', 'name',
+  'setName', 'minimumValue', 'setMinimumValue', 'maximumValue',
+  'setMaximumValue', 'defaultValue', 'setDefaultValue', '__rlshift__'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QFontVariableAxisPrivate *QFontVariableAxis::d_func() const':
-    takes in Python what 'QFontVariableAxisPrivate
-    *QFontVariableAxis::d_func()' takes.
   - Qt's 'QFontVariableAxis::QFontVariableAxis(QFontVariableAxis &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QFontVariableAxis::~QFontVariableAxis()': the destructor: Python
@@ -66,7 +60,7 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 25 functions Qt declares: 3 not a gap.
+  7 of the 25 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -177,23 +171,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK17QFontVariableAxis12defaultValueEv',
     )
-
-  def tagString(self) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QFontVariableAxis::tagString() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfontvariableaxis.html#tagString
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QFontVariableAxis::tagString() const
-    address = self.uglySide.call('ritual_ZNK17QFontVariableAxis9tagStringEv')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,22 +389,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QFontVariableAxisPrivate *QFontVariableAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfontvariableaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QFontVariableAxisPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QFontVariableAxisPrivate *QFontVariableAxis::d_func()
-    return self.uglySide.call('ritual_ZN17QFontVariableAxis6d_funcEv')
-
   @overload(THIS)
   def swap(self, other: QFontVariableAxis) -> None:
     """
@@ -446,15 +407,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QFontVariableAxis4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QFontVariableAxis::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfontvariableaxis.html#detach
-    """
-    #  void QFontVariableAxis::detach()
-    self.uglySide.call('ritual_ZN17QFontVariableAxis6detachEv')
 
 
 #  Qt's 'QList<QFontVariableAxis>': the list of QFontVariableAxis, which

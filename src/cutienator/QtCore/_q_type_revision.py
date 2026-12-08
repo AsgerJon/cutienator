@@ -121,35 +121,12 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTypeRevision, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_minorVersion = Field()
-  m_majorVersion = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_minorVersion.GET
-  def _getM_minorVersion(self) -> int:
-    """
-    Reads Qt's data member 'quint8 QTypeRevision::m_minorVersion'.
-    """
-    #  reads the data member quint8 QTypeRevision::m_minorVersion
-    return self.uglySide.call('ritual_get_13QTypeRevision14m_minorVersion')
-
-  @m_majorVersion.GET
-  def _getM_majorVersion(self) -> int:
-    """
-    Reads Qt's data member 'quint8 QTypeRevision::m_majorVersion'.
-    """
-    #  reads the data member quint8 QTypeRevision::m_majorVersion
-    return self.uglySide.call('ritual_get_13QTypeRevision14m_majorVersion')
 
   def hasMajorVersion(self) -> bool:
     """
@@ -199,28 +176,6 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_minorVersion.SET
-  def _setM_minorVersion(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint8 QTypeRevision::m_minorVersion'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_minorVersion', value, int)
-    #  writes the data member quint8 QTypeRevision::m_minorVersion
-    self.uglySide.call('ritual_set_13QTypeRevision14m_minorVersion', value)
-
-  @m_majorVersion.SET
-  def _setM_majorVersion(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint8 QTypeRevision::m_majorVersion'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_majorVersion', value, int)
-    #  writes the data member quint8 QTypeRevision::m_majorVersion
-    self.uglySide.call('ritual_set_13QTypeRevision14m_majorVersion', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,28 +391,6 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
     #  QTypeRevision::QTypeRevision()
     self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QTypeRevisionC1Ev',
-    ))
-
-  @overload(int, int)
-  def __init__(self, major: int, minor: int) -> None:
-    """
-    Notes what was given, for Qt's 'QTypeRevision::QTypeRevision(quint8
-    major, quint8 minor)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtyperevision.html#QTypeRevision
-
-    Parameters
-    ----------
-
-    major : int
-      Passed on as it is.
-
-    minor : int
-      Passed on as it is.
-    """
-    #  QTypeRevision::QTypeRevision(quint8 major, quint8 minor)
-    self._noteCreation(QTypeRevision, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTypeRevisionC1Ehh', major, minor,
     ))
 
   @overload(THIS)

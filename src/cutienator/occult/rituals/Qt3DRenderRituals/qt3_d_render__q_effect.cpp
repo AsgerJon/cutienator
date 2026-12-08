@@ -316,27 +316,8 @@ QList<Qt3DRender::QTechnique *> *ritual_ZNK10Qt3DRender7QEffect10techniquesEv(
   return new QList<Qt3DRender::QTechnique *>(self->techniques());
 }
 
-//  Qt3DRender::QEffect::QEffect(QEffectPrivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QEffect *ritual_ZN10Qt3DRender7QEffectC1ERNS_14QEffectPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QEffectPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QEffect(*dd, parent);
-}
 
-//  QEffectPrivate *Qt3DRender::QEffect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QEffectPrivate *ritual_ZN10Qt3DRender7QEffect6d_funcEv(
-    Qt3DRender::QEffect *self) {
-  return self->d_func();
-}
 
-//  const QEffectPrivate *Qt3DRender::QEffect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QEffectPrivate *ritual_ZNK10Qt3DRender7QEffect6d_funcEv(
-    const Qt3DRender::QEffect *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QEffect, for the function
 //      named by the key

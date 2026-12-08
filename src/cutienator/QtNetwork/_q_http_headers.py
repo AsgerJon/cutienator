@@ -1501,27 +1501,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     #  void QHttpHeaders::reserve(qsizetype size)
     self.uglySide.call('ritual_ZN12QHttpHeaders7reserveEx', size)
 
-  @overload()
-  @overload(int)
-  @overload(int, int)
-  def verify(self, pos: int = 0, n: int = 1) -> None:
-    """
-    Calls Qt's 'void QHttpHeaders::verify(qsizetype pos, qsizetype n) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#verify
-
-    Parameters
-    ----------
-
-    pos : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-
-    n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
-    """
-    #  void QHttpHeaders::verify(qsizetype pos, qsizetype n) const
-    self.uglySide.call('ritual_ZNK12QHttpHeaders6verifyExx', pos, n)
-
   @overload(str)
   def dateTimeValues(self, name: str) -> Optional[List[QDateTime]]:
     """

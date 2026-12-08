@@ -43,8 +43,6 @@ class QRandomGenerator64(QRandomGenerator):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRandomGenerator64::QRandomGenerator64(System a0)': names the enum
-    'QRandomGenerator::System', whose class cannot be named here.
   - Qt's 'QRandomGenerator64::QRandomGenerator64(std::seed_seq &sseq)': names
     'std::seed_seq', which has no cute class yet.
   - Qt's 'QRandomGenerator64::~QRandomGenerator64()': the destructor: Python
@@ -53,7 +51,7 @@ class QRandomGenerator64(QRandomGenerator):
   What has no ritual
   ------------------
 
-  1 of the 17 functions Qt declares: 1 a template.
+  2 of the 17 functions Qt declares: 1 not a gap; 1 a template.
 
   What to expect
   --------------

@@ -76,12 +76,6 @@ QDomNode::NodeType ritual_ZNK16QDomDocumentType8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomDocumentType::QDomDocumentType(QDomDocumentTypePrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomDocumentType *ritual_ZN16QDomDocumentTypeC1EP23QDomDocumentTypePrivate(
-    QDomDocumentTypePrivate *a0) {
-  return new QDomDocumentType(a0);
-}
 
 //  QDomDocumentType::~QDomDocumentType()
 extern "C" Q_DECL_EXPORT

@@ -1376,27 +1376,6 @@ bool ritual_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent(
   return self->eventFilter(a0, a1);
 }
 
-//  QRangeModelPrivate *QRangeModel::d_func()
-extern "C" Q_DECL_EXPORT
-QRangeModelPrivate *ritual_ZN11QRangeModel6d_funcEv(QRangeModel *self) {
-  return self->d_func();
-}
-
-//  const QRangeModelPrivate *QRangeModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRangeModelPrivate *ritual_ZNK11QRangeModel6d_funcEv(
-    const QRangeModel *self) {
-  return self->d_func();
-}
-
-//  QRangeModel::QRangeModel(QRangeModelImplBase *impl, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QRangeModel *ritual_ZN11QRangeModelC1EP19QRangeModelImplBaseP7QObject(
-    QRangeModelImplBase *impl,
-    QObject *parent) {
-  return new CuteQRangeModel(impl, parent);
-}
-
 //  a Python function taken by a CuteQRangeModel, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1469,12 +1448,37 @@ bool ritual_own_ZN11QRangeModel7setDataERK11QModelIndexRK8QVarianti(
   return self->QRangeModel::setData(*index, *data, role);
 }
 
+//  QMap<int, QVariant> QRangeModel::itemData(const QModelIndex &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK11QRangeModel8itemDataERK11QModelIndex(
+    const QRangeModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QRangeModel::itemData(*index));
+}
+
+//  bool QRangeModel::setItemData(const QModelIndex &index, const QMap<int,
+//      QVariant> &data)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QRangeModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *data) {
+  return self->QRangeModel::setItemData(*index, *data);
+}
+
 //  bool QRangeModel::clearItemData(const QModelIndex &index)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN11QRangeModel13clearItemDataERK11QModelIndex(
     QRangeModel *self,
     const QModelIndex *index) {
   return self->QRangeModel::clearItemData(*index);
+}
+
+//  QHash<int, QByteArray> QRangeModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK11QRangeModel9roleNamesEv(
+    const QRangeModel *self) {
+  return new QHash<int, QByteArray>(self->QRangeModel::roleNames());
 }
 
 //  bool QRangeModel::canFetchMore(const QModelIndex &parent) const
@@ -1530,6 +1534,40 @@ bool ritual_own_ZN11QRangeModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK1
     int column,
     const QModelIndex *parent) {
   return self->QRangeModel::dropMimeData(data, action, row, column, *parent);
+}
+
+//  QMimeData *QRangeModel::mimeData(const QModelIndexList &indexes) const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE(
+    const QRangeModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QRangeModel::mimeData(*indexes);
+}
+
+//  QStringList QRangeModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK11QRangeModel9mimeTypesEv(
+    const QRangeModel *self) {
+  return new QList<QString>(self->QRangeModel::mimeTypes());
+}
+
+//  QModelIndexList QRangeModel::match(const QModelIndex &start, int role,
+//      const QVariant &value, int hits, Qt::MatchFlags flags) const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
+    const QRangeModel *self,
+    const QModelIndex *start,
+    int role,
+    const QVariant *value,
+    int hits,
+    int flags) {
+  return new QList<QModelIndex>(
+      self->QRangeModel::match(
+          *start,
+          role,
+          *value,
+          hits,
+          QFlags<Qt::MatchFlag>::fromInt(flags)));
 }
 
 //  void QRangeModel::multiData(const QModelIndex &index, QModelRoleDataSpan
@@ -1596,73 +1634,6 @@ bool ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent(
   return static_cast<OwnQRangeModel *>(self)->OwnQRangeModel::eventFilter(
       a0,
       a1);
-}
-
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(rangemodel)
-
-//  QMap<int, QVariant> QRangeModel::itemData(const QModelIndex &index) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK11QRangeModel8itemDataERK11QModelIndex(
-    const QRangeModel *self,
-    const QModelIndex *index) {
-  return new QMap<int, QVariant>(self->QRangeModel::itemData(*index));
-}
-
-//  bool QRangeModel::setItemData(const QModelIndex &index, const QMap<int,
-//      QVariant> &data)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QRangeModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *data) {
-  return self->QRangeModel::setItemData(*index, *data);
-}
-
-//  QHash<int, QByteArray> QRangeModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK11QRangeModel9roleNamesEv(
-    const QRangeModel *self) {
-  return new QHash<int, QByteArray>(self->QRangeModel::roleNames());
-}
-
-//  QMimeData *QRangeModel::mimeData(const QModelIndexList &indexes) const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE(
-    const QRangeModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QRangeModel::mimeData(*indexes);
-}
-
-//  QStringList QRangeModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK11QRangeModel9mimeTypesEv(
-    const QRangeModel *self) {
-  return new QList<QString>(self->QRangeModel::mimeTypes());
-}
-
-//  QModelIndexList QRangeModel::match(const QModelIndex &start, int role,
-//      const QVariant &value, int hits, Qt::MatchFlags flags) const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
-    const QRangeModel *self,
-    const QModelIndex *start,
-    int role,
-    const QVariant *value,
-    int hits,
-    int flags) {
-  return new QList<QModelIndex>(
-      self->QRangeModel::match(
-          *start,
-          role,
-          *value,
-          hits,
-          QFlags<Qt::MatchFlag>::fromInt(flags)));
 }
 
 #endif  // QT_CONFIG(rangemodel)

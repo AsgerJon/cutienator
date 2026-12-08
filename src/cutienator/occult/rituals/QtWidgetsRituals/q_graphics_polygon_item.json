@@ -43,11 +43,10 @@
     "ritual_ZNK20QGraphicsPolygonItem9extensionERK8QVariant": [
       "address", "address", "address"
     ],
-    "ritual_ZN20QGraphicsPolygonItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QGraphicsPolygonItem6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsPolygonItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QGraphicsPolygonItem": ["address"],
     "ritual_own_ZNK20QGraphicsPolygonItem12boundingRectEv": [
       "address", "address"
     ],
@@ -65,15 +64,14 @@
       "address", "address"
     ],
     "ritual_own_ZNK20QGraphicsPolygonItem4typeEv": ["int", "address"],
-    "ritual_own_ZNK20QGraphicsPolygonItem9extensionERK8QVariant": [
-      "address", "address", "address"
-    ],
     "ritual_own_ZNK20QGraphicsPolygonItem17supportsExtensionEN13QGraphicsItem9ExtensionE": [
       "bool", "address", "int"
     ],
     "ritual_own_ZN20QGraphicsPolygonItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_meta_type_QGraphicsPolygonItem": ["address"]
+    "ritual_own_ZNK20QGraphicsPolygonItem9extensionERK8QVariant": [
+      "address", "address", "address"
+    ]
   }
 }

@@ -12,8 +12,8 @@
       "bool", "address", "text", "text", "text", "text"
     ],
     "ritual_ZNK14QXmlDTDHandler11errorStringEv": ["text", "address"],
-    "ritual_take_QXmlDTDHandler": ["bool", "address", "chars", "address"],
     "ritual_ZN14QXmlDTDHandlerC1Ev": ["address"],
+    "ritual_take_QXmlDTDHandler": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QXmlDTDHandler": ["address"]
   }
 }

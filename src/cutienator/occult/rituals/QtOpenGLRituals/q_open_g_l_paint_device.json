@@ -5,8 +5,6 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN18QOpenGLPaintDevice6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QOpenGLPaintDevice6d_funcEv": ["address", "address"],
     "ritual_ZN18QOpenGLPaintDeviceC1Ev": ["address"],
     "ritual_ZN18QOpenGLPaintDeviceC1ERK5QSize": ["address", "address"],
     "ritual_ZN18QOpenGLPaintDeviceC1Eii": ["address", "int", "int"],
@@ -36,15 +34,13 @@
     "ritual_ZN18QOpenGLPaintDevice18ensureActiveTargetEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QOpenGLPaintDeviceC1ER25QOpenGLPaintDevicePrivate": [
-      "address", "address"
-    ],
     "ritual_ZNK18QOpenGLPaintDevice6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
     ],
     "ritual_take_QOpenGLPaintDevice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QOpenGLPaintDevice": ["address"],
     "ritual_own_ZNK18QOpenGLPaintDevice7devTypeEv": ["int", "address"],
     "ritual_own_ZNK18QOpenGLPaintDevice11paintEngineEv": [
       "address", "address"
@@ -54,7 +50,6 @@
     ],
     "ritual_own_ZNK18QOpenGLPaintDevice6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
-    ],
-    "ritual_meta_type_QOpenGLPaintDevice": ["address"]
+    ]
   }
 }

@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QPicture may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -163,18 +164,6 @@ public:
   }
 };
 
-//  QPicturePrivate *QPicture::d_func()
-extern "C" Q_DECL_EXPORT
-QPicturePrivate *ritual_ZN8QPicture6d_funcEv(QPicture *self) {
-  return self->d_func();
-}
-
-//  const QPicturePrivate *QPicture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPicturePrivate *ritual_ZNK8QPicture6d_funcEv(const QPicture *self) {
-  return self->d_func();
-}
-
 //  QPicture::QPicture(int formatVersion)
 extern "C" Q_DECL_EXPORT
 QPicture *ritual_ZN8QPictureC1Ei(int formatVersion) {
@@ -326,28 +315,12 @@ QPaintEngine *ritual_ZNK8QPicture11paintEngineEv(const QPicture *self) {
   return self->paintEngine();
 }
 
-//  QPicture::QPicture(QPicturePrivate &data)
-extern "C" Q_DECL_EXPORT
-QPicture *ritual_ZN8QPictureC1ER15QPicturePrivate(QPicturePrivate *data) {
-  return new CuteQPicture(*data);
-}
-
 //  int QPicture::metric(PaintDeviceMetric m) const
 extern "C" Q_DECL_EXPORT
 int ritual_ZNK8QPicture6metricEN12QPaintDevice17PaintDeviceMetricE(
     const QPicture *self,
     QPaintDevice::PaintDeviceMetric m) {
   return self->metric(m);
-}
-
-//  bool QPicture::exec(QPainter *p, QDataStream &ds, int i)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QPicture4execEP8QPainterR11QDataStreami(
-    QPicture *self,
-    QPainter *p,
-    QDataStream *ds,
-    int i) {
-  return self->exec(p, *ds, i);
 }
 
 //  DataPtr &QPicture::data_ptr()
@@ -363,10 +336,25 @@ bool ritual_take_QPicture(QPicture *self, const char *key, void *call) {
   return static_cast<CuteQPicture *>(self)->take(key, call);
 }
 
+//  the QMetaType of QPicture, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPicture() {
+  return new QMetaType(QMetaType::fromType<QPicture>());
+}
+
 //  int QPicture::devType() const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK8QPicture7devTypeEv(const QPicture *self) {
   return self->QPicture::devType();
+}
+
+//  void QPicture::setData(const char *data, uint size)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN8QPicture7setDataEPKcj(
+    QPicture *self,
+    const char *data,
+    uint size) {
+  self->QPicture::setData(data, size);
 }
 
 //  QPaintEngine *QPicture::paintEngine() const
@@ -381,31 +369,6 @@ int ritual_own_ZNK8QPicture6metricEN12QPaintDevice17PaintDeviceMetricE(
     const QPicture *self,
     QPaintDevice::PaintDeviceMetric m) {
   return static_cast<const OwnQPicture *>(self)->OwnQPicture::metric(m);
-}
-
-#endif  // !defined(QT_NO_PICTURE)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_PICTURE)
-
-//  void QPicture::setData(const char *data, uint size)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8QPicture7setDataEPKcj(
-    QPicture *self,
-    const char *data,
-    uint size) {
-  self->QPicture::setData(data, size);
-}
-
-//  the QMetaType of QPicture, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPicture() {
-  return new QMetaType(QMetaType::fromType<QPicture>());
 }
 
 #endif  // !defined(QT_NO_PICTURE)

@@ -5,6 +5,7 @@
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qtimezone.h>
 #include <QtCore/qdatetime.h>
+#include <QtCore/qmetatype.h>
 
 //  QString QDirListing::DirEntry::fileName() const
 extern "C" Q_DECL_EXPORT
@@ -189,16 +190,6 @@ QDateTime *ritual_ZNK11QDirListing8DirEntry8fileTimeEN11QFileDevice8FileTimeERK9
   return new QDateTime(self->fileTime(type, *tz));
 }
 
-//  QDirListing::DirEntry::~DirEntry()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QDirListing8DirEntryD1Ev(QDirListing::DirEntry *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QDirListing::DirEntry::DirEntry()
 extern "C" Q_DECL_EXPORT
 QDirListing::DirEntry *ritual_ZN11QDirListing8DirEntryC1Ev() {
@@ -212,28 +203,11 @@ QDirListing::DirEntry *ritual_ZN11QDirListing8DirEntryC1ERKS0_(
   return new QDirListing::DirEntry(*other);
 }
 
-//  reads the data member QDirListingPrivate *
-//      QDirListing::DirEntry::dirListPtr
+//  QDirListing::DirEntry::~DirEntry()
 extern "C" Q_DECL_EXPORT
-QDirListingPrivate *ritual_get_11QDirListing8DirEntry10dirListPtr(
-    QDirListing::DirEntry *self) {
-  return self->dirListPtr;
+void ritual_ZN11QDirListing8DirEntryD1Ev(QDirListing::DirEntry *self) {
+  delete self;
 }
-
-//  writes the data member QDirListingPrivate *
-//      QDirListing::DirEntry::dirListPtr
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDirListing8DirEntry10dirListPtr(
-    QDirListing::DirEntry *self,
-    QDirListingPrivate *value) {
-  self->dirListPtr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDirListing::DirEntry, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

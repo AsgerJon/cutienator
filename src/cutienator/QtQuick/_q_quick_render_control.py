@@ -19,14 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QThread
-  from ..QtGui import QRhi, QRhiCommandBuffer, QWindow
-  from . import QQuickRenderControlPrivate, QQuickWindow
+  from ..QtGui import QWindow
+  from . import QQuickWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
-  QQuickRenderControlPrivate = WAIT['QQuickRenderControlPrivate']
   QQuickWindow = WAIT['QQuickWindow']
   QThread = WAIT['QThread']
 
@@ -47,12 +46,11 @@ class QQuickRenderControl(QObject):
   -----------
 
   Every function of Qt's QQuickRenderControl that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr',
+  Python can call so far, 17 names in all: 'metaObject', 'tr',
   'prepareThread', 'setSamples', 'samples', 'initialize', 'invalidate',
   'beginFrame', 'endFrame', 'polishItems', 'sync', 'render',
-  'renderWindowFor', 'renderWindow', 'window', 'rhi', 'commandBuffer',
-  'renderRequested', 'sceneChanged', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'renderWindowFor', 'renderWindow', 'window', 'renderRequested',
+  'sceneChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +61,11 @@ class QQuickRenderControl(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickRenderControl::~QQuickRenderControl()': the destructor:
     Python never removes a C++ QQuickRenderControl.
-  - Qt's 'const QQuickRenderControlPrivate *QQuickRenderControl::d_func()
-    const': takes in Python what 'QQuickRenderControlPrivate
-    *QQuickRenderControl::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 not a gap.
+  7 of the 28 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -272,46 +267,6 @@ class QQuickRenderControl(QObject):
     from . import QQuickWindow
     return QQuickWindow._cuteAt(address)
 
-  def rhi(self) -> Optional[QRhi]:
-    """
-    Calls Qt's 'QRhi *QQuickRenderControl::rhi() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrendercontrol.html#rhi
-
-    Returns
-    -------
-
-    Optional[QRhi]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhi *QQuickRenderControl::rhi() const
-    address = self.uglySide.call('ritual_ZNK19QQuickRenderControl3rhiEv')
-    from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
-
-  def commandBuffer(self) -> Optional[QRhiCommandBuffer]:
-    """
-    Calls Qt's 'QRhiCommandBuffer *QQuickRenderControl::commandBuffer()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrendercontrol.html#commandBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiCommandBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiCommandBuffer *QQuickRenderControl::commandBuffer() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickRenderControl13commandBufferEv',
-    )
-    from ..QtGui import QRhiCommandBuffer
-    return QRhiCommandBuffer._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,43 +324,7 @@ class QQuickRenderControl(QObject):
     #  QQuickRenderControl::QQuickRenderControl(QObject *parent)
     self._noteCreation(QQuickRenderControl, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickRenderControlC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQuickRenderControlPrivate)
-  @overload(QQuickRenderControlPrivate, QObject)
-  @overload(QQuickRenderControlPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickRenderControlPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrendercontrol.html#QQuickRenderControl
-
-    Parameters
-    ----------
-
-    dd : QQuickRenderControlPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate
-    #      &dd, QObject *parent)
-    self._noteCreation(QQuickRenderControl, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN19QQuickRenderControlC1ER26QQuickRenderControlPrivateP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,21 +487,3 @@ class QQuickRenderControl(QObject):
     """
     #  void QQuickRenderControl::sceneChanged()
     self.uglySide.call('ritual_ZN19QQuickRenderControl12sceneChangedEv')
-
-  def d_func(self) -> Optional[QQuickRenderControlPrivate]:
-    """
-    Calls Qt's 'QQuickRenderControlPrivate *QQuickRenderControl::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrendercontrol.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickRenderControlPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickRenderControlPrivate *QQuickRenderControl::d_func()
-    address = self.uglySide.call('ritual_ZN19QQuickRenderControl6d_funcEv')
-    from . import QQuickRenderControlPrivate
-    return QQuickRenderControlPrivate._cuteAt(address)

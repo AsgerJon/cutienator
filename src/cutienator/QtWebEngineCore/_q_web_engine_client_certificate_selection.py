@@ -56,10 +56,11 @@ class QWebEngineClientCertificateSelection(CuteMixin, metaclass=MetaCute):
     &QWebEngineClientCertificateSelection::operator=(const
     QWebEngineClientCertificateSelection &a0)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'QWebEngineClientCertificateSelection::
-    QWebEngineClientCertificateSelection(QSharedPointer<QtWebEngineCore::
-    ClientCertSelectController> a0)': takes a type Python has no way to hand
-    over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 8 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------

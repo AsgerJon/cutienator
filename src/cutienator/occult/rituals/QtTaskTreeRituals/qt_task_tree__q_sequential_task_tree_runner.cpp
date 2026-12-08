@@ -54,21 +54,7 @@ void ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner12resetCurrentEv(
   self->resetCurrent();
 }
 
-//  QSequentialTaskTreeRunnerPrivate
-//      *QtTaskTree::QSequentialTaskTreeRunner::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QSequentialTaskTreeRunnerPrivate *ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner6d_funcEv(
-    QtTaskTree::QSequentialTaskTreeRunner *self) {
-  return self->d_func();
-}
 
-//  const QSequentialTaskTreeRunnerPrivate
-//      *QtTaskTree::QSequentialTaskTreeRunner::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QSequentialTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree25QSequentialTaskTreeRunner6d_funcEv(
-    const QtTaskTree::QSequentialTaskTreeRunner *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -76,22 +62,6 @@ const QtTaskTree::QSequentialTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree25QSeq
 
 #include <QtTaskTree/qtasktree.h>
 
-//  void QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group
-//      &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-//      &doneHandler, CallDone callDone)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner11enqueueImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE(
-    QtTaskTree::QSequentialTaskTreeRunner *self,
-    const QtTaskTree::Group *recipe,
-    const QtTaskTree::TreeSetupHandler *setupHandler,
-    const QtTaskTree::TreeDoneHandler *doneHandler,
-    int callDone) {
-  self->enqueueImpl(
-      *recipe,
-      *setupHandler,
-      *doneHandler,
-      QFlags<QtTaskTree::CallDoneFlag>::fromInt(callDone));
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

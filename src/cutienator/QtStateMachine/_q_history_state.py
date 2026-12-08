@@ -522,22 +522,6 @@ class QHistoryState(QAbstractState):
       ritual = 'ritual_own_ZN13QHistoryState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QHistoryStatePrivate *QHistoryState::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhistorystate.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QHistoryStatePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QHistoryStatePrivate *QHistoryState::d_func()
-    return self.uglySide.call('ritual_ZN13QHistoryState6d_funcEv')
-
   def bindableDefaultTransition(self) -> QBindable:
     """
     Gives the binding of the property 'defaultTransition', as Qt's

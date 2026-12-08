@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomProcessingInstructionPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomProcessingInstructionPrivate = WAIT['QDomProcessingInstructionPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomProcessingInstruction(QDomNode):
@@ -48,7 +33,7 @@ class QDomProcessingInstruction(QDomNode):
 
   Every function of Qt's QDomProcessingInstruction that has a ritual and that
   Python can call so far, 4 names in all: 'target', 'data', 'setData',
-  'nodeType'. It can be made from Python, in 3 ways; see '__init__'.
+  'nodeType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +44,11 @@ class QDomProcessingInstruction(QDomNode):
   - Qt's 'QDomProcessingInstruction::~QDomProcessingInstruction()': the
     destructor: Python removes its C++ QDomProcessingInstruction by it, and
     has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 9 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -85,12 +75,6 @@ class QDomProcessingInstruction(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomProcessingInstruction'
-
-  #  What C++ makes a QDomProcessingInstruction of, unasked, where a
-  #  QDomProcessingInstruction is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QDomProcessingInstruction is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomProcessingInstructionPrivate',)
 
   #  Qt's '~QDomProcessingInstruction()'. Naming it makes this a value class:
   #  Python owns every C++ QDomProcessingInstruction behind a cute one, and
@@ -253,33 +237,6 @@ class QDomProcessingInstruction(QDomNode):
     self._noteCreation(QDomProcessingInstruction, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN25QDomProcessingInstructionC1ERKS_',
         self._valueOf(processingInstruction),
-    ))
-
-  @overload(QDomProcessingInstructionPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomProcessingInstructionPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomProcessingInstruction::QDomProcessingInstruction(
-    QDomProcessingInstructionPrivate *a0)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomprocessinginstruction.html
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomProcessingInstructionPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomProcessingInstruction::QDomProcessingInstruction(
-    #      QDomProcessingInstructionPrivate *a0)
-    self._noteCreation(QDomProcessingInstruction, lambda: Rituals.callFrom(
-        'QtXml',
-        'ritual_ZN25QDomProcessingInstructionC1EP32QDomProcessingInstructio'
-        'nPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

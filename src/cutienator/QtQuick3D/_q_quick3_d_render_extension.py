@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from . import QQuick3DObject
 
@@ -21,14 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DObjectPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,8 +38,8 @@ class QQuick3DRenderExtension(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DRenderExtension that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'updateSpatialNode'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'metaObject', 'tr'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +48,17 @@ class QQuick3DRenderExtension(QQuick3DObject):
     Qt's own inner workings.
   - Qt's 'int QQuick3DRenderExtension::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuick3DRenderExtension::qt_qmlMarker_uncreatable()': one of
-    Qt's own inner workings.
   - Qt's 'QQuick3DRenderExtension::~QQuick3DRenderExtension()': the
     destructor: Python never removes a C++ QQuick3DRenderExtension.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DRenderExtension::updateSpatialNode(QSSGRenderGraphObject
+    *node)': not a gap: names 'QSSGRenderGraphObject', which Qt keeps out of
+    its public API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  5 of the 11 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -82,18 +75,6 @@ class QQuick3DRenderExtension(QQuick3DObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QQuick3DRenderExtension, each a class in here
-  #  as in C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DRenderExtension::QmlIsUncreatable' of Qt, with the 1
-    names Qt gives in it. C++ keeps these names inside the enum, so the class
-    that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,42 +214,6 @@ class QQuick3DRenderExtension(QQuick3DObject):
         self._addressOf(parent),
     ))
 
-  @overload(QQuick3DObjectPrivate)
-  @overload(QQuick3DObjectPrivate, QQuick3DObject)
-  @overload(QQuick3DObjectPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuick3DObjectPrivate,
-      parent: Optional[QQuick3DObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
-    &dd, QQuick3DObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3drenderextension.html
-
-    Parameters
-    ----------
-
-    dd : QQuick3DObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuick3DObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
-    #      &dd, QQuick3DObject *parent)
-    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.callFrom(
-        'QtQuick3D',
-        'ritual_ZN23QQuick3DRenderExtensionC1ER21QQuick3DObjectPrivateP14QQ'
-        'uick3DObject',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,45 +233,3 @@ class QQuick3DRenderExtension(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DRenderExtension::updateSpatialNode(QSSGRenderGraphObject
-    *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3drenderextension.html#updateSpatialNode
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DRenderExtension::updateSpatialNode(QSSGRenderGraphObject
-    #      *node)
-    ritual = (
-        'ritual_ZN23QQuick3DRenderExtension17updateSpatialNodeEP21QSSGRende'
-        'rGraphObject')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN23QQuick3DRenderExtension17updateSpatialNodeEP21QSS'
-          'GRenderGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)

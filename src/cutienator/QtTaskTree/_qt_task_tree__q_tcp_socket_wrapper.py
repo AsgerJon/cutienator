@@ -63,8 +63,7 @@ class QTcpSocketWrapper(QObject):
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -319,7 +318,7 @@ class QTcpSocketWrapper(QObject):
     #  QtTaskTree::QTcpSocketWrapper::QTcpSocketWrapper(QObject *parent)
     self._noteCreation(QTcpSocketWrapper, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree17QTcpSocketWrapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

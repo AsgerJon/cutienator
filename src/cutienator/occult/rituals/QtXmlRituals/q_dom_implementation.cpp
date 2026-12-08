@@ -108,12 +108,6 @@ bool ritual_ZN18QDomImplementation6isNullEv(QDomImplementation *self) {
   return self->isNull();
 }
 
-//  QDomImplementation::QDomImplementation(QDomImplementationPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomImplementation *ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate(
-    QDomImplementationPrivate *a0) {
-  return new QDomImplementation(a0);
-}
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
@@ -125,22 +119,7 @@ QDomImplementation *ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
 
-//  reads the data member QDomImplementationPrivate *
-//      QDomImplementation::impl
-extern "C" Q_DECL_EXPORT
-QDomImplementationPrivate *ritual_get_18QDomImplementation4impl(
-    QDomImplementation *self) {
-  return self->impl;
-}
 
-//  writes the data member QDomImplementationPrivate *
-//      QDomImplementation::impl
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QDomImplementation4impl(
-    QDomImplementation *self,
-    QDomImplementationPrivate *value) {
-  self->impl = value;
-}
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)

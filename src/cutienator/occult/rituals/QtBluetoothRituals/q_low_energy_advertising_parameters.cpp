@@ -128,15 +128,6 @@ void ritual_ZN31QLowEnergyAdvertisingParameters4swapERS_(
   self->swap(*other);
 }
 
-//  bool QLowEnergyAdvertisingParameters::equals(const
-//      QLowEnergyAdvertisingParameters &a, const
-//      QLowEnergyAdvertisingParameters &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN31QLowEnergyAdvertisingParameters6equalsERKS_S1_(
-    const QLowEnergyAdvertisingParameters *a,
-    const QLowEnergyAdvertisingParameters *b) {
-  return QLowEnergyAdvertisingParameters::equals(*a, *b);
-}
 
 //  a QList<QLowEnergyAdvertisingParameters::AddressInfo> a ritual of
 //      QLowEnergyAdvertisingParameters gave

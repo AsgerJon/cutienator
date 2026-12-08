@@ -24,24 +24,6 @@
     "ritual_ZNK9Qt3DInput12QInputAspect24availablePhysicalDevicesEv": [
       "address", "address"
     ],
-    "ritual_ZN9Qt3DInput12QInputAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN9Qt3DInput12QInputAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN9Qt3DInput12QInputAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN9Qt3DInput12QInputAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN9Qt3DInput12QInputAspect8jobsDoneEv": ["nothing", "address"],
-    "ritual_ZN9Qt3DInput12QInputAspect6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput12QInputAspect6d_funcEv": ["address", "address"],
-    "ritual_ZN9Qt3DInput12QInputAspectC1ERNS_19QInputAspectPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DInput_QInputAspect": [
       "bool", "address", "chars", "address"
     ],

@@ -42,10 +42,10 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoLocation that has a ritual and that Python can
-  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'address',
+  call so far, 12 names in all: 'swap', '__eq__', '__ne__', 'address',
   'setAddress', 'coordinate', 'setCoordinate', 'boundingShape',
   'setBoundingShape', 'extendedAttributes', 'setExtendedAttributes',
-  'isEmpty', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'isEmpty'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +58,11 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoLocation &QGeoLocation::operator=(QGeoLocation &&other)':
     assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 19 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -76,33 +81,6 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoLocation, rhs: QGeoLocation) -> bool:
-    """
-    Calls Qt's 'bool QGeoLocation::equals(const QGeoLocation &lhs, const
-    QGeoLocation &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeolocation.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoLocation
-      Passed on as a value: Qt reads the C++ QGeoLocation, which stays
-      Python's own.
-
-    rhs : QGeoLocation
-      Passed on as a value: Qt reads the C++ QGeoLocation, which stays
-      Python's own.
-    """
-    #  bool QGeoLocation::equals(const QGeoLocation &lhs, const QGeoLocation
-    #      &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN12QGeoLocation6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,8 +20,7 @@ from . import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractItemModel, QItemSelection
-  from . import QItemSelectionModelPrivate, QMetaObject, QModelIndex
+  from . import QAbstractItemModel, QItemSelection, QMetaObject, QModelIndex
   from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -29,7 +28,6 @@ else:
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QItemSelection = WAIT['QItemSelection']
-  QItemSelectionModelPrivate = WAIT['QItemSelectionModelPrivate']
   QModelIndex = WAIT['QModelIndex']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -712,42 +710,7 @@ class QItemSelectionModel(QObject):
     self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QItemSelectionModelPrivate, QAbstractItemModel)
-  @overload(QItemSelectionModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QItemSelectionModelPrivate,
-      model: Optional[QAbstractItemModel],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate &dd,
-    QAbstractItemModel *model)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qitemselectionmodel.html#QItemSelectionModel
-
-    Parameters
-    ----------
-
-    dd : QItemSelectionModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate
-    #      &dd, QAbstractItemModel *model)
-    self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN19QItemSelectionModelC1ER26QItemSelectionModelPrivateP18Q'
-        'AbstractItemModel',
-        self._addressOf(dd), self._addressOf(model),
+        self._addressOf(model), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,24 +732,6 @@ class QItemSelectionModel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QItemSelectionModelPrivate]:
-    """
-    Calls Qt's 'QItemSelectionModelPrivate *QItemSelectionModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qitemselectionmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QItemSelectionModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QItemSelectionModelPrivate *QItemSelectionModel::d_func()
-    address = self.uglySide.call('ritual_ZN19QItemSelectionModel6d_funcEv')
-    from . import QItemSelectionModelPrivate
-    return QItemSelectionModelPrivate._cuteAt(address)
 
   @overload(QModelIndex, SelectionFlags)
   def select(self, index: QModelIndex, command: SelectionFlags) -> None:

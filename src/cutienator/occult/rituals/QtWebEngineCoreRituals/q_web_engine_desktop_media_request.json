@@ -35,9 +35,6 @@
     "ritual_ZNK29QWebEngineDesktopMediaRequest6cancelEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore22DesktopMediaControllerE": [
-      "address", "address"
-    ],
     "ritual_meta_type_QWebEngineDesktopMediaRequest": ["address"],
     "ritual_method_list_QWebEngineDesktopMediaRequest": ["address"]
   }

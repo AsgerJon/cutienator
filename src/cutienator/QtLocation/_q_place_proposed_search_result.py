@@ -18,9 +18,7 @@ from ..occult import Rituals
 from . import QPlaceSearchResult
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QPlaceProposedSearchResultPrivate, QPlaceSearchRequest
+  from . import QPlaceSearchRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,9 +44,8 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   -----------
 
   Every function of Qt's QPlaceProposedSearchResult that has a ritual and
-  that Python can call so far, 3 names in all: 'searchRequest',
-  'setSearchRequest', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  that Python can call so far, 2 names in all: 'searchRequest',
+  'setSearchRequest'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +57,7 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 leans on
-  'QSharedDataPointer<QPlaceSearchResultPrivate>.
+  2 of the 8 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -127,29 +123,6 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
     )
     from . import QPlaceSearchRequest
     return QPlaceSearchRequest._cuteOwning(address)
-
-  def d_func(self) -> Optional[QPlaceProposedSearchResultPrivate]:
-    """
-    Calls Qt's 'const QPlaceProposedSearchResultPrivate
-    *QPlaceProposedSearchResult::d_func() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaceproposedsearchresult.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceProposedSearchResultPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QPlaceProposedSearchResultPrivate
-    #      *QPlaceProposedSearchResult::d_func() const
-    address = self.uglySide.call(
-        'ritual_ZNK26QPlaceProposedSearchResult6d_funcEv',
-    )
-    from . import QPlaceProposedSearchResultPrivate
-    return QPlaceProposedSearchResultPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

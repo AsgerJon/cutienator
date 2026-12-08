@@ -26,13 +26,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent
   from ..QtGui import QDropEvent, QFocusEvent, QInputMethodEvent, QKeyEvent
   from ..QtGui import QMouseEvent, QRegion, QResizeEvent
-  from . import QAbstractItemViewPrivate, QStyleOptionViewItem
+  from . import QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
-  QAbstractItemViewPrivate = WAIT['QAbstractItemViewPrivate']
   QDragEnterEvent = WAIT['QDragEnterEvent']
   QDragLeaveEvent = WAIT['QDragLeaveEvent']
   QDragMoveEvent = WAIT['QDragMoveEvent']
@@ -69,7 +68,7 @@ class QAbstractItemView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QAbstractItemView that has a ritual and that Python
-  can call so far, 139 names in all: 'metaObject', 'tr', 'setModel', 'model',
+  can call so far, 138 names in all: 'metaObject', 'tr', 'setModel', 'model',
   'setSelectionModel', 'selectionModel', 'setItemDelegate', 'itemDelegate',
   'setSelectionMode', 'selectionMode', 'setSelectionBehavior',
   'selectionBehavior', 'currentIndex', 'rootIndex', 'setEditTriggers',
@@ -109,8 +108,7 @@ class QAbstractItemView(QAbstractScrollArea):
   'dragEnterEvent', 'dragMoveEvent', 'dragLeaveEvent', 'dropEvent',
   'focusInEvent', 'focusOutEvent', 'keyPressEvent', 'resizeEvent',
   'timerEvent', 'inputMethodEvent', 'eventFilter', 'dropIndicatorPosition',
-  'viewportSizeHint', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'viewportSizeHint'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,14 +119,11 @@ class QAbstractItemView(QAbstractScrollArea):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemView::~QAbstractItemView()': the destructor: Python
     never removes a C++ QAbstractItemView.
-  - Qt's 'const QAbstractItemViewPrivate *QAbstractItemView::d_func() const':
-    takes in Python what 'QAbstractItemViewPrivate
-    *QAbstractItemView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 151 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 151 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -322,12 +317,6 @@ class QAbstractItemView(QAbstractScrollArea):
       'pressed', 'clicked', 'doubleClicked', 'activated', 'entered',
       'viewportEntered', 'iconSizeChanged',
   )
-
-  #  What C++ makes a QAbstractItemView of, unasked, where a
-  #  QAbstractItemView is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QAbstractItemView is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractItemViewPrivate',)
 
   #  A C++ QAbstractItemView Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2310,42 +2299,6 @@ class QAbstractItemView(QAbstractScrollArea):
         self._addressOf(parent),
     ))
 
-  @overload(QAbstractItemViewPrivate)
-  @overload(QAbstractItemViewPrivate, QWidget)
-  @overload(QAbstractItemViewPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractItemViewPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
-    QWidget *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractitemview.html#QAbstractItemView
-
-    Parameters
-    ----------
-
-    dd : QAbstractItemViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
-    #      QWidget *parent)
-    self._noteCreation(QAbstractItemView, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidge'
-        't',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3018,7 +2971,7 @@ class QAbstractItemView(QAbstractScrollArea):
     ritual = 'ritual_ZN17QAbstractItemView15editorDestroyedEP7QObject'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QAbstractItemView15editorDestroyedEP7QObject'
-    self.uglySide.call(ritual, self._addressOf(editor, 'QObject'))
+    self.uglySide.call(ritual, self._addressOf(editor))
 
   @overload(QModelIndex)
   def pressed(self, index: QModelIndex) -> None:
@@ -3743,36 +3696,5 @@ class QAbstractItemView(QAbstractScrollArea):
       ritual = (
           'ritual_own_ZN17QAbstractItemView11eventFilterEP7QObjectP6QEvent')
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
-
-  def d_func(self) -> Optional[QAbstractItemViewPrivate]:
-    """
-    Calls Qt's 'QAbstractItemViewPrivate *QAbstractItemView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractItemViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractItemViewPrivate *QAbstractItemView::d_func()
-    address = self.uglySide.call('ritual_ZN17QAbstractItemView6d_funcEv')
-    from . import QAbstractItemViewPrivate
-    return QAbstractItemViewPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QAbstractItemView *>': the list of QAbstractItemView, which
-#  'QList[QAbstractItemView]' gives. It is made here, so that there is one as
-#  soon as there can be a QAbstractItemView.
-QList.createSpecialization(
-    QAbstractItemView, 'address',
-    make='ritual_list_make_QAbstractItemView_ptr',
-    add='ritual_list_add_QAbstractItemView_ptr',
-    size='ritual_list_size_QAbstractItemView_ptr',
-    at='ritual_list_at_QAbstractItemView_ptr',
-    drop='ritual_list_drop_QAbstractItemView_ptr',
-)

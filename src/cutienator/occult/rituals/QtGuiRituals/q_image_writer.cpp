@@ -5,6 +5,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtGui/qimage.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QString QImageWriter::tr(const char *sourceText, const char
 //      *disambiguation, int n)
@@ -245,30 +246,6 @@ QList<QByteArray> *ritual_ZN12QImageWriter23imageFormatsForMimeTypeERK10QByteArr
       QImageWriter::imageFormatsForMimeType(
           *mimeType));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QImageWriterPrivate * QImageWriter::d
-extern "C" Q_DECL_EXPORT
-QImageWriterPrivate *ritual_get_12QImageWriter1d(QImageWriter *self) {
-  return self->d;
-}
-
-//  writes the data member QImageWriterPrivate * QImageWriter::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QImageWriter1d(
-    QImageWriter *self,
-    QImageWriterPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QImageWriter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

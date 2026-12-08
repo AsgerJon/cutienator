@@ -4,6 +4,7 @@
 #include <QtGui/qvectornd.h>
 #include <QtGui/qquaternion.h>
 #include <QtGui/qcolor.h>
+#include <QtCore/qmetatype.h>
 
 //  QVector3D QQuick3DInstancing::InstanceTableEntry::getPosition() const
 extern "C" Q_DECL_EXPORT
@@ -33,17 +34,6 @@ QColor *ritual_ZNK18QQuick3DInstancing18InstanceTableEntry8getColorEv(
   return new QColor(self->getColor());
 }
 
-//  QQuick3DInstancing::InstanceTableEntry::~InstanceTableEntry()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QQuick3DInstancing18InstanceTableEntryD1Ev(
-    QQuick3DInstancing::InstanceTableEntry *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry()
 extern "C" Q_DECL_EXPORT
 QQuick3DInstancing::InstanceTableEntry *ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev() {
@@ -56,6 +46,13 @@ extern "C" Q_DECL_EXPORT
 QQuick3DInstancing::InstanceTableEntry *ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_(
     const QQuick3DInstancing::InstanceTableEntry *other) {
   return new QQuick3DInstancing::InstanceTableEntry(*other);
+}
+
+//  QQuick3DInstancing::InstanceTableEntry::~InstanceTableEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQuick3DInstancing18InstanceTableEntryD1Ev(
+    QQuick3DInstancing::InstanceTableEntry *self) {
+  delete self;
 }
 
 //  reads the data member QVector4D
@@ -142,12 +139,6 @@ void ritual_set_18QQuick3DInstancing18InstanceTableEntry12instanceData(
     const QVector4D *value) {
   self->instanceData = *value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQuick3DInstancing::InstanceTableEntry, as
 //      QMetaType::fromType gives it

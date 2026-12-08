@@ -3,22 +3,10 @@
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(timezone)
 #include <QtCore/qtimezone.h>
-
-//  QTimeZone::OffsetData::~OffsetData()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTimeZone10OffsetDataD1Ev(QTimeZone::OffsetData *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(timezone)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(timezone)
 #include <QtCore/qstring.h>
 #include <QtCore/qdatetime.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QTimeZone::OffsetData::OffsetData()
 extern "C" Q_DECL_EXPORT
@@ -31,6 +19,12 @@ extern "C" Q_DECL_EXPORT
 QTimeZone::OffsetData *ritual_ZN9QTimeZone10OffsetDataC1ERKS0_(
     const QTimeZone::OffsetData *other) {
   return new QTimeZone::OffsetData(*other);
+}
+
+//  QTimeZone::OffsetData::~OffsetData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QTimeZone10OffsetDataD1Ev(QTimeZone::OffsetData *self) {
+  delete self;
 }
 
 //  reads the data member QString QTimeZone::OffsetData::abbreviation
@@ -108,20 +102,62 @@ void ritual_set_9QTimeZone10OffsetData18daylightTimeOffset(
   self->daylightTimeOffset = value;
 }
 
-#endif  // QT_CONFIG(timezone)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(timezone)
-
 //  the QMetaType of QTimeZone::OffsetData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTimeZone_OffsetData() {
   return new QMetaType(QMetaType::fromType<QTimeZone::OffsetData>());
+}
+
+//  QList<QTimeZone::OffsetData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTimeZone::OffsetData> *ritual_list_make_QTimeZone__OffsetData() {
+  return new QList<QTimeZone::OffsetData>();
+}
+
+//  void QList<QTimeZone::OffsetData>::append(const QTimeZone::OffsetData
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTimeZone__OffsetData(
+    QList<QTimeZone::OffsetData> *self,
+    const QTimeZone::OffsetData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTimeZone::OffsetData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTimeZone__OffsetData(
+    const QList<QTimeZone::OffsetData> *self) {
+  return self->size();
+}
+
+//  const QTimeZone::OffsetData &QList<QTimeZone::OffsetData>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QTimeZone::OffsetData *ritual_list_at_QTimeZone__OffsetData(
+    const QList<QTimeZone::OffsetData> *self,
+    long long index) {
+  return new QTimeZone::OffsetData(self->at(index));
+}
+
+//  QList<QTimeZone::OffsetData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTimeZone__OffsetData(
+    QList<QTimeZone::OffsetData> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QTimeZone::OffsetData>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTimeZone__OffsetData() {
+  return new QMetaType(QMetaType::fromType<QList<QTimeZone::OffsetData>>());
+}
+
+//  the QMetaSequence of QList<QTimeZone::OffsetData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTimeZone__OffsetData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTimeZone::OffsetData>>());
 }
 
 #endif  // QT_CONFIG(timezone)

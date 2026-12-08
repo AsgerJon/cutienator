@@ -41,10 +41,10 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractPhysicalDevice that has a ritual
-  and that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'axisCount', 'buttonCount', 'axisNames', 'buttonNames', 'axisIdentifier',
-  'buttonIdentifier', 'addAxisSetting', 'removeAxisSetting', 'axisSettings',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'buttonIdentifier', 'addAxisSetting', 'removeAxisSetting', 'axisSettings'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +57,11 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   - Qt's 'Qt3DInput::QAbstractPhysicalDevice::~QAbstractPhysicalDevice()':
     the destructor: Python never removes a C++
     Qt3DInput::QAbstractPhysicalDevice.
-  - Qt's 'const QAbstractPhysicalDevicePrivate
-    *Qt3DInput::QAbstractPhysicalDevice::d_func() const': takes in Python
-    what 'QAbstractPhysicalDevicePrivate
-    *Qt3DInput::QAbstractPhysicalDevice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -140,13 +136,6 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractPhysicalDevice'
-
-  #  What C++ makes a Qt3DInput::QAbstractPhysicalDevice of, unasked, where a
-  #  Qt3DInput::QAbstractPhysicalDevice is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DInput::QAbstractPhysicalDevice is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DInput.QAbstractPhysicalDevicePrivate',)
 
   #  A C++ Qt3DInput::QAbstractPhysicalDevice Python makes is of a Cute++
   #  class, in which Python can take functions over. This ritual hands one
@@ -420,43 +409,6 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'])
-  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DInput.QAbstractPhysicalDevicePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
-    QAbstractPhysicalDevicePrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevice.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DInput.QAbstractPhysicalDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
-    #      QAbstractPhysicalDevicePrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractPhysicalDevice, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1ERNS_30QAbstractPhys'
-        'icalDevicePrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,25 +487,3 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
         'S_12QAxisSettingE',
         self._addressOf(axisSetting),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QAbstractPhysicalDevicePrivate]:
-    """
-    Calls Qt's 'QAbstractPhysicalDevicePrivate
-    *Qt3DInput::QAbstractPhysicalDevice::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QAbstractPhysicalDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractPhysicalDevicePrivate
-    #      *Qt3DInput::QAbstractPhysicalDevice::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput23QAbstractPhysicalDevice6d_funcEv',
-    )
-    return Qt3DInput.QAbstractPhysicalDevicePrivate._cuteAt(address)

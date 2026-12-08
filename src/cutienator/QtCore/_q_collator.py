@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,13 +45,11 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCollator that has a ritual and that Python can call
-  so far, 17 names in all: 'swap', 'setLocale', 'locale', 'caseSensitivity',
+  so far, 16 names in all: 'swap', 'setLocale', 'locale', 'caseSensitivity',
   'setCaseSensitivity', 'setNumericMode', 'numericMode',
   'setIgnorePunctuation', 'ignorePunctuation', 'compare', '__call__',
-  'sortKey', 'defaultCompare', 'defaultSortKey', '__eq__', '__ne__',
-  'detach'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QCollator that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  'sortKey', 'defaultCompare', 'defaultSortKey', '__eq__', '__ne__'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +68,11 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QCollator::operator()(QStringView s1, QStringView s2) const':
     takes in Python what 'bool QCollator::operator()(const QString &s1, const
     QString &s2) const' takes.
-  - Qt's 'writes the data member QCollatorPrivate * QCollator::d': a data
-    member of a type Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 27 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -160,26 +160,12 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCollator, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QCollatorPrivate * QCollator::d'.
-    """
-    #  reads the data member QCollatorPrivate * QCollator::d
-    return self.uglySide.call('ritual_get_9QCollator1d')
 
   def locale(self) -> QLocale:
     """
@@ -593,12 +579,3 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QCollator4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCollator::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcollator.html#detach
-    """
-    #  void QCollator::detach()
-    self.uglySide.call('ritual_ZN9QCollator6detachEv')

@@ -22,7 +22,6 @@ __all__ = (
     'QX11Application',
     'QEGLContext',
     'QGLXContext',
-    'Private',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,7 +32,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from .._q_native_interface__q_x11_application import QX11Application
   from .._q_native_interface__q_e_g_l_context import QEGLContext
   from .._q_native_interface__q_g_l_x_context import QGLXContext
-  from . import Private
 else:
   #  Where each class is: the file in the folder of the part
   #  that is brought in the first time the class is asked for.
@@ -45,7 +43,7 @@ else:
       'QGLXContext': '_q_native_interface__q_g_l_x_context',
   }
   #  The namespaces right inside this one, each a package.
-  __space_packages__ = ('Private',)
+  __space_packages__ = ()
   #  The same namespace in the other parts that write in it.
   __also_in__ = (
       '...QtQuick.QNativeInterface',

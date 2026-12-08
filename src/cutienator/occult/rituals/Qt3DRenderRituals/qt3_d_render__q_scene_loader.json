@@ -40,11 +40,6 @@
     "ritual_ZN10Qt3DRender12QSceneLoader13statusChangedENS0_6StatusE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender12QSceneLoaderC1ERNS_19QSceneLoaderPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender12QSceneLoader6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender12QSceneLoader6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QSceneLoader": [
       "bool", "address", "chars", "address"
     ],

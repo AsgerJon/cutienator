@@ -5,12 +5,12 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QWebEngineCookieStore13FilterRequestD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev": ["address"],
     "ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN21QWebEngineCookieStore13FilterRequestD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_21QWebEngineCookieStore13FilterRequest13firstPartyUrl": [
       "address", "address"

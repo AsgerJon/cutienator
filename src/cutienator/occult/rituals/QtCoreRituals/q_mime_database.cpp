@@ -5,13 +5,12 @@
 #if QT_CONFIG(mimetype)
 #include <QtCore/qmimedatabase.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(mimetype)
 #include <QtCore/qmimetype.h>
-#endif
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QMimeDatabase::QMimeDatabase()
 extern "C" Q_DECL_EXPORT
@@ -121,42 +120,6 @@ QList<QMimeType> *ritual_ZNK13QMimeDatabase12allMimeTypesEv(
     const QMimeDatabase *self) {
   return new QList<QMimeType>(self->allMimeTypes());
 }
-
-#endif  // QT_CONFIG(mimetype)
-#endif  // QT_CONFIG(mimetype)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(mimetype)
-#if QT_CONFIG(mimetype)
-
-//  reads the data member QMimeDatabasePrivate * QMimeDatabase::d
-extern "C" Q_DECL_EXPORT
-QMimeDatabasePrivate *ritual_get_13QMimeDatabase1d(QMimeDatabase *self) {
-  return self->d;
-}
-
-//  writes the data member QMimeDatabasePrivate * QMimeDatabase::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QMimeDatabase1d(
-    QMimeDatabase *self,
-    QMimeDatabasePrivate *value) {
-  self->d = value;
-}
-
-#endif  // QT_CONFIG(mimetype)
-#endif  // QT_CONFIG(mimetype)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(mimetype)
-#if QT_CONFIG(mimetype)
 
 //  the QMetaType of QMimeDatabase, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

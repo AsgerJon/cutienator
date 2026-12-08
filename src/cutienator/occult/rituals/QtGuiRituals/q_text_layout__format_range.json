@@ -10,9 +10,9 @@
     "ritual_ZneRKN11QTextLayout11FormatRangeES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN11QTextLayout11FormatRangeD1Ev": ["nothing", "address"],
     "ritual_ZN11QTextLayout11FormatRangeC1Ev": ["address"],
     "ritual_ZN11QTextLayout11FormatRangeC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QTextLayout11FormatRangeD1Ev": ["nothing", "address"],
     "ritual_get_11QTextLayout11FormatRange5start": ["int", "address"],
     "ritual_set_11QTextLayout11FormatRange5start": [
       "nothing", "address", "int"
@@ -25,6 +25,7 @@
     "ritual_set_11QTextLayout11FormatRange6format": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QTextLayout_FormatRange": ["address"],
     "ritual_list_make_QTextLayout__FormatRange": ["address"],
     "ritual_list_add_QTextLayout__FormatRange": [
       "nothing", "address", "address"
@@ -34,7 +35,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QTextLayout__FormatRange": ["nothing", "address"],
-    "ritual_meta_type_QTextLayout_FormatRange": ["address"],
     "ritual_list_meta_type_QTextLayout__FormatRange": ["address"],
     "ritual_list_meta_sequence_QTextLayout__FormatRange": ["address"]
   }

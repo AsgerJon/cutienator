@@ -38,12 +38,6 @@
     "ritual_Zls6QDebugPK32QQuickAttachedPropertyPropagator": [
       "address", "address", "address"
     ],
-    "ritual_ZN32QQuickAttachedPropertyPropagator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK32QQuickAttachedPropertyPropagator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QQuickAttachedPropertyPropagator": [
       "bool", "address", "chars", "address"
     ],
@@ -64,7 +58,9 @@
     "ritual_list_drop_QQuickAttachedPropertyPropagator_ptr": [
       "nothing", "address"
     ],
-    "ritual_list_meta_type_QQuickAttachedPropertyPropagator_ptr": ["address"],
+    "ritual_list_meta_type_QQuickAttachedPropertyPropagator_ptr": [
+      "address"
+    ],
     "ritual_list_meta_sequence_QQuickAttachedPropertyPropagator_ptr": [
       "address"
     ]

@@ -25,7 +25,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtNetwork import QNetworkCookie
-  from . import QWebEngineCookieStorePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -576,31 +575,6 @@ class QWebEngineCookieStore(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineCookieStore::QWebEngineCookieStore(QObject *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecookiestore.html#QWebEngineCookieStore
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebEngineCookieStore::QWebEngineCookieStore(QObject *parent)
-    self._noteCreation(QWebEngineCookieStore, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN21QWebEngineCookieStoreC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -735,25 +709,6 @@ class QWebEngineCookieStore(QObject):
         'ritual_ZN21QWebEngineCookieStore13cookieRemovedERK14QNetworkCookie',
         self._valueOf(cookie),
     )
-
-  def d_func(self) -> Optional[QWebEngineCookieStorePrivate]:
-    """
-    Calls Qt's 'QWebEngineCookieStorePrivate
-    *QWebEngineCookieStore::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginecookiestore.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineCookieStorePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineCookieStorePrivate *QWebEngineCookieStore::d_func()
-    address = self.uglySide.call('ritual_ZN21QWebEngineCookieStore6d_funcEv')
-    from . import QWebEngineCookieStorePrivate
-    return QWebEngineCookieStorePrivate._cuteAt(address)
 
   @overload(NoneType)
   @overload(object)

@@ -17,10 +17,6 @@
     "ritual_ZN26QWaylandInputMethodControl2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN26QWaylandInputMethodControl6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QWaylandInputMethodControl6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZNK26QWaylandInputMethodControl7enabledEv": ["bool", "address"],
     "ritual_ZN26QWaylandInputMethodControl10setEnabledEb": [
       "nothing", "address", "bool"
@@ -30,12 +26,6 @@
     ],
     "ritual_ZN26QWaylandInputMethodControl17updateInputMethodE6QFlagsIN2Qt16InputMethodQueryEE": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN26QWaylandInputMethodControl14surfaceEnabledEP15QWaylandSurface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN26QWaylandInputMethodControl15surfaceDisabledEP15QWaylandSurface": [
-      "nothing", "address", "address"
     ],
     "ritual_cute_input_method_control_new": ["address", "address"],
     "ritual_cute_input_method_control_default_seat_changed": [

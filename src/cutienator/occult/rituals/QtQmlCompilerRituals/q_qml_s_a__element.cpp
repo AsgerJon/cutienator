@@ -269,30 +269,8 @@ bool ritual_ZN6QQmlSAneERKNS_7ElementES2_(
   return operator!=(*lhs, *rhs);
 }
 
-//  bool QQmlSA::Element::operatorEqualsImpl(const Element &a0, const Element
-//      &a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA7Element18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::Element *a0,
-    const QQmlSA::Element *a1) {
-  return QQmlSA::Element::operatorEqualsImpl(*a0, *a1);
-}
 
-//  size_t QQmlSA::Element::hash(size_t seed) const
-extern "C" Q_DECL_EXPORT
-size_t ritual_ZNK6QQmlSA7Element4hashEm(
-    const QQmlSA::Element *self,
-    size_t seed) {
-  return self->hash(seed);
-}
 
-//  void QQmlSA::Element::swap(Element &other)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QQmlSA7Element4swapERS0_(
-    QQmlSA::Element *self,
-    QQmlSA::Element *other) {
-  self->swap(*other);
-}
 
 //  a QList<QQmlSA::Binding> a ritual of QQmlSA::Element gave
 extern "C" Q_DECL_EXPORT

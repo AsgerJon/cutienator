@@ -1239,28 +1239,6 @@ void ritual_ZN13QPdfLinkModel11pageChangedEi(QPdfLinkModel *self, int page) {
   self->pageChanged(page);
 }
 
-//  void QPdfLinkModel::onStatusChanged(QPdfDocument::Status status)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QPdfLinkModel15onStatusChangedEN12QPdfDocument6StatusE(
-    QPdfLinkModel *self,
-    QPdfDocument::Status status) {
-  self->onStatusChanged(status);
-}
-
-//  QPdfLinkModelPrivate *QPdfLinkModel::d_func()
-extern "C" Q_DECL_EXPORT
-QPdfLinkModelPrivate *ritual_ZN13QPdfLinkModel6d_funcEv(
-    QPdfLinkModel *self) {
-  return self->d_func();
-}
-
-//  const QPdfLinkModelPrivate *QPdfLinkModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPdfLinkModelPrivate *ritual_ZNK13QPdfLinkModel6d_funcEv(
-    const QPdfLinkModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQPdfLinkModel, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1278,6 +1256,13 @@ const QMetaObject *ritual_method_list_QPdfLinkModel() {
   return &QPdfLinkModel::staticMetaObject;
 }
 
+//  QHash<int, QByteArray> QPdfLinkModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK13QPdfLinkModel9roleNamesEv(
+    const QPdfLinkModel *self) {
+  return new QHash<int, QByteArray>(self->QPdfLinkModel::roleNames());
+}
+
 //  int QPdfLinkModel::rowCount(const QModelIndex &parent) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK13QPdfLinkModel8rowCountERK11QModelIndex(
@@ -1293,15 +1278,4 @@ QVariant *ritual_own_ZNK13QPdfLinkModel4dataERK11QModelIndexi(
     const QModelIndex *index,
     int role) {
   return new QVariant(self->QPdfLinkModel::data(*index, role));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QHash<int, QByteArray> QPdfLinkModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK13QPdfLinkModel9roleNamesEv(
-    const QPdfLinkModel *self) {
-  return new QHash<int, QByteArray>(self->QPdfLinkModel::roleNames());
 }

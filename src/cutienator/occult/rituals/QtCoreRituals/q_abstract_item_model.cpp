@@ -16,6 +16,7 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QAbstractItemModel may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1899,15 +1900,6 @@ void ritual_ZN18QAbstractItemModel17resetInternalDataEv(
   self->resetInternalData();
 }
 
-//  QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractItemModel *ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObject(
-    QAbstractItemModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractItemModel(*dd, parent);
-}
-
 //  QModelIndex QAbstractItemModel::createIndex(int row, int column, const
 //      void *data) const
 extern "C" Q_DECL_EXPORT
@@ -2142,34 +2134,6 @@ Qt::weak_ordering *ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_RK9Q
           *collator));
 }
 
-//  QAbstractItemModelPrivate *QAbstractItemModel::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractItemModelPrivate *ritual_ZN18QAbstractItemModel6d_funcEv(
-    QAbstractItemModel *self) {
-  return self->d_func();
-}
-
-//  const QAbstractItemModelPrivate *QAbstractItemModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractItemModelPrivate *ritual_ZNK18QAbstractItemModel6d_funcEv(
-    const QAbstractItemModel *self) {
-  return self->d_func();
-}
-
-//  Qt::weak_ordering QAbstractItemModel::compareDataImpl(const QVariant
-//      &left, const QVariant &right, const QCollator *collator)
-extern "C" Q_DECL_EXPORT
-Qt::weak_ordering *ritual_ZN18QAbstractItemModel15compareDataImplERK8QVariantS2_PK9QCollator(
-    const QVariant *left,
-    const QVariant *right,
-    const QCollator *collator) {
-  return new Qt::weak_ordering(
-      QAbstractItemModel::compareDataImpl(
-          *left,
-          *right,
-          collator));
-}
-
 //  a Python function taken by a CuteQAbstractItemModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -2252,12 +2216,47 @@ bool ritual_own_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVar
       role);
 }
 
+//  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
+//      &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex(
+    const QAbstractItemModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QAbstractItemModel::itemData(*index));
+}
+
+//  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+//      QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QAbstractItemModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QAbstractItemModel::setItemData(*index, *roles);
+}
+
 //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex(
     QAbstractItemModel *self,
     const QModelIndex *index) {
   return self->QAbstractItemModel::clearItemData(*index);
+}
+
+//  QStringList QAbstractItemModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK18QAbstractItemModel9mimeTypesEv(
+    const QAbstractItemModel *self) {
+  return new QList<QString>(self->QAbstractItemModel::mimeTypes());
+}
+
+//  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList &indexes)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE(
+    const QAbstractItemModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QAbstractItemModel::mimeData(*indexes);
 }
 
 //  bool QAbstractItemModel::canDropMimeData(const QMimeData *data,
@@ -2437,12 +2436,38 @@ QModelIndex *ritual_own_ZNK18QAbstractItemModel5buddyERK11QModelIndex(
   return new QModelIndex(self->QAbstractItemModel::buddy(*index));
 }
 
+//  QModelIndexList QAbstractItemModel::match(const QModelIndex &start, int
+//      role, const QVariant &value, int hits, Qt::MatchFlags flags) const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
+    const QAbstractItemModel *self,
+    const QModelIndex *start,
+    int role,
+    const QVariant *value,
+    int hits,
+    int flags) {
+  return new QList<QModelIndex>(
+      self->QAbstractItemModel::match(
+          *start,
+          role,
+          *value,
+          hits,
+          QFlags<Qt::MatchFlag>::fromInt(flags)));
+}
+
 //  QSize QAbstractItemModel::span(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK18QAbstractItemModel4spanERK11QModelIndex(
     const QAbstractItemModel *self,
     const QModelIndex *index) {
   return new QSize(self->QAbstractItemModel::span(*index));
+}
+
+//  QHash<int, QByteArray> QAbstractItemModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK18QAbstractItemModel9roleNamesEv(
+    const QAbstractItemModel *self) {
+  return new QHash<int, QByteArray>(self->QAbstractItemModel::roleNames());
 }
 
 //  void QAbstractItemModel::multiData(const QModelIndex &index,
@@ -2511,89 +2536,6 @@ void ritual_list_drop_QAbstractItemModel_ptr(
     QList<QAbstractItemModel *> *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-
-//  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
-//      &index) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex(
-    const QAbstractItemModel *self,
-    const QModelIndex *index) {
-  return new QMap<int, QVariant>(self->QAbstractItemModel::itemData(*index));
-}
-
-//  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
-//      QMap<int, QVariant> &roles)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QAbstractItemModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *roles) {
-  return self->QAbstractItemModel::setItemData(*index, *roles);
-}
-
-//  QStringList QAbstractItemModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK18QAbstractItemModel9mimeTypesEv(
-    const QAbstractItemModel *self) {
-  return new QList<QString>(self->QAbstractItemModel::mimeTypes());
-}
-
-//  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList &indexes)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE(
-    const QAbstractItemModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QAbstractItemModel::mimeData(*indexes);
-}
-
-//  QModelIndexList QAbstractItemModel::match(const QModelIndex &start, int
-//      role, const QVariant &value, int hits, Qt::MatchFlags flags) const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
-    const QAbstractItemModel *self,
-    const QModelIndex *start,
-    int role,
-    const QVariant *value,
-    int hits,
-    int flags) {
-  return new QList<QModelIndex>(
-      self->QAbstractItemModel::match(
-          *start,
-          role,
-          *value,
-          hits,
-          QFlags<Qt::MatchFlag>::fromInt(flags)));
-}
-
-//  QHash<int, QByteArray> QAbstractItemModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK18QAbstractItemModel9roleNamesEv(
-    const QAbstractItemModel *self) {
-  return new QHash<int, QByteArray>(self->QAbstractItemModel::roleNames());
-}
-
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
 
 //  the QMetaType of QList<QAbstractItemModel *>, as QMetaType::fromType
 //      gives it

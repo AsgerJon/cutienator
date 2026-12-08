@@ -17,10 +17,7 @@ from ..occult import Rituals
 from . import QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
-  from . import QPlaceContentRequestPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,10 +38,10 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContentRequest that has a ritual and that
-  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
+  Python can call so far, 12 names in all: 'swap', '__eq__', '__ne__',
   'contentType', 'setContentType', 'placeId', 'setPlaceId', 'contentContext',
-  'setContentContext', 'limit', 'setLimit', 'clear', 'isEqual', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'setContentContext', 'limit', 'setLimit', 'clear'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +57,11 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceContentRequest
     &QPlaceContentRequest::operator=(QPlaceContentRequest &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()
-    const': takes in Python what 'QPlaceContentRequestPrivate
-    *QPlaceContentRequest::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 21 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -171,28 +170,6 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     """
     #  int QPlaceContentRequest::limit() const
     return self.uglySide.call('ritual_ZNK20QPlaceContentRequest5limitEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceContentRequest) -> bool:
-    """
-    Calls Qt's 'bool QPlaceContentRequest::isEqual(const QPlaceContentRequest
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecontentrequest.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceContentRequest
-      Passed on as a value: Qt reads the C++ QPlaceContentRequest, which
-      stays Python's own.
-    """
-    #  bool QPlaceContentRequest::isEqual(const QPlaceContentRequest &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK20QPlaceContentRequest7isEqualERKS_',
-        self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,21 +430,3 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceContentRequest::clear()
     self.uglySide.call('ritual_ZN20QPlaceContentRequest5clearEv')
-
-  def d_func(self) -> Optional[QPlaceContentRequestPrivate]:
-    """
-    Calls Qt's 'QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecontentrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceContentRequestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()
-    address = self.uglySide.call('ritual_ZN20QPlaceContentRequest6d_funcEv')
-    from . import QPlaceContentRequestPrivate
-    return QPlaceContentRequestPrivate._cuteAt(address)

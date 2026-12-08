@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QOpenGLWindow2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QOpenGLWindow6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QOpenGLWindow6d_funcEv": ["address", "address"],
     "ritual_ZN13QOpenGLWindowC1ENS_14UpdateBehaviorEP7QWindow": [
       "address", "int", "address"
     ],

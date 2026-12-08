@@ -15,11 +15,6 @@
     "ritual_ZN18QWaylandCompositor2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QWaylandCompositor6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QWaylandCompositor6d_funcEv": ["address", "address"],
-    "ritual_ZN18QWaylandCompositor24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN18QWaylandCompositorC1EP7QObject": ["address", "address"],
     "ritual_ZN18QWaylandCompositorD1Ev": ["nothing", "address"],
     "ritual_ZN18QWaylandCompositor6createEv": ["nothing", "address"],
@@ -89,9 +84,6 @@
     ],
     "ritual_ZN18QWaylandCompositor20processWaylandEventsEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN18QWaylandCompositor23applicationStateChangedEN2Qt16ApplicationStateE": [
-      "nothing", "address", "int"
     ],
     "ritual_ZN18QWaylandCompositor14createdChangedEv": [
       "nothing", "address"

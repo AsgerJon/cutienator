@@ -4,6 +4,7 @@
 #include <QtPdfWidgets/qpdfpageselector.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1027,20 +1028,6 @@ void ritual_ZN16QPdfPageSelector23currentPageLabelChangedERK7QString(
     QPdfPageSelector *self,
     const QString *label) {
   self->currentPageLabelChanged(*label);
-}
-
-//  QPdfPageSelectorPrivate *QPdfPageSelector::d_func()
-extern "C" Q_DECL_EXPORT
-QPdfPageSelectorPrivate *ritual_ZN16QPdfPageSelector6d_funcEv(
-    QPdfPageSelector *self) {
-  return self->d_func();
-}
-
-//  const QPdfPageSelectorPrivate *QPdfPageSelector::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPdfPageSelectorPrivate *ritual_ZNK16QPdfPageSelector6d_funcEv(
-    const QPdfPageSelector *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPdfPageSelector, for the function named

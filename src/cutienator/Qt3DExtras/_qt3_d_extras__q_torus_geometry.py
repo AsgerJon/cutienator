@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,12 +38,12 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   -----------
 
   Every function of Qt's Qt3DExtras::QTorusGeometry that has a ritual and
-  that Python can call so far, 21 names in all: 'metaObject', 'tr',
+  that Python can call so far, 20 names in all: 'metaObject', 'tr',
   'updateVertices', 'updateIndices', 'rings', 'slices', 'radius',
   'minorRadius', 'positionAttribute', 'normalAttribute', 'texCoordAttribute',
   'indexAttribute', 'setRings', 'setSlices', 'setRadius', 'setMinorRadius',
-  'radiusChanged', 'ringsChanged', 'slicesChanged', 'minorRadiusChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'radiusChanged', 'ringsChanged', 'slicesChanged', 'minorRadiusChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +54,11 @@ class QTorusGeometry(Qt3DCore.QGeometry):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QTorusGeometry::~QTorusGeometry()': the destructor:
     Python never removes a C++ Qt3DExtras::QTorusGeometry.
-  - Qt's 'const QTorusGeometryPrivate *Qt3DExtras::QTorusGeometry::d_func()
-    const': takes in Python what 'QTorusGeometryPrivate
-    *Qt3DExtras::QTorusGeometry::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  5 of the 29 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -140,13 +136,6 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   __qt_signals__ = (
       'radiusChanged', 'ringsChanged', 'slicesChanged', 'minorRadiusChanged',
   )
-
-  #  What C++ makes a Qt3DExtras::QTorusGeometry of, unasked, where a
-  #  Qt3DExtras::QTorusGeometry is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DExtras::QTorusGeometry is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DExtras.QTorusGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QTorusGeometry Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -443,42 +432,6 @@ class QTorusGeometry(Qt3DCore.QGeometry):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QTorusGeometryPrivate'])
-  @overload(WAIT['Qt3DExtras.QTorusGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QTorusGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QTorusGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QTorusGeometry::QTorusGeometry(QTorusGeometryPrivate &dd,
-    QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qtorusgeometry.html#QTorusGeometry
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QTorusGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QTorusGeometry::QTorusGeometry(QTorusGeometryPrivate &dd,
-    #      QNode *parent)
-    self._noteCreation(QTorusGeometry, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras14QTorusGeometryC1ERNS_21QTorusGeometryPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,23 +554,3 @@ class QTorusGeometry(Qt3DCore.QGeometry):
         'ritual_ZN10Qt3DExtras14QTorusGeometry18minorRadiusChangedEf',
         minorRadius,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QTorusGeometryPrivate]:
-    """
-    Calls Qt's 'QTorusGeometryPrivate *Qt3DExtras::QTorusGeometry::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qtorusgeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QTorusGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTorusGeometryPrivate *Qt3DExtras::QTorusGeometry::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras14QTorusGeometry6d_funcEv',
-    )
-    return Qt3DExtras.QTorusGeometryPrivate._cuteAt(address)

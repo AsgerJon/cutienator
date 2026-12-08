@@ -21,15 +21,9 @@
     "ritual_take_QApplicationStateChangeEvent": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QApplicationStateChangeEvent": ["address"],
     "ritual_own_ZNK28QApplicationStateChangeEvent5cloneEv": [
       "address", "address"
-    ],
-    "ritual_get_28QApplicationStateChangeEvent18m_applicationState": [
-      "int", "address"
-    ],
-    "ritual_set_28QApplicationStateChangeEvent18m_applicationState": [
-      "nothing", "address", "int"
-    ],
-    "ritual_meta_type_QApplicationStateChangeEvent": ["address"]
+    ]
   }
 }

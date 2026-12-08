@@ -247,19 +247,7 @@ QString *ritual_ZN10Qt3DRender10QDithering2trEPKcS2_i(
   return new QString(Qt3DRender::QDithering::tr(s, c, n));
 }
 
-//  Qt3DRender::QDitheringPrivate *Qt3DRender::QDithering::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QDitheringPrivate *ritual_ZN10Qt3DRender10QDithering6d_funcEv(
-    Qt3DRender::QDithering *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QDitheringPrivate *Qt3DRender::QDithering::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QDitheringPrivate *ritual_ZNK10Qt3DRender10QDithering6d_funcEv(
-    const Qt3DRender::QDithering *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QDithering, for the function
 //      named by the key

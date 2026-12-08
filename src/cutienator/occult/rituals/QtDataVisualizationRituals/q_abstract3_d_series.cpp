@@ -261,14 +261,6 @@ QString *ritual_ZN17QAbstract3DSeries2trEPKcS1_i(
   return new QString(QAbstract3DSeries::tr(s, c, n));
 }
 
-//  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate *d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstract3DSeries *ritual_ZN17QAbstract3DSeriesC1EP24QAbstract3DSeriesPrivateP7QObject(
-    QAbstract3DSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQAbstract3DSeries(d, parent);
-}
 
 //  QAbstract3DSeries::~QAbstract3DSeries()
 extern "C" Q_DECL_EXPORT

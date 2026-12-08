@@ -38,12 +38,6 @@
     "ritual_ZrsR11QDataStreamR11QGrpcStatus": [
       "address", "address", "address"
     ],
-    "ritual_get_11QGrpcStatus6m_code": ["unsigned char", "address"],
-    "ritual_set_11QGrpcStatus6m_code": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_11QGrpcStatus9m_message": ["text", "address"],
-    "ritual_set_11QGrpcStatus9m_message": ["nothing", "address", "text"],
     "ritual_meta_type_QGrpcStatus": ["address"],
     "ritual_method_list_QGrpcStatus": ["address"]
   }

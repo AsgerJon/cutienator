@@ -14,7 +14,6 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
 from ..QtGui import QPaintDevice
 from . import QPrinter
 
@@ -100,19 +99,6 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     PPK_QPageLayout = Kee[int](29)
     PPK_PaperSize = Kee[int](10)
     PPK_CustomBase = Kee[int](65280)
-
-  #  Qt's 'QSet<QPrintEngine::PrintEnginePropertyKey>': the set of
-  #  QPrintEngine::PrintEnginePropertyKey, which
-  #  'QSet[PrintEnginePropertyKey]' gives. It is made here, so that there is
-  #  one as soon as there can be a QPrintEngine::PrintEnginePropertyKey.
-  QSet.createSpecialization(
-      PrintEnginePropertyKey, 'enum',
-      make='ritual_qset_make_QPrintEngine__PrintEnginePropertyKey',
-      add='ritual_qset_add_QPrintEngine__PrintEnginePropertyKey',
-      size='ritual_qset_size_QPrintEngine__PrintEnginePropertyKey',
-      at='ritual_qset_at_QPrintEngine__PrintEnginePropertyKey',
-      drop='ritual_qset_drop_QPrintEngine__PrintEnginePropertyKey',
-  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

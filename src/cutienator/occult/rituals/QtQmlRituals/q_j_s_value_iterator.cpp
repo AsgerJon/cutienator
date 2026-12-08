@@ -4,6 +4,7 @@
 #include <QtQml/qjsvalueiterator.h>
 #include <QtQml/qjsvalue.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QJSValueIterator::QJSValueIterator(const QJSValue &value)
 extern "C" Q_DECL_EXPORT
@@ -50,26 +51,6 @@ QJSValueIterator *ritual_ZN16QJSValueIteratoraSER8QJSValue(
     QJSValue *value) {
   return &(self->operator=(*value));
 }
-
-//  QJSValueIteratorPrivate *QJSValueIterator::d_func()
-extern "C" Q_DECL_EXPORT
-QJSValueIteratorPrivate *ritual_ZN16QJSValueIterator6d_funcEv(
-    QJSValueIterator *self) {
-  return self->d_func();
-}
-
-//  const QJSValueIteratorPrivate *QJSValueIterator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QJSValueIteratorPrivate *ritual_ZNK16QJSValueIterator6d_funcEv(
-    const QJSValueIterator *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QJSValueIterator, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -57,23 +57,11 @@
     "ritual_ZNK28QDesignerFormEditorInterface11integrationEv": [
       "address", "address"
     ],
-    "ritual_ZNK28QDesignerFormEditorInterface13pluginManagerEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QDesignerFormEditorInterface13introspectionEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QDesignerFormEditorInterface9dialogGuiEv": [
-      "address", "address"
-    ],
     "ritual_ZNK28QDesignerFormEditorInterface15settingsManagerEv": [
       "address", "address"
     ],
     "ritual_ZNK28QDesignerFormEditorInterface16resourceLocationEv": [
       "text", "address"
-    ],
-    "ritual_ZNK28QDesignerFormEditorInterface13resourceModelEv": [
-      "address", "address"
     ],
     "ritual_ZNK28QDesignerFormEditorInterface15gradientManagerEv": [
       "address", "address"
@@ -93,25 +81,13 @@
     "ritual_ZN28QDesignerFormEditorInterface18setObjectInspectorEP33QDesignerObjectInspectorInterface": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QDesignerFormEditorInterface16setPluginManagerEP22QDesignerPluginManager": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN28QDesignerFormEditorInterface15setActionEditorEP30QDesignerActionEditorInterface": [
       "nothing", "address", "address"
     ],
     "ritual_ZN28QDesignerFormEditorInterface14setIntegrationEP29QDesignerIntegrationInterface": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QDesignerFormEditorInterface16setIntrospectionEP31QDesignerIntrospectionInterface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN28QDesignerFormEditorInterface12setDialogGuiEP27QDesignerDialogGuiInterface": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN28QDesignerFormEditorInterface18setSettingsManagerEP26QDesignerSettingsInterface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN28QDesignerFormEditorInterface16setResourceModelEP15QtResourceModel": [
       "nothing", "address", "address"
     ],
     "ritual_ZN28QDesignerFormEditorInterface18setGradientManagerEP17QtGradientManager": [

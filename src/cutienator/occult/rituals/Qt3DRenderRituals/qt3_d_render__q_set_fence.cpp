@@ -85,10 +85,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall0 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -98,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall1 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall1 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -111,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall2 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall2 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -124,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall3 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall3 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -137,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall4 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall4 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall5 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall5 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_QSetFenceCall6 call = reinterpret_cast<CuteQt3DRender_QSetFenceCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QSetFenceCall6 cuteCall = reinterpret_cast<CuteQt3DRender_QSetFenceCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -297,29 +297,6 @@ void ritual_ZN10Qt3DRender9QSetFence13handleChangedE8QVariant(
     Qt3DRender::QSetFence *self,
     const QVariant *handle) {
   self->handleChanged(*handle);
-}
-
-//  Qt3DRender::QSetFence::QSetFence(QSetFencePrivate &dd, Qt3DCore::QNode
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QSetFence *ritual_ZN10Qt3DRender9QSetFenceC1ERNS_16QSetFencePrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QSetFencePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QSetFence(*dd, parent);
-}
-
-//  QSetFencePrivate *Qt3DRender::QSetFence::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QSetFencePrivate *ritual_ZN10Qt3DRender9QSetFence6d_funcEv(
-    Qt3DRender::QSetFence *self) {
-  return self->d_func();
-}
-
-//  const QSetFencePrivate *Qt3DRender::QSetFence::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QSetFencePrivate *ritual_ZNK10Qt3DRender9QSetFence6d_funcEv(
-    const Qt3DRender::QSetFence *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DRender_QSetFence, for the function

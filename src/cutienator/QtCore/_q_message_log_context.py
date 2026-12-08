@@ -7,9 +7,9 @@ QMessageLogContext binding of the Qt C++
 #  QtCore/qlogging.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
@@ -33,17 +33,15 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  Every function of Qt's QMessageLogContext that has a ritual and that Python
-  can call so far, 1 name in all: 'copyContextFrom'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QMessageLogContext that Python can read are attributes, 5 in all:
-  'version', 'line', 'file', 'function', 'category'; see the section
-  'NAMESPACE'.
+  No function of Qt's QMessageLogContext yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QMessageLogContext that
+  Python can read are attributes, 5 in all: 'version', 'line', 'file',
+  'function', 'category'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 forbidden.
+  3 of the 5 functions Qt declares: 2 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -293,37 +291,3 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(THIS)
-  def copyContextFrom(
-      self,
-      logContext: QMessageLogContext,
-  ) -> Optional[QMessageLogContext]:
-    """
-    Calls Qt's 'QMessageLogContext &QMessageLogContext::copyContextFrom(const
-    QMessageLogContext &logContext)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmessagelogcontext.html#copyContextFrom
-
-    Parameters
-    ----------
-
-    logContext : QMessageLogContext
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QMessageLogContext]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QMessageLogContext &QMessageLogContext::copyContextFrom(const
-    #      QMessageLogContext &logContext)
-    address = self.uglySide.call(
-        'ritual_ZN18QMessageLogContext15copyContextFromERKS_',
-        self._addressOf(logContext),
-    )
-    return QMessageLogContext._cuteAt(address)

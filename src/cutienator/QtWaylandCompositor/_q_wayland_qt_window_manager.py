@@ -42,7 +42,7 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtWindowManager that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 10 names in all: 'metaObject', 'tr',
   'showIsFullScreen', 'setShowIsFullScreen', 'sendQuitMessage', 'initialize',
   'interface', 'interfaceName', 'showIsFullScreenChanged', 'openUrl'. It can
   be made from Python, in 2 ways; see '__init__'.
@@ -54,15 +54,11 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandQtWindowManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandQtWindowManagerPrivate
-    *QWaylandQtWindowManager::d_func() const': takes in Python what
-    'QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 2 not a gap.
+  4 of the 18 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -340,24 +336,6 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandQtWindowManagerPrivate
-    *QWaylandQtWindowManager::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqtwindowmanager.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandQtWindowManagerPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()
-    return self.uglySide.call('ritual_ZN23QWaylandQtWindowManager6d_funcEv')
 
   @overload(QWaylandClient)
   @overload(NoneType)

@@ -20,12 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize, QSizeF
-  from . import QPixmap, QPlatformScreen, QScreenPrivate, QTransform
+  from . import QPixmap, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QPlatformScreen = WAIT['QPlatformScreen']
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QSizeF = WAIT['QSizeF']
@@ -199,24 +198,6 @@ class QScreen(QObject):
     address = self.uglySide.call('ritual_ZNK7QScreen10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  def handle(self) -> Optional[QPlatformScreen]:
-    """
-    Calls Qt's 'QPlatformScreen *QScreen::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformScreen]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformScreen *QScreen::handle() const
-    address = self.uglySide.call('ritual_ZNK7QScreen6handleEv')
-    from . import QPlatformScreen
-    return QPlatformScreen._cuteAt(address)
 
   def name(self) -> str:
     """
@@ -790,28 +771,6 @@ class QScreen(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QPlatformScreen)
-  @overload(NoneType)
-  def __init__(self, screen: Optional[QPlatformScreen]) -> None:
-    """
-    Notes what was given, for Qt's 'QScreen::QScreen(QPlatformScreen
-    *screen)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#QScreen
-
-    Parameters
-    ----------
-
-    screen : Optional[QPlatformScreen]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QScreen::QScreen(QPlatformScreen *screen)
-    self._noteCreation(QScreen, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QScreenC1EP15QPlatformScreen',
-        self._addressOf(screen),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,24 +790,6 @@ class QScreen(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScreenPrivate]:
-    """
-    Calls Qt's 'QScreenPrivate *QScreen::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScreenPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScreenPrivate *QScreen::d_func()
-    address = self.uglySide.call('ritual_ZN7QScreen6d_funcEv')
-    from . import QScreenPrivate
-    return QScreenPrivate._cuteAt(address)
 
   @overload(QPoint)
   def virtualSiblingAt(self, point: QPoint) -> Optional[QScreen]:

@@ -316,9 +316,8 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindo'
           'wNS_8ResourceE')
-    return self._callAs(
-        'QSGRendererInterface', ritual,
-        self._addressOf(window), resource.value,
+    return self.uglySide.call(
+        ritual, self._addressOf(window), resource.value,
     )
 
   @overload(QQuickWindow, str)
@@ -362,9 +361,8 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindo'
           'wPKc')
-    return self._callAs(
-        'QSGRendererInterface', ritual,
-        self._addressOf(window), self._bytesOf(resource),
+    return self.uglySide.call(
+        ritual, self._addressOf(window), self._bytesOf(resource),
     )
 
   @abstract

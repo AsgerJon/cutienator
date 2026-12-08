@@ -19,9 +19,6 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
 
 class QTextOption(CuteMixin, metaclass=MetaCute):
   """
@@ -40,10 +37,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   'setTextDirection', 'textDirection', 'setWrapMode', 'wrapMode', 'setFlags',
   'flags', 'setTabStopDistance', 'tabStopDistance', 'setTabArray',
   'tabArray', 'setTabs', 'tabs', 'setUseDesignMetrics', 'useDesignMetrics'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QTextOption that Python can read are attributes, 8 in all: 'align',
-  'wordWrap', 'design', 'direction', 'unused', 'f', 'tab', 'd'; see the
-  section 'NAMESPACE'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +46,6 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     C++ QTextOption by it, and has no other use for it.
   - Qt's 'QTextOption &QTextOption::operator=(const QTextOption &o)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'writes the data member QTextOptionPrivate * QTextOption::d': a data
-    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -415,89 +407,12 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextOption, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  align = Field()
-  wordWrap = Field()
-  design = Field()
-  direction = Field()
-  unused = Field()
-  f = Field()
-  tab = Field()
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @align.GET
-  def _getAlign(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::align'.
-    """
-    #  reads the data member uint QTextOption::align
-    return self.uglySide.call('ritual_get_11QTextOption5align')
-
-  @wordWrap.GET
-  def _getWordWrap(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::wordWrap'.
-    """
-    #  reads the data member uint QTextOption::wordWrap
-    return self.uglySide.call('ritual_get_11QTextOption8wordWrap')
-
-  @design.GET
-  def _getDesign(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::design'.
-    """
-    #  reads the data member uint QTextOption::design
-    return self.uglySide.call('ritual_get_11QTextOption6design')
-
-  @direction.GET
-  def _getDirection(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::direction'.
-    """
-    #  reads the data member uint QTextOption::direction
-    return self.uglySide.call('ritual_get_11QTextOption9direction')
-
-  @unused.GET
-  def _getUnused(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::unused'.
-    """
-    #  reads the data member uint QTextOption::unused
-    return self.uglySide.call('ritual_get_11QTextOption6unused')
-
-  @f.GET
-  def _getF(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextOption::f'.
-    """
-    #  reads the data member uint QTextOption::f
-    return self.uglySide.call('ritual_get_11QTextOption1f')
-
-  @tab.GET
-  def _getTab(self) -> float:
-    """
-    Reads Qt's data member 'qreal QTextOption::tab'.
-    """
-    #  reads the data member qreal QTextOption::tab
-    return self.uglySide.call('ritual_get_11QTextOption3tab')
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QTextOptionPrivate * QTextOption::d'.
-    """
-    #  reads the data member QTextOptionPrivate * QTextOption::d
-    return self.uglySide.call('ritual_get_11QTextOption1d')
 
   def alignment(self) -> Qt.Alignment:
     """
@@ -623,83 +538,6 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @align.SET
-  def _setAlign(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::align'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('align', value, int)
-    #  writes the data member uint QTextOption::align
-    self.uglySide.call('ritual_set_11QTextOption5align', value)
-
-  @wordWrap.SET
-  def _setWordWrap(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::wordWrap'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('wordWrap', value, int)
-    #  writes the data member uint QTextOption::wordWrap
-    self.uglySide.call('ritual_set_11QTextOption8wordWrap', value)
-
-  @design.SET
-  def _setDesign(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::design'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('design', value, int)
-    #  writes the data member uint QTextOption::design
-    self.uglySide.call('ritual_set_11QTextOption6design', value)
-
-  @direction.SET
-  def _setDirection(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::direction'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('direction', value, int)
-    #  writes the data member uint QTextOption::direction
-    self.uglySide.call('ritual_set_11QTextOption9direction', value)
-
-  @unused.SET
-  def _setUnused(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::unused'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('unused', value, int)
-    #  writes the data member uint QTextOption::unused
-    self.uglySide.call('ritual_set_11QTextOption6unused', value)
-
-  @f.SET
-  def _setF(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextOption::f'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('f', value, int)
-    #  writes the data member uint QTextOption::f
-    self.uglySide.call('ritual_set_11QTextOption1f', value)
-
-  @tab.SET
-  def _setTab(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QTextOption::tab'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('tab', value, int, float)
-    #  writes the data member qreal QTextOption::tab
-    self.uglySide.call('ritual_set_11QTextOption3tab', value)
 
   @overload(Qt.Alignment)
   def setAlignment(self, alignment: Qt.Alignment) -> None:

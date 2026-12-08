@@ -20,14 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QRectF, QSize
-  from . import QQuickRhiItemPrivate, QQuickRhiItemRenderer, QSGNode
-  from . import QSGTextureProvider
+  from . import QQuickRhiItemRenderer, QSGNode, QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QQuickRhiItemPrivate = WAIT['QQuickRhiItemPrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
 
@@ -48,7 +46,7 @@ class QQuickRhiItem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickRhiItem that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'd_func', 'sampleCount',
+  call so far, 32 names in all: 'metaObject', 'tr', 'sampleCount',
   'setSampleCount', 'colorBufferFormat', 'setColorBufferFormat',
   'isMirrorVerticallyEnabled', 'setMirrorVertically', 'alphaBlending',
   'setAlphaBlending', 'fixedColorBufferWidth', 'setFixedColorBufferWidth',
@@ -59,9 +57,8 @@ class QQuickRhiItem(QQuickItem):
   'alphaBlendingChanged', 'fixedColorBufferWidthChanged',
   'fixedColorBufferHeightChanged', 'effectiveColorBufferSizeChanged',
   'createRenderer', 'isAutoRenderTargetEnabled', 'setAutoRenderTarget',
-  'updatePaintNode', 'event', 'geometryChange', 'releaseResources',
-  'invalidateSceneGraph'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'updatePaintNode', 'event', 'geometryChange', 'releaseResources'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,15 +67,13 @@ class QQuickRhiItem(QQuickItem):
     inner workings.
   - Qt's 'int QQuickRhiItem::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuickRhiItemPrivate *QQuickRhiItem::d_func() const': takes
-    in Python what 'QQuickRhiItemPrivate *QQuickRhiItem::d_func()' takes.
   - Qt's 'QQuickRhiItem::~QQuickRhiItem()': the destructor: Python never
     removes a C++ QQuickRhiItem.
 
   What has no ritual
   ------------------
 
-  2 of the 42 functions Qt declares: 2 not a gap.
+  6 of the 42 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -532,40 +527,6 @@ class QQuickRhiItem(QQuickItem):
         self._addressOf(parent),
     ))
 
-  @overload(QQuickRhiItemPrivate)
-  @overload(QQuickRhiItemPrivate, QQuickItem)
-  @overload(QQuickRhiItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickRhiItemPrivate,
-      parent: Optional[QQuickItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitem.html#QQuickRhiItem
-
-    Parameters
-    ----------
-
-    dd : QQuickRhiItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
-    #      *parent)
-    self._noteCreation(QQuickRhiItem, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN13QQuickRhiItemC1ER20QQuickRhiItemPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,24 +546,6 @@ class QQuickRhiItem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQuickRhiItemPrivate]:
-    """
-    Calls Qt's 'QQuickRhiItemPrivate *QQuickRhiItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickRhiItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickRhiItemPrivate *QQuickRhiItem::d_func()
-    address = self.uglySide.call('ritual_ZN13QQuickRhiItem6d_funcEv')
-    from . import QQuickRhiItemPrivate
-    return QQuickRhiItemPrivate._cuteAt(address)
 
   def sampleCountChanged(self) -> None:
     """
@@ -753,7 +696,7 @@ class QQuickRhiItem(QQuickItem):
           'ritual_own_ZN13QQuickRhiItem15updatePaintNodeEP7QSGNodePN10QQuic'
           'kItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -819,13 +762,3 @@ class QQuickRhiItem(QQuickItem):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQuickRhiItem16releaseResourcesEv'
     self.uglySide.call(ritual)
-
-  def invalidateSceneGraph(self) -> None:
-    """
-    Calls Qt's 'void QQuickRhiItem::invalidateSceneGraph()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitem.html#invalidateSceneGraph
-    """
-    #  void QQuickRhiItem::invalidateSceneGraph()
-    self.uglySide.call('ritual_ZN13QQuickRhiItem20invalidateSceneGraphEv')

@@ -87,10 +87,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall0 call = reinterpret_cast<CuteQWaylandKeymapCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall0 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall1 call = reinterpret_cast<CuteQWaylandKeymapCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall1 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +113,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall2 call = reinterpret_cast<CuteQWaylandKeymapCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall2 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall3 call = reinterpret_cast<CuteQWaylandKeymapCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall3 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall4 call = reinterpret_cast<CuteQWaylandKeymapCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall4 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall5 call = reinterpret_cast<CuteQWaylandKeymapCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall5 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandKeymapCall6 call = reinterpret_cast<CuteQWaylandKeymapCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandKeymapCall6 cuteCall = reinterpret_cast<CuteQWaylandKeymapCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -255,20 +255,6 @@ QString *ritual_ZN14QWaylandKeymap2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandKeymap::tr(s, c, n));
-}
-
-//  QWaylandKeymapPrivate *QWaylandKeymap::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandKeymapPrivate *ritual_ZN14QWaylandKeymap6d_funcEv(
-    QWaylandKeymap *self) {
-  return self->d_func();
-}
-
-//  const QWaylandKeymapPrivate *QWaylandKeymap::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandKeymapPrivate *ritual_ZNK14QWaylandKeymap6d_funcEv(
-    const QWaylandKeymap *self) {
-  return self->d_func();
 }
 
 #if QT_CONFIG(wayland_compositor_quick)
@@ -463,29 +449,3 @@ void ritual_drop_QWaylandKeymap__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qobject.h>
-#include <QtCore/qlist.h>
-
-#if QT_CONFIG(wayland_compositor_quick)
-//  reads the data member QList<QObject *> QWaylandKeymap::m_children
-extern "C" Q_DECL_EXPORT
-QList<QObject *> *ritual_get_14QWaylandKeymap10m_children(
-    QWaylandKeymap *self) {
-  return &self->m_children;
-}
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-#if QT_CONFIG(wayland_compositor_quick)
-//  writes the data member QList<QObject *> QWaylandKeymap::m_children
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QWaylandKeymap10m_children(
-    QWaylandKeymap *self,
-    const QList<QObject *> *value) {
-  self->m_children = *value;
-}
-#endif  // QT_CONFIG(wayland_compositor_quick)

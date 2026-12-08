@@ -29,8 +29,6 @@
     "ritual_ZNK12QTabletEvent18tangentialPressureEv": ["double", "address"],
     "ritual_ZNK12QTabletEvent5xTiltEv": ["double", "address"],
     "ritual_ZNK12QTabletEvent5yTiltEv": ["double", "address"],
-    "ritual_take_QTabletEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QTabletEvent5cloneEv": ["address", "address"],
     "ritual_get_12QTabletEvent12m_tangential": ["float", "address"],
     "ritual_set_12QTabletEvent12m_tangential": [
       "nothing", "address", "float"
@@ -41,6 +39,8 @@
     "ritual_set_12QTabletEvent7m_yTilt": ["nothing", "address", "float"],
     "ritual_get_12QTabletEvent3m_z": ["float", "address"],
     "ritual_set_12QTabletEvent3m_z": ["nothing", "address", "float"],
-    "ritual_meta_type_QTabletEvent": ["address"]
+    "ritual_take_QTabletEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTabletEvent": ["address"],
+    "ritual_own_ZNK12QTabletEvent5cloneEv": ["address", "address"]
   }
 }

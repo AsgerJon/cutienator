@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -106,9 +104,7 @@ class QDesignerWidgetBoxInterface(QWidget):
     Every function of Qt's QDesignerWidgetBoxInterface::Category that has a
     ritual and that Python can call so far, 7 names in all: 'name',
     'setName', 'widgetCount', 'removeWidget', 'type', 'setType', 'isNull'. It
-    can be made from Python, in 2 ways; see '__init__'. The data members of
-    Qt's QDesignerWidgetBoxInterface::Category that Python can read are
-    attributes, 2 in all: 'm_name', 'm_type'; see the section 'NAMESPACE'.
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -125,11 +121,6 @@ class QDesignerWidgetBoxInterface(QWidget):
       destructor: Python removes its C++
       QDesignerWidgetBoxInterface::Category by it, and has no other use for
       it.
-    - Qt's 'reads the data member WidgetList
-      QDesignerWidgetBoxInterface::Category::m_widget_list': a list of
-      'QDesignerWidgetBoxInterface::Widget': names
-      'QDesignerWidgetBoxInterface::Widget', which stands beside this class
-      inside 'QDesignerWidgetBoxInterface' and cannot be named from here.
 
     What to expect
     --------------
@@ -192,44 +183,12 @@ class QDesignerWidgetBoxInterface(QWidget):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QDesignerWidgetBoxInterface::Category, each
-    #  read and written by rituals of its own. A member that is a value of a
-    #  class is read in place: what reading it gives stands for the member
-    #  itself, so a change made through it changes this object, as in C++.
-    #  One that cannot be changed has no function writing it, and writing it
-    #  is refused.
-    m_name = Field()
-    m_type = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @m_name.GET
-    def _getM_name(self) -> str:
-      """
-      Reads Qt's data member 'QString
-      QDesignerWidgetBoxInterface::Category::m_name'.
-      """
-      #  reads the data member QString
-      #      QDesignerWidgetBoxInterface::Category::m_name
-      return self.uglySide.call(
-          'ritual_get_27QDesignerWidgetBoxInterface8Category6m_name',
-      )
-
-    @m_type.GET
-    def _getM_type(self) -> Type:
-      """
-      Reads Qt's data member 'QDesignerWidgetBoxInterface::Category::Type
-      QDesignerWidgetBoxInterface::Category::m_type'.
-      """
-      #  reads the data member Type
-      #      QDesignerWidgetBoxInterface::Category::m_type
-      return QDesignerWidgetBoxInterface.Category.Type(self.uglySide.call(
-          'ritual_get_27QDesignerWidgetBoxInterface8Category6m_type',
-      ))
 
     def name(self) -> str:
       """
@@ -299,38 +258,6 @@ class QDesignerWidgetBoxInterface(QWidget):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @m_name.SET
-    def _setM_name(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString
-      QDesignerWidgetBoxInterface::Category::m_name'. Anything but what the
-      member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('m_name', value, str)
-      #  writes the data member QString
-      #      QDesignerWidgetBoxInterface::Category::m_name
-      self.uglySide.call(
-          'ritual_set_27QDesignerWidgetBoxInterface8Category6m_name', value,
-      )
-
-    @m_type.SET
-    def _setM_type(self, value: Type) -> None:
-      """
-      Writes Qt's data member 'QDesignerWidgetBoxInterface::Category::Type
-      QDesignerWidgetBoxInterface::Category::m_type'. Anything but what the
-      member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, QDesignerWidgetBoxInterface.Category.Type):
-        raise TypeException(
-            'm_type', value, QDesignerWidgetBoxInterface.Category.Type)
-      #  writes the data member Type
-      #      QDesignerWidgetBoxInterface::Category::m_type
-      self.uglySide.call(
-          'ritual_set_27QDesignerWidgetBoxInterface8Category6m_type',
-          value.value,
-      )
 
     @overload(str)
     def setName(self, aname: str) -> None:
@@ -926,6 +853,19 @@ class QDesignerWidgetBoxInterface(QWidget):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QDesignerWidgetBoxInterface::Widget>': the list of
+  #  QDesignerWidgetBoxInterface::Widget, which 'QList[Widget]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QDesignerWidgetBoxInterface::Widget.
+  QList.createSpecialization(
+      Widget, 'value',
+      make='ritual_list_make_QDesignerWidgetBoxInterface__Widget',
+      add='ritual_list_add_QDesignerWidgetBoxInterface__Widget',
+      size='ritual_list_size_QDesignerWidgetBoxInterface__Widget',
+      at='ritual_list_at_QDesignerWidgetBoxInterface__Widget',
+      drop='ritual_list_drop_QDesignerWidgetBoxInterface__Widget',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

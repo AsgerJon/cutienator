@@ -15,19 +15,18 @@
     "ritual_ZNK13QOcspResponse9responderEv": ["address", "address"],
     "ritual_ZNK13QOcspResponse7subjectEv": ["address", "address"],
     "ritual_ZN13QOcspResponse4swapERS_": ["nothing", "address", "address"],
-    "ritual_ZNK13QOcspResponse7isEqualERKS_": ["bool", "address", "address"],
     "ritual_ZeqRK13QOcspResponseS1_": ["bool", "address", "address"],
     "ritual_ZneRK13QOcspResponseS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOcspResponse": ["address"],
     "ritual_list_make_QOcspResponse": ["address"],
     "ritual_list_add_QOcspResponse": ["nothing", "address", "address"],
     "ritual_list_size_QOcspResponse": ["long long", "address"],
     "ritual_list_at_QOcspResponse": ["address", "address", "long long"],
     "ritual_list_drop_QOcspResponse": ["nothing", "address"],
+    "ritual_list_meta_type_QOcspResponse": ["address"],
+    "ritual_list_meta_sequence_QOcspResponse": ["address"],
     "ritual_drop_QOcspResponse__class_QSslCertificate": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QOcspResponse": ["address"],
-    "ritual_list_meta_type_QOcspResponse": ["address"],
-    "ritual_list_meta_sequence_QOcspResponse": ["address"]
+    ]
   }
 }

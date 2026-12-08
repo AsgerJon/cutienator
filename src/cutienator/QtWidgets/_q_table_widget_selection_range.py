@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,9 +33,7 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTableWidgetSelectionRange that has a ritual and
   that Python can call so far, 8 names in all: '__eq__', '__ne__', 'topRow',
   'bottomRow', 'leftColumn', 'rightColumn', 'rowCount', 'columnCount'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QTableWidgetSelectionRange that Python can read are attributes, 4 in all:
-  'm_top', 'm_left', 'm_bottom', 'm_right'; see the section 'NAMESPACE'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,61 +78,12 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTableWidgetSelectionRange, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_top = Field()
-  m_left = Field()
-  m_bottom = Field()
-  m_right = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_top.GET
-  def _getM_top(self) -> int:
-    """
-    Reads Qt's data member 'int QTableWidgetSelectionRange::m_top'.
-    """
-    #  reads the data member int QTableWidgetSelectionRange::m_top
-    return self.uglySide.call(
-        'ritual_get_26QTableWidgetSelectionRange5m_top',
-    )
-
-  @m_left.GET
-  def _getM_left(self) -> int:
-    """
-    Reads Qt's data member 'int QTableWidgetSelectionRange::m_left'.
-    """
-    #  reads the data member int QTableWidgetSelectionRange::m_left
-    return self.uglySide.call(
-        'ritual_get_26QTableWidgetSelectionRange6m_left',
-    )
-
-  @m_bottom.GET
-  def _getM_bottom(self) -> int:
-    """
-    Reads Qt's data member 'int QTableWidgetSelectionRange::m_bottom'.
-    """
-    #  reads the data member int QTableWidgetSelectionRange::m_bottom
-    return self.uglySide.call(
-        'ritual_get_26QTableWidgetSelectionRange8m_bottom',
-    )
-
-  @m_right.GET
-  def _getM_right(self) -> int:
-    """
-    Reads Qt's data member 'int QTableWidgetSelectionRange::m_right'.
-    """
-    #  reads the data member int QTableWidgetSelectionRange::m_right
-    return self.uglySide.call(
-        'ritual_get_26QTableWidgetSelectionRange7m_right',
-    )
 
   def topRow(self) -> int:
     """
@@ -213,58 +160,6 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_top.SET
-  def _setM_top(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTableWidgetSelectionRange::m_top'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_top', value, int)
-    #  writes the data member int QTableWidgetSelectionRange::m_top
-    self.uglySide.call(
-        'ritual_set_26QTableWidgetSelectionRange5m_top', value,
-    )
-
-  @m_left.SET
-  def _setM_left(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTableWidgetSelectionRange::m_left'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_left', value, int)
-    #  writes the data member int QTableWidgetSelectionRange::m_left
-    self.uglySide.call(
-        'ritual_set_26QTableWidgetSelectionRange6m_left', value,
-    )
-
-  @m_bottom.SET
-  def _setM_bottom(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTableWidgetSelectionRange::m_bottom'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_bottom', value, int)
-    #  writes the data member int QTableWidgetSelectionRange::m_bottom
-    self.uglySide.call(
-        'ritual_set_26QTableWidgetSelectionRange8m_bottom', value,
-    )
-
-  @m_right.SET
-  def _setM_right(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTableWidgetSelectionRange::m_right'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_right', value, int)
-    #  writes the data member int QTableWidgetSelectionRange::m_right
-    self.uglySide.call(
-        'ritual_set_26QTableWidgetSelectionRange7m_right', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

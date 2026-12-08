@@ -6,6 +6,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A SourceApiMap that Python can take functions over in. Every SourceApiMap
 //  Python makes is one. Each function below asks the Python
@@ -478,6 +479,12 @@ public:
   }
 };
 
+//  SourceApiMap::SourceApiMap()
+extern "C" Q_DECL_EXPORT
+SourceApiMap *ritual_ZN12SourceApiMapC1Ev() {
+  return new CuteSourceApiMap();
+}
+
 //  SourceApiMap::~SourceApiMap()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12SourceApiMapD1Ev(SourceApiMap *self) {
@@ -694,6 +701,35 @@ bool ritual_ZNK12SourceApiMap17isAdapterPropertyEi(
   return self->isAdapterProperty(a0);
 }
 
+//  reads the data member QList<ModelInfo> SourceApiMap::m_models
+extern "C" Q_DECL_EXPORT
+QList<ModelInfo> *ritual_get_12SourceApiMap8m_models(SourceApiMap *self) {
+  return &self->m_models;
+}
+
+//  writes the data member QList<ModelInfo> SourceApiMap::m_models
+extern "C" Q_DECL_EXPORT
+void ritual_set_12SourceApiMap8m_models(
+    SourceApiMap *self,
+    const QList<ModelInfo> *value) {
+  self->m_models = *value;
+}
+
+//  reads the data member QList<SourceApiMap *> SourceApiMap::m_subclasses
+extern "C" Q_DECL_EXPORT
+QList<SourceApiMap *> *ritual_get_12SourceApiMap12m_subclasses(
+    SourceApiMap *self) {
+  return &self->m_subclasses;
+}
+
+//  writes the data member QList<SourceApiMap *> SourceApiMap::m_subclasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_12SourceApiMap12m_subclasses(
+    SourceApiMap *self,
+    const QList<SourceApiMap *> *value) {
+  self->m_subclasses = *value;
+}
+
 //  a Python function taken by a CuteSourceApiMap, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -702,6 +738,12 @@ bool ritual_take_SourceApiMap(
     const char *key,
     void *call) {
   return static_cast<CuteSourceApiMap *>(self)->take(key, call);
+}
+
+//  the QMetaType of SourceApiMap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_SourceApiMap() {
+  return new QMetaType(QMetaType::fromType<SourceApiMap>());
 }
 
 //  QByteArray SourceApiMap::className() const
@@ -741,39 +783,6 @@ bool ritual_own_ZNK12SourceApiMap17isAdapterPropertyEi(
   return self->SourceApiMap::isAdapterProperty(a0);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QList<ModelInfo> SourceApiMap::m_models
-extern "C" Q_DECL_EXPORT
-QList<ModelInfo> *ritual_get_12SourceApiMap8m_models(SourceApiMap *self) {
-  return &self->m_models;
-}
-
-//  writes the data member QList<ModelInfo> SourceApiMap::m_models
-extern "C" Q_DECL_EXPORT
-void ritual_set_12SourceApiMap8m_models(
-    SourceApiMap *self,
-    const QList<ModelInfo> *value) {
-  self->m_models = *value;
-}
-
-//  reads the data member QList<SourceApiMap *> SourceApiMap::m_subclasses
-extern "C" Q_DECL_EXPORT
-QList<SourceApiMap *> *ritual_get_12SourceApiMap12m_subclasses(
-    SourceApiMap *self) {
-  return &self->m_subclasses;
-}
-
-//  writes the data member QList<SourceApiMap *> SourceApiMap::m_subclasses
-extern "C" Q_DECL_EXPORT
-void ritual_set_12SourceApiMap12m_subclasses(
-    SourceApiMap *self,
-    const QList<SourceApiMap *> *value) {
-  self->m_subclasses = *value;
-}
-
 //  QList<SourceApiMap *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<SourceApiMap *> *ritual_list_make_SourceApiMap_ptr() {
@@ -807,28 +816,6 @@ SourceApiMap *ritual_list_at_SourceApiMap_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_SourceApiMap_ptr(QList<SourceApiMap *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  SourceApiMap::SourceApiMap()
-extern "C" Q_DECL_EXPORT
-SourceApiMap *ritual_ZN12SourceApiMapC1Ev() {
-  return new CuteSourceApiMap();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of SourceApiMap, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_SourceApiMap() {
-  return new QMetaType(QMetaType::fromType<SourceApiMap>());
 }
 
 //  the QMetaType of QList<SourceApiMap *>, as QMetaType::fromType gives it

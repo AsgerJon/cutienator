@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QOpenGLContext, QOpenGLContextGroupPrivate
+  from . import QOpenGLContext
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,9 +38,9 @@ class QOpenGLContextGroup(QObject):
   -----------
 
   Every function of Qt's QOpenGLContextGroup that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
-  'shares', 'currentContextGroup'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'shares',
+  'currentContextGroup'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,16 +49,13 @@ class QOpenGLContextGroup(QObject):
     Qt's own inner workings.
   - Qt's 'int QOpenGLContextGroup::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpenGLContextGroupPrivate *QOpenGLContextGroup::d_func()
-    const': takes in Python what 'QOpenGLContextGroupPrivate
-    *QOpenGLContextGroup::d_func()' takes.
   - Qt's 'QOpenGLContextGroup::~QOpenGLContextGroup()': the destructor:
     Python never removes a C++ QOpenGLContextGroup.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  5 of the 12 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -224,21 +221,6 @@ class QOpenGLContextGroup(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's
-    'QOpenGLContextGroup::QOpenGLContextGroup()', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglcontextgroup.html#QOpenGLContextGroup
-    """
-    #  QOpenGLContextGroup::QOpenGLContextGroup()
-    self._noteCreation(QOpenGLContextGroup, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QOpenGLContextGroupC1Ev',
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,34 +240,3 @@ class QOpenGLContextGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpenGLContextGroupPrivate]:
-    """
-    Calls Qt's 'QOpenGLContextGroupPrivate *QOpenGLContextGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglcontextgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpenGLContextGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLContextGroupPrivate *QOpenGLContextGroup::d_func()
-    address = self.uglySide.call('ritual_ZN19QOpenGLContextGroup6d_funcEv')
-    from . import QOpenGLContextGroupPrivate
-    return QOpenGLContextGroupPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QOpenGLContextGroup *>': the list of QOpenGLContextGroup,
-#  which 'QList[QOpenGLContextGroup]' gives. It is made here, so that there
-#  is one as soon as there can be a QOpenGLContextGroup.
-QList.createSpecialization(
-    QOpenGLContextGroup, 'address',
-    make='ritual_list_make_QOpenGLContextGroup_ptr',
-    add='ritual_list_add_QOpenGLContextGroup_ptr',
-    size='ritual_list_size_QOpenGLContextGroup_ptr',
-    at='ritual_list_at_QOpenGLContextGroup_ptr',
-    drop='ritual_list_drop_QOpenGLContextGroup_ptr',
-)

@@ -217,7 +217,7 @@ class QOpcUaPlugin(QObject):
     #  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
     self._noteCreation(QOpcUaPlugin, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN12QOpcUaPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

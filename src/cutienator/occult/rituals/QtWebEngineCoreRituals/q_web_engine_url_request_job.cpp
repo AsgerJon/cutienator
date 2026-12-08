@@ -337,13 +337,6 @@ void ritual_ZNK23QWebEngineUrlRequestJob28setAdditionalResponseHeadersERK9QMulti
   self->setAdditionalResponseHeaders(*additionalResponseHeaders);
 }
 
-//  QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::URLRequ
-//      estCustomJobDelegate *a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestJob *ritual_ZN23QWebEngineUrlRequestJobC1EPN15QtWebEngineCore27URLRequestCustomJobDelegateE(
-    QtWebEngineCore::URLRequestCustomJobDelegate *a0) {
-  return new CuteQWebEngineUrlRequestJob(a0);
-}
 
 //  a Python function taken by a CuteQWebEngineUrlRequestJob, for the
 //      function named by the key
@@ -373,19 +366,4 @@ void ritual_drop_QWebEngineUrlRequestJob__QMap_QByteArray_QByteArray(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QtWebEngineCore::URLRequestCustomJobDelegate *
-//      QWebEngineUrlRequestJob::d_ptr
-extern "C" Q_DECL_EXPORT
-QtWebEngineCore::URLRequestCustomJobDelegate *ritual_get_23QWebEngineUrlRequestJob5d_ptr(
-    QWebEngineUrlRequestJob *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QtWebEngineCore::URLRequestCustomJobDelegate *
-//      QWebEngineUrlRequestJob::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QWebEngineUrlRequestJob5d_ptr(
-    QWebEngineUrlRequestJob *self,
-    QtWebEngineCore::URLRequestCustomJobDelegate *value) {
-  self->d_ptr = value;
-}

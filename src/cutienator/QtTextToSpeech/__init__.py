@@ -19,9 +19,7 @@ __all__ = (
     'QTextToSpeechPlugin',
     'QVoice',
     'QTextToSpeech',
-    'QVoicePrivate',
     'QTextToSpeechEngine',
-    'QTextToSpeechPrivate',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,9 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_text_to_speech_plugin import QTextToSpeechPlugin
   from ._q_voice import QVoice
   from ._q_text_to_speech import QTextToSpeech
-  from ._q_voice_private import QVoicePrivate
   from ._q_text_to_speech_engine import QTextToSpeechEngine
-  from ._q_text_to_speech_private import QTextToSpeechPrivate
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -40,9 +36,7 @@ else:
       'QTextToSpeechPlugin': '_q_text_to_speech_plugin',
       'QVoice': '_q_voice',
       'QTextToSpeech': '_q_text_to_speech',
-      'QVoicePrivate': '_q_voice_private',
       'QTextToSpeechEngine': '_q_text_to_speech_engine',
-      'QTextToSpeechPrivate': '_q_text_to_speech_private',
   }
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
@@ -54,7 +48,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtTextToSpeech import QTextToSpeechPrivate'. Python calls
+    as by 'from cutienator.QtTextToSpeech import QTextToSpeechEngine'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

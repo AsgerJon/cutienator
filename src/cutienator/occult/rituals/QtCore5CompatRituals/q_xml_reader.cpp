@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlReader that Python can take functions over in. Every QXmlReader
 //  Python makes is one. Each function below asks the Python
@@ -493,23 +494,17 @@ bool ritual_ZN10QXmlReader5parseEPK15QXmlInputSource(
   return self->parse(input);
 }
 
+//  QXmlReader::QXmlReader()
+extern "C" Q_DECL_EXPORT
+QXmlReader *ritual_ZN10QXmlReaderC1Ev() {
+  return new CuteQXmlReader();
+}
+
 //  a Python function taken by a CuteQXmlReader, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
 bool ritual_take_QXmlReader(QXmlReader *self, const char *key, void *call) {
   return static_cast<CuteQXmlReader *>(self)->take(key, call);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  QXmlReader::QXmlReader()
-extern "C" Q_DECL_EXPORT
-QXmlReader *ritual_ZN10QXmlReaderC1Ev() {
-  return new CuteQXmlReader();
 }
 
 //  the QMetaType of QXmlReader, as QMetaType::fromType gives it

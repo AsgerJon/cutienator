@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QAction, QCloseEvent, QPaintEvent
-  from . import QDockWidgetPrivate, QStyleOptionDockWidget
+  from . import QStyleOptionDockWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,14 +48,13 @@ class QDockWidget(QWidget):
   -----------
 
   Every function of Qt's QDockWidget that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'widget', 'setWidget',
+  call so far, 26 names in all: 'metaObject', 'tr', 'widget', 'setWidget',
   'setFeatures', 'features', 'setFloating', 'isFloating', 'setAllowedAreas',
   'allowedAreas', 'setTitleBarWidget', 'titleBarWidget', 'setDockLocation',
   'dockLocation', 'isAreaAllowed', 'toggleViewAction', 'featuresChanged',
   'topLevelChanged', 'allowedAreasChanged', 'visibilityChanged',
   'dockLocationChanged', 'changeEvent', 'closeEvent', 'paintEvent', 'event',
-  'initStyleOption', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'initStyleOption'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,13 +67,11 @@ class QDockWidget(QWidget):
     a C++ QDockWidget.
   - Qt's 'QDebug operator<<(QDebug dbg, const QDockWidget *dockWidget)': an
     operator between other classes, written inside this one.
-  - Qt's 'const QDockWidgetPrivate *QDockWidget::d_func() const': takes in
-    Python what 'QDockWidgetPrivate *QDockWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 38 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 38 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -799,24 +796,6 @@ class QDockWidget(QWidget):
           'ritual_own_ZNK11QDockWidget15initStyleOptionEP22QStyleOptionDock'
           'Widget')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QDockWidgetPrivate]:
-    """
-    Calls Qt's 'QDockWidgetPrivate *QDockWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdockwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDockWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDockWidgetPrivate *QDockWidget::d_func()
-    address = self.uglySide.call('ritual_ZN11QDockWidget6d_funcEv')
-    from . import QDockWidgetPrivate
-    return QDockWidgetPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QDockWidget *>': the list of QDockWidget, which

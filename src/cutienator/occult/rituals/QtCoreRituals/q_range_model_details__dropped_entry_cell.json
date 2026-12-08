@@ -14,11 +14,11 @@
     "ritual_ZN18QRangeModelDetailsneERKNS_16DroppedEntryCellES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QRangeModelDetails16DroppedEntryCellD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN18QRangeModelDetails16DroppedEntryCellD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_18QRangeModelDetails16DroppedEntryCell5m_row": [
       "int", "address"

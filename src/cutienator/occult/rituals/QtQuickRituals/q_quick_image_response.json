@@ -23,8 +23,6 @@
     "ritual_ZNK19QQuickImageResponse11errorStringEv": ["text", "address"],
     "ritual_ZN19QQuickImageResponse6cancelEv": ["nothing", "address"],
     "ritual_ZN19QQuickImageResponse8finishedEv": ["nothing", "address"],
-    "ritual_ZN19QQuickImageResponse6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QQuickImageResponse6d_funcEv": ["address", "address"],
     "ritual_take_QQuickImageResponse": [
       "bool", "address", "chars", "address"
     ],

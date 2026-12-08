@@ -131,13 +131,13 @@ public:
   //  QString QtROServerIoDevice::deviceType() const
   QString deviceType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall0 call = reinterpret_cast<CuteQtROServerIoDeviceCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall0 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QtROServerIoDevice::deviceType();
@@ -146,10 +146,10 @@ public:
   //  void QtROIoDeviceBase::write(const QByteArray &data)
   void write(const QByteArray &data) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall1 call = reinterpret_cast<CuteQtROServerIoDeviceCall1>(taken[1]);
-      call(this, &data, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall1 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall1>(taken[1]);
+      cuteCall(this, &data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QtROIoDeviceBase::write(data);
   }
@@ -157,10 +157,10 @@ public:
   //  void QtROIoDeviceBase::write(const QByteArray &data, qint64 a1)
   void write(const QByteArray &data, qint64 a1) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall2 call = reinterpret_cast<CuteQtROServerIoDeviceCall2>(taken[2]);
-      call(this, &data, a1, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall2 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall2>(taken[2]);
+      cuteCall(this, &data, a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QtROIoDeviceBase::write(data, a1);
   }
@@ -168,10 +168,10 @@ public:
   //  bool QtROIoDeviceBase::isOpen() const
   bool isOpen() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall3 call = reinterpret_cast<CuteQtROServerIoDeviceCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall3 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QtROIoDeviceBase::isOpen();
   }
@@ -179,10 +179,10 @@ public:
   //  void QtROIoDeviceBase::close()
   void close() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall4 call = reinterpret_cast<CuteQtROServerIoDeviceCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall4 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QtROIoDeviceBase::close();
   }
@@ -190,10 +190,10 @@ public:
   //  qint64 QtROIoDeviceBase::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall5 call = reinterpret_cast<CuteQtROServerIoDeviceCall5>(taken[5]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall5 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall5>(taken[5]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QtROIoDeviceBase::bytesAvailable();
   }
@@ -201,21 +201,21 @@ public:
   //  QIODevice *QtROIoDeviceBase::connection() const
   QIODevice *connection() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall6 call = reinterpret_cast<CuteQtROServerIoDeviceCall6>(taken[6]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QIODevice *>(given);
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall6 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QIODevice *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QtROIoDeviceBase::doClose()
   void doClose() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall7 call = reinterpret_cast<CuteQtROServerIoDeviceCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall7 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -223,10 +223,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall8 call = reinterpret_cast<CuteQtROServerIoDeviceCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall8 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -236,10 +236,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall9 call = reinterpret_cast<CuteQtROServerIoDeviceCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall9 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -249,10 +249,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall10 call = reinterpret_cast<CuteQtROServerIoDeviceCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall10 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -262,10 +262,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall11 call = reinterpret_cast<CuteQtROServerIoDeviceCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall11 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -275,10 +275,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall12 call = reinterpret_cast<CuteQtROServerIoDeviceCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall12 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -288,10 +288,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall13 call = reinterpret_cast<CuteQtROServerIoDeviceCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall13 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -301,10 +301,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQtROServerIoDeviceCall14 call = reinterpret_cast<CuteQtROServerIoDeviceCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtROServerIoDeviceCall14 cuteCall = reinterpret_cast<CuteQtROServerIoDeviceCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

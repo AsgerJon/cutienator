@@ -15,7 +15,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -563,16 +563,3 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs('QLayoutItem', ritual)
     from . import QSpacerItem
     return QSpacerItem._cuteAt(address)
-
-
-#  Qt's 'QList<QLayoutItem *>': the list of QLayoutItem, which
-#  'QList[QLayoutItem]' gives. It is made here, so that there is one as soon
-#  as there can be a QLayoutItem.
-QList.createSpecialization(
-    QLayoutItem, 'address',
-    make='ritual_list_make_QLayoutItem_ptr',
-    add='ritual_list_add_QLayoutItem_ptr',
-    size='ritual_list_size_QLayoutItem_ptr',
-    at='ritual_list_at_QLayoutItem_ptr',
-    drop='ritual_list_drop_QLayoutItem_ptr',
-)

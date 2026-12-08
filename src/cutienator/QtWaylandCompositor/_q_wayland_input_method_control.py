@@ -20,9 +20,9 @@ from ..QtCore import Qt, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
   from ..QtGui import QInputMethodEvent
+  from . import QWaylandSurface
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QWaylandInputMethodControlPrivate, QWaylandSurface
 
 
 class QWaylandInputMethodControl(QObject):
@@ -258,29 +258,6 @@ class QWaylandInputMethodControl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandInputMethodControlPrivate]:
-    """
-    Calls Qt's 'QWaylandInputMethodControlPrivate
-    *QWaylandInputMethodControl::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandinputmethodcontrol.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandInputMethodControlPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandInputMethodControlPrivate
-    #      *QWaylandInputMethodControl::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QWaylandInputMethodControl6d_funcEv',
-    )
-    from . import QWaylandInputMethodControlPrivate
-    return QWaylandInputMethodControlPrivate._cuteAt(address)
 
   @overload(bool)
   def enabledChanged(self, enabled: bool) -> None:

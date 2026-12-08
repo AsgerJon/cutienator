@@ -376,19 +376,7 @@ void ritual_ZN15QGrpcClientBase28setOperationResponseMetaTypeEP14QGrpcOperation9
       *responseMetaType);
 }
 
-//  QGrpcClientBasePrivate *QGrpcClientBase::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcClientBasePrivate *ritual_ZN15QGrpcClientBase6d_funcEv(
-    QGrpcClientBase *self) {
-  return self->d_func();
-}
 
-//  const QGrpcClientBasePrivate *QGrpcClientBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGrpcClientBasePrivate *ritual_ZNK15QGrpcClientBase6d_funcEv(
-    const QGrpcClientBase *self) {
-  return self->d_func();
-}
 
 //  bool QGrpcClientBase::event(QEvent *event)
 extern "C" Q_DECL_EXPORT

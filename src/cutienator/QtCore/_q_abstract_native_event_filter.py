@@ -119,28 +119,12 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAbstractNativeEventFilter, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QAbstractNativeEventFilterPrivate *
-    QAbstractNativeEventFilter::d'.
-    """
-    #  reads the data member QAbstractNativeEventFilterPrivate *
-    #      QAbstractNativeEventFilter::d
-    return self.uglySide.call('ritual_get_26QAbstractNativeEventFilter1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,17 +227,3 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
       its result, and nowhere where Qt hands no place for it. A result C++
       cannot hold in a 'qintptr' is refused with 'OverflowError'.
     """
-
-
-#  Qt's 'QList<QAbstractNativeEventFilter *>': the list of
-#  QAbstractNativeEventFilter, which 'QList[QAbstractNativeEventFilter]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QAbstractNativeEventFilter.
-QList.createSpecialization(
-    QAbstractNativeEventFilter, 'address',
-    make='ritual_list_make_QAbstractNativeEventFilter_ptr',
-    add='ritual_list_add_QAbstractNativeEventFilter_ptr',
-    size='ritual_list_size_QAbstractNativeEventFilter_ptr',
-    at='ritual_list_at_QAbstractNativeEventFilter_ptr',
-    drop='ritual_list_drop_QAbstractNativeEventFilter_ptr',
-)

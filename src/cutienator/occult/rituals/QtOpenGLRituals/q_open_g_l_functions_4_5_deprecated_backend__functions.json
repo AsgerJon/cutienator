@@ -5,14 +5,14 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsC1Ev": [
       "address"
     ],
     "ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_38QOpenGLFunctions_4_5_DeprecatedBackend9Functions10GetnMinmax": [
       "address", "address"

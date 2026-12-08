@@ -334,14 +334,6 @@ QRandomGenerator *ritual_ZN16QRandomGeneratorC1ENS_6SystemE(
   return new QRandomGenerator(a0);
 }
 
-//  quint64 QRandomGenerator::_fillRange(void *buffer, qptrdiff count)
-extern "C" Q_DECL_EXPORT
-quint64 ritual_ZN16QRandomGenerator10_fillRangeEPvx(
-    QRandomGenerator *self,
-    void *buffer,
-    qptrdiff count) {
-  return self->_fillRange(buffer, count);
-}
 
 //  void QRandomGenerator::fillRange<quint32>(quint32 *buffer, qsizetype
 //      count)
@@ -367,36 +359,13 @@ void ritual_ZN16QRandomGenerator9fillRangeIyLb1EEvPT_l(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member uint QRandomGenerator::type
-extern "C" Q_DECL_EXPORT
-uint ritual_get_16QRandomGenerator4type(QRandomGenerator *self) {
-  return self->type;
-}
 
-//  writes the data member uint QRandomGenerator::type
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QRandomGenerator4type(QRandomGenerator *self, uint value) {
-  self->type = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  reads the data member Storage QRandomGenerator::storage
-extern "C" Q_DECL_EXPORT
-QRandomGenerator::Storage *ritual_get_16QRandomGenerator7storage(
-    QRandomGenerator *self) {
-  return &self->storage;
-}
 
-//  writes the data member Storage QRandomGenerator::storage
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QRandomGenerator7storage(
-    QRandomGenerator *self,
-    const QRandomGenerator::Storage *value) {
-  self->storage = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

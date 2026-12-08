@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QIconEngine that Python can take functions over in. Every QIconEngine
 //  Python makes is one. Each function below asks the Python
@@ -439,6 +440,12 @@ bool ritual_take_QIconEngine(
   return static_cast<CuteQIconEngine *>(self)->take(key, call);
 }
 
+//  the QMetaType of QIconEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QIconEngine() {
+  return new QMetaType(QMetaType::fromType<QIconEngine>());
+}
+
 //  QSize QIconEngine::actualSize(const QSize &size, QIcon::Mode mode,
 //      QIcon::State state)
 extern "C" Q_DECL_EXPORT
@@ -490,6 +497,32 @@ QString *ritual_own_ZNK11QIconEngine3keyEv(const QIconEngine *self) {
   return new QString(self->QIconEngine::key());
 }
 
+//  bool QIconEngine::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN11QIconEngine4readER11QDataStream(
+    QIconEngine *self,
+    QDataStream *in) {
+  return self->QIconEngine::read(*in);
+}
+
+//  bool QIconEngine::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QIconEngine5writeER11QDataStream(
+    const QIconEngine *self,
+    QDataStream *out) {
+  return self->QIconEngine::write(*out);
+}
+
+//  QList<QSize> QIconEngine::availableSizes(QIcon::Mode mode, QIcon::State
+//      state)
+extern "C" Q_DECL_EXPORT
+QList<QSize> *ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE(
+    QIconEngine *self,
+    QIcon::Mode mode,
+    QIcon::State state) {
+  return new QList<QSize>(self->QIconEngine::availableSizes(mode, state));
+}
+
 //  QString QIconEngine::iconName()
 extern "C" Q_DECL_EXPORT
 QString *ritual_own_ZN11QIconEngine8iconNameEv(QIconEngine *self) {
@@ -526,50 +559,4 @@ void ritual_own_ZN11QIconEngine12virtual_hookEiPv(
     int id,
     void *data) {
   self->QIconEngine::virtual_hook(id, data);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  bool QIconEngine::read(QDataStream &in)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN11QIconEngine4readER11QDataStream(
-    QIconEngine *self,
-    QDataStream *in) {
-  return self->QIconEngine::read(*in);
-}
-
-//  bool QIconEngine::write(QDataStream &out) const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QIconEngine5writeER11QDataStream(
-    const QIconEngine *self,
-    QDataStream *out) {
-  return self->QIconEngine::write(*out);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QList<QSize> QIconEngine::availableSizes(QIcon::Mode mode, QIcon::State
-//      state)
-extern "C" Q_DECL_EXPORT
-QList<QSize> *ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE(
-    QIconEngine *self,
-    QIcon::Mode mode,
-    QIcon::State state) {
-  return new QList<QSize>(self->QIconEngine::availableSizes(mode, state));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QIconEngine, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QIconEngine() {
-  return new QMetaType(QMetaType::fromType<QIconEngine>());
 }

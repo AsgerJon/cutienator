@@ -12,27 +12,13 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QClipboard
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QPointF, QRectF, QUrl
-  from . import QPdfLinkPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QPdfLinkPrivate = WAIT['QPdfLinkPrivate']
-  QPointF = WAIT['QPointF']
-  QRectF = WAIT['QRectF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPdfLink(CuteMixin, metaclass=MetaCute):
@@ -50,7 +36,7 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPdfLink that has a ritual and that Python can call
   so far, 11 names in all: 'swap', 'isValid', 'page', 'location', 'zoom',
   'url', 'contextBefore', 'contextAfter', 'rectangles', 'toString',
-  'copyToClipboard'. It can be made from Python, in 5 ways; see '__init__'.
+  'copyToClipboard'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +53,7 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 3 not a gap.
+  6 of the 23 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -93,12 +79,6 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfLink'
-
-  #  What C++ makes a QPdfLink of, unasked, where a QPdfLink is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QPdfLink is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QPdfLinkPrivate',)
 
   #  Qt's '~QPdfLink()'. Naming it makes this a value class: Python owns
   #  every C++ QPdfLink behind a cute one, and removes it by this ritual.
@@ -297,94 +277,6 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     #  QPdfLink::QPdfLink(const QPdfLink &other)
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN8QPdfLinkC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(int, QPointF, float)
-  def __init__(self, page: int, location: QPointF, zoom: float) -> None:
-    """
-    Notes what was given, for Qt's 'QPdfLink::QPdfLink(int page, QPointF
-    location, qreal zoom)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdflink.html#QPdfLink
-
-    Parameters
-    ----------
-
-    page : int
-      Passed on as it is.
-
-    location : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    zoom : float
-      Passed on as it is.
-    """
-    #  QPdfLink::QPdfLink(int page, QPointF location, qreal zoom)
-    self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei7QPointFd',
-        page, self._valueOf(location, 'QPointF'), zoom,
-    ))
-
-  @overload(int, QList[QRectF], str, str)
-  def __init__(
-      self,
-      page: int,
-      rects: QList[QRectF],
-      contextBefore: str,
-      contextAfter: str,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QPdfLink::QPdfLink(int page,
-    QList<QRectF> rects, QString contextBefore, QString contextAfter)', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdflink.html#QPdfLink
-
-    Parameters
-    ----------
-
-    page : int
-      Passed on as it is.
-
-    rects : QList[QRectF]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    contextBefore : str
-      Passed on as it is: a QString is made of it for the call.
-
-    contextAfter : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  QPdfLink::QPdfLink(int page, QList<QRectF> rects, QString
-    #      contextBefore, QString contextAfter)
-    self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei5QListI6QRectFE7QStringS3_',
-        page, self._valueOf(rects), contextBefore, contextAfter,
-    ))
-
-  @overload(QPdfLinkPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QPdfLinkPrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QPdfLink::QPdfLink(QPdfLinkPrivate *d)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdflink.html#QPdfLink
-
-    Parameters
-    ----------
-
-    d : Optional[QPdfLinkPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPdfLink::QPdfLink(QPdfLinkPrivate *d)
-    self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1EP15QPdfLinkPrivate',
-        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -216,9 +216,7 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK29QAccessibleSelectionInterface12selectedItemEi')
-    address = self._callAs(
-        'QAccessibleSelectionInterface', ritual, selectionIndex,
-    )
+    address = self.uglySide.call(ritual, selectionIndex)
     from . import QAccessibleInterface
     return QAccessibleInterface._cuteAt(address)
 
@@ -249,10 +247,7 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAc'
           'cessibleInterface')
-    return self._callAs(
-        'QAccessibleSelectionInterface', ritual,
-        self._addressOf(childItem, 'QAccessibleInterface'),
-    )
+    return self.uglySide.call(ritual, self._addressOf(childItem))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

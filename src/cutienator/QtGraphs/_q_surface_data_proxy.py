@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QAbstractDataProxy
@@ -21,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
-  from . import QSurface3DSeries, QSurfaceDataItem, QSurfaceDataProxyPrivate
+  from . import QSurface3DSeries, QSurfaceDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -29,7 +28,6 @@ else:
   QPoint = WAIT['QPoint']
   QSurface3DSeries = WAIT['QtGraphs:QSurface3DSeries']
   QSurfaceDataItem = WAIT['QtGraphs:QSurfaceDataItem']
-  QSurfaceDataProxyPrivate = WAIT['QtGraphs:QSurfaceDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,12 +46,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QSurfaceDataProxy that has a ritual and that Python
-  can call so far, 25 names in all: 'metaObject', 'tr', 'd_func', 'series',
-  'rowCount', 'columnCount', 'itemAt', 'resetArray', 'setRow', 'setRows',
-  'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
-  'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
-  'itemChanged', 'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 24 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  'columnCount', 'itemAt', 'resetArray', 'setRow', 'setRows', 'setItem',
+  'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows', 'arrayReset',
+  'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
+  'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,18 +60,13 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     own inner workings.
   - Qt's 'int QSurfaceDataProxy::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSurfaceDataProxyPrivate *QSurfaceDataProxy::d_func() const':
-    takes in Python what 'QSurfaceDataProxyPrivate
-    *QSurfaceDataProxy::d_func()' takes.
-  - Qt's 'void QSurfaceDataProxy::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QSurfaceDataProxy::~QSurfaceDataProxy()': the destructor: Python
     never removes a C++ QSurfaceDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 39 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -90,18 +83,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QSurfaceDataProxy, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QSurfaceDataProxy::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,43 +438,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSurfaceDataProxyPrivate)
-  @overload(QSurfaceDataProxyPrivate, QObject)
-  @overload(QSurfaceDataProxyPrivate, NoneType)
-  def __init__(
-      self,
-      d: QSurfaceDataProxyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsurfacedataproxy.html#QSurfaceDataProxy
-
-    Parameters
-    ----------
-
-    d : QSurfaceDataProxyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN17QSurfaceDataProxyC1ER24QSurfaceDataProxyPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,24 +460,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSurfaceDataProxyPrivate]:
-    """
-    Calls Qt's 'QSurfaceDataProxyPrivate *QSurfaceDataProxy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSurfaceDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSurfaceDataProxyPrivate *QSurfaceDataProxy::d_func()
-    address = self.uglySide.call('ritual_ZN17QSurfaceDataProxy6d_funcEv')
-    from . import QSurfaceDataProxyPrivate
-    return QSurfaceDataProxyPrivate._cuteAt(address)
 
   @overload()
   def resetArray(self) -> None:

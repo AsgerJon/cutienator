@@ -18,7 +18,7 @@ from . import Qt, QAbstractEventDispatcher, QEventLoop, QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractEventDispatcherPrivate, QDeadlineTimer, QMetaObject
+  from . import QDeadlineTimer, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +43,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   -----------
 
   Every function of Qt's QAbstractEventDispatcherV2 that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'registerTimer', 'unregisterTimer', 'timersForObject', 'remainingTime',
   'processEventsWithDeadline', 'registeredTimers'. None can be made from
   Python: one comes out of a function of another class that gives one back.
@@ -55,17 +55,13 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     of Qt's own inner workings.
   - Qt's 'int QAbstractEventDispatcherV2::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractEventDispatcherPrivate
-    *QAbstractEventDispatcherV2::d_func() const': takes in Python what
-    'QAbstractEventDispatcherPrivate *QAbstractEventDispatcherV2::d_func()'
-    takes.
   - Qt's 'QAbstractEventDispatcherV2::~QAbstractEventDispatcherV2()': the
     destructor: Python never removes a C++ QAbstractEventDispatcherV2.
 
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 the class is abstract, so
+  6 of the 20 functions Qt declares: 5 not a gap; 1 the class is abstract, so
   C++ cannot make one, and the Cute++ class does not fill in every function
   it leaves open.
 
@@ -229,7 +225,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     #      *object) const
     address = self.uglySide.call(
         'ritual_ZNK26QAbstractEventDispatcherV215timersForObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
     return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
 
@@ -312,7 +308,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     #      *object) const
     address = self.uglySide.call(
         'ritual_ZNK26QAbstractEventDispatcherV216registeredTimersEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
     return QList[QAbstractEventDispatcher.TimerInfo]._cuteOwning(address)
 
@@ -335,24 +331,16 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
-      *parent)': the class is abstract, so C++ cannot make one, and the
-      Cute++ class does not fill in every function it leaves open.
-    - Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(
-      QAbstractEventDispatcherPrivate &a0, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the Cute++ class does not fill in
-      every function it leaves open.
+    Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractEventDispatcherV2.__init__' has no cute function yet. "
         "Qt's "
         "'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open. Qt's "
-        "'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QAbstractEv"
-        "entDispatcherPrivate &a0, QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,28 +361,6 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractEventDispatcherPrivate]:
-    """
-    Calls Qt's 'QAbstractEventDispatcherPrivate
-    *QAbstractEventDispatcherV2::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracteventdispatcherv2.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractEventDispatcherPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractEventDispatcherPrivate *QAbstractEventDispatcherV2::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QAbstractEventDispatcherV26d_funcEv',
-    )
-    from . import QAbstractEventDispatcherPrivate
-    return QAbstractEventDispatcherPrivate._cuteAt(address)
 
   @overload(Qt.TimerId, int, Qt.TimerType, QObject)
   @overload(Qt.TimerId, int, Qt.TimerType, NoneType)
@@ -435,8 +401,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
         'ritual_ZN26QAbstractEventDispatcherV213registerTimerEN2Qt7TimerIdE'
         'NSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP'
         '7QObject',
-        timerId.value, interval, timerType.value, self._addressOf(object,
-        'QObject'),
+        timerId.value, interval, timerType.value, self._addressOf(object),
     )
 
   @overload(int, int, Qt.TimerType, QObject)
@@ -476,8 +441,7 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     self.uglySide.call(
         'ritual_ZN26QAbstractEventDispatcherV213registerTimerEixN2Qt9TimerT'
         'ypeEP7QObject',
-        timerId, interval, timerType.value, self._addressOf(object,
-        'QObject'),
+        timerId, interval, timerType.value, self._addressOf(object),
     )
 
   @overload(Qt.TimerId)

@@ -23,14 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional, Tuple, Union
 
   from ..QtCore import QList, QMetaObject, QPoint
-  from . import QBar3DSeries, QBarDataItem, QBarDataProxyPrivate
+  from . import QBar3DSeries, QBarDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBar3DSeries = WAIT['QtDataVisualization:QBar3DSeries']
   QBarDataItem = WAIT['QtDataVisualization:QBarDataItem']
-  QBarDataProxyPrivate = WAIT['QtDataVisualization:QBarDataProxyPrivate']
   QPoint = WAIT['QPoint']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -360,24 +359,6 @@ class QBarDataProxy(QAbstractDataProxy):
     )
     from . import QBarDataItem
     return QBarDataItem._cuteAt(address)
-
-  def dptrc(self) -> Optional[QBarDataProxyPrivate]:
-    """
-    Calls Qt's 'const QBarDataProxyPrivate *QBarDataProxy::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QBarDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QBarDataProxyPrivate *QBarDataProxy::dptrc() const
-    address = self.uglySide.call('ritual_ZNK13QBarDataProxy5dptrcEv')
-    from . import QBarDataProxyPrivate
-    return QBarDataProxyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,41 +699,6 @@ class QBarDataProxy(QAbstractDataProxy):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QBarDataProxyPrivate)
-  @overload(QBarDataProxyPrivate, QObject)
-  @overload(QBarDataProxyPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QBarDataProxyPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate *d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#QBarDataProxy
-
-    Parameters
-    ----------
-
-    d : Optional[QBarDataProxyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate *d, QObject *parent)
-    self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN13QBarDataProxyC1EP20QBarDataProxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -773,7 +719,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13QBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1170,24 +1116,6 @@ class QBarDataProxy(QAbstractDataProxy):
         'ritual_ZN13QBarDataProxy13seriesChangedEP12QBar3DSeries',
         self._addressOf(series),
     )
-
-  def dptr(self) -> Optional[QBarDataProxyPrivate]:
-    """
-    Calls Qt's 'QBarDataProxyPrivate *QBarDataProxy::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#dptr
-
-    Returns
-    -------
-
-    Optional[QBarDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarDataProxyPrivate *QBarDataProxy::dptr()
-    address = self.uglySide.call('ritual_ZN13QBarDataProxy4dptrEv')
-    from . import QBarDataProxyPrivate
-    return QBarDataProxyPrivate._cuteAt(address)
 
   @overload(list)
   @overload(tuple)

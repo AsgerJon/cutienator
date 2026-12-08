@@ -14,8 +14,6 @@
     "ritual_ZN15QSocketNotifier2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QSocketNotifier6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QSocketNotifier6d_funcEv": ["address", "address"],
     "ritual_ZN15QSocketNotifierC1ENS_4TypeEP7QObject": [
       "address", "int", "address"
     ],

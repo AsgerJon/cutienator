@@ -22,9 +22,6 @@
     ],
     "ritual_ZN16QDBusPendingCall17fromCompletedCallERK12QDBusMessage": [
       "address", "address"
-    ],
-    "ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate": [
-      "address", "address"
     ]
   }
 }

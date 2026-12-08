@@ -12,8 +12,8 @@
       "address", "address", "address"
     ],
     "ritual_ZN14QCanBusFactoryD1Ev": ["nothing", "address"],
-    "ritual_take_QCanBusFactory": ["bool", "address", "chars", "address"],
     "ritual_ZN14QCanBusFactoryC1Ev": ["address"],
+    "ritual_take_QCanBusFactory": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QCanBusFactory": ["address"]
   }
 }

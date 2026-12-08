@@ -19,17 +19,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QWaylandClient, QWaylandCompositor, QWaylandSeat
-  from . import QWaylandSurface, QWaylandXdgPopup, QWaylandXdgSurface
-  from . import QWaylandXdgToplevel
+  from . import QWaylandClient, QWaylandCompositor, QWaylandXdgPopup
+  from . import QWaylandXdgSurface, QWaylandXdgToplevel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWaylandClient = WAIT['QWaylandClient']
   QWaylandCompositor = WAIT['QWaylandCompositor']
-  QWaylandSeat = WAIT['QWaylandSeat']
-  QWaylandSurface = WAIT['QWaylandSurface']
   QWaylandXdgPopup = WAIT['QWaylandXdgPopup']
   QWaylandXdgSurface = WAIT['QWaylandXdgSurface']
   QWaylandXdgToplevel = WAIT['QWaylandXdgToplevel']
@@ -48,11 +45,10 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgShell that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
-  'initialize', 'interface', 'interfaceName', 'ping', 'xdgSurfaceCreated',
-  'toplevelCreated', 'popupCreated', 'pong', 'handleSeatChanged',
-  'handleFocusChanged'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 10 names in all: 'metaObject', 'tr', 'initialize',
+  'interface', 'interfaceName', 'ping', 'xdgSurfaceCreated',
+  'toplevelCreated', 'popupCreated', 'pong'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +57,11 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandXdgShell::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandXdgShellPrivate *QWaylandXdgShell::d_func() const':
-    takes in Python what 'QWaylandXdgShellPrivate
-    *QWaylandXdgShell::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  6 of the 20 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -303,22 +296,6 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgshell.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandXdgShellPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()
-    return self.uglySide.call('ritual_ZN16QWaylandXdgShell6d_funcEv')
-
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandXdgShell::initialize()'.
@@ -464,72 +441,3 @@ class QWaylandXdgShell(CuteMixin, metaclass=MetaCute):
     """
     #  void QWaylandXdgShell::pong(uint serial)
     self.uglySide.call('ritual_ZN16QWaylandXdgShell4pongEj', serial)
-
-  @overload(QWaylandSeat, QWaylandSeat)
-  @overload(QWaylandSeat, NoneType)
-  @overload(NoneType, QWaylandSeat)
-  @overload(NoneType, NoneType)
-  def handleSeatChanged(
-      self,
-      newSeat: Optional[QWaylandSeat],
-      oldSeat: Optional[QWaylandSeat],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgShell::handleSeatChanged(QWaylandSeat
-    *newSeat, QWaylandSeat *oldSeat)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandxdgshell.html#handleSeatChanged
-
-    Parameters
-    ----------
-
-    newSeat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    oldSeat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandXdgShell::handleSeatChanged(QWaylandSeat *newSeat,
-    #      QWaylandSeat *oldSeat)
-    self.uglySide.call(
-        'ritual_ZN16QWaylandXdgShell17handleSeatChangedEP12QWaylandSeatS1_',
-        self._addressOf(newSeat), self._addressOf(oldSeat),
-    )
-
-  @overload(QWaylandSurface, QWaylandSurface)
-  @overload(QWaylandSurface, NoneType)
-  @overload(NoneType, QWaylandSurface)
-  @overload(NoneType, NoneType)
-  def handleFocusChanged(
-      self,
-      newSurface: Optional[QWaylandSurface],
-      oldSurface: Optional[QWaylandSurface],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgShell::handleFocusChanged(QWaylandSurface
-    *newSurface, QWaylandSurface *oldSurface)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandxdgshell.html#handleFocusChanged
-
-    Parameters
-    ----------
-
-    newSurface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    oldSurface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandXdgShell::handleFocusChanged(QWaylandSurface *newSurface,
-    #      QWaylandSurface *oldSurface)
-    self.uglySide.call(
-        'ritual_ZN16QWaylandXdgShell18handleFocusChangedEP15QWaylandSurface'
-        'S1_',
-        self._addressOf(newSurface), self._addressOf(oldSurface),
-    )

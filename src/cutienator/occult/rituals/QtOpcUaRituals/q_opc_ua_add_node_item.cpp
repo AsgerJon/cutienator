@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtOpcUa/qopcuaqualifiedname.h>
 #include <QtOpcUa/qopcuanodecreationattributes.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaAddNodeItem::QOpcUaAddNodeItem()
 extern "C" Q_DECL_EXPORT
@@ -151,12 +152,6 @@ void ritual_ZN17QOpcUaAddNodeItem17setTypeDefinitionERK20QOpcUaExpandedNodeId(
     const QOpcUaExpandedNodeId *typeDefinition) {
   self->setTypeDefinition(*typeDefinition);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QOpcUaAddNodeItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

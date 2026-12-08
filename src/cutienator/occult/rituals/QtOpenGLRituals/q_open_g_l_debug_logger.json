@@ -51,9 +51,9 @@
     "ritual_ZN18QOpenGLDebugLogger13messageLoggedERK19QOpenGLDebugMessage": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QOpenGLDebugLogger6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QOpenGLDebugLogger6d_funcEv": ["address", "address"],
-    "ritual_take_QOpenGLDebugLogger": ["bool", "address", "chars", "address"],
+    "ritual_take_QOpenGLDebugLogger": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_QOpenGLDebugLogger": ["address"]
   }
 }

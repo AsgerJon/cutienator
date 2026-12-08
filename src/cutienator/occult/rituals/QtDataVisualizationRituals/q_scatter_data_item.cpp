@@ -5,6 +5,7 @@
 #include <QtGui/qvectornd.h>
 #include <QtGui/qquaternion.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QScatterDataItem::QScatterDataItem()
 extern "C" Q_DECL_EXPORT
@@ -128,6 +129,12 @@ void ritual_ZN16QScatterDataItem15createExtraDataEv(QScatterDataItem *self) {
   self->createExtraData();
 }
 
+//  the QMetaType of QScatterDataItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScatterDataItem() {
+  return new QMetaType(QMetaType::fromType<QScatterDataItem>());
+}
+
 //  QList<QScatterDataItem>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QScatterDataItem> *ritual_list_make_QScatterDataItem() {
@@ -161,67 +168,6 @@ QScatterDataItem *ritual_list_at_QScatterDataItem(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScatterDataItem(QList<QScatterDataItem> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QScatterDataItemPrivate * QScatterDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-QScatterDataItemPrivate *ritual_get_16QScatterDataItem5d_ptr(
-    QScatterDataItem *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QScatterDataItemPrivate * QScatterDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem5d_ptr(
-    QScatterDataItem *self,
-    QScatterDataItemPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  reads the data member QVector3D QScatterDataItem::m_position
-extern "C" Q_DECL_EXPORT
-QVector3D *ritual_get_16QScatterDataItem10m_position(
-    QScatterDataItem *self) {
-  return &self->m_position;
-}
-
-//  writes the data member QVector3D QScatterDataItem::m_position
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem10m_position(
-    QScatterDataItem *self,
-    const QVector3D *value) {
-  self->m_position = *value;
-}
-
-//  reads the data member QQuaternion QScatterDataItem::m_rotation
-extern "C" Q_DECL_EXPORT
-QQuaternion *ritual_get_16QScatterDataItem10m_rotation(
-    QScatterDataItem *self) {
-  return &self->m_rotation;
-}
-
-//  writes the data member QQuaternion QScatterDataItem::m_rotation
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem10m_rotation(
-    QScatterDataItem *self,
-    const QQuaternion *value) {
-  self->m_rotation = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QScatterDataItem, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScatterDataItem() {
-  return new QMetaType(QMetaType::fromType<QScatterDataItem>());
 }
 
 //  the QMetaType of QList<QScatterDataItem>, as QMetaType::fromType gives it

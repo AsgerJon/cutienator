@@ -10,8 +10,8 @@ QGrpcServerStream binding of the Qt C++
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import THIS
+
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -85,172 +85,6 @@ class QGrpcServerStream(QGrpcOperation):
     QLatin1String, whose text Qt keeps the views of. An argument of
     another class is refused there with worktoy's 'TypeException'.
   """
-
-  #  The classes Qt writes inside QGrpcServerStream, each a class in here as
-  #  in C++.
-
-  class PrivateConstructor(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QGrpcServerStream::PrivateConstructor: a plain
-    Python object standing in front of one C++
-    QGrpcServerStream::PrivateConstructor.
-
-    C++ hands a QGrpcServerStream::PrivateConstructor around as a copy, so
-    every C++ QGrpcServerStream::PrivateConstructor behind a cute one is
-    Python's own: it is removed, by the ritual named in '__delete_ritual__',
-    when the cute object goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QGrpcServerStream::PrivateConstructor yet. It can be
-    made from Python, in 2 ways; see '__init__'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QGrpcServerStream::PrivateConstructor::~PrivateConstructor()':
-      the destructor: Python removes its C++
-      QGrpcServerStream::PrivateConstructor by it, and has no other use for
-      it.
-
-    What to expect
-    --------------
-
-    - The C++ QGrpcServerStream::PrivateConstructor is created at the first
-      use, not by 'QGrpcServerStream::PrivateConstructor(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QGrpcServerStream::PrivateConstructor back gives a
-      copy the ritual made for Python, in a new cute
-      QGrpcServerStream::PrivateConstructor.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QGrpcServerStream::PrivateConstructor'
-
-    #  Qt's '~QGrpcServerStream::PrivateConstructor()'. Naming it makes this
-    #  a value class: Python owns every C++
-    #  QGrpcServerStream::PrivateConstructor behind a cute one, and removes
-    #  it by this ritual.
-    __delete_ritual__ = (
-        'ritual_ZN17QGrpcServerStream18PrivateConstructorD1Ev')
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> PrivateConstructor:
-      """
-      Gives a new QGrpcServerStream::PrivateConstructor made by Qt's copy
-      constructor: a C++ QGrpcServerStream::PrivateConstructor of its own,
-      which Python owns, holding what this one holds.
-      """
-      return QGrpcServerStream.PrivateConstructor(self)
-
-    def __deepcopy__(self, memo: dict) -> PrivateConstructor:
-      """As '__copy__': C++ copies a QGrpcServerStream::PrivateConstructor whole."""
-      return QGrpcServerStream.PrivateConstructor(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QGrpcServerStream::PrivateConstructor::PrivateConstructor()', which is
-      called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qgrpcserverstream-privateconstructor.html
-      """
-      #  QGrpcServerStream::PrivateConstructor::PrivateConstructor()
-      self._noteCreation(
-          QGrpcServerStream.PrivateConstructor, lambda: Rituals.callFrom(
-              'QtGrpc',
-              'ritual_ZN17QGrpcServerStream18PrivateConstructorC1Ev',
-          ))
-
-    @overload(THIS)
-    def __init__(self, other: QGrpcServerStream.PrivateConstructor) -> None:
-      """
-      Notes what was given, for Qt's
-      'QGrpcServerStream::PrivateConstructor::PrivateConstructor(const
-      QGrpcServerStream::PrivateConstructor &other)', which is called at the
-      first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qgrpcserverstream-privateconstructor.html
-
-      Parameters
-      ----------
-
-      other : QGrpcServerStream.PrivateConstructor
-        Passed on as a value: Qt reads the C++
-        QGrpcServerStream::PrivateConstructor, which stays Python's own.
-      """
-      #  QGrpcServerStream::PrivateConstructor::PrivateConstructor(const
-      #      QGrpcServerStream::PrivateConstructor &other)
-      self._noteCreation(
-          QGrpcServerStream.PrivateConstructor, lambda: Rituals.callFrom(
-              'QtGrpc',
-              'ritual_ZN17QGrpcServerStream18PrivateConstructorC1ERKS0_',
-              self._valueOf(other),
-          ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,22 +175,6 @@ class QGrpcServerStream(QGrpcOperation):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(
       self,
@@ -453,6 +271,22 @@ class QGrpcServerStream(QGrpcOperation):
     #  Qt keeps the views of the two texts, which the two cute
     #  QLatin1String hold: they are held as long as this object lives.
     self.__kept_bytes__ = (*(self.__kept_bytes__ or ()), service, method)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

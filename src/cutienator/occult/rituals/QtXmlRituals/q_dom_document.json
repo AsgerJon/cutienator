@@ -88,12 +88,6 @@
     ],
     "ritual_ZNK12QDomDocument8toStringEi": ["text", "address", "int"],
     "ritual_ZNK12QDomDocument11toByteArrayEi": ["address", "address", "int"],
-    "ritual_ZN12QDomDocument14setContentImplERK10QByteArray6QFlagsINS_11ParseOptionEE": [
-      "address", "address", "address", "int"
-    ],
-    "ritual_ZN12QDomDocumentC1EP19QDomDocumentPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN12QDomDocument10setContentIvEENS_11ParseResultERK10QByteArray6QFlagsINS_11ParseOptionEE": [
       "address", "address", "address", "int"
     ],

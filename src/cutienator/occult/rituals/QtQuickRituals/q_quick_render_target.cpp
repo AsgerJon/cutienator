@@ -79,20 +79,7 @@ void ritual_ZN18QQuickRenderTarget19setMirrorVerticallyEb(
   self->setMirrorVertically(enable);
 }
 
-//  QRhiTexture *QQuickRenderTarget::depthTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK18QQuickRenderTarget12depthTextureEv(
-    const QQuickRenderTarget *self) {
-  return self->depthTexture();
-}
 
-//  void QQuickRenderTarget::setDepthTexture(QRhiTexture *texture)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QQuickRenderTarget15setDepthTextureEP11QRhiTexture(
-    QQuickRenderTarget *self,
-    QRhiTexture *texture) {
-  self->setDepthTexture(texture);
-}
 
 #if QT_CONFIG(opengl) || defined(Q_QDOC)
 //  QQuickRenderTarget QQuickRenderTarget::fromOpenGLTexture(uint textureId,
@@ -292,16 +279,6 @@ QQuickRenderTarget *ritual_ZN18QQuickRenderTarget15fromVulkanImageEP9VkImage_T13
 }
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
-//  QQuickRenderTarget
-//      QQuickRenderTarget::fromRhiRenderTarget(QRhiRenderTarget
-//      *renderTarget)
-extern "C" Q_DECL_EXPORT
-QQuickRenderTarget *ritual_ZN18QQuickRenderTarget19fromRhiRenderTargetEP16QRhiRenderTarget(
-    QRhiRenderTarget *renderTarget) {
-  return new QQuickRenderTarget(
-      QQuickRenderTarget::fromRhiRenderTarget(
-          renderTarget));
-}
 
 //  QQuickRenderTarget QQuickRenderTarget::fromPaintDevice(QPaintDevice
 //      *device)
@@ -311,19 +288,7 @@ QQuickRenderTarget *ritual_ZN18QQuickRenderTarget15fromPaintDeviceEP12QPaintDevi
   return new QQuickRenderTarget(QQuickRenderTarget::fromPaintDevice(device));
 }
 
-//  void QQuickRenderTarget::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QQuickRenderTarget6detachEv(QQuickRenderTarget *self) {
-  self->detach();
-}
 
-//  bool QQuickRenderTarget::isEqual(const QQuickRenderTarget &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK18QQuickRenderTarget7isEqualERKS_(
-    const QQuickRenderTarget *self,
-    const QQuickRenderTarget *other) {
-  return self->isEqual(*other);
-}
 
 //  bool operator==(const QQuickRenderTarget &lhs, const QQuickRenderTarget
 //      &rhs)
@@ -347,20 +312,7 @@ bool ritual_ZneRK18QQuickRenderTargetS1_(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QQuickRenderTargetPrivate * QQuickRenderTarget::d
-extern "C" Q_DECL_EXPORT
-QQuickRenderTargetPrivate *ritual_get_18QQuickRenderTarget1d(
-    QQuickRenderTarget *self) {
-  return self->d;
-}
 
-//  writes the data member QQuickRenderTargetPrivate * QQuickRenderTarget::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QQuickRenderTarget1d(
-    QQuickRenderTarget *self,
-    QQuickRenderTargetPrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

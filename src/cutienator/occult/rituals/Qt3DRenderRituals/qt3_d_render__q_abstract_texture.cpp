@@ -708,14 +708,6 @@ Qt3DRender::QAbstractTexture *ritual_ZN10Qt3DRender16QAbstractTextureC1ENS0_6Tar
   return new CuteQt3DRender_QAbstractTexture(target, parent);
 }
 
-//  Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
-//      &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAbstractTexture *ritual_ZN10Qt3DRender16QAbstractTextureC1ERNS_23QAbstractTexturePrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QAbstractTexturePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QAbstractTexture(*dd, parent);
-}
 
 //  void Qt3DRender::QAbstractTexture::setStatus(Status status)
 extern "C" Q_DECL_EXPORT
@@ -741,20 +733,7 @@ void ritual_ZN10Qt3DRender16QAbstractTexture13setHandleTypeENS0_10HandleTypeE(
   self->setHandleType(type);
 }
 
-//  QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAbstractTexturePrivate *ritual_ZN10Qt3DRender16QAbstractTexture6d_funcEv(
-    Qt3DRender::QAbstractTexture *self) {
-  return self->d_func();
-}
 
-//  const QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QAbstractTexturePrivate *ritual_ZNK10Qt3DRender16QAbstractTexture6d_funcEv(
-    const Qt3DRender::QAbstractTexture *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QAbstractTexture, for the
 //      function named by the key

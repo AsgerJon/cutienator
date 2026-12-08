@@ -670,30 +670,9 @@ bool ritual_ZN12QApplication5eventEP6QEvent(QApplication *self, QEvent *a0) {
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  bool QApplication::compressEvent(QEvent *a0, QObject *receiver,
-//      QPostEventList *a2)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QApplication13compressEventEP6QEventP7QObjectP14QPostEventList(
-    QApplication *self,
-    QEvent *a0,
-    QObject *receiver,
-    QPostEventList *a2) {
-  return self->compressEvent(a0, receiver, a2);
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
-//  QApplicationPrivate *QApplication::d_func()
-extern "C" Q_DECL_EXPORT
-QApplicationPrivate *ritual_ZN12QApplication6d_funcEv(QApplication *self) {
-  return self->d_func();
-}
 
-//  const QApplicationPrivate *QApplication::d_func() const
-extern "C" Q_DECL_EXPORT
-const QApplicationPrivate *ritual_ZNK12QApplication6d_funcEv(
-    const QApplication *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQApplication, for the function named by
 //      the key

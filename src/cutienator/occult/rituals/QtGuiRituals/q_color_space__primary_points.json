@@ -8,9 +8,9 @@
       "address", "int"
     ],
     "ritual_ZNK11QColorSpace13PrimaryPoints7isValidEv": ["bool", "address"],
-    "ritual_ZN11QColorSpace13PrimaryPointsD1Ev": ["nothing", "address"],
     "ritual_ZN11QColorSpace13PrimaryPointsC1Ev": ["address"],
     "ritual_ZN11QColorSpace13PrimaryPointsC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QColorSpace13PrimaryPointsD1Ev": ["nothing", "address"],
     "ritual_get_11QColorSpace13PrimaryPoints10whitePoint": [
       "address", "address"
     ],

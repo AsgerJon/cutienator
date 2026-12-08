@@ -25,21 +25,12 @@
     "ritual_Zls6QDebugRK17QBluetoothAddress": [
       "address", "address", "address"
     ],
-    "ritual_ZN17QBluetoothAddress17streamingOperatorE6QDebugRKS_": [
-      "address", "address", "address"
-    ],
+    "ritual_meta_type_QBluetoothAddress": ["address"],
     "ritual_list_make_QBluetoothAddress": ["address"],
     "ritual_list_add_QBluetoothAddress": ["nothing", "address", "address"],
     "ritual_list_size_QBluetoothAddress": ["long long", "address"],
     "ritual_list_at_QBluetoothAddress": ["address", "address", "long long"],
     "ritual_list_drop_QBluetoothAddress": ["nothing", "address"],
-    "ritual_get_17QBluetoothAddress9m_address": [
-      "unsigned long long", "address"
-    ],
-    "ritual_set_17QBluetoothAddress9m_address": [
-      "nothing", "address", "unsigned long long"
-    ],
-    "ritual_meta_type_QBluetoothAddress": ["address"],
     "ritual_list_meta_type_QBluetoothAddress": ["address"],
     "ritual_list_meta_sequence_QBluetoothAddress": ["address"]
   }

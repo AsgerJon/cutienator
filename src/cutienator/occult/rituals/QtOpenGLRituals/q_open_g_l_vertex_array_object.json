@@ -29,11 +29,6 @@
     ],
     "ritual_ZN24QOpenGLVertexArrayObject4bindEv": ["nothing", "address"],
     "ritual_ZN24QOpenGLVertexArrayObject7releaseEv": ["nothing", "address"],
-    "ritual_ZN24QOpenGLVertexArrayObject6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QOpenGLVertexArrayObject6d_funcEv": ["address", "address"],
-    "ritual_ZN24QOpenGLVertexArrayObjectC1ER31QOpenGLVertexArrayObjectPrivate": [
-      "address", "address"
-    ],
     "ritual_take_QOpenGLVertexArrayObject": [
       "bool", "address", "chars", "address"
     ],

@@ -79,8 +79,6 @@
     "ritual_ZN14QBoxPlotSeries14boxsetsRemovedERK5QListIP7QBoxSetE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QBoxPlotSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QBoxPlotSeries6d_funcEv": ["address", "address"],
     "ritual_take_QBoxPlotSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBoxPlotSeries": ["address"],
     "ritual_own_ZNK14QBoxPlotSeries4typeEv": ["int", "address"]

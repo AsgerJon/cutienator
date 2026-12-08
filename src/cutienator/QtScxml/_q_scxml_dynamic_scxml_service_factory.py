@@ -254,7 +254,7 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
             'tableContent10InvokeInfoERK5QListIiERKS4_INS0_13ParameterInfoE'
             'EP7QObject',
             self._valueOf(invokeInfo), self._valueOf(names),
-            self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+            self._valueOf(parameters), self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,6 +27,8 @@
     "ritual_Zls6QDebugRK19QOpcUaLocalizedText": [
       "address", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaLocalizedText": ["address"],
+    "ritual_method_list_QOpcUaLocalizedText": ["address"],
     "ritual_list_make_QOpcUaLocalizedText": ["address"],
     "ritual_list_add_QOpcUaLocalizedText": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaLocalizedText": ["long long", "address"],
@@ -34,8 +36,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaLocalizedText": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaLocalizedText": ["address"],
-    "ritual_method_list_QOpcUaLocalizedText": ["address"],
     "ritual_list_meta_type_QOpcUaLocalizedText": ["address"],
     "ritual_list_meta_sequence_QOpcUaLocalizedText": ["address"]
   }

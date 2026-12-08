@@ -43,7 +43,7 @@ class QUndoGroup(QObject):
   -----------
 
   Every function of Qt's QUndoGroup that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'addStack',
+  call so far, 23 names in all: 'metaObject', 'tr', 'addStack',
   'removeStack', 'stacks', 'activeStack', 'createUndoAction',
   'createRedoAction', 'canUndo', 'canRedo', 'undoText', 'redoText',
   'isClean', 'undo', 'redo', 'setActiveStack', 'activeStackChanged',
@@ -58,15 +58,13 @@ class QUndoGroup(QObject):
     inner workings.
   - Qt's 'int QUndoGroup::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QUndoGroupPrivate *QUndoGroup::d_func() const': takes in
-    Python what 'QUndoGroupPrivate *QUndoGroup::d_func()' takes.
   - Qt's 'QUndoGroup::~QUndoGroup()': the destructor: Python never removes a
     C++ QUndoGroup.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 33 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -250,7 +248,7 @@ class QUndoGroup(QObject):
     #      &prefix) const
     address = self.uglySide.call(
         'ritual_ZNK10QUndoGroup16createUndoActionEP7QObjectRK7QString',
-        self._addressOf(parent, 'QObject'), prefix,
+        self._addressOf(parent), prefix,
     )
     from . import QAction
     return QAction._cuteAt(address)
@@ -292,7 +290,7 @@ class QUndoGroup(QObject):
     #      &prefix) const
     address = self.uglySide.call(
         'ritual_ZNK10QUndoGroup16createRedoActionEP7QObjectRK7QString',
-        self._addressOf(parent, 'QObject'), prefix,
+        self._addressOf(parent), prefix,
     )
     from . import QAction
     return QAction._cuteAt(address)
@@ -411,7 +409,7 @@ class QUndoGroup(QObject):
     #  QUndoGroup::QUndoGroup(QObject *parent)
     self._noteCreation(QUndoGroup, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QUndoGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,22 +431,6 @@ class QUndoGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QUndoGroupPrivate *QUndoGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qundogroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QUndoGroupPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QUndoGroupPrivate *QUndoGroup::d_func()
-    return self.uglySide.call('ritual_ZN10QUndoGroup6d_funcEv')
 
   @overload(QUndoStack)
   @overload(NoneType)

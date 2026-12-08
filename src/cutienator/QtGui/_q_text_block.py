@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -23,13 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QTextBlockFormat, QTextBlockUserData, QTextCharFormat
-  from . import QTextDocument, QTextDocumentPrivate, QTextFragment, QTextList
+  from . import QTextDocument, QTextFragment, QTextList
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextBlockUserData = WAIT['QTextBlockUserData']
-  QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,9 +53,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   'userState', 'setUserState', 'revision', 'setRevision', 'isVisible',
   'setVisible', 'blockNumber', 'firstLineNumber', 'setLineCount',
   'lineCount', 'begin', 'end', 'next', 'previous', 'fragmentIndex'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QTextBlock that Python can read are attributes, 2 in all: 'p', 'n'; see the
-  section 'NAMESPACE'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +62,11 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextBlock::~QTextBlock()': the destructor: Python removes its C++
     QTextBlock by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 40 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -97,9 +97,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QTextBlock::iterator that has a ritual and that
     Python can call so far, 4 names in all: 'fragment', 'atEnd', '__eq__',
-    '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
-    members of Qt's QTextBlock::iterator that Python can read are attributes,
-    4 in all: 'p', 'b', 'e', 'n'; see the section 'NAMESPACE'.
+    '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -116,6 +114,11 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       removes its C++ QTextBlock::iterator by it, and has no other use for
       it.
 
+    What has no ritual
+    ------------------
+
+    1 of the 12 functions Qt declares: 1 not a gap.
+
     What to expect
     --------------
 
@@ -129,12 +132,6 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     - A function giving a QTextBlock::iterator back gives a copy the ritual
       made for Python, in a new cute QTextBlock::iterator.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,57 +155,12 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QTextBlock::iterator, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    p = Field()
-    b = Field()
-    e = Field()
-    n = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @p.GET
-    def _getP(self) -> Optional[QTextDocumentPrivate]:
-      """
-      Reads Qt's data member 'const QTextDocumentPrivate *
-      QTextBlock::iterator::p'.
-      """
-      #  reads the data member const QTextDocumentPrivate *
-      #      QTextBlock::iterator::p
-      address = self.uglySide.call('ritual_get_10QTextBlock8iterator1p')
-      from . import QTextDocumentPrivate
-      return QTextDocumentPrivate._cuteAt(address)
-
-    @b.GET
-    def _getB(self) -> int:
-      """
-      Reads Qt's data member 'int QTextBlock::iterator::b'.
-      """
-      #  reads the data member int QTextBlock::iterator::b
-      return self.uglySide.call('ritual_get_10QTextBlock8iterator1b')
-
-    @e.GET
-    def _getE(self) -> int:
-      """
-      Reads Qt's data member 'int QTextBlock::iterator::e'.
-      """
-      #  reads the data member int QTextBlock::iterator::e
-      return self.uglySide.call('ritual_get_10QTextBlock8iterator1e')
-
-    @n.GET
-    def _getN(self) -> int:
-      """
-      Reads Qt's data member 'int QTextBlock::iterator::n'.
-      """
-      #  reads the data member int QTextBlock::iterator::n
-      return self.uglySide.call('ritual_get_10QTextBlock8iterator1n')
 
     def fragment(self) -> QTextFragment:
       """
@@ -243,55 +195,6 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @p.SET
-    def _setP(self, value: QTextDocumentPrivate) -> None:
-      """
-      Writes Qt's data member 'const QTextDocumentPrivate *
-      QTextBlock::iterator::p'. Anything but what the member holds is refused
-      with 'TypeException'.
-      """
-      from . import QTextDocumentPrivate
-      if not isinstance(value, (QTextDocumentPrivate, NoneType)):
-        raise TypeException('p', value, QTextDocumentPrivate, NoneType)
-      #  writes the data member const QTextDocumentPrivate *
-      #      QTextBlock::iterator::p
-      self.uglySide.call(
-          'ritual_set_10QTextBlock8iterator1p', self._addressOf(value),
-      )
-
-    @b.SET
-    def _setB(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int QTextBlock::iterator::b'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('b', value, int)
-      #  writes the data member int QTextBlock::iterator::b
-      self.uglySide.call('ritual_set_10QTextBlock8iterator1b', value)
-
-    @e.SET
-    def _setE(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int QTextBlock::iterator::e'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('e', value, int)
-      #  writes the data member int QTextBlock::iterator::e
-      self.uglySide.call('ritual_set_10QTextBlock8iterator1e', value)
-
-    @n.SET
-    def _setN(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int QTextBlock::iterator::n'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('n', value, int)
-      #  writes the data member int QTextBlock::iterator::n
-      self.uglySide.call('ritual_set_10QTextBlock8iterator1n', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,47 +280,6 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(QTextDocumentPrivate, int, int, int)
-    @overload(NoneType, int, int, int)
-    def __init__(
-        self,
-        priv: Optional[QTextDocumentPrivate],
-        begin: int,
-        end: int,
-        f: int,
-    ) -> None:
-      """
-      Notes what was given, for Qt's 'QTextBlock::iterator::iterator(const
-      QTextDocumentPrivate *priv, int begin, int end, int f)', which is
-      called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qtextblock-iterator.html#iterator
-
-      Parameters
-      ----------
-
-      priv : Optional[QTextDocumentPrivate]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-
-      begin : int
-        Passed on as it is.
-
-      end : int
-        Passed on as it is.
-
-      f : int
-        Passed on as it is.
-      """
-      #  QTextBlock::iterator::iterator(const QTextDocumentPrivate *priv, int
-      #      begin, int end, int f)
-      self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
-          'QtGui',
-          'ritual_ZN10QTextBlock8iteratorC1EPK20QTextDocumentPrivateiii',
-          self._addressOf(priv), begin, end, f,
-      ))
-
     @overload()
     def __init__(self) -> None:
       """
@@ -495,37 +357,12 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextBlock, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  p = Field()
-  n = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @p.GET
-  def _getP(self) -> Optional[QTextDocumentPrivate]:
-    """
-    Reads Qt's data member 'QTextDocumentPrivate * QTextBlock::p'.
-    """
-    #  reads the data member QTextDocumentPrivate * QTextBlock::p
-    address = self.uglySide.call('ritual_get_10QTextBlock1p')
-    from . import QTextDocumentPrivate
-    return QTextDocumentPrivate._cuteAt(address)
-
-  @n.GET
-  def _getN(self) -> int:
-    """
-    Reads Qt's data member 'int QTextBlock::n'.
-    """
-    #  reads the data member int QTextBlock::n
-    return self.uglySide.call('ritual_get_10QTextBlock1n')
 
   def isValid(self) -> bool:
     """
@@ -879,29 +716,6 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @p.SET
-  def _setP(self, value: QTextDocumentPrivate) -> None:
-    """
-    Writes Qt's data member 'QTextDocumentPrivate * QTextBlock::p'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTextDocumentPrivate
-    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
-      raise TypeException('p', value, QTextDocumentPrivate, NoneType)
-    #  writes the data member QTextDocumentPrivate * QTextBlock::p
-    self.uglySide.call('ritual_set_10QTextBlock1p', self._addressOf(value))
-
-  @n.SET
-  def _setN(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextBlock::n'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('n', value, int)
-    #  writes the data member int QTextBlock::n
-    self.uglySide.call('ritual_set_10QTextBlock1n', value)
-
   @overload(QTextBlockUserData)
   @overload(NoneType)
   def setUserData(self, data: Optional[QTextBlockUserData]) -> None:
@@ -1093,32 +907,6 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QTextDocumentPrivate, int)
-  @overload(NoneType, int)
-  def __init__(self, priv: Optional[QTextDocumentPrivate], b: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextBlock::QTextBlock(QTextDocumentPrivate *priv, int b)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextblock.html#QTextBlock
-
-    Parameters
-    ----------
-
-    priv : Optional[QTextDocumentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    b : int
-      Passed on as it is.
-    """
-    #  QTextBlock::QTextBlock(QTextDocumentPrivate *priv, int b)
-    self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextBlockC1EP20QTextDocumentPrivatei',
-        self._addressOf(priv), b,
-    ))
 
   @overload()
   def __init__(self) -> None:

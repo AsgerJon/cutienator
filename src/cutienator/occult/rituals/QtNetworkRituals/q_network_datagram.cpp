@@ -188,36 +188,9 @@ QNetworkDatagram *ritual_ZNKR16QNetworkDatagram9makeReplyERK10QByteArray(
 }
 #endif  // defined(Q_COMPILER_REF_QUALIFIERS) || defined(Q_QDOC)
 
-//  QNetworkDatagram::QNetworkDatagram(QNetworkDatagramPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QNetworkDatagram *ritual_ZN16QNetworkDatagramC1ER23QNetworkDatagramPrivate(
-    QNetworkDatagramPrivate *dd) {
-  return new QNetworkDatagram(*dd);
-}
 
-//  QNetworkDatagram QNetworkDatagram::makeReply_helper(const QByteArray
-//      &data) const
-extern "C" Q_DECL_EXPORT
-QNetworkDatagram *ritual_ZNK16QNetworkDatagram16makeReply_helperERK10QByteArray(
-    const QNetworkDatagram *self,
-    const QByteArray *data) {
-  return new QNetworkDatagram(self->makeReply_helper(*data));
-}
 
-//  void QNetworkDatagram::makeReply_helper_inplace(const QByteArray &data)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QNetworkDatagram24makeReply_helper_inplaceERK10QByteArray(
-    QNetworkDatagram *self,
-    const QByteArray *data) {
-  self->makeReply_helper_inplace(*data);
-}
 
-//  void QNetworkDatagram::destroy(QNetworkDatagramPrivate *d)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate(
-    QNetworkDatagramPrivate *d) {
-  QNetworkDatagram::destroy(d);
-}
 
 #endif  // !defined(QT_NO_UDPSOCKET)
 
@@ -227,20 +200,7 @@ void ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate(
 
 #if !defined(QT_NO_UDPSOCKET)
 
-//  reads the data member QNetworkDatagramPrivate * QNetworkDatagram::d
-extern "C" Q_DECL_EXPORT
-QNetworkDatagramPrivate *ritual_get_16QNetworkDatagram1d(
-    QNetworkDatagram *self) {
-  return self->d;
-}
 
-//  writes the data member QNetworkDatagramPrivate * QNetworkDatagram::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QNetworkDatagram1d(
-    QNetworkDatagram *self,
-    QNetworkDatagramPrivate *value) {
-  self->d = value;
-}
 
 #endif  // !defined(QT_NO_UDPSOCKET)
 

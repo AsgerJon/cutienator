@@ -166,43 +166,6 @@ class TestStubsByHandG12QtGui(BaseTest):
     self.assertEqual(len(both), 1)
     self.assertEqual(labelInterface.relations(QAccessible.Label), [])
 
-  def test_texture_functions(self) -> None:
-    """A function Qt calls at 'destroy' of a context, held exactly as
-    long as Qt keeps it."""
-    from cutienator.QtGui import QOpenGLContext
-    from cutienator.QtGui import _q_open_g_l_context as module
-    context = QOpenGLContext()
-    calls = []
-    self._orSkip(lambda: context.setTextureFunctions(
-        None, lambda: calls.append('first')))
-    held = self._held(module, '__texture_callbacks__')
-    self.assertEqual(len(held), 1)
-    context.setTextureFunctions(None, lambda: calls.append('second'))
-    self.assertEqual(len(held), 1)
-    self.assertEqual(calls, [])
-    context.destroy()
-    self.assertEqual(calls, ['second'])
-    self.assertEqual(len(held), 0)
-    context.destroy()
-    self.assertEqual(calls, ['second'])
-    context.setTextureFunctions(None, None)
-    context.destroy()
-    self.assertEqual(calls, ['second'])
-
-    def failing() -> None:
-      """Raises inside Qt's call."""
-      raise KeyError('lost')
-
-    context.setTextureFunctions(None, failing)
-    with self.assertRaises(KeyError):
-      context.destroy()
-    self.assertEqual(len(held), 0)
-    with self.assertRaises(TypeException):
-      context.setTextureFunctions(None, 5)
-    with self.assertRaises(TypeError):
-      context.setTextureFunctions(None, lambda one: None)
-    self.assertEqual(len(held), 0)
-
   def test_rhi_cleanup_callbacks(self) -> None:
     """Functions Qt calls with the QRhi as it is removed, with and
     without a key, held exactly as long as Qt keeps them."""

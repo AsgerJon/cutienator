@@ -4,6 +4,7 @@
 #include <QtWidgets/qfocusframe.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1029,19 +1030,6 @@ void ritual_ZNK11QFocusFrame15initStyleOptionEP12QStyleOption(
     const QFocusFrame *self,
     QStyleOption *option) {
   self->initStyleOption(option);
-}
-
-//  QFocusFramePrivate *QFocusFrame::d_func()
-extern "C" Q_DECL_EXPORT
-QFocusFramePrivate *ritual_ZN11QFocusFrame6d_funcEv(QFocusFrame *self) {
-  return self->d_func();
-}
-
-//  const QFocusFramePrivate *QFocusFrame::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFocusFramePrivate *ritual_ZNK11QFocusFrame6d_funcEv(
-    const QFocusFrame *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQFocusFrame, for the function named by

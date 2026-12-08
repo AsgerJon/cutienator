@@ -20,13 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QScxmlInvokableService, QScxmlInvokableServiceFactoryPrivate
-  from . import QScxmlStateMachine
+  from . import QScxmlInvokableService, QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QScxmlInvokableServiceFactoryPrivate = WAIT['QScxmlInvokableServiceFactoryPrivate']
   QScxmlStateMachine = WAIT['QScxmlStateMachine']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,9 +44,9 @@ class QScxmlInvokableServiceFactory(QObject):
   -----------
 
   Every function of Qt's QScxmlInvokableServiceFactory that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'invoke', 'invokeInfo', 'parameters', 'names'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr', 'invoke',
+  'invokeInfo', 'parameters', 'names'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +55,11 @@ class QScxmlInvokableServiceFactory(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QScxmlInvokableServiceFactory::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlInvokableServiceFactoryPrivate
-    *QScxmlInvokableServiceFactory::d_func() const': takes in Python what
-    'QScxmlInvokableServiceFactoryPrivate
-    *QScxmlInvokableServiceFactory::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -336,44 +330,7 @@ class QScxmlInvokableServiceFactory(QObject):
             'leContent10InvokeInfoERK5QListIiERKS4_INS0_13ParameterInfoEEP7'
             'QObject',
             self._valueOf(invokeInfo), self._valueOf(names),
-            self._valueOf(parameters), self._addressOf(parent, 'QObject'),
-        ))
-
-  @overload(QScxmlInvokableServiceFactoryPrivate, QObject)
-  @overload(QScxmlInvokableServiceFactoryPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QScxmlInvokableServiceFactoryPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(
-    QScxmlInvokableServiceFactoryPrivate &dd, QObject *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html
-
-    Parameters
-    ----------
-
-    dd : QScxmlInvokableServiceFactoryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(
-    #      QScxmlInvokableServiceFactoryPrivate &dd, QObject *parent)
-    self._noteCreation(
-        QScxmlInvokableServiceFactory, lambda: Rituals.callFrom(
-            'QtScxml',
-            'ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableS'
-            'erviceFactoryPrivateP7QObject',
-            self._addressOf(dd), self._addressOf(parent, 'QObject'),
+            self._valueOf(parameters), self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,29 +352,6 @@ class QScxmlInvokableServiceFactory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlInvokableServiceFactoryPrivate]:
-    """
-    Calls Qt's 'QScxmlInvokableServiceFactoryPrivate
-    *QScxmlInvokableServiceFactory::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlInvokableServiceFactoryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlInvokableServiceFactoryPrivate
-    #      *QScxmlInvokableServiceFactory::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN29QScxmlInvokableServiceFactory6d_funcEv',
-    )
-    from . import QScxmlInvokableServiceFactoryPrivate
-    return QScxmlInvokableServiceFactoryPrivate._cuteAt(address)
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)

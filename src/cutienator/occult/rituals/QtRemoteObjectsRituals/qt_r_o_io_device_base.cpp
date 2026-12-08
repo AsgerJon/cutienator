@@ -505,14 +505,6 @@ void ritual_ZN16QtROIoDeviceBase12disconnectedEv(QtROIoDeviceBase *self) {
   self->disconnected();
 }
 
-//  QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QtROIoDeviceBase *ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject(
-    QtROIoDeviceBasePrivate *a0,
-    QObject *parent) {
-  return new CuteQtROIoDeviceBase(*a0, parent);
-}
 
 //  QString QtROIoDeviceBase::deviceType() const
 extern "C" Q_DECL_EXPORT
@@ -527,19 +519,7 @@ void ritual_ZN16QtROIoDeviceBase7doCloseEv(QtROIoDeviceBase *self) {
   self->doClose();
 }
 
-//  QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func()
-extern "C" Q_DECL_EXPORT
-QtROIoDeviceBasePrivate *ritual_ZN16QtROIoDeviceBase6d_funcEv(
-    QtROIoDeviceBase *self) {
-  return self->d_func();
-}
 
-//  const QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtROIoDeviceBasePrivate *ritual_ZNK16QtROIoDeviceBase6d_funcEv(
-    const QtROIoDeviceBase *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQtROIoDeviceBase, for the function named
 //      by the key

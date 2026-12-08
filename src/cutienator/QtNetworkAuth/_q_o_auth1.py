@@ -26,7 +26,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkReply, QNetworkRequest
-  from . import QOAuth1Private
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -574,7 +573,7 @@ class QOAuth1(QAbstractOAuth):
     self._noteCreation(QOAuth1, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN7QOAuth1C1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
+        self._addressOf(manager), self._addressOf(parent),
     ))
 
   @overload()
@@ -597,7 +596,7 @@ class QOAuth1(QAbstractOAuth):
     #  QOAuth1::QOAuth1(QObject *parent)
     self._noteCreation(QOAuth1, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN7QOAuth1C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, str, QNetworkAccessManager)
@@ -645,7 +644,7 @@ class QOAuth1(QAbstractOAuth):
         'QtNetworkAuth',
         'ritual_ZN7QOAuth1C1ERK7QStringS2_P21QNetworkAccessManagerP7QObject',
         clientIdentifier, clientSharedSecret, self._addressOf(manager),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1215,24 +1214,6 @@ class QOAuth1(QAbstractOAuth):
         self._addressOf(request), self._valueOf(signingParameters),
         self._valueOf(operationVerb),
     )
-
-  def d_func(self) -> Optional[QOAuth1Private]:
-    """
-    Calls Qt's 'QOAuth1Private *QOAuth1::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOAuth1Private]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOAuth1Private *QOAuth1::d_func()
-    address = self.uglySide.call('ritual_ZN7QOAuth16d_funcEv')
-    from . import QOAuth1Private
-    return QOAuth1Private._cuteAt(address)
 
   def clientCredentials(self) -> Tuple[str, str]:
     """

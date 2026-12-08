@@ -5,14 +5,14 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateC1Ev": [
       "address"
     ],
     "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11rxAxisValue": [
       "float", "address"

@@ -400,23 +400,6 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
         self._valueOf(sourceTransform),
     )
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLTextureBlitterPrivate
-    *QOpenGLTextureBlitter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopengltextureblitter.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLTextureBlitterPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
-    return self.uglySide.call('ritual_ZN21QOpenGLTextureBlitter6d_funcEv')
-
   @staticmethod
   @overload(QRectF, WAIT['QSize'], Origin)
   def sourceTransform(

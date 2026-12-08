@@ -16,7 +16,6 @@ from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,7 +48,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   -----------
 
   Every function of Qt's Qt3DExtras::QForwardRenderer that has a ritual and
-  that Python can call so far, 30 names in all: 'metaObject', 'tr',
+  that Python can call so far, 29 names in all: 'metaObject', 'tr',
   'viewportRect', 'clearColor', 'buffersToClear', 'camera', 'surface',
   'externalRenderTargetSize', 'isFrustumCullingEnabled', 'gamma',
   'showDebugOverlay', 'setViewportRect', 'setClearColor',
@@ -58,8 +57,8 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   'setShowDebugOverlay', 'viewportRectChanged', 'clearColorChanged',
   'buffersToClearChanged', 'cameraChanged', 'surfaceChanged',
   'externalRenderTargetSizeChanged', 'frustumCullingEnabledChanged',
-  'gammaChanged', 'showDebugOverlayChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'gammaChanged', 'showDebugOverlayChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,14 +69,11 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QForwardRenderer::~QForwardRenderer()': the destructor:
     Python never removes a C++ Qt3DExtras::QForwardRenderer.
-  - Qt's 'const QForwardRendererPrivate
-    *Qt3DExtras::QForwardRenderer::d_func() const': takes in Python what
-    'QForwardRendererPrivate *Qt3DExtras::QForwardRenderer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 37 functions Qt declares: 2 not a gap.
+  4 of the 37 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -484,7 +480,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     #  void Qt3DExtras::QForwardRenderer::setSurface(QObject *surface)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras16QForwardRenderer10setSurfaceEP7QObject',
-        self._addressOf(surface, 'QObject'),
+        self._addressOf(surface),
     )
 
   @overload(QSize)
@@ -754,7 +750,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     #  void Qt3DExtras::QForwardRenderer::surfaceChanged(QObject *surface)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras16QForwardRenderer14surfaceChangedEP7QObject',
-        self._addressOf(surface, 'QObject'),
+        self._addressOf(surface),
     )
 
   @overload(QSize)
@@ -847,24 +843,3 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
         'ritual_ZN10Qt3DExtras16QForwardRenderer23showDebugOverlayChangedEb',
         showDebugOverlay,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QForwardRendererPrivate]:
-    """
-    Calls Qt's 'QForwardRendererPrivate
-    *Qt3DExtras::QForwardRenderer::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qforwardrenderer.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QForwardRendererPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QForwardRendererPrivate *Qt3DExtras::QForwardRenderer::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras16QForwardRenderer6d_funcEv',
-    )
-    return Qt3DExtras.QForwardRendererPrivate._cuteAt(address)

@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QFont
-  from . import QFontDialogPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,11 +46,11 @@ class QFontDialog(QDialog):
   -----------
 
   Every function of Qt's QFontDialog that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
-  'setCurrentFont', 'currentFont', 'selectedFont', 'setOption', 'testOption',
-  'setOptions', 'options', 'open', 'setVisible', 'getFont',
-  'currentFontChanged', 'fontSelected', 'changeEvent', 'done', 'eventFilter'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 17 names in all: 'metaObject', 'tr', 'setCurrentFont',
+  'currentFont', 'selectedFont', 'setOption', 'testOption', 'setOptions',
+  'options', 'open', 'setVisible', 'getFont', 'currentFontChanged',
+  'fontSelected', 'changeEvent', 'done', 'eventFilter'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +59,13 @@ class QFontDialog(QDialog):
     inner workings.
   - Qt's 'int QFontDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QFontDialogPrivate *QFontDialog::d_func() const': takes in
-    Python what 'QFontDialogPrivate *QFontDialog::d_func()' takes.
   - Qt's 'QFontDialog::~QFontDialog()': the destructor: Python never removes
     a C++ QFontDialog.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -531,24 +528,6 @@ class QFontDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QFontDialogPrivate]:
-    """
-    Calls Qt's 'QFontDialogPrivate *QFontDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfontdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFontDialogPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFontDialogPrivate *QFontDialog::d_func()
-    address = self.uglySide.call('ritual_ZN11QFontDialog6d_funcEv')
-    from . import QFontDialogPrivate
-    return QFontDialogPrivate._cuteAt(address)
-
   @overload(QObject, str)
   @overload(QObject, NoneType)
   @overload(NoneType, str)
@@ -573,7 +552,7 @@ class QFontDialog(QDialog):
     #  void QFontDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN11QFontDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(QFont)
@@ -685,5 +664,5 @@ class QFontDialog(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFontDialog11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )

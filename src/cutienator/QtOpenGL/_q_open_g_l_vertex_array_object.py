@@ -11,8 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,9 +38,9 @@ class QOpenGLVertexArrayObject(QObject):
   -----------
 
   Every function of Qt's QOpenGLVertexArrayObject that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'create',
-  'destroy', 'isCreated', 'objectId', 'bind', 'release', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'create',
+  'destroy', 'isCreated', 'objectId', 'bind', 'release'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,18 +51,11 @@ class QOpenGLVertexArrayObject(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLVertexArrayObject::~QOpenGLVertexArrayObject()': the
     destructor: Python never removes a C++ QOpenGLVertexArrayObject.
-  - Qt's 'const QOpenGLVertexArrayObjectPrivate
-    *QOpenGLVertexArrayObject::d_func() const': takes in Python what
-    'QOpenGLVertexArrayObjectPrivate *QOpenGLVertexArrayObject::d_func()'
-    takes.
-  - Qt's 'QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(
-    QOpenGLVertexArrayObjectPrivate &dd)': names
-    'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 19 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -95,9 +86,7 @@ class QOpenGLVertexArrayObject(QObject):
 
     Every function of Qt's QOpenGLVertexArrayObject::Binder that has a ritual
     and that Python can call so far, 2 names in all: 'release', 'rebind'. It
-    can be made from Python, in 1 way; see '__init__'. The data members of
-    Qt's QOpenGLVertexArrayObject::Binder that Python can read are
-    attributes, 1 in all: 'vao'; see the section 'NAMESPACE'.
+    can be made from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -153,13 +142,6 @@ class QOpenGLVertexArrayObject(QObject):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QOpenGLVertexArrayObject::Binder, each read
-    #  and written by rituals of its own. A member that is a value of a class
-    #  is read in place: what reading it gives stands for the member itself,
-    #  so a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    vao = Field()
 
     #  Virtual Variables
 
@@ -167,38 +149,9 @@ class QOpenGLVertexArrayObject(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @vao.GET
-    def _getVao(self) -> Optional[QOpenGLVertexArrayObject]:
-      """
-      Reads Qt's data member 'QOpenGLVertexArrayObject *
-      QOpenGLVertexArrayObject::Binder::vao'.
-      """
-      #  reads the data member QOpenGLVertexArrayObject *
-      #      QOpenGLVertexArrayObject::Binder::vao
-      address = self.uglySide.call(
-          'ritual_get_24QOpenGLVertexArrayObject6Binder3vao',
-      )
-      return QOpenGLVertexArrayObject._cuteAt(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @vao.SET
-    def _setVao(self, value: QOpenGLVertexArrayObject) -> None:
-      """
-      Writes Qt's data member 'QOpenGLVertexArrayObject *
-      QOpenGLVertexArrayObject::Binder::vao'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, (QOpenGLVertexArrayObject, NoneType)):
-        raise TypeException('vao', value, QOpenGLVertexArrayObject, NoneType)
-      #  writes the data member QOpenGLVertexArrayObject *
-      #      QOpenGLVertexArrayObject::Binder::vao
-      self.uglySide.call(
-          'ritual_set_24QOpenGLVertexArrayObject6Binder3vao',
-          self._addressOf(value),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,7 +392,7 @@ class QOpenGLVertexArrayObject(QObject):
     #  QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(QObject *parent)
     self._noteCreation(QOpenGLVertexArrayObject, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,21 +453,3 @@ class QOpenGLVertexArrayObject(QObject):
     """
     #  void QOpenGLVertexArrayObject::release()
     self.uglySide.call('ritual_ZN24QOpenGLVertexArrayObject7releaseEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLVertexArrayObjectPrivate
-    *QOpenGLVertexArrayObject::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglvertexarrayobject.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLVertexArrayObjectPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QOpenGLVertexArrayObjectPrivate *QOpenGLVertexArrayObject::d_func()
-    return self.uglySide.call('ritual_ZN24QOpenGLVertexArrayObject6d_funcEv')

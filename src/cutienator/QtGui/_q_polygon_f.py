@@ -148,8 +148,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF QPolygonF::translated(const QPointF &offset) const
     address = self.uglySide.call(
-        'ritual_ZNK9QPolygonF10translatedERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        'ritual_ZNK9QPolygonF10translatedERK7QPointF', self._valueOf(offset),
     )
     return QPolygonF._cuteOwning(address)
 
@@ -218,7 +217,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     #      fillRule) const
     return self.uglySide.call(
         'ritual_ZNK9QPolygonF13containsPointERK7QPointFN2Qt8FillRuleE',
-        self._valueOf(pt, 'QPointF'), fillRule.value,
+        self._valueOf(pt), fillRule.value,
     )
 
   @overload(THIS)
@@ -514,8 +513,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  void QPolygonF::translate(const QPointF &offset)
     self.uglySide.call(
-        'ritual_ZN9QPolygonF9translateERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        'ritual_ZN9QPolygonF9translateERK7QPointF', self._valueOf(offset),
     )
 
 

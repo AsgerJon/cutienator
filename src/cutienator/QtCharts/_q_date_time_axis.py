@@ -20,13 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDateTime, QMetaObject
-  from . import QDateTimeAxisPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
-  QDateTimeAxisPrivate = WAIT['QtCharts:QDateTimeAxisPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,11 +43,10 @@ class QDateTimeAxis(QAbstractAxis):
   -----------
 
   Every function of Qt's QDateTimeAxis that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
+  call so far, 17 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
   'setMax', 'max', 'setRange', 'setFormat', 'format', 'setTickCount',
   'tickCount', 'minChanged', 'maxChanged', 'rangeChanged', 'formatChanged',
-  'tickCountChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'tickCountChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +57,11 @@ class QDateTimeAxis(QAbstractAxis):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDateTimeAxis::~QDateTimeAxis()': the destructor: Python never
     removes a C++ QDateTimeAxis.
-  - Qt's 'const QDateTimeAxisPrivate *QDateTimeAxis::d_func() const': takes
-    in Python what 'QDateTimeAxisPrivate *QDateTimeAxis::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 28 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -146,12 +141,6 @@ class QDateTimeAxis(QAbstractAxis):
       'minChanged', 'maxChanged', 'rangeChanged', 'formatChanged',
       'tickCountChanged',
   )
-
-  #  What C++ makes a QDateTimeAxis of, unasked, where a QDateTimeAxis is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDateTimeAxis is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDateTimeAxisPrivate',)
 
   #  A C++ QDateTimeAxis Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -376,39 +365,6 @@ class QDateTimeAxis(QAbstractAxis):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QDateTimeAxisPrivate)
-  @overload(QDateTimeAxisPrivate, QObject)
-  @overload(QDateTimeAxisPrivate, NoneType)
-  def __init__(
-      self,
-      d: QDateTimeAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDateTimeAxis::QDateTimeAxis(QDateTimeAxisPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdatetimeaxis.html#QDateTimeAxis
-
-    Parameters
-    ----------
-
-    d : QDateTimeAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QDateTimeAxis::QDateTimeAxis(QDateTimeAxisPrivate &d, QObject *parent)
-    self._noteCreation(QDateTimeAxis, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN13QDateTimeAxisC1ER20QDateTimeAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -429,7 +385,7 @@ class QDateTimeAxis(QAbstractAxis):
     #  QDateTimeAxis::QDateTimeAxis(QObject *parent)
     self._noteCreation(QDateTimeAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QDateTimeAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,21 +507,3 @@ class QDateTimeAxis(QAbstractAxis):
     """
     #  void QDateTimeAxis::tickCountChanged(int tick)
     self.uglySide.call('ritual_ZN13QDateTimeAxis16tickCountChangedEi', tick)
-
-  def d_func(self) -> Optional[QDateTimeAxisPrivate]:
-    """
-    Calls Qt's 'QDateTimeAxisPrivate *QDateTimeAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdatetimeaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDateTimeAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDateTimeAxisPrivate *QDateTimeAxis::d_func()
-    address = self.uglySide.call('ritual_ZN13QDateTimeAxis6d_funcEv')
-    from . import QDateTimeAxisPrivate
-    return QDateTimeAxisPrivate._cuteAt(address)

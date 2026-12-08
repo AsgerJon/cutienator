@@ -522,46 +522,10 @@ QTransform *ritual_ZN10QTransform9fromScaleEdd(qreal dx, qreal dy) {
   return new QTransform(QTransform::fromScale(dx, dy));
 }
 
-//  Affine QTransform::asAffineMatrix()
-extern "C" Q_DECL_EXPORT
-QTransform::Affine *ritual_ZN10QTransform14asAffineMatrixEv(
-    QTransform *self) {
-  return new QTransform::Affine(self->asAffineMatrix());
-}
 
-//  QDataStream &operator>>(QDataStream &s, Affine &m)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZrsR11QDataStreamRN10QTransform6AffineE(
-    QDataStream *s,
-    QTransform::Affine *m) {
-  return &(operator>>(*s, *m));
-}
 
-//  QDataStream &operator<<(QDataStream &s, const Affine &m)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZlsR11QDataStreamRKN10QTransform6AffineE(
-    QDataStream *s,
-    const QTransform::Affine *m) {
-  return &(operator<<(*s, *m));
-}
 
-//  TransformationType QTransform::inline_type() const
-extern "C" Q_DECL_EXPORT
-QTransform::TransformationType ritual_ZNK10QTransform11inline_typeEv(
-    const QTransform *self) {
-  return self->inline_type();
-}
 
-//  void QTransform::do_map(qreal x, qreal y, qreal &nx, qreal &ny) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK10QTransform6do_mapEddRdS0_(
-    const QTransform *self,
-    qreal x,
-    qreal y,
-    qreal *nx,
-    qreal *ny) {
-  self->do_map(x, y, *nx, *ny);
-}
 
 //  QTransform::~QTransform()
 extern "C" Q_DECL_EXPORT
@@ -581,29 +545,9 @@ void ritual_drop_QTransform__QTransform_Affine(QTransform::Affine *self) {
 
 #include <QtCore/qlist.h>
 
-//  reads the data member uint QTransform::m_type
-extern "C" Q_DECL_EXPORT
-uint ritual_get_10QTransform6m_type(QTransform *self) {
-  return self->m_type;
-}
 
-//  writes the data member uint QTransform::m_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTransform6m_type(QTransform *self, uint value) {
-  self->m_type = value;
-}
 
-//  reads the data member uint QTransform::m_dirty
-extern "C" Q_DECL_EXPORT
-uint ritual_get_10QTransform7m_dirty(QTransform *self) {
-  return self->m_dirty;
-}
 
-//  writes the data member uint QTransform::m_dirty
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTransform7m_dirty(QTransform *self, uint value) {
-  self->m_dirty = value;
-}
 
 //  QList<QTransform>::QList()
 extern "C" Q_DECL_EXPORT

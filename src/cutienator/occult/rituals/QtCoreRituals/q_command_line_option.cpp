@@ -6,6 +6,7 @@
 #include <QtCore/qcommandlineoption.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QCommandLineOption::QCommandLineOption(const QString &name)
 extern "C" Q_DECL_EXPORT
@@ -166,6 +167,12 @@ void ritual_ZN18QCommandLineOption8setFlagsE6QFlagsINS_4FlagEE(
   self->setFlags(QFlags<QCommandLineOption::Flag>::fromInt(aflags));
 }
 
+//  the QMetaType of QCommandLineOption, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCommandLineOption() {
+  return new QMetaType(QMetaType::fromType<QCommandLineOption>());
+}
+
 //  QList<QCommandLineOption>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QCommandLineOption> *ritual_list_make_QCommandLineOption() {
@@ -200,24 +207,6 @@ QCommandLineOption *ritual_list_at_QCommandLineOption(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCommandLineOption(QList<QCommandLineOption> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(commandlineparser)
-#endif  // QT_CONFIG(commandlineparser)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(commandlineparser)
-#if QT_CONFIG(commandlineparser)
-
-//  the QMetaType of QCommandLineOption, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCommandLineOption() {
-  return new QMetaType(QMetaType::fromType<QCommandLineOption>());
 }
 
 //  the QMetaType of QList<QCommandLineOption>, as QMetaType::fromType gives

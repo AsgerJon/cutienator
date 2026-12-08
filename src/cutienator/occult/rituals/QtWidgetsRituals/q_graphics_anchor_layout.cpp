@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QGraphicsAnchorLayout may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -407,20 +408,6 @@ QSizeF *ritual_ZNK21QGraphicsAnchorLayout8sizeHintEN2Qt8SizeHintERK6QSizeF(
   return new QSizeF(self->sizeHint(which, *constraint));
 }
 
-//  QGraphicsAnchorLayoutPrivate *QGraphicsAnchorLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsAnchorLayoutPrivate *ritual_ZN21QGraphicsAnchorLayout6d_funcEv(
-    QGraphicsAnchorLayout *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsAnchorLayoutPrivate *QGraphicsAnchorLayout::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsAnchorLayoutPrivate *ritual_ZNK21QGraphicsAnchorLayout6d_funcEv(
-    const QGraphicsAnchorLayout *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsAnchorLayout, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -429,6 +416,12 @@ bool ritual_take_QGraphicsAnchorLayout(
     const char *key,
     void *call) {
   return static_cast<CuteQGraphicsAnchorLayout *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsAnchorLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsAnchorLayout() {
+  return new QMetaType(QMetaType::fromType<QGraphicsAnchorLayout>());
 }
 
 //  void QGraphicsAnchorLayout::removeAt(int index)
@@ -480,24 +473,6 @@ QSizeF *ritual_own_ZNK21QGraphicsAnchorLayout8sizeHintEN2Qt8SizeHintERK6QSizeF(
       static_cast<const OwnQGraphicsAnchorLayout *>(self)->OwnQGraphicsAnchorLayout::sizeHint(
           which,
           *constraint));
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  the QMetaType of QGraphicsAnchorLayout, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGraphicsAnchorLayout() {
-  return new QMetaType(QMetaType::fromType<QGraphicsAnchorLayout>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

@@ -7,6 +7,7 @@
 #include <QtGui/qvectornd.h>
 #include <QtGui/qquaternion.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QScatterDataItem::QScatterDataItem()
 extern "C" Q_DECL_EXPORT
@@ -111,10 +112,23 @@ float ritual_ZNK16QScatterDataItem1zEv(const QScatterDataItem *self) {
   return self->z();
 }
 
+//  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
+extern "C" Q_DECL_EXPORT
+QScatterDataItem *ritual_ZN16QScatterDataItemC1ERKS_(
+    const QScatterDataItem *other) {
+  return new QScatterDataItem(*other);
+}
+
 //  QScatterDataItem::~QScatterDataItem()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QScatterDataItemD1Ev(QScatterDataItem *self) {
   delete self;
+}
+
+//  the QMetaType of QScatterDataItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScatterDataItem() {
+  return new QMetaType(QMetaType::fromType<QScatterDataItem>());
 }
 
 //  QList<QScatterDataItem>::QList()
@@ -150,81 +164,6 @@ QScatterDataItem *ritual_list_at_QScatterDataItem(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScatterDataItem(QList<QScatterDataItem> *self) {
   delete self;
-}
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
-
-//  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
-extern "C" Q_DECL_EXPORT
-QScatterDataItem *ritual_ZN16QScatterDataItemC1ERKS_(
-    const QScatterDataItem *other) {
-  return new QScatterDataItem(*other);
-}
-
-//  reads the data member QVector3D QScatterDataItem::m_position
-extern "C" Q_DECL_EXPORT
-QVector3D *ritual_get_16QScatterDataItem10m_position(
-    QScatterDataItem *self) {
-  return &self->m_position;
-}
-
-//  writes the data member QVector3D QScatterDataItem::m_position
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem10m_position(
-    QScatterDataItem *self,
-    const QVector3D *value) {
-  self->m_position = *value;
-}
-
-//  reads the data member QQuaternion QScatterDataItem::m_rotation
-extern "C" Q_DECL_EXPORT
-QQuaternion *ritual_get_16QScatterDataItem10m_rotation(
-    QScatterDataItem *self) {
-  return &self->m_rotation;
-}
-
-//  writes the data member QQuaternion QScatterDataItem::m_rotation
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem10m_rotation(
-    QScatterDataItem *self,
-    const QQuaternion *value) {
-  self->m_rotation = *value;
-}
-
-//  reads the data member quintptr QScatterDataItem::reserved
-extern "C" Q_DECL_EXPORT
-quintptr ritual_get_16QScatterDataItem8reserved(QScatterDataItem *self) {
-  return self->reserved;
-}
-
-//  writes the data member quintptr QScatterDataItem::reserved
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QScatterDataItem8reserved(
-    QScatterDataItem *self,
-    quintptr value) {
-  self->reserved = value;
-}
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
-
-//  the QMetaType of QScatterDataItem, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScatterDataItem() {
-  return new QMetaType(QMetaType::fromType<QScatterDataItem>());
 }
 
 //  the QMetaType of QList<QScatterDataItem>, as QMetaType::fromType gives it

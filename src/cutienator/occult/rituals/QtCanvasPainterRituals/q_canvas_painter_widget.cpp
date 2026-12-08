@@ -1161,21 +1161,7 @@ void ritual_ZN20QCanvasPainterWidget28graphicsResourcesInvalidatedEv(
   self->graphicsResourcesInvalidated();
 }
 
-//  void QCanvasPainterWidget::initialize(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QCanvasPainterWidget10initializeEP17QRhiCommandBuffer(
-    QCanvasPainterWidget *self,
-    QRhiCommandBuffer *cb) {
-  self->initialize(cb);
-}
 
-//  void QCanvasPainterWidget::render(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QCanvasPainterWidget6renderEP17QRhiCommandBuffer(
-    QCanvasPainterWidget *self,
-    QRhiCommandBuffer *cb) {
-  self->render(cb);
-}
 
 //  void QCanvasPainterWidget::releaseResources()
 extern "C" Q_DECL_EXPORT
@@ -1208,30 +1194,8 @@ void ritual_ZN20QCanvasPainterWidget17endCanvasPaintingEv(
   self->endCanvasPainting();
 }
 
-//  QCanvasPainterWidgetPrivate *QCanvasPainterWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QCanvasPainterWidgetPrivate *ritual_ZN20QCanvasPainterWidget6d_funcEv(
-    QCanvasPainterWidget *self) {
-  return self->d_func();
-}
 
-//  const QCanvasPainterWidgetPrivate *QCanvasPainterWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCanvasPainterWidgetPrivate *ritual_ZNK20QCanvasPainterWidget6d_funcEv(
-    const QCanvasPainterWidget *self) {
-  return self->d_func();
-}
 
-//  void QCanvasPainterWidget::grabCanvasImpl(const QCanvasOffscreenCanvas
-//      &canvas, const QObject *context, QtPrivate::QSlotObjectBase *slotObj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QCanvasPainterWidget14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QCanvasPainterWidget *self,
-    const QCanvasOffscreenCanvas *canvas,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj) {
-  self->grabCanvasImpl(*canvas, context, slotObj);
-}
 
 //  a Python function taken by a CuteQCanvasPainterWidget, for the function
 //      named by the key

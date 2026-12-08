@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,8 +39,8 @@ class QAbstractClipBlendNode(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAbstractClipBlendNode that has a
-  ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 2 names in all: 'metaObject', 'tr'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,15 +53,11 @@ class QAbstractClipBlendNode(Qt3DCore.QNode):
   - Qt's 'Qt3DAnimation::QAbstractClipBlendNode::~QAbstractClipBlendNode()':
     the destructor: Python never removes a C++
     Qt3DAnimation::QAbstractClipBlendNode.
-  - Qt's 'const QAbstractClipBlendNodePrivate
-    *Qt3DAnimation::QAbstractClipBlendNode::d_func() const': takes in Python
-    what 'QAbstractClipBlendNodePrivate
-    *Qt3DAnimation::QAbstractClipBlendNode::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  5 of the 11 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -223,45 +218,6 @@ class QAbstractClipBlendNode(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QAbstractClipBlendNodePrivate'])
-  @overload(
-      WAIT['Qt3DAnimation.QAbstractClipBlendNodePrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DAnimation.QAbstractClipBlendNodePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QAbstractClipBlendNodePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QAbstractClipBlendNode::QAbstractClipBlendNode(
-    QAbstractClipBlendNodePrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractclipblendnode.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QAbstractClipBlendNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QAbstractClipBlendNode::QAbstractClipBlendNode(
-    #      QAbstractClipBlendNodePrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractClipBlendNode, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation22QAbstractClipBlendNodeC1ERNS_29QAbstract'
-        'ClipBlendNodePrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,25 +237,3 @@ class QAbstractClipBlendNode(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAbstractClipBlendNodePrivate]:
-    """
-    Calls Qt's 'QAbstractClipBlendNodePrivate
-    *Qt3DAnimation::QAbstractClipBlendNode::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractclipblendnode.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAbstractClipBlendNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractClipBlendNodePrivate
-    #      *Qt3DAnimation::QAbstractClipBlendNode::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation22QAbstractClipBlendNode6d_funcEv',
-    )
-    return Qt3DAnimation.QAbstractClipBlendNodePrivate._cuteAt(address)

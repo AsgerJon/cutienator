@@ -21,14 +21,12 @@ from . import QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractProxyModelPrivate, QByteArray, QItemSelection
-  from . import QMetaObject, QMimeData, QModelIndex, QSize, QVariant
-  from . import QBindable
+  from . import QByteArray, QItemSelection, QMetaObject, QMimeData
+  from . import QBindable, QModelIndex, QSize, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractProxyModelPrivate = WAIT['QAbstractProxyModelPrivate']
   QItemSelection = WAIT['QItemSelection']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
@@ -1082,42 +1080,7 @@ class QAbstractProxyModel(QAbstractItemModel):
     #  QAbstractProxyModel::QAbstractProxyModel(QObject *parent)
     self._noteCreation(QAbstractProxyModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAbstractProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractProxyModelPrivate, QObject)
-  @overload(QAbstractProxyModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractProxyModelPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate &a0,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractproxymodel.html#QAbstractProxyModel
-
-    Parameters
-    ----------
-
-    dd : QAbstractProxyModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate
-    #      &a0, QObject *parent)
-    self._noteCreation(QAbstractProxyModel, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN19QAbstractProxyModelC1ER26QAbstractProxyModelPrivateP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1304,24 +1267,6 @@ class QAbstractProxyModel(QAbstractItemModel):
         'ritual_ZN19QAbstractProxyModel18sourceModelChangedENS_14QPrivateSi'
         'gnalE',
     )
-
-  def d_func(self) -> Optional[QAbstractProxyModelPrivate]:
-    """
-    Calls Qt's 'QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractproxymodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractProxyModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
-    address = self.uglySide.call('ritual_ZN19QAbstractProxyModel6d_funcEv')
-    from . import QAbstractProxyModelPrivate
-    return QAbstractProxyModelPrivate._cuteAt(address)
 
   def bindableSourceModel(self) -> QBindable:
     """

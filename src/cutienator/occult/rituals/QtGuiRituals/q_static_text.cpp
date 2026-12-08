@@ -6,6 +6,7 @@
 #include <QtCore/qsize.h>
 #include <QtGui/qtransform.h>
 #include <QtGui/qfont.h>
+#include <QtCore/qmetatype.h>
 
 //  QStaticText::QStaticText()
 extern "C" Q_DECL_EXPORT
@@ -155,18 +156,6 @@ bool ritual_ZNK11QStaticTextneERKS_(
     const QStaticText *a0) {
   return self->operator!=(*a0);
 }
-
-//  void QStaticText::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QStaticText6detachEv(QStaticText *self) {
-  self->detach();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QStaticText, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

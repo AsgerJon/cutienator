@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash
+from ..QtCore import QHash, Qt
 from . import QFrame, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -24,7 +24,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QContextMenuEvent, QFocusEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QMovie, QPaintEvent, QPicture, QPixmap
-  from . import QLabelPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -1244,24 +1243,6 @@ class QLabel(QFrame):
       ritual = 'ritual_own_ZN6QLabel18focusNextPrevChildEb'
     return self.uglySide.call(ritual, next)
 
-  def d_func(self) -> Optional[QLabelPrivate]:
-    """
-    Calls Qt's 'QLabelPrivate *QLabel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlabel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLabelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLabelPrivate *QLabel::d_func()
-    address = self.uglySide.call('ritual_ZN6QLabel6d_funcEv')
-    from . import QLabelPrivate
-    return QLabelPrivate._cuteAt(address)
-
   def resourceProvider(self) -> Optional[Callable]:
     """
     Calls Qt's 'QTextDocument::ResourceProvider QLabel::resourceProvider()
@@ -1391,19 +1372,3 @@ class QLabel(QFrame):
       #  exception kept, and Qt lets go of it by 'drop'.
       waiting.pop(key, None)
       raise
-
-
-#  Qt's 'QHash<QLabel *, QString>', which 'QHash[QLabel, str]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QLabel, str, 'text',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QLabel_ptr_QString',
-    put='ritual_map_put_QHash_QLabel_ptr_QString',
-    size='ritual_map_size_QHash_QLabel_ptr_QString',
-    key='ritual_map_key_QHash_QLabel_ptr_QString',
-    value='ritual_map_value_QHash_QLabel_ptr_QString',
-    has='ritual_map_has_QHash_QLabel_ptr_QString',
-    get='ritual_map_get_QHash_QLabel_ptr_QString',
-    drop='ritual_map_drop_QHash_QLabel_ptr_QString',
-)

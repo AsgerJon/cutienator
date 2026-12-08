@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaReadResult::QOpcUaReadResult()
 extern "C" Q_DECL_EXPORT
@@ -141,6 +142,12 @@ void ritual_ZN16QOpcUaReadResult8setValueERK8QVariant(
   self->setValue(*value);
 }
 
+//  the QMetaType of QOpcUaReadResult, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaReadResult() {
+  return new QMetaType(QMetaType::fromType<QOpcUaReadResult>());
+}
+
 //  QList<QOpcUaReadResult>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaReadResult> *ritual_list_make_QOpcUaReadResult() {
@@ -174,18 +181,6 @@ QOpcUaReadResult *ritual_list_at_QOpcUaReadResult(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaReadResult(QList<QOpcUaReadResult> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaReadResult, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaReadResult() {
-  return new QMetaType(QMetaType::fromType<QOpcUaReadResult>());
 }
 
 //  the QMetaType of QList<QOpcUaReadResult>, as QMetaType::fromType gives it

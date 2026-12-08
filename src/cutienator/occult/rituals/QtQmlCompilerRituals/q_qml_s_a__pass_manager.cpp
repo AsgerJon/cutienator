@@ -11,19 +11,7 @@
 #include <QtCore/QAnyStringView>
 #include <unordered_map>
 
-//  PassManagerPrivate *QQmlSA::PassManager::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::PassManagerPrivate *ritual_ZN6QQmlSA11PassManager6d_funcEv(
-    QQmlSA::PassManager *self) {
-  return self->d_func();
-}
 
-//  const PassManagerPrivate *QQmlSA::PassManager::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::PassManagerPrivate *ritual_ZNK6QQmlSA11PassManager6d_funcEv(
-    const QQmlSA::PassManager *self) {
-  return self->d_func();
-}
 
 //  bool
 //      QQmlSA::PassManager::registerPropertyPass(std::shared_ptr<PropertyPas
@@ -79,17 +67,7 @@ std::unordered_map<quint32, QQmlSA::Binding> *ritual_ZNK6QQmlSA11PassManager18bi
       self->bindingsByLocation());
 }
 
-//  QQmlSA::PassManager::PassManager()
-extern "C" Q_DECL_EXPORT
-QQmlSA::PassManager *ritual_ZN6QQmlSA11PassManagerC1Ev() {
-  return new QQmlSA::PassManager();
-}
 
-//  QQmlSA::PassManager::~PassManager()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QQmlSA11PassManagerD1Ev(QQmlSA::PassManager *self) {
-  delete self;
-}
 
 //  a std::unordered_map<quint32, QQmlSA::Binding> a ritual of
 //      QQmlSA::PassManager gave

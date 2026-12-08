@@ -83,8 +83,6 @@
     "ritual_ZNK13QItemDelegate13textRectangleEP8QPainterRK5QRectRK5QFontRK7QString": [
       "address", "address", "address", "address", "address", "text"
     ],
-    "ritual_ZN13QItemDelegate6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QItemDelegate6d_funcEv": ["address", "address"],
     "ritual_take_QItemDelegate": ["bool", "address", "chars", "address"],
     "ritual_method_list_QItemDelegate": ["address"],
     "ritual_own_ZNK13QItemDelegate5paintEP8QPainterRK20QStyleOptionViewItemRK11QModelIndex": [

@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleTextInterface that Python can take functions over in. Every QAccessibleTextInterface
 //  Python makes is one. Each function below asks the Python
@@ -421,6 +422,12 @@ public:
 #endif  // QT_CONFIG(accessibility)
 };
 
+//  QAccessibleTextInterface::QAccessibleTextInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleTextInterface *ritual_ZN24QAccessibleTextInterfaceC1Ev() {
+  return new CuteQAccessibleTextInterface();
+}
+
 //  QAccessibleTextInterface::~QAccessibleTextInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN24QAccessibleTextInterfaceD1Ev(
@@ -608,20 +615,11 @@ bool ritual_take_QAccessibleTextInterface(
   return static_cast<CuteQAccessibleTextInterface *>(self)->take(key, call);
 }
 
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-
-//  QAccessibleTextInterface::QAccessibleTextInterface()
+//  the QMetaType of QAccessibleTextInterface, as QMetaType::fromType gives
+//      it
 extern "C" Q_DECL_EXPORT
-QAccessibleTextInterface *ritual_ZN24QAccessibleTextInterfaceC1Ev() {
-  return new CuteQAccessibleTextInterface();
+QMetaType *ritual_meta_type_QAccessibleTextInterface() {
+  return new QMetaType(QMetaType::fromType<QAccessibleTextInterface>());
 }
 
 //  QString QAccessibleTextInterface::textBeforeOffset(int offset,
@@ -676,13 +674,6 @@ QString *ritual_own_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible1
           boundaryType,
           startOffset,
           endOffset));
-}
-
-//  the QMetaType of QAccessibleTextInterface, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAccessibleTextInterface() {
-  return new QMetaType(QMetaType::fromType<QAccessibleTextInterface>());
 }
 
 #endif  // QT_CONFIG(accessibility)

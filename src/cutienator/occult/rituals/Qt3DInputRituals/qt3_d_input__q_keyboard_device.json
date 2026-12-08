@@ -40,15 +40,7 @@
     "ritual_ZNK9Qt3DInput15QKeyboardDevice16buttonIdentifierERK7QString": [
       "int", "address", "text"
     ],
-    "ritual_ZN9Qt3DInput15QKeyboardDeviceC1ERNS_22QKeyboardDevicePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_ZN9Qt3DInput15QKeyboardDevice18activeInputChangedEPNS_16QKeyboardHandlerE": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN9Qt3DInput15QKeyboardDevice6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput15QKeyboardDevice6d_funcEv": ["address", "address"],
-    "ritual_ZN9Qt3DInput15QKeyboardDevice14setActiveInputEPNS_16QKeyboardHandlerE": [
       "nothing", "address", "address"
     ],
     "ritual_take_Qt3DInput_QKeyboardDevice": [

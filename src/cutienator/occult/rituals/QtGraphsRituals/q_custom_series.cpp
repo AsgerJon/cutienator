@@ -360,12 +360,6 @@ QAbstractSeries::SeriesType ritual_ZNK13QCustomSeries4typeEv(
   return self->type();
 }
 
-//  QList<QCustomSeriesData *> QCustomSeries::dataItems() const
-extern "C" Q_DECL_EXPORT
-QList<QCustomSeriesData *> *ritual_ZNK13QCustomSeries9dataItemsEv(
-    const QCustomSeries *self) {
-  return new QList<QCustomSeriesData *>(self->dataItems());
-}
 
 //  QQmlComponent *QCustomSeries::delegate() const
 extern "C" Q_DECL_EXPORT
@@ -487,19 +481,7 @@ bool ritual_ZN13QCustomSeries5eventEP6QEvent(
   return self->event(event);
 }
 
-//  QCustomSeriesPrivate *QCustomSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QCustomSeriesPrivate *ritual_ZN13QCustomSeries6d_funcEv(
-    QCustomSeries *self) {
-  return self->d_func();
-}
 
-//  const QCustomSeriesPrivate *QCustomSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCustomSeriesPrivate *ritual_ZNK13QCustomSeries6d_funcEv(
-    const QCustomSeries *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQCustomSeries, for the function named by
 //      the key

@@ -12,30 +12,22 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN11QHttpServer2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN11QHttpServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QHttpServer6d_funcEv": ["address", "address"],
     "ritual_ZN11QHttpServerC1EP7QObject": ["address", "address"],
     "ritual_ZN11QHttpServerD1Ev": ["nothing", "address"],
     "ritual_ZN11QHttpServer6routerEv": ["address", "address"],
     "ritual_ZNK11QHttpServer6routerEv": ["address", "address"],
     "ritual_ZN11QHttpServer19clearMissingHandlerEv": ["nothing", "address"],
-    "ritual_ZN11QHttpServer21setMissingHandlerImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN11QHttpServer26addAfterRequestHandlerImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address", "address"
-    ],
     "ritual_ZN11QHttpServer13handleRequestERK18QHttpServerRequestR20QHttpServerResponder": [
       "bool", "address", "address", "address"
     ],
     "ritual_ZN11QHttpServer14missingHandlerERK18QHttpServerRequestR20QHttpServerResponder": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN11QHttpServer12sendResponseEO19QHttpServerResponseRK18QHttpServerRequestO20QHttpServerResponder": [
-      "nothing", "address", "address", "address", "address"
+    "ritual_cute_http_server_set_missing_handler": [
+      "nothing", "address", "address", "address", "address", "address"
     ],
-    "ritual_ZN11QHttpServer12sendResponseEO7QFutureI19QHttpServerResponseERK18QHttpServerRequestO20QHttpServerResponder": [
-      "nothing", "address", "address", "address", "address"
+    "ritual_cute_http_server_add_after_request_handler": [
+      "nothing", "address", "address", "address", "address", "address"
     ]
   }
 }

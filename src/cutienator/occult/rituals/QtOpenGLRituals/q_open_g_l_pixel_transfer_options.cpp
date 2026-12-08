@@ -4,6 +4,7 @@
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopenglpixeltransferoptions.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLPixelTransferOptions::QOpenGLPixelTransferOptions()
 extern "C" Q_DECL_EXPORT
@@ -174,16 +175,6 @@ bool ritual_ZNK27QOpenGLPixelTransferOptions18isSwapBytesEnabledEv(
     const QOpenGLPixelTransferOptions *self) {
   return self->isSwapBytesEnabled();
 }
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
 
 //  the QMetaType of QOpenGLPixelTransferOptions, as QMetaType::fromType
 //      gives it

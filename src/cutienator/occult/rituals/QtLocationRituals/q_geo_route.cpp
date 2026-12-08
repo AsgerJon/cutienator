@@ -11,6 +11,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QGeoRoute::QGeoRoute()
 extern "C" Q_DECL_EXPORT
@@ -248,27 +249,16 @@ QGeoRoute *ritual_ZNK9QGeoRoute12overallRouteEv(const QGeoRoute *self) {
   return new QGeoRoute(self->overallRoute());
 }
 
-//  QExplicitlySharedDataPointer<QGeoRoutePrivate> &QGeoRoute::d()
+//  the QMetaType of QGeoRoute, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QExplicitlySharedDataPointer<QGeoRoutePrivate> *ritual_ZN9QGeoRoute1dEv(
-    QGeoRoute *self) {
-  return &(self->d());
+QMetaType *ritual_meta_type_QGeoRoute() {
+  return new QMetaType(QMetaType::fromType<QGeoRoute>());
 }
 
-//  const QExplicitlySharedDataPointer<QGeoRoutePrivate>
-//      &QGeoRoute::const_d() const
+//  the meta-object moc wrote for QGeoRoute, which Qt marks Q_GADGET
 extern "C" Q_DECL_EXPORT
-const QExplicitlySharedDataPointer<QGeoRoutePrivate> *ritual_ZNK9QGeoRoute7const_dEv(
-    const QGeoRoute *self) {
-  return &(self->const_d());
-}
-
-//  bool QGeoRoute::isEqual(const QGeoRoute &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK9QGeoRoute7isEqualERKS_(
-    const QGeoRoute *self,
-    const QGeoRoute *other) {
-  return self->isEqual(*other);
+const QMetaObject *ritual_method_list_QGeoRoute() {
+  return &QGeoRoute::staticMetaObject;
 }
 
 //  QList<QGeoRoute>::QList()
@@ -303,24 +293,6 @@ QGeoRoute *ritual_list_at_QGeoRoute(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoRoute(QList<QGeoRoute> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QGeoRoute, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGeoRoute() {
-  return new QMetaType(QMetaType::fromType<QGeoRoute>());
-}
-
-//  the meta-object moc wrote for QGeoRoute, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QGeoRoute() {
-  return &QGeoRoute::staticMetaObject;
 }
 
 //  the QMetaType of QList<QGeoRoute>, as QMetaType::fromType gives it

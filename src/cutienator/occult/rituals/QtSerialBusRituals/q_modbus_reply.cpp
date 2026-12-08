@@ -258,18 +258,7 @@ QString *ritual_ZN12QModbusReply2trEPKcS1_i(
   return new QString(QModbusReply::tr(s, c, n));
 }
 
-//  QModbusReplyPrivate *QModbusReply::d_func()
-extern "C" Q_DECL_EXPORT
-QModbusReplyPrivate *ritual_ZN12QModbusReply6d_funcEv(QModbusReply *self) {
-  return self->d_func();
-}
 
-//  const QModbusReplyPrivate *QModbusReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const QModbusReplyPrivate *ritual_ZNK12QModbusReply6d_funcEv(
-    const QModbusReply *self) {
-  return self->d_func();
-}
 
 //  QModbusReply::QModbusReply(ReplyType type, int serverAddress, QObject
 //      *parent)

@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize
   from ..QtGui import QAction, QActionEvent, QPaintEvent
-  from . import QStyleOptionToolBar, QToolBarPrivate
+  from . import QStyleOptionToolBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +51,7 @@ class QToolBar(QWidget):
   -----------
 
   Every function of Qt's QToolBar that has a ritual and that Python can call
-  so far, 39 names in all: 'metaObject', 'tr', 'setMovable', 'isMovable',
+  so far, 38 names in all: 'metaObject', 'tr', 'setMovable', 'isMovable',
   'setAllowedAreas', 'allowedAreas', 'isAreaAllowed', 'setOrientation',
   'orientation', 'clear', 'addSeparator', 'insertSeparator', 'addWidget',
   'insertWidget', 'actionGeometry', 'actionAt', 'toggleViewAction',
@@ -60,8 +60,8 @@ class QToolBar(QWidget):
   'actionTriggered', 'movableChanged', 'allowedAreasChanged',
   'orientationChanged', 'iconSizeChanged', 'toolButtonStyleChanged',
   'topLevelChanged', 'visibilityChanged', 'actionEvent', 'changeEvent',
-  'paintEvent', 'event', 'initStyleOption', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'paintEvent', 'event', 'initStyleOption'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,13 +72,11 @@ class QToolBar(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QToolBar::~QToolBar()': the destructor: Python never removes a C++
     QToolBar.
-  - Qt's 'const QToolBarPrivate *QToolBar::d_func() const': takes in Python
-    what 'QToolBarPrivate *QToolBar::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 50 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 50 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1034,34 +1032,3 @@ class QToolBar(QWidget):
       ritual = (
           'ritual_own_ZNK8QToolBar15initStyleOptionEP19QStyleOptionToolBar')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QToolBarPrivate]:
-    """
-    Calls Qt's 'QToolBarPrivate *QToolBar::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtoolbar.html#d_func
-
-    Returns
-    -------
-
-    Optional[QToolBarPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QToolBarPrivate *QToolBar::d_func()
-    address = self.uglySide.call('ritual_ZN8QToolBar6d_funcEv')
-    from . import QToolBarPrivate
-    return QToolBarPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QToolBar *>': the list of QToolBar, which 'QList[QToolBar]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QToolBar.
-QList.createSpecialization(
-    QToolBar, 'address',
-    make='ritual_list_make_QToolBar_ptr',
-    add='ritual_list_add_QToolBar_ptr',
-    size='ritual_list_size_QToolBar_ptr',
-    at='ritual_list_at_QToolBar_ptr',
-    drop='ritual_list_drop_QToolBar_ptr',
-)

@@ -10,8 +10,8 @@
     ],
     "ritual_ZN10QQuickItem14ItemChangeDataC1Ed": ["address", "double"],
     "ritual_ZN10QQuickItem14ItemChangeDataC1Eb": ["address", "bool"],
-    "ritual_ZN10QQuickItem14ItemChangeDataD1Ev": ["nothing", "address"],
     "ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_": ["address", "address"],
+    "ritual_ZN10QQuickItem14ItemChangeDataD1Ev": ["nothing", "address"],
     "ritual_get_10QQuickItem14ItemChangeData4item": ["address", "address"],
     "ritual_set_10QQuickItem14ItemChangeData4item": [
       "nothing", "address", "address"

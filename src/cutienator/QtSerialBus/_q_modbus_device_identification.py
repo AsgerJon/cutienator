@@ -12,13 +12,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray
@@ -46,9 +44,7 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 9 names in all: 'isValid', 'objectIds',
   'remove', 'contains', 'insert', 'value', 'conformityLevel',
   'setConformityLevel', 'fromByteArray'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QModbusDeviceIdentification
-  that Python can read are attributes, 2 in all: 'm_objects',
-  'm_conformityLevel'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,47 +168,12 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModbusDeviceIdentification, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_objects = Field()
-  m_conformityLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_objects.GET
-  def _getM_objects(self) -> QMap[int, QByteArray]:
-    """
-    Reads Qt's data member 'QMap<int, QByteArray>
-    QModbusDeviceIdentification::m_objects' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QModbusDeviceIdentification. It keeps this object alive while it is held.
-    """
-    #  reads the data member QMap<int, QByteArray>
-    #      QModbusDeviceIdentification::m_objects
-    address = self.uglySide.call(
-        'ritual_get_27QModbusDeviceIdentification9m_objects',
-    )
-    from ..QtCore import QByteArray
-    return QMap[int, QByteArray]._cuteInside(address, self)
-
-  @m_conformityLevel.GET
-  def _getM_conformityLevel(self) -> ConformityLevel:
-    """
-    Reads Qt's data member 'QModbusDeviceIdentification::ConformityLevel
-    QModbusDeviceIdentification::m_conformityLevel'.
-    """
-    #  reads the data member ConformityLevel
-    #      QModbusDeviceIdentification::m_conformityLevel
-    return QModbusDeviceIdentification.ConformityLevel(self.uglySide.call(
-        'ritual_get_27QModbusDeviceIdentification17m_conformityLevel',
-    ))
 
   def isValid(self) -> bool:
     """
@@ -317,42 +278,6 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_objects.SET
-  def _setM_objects(self, value: QMap[int, QByteArray]) -> None:
-    """
-    Writes Qt's data member 'QMap<int, QByteArray>
-    QModbusDeviceIdentification::m_objects'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if isinstance(value, (list, tuple)):
-      value = QMap[int, QByteArray](value)
-    if not isinstance(value, QMap[int, QByteArray]):
-      raise TypeException('m_objects', value, QMap[int, QByteArray])
-    #  writes the data member QMap<int, QByteArray>
-    #      QModbusDeviceIdentification::m_objects
-    self.uglySide.call(
-        'ritual_set_27QModbusDeviceIdentification9m_objects',
-        self._valueOf(value),
-    )
-
-  @m_conformityLevel.SET
-  def _setM_conformityLevel(self, value: ConformityLevel) -> None:
-    """
-    Writes Qt's data member 'QModbusDeviceIdentification::ConformityLevel
-    QModbusDeviceIdentification::m_conformityLevel'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QModbusDeviceIdentification.ConformityLevel):
-      raise TypeException(
-          'm_conformityLevel', value, QModbusDeviceIdentification.ConformityLevel)
-    #  writes the data member ConformityLevel
-    #      QModbusDeviceIdentification::m_conformityLevel
-    self.uglySide.call(
-        'ritual_set_27QModbusDeviceIdentification17m_conformityLevel',
-        value.value,
-    )
 
   @overload(ConformityLevel)
   def setConformityLevel(self, level: ConformityLevel) -> None:

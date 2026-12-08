@@ -4,6 +4,7 @@
 #if !defined(QT_NO_QUATERNION)
 #include <QtGui/qquaternion.h>
 #include <QtGui/qvectornd.h>
+#include <QtCore/qmetatype.h>
 
 #if !defined(QT_NO_VECTOR3D)
 //  Axis QQuaternion::Axis::fromVector3D(QVector3D v)
@@ -23,20 +24,6 @@ QVector3D *ritual_ZNK11QQuaternion4Axis10toVector3DEv(
 }
 #endif  // !defined(QT_NO_VECTOR3D)
 
-//  QQuaternion::Axis::~Axis()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QQuaternion4AxisD1Ev(QQuaternion::Axis *self) {
-  delete self;
-}
-
-#endif  // !defined(QT_NO_QUATERNION)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_QUATERNION)
-
 //  QQuaternion::Axis::Axis()
 extern "C" Q_DECL_EXPORT
 QQuaternion::Axis *ritual_ZN11QQuaternion4AxisC1Ev() {
@@ -48,6 +35,12 @@ extern "C" Q_DECL_EXPORT
 QQuaternion::Axis *ritual_ZN11QQuaternion4AxisC1ERKS0_(
     const QQuaternion::Axis *other) {
   return new QQuaternion::Axis(*other);
+}
+
+//  QQuaternion::Axis::~Axis()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQuaternion4AxisD1Ev(QQuaternion::Axis *self) {
+  delete self;
 }
 
 //  reads the data member float QQuaternion::Axis::x
@@ -85,16 +78,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QQuaternion4Axis1z(QQuaternion::Axis *self, float value) {
   self->z = value;
 }
-
-#endif  // !defined(QT_NO_QUATERNION)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_QUATERNION)
 
 //  the QMetaType of QQuaternion::Axis, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

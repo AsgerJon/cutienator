@@ -8,11 +8,11 @@
     "ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1EN18QCryptographicHash9AlgorithmERK10QByteArray": [
       "address", "int", "address"
     ],
-    "ritual_ZN19QDtlsClientVerifier19GeneratorParametersD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN19QDtlsClientVerifier19GeneratorParametersD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_19QDtlsClientVerifier19GeneratorParameters4hash": [
       "int", "address"

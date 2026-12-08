@@ -4,6 +4,7 @@
 #include <QtGui/qaction.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerTaskMenuExtension that Python can take functions over in. Every QDesignerTaskMenuExtension
 //  Python makes is one. Each function below asks the Python
@@ -50,6 +51,12 @@ public:
   }
 };
 
+//  QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()
+extern "C" Q_DECL_EXPORT
+QDesignerTaskMenuExtension *ritual_ZN26QDesignerTaskMenuExtensionC1Ev() {
+  return new CuteQDesignerTaskMenuExtension();
+}
+
 //  QDesignerTaskMenuExtension::~QDesignerTaskMenuExtension()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN26QDesignerTaskMenuExtensionD1Ev(
@@ -81,32 +88,16 @@ bool ritual_take_QDesignerTaskMenuExtension(
   return static_cast<CuteQDesignerTaskMenuExtension *>(self)->take(key, call);
 }
 
-//  QAction *QDesignerTaskMenuExtension::preferredEditAction() const
-extern "C" Q_DECL_EXPORT
-QAction *ritual_own_ZNK26QDesignerTaskMenuExtension19preferredEditActionEv(
-    const QDesignerTaskMenuExtension *self) {
-  return self->QDesignerTaskMenuExtension::preferredEditAction();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()
-extern "C" Q_DECL_EXPORT
-QDesignerTaskMenuExtension *ritual_ZN26QDesignerTaskMenuExtensionC1Ev() {
-  return new CuteQDesignerTaskMenuExtension();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QDesignerTaskMenuExtension, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDesignerTaskMenuExtension() {
   return new QMetaType(QMetaType::fromType<QDesignerTaskMenuExtension>());
+}
+
+//  QAction *QDesignerTaskMenuExtension::preferredEditAction() const
+extern "C" Q_DECL_EXPORT
+QAction *ritual_own_ZNK26QDesignerTaskMenuExtension19preferredEditActionEv(
+    const QDesignerTaskMenuExtension *self) {
+  return self->QDesignerTaskMenuExtension::preferredEditAction();
 }

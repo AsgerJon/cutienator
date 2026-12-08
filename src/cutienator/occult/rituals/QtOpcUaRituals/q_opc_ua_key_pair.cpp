@@ -255,19 +255,7 @@ QString *ritual_ZN13QOpcUaKeyPair2trEPKcS1_i(
   return new QString(QOpcUaKeyPair::tr(s, c, n));
 }
 
-//  QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func()
-extern "C" Q_DECL_EXPORT
-QOpcUaKeyPairPrivate *ritual_ZN13QOpcUaKeyPair6d_funcEv(
-    QOpcUaKeyPair *self) {
-  return self->d_func();
-}
 
-//  const QOpcUaKeyPairPrivate *QOpcUaKeyPair::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpcUaKeyPairPrivate *ritual_ZNK13QOpcUaKeyPair6d_funcEv(
-    const QOpcUaKeyPair *self) {
-  return self->d_func();
-}
 
 //  QOpcUaKeyPair::QOpcUaKeyPair(QObject *parent)
 extern "C" Q_DECL_EXPORT

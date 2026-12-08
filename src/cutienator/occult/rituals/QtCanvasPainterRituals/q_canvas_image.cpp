@@ -169,11 +169,6 @@ bool ritual_ZneRK12QCanvasImageS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  void QCanvasImage::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QCanvasImage6detachEv(QCanvasImage *self) {
-  self->detach();
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug a0, const QCanvasImage &a1)

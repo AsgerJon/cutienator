@@ -115,10 +115,10 @@ public:
       const QPointF &position,
       Qt::TouchPointState state) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandTouchCall0 call = reinterpret_cast<CuteQWaylandTouchCall0>(taken[0]);
-      uint given = call(this, surface, id, &position, static_cast<int>(state), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall0 cuteCall = reinterpret_cast<CuteQWaylandTouchCall0>(taken[0]);
+      uint cuteGiven = cuteCall(this, surface, id, &position, static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaylandTouch::sendTouchPointEvent(surface, id, position, state);
   }
@@ -126,10 +126,10 @@ public:
   //  void QWaylandTouch::sendFrameEvent(QWaylandClient *client)
   void sendFrameEvent(QWaylandClient *client) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandTouchCall1 call = reinterpret_cast<CuteQWaylandTouchCall1>(taken[1]);
-      call(this, client, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall1 cuteCall = reinterpret_cast<CuteQWaylandTouchCall1>(taken[1]);
+      cuteCall(this, client, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandTouch::sendFrameEvent(client);
   }
@@ -137,10 +137,10 @@ public:
   //  void QWaylandTouch::sendCancelEvent(QWaylandClient *client)
   void sendCancelEvent(QWaylandClient *client) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandTouchCall2 call = reinterpret_cast<CuteQWaylandTouchCall2>(taken[2]);
-      call(this, client, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall2 cuteCall = reinterpret_cast<CuteQWaylandTouchCall2>(taken[2]);
+      cuteCall(this, client, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandTouch::sendCancelEvent(client);
   }
@@ -151,10 +151,10 @@ public:
       QWaylandSurface *surface,
       QTouchEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandTouchCall3 call = reinterpret_cast<CuteQWaylandTouchCall3>(taken[3]);
-      call(this, surface, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall3 cuteCall = reinterpret_cast<CuteQWaylandTouchCall3>(taken[3]);
+      cuteCall(this, surface, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandTouch::sendFullTouchEvent(surface, event);
   }
@@ -166,10 +166,10 @@ public:
       uint32_t id,
       uint32_t version) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandTouchCall4 call = reinterpret_cast<CuteQWaylandTouchCall4>(taken[4]);
-      call(this, client, id, version, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall4 cuteCall = reinterpret_cast<CuteQWaylandTouchCall4>(taken[4]);
+      cuteCall(this, client, id, version, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandTouch::addClient(client, id, version);
   }
@@ -178,10 +178,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandTouchCall5 call = reinterpret_cast<CuteQWaylandTouchCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall5 cuteCall = reinterpret_cast<CuteQWaylandTouchCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -191,10 +191,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandTouchCall6 call = reinterpret_cast<CuteQWaylandTouchCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall6 cuteCall = reinterpret_cast<CuteQWaylandTouchCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -204,10 +204,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandTouchCall7 call = reinterpret_cast<CuteQWaylandTouchCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall7 cuteCall = reinterpret_cast<CuteQWaylandTouchCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -217,10 +217,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandTouchCall8 call = reinterpret_cast<CuteQWaylandTouchCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall8 cuteCall = reinterpret_cast<CuteQWaylandTouchCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -230,10 +230,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWaylandTouchCall9 call = reinterpret_cast<CuteQWaylandTouchCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall9 cuteCall = reinterpret_cast<CuteQWaylandTouchCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -243,10 +243,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWaylandTouchCall10 call = reinterpret_cast<CuteQWaylandTouchCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall10 cuteCall = reinterpret_cast<CuteQWaylandTouchCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -256,10 +256,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQWaylandTouchCall11 call = reinterpret_cast<CuteQWaylandTouchCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandTouchCall11 cuteCall = reinterpret_cast<CuteQWaylandTouchCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -346,20 +346,6 @@ QString *ritual_ZN13QWaylandTouch2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandTouch::tr(s, c, n));
-}
-
-//  QWaylandTouchPrivate *QWaylandTouch::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandTouchPrivate *ritual_ZN13QWaylandTouch6d_funcEv(
-    QWaylandTouch *self) {
-  return self->d_func();
-}
-
-//  const QWaylandTouchPrivate *QWaylandTouch::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandTouchPrivate *ritual_ZNK13QWaylandTouch6d_funcEv(
-    const QWaylandTouch *self) {
-  return self->d_func();
 }
 
 //  QWaylandTouch::QWaylandTouch(QWaylandSeat *seat, QObject *parent)

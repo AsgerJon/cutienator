@@ -3,6 +3,7 @@
 #include <QtSerialBus/qmodbuspdu.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QModbusResponse that Python can take functions over in. Every QModbusResponse
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QModbusPdu::setFunctionCode(FunctionCode code)
   void setFunctionCode(QModbusPdu::FunctionCode code) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQModbusResponseCall0 call = reinterpret_cast<CuteQModbusResponseCall0>(taken[0]);
-      call(this, static_cast<int>(code), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusResponseCall0 cuteCall = reinterpret_cast<CuteQModbusResponseCall0>(taken[0]);
+      cuteCall(this, static_cast<int>(code), &cuteHandled);
+      if (cuteHandled) return;
     }
     QModbusPdu::setFunctionCode(code);
   }
@@ -87,6 +88,13 @@ void ritual_ZN15QModbusResponse26registerDataSizeCalculatorEN10QModbusPdu12Funct
       reinterpret_cast<QModbusResponse::CalcFuncPtr>(func));
 }
 
+//  QModbusResponse::QModbusResponse(const QModbusResponse &other)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN15QModbusResponseC1ERKS_(
+    const QModbusResponse *other) {
+  return new CuteQModbusResponse(*other);
+}
+
 //  a Python function taken by a CuteQModbusResponse, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -96,23 +104,6 @@ bool ritual_take_QModbusResponse(
     void *call) {
   return static_cast<CuteQModbusResponse *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QModbusResponse::QModbusResponse(const QModbusResponse &other)
-extern "C" Q_DECL_EXPORT
-QModbusResponse *ritual_ZN15QModbusResponseC1ERKS_(
-    const QModbusResponse *other) {
-  return new CuteQModbusResponse(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QModbusResponse, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

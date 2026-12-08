@@ -95,10 +95,10 @@ public:
   //  Type QPlaceSearchSuggestionReply::type() const
   QPlaceReply::Type type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall0 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QPlaceReply::Type>(given);
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall0 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceReply::Type>(cuteGiven);
     }
     return QPlaceSearchSuggestionReply::type();
   }
@@ -106,10 +106,10 @@ public:
   //  void QPlaceReply::abort()
   void abort() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall1 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall1 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlaceReply::abort();
   }
@@ -118,10 +118,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall2 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall2 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -131,10 +131,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall3 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall3 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -144,10 +144,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall4 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall4 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -157,10 +157,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall5 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall5 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -170,10 +170,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall6 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall6 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -183,10 +183,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall7 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall7 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -196,10 +196,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlaceSearchSuggestionReplyCall8 call = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceSearchSuggestionReplyCall8 cuteCall = reinterpret_cast<CuteQPlaceSearchSuggestionReplyCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -325,21 +325,6 @@ void ritual_ZN27QPlaceSearchSuggestionReply14setSuggestionsERK5QListI7QStringE(
     QPlaceSearchSuggestionReply *self,
     const QList<QString> *suggestions) {
   self->setSuggestions(*suggestions);
-}
-
-//  QPlaceSearchSuggestionReplyPrivate *QPlaceSearchSuggestionReply::d_func()
-extern "C" Q_DECL_EXPORT
-QPlaceSearchSuggestionReplyPrivate *ritual_ZN27QPlaceSearchSuggestionReply6d_funcEv(
-    QPlaceSearchSuggestionReply *self) {
-  return self->d_func();
-}
-
-//  const QPlaceSearchSuggestionReplyPrivate
-//      *QPlaceSearchSuggestionReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceSearchSuggestionReplyPrivate *ritual_ZNK27QPlaceSearchSuggestionReply6d_funcEv(
-    const QPlaceSearchSuggestionReply *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPlaceSearchSuggestionReply, for the

@@ -348,14 +348,6 @@ QDebug *ritual_Zls6QDebugRK21QCanSignalDescription(
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QCanSignalDescription::debugStreaming(QDebug dbg, const
-//      QCanSignalDescription &sig)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN21QCanSignalDescription14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QCanSignalDescription *sig) {
-  return new QDebug(QCanSignalDescription::debugStreaming(*dbg, *sig));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 //  QList<QCanSignalDescription>::QList()

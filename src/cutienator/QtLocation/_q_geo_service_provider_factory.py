@@ -22,8 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QString, QVariant
   from ..QtQml import QQmlEngine
-  from . import QGeoCodingManagerEngine, QGeoMappingManagerEngine
-  from . import QGeoRoutingManagerEngine, QPlaceManagerEngine
+  from . import QGeoCodingManagerEngine, QGeoRoutingManagerEngine
+  from . import QPlaceManagerEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,10 +51,10 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoServiceProviderFactory that has a ritual and
-  that Python can call so far, 5 names in all:
-  'createGeocodingManagerEngine', 'createMappingManagerEngine',
-  'createRoutingManagerEngine', 'createPlaceManagerEngine', 'setQmlEngine'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 4 names in all:
+  'createGeocodingManagerEngine', 'createRoutingManagerEngine',
+  'createPlaceManagerEngine', 'setQmlEngine'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +62,16 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoServiceProviderFactory::~QGeoServiceProviderFactory()': the
     destructor: Python removes its C++ QGeoServiceProviderFactory by it, and
     has no other use for it.
+  - Qt's 'QGeoMappingManagerEngine
+    *QGeoServiceProviderFactory::createMappingManagerEngine(const QVariantMap
+    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
+    const': not a gap: gives 'QGeoMappingManagerEngine', which Qt keeps out
+    of its public API, and cutienator covers that alone.
+
+  What has no ritual
+  ------------------
+
+  1 of the 8 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -214,68 +224,6 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     )
     from . import QGeoCodingManagerEngine
     return QGeoCodingManagerEngine._cuteAt(address)
-
-  @overload(QMap[str, QVariant], int, QString)
-  @overload(QMap[str, QVariant], int, NoneType)
-  @overload(QMap[str, QVariant], NoneType, QString)
-  @overload(QMap[str, QVariant], NoneType, NoneType)
-  def createMappingManagerEngine(
-      self,
-      parameters: QMap[str, QVariant],
-      error: Optional[int],
-      errorString: Optional[QString],
-  ) -> Optional[QGeoMappingManagerEngine]:
-    """
-    Calls Qt's 'QGeoMappingManagerEngine
-    *QGeoServiceProviderFactory::createMappingManagerEngine(const QVariantMap
-    &parameters, QGeoServiceProvider::Error *error, QString *errorString)
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoserviceproviderfactory.html
-
-    Parameters
-    ----------
-
-    parameters : QMap[str, QVariant]
-      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
-      own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit.
-
-    error : Optional[int]
-      The address of a 'QGeoServiceProvider::Error', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    errorString : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QGeoMappingManagerEngine]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoMappingManagerEngine
-    #      *QGeoServiceProviderFactory::createMappingManagerEngine(const
-    #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
-    #      QString *errorString) const
-    ritual = (
-        'ritual_ZNK26QGeoServiceProviderFactory26createMappingManagerEngine'
-        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK26QGeoServiceProviderFactory26createMappingManager'
-          'EngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEP'
-          'S1_')
-    address = self.uglySide.call(
-        ritual,
-        self._valueOf(parameters), error, self._addressOf(errorString),
-    )
-    from . import QGeoMappingManagerEngine
-    return QGeoMappingManagerEngine._cuteAt(address)
 
   @overload(QMap[str, QVariant], int, QString)
   @overload(QMap[str, QVariant], int, NoneType)

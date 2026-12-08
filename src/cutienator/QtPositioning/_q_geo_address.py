@@ -29,12 +29,12 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoAddress that has a ritual and that Python can
-  call so far, 27 names in all: 'swap', '__eq__', '__ne__', 'text',
+  call so far, 26 names in all: 'swap', '__eq__', '__ne__', 'text',
   'setText', 'country', 'setCountry', 'countryCode', 'setCountryCode',
   'state', 'setState', 'county', 'setCounty', 'city', 'setCity', 'district',
   'setDistrict', 'postalCode', 'setPostalCode', 'street', 'setStreet',
-  'streetNumber', 'setStreetNumber', 'isEmpty', 'clear', 'isTextGenerated',
-  'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'streetNumber', 'setStreetNumber', 'isEmpty', 'clear', 'isTextGenerated'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,6 +47,11 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoAddress &QGeoAddress::operator=(QGeoAddress &&other)':
     assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 33 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -65,33 +70,6 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoAddress, rhs: QGeoAddress) -> bool:
-    """
-    Calls Qt's 'bool QGeoAddress::equals(const QGeoAddress &lhs, const
-    QGeoAddress &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoaddress.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoAddress
-      Passed on as a value: Qt reads the C++ QGeoAddress, which stays
-      Python's own.
-
-    rhs : QGeoAddress
-      Passed on as a value: Qt reads the C++ QGeoAddress, which stays
-      Python's own.
-    """
-    #  bool QGeoAddress::equals(const QGeoAddress &lhs, const QGeoAddress
-    #      &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN11QGeoAddress6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

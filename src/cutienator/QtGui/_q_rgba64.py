@@ -69,9 +69,6 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     to 2**64 - 1, each channel at the bit 'QRgba64.Shifts' names for it.
   """
 
-  #  The enums Qt writes inside QRgba64, each a class in here as in C++, and
-  #  the names Qt has for the combinations of its flags enums.
-
   class Shifts(CuteNum):
     """The enum 'QRgba64::Shifts' of Qt, with the 4 names Qt gives in it."""
 
@@ -209,50 +206,6 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     )
     return QRgba64._cuteOwning(address)
 
-  @staticmethod
-  def alphaMask() -> int:
-    """
-    Calls Qt's 'quint64 QRgba64::alphaMask()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#alphaMask
-    """
-    #  quint64 QRgba64::alphaMask()
-    return Rituals.callFrom('QtGui', 'ritual_ZN7QRgba649alphaMaskEv')
-
-  @staticmethod
-  @overload(int)
-  def div_257_floor(x: int) -> int:
-    """
-    Calls Qt's 'quint8 QRgba64::div_257_floor(uint x)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#div_257_floor
-
-    Parameters
-    ----------
-
-    x : int
-      Passed on as it is.
-    """
-    #  quint8 QRgba64::div_257_floor(uint x)
-    return Rituals.callFrom('QtGui', 'ritual_ZN7QRgba6413div_257_floorEj', x)
-
-  @staticmethod
-  @overload(int)
-  def div_257(x: int) -> int:
-    """
-    Calls Qt's 'quint8 QRgba64::div_257(quint16 x)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#div_257
-
-    Parameters
-    ----------
-
-    x : int
-      Passed on as it is.
-    """
-    #  quint8 QRgba64::div_257(quint16 x)
-    return Rituals.callFrom('QtGui', 'ritual_ZN7QRgba647div_257Et', x)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,26 +223,12 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QRgba64, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  rgba = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rgba.GET
-  def _getRgba(self) -> int:
-    """
-    Reads Qt's data member 'quint64 QRgba64::rgba'.
-    """
-    #  reads the data member quint64 QRgba64::rgba
-    return self.uglySide.call('ritual_get_7QRgba644rgba')
 
   def isOpaque(self) -> bool:
     """
@@ -431,56 +370,9 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK7QRgba6415unpremultipliedEv')
     return QRgba64._cuteOwning(address)
 
-  def unpremultiplied_32bit(self) -> QRgba64:
-    """
-    Calls Qt's 'QRgba64 QRgba64::unpremultiplied_32bit() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#unpremultiplied_32bit
-
-    Returns
-    -------
-
-    QRgba64
-      A new cute QRgba64 around the copy Qt gave back. Python owns it.
-    """
-    #  QRgba64 QRgba64::unpremultiplied_32bit() const
-    address = self.uglySide.call(
-        'ritual_ZNK7QRgba6421unpremultiplied_32bitEv',
-    )
-    return QRgba64._cuteOwning(address)
-
-  def unpremultiplied_64bit(self) -> QRgba64:
-    """
-    Calls Qt's 'QRgba64 QRgba64::unpremultiplied_64bit() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#unpremultiplied_64bit
-
-    Returns
-    -------
-
-    QRgba64
-      A new cute QRgba64 around the copy Qt gave back. Python owns it.
-    """
-    #  QRgba64 QRgba64::unpremultiplied_64bit() const
-    address = self.uglySide.call(
-        'ritual_ZNK7QRgba6421unpremultiplied_64bitEv',
-    )
-    return QRgba64._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rgba.SET
-  def _setRgba(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint64 QRgba64::rgba'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('rgba', value, int)
-    #  writes the data member quint64 QRgba64::rgba
-    self.uglySide.call('ritual_set_7QRgba644rgba', value)
 
   @overload(int)
   def setRed(self, _red: int) -> None:
@@ -589,25 +481,6 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  def __init__(self, c: int) -> None:
-    """
-    Notes what was given, for Qt's 'QRgba64::QRgba64(quint64 c)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#QRgba64
-
-    Parameters
-    ----------
-
-    c : int
-      Passed on as it is.
-    """
-    #  QRgba64::QRgba64(quint64 c)
-    self._noteCreation(QRgba64, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba64C1Ey', c,
-    ))
 
   @overload()
   def __init__(self) -> None:

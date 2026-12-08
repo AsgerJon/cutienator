@@ -6,6 +6,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtBluetooth/qbluetoothuuid.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLowEnergyAdvertisingData::QLowEnergyAdvertisingData()
 extern "C" Q_DECL_EXPORT
@@ -168,21 +169,6 @@ void ritual_ZN25QLowEnergyAdvertisingData4swapERS_(
     QLowEnergyAdvertisingData *other) {
   self->swap(*other);
 }
-
-//  bool QLowEnergyAdvertisingData::equals(const QLowEnergyAdvertisingData
-//      &a, const QLowEnergyAdvertisingData &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN25QLowEnergyAdvertisingData6equalsERKS_S1_(
-    const QLowEnergyAdvertisingData *a,
-    const QLowEnergyAdvertisingData *b) {
-  return QLowEnergyAdvertisingData::equals(*a, *b);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QLowEnergyAdvertisingData, as QMetaType::fromType gives
 //      it

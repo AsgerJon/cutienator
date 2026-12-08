@@ -52,8 +52,6 @@
     "ritual_ZN12QButtonGroup9idToggledEib": [
       "nothing", "address", "int", "bool"
     ],
-    "ritual_ZN12QButtonGroup6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QButtonGroup6d_funcEv": ["address", "address"],
     "ritual_take_QButtonGroup": ["bool", "address", "chars", "address"],
     "ritual_method_list_QButtonGroup": ["address"]
   }

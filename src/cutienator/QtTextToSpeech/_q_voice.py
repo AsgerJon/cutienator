@@ -20,14 +20,13 @@ from ..QtCore import QList, QLocale
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QDataStream, QDebug, QVariant
+  from ..QtCore import QDataStream, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
-  QVariant = WAIT['QVariant']
 
 
 class QVoice(CuteMixin, metaclass=MetaCute):
@@ -43,10 +42,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVoice that has a ritual and that Python can call so
-  far, 15 names in all: 'swap', '__eq__', '__ne__', '__rlshift__', 'name',
-  'locale', 'gender', 'age', 'language', 'genderName', 'ageName', 'isEqual',
-  'writeTo', 'readFrom', 'data'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  far, 11 names in all: 'swap', '__eq__', '__ne__', '__rlshift__', 'name',
+  'locale', 'gender', 'age', 'language', 'genderName', 'ageName'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +63,7 @@ class QVoice(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 27 functions Qt declares: 3 not a gap.
+  8 of the 27 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -260,70 +258,6 @@ class QVoice(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK6QVoice8languageEv',
     ))
 
-  @overload(THIS)
-  def isEqual(self, other: QVoice) -> bool:
-    """
-    Calls Qt's 'bool QVoice::isEqual(const QVoice &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QVoice
-      Passed on as a value: Qt reads the C++ QVoice, which stays Python's
-      own.
-    """
-    #  bool QVoice::isEqual(const QVoice &other) const
-    return self.uglySide.call(
-        'ritual_ZNK6QVoice7isEqualERKS_', self._valueOf(other),
-    )
-
-  @overload(QDataStream)
-  def writeTo(self, stream: QDataStream) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QVoice::writeTo(QDataStream &a0) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#writeTo
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QVoice::writeTo(QDataStream &a0) const
-    address = self.uglySide.call(
-        'ritual_ZNK6QVoice7writeToER11QDataStream', self._addressOf(stream),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  def data(self) -> QVariant:
-    """
-    Calls Qt's 'QVariant QVoice::data() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#data
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  QVariant QVoice::data() const
-    address = self.uglySide.call('ritual_ZNK6QVoice4dataEv')
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,52 +443,6 @@ class QVoice(CuteMixin, metaclass=MetaCute):
         'QtTextToSpeech', 'ritual_ZN6QVoiceC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(str, QLocale, Gender, Age, QVariant)
-  def __init__(
-      self,
-      name: str,
-      loc: QLocale,
-      gender: Gender,
-      age: Age,
-      data: QVariant,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QVoice::QVoice(const QString &name, const
-    QLocale &loc, Gender gender, Age age, const QVariant &data)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#QVoice
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-
-    loc : QLocale
-      Passed on as a value: Qt reads the C++ QLocale, which stays Python's
-      own.
-
-    gender : Gender
-      Passed on as its number.
-
-    age : Age
-      Passed on as its number.
-
-    data : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-    """
-    #  QVoice::QVoice(const QString &name, const QLocale &loc, Gender gender,
-    #      Age age, const QVariant &data)
-    self._noteCreation(QVoice, lambda: Rituals.callFrom(
-        'QtTextToSpeech',
-        'ritual_ZN6QVoiceC1ERK7QStringRK7QLocaleNS_6GenderENS_3AgeERK8QVari'
-        'ant',
-        name, self._valueOf(loc), gender.value, age.value,
-        self._valueOf(data),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,34 +479,6 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  void QVoice::swap(QVoice &other)
     self.uglySide.call('ritual_ZN6QVoice4swapERS_', self._addressOf(other))
-
-  @overload(QDataStream)
-  def readFrom(self, stream: QDataStream) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QVoice::readFrom(QDataStream &a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#readFrom
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QVoice::readFrom(QDataStream &a0)
-    address = self.uglySide.call(
-        'ritual_ZN6QVoice8readFromER11QDataStream', self._addressOf(stream),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
 
 
 #  Qt's 'QList<QVoice>': the list of QVoice, which 'QList[QVoice]' gives. It

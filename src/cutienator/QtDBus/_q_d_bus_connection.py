@@ -33,13 +33,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QObject
-  from . import QDBusConnectionInterface, QDBusConnectionPrivate, QDBusError
-  from . import QDBusMessage, QDBusPendingCall, QDBusVirtualObject
+  from . import QDBusConnectionInterface, QDBusError, QDBusMessage
+  from . import QDBusPendingCall, QDBusVirtualObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDBusConnectionPrivate = WAIT['QDBusConnectionPrivate']
   QDBusMessage = WAIT['QDBusMessage']
   QDBusVirtualObject = WAIT['QDBusVirtualObject']
   QObject = WAIT['QObject']
@@ -404,28 +403,12 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusConnection, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QDBusConnectionPrivate]:
-    """
-    Reads Qt's data member 'QDBusConnectionPrivate * QDBusConnection::d'.
-    """
-    #  reads the data member QDBusConnectionPrivate * QDBusConnection::d
-    address = self.uglySide.call('ritual_get_15QDBusConnection1d')
-    from . import QDBusConnectionPrivate
-    return QDBusConnectionPrivate._cuteAt(address)
 
   def isConnected(self) -> bool:
     """
@@ -588,7 +571,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK15QDBusConnection16callWithCallbackERK12QDBusMessageP7QO'
         'bjectPKcS6_i',
-        self._valueOf(message), self._addressOf(receiver, 'QObject'),
+        self._valueOf(message), self._addressOf(receiver),
         self._bytesOf(returnMethod), self._bytesOf(errorMethod), timeout,
     )
 
@@ -636,7 +619,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK15QDBusConnection16callWithCallbackERK12QDBusMessageP7QO'
         'bjectPKci',
-        self._valueOf(message), self._addressOf(receiver, 'QObject'),
+        self._valueOf(message), self._addressOf(receiver),
         self._bytesOf(slot), timeout,
     )
 
@@ -801,20 +784,6 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QDBusConnectionPrivate) -> None:
-    """
-    Writes Qt's data member 'QDBusConnectionPrivate * QDBusConnection::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QDBusConnectionPrivate
-    if not isinstance(value, (QDBusConnectionPrivate, NoneType)):
-      raise TypeException('d', value, QDBusConnectionPrivate, NoneType)
-    #  writes the data member QDBusConnectionPrivate * QDBusConnection::d
-    self.uglySide.call(
-        'ritual_set_15QDBusConnection1d', self._addressOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -878,30 +847,6 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  QDBusConnection::QDBusConnection(const QDBusConnection &other)
     self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusConnectionC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QDBusConnectionPrivate)
-  @overload(NoneType)
-  def __init__(self, dd: Optional[QDBusConnectionPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusConnection::QDBusConnection(QDBusConnectionPrivate *dd)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusconnection.html#QDBusConnection
-
-    Parameters
-    ----------
-
-    dd : Optional[QDBusConnectionPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusConnection::QDBusConnection(QDBusConnectionPrivate *dd)
-    self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

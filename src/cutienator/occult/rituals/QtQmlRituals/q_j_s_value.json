@@ -103,8 +103,6 @@
     "ritual_map_has_QHash_QString_QJSValue": ["bool", "address", "text"],
     "ritual_map_get_QHash_QString_QJSValue": ["address", "address", "text"],
     "ritual_map_drop_QHash_QString_QJSValue": ["nothing", "address"],
-    "ritual_get_8QJSValue1d": ["unsigned long long", "address"],
-    "ritual_set_8QJSValue1d": ["nothing", "address", "unsigned long long"],
     "ritual_meta_type_QJSValue": ["address"],
     "ritual_list_meta_type_QJSValue": ["address"],
     "ritual_list_meta_sequence_QJSValue": ["address"],

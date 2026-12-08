@@ -373,14 +373,6 @@ void ritual_ZN10Qt3DRender10QRayCaster13lengthChangedEf(
   self->lengthChanged(length);
 }
 
-//  Qt3DRender::QRayCaster::QRayCaster(QAbstractRayCasterPrivate &dd, QNode
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRayCaster *ritual_ZN10Qt3DRender10QRayCasterC1ERNS_25QAbstractRayCasterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QAbstractRayCasterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QRayCaster(*dd, parent);
-}
 
 //  a Python function taken by a CuteQt3DRender_QRayCaster, for the function
 //      named by the key

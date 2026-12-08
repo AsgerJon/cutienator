@@ -196,19 +196,7 @@ void ritual_ZN13QPlaceContent14setAttributionERK7QString(
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0)
 
-//  QPlaceContentPrivate *QPlaceContent::d_func()
-extern "C" Q_DECL_EXPORT
-QPlaceContentPrivate *ritual_ZN13QPlaceContent6d_funcEv(
-    QPlaceContent *self) {
-  return self->d_func();
-}
 
-//  const QPlaceContentPrivate *QPlaceContent::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceContentPrivate *ritual_ZNK13QPlaceContent6d_funcEv(
-    const QPlaceContent *self) {
-  return self->d_func();
-}
 
 //  QMap<int, QPlaceContent>: QMap<int, QPlaceContent>()
 extern "C" Q_DECL_EXPORT

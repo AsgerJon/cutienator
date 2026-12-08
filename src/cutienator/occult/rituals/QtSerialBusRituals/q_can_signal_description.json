@@ -114,9 +114,6 @@
     "ritual_Zls6QDebugRK21QCanSignalDescription": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QCanSignalDescription14debugStreamingE6QDebugRKS_": [
-      "address", "address", "address"
-    ],
     "ritual_list_make_QCanSignalDescription": ["address"],
     "ritual_list_add_QCanSignalDescription": [
       "nothing", "address", "address"

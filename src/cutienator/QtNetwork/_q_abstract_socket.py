@@ -21,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QAbstractSocketPrivate, QAuthenticator, QHostAddress
-  from . import QNetworkProxy
+  from . import QAuthenticator, QHostAddress, QNetworkProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractSocketPrivate = WAIT['QAbstractSocketPrivate']
   QAuthenticator = WAIT['QAuthenticator']
   QHostAddress = WAIT['QHostAddress']
   QNetworkProxy = WAIT['QNetworkProxy']
@@ -50,7 +48,7 @@ class QAbstractSocket(QIODevice):
   -----------
 
   Every function of Qt's QAbstractSocket that has a ritual and that Python
-  can call so far, 55 names in all: 'metaObject', 'tr', 'resume',
+  can call so far, 54 names in all: 'metaObject', 'tr', 'resume',
   'pauseMode', 'setPauseMode', 'bind', 'connectToHost', 'disconnectFromHost',
   'isValid', 'bytesAvailable', 'bytesToWrite', 'localPort', 'localAddress',
   'peerPort', 'peerAddress', 'peerName', 'readBufferSize',
@@ -62,8 +60,8 @@ class QAbstractSocket(QIODevice):
   'stateChanged', 'errorOccurred', 'proxyAuthenticationRequired', 'readData',
   'readLineData', 'skipData', 'writeData', 'setSocketState',
   'setSocketError', 'setLocalPort', 'setLocalAddress', 'setPeerPort',
-  'setPeerAddress', 'setPeerName', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setPeerAddress', 'setPeerName'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,14 +72,11 @@ class QAbstractSocket(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSocket::~QAbstractSocket()': the destructor: Python never
     removes a C++ QAbstractSocket.
-  - Qt's 'const QAbstractSocketPrivate *QAbstractSocket::d_func() const':
-    takes in Python what 'QAbstractSocketPrivate *QAbstractSocket::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  6 of the 69 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 69 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -982,49 +977,7 @@ class QAbstractSocket(QIODevice):
     self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeEP7QObject',
-        socketType.value, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(SocketType, QAbstractSocketPrivate)
-  @overload(SocketType, QAbstractSocketPrivate, QObject)
-  @overload(SocketType, QAbstractSocketPrivate, NoneType)
-  def __init__(
-      self,
-      socketType: SocketType,
-      dd: QAbstractSocketPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractSocket::QAbstractSocket(SocketType socketType,
-    QAbstractSocketPrivate &dd, QObject *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractsocket.html#QAbstractSocket
-
-    Parameters
-    ----------
-
-    socketType : SocketType
-      Passed on as its number.
-
-    dd : QAbstractSocketPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractSocket::QAbstractSocket(SocketType socketType,
-    #      QAbstractSocketPrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeER22QAbstractSocketPri'
-        'vateP7QObject',
-        socketType.value, self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
+        socketType.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1561,21 +1514,3 @@ class QAbstractSocket(QIODevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractSocket9writeDataEPKcx'
     return self.uglySide.call(ritual, data, len(data))
-
-  def d_func(self) -> Optional[QAbstractSocketPrivate]:
-    """
-    Calls Qt's 'QAbstractSocketPrivate *QAbstractSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractSocketPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSocketPrivate *QAbstractSocket::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstractSocket6d_funcEv')
-    from . import QAbstractSocketPrivate
-    return QAbstractSocketPrivate._cuteAt(address)

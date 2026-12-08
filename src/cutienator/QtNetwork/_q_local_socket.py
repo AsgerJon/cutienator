@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QBindable, QMetaObject
-  from . import QLocalSocketPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -524,7 +523,7 @@ class QLocalSocket(QIODevice):
     #  QLocalSocket::QLocalSocket(QObject *parent)
     self._noteCreation(QLocalSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,24 +545,6 @@ class QLocalSocket(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QLocalSocketPrivate]:
-    """
-    Calls Qt's 'QLocalSocketPrivate *QLocalSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocalsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLocalSocketPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLocalSocketPrivate *QLocalSocket::d_func()
-    address = self.uglySide.call('ritual_ZN12QLocalSocket6d_funcEv')
-    from . import QLocalSocketPrivate
-    return QLocalSocketPrivate._cuteAt(address)
 
   @overload()
   @overload(QIODeviceBase.OpenMode)

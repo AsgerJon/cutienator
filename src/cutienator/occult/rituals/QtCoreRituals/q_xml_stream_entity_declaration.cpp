@@ -7,6 +7,7 @@
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration()
 extern "C" Q_DECL_EXPORT
@@ -67,11 +68,26 @@ bool ritual_ZneRK27QXmlStreamEntityDeclarationS1_(
   return operator!=(*lhs, *rhs);
 }
 
+//  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration(const
+//      QXmlStreamEntityDeclaration &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamEntityDeclaration *ritual_ZN27QXmlStreamEntityDeclarationC1ERKS_(
+    const QXmlStreamEntityDeclaration *other) {
+  return new QXmlStreamEntityDeclaration(*other);
+}
+
 //  QXmlStreamEntityDeclaration::~QXmlStreamEntityDeclaration()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN27QXmlStreamEntityDeclarationD1Ev(
     QXmlStreamEntityDeclaration *self) {
   delete self;
+}
+
+//  the QMetaType of QXmlStreamEntityDeclaration, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamEntityDeclaration() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamEntityDeclaration>());
 }
 
 //  QList<QXmlStreamEntityDeclaration>::QList()
@@ -110,128 +126,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QXmlStreamEntityDeclaration(
     QList<QXmlStreamEntityDeclaration> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-
-//  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration(const
-//      QXmlStreamEntityDeclaration &other)
-extern "C" Q_DECL_EXPORT
-QXmlStreamEntityDeclaration *ritual_ZN27QXmlStreamEntityDeclarationC1ERKS_(
-    const QXmlStreamEntityDeclaration *other) {
-  return new QXmlStreamEntityDeclaration(*other);
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_name
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_27QXmlStreamEntityDeclaration6m_name(
-    QXmlStreamEntityDeclaration *self) {
-  return &self->m_name;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_name
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QXmlStreamEntityDeclaration6m_name(
-    QXmlStreamEntityDeclaration *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_name = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_notationName
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_27QXmlStreamEntityDeclaration14m_notationName(
-    QXmlStreamEntityDeclaration *self) {
-  return &self->m_notationName;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_notationName
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QXmlStreamEntityDeclaration14m_notationName(
-    QXmlStreamEntityDeclaration *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_notationName = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_systemId
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_27QXmlStreamEntityDeclaration10m_systemId(
-    QXmlStreamEntityDeclaration *self) {
-  return &self->m_systemId;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_systemId
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QXmlStreamEntityDeclaration10m_systemId(
-    QXmlStreamEntityDeclaration *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_systemId = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_publicId
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_27QXmlStreamEntityDeclaration10m_publicId(
-    QXmlStreamEntityDeclaration *self) {
-  return &self->m_publicId;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_publicId
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QXmlStreamEntityDeclaration10m_publicId(
-    QXmlStreamEntityDeclaration *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_publicId = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_value
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_27QXmlStreamEntityDeclaration7m_value(
-    QXmlStreamEntityDeclaration *self) {
-  return &self->m_value;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamEntityDeclaration::m_value
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QXmlStreamEntityDeclaration7m_value(
-    QXmlStreamEntityDeclaration *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_value = *value;
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-
-//  the QMetaType of QXmlStreamEntityDeclaration, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QXmlStreamEntityDeclaration() {
-  return new QMetaType(QMetaType::fromType<QXmlStreamEntityDeclaration>());
 }
 
 //  the QMetaType of QList<QXmlStreamEntityDeclaration>, as

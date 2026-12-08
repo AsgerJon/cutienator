@@ -86,9 +86,6 @@
     "ritual_ZN13QCustom3DItem22scalingAbsoluteChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN13QCustom3DItemC1EP20QCustom3DItemPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QCustom3DItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCustom3DItem": ["address"],
     "ritual_list_make_QCustom3DItem_ptr": ["address"],

@@ -324,19 +324,7 @@ QString *ritual_ZN17QOffscreenSurface2trEPKcS1_i(
   return new QString(QOffscreenSurface::tr(s, c, n));
 }
 
-//  QOffscreenSurfacePrivate *QOffscreenSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QOffscreenSurfacePrivate *ritual_ZN17QOffscreenSurface6d_funcEv(
-    QOffscreenSurface *self) {
-  return self->d_func();
-}
 
-//  const QOffscreenSurfacePrivate *QOffscreenSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOffscreenSurfacePrivate *ritual_ZNK17QOffscreenSurface6d_funcEv(
-    const QOffscreenSurface *self) {
-  return self->d_func();
-}
 
 //  QOffscreenSurface::QOffscreenSurface(QScreen *screen, QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -420,12 +408,6 @@ void ritual_ZN17QOffscreenSurface9setScreenEP7QScreen(
   self->setScreen(screen);
 }
 
-//  QPlatformOffscreenSurface *QOffscreenSurface::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformOffscreenSurface *ritual_ZNK17QOffscreenSurface6handleEv(
-    const QOffscreenSurface *self) {
-  return self->handle();
-}
 
 //  void *QOffscreenSurface::resolveInterface(const char *name, int revision)
 //      const
@@ -445,20 +427,7 @@ void ritual_ZN17QOffscreenSurface13screenChangedEP7QScreen(
   self->screenChanged(screen);
 }
 
-//  void QOffscreenSurface::screenDestroyed(QObject *screen)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QOffscreenSurface15screenDestroyedEP7QObject(
-    QOffscreenSurface *self,
-    QObject *screen) {
-  self->screenDestroyed(screen);
-}
 
-//  QPlatformSurface *QOffscreenSurface::surfaceHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurface *ritual_ZNK17QOffscreenSurface13surfaceHandleEv(
-    const QOffscreenSurface *self) {
-  return self->surfaceHandle();
-}
 
 //  QOffscreenSurface as the QSurface it is built on
 extern "C" Q_DECL_EXPORT

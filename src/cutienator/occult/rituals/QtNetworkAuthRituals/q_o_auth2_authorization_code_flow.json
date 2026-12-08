@@ -66,12 +66,6 @@
     "ritual_ZN28QOAuth2AuthorizationCodeFlow21accessTokenUrlChangedERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QOAuth2AuthorizationCodeFlow6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QOAuth2AuthorizationCodeFlow6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QOAuth2AuthorizationCodeFlow": [
       "bool", "address", "chars", "address"
     ],

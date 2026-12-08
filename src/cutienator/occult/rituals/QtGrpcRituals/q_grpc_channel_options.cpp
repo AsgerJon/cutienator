@@ -342,19 +342,7 @@ QDebug *ritual_Zls6QDebugRK19QGrpcChannelOptions(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcChannelOptionsPrivate *ritual_ZN19QGrpcChannelOptions6d_funcEv(
-    QGrpcChannelOptions *self) {
-  return self->d_func();
-}
 
-//  const QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGrpcChannelOptionsPrivate *ritual_ZNK19QGrpcChannelOptions6d_funcEv(
-    const QGrpcChannelOptions *self) {
-  return self->d_func();
-}
 
 //  a std::optional<std::chrono::milliseconds> a ritual of
 //      QGrpcChannelOptions gave

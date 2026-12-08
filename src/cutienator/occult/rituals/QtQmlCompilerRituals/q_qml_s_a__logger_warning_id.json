@@ -15,9 +15,8 @@
     "ritual_ZN6QQmlSAneERKNS_15LoggerWarningIdES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN6QQmlSA15LoggerWarningIdD1Ev": ["nothing", "address"],
     "ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_": ["address", "address"],
-    "ritual_get_6QQmlSA15LoggerWarningId6m_name": ["text", "address"],
+    "ritual_ZN6QQmlSA15LoggerWarningIdD1Ev": ["nothing", "address"],
     "ritual_meta_type_QQmlSA_LoggerWarningId": ["address"]
   }
 }

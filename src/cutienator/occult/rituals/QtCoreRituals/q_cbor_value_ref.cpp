@@ -526,80 +526,25 @@ QString *ritual_ZN13QCborValueRef20toDiagnosticNotationE6QFlagsIN10QCborValue24D
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValue QCborValueRef::concrete(QCborValueRef that)
-extern "C" Q_DECL_EXPORT
-QCborValue *ritual_ZN13QCborValueRef8concreteES_(const QCborValueRef *that) {
-  return new QCborValue(QCborValueRef::concrete(*that));
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValue QCborValueRef::concrete() const
-extern "C" Q_DECL_EXPORT
-QCborValue *ritual_ZNK13QCborValueRef8concreteEv(const QCborValueRef *self) {
-  return new QCborValue(self->concrete());
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValue::Type QCborValueRef::concreteType(QCborValueRef self_)
-extern "C" Q_DECL_EXPORT
-QCborValue::Type ritual_ZN13QCborValueRef12concreteTypeES_(
-    const QCborValueRef *self_) {
-  return QCborValueRef::concreteType(*self_);
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValue::Type QCborValueRef::concreteType() const
-extern "C" Q_DECL_EXPORT
-QCborValue::Type ritual_ZNK13QCborValueRef12concreteTypeEv(
-    const QCborValueRef *self) {
-  return self->concreteType();
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValueRef::QCborValueRef()
-extern "C" Q_DECL_EXPORT
-QCborValueRef *ritual_ZN13QCborValueRefC1Ev() {
-  return new QCborValueRef();
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  QCborValueRef::QCborValueRef(QCborContainerPrivate *dd, qsizetype ii)
-extern "C" Q_DECL_EXPORT
-QCborValueRef *ritual_ZN13QCborValueRefC1EP21QCborContainerPrivatex(
-    QCborContainerPrivate *dd,
-    qsizetype ii) {
-  return new QCborValueRef(dd, ii);
-}
 #endif
 
-//  void QCborValueRef::assign(QCborValueRef that, const QCborValue &other)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QCborValueRef6assignES_RK10QCborValue(
-    const QCborValueRef *that,
-    const QCborValue *other) {
-  QCborValueRef::assign(*that, *other);
-}
 
-//  void QCborValueRef::assign(QCborValueRef that, QCborValue &&other)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QCborValueRef6assignES_O10QCborValue(
-    const QCborValueRef *that,
-    QCborValue *other) {
-  QCborValueRef::assign(*that, std::move(*other));
-}
 
-//  void QCborValueRef::assign(QCborValueRef that, const QCborValueRef other)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QCborValueRef6assignES_S_(
-    const QCborValueRef *that,
-    const QCborValueRef *other) {
-  QCborValueRef::assign(*that, *other);
-}
 
 //  QCborValueRef::~QCborValueRef()
 extern "C" Q_DECL_EXPORT

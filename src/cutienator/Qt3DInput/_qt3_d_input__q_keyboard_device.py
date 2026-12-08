@@ -40,10 +40,10 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
   -----------
 
   Every function of Qt's Qt3DInput::QKeyboardDevice that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'activeInput', 'axisCount', 'buttonCount', 'axisNames', 'buttonNames',
-  'axisIdentifier', 'buttonIdentifier', 'activeInputChanged', 'd_func',
-  'setActiveInput'. It can be made from Python, in 2 ways; see '__init__'.
+  'axisIdentifier', 'buttonIdentifier', 'activeInputChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +54,11 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QKeyboardDevice::~QKeyboardDevice()': the destructor:
     Python never removes a C++ Qt3DInput::QKeyboardDevice.
-  - Qt's 'const QKeyboardDevicePrivate *Qt3DInput::QKeyboardDevice::d_func()
-    const': takes in Python what 'QKeyboardDevicePrivate
-    *Qt3DInput::QKeyboardDevice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  6 of the 20 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -308,35 +305,6 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DInput.QKeyboardHandler'])
-  @overload(NoneType)
-  def setActiveInput(
-      self,
-      activeInput: Optional[Qt3DInput.QKeyboardHandler],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DInput::QKeyboardDevice::setActiveInput(QKeyboardHandler
-    *activeInput)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qkeyboarddevice.html#setActiveInput
-
-    Parameters
-    ----------
-
-    activeInput : Optional[Qt3DInput.QKeyboardHandler]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DInput::QKeyboardDevice::setActiveInput(QKeyboardHandler
-    #      *activeInput)
-    self.uglySide.call(
-        'ritual_ZN9Qt3DInput15QKeyboardDevice14setActiveInputEPNS_16QKeyboa'
-        'rdHandlerE',
-        self._addressOf(activeInput),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,42 +341,6 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
         'Qt3DInput',
         'ritual_ZN9Qt3DInput15QKeyboardDeviceC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
-    ))
-
-  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'])
-  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DInput.QKeyboardDevicePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate &dd,
-    QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qkeyboarddevice.html#QKeyboardDevice
-
-    Parameters
-    ----------
-
-    dd : Qt3DInput.QKeyboardDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate
-    #      &dd, QNode *parent)
-    self._noteCreation(QKeyboardDevice, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput15QKeyboardDeviceC1ERNS_22QKeyboardDevicePrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,24 +391,3 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
         'yboardHandlerE',
         self._addressOf(activeInput),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QKeyboardDevicePrivate]:
-    """
-    Calls Qt's 'QKeyboardDevicePrivate
-    *Qt3DInput::QKeyboardDevice::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qkeyboarddevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QKeyboardDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QKeyboardDevicePrivate *Qt3DInput::QKeyboardDevice::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput15QKeyboardDevice6d_funcEv',
-    )
-    return Qt3DInput.QKeyboardDevicePrivate._cuteAt(address)

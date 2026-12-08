@@ -404,12 +404,7 @@
     ],
     "ritual_ZN10QQuickItem16releaseResourcesEv": ["nothing", "address"],
     "ritual_ZN10QQuickItem12updatePolishEv": ["nothing", "address"],
-    "ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_": [
-      "address", "address", "address"
-    ],
     "ritual_Zls6QDebugP10QQuickItem": ["address", "address", "address"],
-    "ritual_ZN10QQuickItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QQuickItem6d_funcEv": ["address", "address"],
     "ritual_cast_QQuickItem_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickItem": ["address"],

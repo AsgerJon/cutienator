@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,10 +40,10 @@ class QAlphaTest(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QAlphaTest that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
   'alphaFunction', 'referenceValue', 'setAlphaFunction', 'setReferenceValue',
-  'alphaFunctionChanged', 'referenceValueChanged', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'alphaFunctionChanged', 'referenceValueChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +54,11 @@ class QAlphaTest(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAlphaTest::~QAlphaTest()': the destructor: Python
     never removes a C++ Qt3DRender::QAlphaTest.
-  - Qt's 'const QAlphaTestPrivate *Qt3DRender::QAlphaTest::d_func() const':
-    takes in Python what 'QAlphaTestPrivate
-    *Qt3DRender::QAlphaTest::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -378,22 +375,3 @@ class QAlphaTest(Qt3DRender.QRenderState):
         'ritual_ZN10Qt3DRender10QAlphaTest21referenceValueChangedEf',
         referenceValue,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QAlphaTestPrivate]:
-    """
-    Calls Qt's 'QAlphaTestPrivate *Qt3DRender::QAlphaTest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qalphatest.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QAlphaTestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAlphaTestPrivate *Qt3DRender::QAlphaTest::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QAlphaTest6d_funcEv',
-    )
-    return Qt3DRender.QAlphaTestPrivate._cuteAt(address)

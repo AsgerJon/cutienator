@@ -29,25 +29,20 @@
       "nothing", "bool"
     ],
     "ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv": ["bool"],
-    "ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphicsLayoutItem": [
-      "address", "address", "address"
-    ],
     "ritual_ZN15QGraphicsLayout18addChildLayoutItemEP19QGraphicsLayoutItem": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QGraphicsLayout6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QGraphicsLayout6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsLayout": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QGraphicsLayout": ["address"],
+    "ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
     "ritual_own_ZN15QGraphicsLayout10invalidateEv": ["nothing", "address"],
     "ritual_own_ZN15QGraphicsLayout14updateGeometryEv": [
       "nothing", "address"
     ],
     "ritual_own_ZN15QGraphicsLayout11widgetEventEP6QEvent": [
       "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_": [
-      "nothing", "address", "address", "address", "address", "address"
-    ],
-    "ritual_meta_type_QGraphicsLayout": ["address"]
+    ]
   }
 }

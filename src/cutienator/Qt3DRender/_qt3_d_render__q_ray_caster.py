@@ -49,7 +49,7 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
   Python can call so far, 13 names in all: 'metaObject', 'tr', 'origin',
   'direction', 'length', 'setOrigin', 'setDirection', 'setLength', 'trigger',
   'pick', 'originChanged', 'directionChanged', 'lengthChanged'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  3 of the 21 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -330,42 +330,6 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QRayCasterC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
-    ))
-
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QAbstractRayCasterPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRayCaster::QRayCaster(QAbstractRayCasterPrivate &dd, QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qraycaster.html#QRayCaster
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QAbstractRayCasterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRayCaster::QRayCaster(QAbstractRayCasterPrivate &dd,
-    #      QNode *parent)
-    self._noteCreation(QRayCaster, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender10QRayCasterC1ERNS_25QAbstractRayCasterPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

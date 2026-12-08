@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1207,29 +1208,6 @@ int ritual_ZNK18QAbstractListModel5flagsERK11QModelIndex(
     const QAbstractListModel *self,
     const QModelIndex *index) {
   return static_cast<int>(self->flags(*index).toInt());
-}
-
-//  QAbstractListModel::QAbstractListModel(QAbstractItemModelPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractListModel *ritual_ZN18QAbstractListModelC1ER25QAbstractItemModelPrivateP7QObject(
-    QAbstractItemModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractListModel(*dd, parent);
-}
-
-//  QAbstractItemModelPrivate *QAbstractListModel::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractItemModelPrivate *ritual_ZN18QAbstractListModel6d_funcEv(
-    QAbstractListModel *self) {
-  return self->d_func();
-}
-
-//  const QAbstractItemModelPrivate *QAbstractListModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractItemModelPrivate *ritual_ZNK18QAbstractListModel6d_funcEv(
-    const QAbstractListModel *self) {
-  return self->d_func();
 }
 
 //  QModelIndex QAbstractListModel::parent(const QModelIndex &child) const

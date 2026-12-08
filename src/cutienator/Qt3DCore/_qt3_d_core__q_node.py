@@ -39,11 +39,10 @@ class QNode(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QNode that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'id', 'parentNode',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'id', 'parentNode',
   'notificationsBlocked', 'blockNotifications', 'childNodes', 'isEnabled',
   'setParent', 'setEnabled', 'parentChanged', 'enabledChanged',
-  'nodeDestroyed', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'nodeDestroyed'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,13 +53,11 @@ class QNode(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QNode::~QNode()': the destructor: Python never removes a
     C++ Qt3DCore::QNode.
-  - Qt's 'const QNodePrivate *Qt3DCore::QNode::d_func() const': takes in
-    Python what 'QNodePrivate *Qt3DCore::QNode::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 2 not a gap; 1 forbidden.
+  6 of the 23 functions Qt declares: 5 not a gap; 1 forbidden.
 
   What to expect
   --------------
@@ -317,37 +314,6 @@ class QNode(QObject):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QNodePrivate'])
-  @overload(WAIT['Qt3DCore.QNodePrivate'], THIS)
-  @overload(WAIT['Qt3DCore.QNodePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QNodePrivate,
-      parent: Optional[QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'Qt3DCore::QNode::QNode(QNodePrivate &dd,
-    QNode *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnode.html#QNode
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QNode::QNode(QNodePrivate &dd, QNode *parent)
-    self._noteCreation(QNode, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore5QNodeC1ERNS_12QNodePrivateEPS0_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,7 +371,7 @@ class QNode(QObject):
     #  void Qt3DCore::QNode::parentChanged(QObject *parent)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5QNode13parentChangedEP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     )
 
   @overload(bool)
@@ -432,23 +398,6 @@ class QNode(QObject):
     """
     #  void Qt3DCore::QNode::nodeDestroyed()
     self.uglySide.call('ritual_ZN8Qt3DCore5QNode13nodeDestroyedEv')
-
-  def d_func(self) -> Optional[Qt3DCore.QNodePrivate]:
-    """
-    Calls Qt's 'QNodePrivate *Qt3DCore::QNode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnode.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNodePrivate *Qt3DCore::QNode::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore5QNode6d_funcEv')
-    return Qt3DCore.QNodePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DCore::QNode *>': the list of Qt3DCore::QNode, which

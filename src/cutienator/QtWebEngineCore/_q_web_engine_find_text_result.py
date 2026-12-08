@@ -31,7 +31,7 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineFindTextResult that has a ritual and that
   Python can call so far, 2 names in all: 'numberOfMatches', 'activeMatch'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +46,7 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 3 not a gap.
+  4 of the 10 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -180,32 +180,6 @@ class QWebEngineFindTextResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(int, int)
-  def __init__(self, numberOfMatches: int, activeMatch: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineFindTextResult::QWebEngineFindTextResult(int numberOfMatches,
-    int activeMatch)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginefindtextresult.html
-
-    Parameters
-    ----------
-
-    numberOfMatches : int
-      Passed on as it is.
-
-    activeMatch : int
-      Passed on as it is.
-    """
-    #  QWebEngineFindTextResult::QWebEngineFindTextResult(int
-    #      numberOfMatches, int activeMatch)
-    self._noteCreation(QWebEngineFindTextResult, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1Eii',
-        numberOfMatches, activeMatch,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

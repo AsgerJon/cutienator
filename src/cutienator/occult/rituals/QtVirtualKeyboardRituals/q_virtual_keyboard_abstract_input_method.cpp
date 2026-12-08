@@ -581,28 +581,8 @@ QString *ritual_ZN35QVirtualKeyboardAbstractInputMethod2trEPKcS1_i(
   return new QString(QVirtualKeyboardAbstractInputMethod::tr(s, c, n));
 }
 
-//  QVirtualKeyboardAbstractInputMethodPrivate
-//      *QVirtualKeyboardAbstractInputMethod::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardAbstractInputMethodPrivate *ritual_ZN35QVirtualKeyboardAbstractInputMethod6d_funcEv(
-    QVirtualKeyboardAbstractInputMethod *self) {
-  return self->d_func();
-}
 
-//  const QVirtualKeyboardAbstractInputMethodPrivate
-//      *QVirtualKeyboardAbstractInputMethod::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardAbstractInputMethodPrivate *ritual_ZNK35QVirtualKeyboardAbstractInputMethod6d_funcEv(
-    const QVirtualKeyboardAbstractInputMethod *self) {
-  return self->d_func();
-}
 
-//  void QVirtualKeyboardAbstractInputMethod::qt_qmlMarker_anonymous()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN35QVirtualKeyboardAbstractInputMethod22qt_qmlMarker_anonymousEv(
-    QVirtualKeyboardAbstractInputMethod *self) {
-  self->qt_qmlMarker_anonymous();
-}
 
 //  QVirtualKeyboardAbstractInputMethod::~QVirtualKeyboardAbstractInputMethod
 //      ()
@@ -826,14 +806,6 @@ void ritual_ZN35QVirtualKeyboardAbstractInputMethod14clearInputModeEv(
   self->clearInputMode();
 }
 
-//  void QVirtualKeyboardAbstractInputMethod::setInputEngine(QVirtualKeyboard
-//      InputEngine *inputEngine)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN35QVirtualKeyboardAbstractInputMethod14setInputEngineEP27QVirtualKeyboardInputEngine(
-    QVirtualKeyboardAbstractInputMethod *self,
-    QVirtualKeyboardInputEngine *inputEngine) {
-  self->setInputEngine(inputEngine);
-}
 
 //  a Python function taken by a CuteQVirtualKeyboardAbstractInputMethod, for
 //      the function named by the key
@@ -986,14 +958,6 @@ bool ritual_own_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN27Q
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  QVirtualKeyboardAbstractInputMethod::QVirtualKeyboardAbstractInputMethod(
-//      QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardAbstractInputMethod *ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKeyboardAbstractInputMethodPrivateP7QObject(
-    QVirtualKeyboardAbstractInputMethodPrivate *dd,
-    QObject *parent) {
-  return new CuteQVirtualKeyboardAbstractInputMethod(*dd, parent);
-}
 
 //  QVirtualKeyboardAbstractInputMethod::QVirtualKeyboardAbstractInputMethod(
 //      QObject *parent)

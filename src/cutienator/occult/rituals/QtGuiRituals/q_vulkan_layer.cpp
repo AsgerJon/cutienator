@@ -6,26 +6,9 @@
 #if __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)
 #include <QtGui/QtGui>
 #include <QtGui/qvulkaninstance.h>
-
-//  QVulkanLayer::~QVulkanLayer()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QVulkanLayerD1Ev(QVulkanLayer *self) {
-  delete self;
-}
-
-#endif  // __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(vulkan)
-#if QT_CONFIG(vulkan) || defined(Q_QDOC)
-#if __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)
 #include <QtCore/qbytearray.h>
 #include <QtCore/qversionnumber.h>
+#include <QtCore/qmetatype.h>
 
 //  QVulkanLayer::QVulkanLayer()
 extern "C" Q_DECL_EXPORT
@@ -37,6 +20,12 @@ QVulkanLayer *ritual_ZN12QVulkanLayerC1Ev() {
 extern "C" Q_DECL_EXPORT
 QVulkanLayer *ritual_ZN12QVulkanLayerC1ERKS_(const QVulkanLayer *other) {
   return new QVulkanLayer(*other);
+}
+
+//  QVulkanLayer::~QVulkanLayer()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QVulkanLayerD1Ev(QVulkanLayer *self) {
+  delete self;
 }
 
 //  reads the data member QByteArray QVulkanLayer::name
@@ -92,20 +81,6 @@ void ritual_set_12QVulkanLayer11description(
     const QByteArray *value) {
   self->description = *value;
 }
-
-#endif  // __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(vulkan)
-#if QT_CONFIG(vulkan) || defined(Q_QDOC)
-#if __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)
 
 //  the QMetaType of QVulkanLayer, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

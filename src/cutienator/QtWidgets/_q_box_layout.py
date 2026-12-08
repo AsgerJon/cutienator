@@ -47,7 +47,7 @@ class QBoxLayout(QLayout):
   -----------
 
   Every function of Qt's QBoxLayout that has a ritual and that Python can
-  call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'direction',
+  call so far, 34 names in all: 'metaObject', 'tr', 'direction',
   'setDirection', 'addSpacing', 'addStretch', 'addSpacerItem', 'addWidget',
   'addLayout', 'addStrut', 'addItem', 'insertSpacing', 'insertStretch',
   'insertSpacerItem', 'insertWidget', 'insertLayout', 'insertItem',
@@ -64,15 +64,13 @@ class QBoxLayout(QLayout):
     inner workings.
   - Qt's 'int QBoxLayout::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBoxLayoutPrivate *QBoxLayout::d_func() const': takes in
-    Python what 'QBoxLayoutPrivate *QBoxLayout::d_func()' takes.
   - Qt's 'QBoxLayout::~QBoxLayout()': the destructor: Python never removes a
     C++ QBoxLayout.
 
   What has no ritual
   ------------------
 
-  4 of the 45 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 45 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -598,22 +596,6 @@ class QBoxLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QBoxLayoutPrivate *QBoxLayout::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qboxlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QBoxLayoutPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QBoxLayoutPrivate *QBoxLayout::d_func()
-    return self.uglySide.call('ritual_ZN10QBoxLayout6d_funcEv')
 
   @overload(int)
   def addSpacing(self, size: int) -> None:

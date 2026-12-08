@@ -15,21 +15,19 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QtConcurrent',
-    'QtPrivate',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from . import QtConcurrent
-  from . import QtPrivate
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
   }
   #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QtConcurrent', 'QtPrivate',)
+  __space_packages__ = ('QtConcurrent',)
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
@@ -47,16 +45,13 @@ else:
       ('_qt_concurrent__thread_engine_base',
        'ThreadEngineBase'):
           'QtConcurrent.ThreadEngineBase',
-      ('_qt_private__push_back_wrapper',
-       'PushBackWrapper'):
-          'QtPrivate.PushBackWrapper',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtConcurrent import QtPrivate'. Python calls
+    as by 'from cutienator.QtConcurrent import QtConcurrent'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

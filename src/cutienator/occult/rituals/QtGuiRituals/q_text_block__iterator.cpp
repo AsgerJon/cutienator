@@ -2,16 +2,6 @@
 //  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtextobject.h>
 
-//  QTextBlock::iterator::iterator(const QTextDocumentPrivate *priv, int
-//      begin, int end, int f)
-extern "C" Q_DECL_EXPORT
-QTextBlock::iterator *ritual_ZN10QTextBlock8iteratorC1EPK20QTextDocumentPrivateiii(
-    const QTextDocumentPrivate *priv,
-    int begin,
-    int end,
-    int f) {
-  return new QTextBlock::iterator(priv, begin, end, f);
-}
 
 //  QTextBlock::iterator::iterator()
 extern "C" Q_DECL_EXPORT
@@ -96,64 +86,13 @@ QTextBlock::iterator *ritual_ZN10QTextBlock8iteratorC1ERKS0_(
   return new QTextBlock::iterator(*other);
 }
 
-//  reads the data member const QTextDocumentPrivate *
-//      QTextBlock::iterator::p
-extern "C" Q_DECL_EXPORT
-const QTextDocumentPrivate *ritual_get_10QTextBlock8iterator1p(
-    QTextBlock::iterator *self) {
-  return self->p;
-}
 
-//  writes the data member const QTextDocumentPrivate *
-//      QTextBlock::iterator::p
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock8iterator1p(
-    QTextBlock::iterator *self,
-    const QTextDocumentPrivate *value) {
-  self->p = value;
-}
 
-//  reads the data member int QTextBlock::iterator::b
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextBlock8iterator1b(QTextBlock::iterator *self) {
-  return self->b;
-}
 
-//  writes the data member int QTextBlock::iterator::b
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock8iterator1b(
-    QTextBlock::iterator *self,
-    int value) {
-  self->b = value;
-}
 
-//  reads the data member int QTextBlock::iterator::e
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextBlock8iterator1e(QTextBlock::iterator *self) {
-  return self->e;
-}
 
-//  writes the data member int QTextBlock::iterator::e
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock8iterator1e(
-    QTextBlock::iterator *self,
-    int value) {
-  self->e = value;
-}
 
-//  reads the data member int QTextBlock::iterator::n
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextBlock8iterator1n(QTextBlock::iterator *self) {
-  return self->n;
-}
 
-//  writes the data member int QTextBlock::iterator::n
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock8iterator1n(
-    QTextBlock::iterator *self,
-    int value) {
-  self->n = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

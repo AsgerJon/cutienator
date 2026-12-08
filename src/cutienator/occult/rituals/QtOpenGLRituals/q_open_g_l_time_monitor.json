@@ -36,8 +36,6 @@
       "address", "address"
     ],
     "ritual_ZN18QOpenGLTimeMonitor5resetEv": ["nothing", "address"],
-    "ritual_ZN18QOpenGLTimeMonitor6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QOpenGLTimeMonitor6d_funcEv": ["address", "address"],
     "ritual_take_QOpenGLTimeMonitor": [
       "bool", "address", "chars", "address"
     ],

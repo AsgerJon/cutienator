@@ -129,24 +129,9 @@
     "ritual_ZN10Qt3DRender17QGeometryRenderer16sortIndexChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender17QGeometryRendererC1ERNS_24QGeometryRendererPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender17QGeometryRenderer6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender17QGeometryRenderer6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QGeometryRenderer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_Qt3DRender_QGeometryRenderer": ["address"],
-    "ritual_get_10Qt3DRender17QGeometryRenderer11m_sortIndex": [
-      "float", "address"
-    ],
-    "ritual_set_10Qt3DRender17QGeometryRenderer11m_sortIndex": [
-      "nothing", "address", "float"
-    ]
+    "ritual_method_list_Qt3DRender_QGeometryRenderer": ["address"]
   }
 }

@@ -8,10 +8,12 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QDockWidget may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1234,19 +1236,6 @@ void ritual_ZNK11QDockWidget15initStyleOptionEP22QStyleOptionDockWidget(
   self->initStyleOption(option);
 }
 
-//  QDockWidgetPrivate *QDockWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QDockWidgetPrivate *ritual_ZN11QDockWidget6d_funcEv(QDockWidget *self) {
-  return self->d_func();
-}
-
-//  const QDockWidgetPrivate *QDockWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDockWidgetPrivate *ritual_ZNK11QDockWidget6d_funcEv(
-    const QDockWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQDockWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1339,18 +1328,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDockWidget_ptr(QList<QDockWidget *> *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(dockwidget)
-#endif  // QT_CONFIG(dockwidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dockwidget)
-#if QT_CONFIG(dockwidget)
 
 //  the QMetaType of QList<QDockWidget *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

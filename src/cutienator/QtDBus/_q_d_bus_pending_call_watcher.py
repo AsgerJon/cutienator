@@ -231,8 +231,7 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
     self._noteCreation(QDBusPendingCallWatcher, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN23QDBusPendingCallWatcherC1ERK16QDBusPendingCallP7QObject',
-        self._valueOf(call, 'QDBusPendingCall'), self._addressOf(parent,
-        'QObject'),
+        self._valueOf(call, 'QDBusPendingCall'), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,6 +4,7 @@
 #include <QtDesigner/abstractwidgetdatabase.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <cstring>
 
 //  A QDesignerWidgetDataBaseInterface that Python can take functions over in. Every QDesignerWidgetDataBaseInterface
@@ -124,10 +125,10 @@ public:
   //  int QDesignerWidgetDataBaseInterface::count() const
   int count() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall0 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerWidgetDataBaseInterface::count();
   }
@@ -136,10 +137,10 @@ public:
   //      *QDesignerWidgetDataBaseInterface::item(int index) const
   QDesignerWidgetDataBaseItemInterface *item(int index) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall1 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall1>(taken[1]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QDesignerWidgetDataBaseItemInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerWidgetDataBaseItemInterface *>(cuteGiven);
     }
     return QDesignerWidgetDataBaseInterface::item(index);
   }
@@ -148,10 +149,10 @@ public:
   //      ItemInterface *item) const
   int indexOf(QDesignerWidgetDataBaseItemInterface *item) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall2 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall2>(taken[2]);
-      int given = call(this, item, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerWidgetDataBaseInterface::indexOf(item);
   }
@@ -162,10 +163,10 @@ public:
       int index,
       QDesignerWidgetDataBaseItemInterface *item) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall3 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall3>(taken[3]);
-      call(this, index, item, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall3>(taken[3]);
+      cuteCall(this, index, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDesignerWidgetDataBaseInterface::insert(index, item);
   }
@@ -174,10 +175,10 @@ public:
   //      ItemInterface *item)
   void append(QDesignerWidgetDataBaseItemInterface *item) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall4 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall4>(taken[4]);
-      call(this, item, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall4>(taken[4]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDesignerWidgetDataBaseInterface::append(item);
   }
@@ -186,10 +187,10 @@ public:
   //      bool resolveName) const
   int indexOfObject(QObject *object, bool resolveName) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall5 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall5>(taken[5]);
-      int given = call(this, object, resolveName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, object, resolveName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerWidgetDataBaseInterface::indexOfObject(object, resolveName);
   }
@@ -200,10 +201,10 @@ public:
       const QString &className,
       bool resolveName) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall6 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall6>(taken[6]);
-      int given = call(this, &className, resolveName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &className, resolveName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerWidgetDataBaseInterface::indexOfClassName(className, resolveName);
   }
@@ -212,10 +213,10 @@ public:
   //      *QDesignerWidgetDataBaseInterface::core() const
   QDesignerFormEditorInterface *core() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall7 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall7>(taken[7]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QDesignerFormEditorInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerFormEditorInterface *>(cuteGiven);
     }
     return QDesignerWidgetDataBaseInterface::core();
   }
@@ -224,10 +225,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall8 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall8 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -237,10 +238,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall9 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall9 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -250,10 +251,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall10 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall10 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -263,10 +264,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall11 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -276,10 +277,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall12 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -289,10 +290,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall13 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -302,10 +303,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseInterfaceCall14 call = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseInterfaceCall14 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseInterfaceCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -510,6 +511,23 @@ void ritual_ZN32QDesignerWidgetDataBaseInterface7changedEv(
   self->changed();
 }
 
+//  reads the data member QList<QDesignerWidgetDataBaseItemInterface *>
+//      QDesignerWidgetDataBaseInterface::m_items
+extern "C" Q_DECL_EXPORT
+QList<QDesignerWidgetDataBaseItemInterface *> *ritual_get_32QDesignerWidgetDataBaseInterface7m_items(
+    QDesignerWidgetDataBaseInterface *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<QDesignerWidgetDataBaseItemInterface *>
+//      QDesignerWidgetDataBaseInterface::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QDesignerWidgetDataBaseInterface7m_items(
+    QDesignerWidgetDataBaseInterface *self,
+    const QList<QDesignerWidgetDataBaseItemInterface *> *value) {
+  self->m_items = *value;
+}
+
 //  a Python function taken by a CuteQDesignerWidgetDataBaseInterface, for
 //      the function named by the key
 extern "C" Q_DECL_EXPORT
@@ -601,27 +619,4 @@ extern "C" Q_DECL_EXPORT
 QDesignerFormEditorInterface *ritual_own_ZNK32QDesignerWidgetDataBaseInterface4coreEv(
     const QDesignerWidgetDataBaseInterface *self) {
   return self->QDesignerWidgetDataBaseInterface::core();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
-//  reads the data member QList<QDesignerWidgetDataBaseItemInterface *>
-//      QDesignerWidgetDataBaseInterface::m_items
-extern "C" Q_DECL_EXPORT
-QList<QDesignerWidgetDataBaseItemInterface *> *ritual_get_32QDesignerWidgetDataBaseInterface7m_items(
-    QDesignerWidgetDataBaseInterface *self) {
-  return &self->m_items;
-}
-
-//  writes the data member QList<QDesignerWidgetDataBaseItemInterface *>
-//      QDesignerWidgetDataBaseInterface::m_items
-extern "C" Q_DECL_EXPORT
-void ritual_set_32QDesignerWidgetDataBaseInterface7m_items(
-    QDesignerWidgetDataBaseInterface *self,
-    const QList<QDesignerWidgetDataBaseItemInterface *> *value) {
-  self->m_items = *value;
 }

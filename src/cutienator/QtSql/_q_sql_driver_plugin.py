@@ -216,7 +216,7 @@ class QSqlDriverPlugin(QObject):
     #  QSqlDriverPlugin::QSqlDriverPlugin(QObject *parent)
     self._noteCreation(QSqlDriverPlugin, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN16QSqlDriverPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

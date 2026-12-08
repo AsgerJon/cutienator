@@ -1,35 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost.
-#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qlayoutitem.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
 #include <cstring>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/private/qlayoutengine_p.h>
-#include <QtGui/qevent.h>
-#include <QtWidgets/qstyle.h>
-#include <QtCore/qvariant.h>
-#include <QtWidgets/private/qwidget_p.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from src/widgets/kernel/qlayoutitem.cpp, line 712, as _ZNK13QWidgetItemV212useSizeCacheEv
-inline bool QWidgetItemV2::useSizeCache() const
-{
-    return wid->d_func()->widgetItem == this;
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  A QWidgetItemV2 that Python can take functions over in. Every QWidgetItemV2
 //  Python makes is one. Each function below asks the Python
@@ -121,10 +96,10 @@ public:
   //  QSize QWidgetItemV2::sizeHint() const
   QSize sizeHint() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call0 call = reinterpret_cast<CuteQWidgetItemV2Call0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call0 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidgetItemV2::sizeHint();
   }
@@ -132,10 +107,10 @@ public:
   //  QSize QWidgetItemV2::minimumSize() const
   QSize minimumSize() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call1 call = reinterpret_cast<CuteQWidgetItemV2Call1>(taken[1]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call1 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidgetItemV2::minimumSize();
   }
@@ -143,10 +118,10 @@ public:
   //  QSize QWidgetItemV2::maximumSize() const
   QSize maximumSize() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call2 call = reinterpret_cast<CuteQWidgetItemV2Call2>(taken[2]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call2 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call2>(taken[2]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidgetItemV2::maximumSize();
   }
@@ -154,10 +129,10 @@ public:
   //  int QWidgetItemV2::heightForWidth(int width) const
   int heightForWidth(int width) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call3 call = reinterpret_cast<CuteQWidgetItemV2Call3>(taken[3]);
-      int given = call(this, width, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call3 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call3>(taken[3]);
+      int cuteGiven = cuteCall(this, width, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetItemV2::heightForWidth(width);
   }
@@ -165,10 +140,10 @@ public:
   //  Qt::Orientations QWidgetItem::expandingDirections() const
   Qt::Orientations expandingDirections() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call4 call = reinterpret_cast<CuteQWidgetItemV2Call4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::Orientation>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call4 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::Orientation>::fromInt(cuteGiven);
     }
     return QWidgetItem::expandingDirections();
   }
@@ -176,10 +151,10 @@ public:
   //  bool QWidgetItem::isEmpty() const
   bool isEmpty() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call5 call = reinterpret_cast<CuteQWidgetItemV2Call5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call5 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetItem::isEmpty();
   }
@@ -187,10 +162,10 @@ public:
   //  void QWidgetItem::setGeometry(const QRect &a0)
   void setGeometry(const QRect &a0) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call6 call = reinterpret_cast<CuteQWidgetItemV2Call6>(taken[6]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call6 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call6>(taken[6]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidgetItem::setGeometry(a0);
   }
@@ -198,10 +173,10 @@ public:
   //  QRect QWidgetItem::geometry() const
   QRect geometry() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call7 call = reinterpret_cast<CuteQWidgetItemV2Call7>(taken[7]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call7 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call7>(taken[7]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidgetItem::geometry();
   }
@@ -209,10 +184,10 @@ public:
   //  QWidget *QWidgetItem::widget() const
   QWidget *widget() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call8 call = reinterpret_cast<CuteQWidgetItemV2Call8>(taken[8]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call8 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QWidgetItem::widget();
   }
@@ -220,10 +195,10 @@ public:
   //  bool QWidgetItem::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call9 call = reinterpret_cast<CuteQWidgetItemV2Call9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call9 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetItem::hasHeightForWidth();
   }
@@ -231,10 +206,10 @@ public:
   //  int QWidgetItem::minimumHeightForWidth(int a0) const
   int minimumHeightForWidth(int a0) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call10 call = reinterpret_cast<CuteQWidgetItemV2Call10>(taken[10]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call10 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call10>(taken[10]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetItem::minimumHeightForWidth(a0);
   }
@@ -242,10 +217,10 @@ public:
   //  QSizePolicy::ControlTypes QWidgetItem::controlTypes() const
   QSizePolicy::ControlTypes controlTypes() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call11 call = reinterpret_cast<CuteQWidgetItemV2Call11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSizePolicy::ControlType>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call11 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSizePolicy::ControlType>::fromInt(cuteGiven);
     }
     return QWidgetItem::controlTypes();
   }
@@ -253,10 +228,10 @@ public:
   //  void QLayoutItem::invalidate()
   void invalidate() override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call12 call = reinterpret_cast<CuteQWidgetItemV2Call12>(taken[12]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call12 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call12>(taken[12]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLayoutItem::invalidate();
   }
@@ -264,10 +239,10 @@ public:
   //  QLayout *QLayoutItem::layout()
   QLayout *layout() override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call13 call = reinterpret_cast<CuteQWidgetItemV2Call13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call13 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
     return QLayoutItem::layout();
   }
@@ -275,10 +250,10 @@ public:
   //  QSpacerItem *QLayoutItem::spacerItem()
   QSpacerItem *spacerItem() override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQWidgetItemV2Call14 call = reinterpret_cast<CuteQWidgetItemV2Call14>(taken[14]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSpacerItem *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetItemV2Call14 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSpacerItem *>(cuteGiven);
     }
     return QLayoutItem::spacerItem();
   }
@@ -322,25 +297,6 @@ int ritual_ZNK13QWidgetItemV214heightForWidthEi(
   return self->heightForWidth(width);
 }
 
-//  bool QWidgetItemV2::useSizeCache() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK13QWidgetItemV212useSizeCacheEv(const QWidgetItemV2 *self) {
-  return self->useSizeCache();
-}
-
-//  void QWidgetItemV2::updateCacheIfNecessary() const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK13QWidgetItemV222updateCacheIfNecessaryEv(
-    const QWidgetItemV2 *self) {
-  self->updateCacheIfNecessary();
-}
-
-//  void QWidgetItemV2::invalidateSizeCache()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QWidgetItemV219invalidateSizeCacheEv(QWidgetItemV2 *self) {
-  self->invalidateSizeCache();
-}
-
 //  a Python function taken by a CuteQWidgetItemV2, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -349,6 +305,12 @@ bool ritual_take_QWidgetItemV2(
     const char *key,
     void *call) {
   return static_cast<CuteQWidgetItemV2 *>(self)->take(key, call);
+}
+
+//  the QMetaType of QWidgetItemV2, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWidgetItemV2() {
+  return new QMetaType(QMetaType::fromType<QWidgetItemV2>());
 }
 
 //  QSize QWidgetItemV2::sizeHint() const
@@ -377,102 +339,4 @@ int ritual_own_ZNK13QWidgetItemV214heightForWidthEi(
     const QWidgetItemV2 *self,
     int width) {
   return self->QWidgetItemV2::heightForWidth(width);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSize QWidgetItemV2::q_cachedMinimumSize
-extern "C" Q_DECL_EXPORT
-QSize *ritual_get_13QWidgetItemV219q_cachedMinimumSize(QWidgetItemV2 *self) {
-  return &self->q_cachedMinimumSize;
-}
-
-//  writes the data member QSize QWidgetItemV2::q_cachedMinimumSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV219q_cachedMinimumSize(
-    QWidgetItemV2 *self,
-    const QSize *value) {
-  self->q_cachedMinimumSize = *value;
-}
-
-//  reads the data member QSize QWidgetItemV2::q_cachedSizeHint
-extern "C" Q_DECL_EXPORT
-QSize *ritual_get_13QWidgetItemV216q_cachedSizeHint(QWidgetItemV2 *self) {
-  return &self->q_cachedSizeHint;
-}
-
-//  writes the data member QSize QWidgetItemV2::q_cachedSizeHint
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV216q_cachedSizeHint(
-    QWidgetItemV2 *self,
-    const QSize *value) {
-  self->q_cachedSizeHint = *value;
-}
-
-//  reads the data member QSize QWidgetItemV2::q_cachedMaximumSize
-extern "C" Q_DECL_EXPORT
-QSize *ritual_get_13QWidgetItemV219q_cachedMaximumSize(QWidgetItemV2 *self) {
-  return &self->q_cachedMaximumSize;
-}
-
-//  writes the data member QSize QWidgetItemV2::q_cachedMaximumSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV219q_cachedMaximumSize(
-    QWidgetItemV2 *self,
-    const QSize *value) {
-  self->q_cachedMaximumSize = *value;
-}
-
-//  reads the data member short QWidgetItemV2::q_firstCachedHfw
-extern "C" Q_DECL_EXPORT
-short ritual_get_13QWidgetItemV216q_firstCachedHfw(QWidgetItemV2 *self) {
-  return self->q_firstCachedHfw;
-}
-
-//  writes the data member short QWidgetItemV2::q_firstCachedHfw
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV216q_firstCachedHfw(
-    QWidgetItemV2 *self,
-    short value) {
-  self->q_firstCachedHfw = value;
-}
-
-//  reads the data member short QWidgetItemV2::q_hfwCacheSize
-extern "C" Q_DECL_EXPORT
-short ritual_get_13QWidgetItemV214q_hfwCacheSize(QWidgetItemV2 *self) {
-  return self->q_hfwCacheSize;
-}
-
-//  writes the data member short QWidgetItemV2::q_hfwCacheSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV214q_hfwCacheSize(
-    QWidgetItemV2 *self,
-    short value) {
-  self->q_hfwCacheSize = value;
-}
-
-//  reads the data member void * QWidgetItemV2::d
-extern "C" Q_DECL_EXPORT
-void *ritual_get_13QWidgetItemV21d(QWidgetItemV2 *self) {
-  return self->d;
-}
-
-//  writes the data member void * QWidgetItemV2::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QWidgetItemV21d(QWidgetItemV2 *self, void *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QWidgetItemV2, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWidgetItemV2() {
-  return new QMetaType(QMetaType::fromType<QWidgetItemV2>());
 }

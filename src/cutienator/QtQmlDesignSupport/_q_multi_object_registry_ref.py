@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtQml import QQmlEngine
-  from . import QMultiObjectRegistryRefPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -240,7 +239,7 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+        self._addressOf(engine), self._addressOf(parent),
     ))
 
   @overload()
@@ -266,7 +265,7 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str)
@@ -309,7 +308,7 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineRK7QStringP7QObj'
         'ect',
-        self._addressOf(engine), key, self._addressOf(parent, 'QObject'),
+        self._addressOf(engine), key, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,28 +330,6 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QMultiObjectRegistryRefPrivate]:
-    """
-    Calls Qt's 'QMultiObjectRegistryRefPrivate
-    *QMultiObjectRegistryRef::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmultiobjectregistryref.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMultiObjectRegistryRefPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMultiObjectRegistryRefPrivate *QMultiObjectRegistryRef::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN23QMultiObjectRegistryRef6d_funcEv',
-    )
-    from . import QMultiObjectRegistryRefPrivate
-    return QMultiObjectRegistryRefPrivate._cuteAt(address)
 
   def objectsList(self) -> QList[QObject]:
     """
@@ -425,7 +402,7 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     #  void QMultiObjectRegistryRef::objectAdded(QObject *obj)
     self.uglySide.call(
         'ritual_ZN23QMultiObjectRegistryRef11objectAddedEP7QObject',
-        self._addressOf(obj, 'QObject'),
+        self._addressOf(obj),
     )
 
   @overload(QObject)
@@ -447,7 +424,7 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     #  void QMultiObjectRegistryRef::objectRemoved(QObject *obj)
     self.uglySide.call(
         'ritual_ZN23QMultiObjectRegistryRef13objectRemovedEP7QObject',
-        self._addressOf(obj, 'QObject'),
+        self._addressOf(obj),
     )
 
   def objects(self) -> QQmlListProperty:

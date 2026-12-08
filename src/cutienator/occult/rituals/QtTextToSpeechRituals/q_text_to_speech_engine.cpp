@@ -599,6 +599,13 @@ QString *ritual_ZN19QTextToSpeechEngine2trEPKcS1_i(
   return new QString(QTextToSpeechEngine::tr(s, c, n));
 }
 
+//  QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QTextToSpeechEngine *ritual_ZN19QTextToSpeechEngineC1EP7QObject(
+    QObject *parent) {
+  return new CuteQTextToSpeechEngine(parent);
+}
+
 //  QTextToSpeechEngine::~QTextToSpeechEngine()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QTextToSpeechEngineD1Ev(QTextToSpeechEngine *self) {
@@ -847,15 +854,4 @@ extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv(
     const QTextToSpeechEngine *self) {
   return static_cast<int>(self->QTextToSpeechEngine::capabilities().toInt());
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QTextToSpeechEngine *ritual_ZN19QTextToSpeechEngineC1EP7QObject(
-    QObject *parent) {
-  return new CuteQTextToSpeechEngine(parent);
 }

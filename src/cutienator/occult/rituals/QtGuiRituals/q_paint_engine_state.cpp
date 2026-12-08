@@ -8,6 +8,7 @@
 #include <QtGui/qtransform.h>
 #include <QtGui/qregion.h>
 #include <QtGui/qpainterpath.h>
+#include <QtCore/qmetatype.h>
 
 //  QPaintEngine::DirtyFlags QPaintEngineState::state() const
 extern "C" Q_DECL_EXPORT
@@ -132,16 +133,6 @@ bool ritual_ZNK17QPaintEngineState17penNeedsResolvingEv(
   return self->penNeedsResolving();
 }
 
-//  QPaintEngineState::~QPaintEngineState()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QPaintEngineStateD1Ev(QPaintEngineState *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QPaintEngineState::QPaintEngineState()
 extern "C" Q_DECL_EXPORT
 QPaintEngineState *ritual_ZN17QPaintEngineStateC1Ev() {
@@ -153,6 +144,12 @@ extern "C" Q_DECL_EXPORT
 QPaintEngineState *ritual_ZN17QPaintEngineStateC1ERKS_(
     const QPaintEngineState *other) {
   return new QPaintEngineState(*other);
+}
+
+//  QPaintEngineState::~QPaintEngineState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QPaintEngineStateD1Ev(QPaintEngineState *self) {
+  delete self;
 }
 
 //  reads the data member QPaintEngine::DirtyFlags
@@ -170,12 +167,6 @@ void ritual_set_17QPaintEngineState10dirtyFlags(
     int value) {
   self->dirtyFlags = QFlags<QPaintEngine::DirtyFlag>::fromInt(value);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPaintEngineState, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

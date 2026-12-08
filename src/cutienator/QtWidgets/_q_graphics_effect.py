@@ -21,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint, QRectF
   from ..QtGui import QPainter, QPixmap
-  from . import QGraphicsEffectPrivate, QGraphicsEffectSource
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QGraphicsEffectPrivate = WAIT['QGraphicsEffectPrivate']
   QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
   QRectF = WAIT['QRectF']
@@ -48,11 +46,11 @@ class QGraphicsEffect(QObject):
   -----------
 
   Every function of Qt's QGraphicsEffect that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'boundingRectFor',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'boundingRectFor',
   'boundingRect', 'isEnabled', 'setEnabled', 'update', 'enabledChanged',
   'draw', 'sourceChanged', 'updateBoundingRect', 'sourceIsPixmap',
-  'sourceBoundingRect', 'drawSource', 'sourcePixmap', 'd_func', 'source'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'sourceBoundingRect', 'drawSource', 'sourcePixmap'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +61,11 @@ class QGraphicsEffect(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsEffect::~QGraphicsEffect()': the destructor: Python never
     removes a C++ QGraphicsEffect.
-  - Qt's 'const QGraphicsEffectPrivate *QGraphicsEffect::d_func() const':
-    takes in Python what 'QGraphicsEffectPrivate *QGraphicsEffect::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 27 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -177,7 +172,7 @@ class QGraphicsEffect(QObject):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QGraphicsEffect is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject', 'QGraphicsEffectPrivate',)
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QGraphicsEffect Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -398,24 +393,6 @@ class QGraphicsEffect(QObject):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
-  def source(self) -> Optional[QGraphicsEffectSource]:
-    """
-    Calls Qt's 'QGraphicsEffectSource *QGraphicsEffect::source() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicseffect.html#source
-
-    Returns
-    -------
-
-    Optional[QGraphicsEffectSource]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsEffectSource *QGraphicsEffect::source() const
-    address = self.uglySide.call('ritual_ZNK15QGraphicsEffect6sourceEv')
-    from . import QGraphicsEffectSource
-    return QGraphicsEffectSource._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,42 +446,7 @@ class QGraphicsEffect(QObject):
     #  QGraphicsEffect::QGraphicsEffect(QObject *parent)
     self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QGraphicsEffectPrivate)
-  @overload(QGraphicsEffectPrivate, QObject)
-  @overload(QGraphicsEffectPrivate, NoneType)
-  def __init__(
-      self,
-      d: QGraphicsEffectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsEffect::QGraphicsEffect(QGraphicsEffectPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicseffect.html#QGraphicsEffect
-
-    Parameters
-    ----------
-
-    d : QGraphicsEffectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QGraphicsEffect::QGraphicsEffect(QGraphicsEffectPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN15QGraphicsEffectC1ER22QGraphicsEffectPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,21 +570,3 @@ class QGraphicsEffect(QObject):
         'ritual_ZN15QGraphicsEffect10drawSourceEP8QPainter',
         self._addressOf(painter),
     )
-
-  def d_func(self) -> Optional[QGraphicsEffectPrivate]:
-    """
-    Calls Qt's 'QGraphicsEffectPrivate *QGraphicsEffect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicseffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsEffectPrivate *QGraphicsEffect::d_func()
-    address = self.uglySide.call('ritual_ZN15QGraphicsEffect6d_funcEv')
-    from . import QGraphicsEffectPrivate
-    return QGraphicsEffectPrivate._cuteAt(address)

@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
   from ..QtGui import QMouseEvent, QPaintEvent, QRegion, QResizeEvent
   from ..QtGui import QWheelEvent
-  from . import QListViewPrivate, QStyleOptionViewItem
+  from . import QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +35,6 @@ else:
   QDropEvent = WAIT['QDropEvent']
   QEvent = WAIT['QEvent']
   QItemSelection = WAIT['QItemSelection']
-  QListViewPrivate = WAIT['QListViewPrivate']
   QModelIndex = WAIT['QModelIndex']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
@@ -64,7 +63,7 @@ class QListView(QAbstractItemView):
   -----------
 
   Every function of Qt's QListView that has a ritual and that Python can call
-  so far, 73 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
+  so far, 71 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
   'setFlow', 'flow', 'setWrapping', 'isWrapping', 'setResizeMode',
   'resizeMode', 'setLayoutMode', 'layoutMode', 'setSpacing', 'spacing',
   'setBatchSize', 'batchSize', 'setGridSize', 'gridSize', 'setViewMode',
@@ -81,9 +80,8 @@ class QListView(QAbstractItemView):
   'paintEvent', 'horizontalOffset', 'verticalOffset', 'moveCursor',
   'rectForIndex', 'setPositionForIndex', 'setSelection',
   'visualRegionForSelection', 'selectedIndexes', 'updateGeometries',
-  'isIndexHidden', 'selectionChanged', 'currentChanged', 'viewportSizeHint',
-  'visualIndex', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'isIndexHidden', 'selectionChanged', 'currentChanged', 'viewportSizeHint'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,13 +92,11 @@ class QListView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QListView::~QListView()': the destructor: Python never removes a
     C++ QListView.
-  - Qt's 'const QListViewPrivate *QListView::d_func() const': takes in Python
-    what 'QListViewPrivate *QListView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 83 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 83 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -215,12 +211,6 @@ class QListView(QAbstractItemView):
   #  The signals Qt declares in QListView, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('indexesMoved',)
-
-  #  What C++ makes a QListView of, unasked, where a QListView is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QListView is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QListViewPrivate',)
 
   #  A C++ QListView Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -684,26 +674,6 @@ class QListView(QAbstractItemView):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(QModelIndex)
-  def visualIndex(self, index: QModelIndex) -> int:
-    """
-    Calls Qt's 'int QListView::visualIndex(const QModelIndex &index) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#visualIndex
-
-    Parameters
-    ----------
-
-    index : QModelIndex
-      Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own.
-    """
-    #  int QListView::visualIndex(const QModelIndex &index) const
-    return self.uglySide.call(
-        'ritual_ZNK9QListView11visualIndexERK11QModelIndex',
-        self._valueOf(index),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1083,37 +1053,6 @@ class QListView(QAbstractItemView):
     self._noteCreation(QListView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QListViewC1EP7QWidget',
         self._addressOf(parent),
-    ))
-
-  @overload(QListViewPrivate)
-  @overload(QListViewPrivate, QWidget)
-  @overload(QListViewPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QListViewPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QListView::QListView(QListViewPrivate
-    &a0, QWidget *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#QListView
-
-    Parameters
-    ----------
-
-    dd : QListViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QListView::QListView(QListViewPrivate &a0, QWidget *parent)
-    self._noteCreation(QListView, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QListViewC1ER16QListViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1751,21 +1690,3 @@ class QListView(QAbstractItemView):
     self.uglySide.call(
         ritual, self._valueOf(current), self._valueOf(previous),
     )
-
-  def d_func(self) -> Optional[QListViewPrivate]:
-    """
-    Calls Qt's 'QListViewPrivate *QListView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QListViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QListViewPrivate *QListView::d_func()
-    address = self.uglySide.call('ritual_ZN9QListView6d_funcEv')
-    from . import QListViewPrivate
-    return QListViewPrivate._cuteAt(address)

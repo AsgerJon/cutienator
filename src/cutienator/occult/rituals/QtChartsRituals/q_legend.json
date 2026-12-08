@@ -10,7 +10,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN7QLegend2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN7QLegendC1EP6QChart": ["address", "address"],
     "ritual_ZN7QLegendD1Ev": ["nothing", "address"],
     "ritual_ZN7QLegend5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"

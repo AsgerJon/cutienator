@@ -415,7 +415,7 @@ class QHBarModelMapper(QBarModelMapper):
     #  QHBarModelMapper::QHBarModelMapper(QObject *parent)
     self._noteCreation(QHBarModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QHBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

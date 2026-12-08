@@ -2,6 +2,7 @@
 //  QtSql/qsqlerror.h, Qt 6.12.0. Changes made here are lost.
 #include <QtSql/qsqlerror.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QSqlError::QSqlError(const QString &driverText, const QString
 //      &databaseText, ErrorType type, const QString &nativeErrorCode)
@@ -103,12 +104,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK9QSqlError7isValidEv(const QSqlError *self) {
   return self->isValid();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSqlError, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

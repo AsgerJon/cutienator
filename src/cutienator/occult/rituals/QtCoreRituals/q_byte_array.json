@@ -422,27 +422,6 @@
     "ritual_ZgtRKDsRK10QByteArray": ["bool", "unsigned short", "address"],
     "ritual_ZleRKDsRK10QByteArray": ["bool", "unsigned short", "address"],
     "ritual_ZgeRKDsRK10QByteArray": ["bool", "unsigned short", "address"],
-    "ritual_ZN10QByteArray11reallocDataExN10QArrayData16AllocationOptionE": [
-      "nothing", "address", "long long", "int"
-    ],
-    "ritual_ZN10QByteArray15reallocGrowDataEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZN10QByteArray6expandEx": ["nothing", "address", "long long"],
-    "ritual_ZNK10QByteArray6verifyExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN10QByteArray13sliced_helperERS_xx": [
-      "address", "address", "long long", "long long"
-    ],
-    "ritual_ZN10QByteArray14toLower_helperERKS_": ["address", "address"],
-    "ritual_ZN10QByteArray14toLower_helperERS_": ["address", "address"],
-    "ritual_ZN10QByteArray14toUpper_helperERKS_": ["address", "address"],
-    "ritual_ZN10QByteArray14toUpper_helperERS_": ["address", "address"],
-    "ritual_ZN10QByteArray14trimmed_helperERKS_": ["address", "address"],
-    "ritual_ZN10QByteArray14trimmed_helperERS_": ["address", "address"],
-    "ritual_ZN10QByteArray17simplified_helperERKS_": ["address", "address"],
-    "ritual_ZN10QByteArray17simplified_helperERS_": ["address", "address"],
     "ritual_list_make_QByteArray": ["address"],
     "ritual_list_add_QByteArray": ["nothing", "address", "address"],
     "ritual_list_size_QByteArray": ["long long", "address"],

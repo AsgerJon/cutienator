@@ -56,8 +56,6 @@
     "ritual_ZN10Q3DScatter21selectedSeriesChangedEP16QScatter3DSeries": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Q3DScatter4dptrEv": ["address", "address"],
-    "ritual_ZNK10Q3DScatter5dptrcEv": ["address", "address"],
     "ritual_take_Q3DScatter": ["bool", "address", "chars", "address"],
     "ritual_method_list_Q3DScatter": ["address"]
   }

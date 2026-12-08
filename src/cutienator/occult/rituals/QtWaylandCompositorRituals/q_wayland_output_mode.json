@@ -19,16 +19,12 @@
     "ritual_ZNK18QWaylandOutputMode7isValidEv": ["bool", "address"],
     "ritual_ZNK18QWaylandOutputMode4sizeEv": ["address", "address"],
     "ritual_ZNK18QWaylandOutputMode11refreshRateEv": ["int", "address"],
-    "ritual_ZN18QWaylandOutputMode7setSizeERK5QSize": [
-      "nothing", "address", "address"
-    ],
+    "ritual_meta_type_QWaylandOutputMode": ["address"],
     "ritual_list_make_QWaylandOutputMode": ["address"],
     "ritual_list_add_QWaylandOutputMode": ["nothing", "address", "address"],
     "ritual_list_size_QWaylandOutputMode": ["long long", "address"],
     "ritual_list_at_QWaylandOutputMode": ["address", "address", "long long"],
     "ritual_list_drop_QWaylandOutputMode": ["nothing", "address"],
-    "ritual_get_18QWaylandOutputMode1d": ["address", "address"],
-    "ritual_meta_type_QWaylandOutputMode": ["address"],
     "ritual_list_meta_type_QWaylandOutputMode": ["address"],
     "ritual_list_meta_sequence_QWaylandOutputMode": ["address"]
   }

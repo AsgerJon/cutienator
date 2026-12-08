@@ -21,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
-  from . import QHostAddress, QNetworkProxy, QTcpServerPrivate, QTcpSocket
+  from . import QHostAddress, QNetworkProxy, QTcpSocket
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHostAddress = WAIT['QHostAddress']
   QNetworkProxy = WAIT['QNetworkProxy']
-  QTcpServerPrivate = WAIT['QTcpServerPrivate']
   QTcpSocket = WAIT['QTcpSocket']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,15 +47,15 @@ class QTcpServer(QObject):
   -----------
 
   Every function of Qt's QTcpServer that has a ritual and that Python can
-  call so far, 28 names in all: 'metaObject', 'tr', 'listen', 'close',
+  call so far, 27 names in all: 'metaObject', 'tr', 'listen', 'close',
   'isListening', 'setMaxPendingConnections', 'maxPendingConnections',
   'setListenBacklogSize', 'listenBacklogSize', 'serverPort', 'serverAddress',
   'socketDescriptor', 'setSocketDescriptor', 'waitForNewConnection',
   'hasPendingConnections', 'nextPendingConnection', 'serverError',
   'errorString', 'pauseAccepting', 'resumeAccepting', 'setProxy', 'proxy',
   'incomingConnection', 'addPendingConnection', 'newConnection',
-  'pendingConnectionAvailable', 'acceptError', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'pendingConnectionAvailable', 'acceptError'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +66,11 @@ class QTcpServer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTcpServer::~QTcpServer()': the destructor: Python never removes a
     C++ QTcpServer.
-  - Qt's 'const QTcpServerPrivate *QTcpServer::d_func() const': takes in
-    Python what 'QTcpServerPrivate *QTcpServer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 38 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 38 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -452,48 +449,7 @@ class QTcpServer(QObject):
     #  QTcpServer::QTcpServer(QObject *parent)
     self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QTcpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractSocket.SocketType, QTcpServerPrivate)
-  @overload(QAbstractSocket.SocketType, QTcpServerPrivate, QObject)
-  @overload(QAbstractSocket.SocketType, QTcpServerPrivate, NoneType)
-  def __init__(
-      self,
-      socketType: QAbstractSocket.SocketType,
-      dd: QTcpServerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
-    QTcpServerPrivate &dd, QObject *parent)', which is called at the first
-    use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtcpserver.html#QTcpServer
-
-    Parameters
-    ----------
-
-    socketType : QAbstractSocket.SocketType
-      Passed on as its number.
-
-    dd : QTcpServerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
-    #      QTcpServerPrivate &dd, QObject *parent)
-    self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN10QTcpServerC1EN15QAbstractSocket10SocketTypeER17QTcpServ'
-        'erPrivateP7QObject',
-        socketType.value, self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,24 +660,6 @@ class QTcpServer(QObject):
         'E',
         socketError.value,
     )
-
-  def d_func(self) -> Optional[QTcpServerPrivate]:
-    """
-    Calls Qt's 'QTcpServerPrivate *QTcpServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtcpserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTcpServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTcpServerPrivate *QTcpServer::d_func()
-    address = self.uglySide.call('ritual_ZN10QTcpServer6d_funcEv')
-    from . import QTcpServerPrivate
-    return QTcpServerPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QTcpServer *>': the list of QTcpServer, which

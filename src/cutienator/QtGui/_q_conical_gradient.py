@@ -140,7 +140,7 @@ class QConicalGradient(QGradient):
     #  void QConicalGradient::setCenter(const QPointF &center)
     self.uglySide.call(
         'ritual_ZN16QConicalGradient9setCenterERK7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float, float)
@@ -239,7 +239,7 @@ class QConicalGradient(QGradient):
     #      startAngle)
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QConicalGradientC1ERK7QPointFd',
-        self._valueOf(center, 'QPointF'), startAngle,
+        self._valueOf(center), startAngle,
     ))
 
   @overload(float, float, float)

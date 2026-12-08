@@ -474,11 +474,6 @@ void ritual_ZN12QPdfDocument16pageModelChangedEv(QPdfDocument *self) {
   self->pageModelChanged();
 }
 
-//  QString QPdfDocument::fileName() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK12QPdfDocument8fileNameEv(const QPdfDocument *self) {
-  return new QString(self->fileName());
-}
 
 //  a Python function taken by a CuteQPdfDocument, for the function named by
 //      the key

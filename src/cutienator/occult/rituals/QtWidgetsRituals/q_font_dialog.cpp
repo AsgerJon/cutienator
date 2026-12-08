@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1135,19 +1136,6 @@ QString *ritual_ZN11QFontDialog2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QFontDialog::tr(s, c, n));
-}
-
-//  QFontDialogPrivate *QFontDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QFontDialogPrivate *ritual_ZN11QFontDialog6d_funcEv(QFontDialog *self) {
-  return self->d_func();
-}
-
-//  const QFontDialogPrivate *QFontDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFontDialogPrivate *ritual_ZNK11QFontDialog6d_funcEv(
-    const QFontDialog *self) {
-  return self->d_func();
 }
 
 //  QFontDialog::QFontDialog(QWidget *parent)

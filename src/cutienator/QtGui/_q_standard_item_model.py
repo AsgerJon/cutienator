@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject, QMimeData, QModelIndex
   from ..QtCore import QBindable, QModelRoleDataSpan, QVariant
-  from . import QStandardItem, QStandardItemModelPrivate
+  from . import QStandardItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,7 +34,6 @@ else:
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
   QStandardItem = WAIT['QStandardItem']
-  QStandardItemModelPrivate = WAIT['QStandardItemModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -1386,7 +1385,7 @@ class QStandardItemModel(QAbstractItemModel):
     #  QStandardItemModel::QStandardItemModel(QObject *parent)
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStandardItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(int, int)
@@ -1423,43 +1422,7 @@ class QStandardItemModel(QAbstractItemModel):
     #      *parent)
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStandardItemModelC1EiiP7QObject',
-        rows, columns, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QStandardItemModelPrivate)
-  @overload(QStandardItemModelPrivate, QObject)
-  @overload(QStandardItemModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QStandardItemModelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QStandardItemModel::QStandardItemModel(QStandardItemModelPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstandarditemmodel.html#QStandardItemModel
-
-    Parameters
-    ----------
-
-    dd : QStandardItemModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QStandardItemModel::QStandardItemModel(QStandardItemModelPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN18QStandardItemModelC1ER25QStandardItemModelPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        rows, columns, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2174,24 +2137,6 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel11itemChangedEP13QStandardItem',
         self._addressOf(item),
     )
-
-  def d_func(self) -> Optional[QStandardItemModelPrivate]:
-    """
-    Calls Qt's 'QStandardItemModelPrivate *QStandardItemModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstandarditemmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QStandardItemModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStandardItemModelPrivate *QStandardItemModel::d_func()
-    address = self.uglySide.call('ritual_ZN18QStandardItemModel6d_funcEv')
-    from . import QStandardItemModelPrivate
-    return QStandardItemModelPrivate._cuteAt(address)
 
   def bindableSortRole(self) -> QBindable:
     """

@@ -23,13 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QList, QLocale, QMetaObject, QStringList
-  from . import QValue3DAxis, QValue3DAxisFormatterPrivate
+  from . import QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLocale = WAIT['QLocale']
-  QValue3DAxisFormatterPrivate = WAIT['QValue3DAxisFormatterPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -467,48 +466,9 @@ class QValue3DAxisFormatter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QValue3DAxisFormatterPrivate)
-  @overload(NoneType)
-  @overload(QValue3DAxisFormatterPrivate, QObject)
-  @overload(QValue3DAxisFormatterPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QValue3DAxisFormatterPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QValue3DAxisFormatter::QValue3DAxisFormatter(
-    QValue3DAxisFormatterPrivate *d, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#QValue3DAxisFormatter
-
-    Parameters
-    ----------
-
-    d : Optional[QValue3DAxisFormatterPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QValue3DAxisFormatter::QValue3DAxisFormatter(
-    #      QValue3DAxisFormatterPrivate *d, QObject *parent)
-    self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN21QValue3DAxisFormatterC1EP28QValue3DAxisFormatterPrivate'
-        'P7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
+  @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
     Notes what was given, for Qt's
@@ -529,7 +489,7 @@ class QValue3DAxisFormatter(QObject):
     self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN21QValue3DAxisFormatterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

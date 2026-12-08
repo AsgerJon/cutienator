@@ -919,12 +919,6 @@ bool ritual_ZN8QWebView5eventEP6QEvent(QWebView *self, QEvent *a0) {
   return self->event(a0);
 }
 
-//  QWebView::QWebView(QWebViewFactory::Hint a0)
-extern "C" Q_DECL_EXPORT
-QWebView *ritual_ZN8QWebViewC1EN15QWebViewFactory4HintE(
-    QWebViewFactory::Hint a0) {
-  return new CuteQWebView(a0);
-}
 
 //  a Python function taken by a CuteQWebView, for the function named by the
 //      key

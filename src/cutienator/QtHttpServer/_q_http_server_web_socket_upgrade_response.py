@@ -12,16 +12,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -46,10 +42,7 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHttpServerWebSocketUpgradeResponse that has a
   ritual and that Python can call so far, 7 names in all: 'swap', 'type',
   'denyStatus', 'denyMessage', 'accept', 'deny', 'passToNext'. It can be made
-  from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QHttpServerWebSocketUpgradeResponse that Python can read are attributes, 4
-  in all: 'responseType', 'errorStatus', 'errorMessage', 'reserved'; see the
-  section 'NAMESPACE'.
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +62,11 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     &QHttpServerWebSocketUpgradeResponse::operator=(
     QHttpServerWebSocketUpgradeResponse &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'writes the data member void *
-    QHttpServerWebSocketUpgradeResponse::reserved': a data member of a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 1 not a gap; 1 forbidden.
+  4 of the 17 functions Qt declares: 3 not a gap; 1 forbidden.
 
   What to expect
   --------------
@@ -234,13 +224,6 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerWebSocketUpgradeResponse'
 
-  #  What C++ makes a QHttpServerWebSocketUpgradeResponse of, unasked, where
-  #  a QHttpServerWebSocketUpgradeResponse is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a QHttpServerWebSocketUpgradeResponse is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QHttpServerWebSocketUpgradeResponse.ResponseType',)
-
   #  Qt's '~QHttpServerWebSocketUpgradeResponse()'. Naming it makes this a
   #  value class: Python owns every C++ QHttpServerWebSocketUpgradeResponse
   #  behind a cute one, and removes it by this ritual.
@@ -251,75 +234,12 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHttpServerWebSocketUpgradeResponse, each read
-  #  and written by rituals of its own. A member that is a value of a class
-  #  is read in place: what reading it gives stands for the member itself, so
-  #  a change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  responseType = Field()
-  errorStatus = Field()
-  errorMessage = Field()
-  reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @responseType.GET
-  def _getResponseType(self) -> ResponseType:
-    """
-    Reads Qt's data member 'QHttpServerWebSocketUpgradeResponse::ResponseType
-    QHttpServerWebSocketUpgradeResponse::responseType'.
-    """
-    #  reads the data member ResponseType
-    #      QHttpServerWebSocketUpgradeResponse::responseType
-    return QHttpServerWebSocketUpgradeResponse.ResponseType(
-        self.uglySide.call(
-            'ritual_get_35QHttpServerWebSocketUpgradeResponse12responseType',
-        ))
-
-  @errorStatus.GET
-  def _getErrorStatus(self) -> int:
-    """
-    Reads Qt's data member 'int
-    QHttpServerWebSocketUpgradeResponse::errorStatus'.
-    """
-    #  reads the data member int
-    #      QHttpServerWebSocketUpgradeResponse::errorStatus
-    return self.uglySide.call(
-        'ritual_get_35QHttpServerWebSocketUpgradeResponse11errorStatus',
-    )
-
-  @errorMessage.GET
-  def _getErrorMessage(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray
-    QHttpServerWebSocketUpgradeResponse::errorMessage' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QHttpServerWebSocketUpgradeResponse. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QByteArray
-    #      QHttpServerWebSocketUpgradeResponse::errorMessage
-    address = self.uglySide.call(
-        'ritual_get_35QHttpServerWebSocketUpgradeResponse12errorMessage',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
-
-  @reserved.GET
-  def _getReserved(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void *
-    QHttpServerWebSocketUpgradeResponse::reserved'.
-    """
-    #  reads the data member void *
-    #      QHttpServerWebSocketUpgradeResponse::reserved
-    return self.uglySide.call(
-        'ritual_get_35QHttpServerWebSocketUpgradeResponse8reserved',
-    )
 
   def type(self) -> ResponseType:
     """
@@ -381,57 +301,6 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @responseType.SET
-  def _setResponseType(self, value: ResponseType) -> None:
-    """
-    Writes Qt's data member
-    'QHttpServerWebSocketUpgradeResponse::ResponseType
-    QHttpServerWebSocketUpgradeResponse::responseType'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QHttpServerWebSocketUpgradeResponse.ResponseType):
-      raise TypeException(
-          'responseType', value, QHttpServerWebSocketUpgradeResponse.ResponseType)
-    #  writes the data member ResponseType
-    #      QHttpServerWebSocketUpgradeResponse::responseType
-    self.uglySide.call(
-        'ritual_set_35QHttpServerWebSocketUpgradeResponse12responseType',
-        value.value,
-    )
-
-  @errorStatus.SET
-  def _setErrorStatus(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int
-    QHttpServerWebSocketUpgradeResponse::errorStatus'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('errorStatus', value, int)
-    #  writes the data member int
-    #      QHttpServerWebSocketUpgradeResponse::errorStatus
-    self.uglySide.call(
-        'ritual_set_35QHttpServerWebSocketUpgradeResponse11errorStatus',
-        value,
-    )
-
-  @errorMessage.SET
-  def _setErrorMessage(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray
-    QHttpServerWebSocketUpgradeResponse::errorMessage'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('errorMessage', value, QByteArray)
-    #  writes the data member QByteArray
-    #      QHttpServerWebSocketUpgradeResponse::errorMessage
-    self.uglySide.call(
-        'ritual_set_35QHttpServerWebSocketUpgradeResponse12errorMessage',
-        self._valueOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,71 +351,6 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
             'QtHttpServer',
             'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ERKS_',
             self._valueOf(other),
-        ))
-
-  @overload(ResponseType)
-  def __init__(self, type: ResponseType) -> None:
-    """
-    Notes what was given, for Qt's 'QHttpServerWebSocketUpgradeResponse::
-    QHttpServerWebSocketUpgradeResponse(ResponseType type)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverwebsocketupgraderesponse.html
-
-    Parameters
-    ----------
-
-    type : ResponseType
-      Passed on as its number.
-    """
-    #  QHttpServerWebSocketUpgradeResponse::
-    #      QHttpServerWebSocketUpgradeResponse(ResponseType type)
-    self._noteCreation(
-        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.callFrom(
-            'QtHttpServer',
-            'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ENS_12Response'
-            'TypeE',
-            type.value,
-        ))
-
-  @overload(ResponseType, int, QByteArray)
-  def __init__(
-      self,
-      type: ResponseType,
-      status: int,
-      message: QByteArray,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QHttpServerWebSocketUpgradeResponse::
-    QHttpServerWebSocketUpgradeResponse(ResponseType type, int status,
-    QByteArray message)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverwebsocketupgraderesponse.html
-
-    Parameters
-    ----------
-
-    type : ResponseType
-      Passed on as its number.
-
-    status : int
-      Passed on as it is.
-
-    message : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-    """
-    #  QHttpServerWebSocketUpgradeResponse::
-    #      QHttpServerWebSocketUpgradeResponse(ResponseType type, int status,
-    #      QByteArray message)
-    self._noteCreation(
-        QHttpServerWebSocketUpgradeResponse, lambda: Rituals.callFrom(
-            'QtHttpServer',
-            'ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ENS_12Response'
-            'TypeEi10QByteArray',
-            type.value, status, self._valueOf(message),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

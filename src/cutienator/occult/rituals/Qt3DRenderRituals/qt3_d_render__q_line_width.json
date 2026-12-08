@@ -34,8 +34,6 @@
     "ritual_ZN10Qt3DRender10QLineWidth13smoothChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DRender10QLineWidth6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QLineWidth6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QLineWidth": [
       "bool", "address", "chars", "address"
     ],

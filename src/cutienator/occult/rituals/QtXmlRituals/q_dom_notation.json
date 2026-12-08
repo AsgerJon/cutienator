@@ -10,9 +10,6 @@
     "ritual_ZNK12QDomNotation8publicIdEv": ["text", "address"],
     "ritual_ZNK12QDomNotation8systemIdEv": ["text", "address"],
     "ritual_ZNK12QDomNotation8nodeTypeEv": ["int", "address"],
-    "ritual_ZN12QDomNotationC1EP19QDomNotationPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN12QDomNotationD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDomNotation": ["address"]
   }

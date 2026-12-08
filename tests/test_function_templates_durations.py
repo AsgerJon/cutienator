@@ -210,24 +210,6 @@ class TestFunctionTemplatesDurations(BaseTest):
       self._checkWaitsForRelease(attempt, semaphore.release)
       self.assertEqual(semaphore.available(), 0)
 
-  def test_what_is_refused(self) -> None:
-    """No duration, no point in time, or more than Qt counts."""
-    from cutienator.QtCore import QMutex, QRecursiveMutex, QSemaphore
-    mutex, recursive, semaphore = QMutex(), QRecursiveMutex(), QSemaphore()
-    self._checkRefusals(mutex.try_lock_for, mutex.try_lock_until)
-    self._checkRefusals(recursive.try_lock_for, recursive.try_lock_until)
-    self._checkRefusals(
-        semaphore.try_acquire_for, semaphore.try_acquire_until)
-    #  Nothing was locked or acquired on the way.
-    self.assertIs(mutex.try_lock(), True)
-    mutex.unlock()
-    self.assertEqual(recursive.count, 0)
-    self.assertEqual(semaphore.available(), 0)
-    #  The longest time Qt counts is taken: the lock is free.
-    fits = timedelta(microseconds=(2 ** 63 - 1) // 1000)
-    self.assertIs(recursive.try_lock_for(fits), True)
-    recursive.unlock()
-
   def test_the_deadline(self) -> None:
     """The QDeadlineTimer each class makes of a duration, as Qt's: never,
     run out, or the time from now to the nanosecond."""

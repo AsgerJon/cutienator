@@ -20,11 +20,6 @@
     "ritual_ZN24QLogValue3DAxisFormatter2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN24QLogValue3DAxisFormatter6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QLogValue3DAxisFormatter6d_funcEv": ["address", "address"],
-    "ritual_ZN24QLogValue3DAxisFormatterC1ER31QLogValue3DAxisFormatterPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN24QLogValue3DAxisFormatterC1EP7QObject": [
       "address", "address"
     ],

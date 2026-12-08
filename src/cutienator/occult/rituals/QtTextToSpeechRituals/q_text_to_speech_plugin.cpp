@@ -7,6 +7,7 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTextToSpeechPlugin that Python can take functions over in. Every QTextToSpeechPlugin
 //  Python makes is one. Each function below asks the Python
@@ -60,10 +61,6 @@ QTextToSpeechEngine *ritual_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineER
   return self->createTextToSpeechEngine(*parameters, parent, errorString);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QTextToSpeechPlugin::QTextToSpeechPlugin()
 extern "C" Q_DECL_EXPORT
 QTextToSpeechPlugin *ritual_ZN19QTextToSpeechPluginC1Ev() {
@@ -76,26 +73,6 @@ extern "C" Q_DECL_EXPORT
 QTextToSpeechPlugin *ritual_ZN19QTextToSpeechPluginC1ERKS_(
     const QTextToSpeechPlugin *other) {
   return new CuteQTextToSpeechPlugin(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  QTextToSpeechEngine *QTextToSpeechPlugin::createTextToSpeechEngine(const
-//      QVariantMap &parameters, QObject *parent, QString *errorString) const
-extern "C" Q_DECL_EXPORT
-QTextToSpeechEngine *ritual_own_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineERK4QMapI7QString8QVariantEP7QObjectPS1_(
-    const QTextToSpeechPlugin *self,
-    const QMap<QString, QVariant> *parameters,
-    QObject *parent,
-    QString *errorString) {
-  return self->QTextToSpeechPlugin::createTextToSpeechEngine(
-      *parameters,
-      parent,
-      errorString);
 }
 
 //  a Python function taken by a CuteQTextToSpeechPlugin, for the function
@@ -112,4 +89,18 @@ bool ritual_take_QTextToSpeechPlugin(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTextToSpeechPlugin() {
   return new QMetaType(QMetaType::fromType<QTextToSpeechPlugin>());
+}
+
+//  QTextToSpeechEngine *QTextToSpeechPlugin::createTextToSpeechEngine(const
+//      QVariantMap &parameters, QObject *parent, QString *errorString) const
+extern "C" Q_DECL_EXPORT
+QTextToSpeechEngine *ritual_own_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineERK4QMapI7QString8QVariantEP7QObjectPS1_(
+    const QTextToSpeechPlugin *self,
+    const QMap<QString, QVariant> *parameters,
+    QObject *parent,
+    QString *errorString) {
+  return self->QTextToSpeechPlugin::createTextToSpeechEngine(
+      *parameters,
+      parent,
+      errorString);
 }

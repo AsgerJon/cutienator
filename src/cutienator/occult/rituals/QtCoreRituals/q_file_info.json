@@ -5,7 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN9QFileInfoC1EP16QFileInfoPrivate": ["address", "address"],
     "ritual_ZN9QFileInfoC1Ev": ["address"],
     "ritual_ZN9QFileInfoC1ERK7QString": ["address", "text"],
     "ritual_ZN9QFileInfoC1ERK11QFileDevice": ["address", "address"],
@@ -122,8 +121,6 @@
     "ritual_ZN9QFileInfo4statEv": ["nothing", "address"],
     "ritual_ZeqRK9QFileInfoS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QFileInfoS1_": ["bool", "address", "address"],
-    "ritual_ZN9QFileInfo6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QFileInfo6d_funcEv": ["address", "address"],
     "ritual_list_make_QFileInfo": ["address"],
     "ritual_list_add_QFileInfo": ["nothing", "address", "address"],
     "ritual_list_size_QFileInfo": ["long long", "address"],

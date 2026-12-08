@@ -36,7 +36,12 @@ class MetaTypeExpert(RitualExpert):
     'CuteClassExpert.planMethodList' does for a QObject, for its enums
     ('QMetaEnum.fromType') and 'QMetaObject.staticMetaObject'.
 
-  A class of a template ('<' in its name) gets neither. Where the
+  A class of a template ('<' in its name) gets neither, and a class
+  that declares a constructor or its destructor 'private' gets no
+  QMetaType: 'fromType' would make and remove objects through them, as
+  'QStandardPaths()', which Qt declares only so that nobody calls it and
+  defines nowhere; cutienator covers Qt's public API alone (his decision
+  of 2026-12-08). Where the
   compiler refuses one for a class, 'ProbeExpert' takes it out with
   what the compiler said, as any other ritual.
   """
@@ -75,11 +80,29 @@ class MetaTypeExpert(RitualExpert):
     if '<' in className:
       return []
     plans = []  # type: List[Record]
-    if not generator.getExpert(CuteClassExpert).isQObject():
+    if not generator.getExpert(CuteClassExpert).isQObject() and (
+        not self._declaresPrivateMaking()):
       plans.append(self._planMetaType())
     if self.isGadget():
       plans.append(self._planGadgetMethodList())
     return plans
+
+  def _declaresPrivateMaking(self) -> bool:
+    """Says whether the class declares a constructor or its destructor
+    'private', and not deleted; see the class."""
+    generator = self.getGenerator()
+    record = generator._readRecord(generator.getClassName())
+    access = 'private' if record.get('tagUsed') == 'class' else 'public'
+    for member in record.get('inner', ()):
+      if not isinstance(member, dict) or member.get('isImplicit'):
+        continue
+      kind = member.get('kind')
+      if kind == 'AccessSpecDecl':
+        access = member['access']
+      elif kind in ('CXXConstructorDecl', 'CXXDestructorDecl') and (
+          access == 'private' and not member.get('explicitlyDeleted')):
+        return True
+    return False
 
   def _planMetaType(self) -> Record:
     """Works out the ritual giving the QMetaType of the class."""

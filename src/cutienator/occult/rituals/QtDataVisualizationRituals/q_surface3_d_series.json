@@ -78,11 +78,6 @@
     "ritual_ZN16QSurface3DSeries21wireframeColorChangedERK6QColor": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QSurface3DSeriesC1EP23QSurface3DSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QSurface3DSeries4dptrEv": ["address", "address"],
-    "ritual_ZNK16QSurface3DSeries5dptrcEv": ["address", "address"],
     "ritual_take_QSurface3DSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSurface3DSeries": ["address"],
     "ritual_list_make_QSurface3DSeries_ptr": ["address"],

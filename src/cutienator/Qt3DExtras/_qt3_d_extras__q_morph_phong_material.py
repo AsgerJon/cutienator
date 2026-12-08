@@ -15,7 +15,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,12 +45,12 @@ class QMorphPhongMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QMorphPhongMaterial that has a ritual
-  and that Python can call so far, 18 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 17 names in all: 'metaObject', 'tr',
   'ambient', 'diffuse', 'specular', 'shininess', 'interpolator',
   'setAmbient', 'setDiffuse', 'setSpecular', 'setShininess',
   'setInterpolator', 'ambientChanged', 'diffuseChanged', 'specularChanged',
-  'shininessChanged', 'interpolatorChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'shininessChanged', 'interpolatorChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +61,11 @@ class QMorphPhongMaterial(Qt3DRender.QMaterial):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QMorphPhongMaterial::~QMorphPhongMaterial()': the
     destructor: Python never removes a C++ Qt3DExtras::QMorphPhongMaterial.
-  - Qt's 'const QMorphPhongMaterialPrivate
-    *Qt3DExtras::QMorphPhongMaterial::d_func() const': takes in Python what
-    'QMorphPhongMaterialPrivate *Qt3DExtras::QMorphPhongMaterial::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  4 of the 25 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -566,24 +561,3 @@ class QMorphPhongMaterial(Qt3DRender.QMaterial):
         'ritual_ZN10Qt3DExtras19QMorphPhongMaterial19interpolatorChangedEf',
         interpolator,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QMorphPhongMaterialPrivate]:
-    """
-    Calls Qt's 'QMorphPhongMaterialPrivate
-    *Qt3DExtras::QMorphPhongMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qmorphphongmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QMorphPhongMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMorphPhongMaterialPrivate *Qt3DExtras::QMorphPhongMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras19QMorphPhongMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QMorphPhongMaterialPrivate._cuteAt(address)

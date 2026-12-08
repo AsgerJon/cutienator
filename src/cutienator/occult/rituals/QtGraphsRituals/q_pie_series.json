@@ -96,9 +96,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN10QPieSeries17handleSliceChangeEv": ["nothing", "address"],
-    "ritual_ZN10QPieSeriesC1ER17QPieSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10QPieSeries17componentCompleteEv": ["nothing", "address"],
     "ritual_ZN10QPieSeries5addedERK5QListIP9QPieSliceE": [
       "nothing", "address", "address"
@@ -145,8 +142,6 @@
     "ritual_ZN10QPieSeries18sliceLabelsChangedERK5QListI7QStringE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QPieSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QPieSeries6d_funcEv": ["address", "address"],
     "ritual_take_QPieSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPieSeries": ["address"],
     "ritual_own_ZNK10QPieSeries4typeEv": ["int", "address"],

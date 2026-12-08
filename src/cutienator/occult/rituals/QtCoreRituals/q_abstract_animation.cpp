@@ -571,14 +571,6 @@ void ritual_ZN18QAbstractAnimation14setCurrentTimeEi(
   self->setCurrentTime(msecs);
 }
 
-//  QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractAnimation *ritual_ZN18QAbstractAnimationC1ER25QAbstractAnimationPrivateP7QObject(
-    QAbstractAnimationPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractAnimation(*dd, parent);
-}
 
 //  bool QAbstractAnimation::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
@@ -615,19 +607,7 @@ void ritual_ZN18QAbstractAnimation15updateDirectionENS_9DirectionE(
   self->updateDirection(direction);
 }
 
-//  QAbstractAnimationPrivate *QAbstractAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractAnimationPrivate *ritual_ZN18QAbstractAnimation6d_funcEv(
-    QAbstractAnimation *self) {
-  return self->d_func();
-}
 
-//  const QAbstractAnimationPrivate *QAbstractAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractAnimationPrivate *ritual_ZNK18QAbstractAnimation6d_funcEv(
-    const QAbstractAnimation *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractAnimation, for the function
 //      named by the key

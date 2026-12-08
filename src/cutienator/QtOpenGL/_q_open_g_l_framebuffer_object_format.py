@@ -12,19 +12,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLFramebufferObject
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
@@ -41,12 +32,10 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLFramebufferObjectFormat that has a ritual and
-  that Python can call so far, 13 names in all: 'setSamples', 'samples',
+  that Python can call so far, 12 names in all: 'setSamples', 'samples',
   'setMipmap', 'mipmap', 'setAttachment', 'attachment', 'setTextureTarget',
   'textureTarget', 'setInternalTextureFormat', 'internalTextureFormat',
-  '__eq__', '__ne__', 'detach'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QOpenGLFramebufferObjectFormat that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +47,11 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLFramebufferObjectFormat::~QOpenGLFramebufferObjectFormat()':
     the destructor: Python removes its C++ QOpenGLFramebufferObjectFormat by
     it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 17 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -95,32 +89,12 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpenGLFramebufferObjectFormat, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QOpenGLFramebufferObjectFormatPrivate]:
-    """
-    Reads Qt's data member 'QOpenGLFramebufferObjectFormatPrivate *
-    QOpenGLFramebufferObjectFormat::d'.
-    """
-    #  reads the data member QOpenGLFramebufferObjectFormatPrivate *
-    #      QOpenGLFramebufferObjectFormat::d
-    address = self.uglySide.call(
-        'ritual_get_30QOpenGLFramebufferObjectFormat1d',
-    )
-    from . import QOpenGLFramebufferObjectFormatPrivate
-    return QOpenGLFramebufferObjectFormatPrivate._cuteAt(address)
 
   def samples(self) -> int:
     """
@@ -198,24 +172,6 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QOpenGLFramebufferObjectFormatPrivate) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFramebufferObjectFormatPrivate *
-    QOpenGLFramebufferObjectFormat::d'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFramebufferObjectFormatPrivate
-    if not isinstance(value, (QOpenGLFramebufferObjectFormatPrivate, NoneType)):
-      raise TypeException(
-          'd', value, QOpenGLFramebufferObjectFormatPrivate, NoneType)
-    #  writes the data member QOpenGLFramebufferObjectFormatPrivate *
-    #      QOpenGLFramebufferObjectFormat::d
-    self.uglySide.call(
-        'ritual_set_30QOpenGLFramebufferObjectFormat1d',
-        self._addressOf(value),
-    )
 
   @overload(int)
   def setSamples(self, samples: int) -> None:
@@ -478,13 +434,3 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QOpenGLFramebufferObjectFormat::detach()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglframebufferobjectformat.html#detach
-    """
-    #  void QOpenGLFramebufferObjectFormat::detach()
-    self.uglySide.call('ritual_ZN30QOpenGLFramebufferObjectFormat6detachEv')

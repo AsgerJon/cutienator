@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,11 +39,10 @@ class QDispatchCompute(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QDispatchCompute that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'workGroupX', 'workGroupY', 'workGroupZ', 'setWorkGroupX', 'setWorkGroupY',
   'setWorkGroupZ', 'workGroupXChanged', 'workGroupYChanged',
-  'workGroupZChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'workGroupZChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QDispatchCompute(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QDispatchCompute::~QDispatchCompute()': the destructor:
     Python never removes a C++ Qt3DRender::QDispatchCompute.
-  - Qt's 'const QDispatchComputePrivate
-    *Qt3DRender::QDispatchCompute::d_func() const': takes in Python what
-    'QDispatchComputePrivate *Qt3DRender::QDispatchCompute::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -377,24 +373,3 @@ class QDispatchCompute(Qt3DRender.QFrameGraphNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender16QDispatchCompute17workGroupZChangedEv',
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QDispatchComputePrivate]:
-    """
-    Calls Qt's 'QDispatchComputePrivate
-    *Qt3DRender::QDispatchCompute::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qdispatchcompute.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QDispatchComputePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDispatchComputePrivate *Qt3DRender::QDispatchCompute::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender16QDispatchCompute6d_funcEv',
-    )
-    return Qt3DRender.QDispatchComputePrivate._cuteAt(address)

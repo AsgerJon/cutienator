@@ -77,35 +77,6 @@ void ritual_ZN22QWebEngineHistoryModel5resetEv(
   self->reset();
 }
 
-//  QWebEngineHistoryModel::QWebEngineHistoryModel(QWebEngineHistoryModelPriv
-//      ate *a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineHistoryModel *ritual_ZN22QWebEngineHistoryModelC1EP29QWebEngineHistoryModelPrivate(
-    QWebEngineHistoryModelPrivate *a0) {
-  return new QWebEngineHistoryModel(a0);
-}
-
-//  QWebEngineHistoryModel::~QWebEngineHistoryModel()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN22QWebEngineHistoryModelD1Ev(QWebEngineHistoryModel *self) {
-  delete self;
-}
-
-//  QWebEngineHistoryModelPrivate *QWebEngineHistoryModel::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineHistoryModelPrivate *ritual_ZN22QWebEngineHistoryModel6d_funcEv(
-    QWebEngineHistoryModel *self) {
-  return self->d_func();
-}
-
-//  const QWebEngineHistoryModelPrivate *QWebEngineHistoryModel::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QWebEngineHistoryModelPrivate *ritual_ZNK22QWebEngineHistoryModel6d_funcEv(
-    const QWebEngineHistoryModel *self) {
-  return self->d_func();
-}
-
 //  int QWebEngineHistoryModel::rowCount(const QModelIndex &parent) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK22QWebEngineHistoryModel8rowCountERK11QModelIndex(
@@ -122,4 +93,12 @@ QVariant *ritual_own_ZNK22QWebEngineHistoryModel4dataERK11QModelIndexi(
     const QModelIndex *index,
     int role) {
   return new QVariant(self->QWebEngineHistoryModel::data(*index, role));
+}
+
+//  QHash<int, QByteArray> QWebEngineHistoryModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK22QWebEngineHistoryModel9roleNamesEv(
+    const QWebEngineHistoryModel *self) {
+  return new QHash<int, QByteArray>(
+      self->QWebEngineHistoryModel::roleNames());
 }

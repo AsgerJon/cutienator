@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QList, QObject
+from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -44,10 +44,9 @@ class QSocketNotifier(QObject):
   -----------
 
   Every function of Qt's QSocketNotifier that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
-  'setSocket', 'socket', 'type', 'isValid', 'isEnabled', 'setEnabled',
-  'activated', 'event'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 10 names in all: 'metaObject', 'tr', 'setSocket',
+  'socket', 'type', 'isValid', 'isEnabled', 'setEnabled', 'activated',
+  'event'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,16 +55,13 @@ class QSocketNotifier(QObject):
     own inner workings.
   - Qt's 'int QSocketNotifier::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSocketNotifierPrivate *QSocketNotifier::d_func() const':
-    takes in Python what 'QSocketNotifierPrivate *QSocketNotifier::d_func()'
-    takes.
   - Qt's 'QSocketNotifier::~QSocketNotifier()': the destructor: Python never
     removes a C++ QSocketNotifier.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 21 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -305,7 +301,7 @@ class QSocketNotifier(QObject):
     #  QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QSocketNotifierC1ENS_4TypeEP7QObject',
-        type.value, self._addressOf(parent, 'QObject'),
+        type.value, self._addressOf(parent),
     ))
 
   @overload(int, Type)
@@ -341,7 +337,7 @@ class QSocketNotifier(QObject):
     #      *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QSocketNotifierC1ExNS_4TypeEP7QObject',
-        socket, type.value, self._addressOf(parent, 'QObject'),
+        socket, type.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,22 +359,6 @@ class QSocketNotifier(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSocketNotifierPrivate *QSocketNotifier::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsocketnotifier.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSocketNotifierPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QSocketNotifierPrivate *QSocketNotifier::d_func()
-    return self.uglySide.call('ritual_ZN15QSocketNotifier6d_funcEv')
 
   @overload(QSocketDescriptor, Type)
   def activated(
@@ -430,16 +410,3 @@ class QSocketNotifier(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSocketNotifier5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-
-#  Qt's 'QList<QSocketNotifier *>': the list of QSocketNotifier, which
-#  'QList[QSocketNotifier]' gives. It is made here, so that there is one as
-#  soon as there can be a QSocketNotifier.
-QList.createSpecialization(
-    QSocketNotifier, 'address',
-    make='ritual_list_make_QSocketNotifier_ptr',
-    add='ritual_list_add_QSocketNotifier_ptr',
-    size='ritual_list_size_QSocketNotifier_ptr',
-    at='ritual_list_at_QSocketNotifier_ptr',
-    drop='ritual_list_drop_QSocketNotifier_ptr',
-)

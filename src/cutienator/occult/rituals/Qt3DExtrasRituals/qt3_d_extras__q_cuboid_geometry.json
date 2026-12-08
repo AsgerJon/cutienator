@@ -96,15 +96,6 @@
     "ritual_ZN10Qt3DExtras15QCuboidGeometry23xyMeshResolutionChangedERK5QSize": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DExtras15QCuboidGeometryC1ERNS_22QCuboidGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras15QCuboidGeometry6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras15QCuboidGeometry6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QCuboidGeometry": [
       "bool", "address", "chars", "address"
     ],

@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject, QRegularExpression
-  from . import QItemModelSurfaceDataProxyPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,7 +47,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
   -----------
 
   Every function of Qt's QItemModelSurfaceDataProxy that has a ritual and
-  that Python can call so far, 72 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 71 names in all: 'metaObject', 'tr',
   'setItemModel', 'itemModel', 'setRowRole', 'rowRole', 'setColumnRole',
   'columnRole', 'setXPosRole', 'xPosRole', 'setYPosRole', 'yPosRole',
   'setZPosRole', 'zPosRole', 'setRowCategories', 'rowCategories',
@@ -82,17 +81,13 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     of Qt's own inner workings.
   - Qt's 'int QItemModelSurfaceDataProxy::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QItemModelSurfaceDataProxyPrivate
-    *QItemModelSurfaceDataProxy::d_func() const': takes in Python what
-    'QItemModelSurfaceDataProxyPrivate *QItemModelSurfaceDataProxy::d_func()'
-    takes.
   - Qt's 'QItemModelSurfaceDataProxy::~QItemModelSurfaceDataProxy()': the
     destructor: Python never removes a C++ QItemModelSurfaceDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 87 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 87 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1202,7 +1197,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'QtGraphs',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelP7QOb'
         'ject',
-        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
+        self._addressOf(itemModel), self._addressOf(parent),
     ))
 
   @overload()
@@ -1228,7 +1223,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
     #      *parent)
     self._noteCreation(QItemModelSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN26QItemModelSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str)
@@ -1273,8 +1268,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'QtGraphs',
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringP7QObject',
-        self._addressOf(itemModel), yPosRole, self._addressOf(parent,
-        'QObject'),
+        self._addressOf(itemModel), yPosRole, self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str)
@@ -1329,7 +1323,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringS4_S4_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, yPosRole,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, str, str)
@@ -1393,7 +1387,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'ritual_ZN26QItemModelSurfaceDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringS4_S4_S4_S4_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, xPosRole, yPosRole,
-        zPosRole, self._addressOf(parent, 'QObject'),
+        zPosRole, self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, QStringList, QStringList)
@@ -1468,7 +1462,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'tringS4_S4_RK5QListIS2_ES8_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, yPosRole,
         self._valueOf(rowCategories), self._valueOf(columnCategories),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(
@@ -1560,7 +1554,7 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
         'tringS4_S4_S4_S4_RK5QListIS2_ES8_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, xPosRole, yPosRole,
         zPosRole, self._valueOf(rowCategories),
-        self._valueOf(columnCategories), self._addressOf(parent, 'QObject'),
+        self._valueOf(columnCategories), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1582,29 +1576,6 @@ class QItemModelSurfaceDataProxy(QSurfaceDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QItemModelSurfaceDataProxyPrivate]:
-    """
-    Calls Qt's 'QItemModelSurfaceDataProxyPrivate
-    *QItemModelSurfaceDataProxy::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qitemmodelsurfacedataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QItemModelSurfaceDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QItemModelSurfaceDataProxyPrivate
-    #      *QItemModelSurfaceDataProxy::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QItemModelSurfaceDataProxy6d_funcEv',
-    )
-    from . import QItemModelSurfaceDataProxyPrivate
-    return QItemModelSurfaceDataProxyPrivate._cuteAt(address)
 
   @overload(str, str, str, str, str, QStringList, QStringList)
   def remap(

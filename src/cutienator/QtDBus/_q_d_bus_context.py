@@ -20,15 +20,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QDBusError
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
-
-  from . import QDBusConnection, QDBusMessage
-
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Optional
+  from . import QDBusConnection, QDBusMessage
 
 
 class QDBusContext(CuteMixin, metaclass=MetaCute):
@@ -91,28 +89,12 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusContext, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QDBusContextPrivate]:
-    """
-    Reads Qt's data member 'QDBusContextPrivate * QDBusContext::d_ptr'.
-    """
-    #  reads the data member QDBusContextPrivate * QDBusContext::d_ptr
-    address = self._callAs('QDBusContext', 'ritual_get_12QDBusContext5d_ptr')
-    from . import QDBusContextPrivate
-    return QDBusContextPrivate._cuteAt(address)
 
   def calledFromDBus(self) -> bool:
     """
@@ -196,21 +178,6 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QDBusContextPrivate) -> None:
-    """
-    Writes Qt's data member 'QDBusContextPrivate * QDBusContext::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QDBusContextPrivate
-    if not isinstance(value, (QDBusContextPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QDBusContextPrivate, NoneType)
-    #  writes the data member QDBusContextPrivate * QDBusContext::d_ptr
-    self._callAs(
-        'QDBusContext', 'ritual_set_12QDBusContext5d_ptr',
-        self._addressOf(value),
-    )
-
   @overload(bool)
   def setDelayedReply(self, enable: bool) -> None:
     """
@@ -287,8 +254,7 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusContext::QDBusContext(const QDBusContext &other)
     self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN12QDBusContextC1ERKS_',
-        self._valueOf(other, 'QDBusContext'),
+        'QtDBus', 'ritual_ZN12QDBusContextC1ERKS_', self._valueOf(other),
     ))
 
   def _servedCall(self, name: str) -> Any:

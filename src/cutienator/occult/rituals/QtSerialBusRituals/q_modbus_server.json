@@ -13,8 +13,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QModbusServer2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QModbusServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QModbusServer6d_funcEv": ["address", "address"],
     "ritual_ZN13QModbusServerC1EP7QObject": ["address", "address"],
     "ritual_ZN13QModbusServerD1Ev": ["nothing", "address"],
     "ritual_ZNK13QModbusServer13serverAddressEv": ["int", "address"],
@@ -44,9 +42,6 @@
     "ritual_ZN13QModbusServer11dataWrittenEN15QModbusDataUnit12RegisterTypeEii": [
       "nothing", "address", "int", "int", "int"
     ],
-    "ritual_ZN13QModbusServerC1ER20QModbusServerPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QModbusServer9writeDataERK15QModbusDataUnit": [
       "bool", "address", "address"
     ],
@@ -61,6 +56,9 @@
     ],
     "ritual_take_QModbusServer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QModbusServer": ["address"],
+    "ritual_own_ZN13QModbusServer6setMapERK4QMapIN15QModbusDataUnit12RegisterTypeES1_E": [
+      "bool", "address", "address"
+    ],
     "ritual_own_ZNK13QModbusServer18processesBroadcastEv": [
       "bool", "address"
     ],
@@ -79,9 +77,6 @@
     ],
     "ritual_own_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu": [
       "address", "address", "address"
-    ],
-    "ritual_own_ZN13QModbusServer6setMapERK4QMapIN15QModbusDataUnit12RegisterTypeES1_E": [
-      "bool", "address", "address"
     ]
   }
 }

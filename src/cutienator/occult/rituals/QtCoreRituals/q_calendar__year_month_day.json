@@ -9,10 +9,12 @@
       "address", "int", "int", "int"
     ],
     "ritual_ZNK9QCalendar12YearMonthDay7isValidEv": ["bool", "address"],
-    "ritual_ZN9QCalendar12YearMonthDayD1Ev": ["nothing", "address"],
     "ritual_ZN9QCalendar12YearMonthDayC1ERKS0_": ["address", "address"],
+    "ritual_ZN9QCalendar12YearMonthDayD1Ev": ["nothing", "address"],
     "ritual_get_9QCalendar12YearMonthDay4year": ["int", "address"],
-    "ritual_set_9QCalendar12YearMonthDay4year": ["nothing", "address", "int"],
+    "ritual_set_9QCalendar12YearMonthDay4year": [
+      "nothing", "address", "int"
+    ],
     "ritual_get_9QCalendar12YearMonthDay5month": ["int", "address"],
     "ritual_set_9QCalendar12YearMonthDay5month": [
       "nothing", "address", "int"

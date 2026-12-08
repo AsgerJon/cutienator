@@ -50,6 +50,7 @@
     "ritual_ZneRK26QOpcUaContentFilterElementS1_": [
       "bool", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaContentFilterElement": ["address"],
     "ritual_list_make_QOpcUaContentFilterElement": ["address"],
     "ritual_list_add_QOpcUaContentFilterElement": [
       "nothing", "address", "address"
@@ -59,7 +60,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaContentFilterElement": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaContentFilterElement": ["address"],
     "ritual_list_meta_type_QOpcUaContentFilterElement": ["address"],
     "ritual_list_meta_sequence_QOpcUaContentFilterElement": ["address"]
   }

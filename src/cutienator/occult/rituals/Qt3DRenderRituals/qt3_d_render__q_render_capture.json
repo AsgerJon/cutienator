@@ -28,8 +28,6 @@
     ],
     "ritual_ZN10Qt3DRender14QRenderCapture14requestCaptureERK5QRect": [
       "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender14QRenderCapture6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QRenderCapture6d_funcEv": ["address", "address"]
+    ]
   }
 }

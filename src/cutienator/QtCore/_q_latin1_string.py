@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QList
+from . import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Iterator, List, Never, Optional, Tuple
@@ -228,132 +228,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     #  qsizetype QLatin1String::maxSize()
     return Rituals.callFrom('QtCore', 'ritual_ZN13QLatin1String7maxSizeEv')
 
-  @staticmethod
-  @overload(THIS, str)
-  @overload(THIS, NoneType)
-  def compare_helper(s1: QLatin1String, s2: Optional[str]) -> int:
-    """
-    Calls Qt's 'int QLatin1String::compare_helper(const QLatin1StringView
-    &s1, const char *s2)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#compare_helper
-
-    Parameters
-    ----------
-
-    s1 : QLatin1String
-      Passed on as a value: Qt reads the C++ QLatin1String, which stays
-      Python's own.
-
-    s2 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-    """
-    #  int QLatin1String::compare_helper(const QLatin1StringView &s1, const
-    #      char *s2)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1String14compare_helperERKS_PKc',
-        CuteMixin._valueOf(s1), CuteMixin._bytesOf(s2),
-    )
-
-  @staticmethod
-  @overload(THIS, bytes)
-  def compare_helper(s1: QLatin1String, s2: bytes) -> int:
-    """
-    Calls Qt's 'int QLatin1String::compare_helper(const QLatin1StringView
-    &s1, const char *s2, qsizetype len)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#compare_helper
-
-    Parameters
-    ----------
-
-    s1 : QLatin1String
-      Passed on as a value: Qt reads the C++ QLatin1String, which stays
-      Python's own.
-
-    s2 : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
-    """
-    #  int QLatin1String::compare_helper(const QLatin1StringView &s1, const
-    #      char *s2, qsizetype len)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1String14compare_helperERKS_PKcx',
-        CuteMixin._valueOf(s1), s2, len(s2),
-    )
-
-  @staticmethod
-  @overload(QChar, int, THIS)
-  @overload(NoneType, int, THIS)
-  @overload(QChar, int, THIS, Qt.CaseSensitivity)
-  @overload(NoneType, int, THIS, Qt.CaseSensitivity)
-  def compare_helper(
-      data1: Optional[QChar],
-      length1: int,
-      s2: QLatin1String,
-      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
-  ) -> int:
-    """
-    Calls Qt's 'int QLatin1String::compare_helper(const QChar *data1,
-    qsizetype length1, QLatin1StringView s2, Qt::CaseSensitivity cs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#compare_helper
-
-    Parameters
-    ----------
-
-    data1 : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    length1 : int
-      Passed on as it is.
-
-    s2 : QLatin1String
-      Passed on as a value: Qt reads the C++ QLatin1String, which stays
-      Python's own.
-
-    cs : Qt.CaseSensitivity
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.CaseSensitivity.CaseSensitive.
-    """
-    #  int QLatin1String::compare_helper(const QChar *data1, qsizetype
-    #      length1, QLatin1StringView s2, Qt::CaseSensitivity cs)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN13QLatin1String14compare_helperEPK5QCharxS_N2Qt15CaseSens'
-        'itivityE',
-        CuteMixin._addressOf(data1), length1, CuteMixin._valueOf(s2),
-        cs.value,
-    )
-
-  @staticmethod
-  @overload(THIS, bytes)
-  def equal_helper(s1: QLatin1String, s2: bytes) -> bool:
-    """
-    Calls Qt's 'bool QLatin1String::equal_helper(QLatin1StringView s1, const
-    char *s2, qsizetype len)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#equal_helper
-
-    Parameters
-    ----------
-
-    s1 : QLatin1String
-      Passed on as a value: Qt reads the C++ QLatin1String, which stays
-      Python's own.
-
-    s2 : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
-    """
-    #  bool QLatin1String::equal_helper(QLatin1StringView s1, const char *s2,
-    #      qsizetype len)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QLatin1String12equal_helperES_PKcx',
-        CuteMixin._valueOf(s1), s2, len(s2),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,36 +246,12 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLatin1String, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_size = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_size.GET
-  def _getM_size(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QLatin1String::m_size'.
-    """
-    #  reads the data member qsizetype QLatin1String::m_size
-    return self.uglySide.call('ritual_get_13QLatin1String6m_size')
-
-  @m_data.GET
-  def _getM_data(self) -> Optional[str]:
-    """
-    Reads Qt's data member 'const char * QLatin1String::m_data'.
-    """
-    #  reads the data member const char * QLatin1String::m_data
-    chars = self.uglySide.call('ritual_get_13QLatin1String6m_data')
-    return None if not chars else ctypes.string_at(chars).decode()
 
   def toString(self) -> str:
     """
@@ -2041,30 +1891,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_size.SET
-  def _setM_size(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QLatin1String::m_size'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_size', value, int)
-    #  writes the data member qsizetype QLatin1String::m_size
-    self.uglySide.call('ritual_set_13QLatin1String6m_size', value)
-
-  @m_data.SET
-  def _setM_data(self, value: str) -> None:
-    """
-    Writes Qt's data member 'const char * QLatin1String::m_data'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_data', value, str)
-    #  writes the data member const char * QLatin1String::m_data
-    self.uglySide.call(
-        'ritual_set_13QLatin1String6m_data', self._bytesOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3063,27 +2889,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     #  void QLatin1String::truncate(qsizetype n)
     self.uglySide.call('ritual_ZN13QLatin1String8truncateEx', n)
 
-  @overload(int)
-  @overload(int, int)
-  def verify(self, pos: int, n: int = 1) -> None:
-    """
-    Calls Qt's 'void QLatin1String::verify(qsizetype pos, qsizetype n)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#verify
-
-    Parameters
-    ----------
-
-    pos : int
-      Passed on as it is.
-
-    n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
-    """
-    #  void QLatin1String::verify(qsizetype pos, qsizetype n) const
-    self.uglySide.call('ritual_ZNK13QLatin1String6verifyExx', pos, n)
-
   def arg(self, *args: object) -> str:
     """
     Gives the text of this view with its place markers, as '%1' and '%2',
@@ -3354,16 +3159,3 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     QString, a QStringView, a QLatin1String, a QChar or a QLatin1Char;
     not a '%s'."""
     raise TypeError(' '.join((infoSpec % type(needle).__name__).split()))
-
-
-#  Qt's 'QList<QLatin1String>': the list of QLatin1String, which
-#  'QList[QLatin1String]' gives. It is made here, so that there is one as
-#  soon as there can be a QLatin1String.
-QList.createSpecialization(
-    QLatin1String, 'value',
-    make='ritual_list_make_QLatin1String',
-    add='ritual_list_add_QLatin1String',
-    size='ritual_list_size_QLatin1String',
-    at='ritual_list_at_QLatin1String',
-    drop='ritual_list_drop_QLatin1String',
-)

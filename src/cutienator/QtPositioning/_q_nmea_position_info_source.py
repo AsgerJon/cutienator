@@ -12,9 +12,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,9 +55,7 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   'setDevice', 'device', 'setUpdateInterval', 'lastKnownPosition',
   'supportedPositioningMethods', 'minimumUpdateInterval', 'error',
   'startUpdates', 'stopUpdates', 'requestUpdate', 'parsePosInfoFromNmeaData',
-  'setError'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QNmeaPositionInfoSource that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'setError'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,30 +190,12 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QNmeaPositionInfoSource, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QNmeaPositionInfoSourcePrivate]:
-    """
-    Reads Qt's data member 'QNmeaPositionInfoSourcePrivate *
-    QNmeaPositionInfoSource::d'.
-    """
-    #  reads the data member QNmeaPositionInfoSourcePrivate *
-    #      QNmeaPositionInfoSource::d
-    address = self.uglySide.call('ritual_get_23QNmeaPositionInfoSource1d')
-    from . import QNmeaPositionInfoSourcePrivate
-    return QNmeaPositionInfoSourcePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -397,23 +375,6 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QNmeaPositionInfoSourcePrivate) -> None:
-    """
-    Writes Qt's data member 'QNmeaPositionInfoSourcePrivate *
-    QNmeaPositionInfoSource::d'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QNmeaPositionInfoSourcePrivate
-    if not isinstance(value, (QNmeaPositionInfoSourcePrivate, NoneType)):
-      raise TypeException(
-          'd', value, QNmeaPositionInfoSourcePrivate, NoneType)
-    #  writes the data member QNmeaPositionInfoSourcePrivate *
-    #      QNmeaPositionInfoSource::d
-    self.uglySide.call(
-        'ritual_set_23QNmeaPositionInfoSource1d', self._addressOf(value),
-    )
-
   @overload(float)
   def setUserEquivalentRangeError(self, uere: float) -> None:
     """
@@ -544,7 +505,7 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     self._noteCreation(QNmeaPositionInfoSource, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN23QNmeaPositionInfoSourceC1ENS_10UpdateModeEP7QObject',
-        updateMode.value, self._addressOf(parent, 'QObject'),
+        updateMode.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

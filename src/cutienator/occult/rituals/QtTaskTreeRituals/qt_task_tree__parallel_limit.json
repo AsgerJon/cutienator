@@ -5,8 +5,8 @@
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree13ParallelLimitC1Ei": ["address", "int"],
-    "ritual_ZN10QtTaskTree13ParallelLimitD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree13ParallelLimitC1ERKS0_": ["address", "address"],
+    "ritual_ZN10QtTaskTree13ParallelLimitD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtTaskTree_ParallelLimit": ["address"]
   }
 }

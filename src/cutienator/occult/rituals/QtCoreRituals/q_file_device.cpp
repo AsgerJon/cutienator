@@ -613,18 +613,7 @@ QString *ritual_ZN11QFileDevice2trEPKcS1_i(
 }
 #endif  // !defined(QT_NO_QOBJECT)
 
-//  QFileDevicePrivate *QFileDevice::d_func()
-extern "C" Q_DECL_EXPORT
-QFileDevicePrivate *ritual_ZN11QFileDevice6d_funcEv(QFileDevice *self) {
-  return self->d_func();
-}
 
-//  const QFileDevicePrivate *QFileDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFileDevicePrivate *ritual_ZNK11QFileDevice6d_funcEv(
-    const QFileDevice *self) {
-  return self->d_func();
-}
 
 //  QFileDevice::~QFileDevice()
 extern "C" Q_DECL_EXPORT
@@ -759,13 +748,6 @@ QFileDevice *ritual_ZN11QFileDeviceC1EP7QObject(QObject *parent) {
 #endif  // !(defined(QT_NO_QOBJECT))
 
 #if !(defined(QT_NO_QOBJECT))
-//  QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QFileDevice *ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject(
-    QFileDevicePrivate *dd,
-    QObject *parent) {
-  return new CuteQFileDevice(*dd, parent);
-}
 #endif  // !(defined(QT_NO_QOBJECT))
 
 //  qint64 QFileDevice::readData(char *data, qint64 maxlen)

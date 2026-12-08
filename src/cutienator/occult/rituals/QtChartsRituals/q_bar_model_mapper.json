@@ -39,10 +39,7 @@
     "ritual_ZN15QBarModelMapper14setOrientationEN2Qt11OrientationE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN15QBarModelMapper6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QBarModelMapper6d_funcEv": ["address", "address"],
     "ritual_take_QBarModelMapper": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QBarModelMapper": ["address"],
-    "ritual_get_15QBarModelMapper5d_ptr": ["address", "address"]
+    "ritual_method_list_QBarModelMapper": ["address"]
   }
 }

@@ -11,6 +11,7 @@
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstringview.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QJsonValue::QJsonValue(Type a0)
 extern "C" Q_DECL_EXPORT
@@ -350,32 +351,6 @@ QDataStream *ritual_ZlsR11QDataStreamRK10QJsonValue(
     const QJsonValue *a1) {
   return &(operator<<(*a0, *a1));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qcborvalue.h>
-
-//  reads the data member QCborValue QJsonValue::value
-extern "C" Q_DECL_EXPORT
-QCborValue *ritual_get_10QJsonValue5value(QJsonValue *self) {
-  return &self->value;
-}
-
-//  writes the data member QCborValue QJsonValue::value
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QJsonValue5value(
-    QJsonValue *self,
-    const QCborValue *value) {
-  self->value = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QJsonValue, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

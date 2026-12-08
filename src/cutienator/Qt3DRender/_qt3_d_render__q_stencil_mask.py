@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,10 +39,10 @@ class QStencilMask(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QStencilMask that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
   'frontOutputMask', 'backOutputMask', 'setFrontOutputMask',
-  'setBackOutputMask', 'frontOutputMaskChanged', 'backOutputMaskChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'setBackOutputMask', 'frontOutputMaskChanged', 'backOutputMaskChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QStencilMask(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QStencilMask::~QStencilMask()': the destructor: Python
     never removes a C++ Qt3DRender::QStencilMask.
-  - Qt's 'const QStencilMaskPrivate *Qt3DRender::QStencilMask::d_func()
-    const': takes in Python what 'QStencilMaskPrivate
-    *Qt3DRender::QStencilMask::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -348,23 +345,3 @@ class QStencilMask(Qt3DRender.QRenderState):
         'ritual_ZN10Qt3DRender12QStencilMask21backOutputMaskChangedEj',
         backOutputMask,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QStencilMaskPrivate]:
-    """
-    Calls Qt's 'QStencilMaskPrivate *Qt3DRender::QStencilMask::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstencilmask.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QStencilMaskPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStencilMaskPrivate *Qt3DRender::QStencilMask::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender12QStencilMask6d_funcEv',
-    )
-    return Qt3DRender.QStencilMaskPrivate._cuteAt(address)

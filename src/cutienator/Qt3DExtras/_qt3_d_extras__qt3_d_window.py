@@ -49,11 +49,11 @@ class Qt3DWindow(QWindow):
   -----------
 
   Every function of Qt's Qt3DExtras::Qt3DWindow that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr',
+  Python can call so far, 12 names in all: 'metaObject', 'tr',
   'registerAspect', 'setRootEntity', 'setActiveFrameGraph',
   'activeFrameGraph', 'defaultFrameGraph', 'camera', 'renderSettings',
-  'showEvent', 'resizeEvent', 'event', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'showEvent', 'resizeEvent', 'event'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +64,11 @@ class Qt3DWindow(QWindow):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::Qt3DWindow::~Qt3DWindow()': the destructor: Python
     never removes a C++ Qt3DExtras::Qt3DWindow.
-  - Qt's 'const Qt3DWindowPrivate *Qt3DExtras::Qt3DWindow::d_func() const':
-    takes in Python what 'Qt3DWindowPrivate
-    *Qt3DExtras::Qt3DWindow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -517,22 +514,3 @@ class Qt3DWindow(QWindow):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10Qt3DExtras10Qt3DWindow5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[Qt3DExtras.Qt3DWindowPrivate]:
-    """
-    Calls Qt's 'Qt3DWindowPrivate *Qt3DExtras::Qt3DWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dextras-qt3dwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.Qt3DWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Qt3DWindowPrivate *Qt3DExtras::Qt3DWindow::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras10Qt3DWindow6d_funcEv',
-    )
-    return Qt3DExtras.Qt3DWindowPrivate._cuteAt(address)

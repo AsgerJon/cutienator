@@ -21,13 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from . import QCameraFormat, QCameraPrivate, QMediaCaptureSession
+  from . import QCameraFormat, QMediaCaptureSession
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCameraFormat = WAIT['QCameraFormat']
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,7 +46,7 @@ class QCamera(QObject):
   -----------
 
   Every function of Qt's QCamera that has a ritual and that Python can call
-  so far, 88 names in all: 'metaObject', 'tr', 'isAvailable', 'isActive',
+  so far, 85 names in all: 'metaObject', 'tr', 'isAvailable', 'isActive',
   'captureSession', 'cameraDevice', 'setCameraDevice', 'cameraFormat',
   'setCameraFormat', 'error', 'errorString', 'supportedFeatures',
   'focusMode', 'setFocusMode', 'isFocusModeSupported', 'focusPoint',
@@ -72,9 +71,8 @@ class QCamera(QObject):
   'isoSensitivityChanged', 'manualIsoSensitivityChanged',
   'exposureCompensationChanged', 'exposureModeChanged',
   'whiteBalanceModeChanged', 'colorTemperatureChanged', 'brightnessChanged',
-  'contrastChanged', 'saturationChanged', 'hueChanged', 'platformCamera',
-  'setCaptureSession', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'contrastChanged', 'saturationChanged', 'hueChanged'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,13 +83,11 @@ class QCamera(QObject):
     one of Qt's own inner workings.
   - Qt's 'QCamera::~QCamera()': the destructor: Python never removes a C++
     QCamera.
-  - Qt's 'const QCameraPrivate *QCamera::d_func() const': takes in Python
-    what 'QCameraPrivate *QCamera::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 99 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 99 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -866,7 +862,7 @@ class QCamera(QObject):
     #  void QCamera::setCustomFocusPoint(const QPointF &point)
     self.uglySide.call(
         'ritual_ZN7QCamera19setCustomFocusPointERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   @overload(float)
@@ -1076,31 +1072,6 @@ class QCamera(QObject):
         'ritual_ZN7QCamera19setColorTemperatureEi', colorTemperature,
     )
 
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      session: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void QCamera::setCaptureSession(QMediaCaptureSession
-    *session)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcamera.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    session : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QCamera::setCaptureSession(QMediaCaptureSession *session)
-    self.uglySide.call(
-        'ritual_ZN7QCamera17setCaptureSessionEP20QMediaCaptureSession',
-        self._addressOf(session),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,7 +1104,7 @@ class QCamera(QObject):
     #  QCamera::QCamera(QObject *parent)
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QCameraC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QCameraDevice)
@@ -1164,7 +1135,7 @@ class QCamera(QObject):
     #  QCamera::QCamera(const QCameraDevice &cameraDevice, QObject *parent)
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QCameraC1ERK13QCameraDeviceP7QObject',
-        self._valueOf(cameraDevice), self._addressOf(parent, 'QObject'),
+        self._valueOf(cameraDevice), self._addressOf(parent),
     ))
 
   @overload(QCameraDevice.Position)
@@ -1195,7 +1166,7 @@ class QCamera(QObject):
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN7QCameraC1EN13QCameraDevice8PositionEP7QObject',
-        position.value, self._addressOf(parent, 'QObject'),
+        position.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1617,37 +1588,3 @@ class QCamera(QObject):
     """
     #  void QCamera::hueChanged()
     self.uglySide.call('ritual_ZN7QCamera10hueChangedEv')
-
-  def platformCamera(self) -> Optional[int]:
-    """
-    Calls Qt's 'class QPlatformCamera *QCamera::platformCamera()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcamera.html#platformCamera
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'class QPlatformCamera *', as a number;
-      None when Qt gave back no address.
-    """
-    #  class QPlatformCamera *QCamera::platformCamera()
-    return self.uglySide.call('ritual_ZN7QCamera14platformCameraEv')
-
-  def d_func(self) -> Optional[QCameraPrivate]:
-    """
-    Calls Qt's 'QCameraPrivate *QCamera::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcamera.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCameraPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCameraPrivate *QCamera::d_func()
-    address = self.uglySide.call('ritual_ZN7QCamera6d_funcEv')
-    from . import QCameraPrivate
-    return QCameraPrivate._cuteAt(address)

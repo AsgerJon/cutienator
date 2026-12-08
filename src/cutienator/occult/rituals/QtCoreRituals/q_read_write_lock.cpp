@@ -3,6 +3,7 @@
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(thread)
 #include <QtCore/qreadwritelock.h>
+#include <QtCore/qmetatype.h>
 
 //  QReadWriteLock::QReadWriteLock(RecursionMode recursionMode)
 extern "C" Q_DECL_EXPORT
@@ -32,41 +33,6 @@ bool ritual_ZN14QReadWriteLock15tryLockForWriteEi(
     int timeout) {
   return self->tryLockForWrite(timeout);
 }
-
-//  void *QReadWriteLock::initRecursiveHelper()
-extern "C" Q_DECL_EXPORT
-void *ritual_ZN14QReadWriteLock19initRecursiveHelperEv() {
-  return QReadWriteLock::initRecursiveHelper();
-}
-
-//  void QReadWriteLock::destroyRecursiveHelper(void *a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QReadWriteLock22destroyRecursiveHelperEPv(void *a0) {
-  QReadWriteLock::destroyRecursiveHelper(a0);
-}
-
-//  QReadWriteLockPrivate *QReadWriteLock::initRecursiveInline()
-extern "C" Q_DECL_EXPORT
-QReadWriteLockPrivate *ritual_ZN14QReadWriteLock19initRecursiveInlineEv() {
-  return QReadWriteLock::initRecursiveInline();
-}
-
-//  void QReadWriteLock::destroyRecursiveInline(QReadWriteLockPrivate *d)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QReadWriteLock22destroyRecursiveInlineEP21QReadWriteLockPrivate(
-    QReadWriteLockPrivate *d) {
-  QReadWriteLock::destroyRecursiveInline(d);
-}
-
-#endif  // QT_CONFIG(thread)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(thread)
 
 //  the QMetaType of QReadWriteLock, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -382,25 +382,7 @@ QByteArray *ritual_ZNK12QDomDocument11toByteArrayEi(
   return new QByteArray(self->toByteArray(indent));
 }
 
-//  ParseResult QDomDocument::setContentImpl(const QByteArray &data,
-//      ParseOptions options)
-extern "C" Q_DECL_EXPORT
-QDomDocument::ParseResult *ritual_ZN12QDomDocument14setContentImplERK10QByteArray6QFlagsINS_11ParseOptionEE(
-    QDomDocument *self,
-    const QByteArray *data,
-    int options) {
-  return new QDomDocument::ParseResult(
-      self->setContentImpl(
-          *data,
-          QFlags<QDomDocument::ParseOption>::fromInt(options)));
-}
 
-//  QDomDocument::QDomDocument(QDomDocumentPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomDocument *ritual_ZN12QDomDocumentC1EP19QDomDocumentPrivate(
-    QDomDocumentPrivate *a0) {
-  return new QDomDocument(a0);
-}
 
 //  ParseResult QDomDocument::setContent<void>(const QByteArray &data,
 //      ParseOptions options)

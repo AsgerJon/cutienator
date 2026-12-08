@@ -451,43 +451,10 @@ QByteArray *ritual_ZN17QCborStreamReader16readAllByteArrayEv(
   return new QByteArray(self->readAllByteArray());
 }
 
-//  bool QCborStreamReader::_enterContainer_helper()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN17QCborStreamReader22_enterContainer_helperEv(
-    QCborStreamReader *self) {
-  return self->_enterContainer_helper();
-}
 
-//  qsizetype QCborStreamReader::_currentStringChunkSize() const
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZNK17QCborStreamReader23_currentStringChunkSizeEv(
-    const QCborStreamReader *self) {
-  return self->_currentStringChunkSize();
-}
 
-//  bool QCborStreamReader::_readAndAppendToString_helper(QString &a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN17QCborStreamReader29_readAndAppendToString_helperER7QString(
-    QCborStreamReader *self,
-    QString *a0) {
-  return self->_readAndAppendToString_helper(*a0);
-}
 
-//  bool QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray &a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN17QCborStreamReader33_readAndAppendToUtf8String_helperER10QByteArray(
-    QCborStreamReader *self,
-    QByteArray *a0) {
-  return self->_readAndAppendToUtf8String_helper(*a0);
-}
 
-//  bool QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray &a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10QByteArray(
-    QCborStreamReader *self,
-    QByteArray *a0) {
-  return self->_readAndAppendToByteArray_helper(*a0);
-}
 
 #endif  // QT_CONFIG(cborstreamreader)
 #endif  // QT_CONFIG(cborstreamreader)
@@ -499,33 +466,9 @@ bool ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10QByteArra
 #if QT_CONFIG(cborstreamreader)
 #if QT_CONFIG(cborstreamreader)
 
-//  reads the data member quint64 QCborStreamReader::value64
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_17QCborStreamReader7value64(QCborStreamReader *self) {
-  return self->value64;
-}
 
-//  writes the data member quint64 QCborStreamReader::value64
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QCborStreamReader7value64(
-    QCborStreamReader *self,
-    quint64 value) {
-  self->value64 = value;
-}
 
-//  reads the data member quint8 QCborStreamReader::type_
-extern "C" Q_DECL_EXPORT
-quint8 ritual_get_17QCborStreamReader5type_(QCborStreamReader *self) {
-  return self->type_;
-}
 
-//  writes the data member quint8 QCborStreamReader::type_
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QCborStreamReader5type_(
-    QCborStreamReader *self,
-    quint8 value) {
-  self->type_ = value;
-}
 
 #endif  // QT_CONFIG(cborstreamreader)
 #endif  // QT_CONFIG(cborstreamreader)

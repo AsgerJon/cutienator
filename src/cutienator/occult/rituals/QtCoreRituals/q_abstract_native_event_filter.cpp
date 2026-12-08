@@ -91,24 +91,9 @@ bool ritual_ZN26QAbstractNativeEventFilter17nativeEventFilterERK10QByteArrayPvPx
 #include <QtCore/qlist.h>
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  reads the data member QAbstractNativeEventFilterPrivate *
-//      QAbstractNativeEventFilter::d
-extern "C" Q_DECL_EXPORT
-QAbstractNativeEventFilterPrivate *ritual_get_26QAbstractNativeEventFilter1d(
-    QAbstractNativeEventFilter *self) {
-  return self->d;
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  writes the data member QAbstractNativeEventFilterPrivate *
-//      QAbstractNativeEventFilter::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QAbstractNativeEventFilter1d(
-    QAbstractNativeEventFilter *self,
-    QAbstractNativeEventFilterPrivate *value) {
-  self->d = value;
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
 //  QList<QAbstractNativeEventFilter *>::QList()

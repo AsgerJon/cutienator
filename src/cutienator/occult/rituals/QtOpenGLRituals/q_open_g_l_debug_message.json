@@ -29,6 +29,7 @@
     ],
     "ritual_ZNK19QOpenGLDebugMessageeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK19QOpenGLDebugMessageneERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpenGLDebugMessage": ["address"],
     "ritual_list_make_QOpenGLDebugMessage": ["address"],
     "ritual_list_add_QOpenGLDebugMessage": ["nothing", "address", "address"],
     "ritual_list_size_QOpenGLDebugMessage": ["long long", "address"],
@@ -36,7 +37,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpenGLDebugMessage": ["nothing", "address"],
-    "ritual_meta_type_QOpenGLDebugMessage": ["address"],
     "ritual_list_meta_type_QOpenGLDebugMessage": ["address"],
     "ritual_list_meta_sequence_QOpenGLDebugMessage": ["address"]
   }

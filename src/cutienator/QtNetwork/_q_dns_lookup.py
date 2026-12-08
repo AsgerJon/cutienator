@@ -24,9 +24,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QBindable, QMetaObject
   from . import QDnsDomainNameRecord, QDnsHostAddressRecord
-  from . import QDnsLookupPrivate, QDnsMailExchangeRecord, QDnsServiceRecord
-  from . import QDnsTextRecord, QDnsTlsAssociationRecord, QHostAddress
-  from . import QSslConfiguration
+  from . import QDnsMailExchangeRecord, QDnsServiceRecord, QDnsTextRecord
+  from . import QDnsTlsAssociationRecord, QHostAddress, QSslConfiguration
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -795,7 +794,7 @@ class QDnsLookup(QObject):
     #  QDnsLookup::QDnsLookup(QObject *parent)
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QDnsLookupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(Type, str)
@@ -830,7 +829,7 @@ class QDnsLookup(QObject):
     #      *parent)
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringP7QObject',
-        type.value, name, self._addressOf(parent, 'QObject'),
+        type.value, name, self._addressOf(parent),
     ))
 
   @overload(Type, str, QHostAddress)
@@ -873,8 +872,7 @@ class QDnsLookup(QObject):
         'QtNetwork',
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringRK12QHostAddressP7QObje'
         'ct',
-        type.value, name, self._valueOf(nameserver), self._addressOf(parent,
-        'QObject'),
+        type.value, name, self._valueOf(nameserver), self._addressOf(parent),
     ))
 
   @overload(Type, str, QHostAddress, int)
@@ -922,7 +920,7 @@ class QDnsLookup(QObject):
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringRK12QHostAddresstP7QObj'
         'ect',
         type.value, name, self._valueOf(nameserver), port,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(Type, str, Protocol, QHostAddress)
@@ -976,7 +974,7 @@ class QDnsLookup(QObject):
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringNS_8ProtocolERK12QHostA'
         'ddresstP7QObject',
         type.value, name, protocol.value, self._valueOf(nameserver), port,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1121,24 +1119,6 @@ class QDnsLookup(QObject):
         'ritual_ZN10QDnsLookup25nameserverProtocolChangedENS_8ProtocolE',
         protocol.value,
     )
-
-  def d_func(self) -> Optional[QDnsLookupPrivate]:
-    """
-    Calls Qt's 'QDnsLookupPrivate *QDnsLookup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdnslookup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDnsLookupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDnsLookupPrivate *QDnsLookup::d_func()
-    address = self.uglySide.call('ritual_ZN10QDnsLookup6d_funcEv')
-    from . import QDnsLookupPrivate
-    return QDnsLookupPrivate._cuteAt(address)
 
   def bindableName(self) -> QBindable:
     """

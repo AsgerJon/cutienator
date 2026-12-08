@@ -316,28 +316,8 @@ void ritual_ZN10Qt3DRender9QMaterial13effectChangedEPNS_7QEffectE(
   self->effectChanged(effect);
 }
 
-//  Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd, Qt3DCore::QNode
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QMaterial *ritual_ZN10Qt3DRender9QMaterialC1ERNS_16QMaterialPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QMaterialPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QMaterial(*dd, parent);
-}
 
-//  QMaterialPrivate *Qt3DRender::QMaterial::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QMaterialPrivate *ritual_ZN10Qt3DRender9QMaterial6d_funcEv(
-    Qt3DRender::QMaterial *self) {
-  return self->d_func();
-}
 
-//  const QMaterialPrivate *Qt3DRender::QMaterial::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QMaterialPrivate *ritual_ZNK10Qt3DRender9QMaterial6d_funcEv(
-    const Qt3DRender::QMaterial *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QMaterial, for the function
 //      named by the key

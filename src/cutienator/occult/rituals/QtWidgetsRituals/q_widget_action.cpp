@@ -126,10 +126,10 @@ public:
   //  bool QWidgetAction::event(QEvent *a0)
   bool event(QEvent *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWidgetActionCall0 call = reinterpret_cast<CuteQWidgetActionCall0>(taken[0]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall0 cuteCall = reinterpret_cast<CuteQWidgetActionCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetAction::event(a0);
   }
@@ -141,10 +141,10 @@ public:
   //  bool QWidgetAction::eventFilter(QObject *a0, QEvent *a1)
   bool eventFilter(QObject *a0, QEvent *a1) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWidgetActionCall1 call = reinterpret_cast<CuteQWidgetActionCall1>(taken[1]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall1 cuteCall = reinterpret_cast<CuteQWidgetActionCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetAction::eventFilter(a0, a1);
   }
@@ -155,10 +155,10 @@ public:
   //  QWidget *QWidgetAction::createWidget(QWidget *parent)
   QWidget *createWidget(QWidget *parent) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWidgetActionCall2 call = reinterpret_cast<CuteQWidgetActionCall2>(taken[2]);
-      void * given = call(this, parent, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetActionCall2 cuteCall = reinterpret_cast<CuteQWidgetActionCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QWidgetAction::createWidget(parent);
   }
@@ -168,10 +168,10 @@ public:
   //  void QWidgetAction::deleteWidget(QWidget *widget)
   void deleteWidget(QWidget *widget) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWidgetActionCall3 call = reinterpret_cast<CuteQWidgetActionCall3>(taken[3]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall3 cuteCall = reinterpret_cast<CuteQWidgetActionCall3>(taken[3]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidgetAction::deleteWidget(widget);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWidgetActionCall4 call = reinterpret_cast<CuteQWidgetActionCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall4 cuteCall = reinterpret_cast<CuteQWidgetActionCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -194,10 +194,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWidgetActionCall5 call = reinterpret_cast<CuteQWidgetActionCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall5 cuteCall = reinterpret_cast<CuteQWidgetActionCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -207,10 +207,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWidgetActionCall6 call = reinterpret_cast<CuteQWidgetActionCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall6 cuteCall = reinterpret_cast<CuteQWidgetActionCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -220,10 +220,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWidgetActionCall7 call = reinterpret_cast<CuteQWidgetActionCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall7 cuteCall = reinterpret_cast<CuteQWidgetActionCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -233,10 +233,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWidgetActionCall8 call = reinterpret_cast<CuteQWidgetActionCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetActionCall8 cuteCall = reinterpret_cast<CuteQWidgetActionCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -323,20 +323,6 @@ QString *ritual_ZN13QWidgetAction2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWidgetAction::tr(s, c, n));
-}
-
-//  QWidgetActionPrivate *QWidgetAction::d_func()
-extern "C" Q_DECL_EXPORT
-QWidgetActionPrivate *ritual_ZN13QWidgetAction6d_funcEv(
-    QWidgetAction *self) {
-  return self->d_func();
-}
-
-//  const QWidgetActionPrivate *QWidgetAction::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWidgetActionPrivate *ritual_ZNK13QWidgetAction6d_funcEv(
-    const QWidgetAction *self) {
-  return self->d_func();
 }
 
 //  QWidgetAction::QWidgetAction(QObject *parent)

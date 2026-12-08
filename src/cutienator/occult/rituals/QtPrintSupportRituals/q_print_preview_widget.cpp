@@ -8,6 +8,7 @@
 #include <QtPrintSupport/qprintpreviewwidget.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -958,20 +959,6 @@ QString *ritual_ZN19QPrintPreviewWidget2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QPrintPreviewWidget::tr(s, c, n));
-}
-
-//  QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QPrintPreviewWidgetPrivate *ritual_ZN19QPrintPreviewWidget6d_funcEv(
-    QPrintPreviewWidget *self) {
-  return self->d_func();
-}
-
-//  const QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPrintPreviewWidgetPrivate *ritual_ZNK19QPrintPreviewWidget6d_funcEv(
-    const QPrintPreviewWidget *self) {
-  return self->d_func();
 }
 
 //  QPrintPreviewWidget::QPrintPreviewWidget(QPrinter *printer, QWidget

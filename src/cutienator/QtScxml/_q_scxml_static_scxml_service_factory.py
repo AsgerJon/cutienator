@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QScxmlInvokableService, QScxmlStateMachine
-  from . import QScxmlStaticScxmlServiceFactoryPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,8 +46,8 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
   -----------
 
   Every function of Qt's QScxmlStaticScxmlServiceFactory that has a ritual
-  and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'd_func', 'invoke'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'invoke'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +56,11 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QScxmlStaticScxmlServiceFactory::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlStaticScxmlServiceFactoryPrivate
-    *QScxmlStaticScxmlServiceFactory::d_func() const': takes in Python what
-    'QScxmlStaticScxmlServiceFactoryPrivate
-    *QScxmlStaticScxmlServiceFactory::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  4 of the 10 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -274,9 +269,9 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
             'ritual_ZN31QScxmlStaticScxmlServiceFactoryC1EPK11QMetaObjectRK'
             'N23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS7_INS3_13'
             'ParameterInfoEEP7QObject',
-            self._addressOf(metaObject, 'QMetaObject'),
-            self._valueOf(invokeInfo), self._valueOf(nameList),
-            self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+            self._addressOf(metaObject), self._valueOf(invokeInfo),
+            self._valueOf(nameList), self._valueOf(parameters),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,29 +293,6 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlStaticScxmlServiceFactoryPrivate]:
-    """
-    Calls Qt's 'QScxmlStaticScxmlServiceFactoryPrivate
-    *QScxmlStaticScxmlServiceFactory::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlstaticscxmlservicefactory.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlStaticScxmlServiceFactoryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlStaticScxmlServiceFactoryPrivate
-    #      *QScxmlStaticScxmlServiceFactory::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN31QScxmlStaticScxmlServiceFactory6d_funcEv',
-    )
-    from . import QScxmlStaticScxmlServiceFactoryPrivate
-    return QScxmlStaticScxmlServiceFactoryPrivate._cuteAt(address)
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)

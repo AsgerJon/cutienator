@@ -39,11 +39,11 @@ class QAspectEngine(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectEngine that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  Python can call so far, 14 names in all: 'metaObject', 'tr',
   'setRootEntity', 'rootEntity', 'setRunMode', 'runMode', 'registerAspect',
   'unregisterAspect', 'aspects', 'aspect', 'executeCommand', 'processFrame',
-  'lookupNode', 'lookupNodes', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'lookupNode', 'lookupNodes'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +54,11 @@ class QAspectEngine(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAspectEngine::~QAspectEngine()': the destructor: Python
     never removes a C++ Qt3DCore::QAspectEngine.
-  - Qt's 'const QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
-    const': takes in Python what 'QAspectEnginePrivate
-    *Qt3DCore::QAspectEngine::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -426,7 +423,7 @@ class QAspectEngine(QObject):
     #  Qt3DCore::QAspectEngine::QAspectEngine(QObject *parent)
     self._noteCreation(QAspectEngine, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QAspectEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,22 +581,3 @@ class QAspectEngine(QObject):
     """
     #  void Qt3DCore::QAspectEngine::processFrame()
     self.uglySide.call('ritual_ZN8Qt3DCore13QAspectEngine12processFrameEv')
-
-  def d_func(self) -> Optional[Qt3DCore.QAspectEnginePrivate]:
-    """
-    Calls Qt's 'QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QAspectEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore13QAspectEngine6d_funcEv',
-    )
-    return Qt3DCore.QAspectEnginePrivate._cuteAt(address)

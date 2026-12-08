@@ -167,9 +167,31 @@ class QAbstractAspect(QObject):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
+      'executeCommand': (
+          'QVariant Qt3DCore::QAbstractAspect::executeCommand(const '
+          'QStringList &)',
+      ),
       'jobsToExecute': (
           'std::vector<QAspectJobPtr> '
           'Qt3DCore::QAbstractAspect::jobsToExecute(qint64)',
+      ),
+      'onRegistered': (
+          'void Qt3DCore::QAbstractAspect::onRegistered()',
+      ),
+      'onUnregistered': (
+          'void Qt3DCore::QAbstractAspect::onUnregistered()',
+      ),
+      'onEngineStartup': (
+          'void Qt3DCore::QAbstractAspect::onEngineStartup()',
+      ),
+      'onEngineShutdown': (
+          'void Qt3DCore::QAbstractAspect::onEngineShutdown()',
+      ),
+      'jobsDone': (
+          'void Qt3DCore::QAbstractAspect::jobsDone()',
+      ),
+      'frameDone': (
+          'void Qt3DCore::QAbstractAspect::frameDone()',
       ),
   }
 
@@ -181,44 +203,6 @@ class QAbstractAspect(QObject):
       'dependencies': (
           ('_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv',
            ('address', 'list', 'QList|text'),
-           ()),
-      ),
-      'executeCommand': (
-          ('_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QString'
-           'E',
-           ('address', 'value', 'QtCore:QVariant'),
-           (
-               ('address', 'list', 'QList|text'),
-           )),
-      ),
-      'onRegistered': (
-          ('_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-      'onUnregistered': (
-          ('_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-      'onEngineStartup': (
-          ('_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-      'onEngineShutdown': (
-          ('_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-      'jobsDone': (
-          ('_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-      'frameDone': (
-          ('_ZN8Qt3DCore15QAbstractAspect9frameDoneEv',
-           ('nothing', 'nothing', ''),
            ()),
       ),
   }
@@ -335,43 +319,7 @@ class QAbstractAspect(QObject):
     #  Qt3DCore::QAbstractAspect::QAbstractAspect(QObject *parent)
     self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QAbstractAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'])
-  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], QObject)
-  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QAbstractAspectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#QAbstractAspect
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QAbstractAspectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivate'
-        'EP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,142 +363,8 @@ class QAbstractAspect(QObject):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMe'
         'taObject',
-        self._valueOf(obj, 'QMetaObject'),
+        self._valueOf(obj),
     )
-
-  @overload(QStringList)
-  def executeCommand(self, args: QStringList) -> QVariant:
-    """
-    Calls Qt's 'QVariant Qt3DCore::QAbstractAspect::executeCommand(const
-    QStringList &args)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#executeCommand
-
-    Parameters
-    ----------
-
-    args : QStringList
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  QVariant Qt3DCore::QAbstractAspect::executeCommand(const QStringList
-    #      &args)
-    ritual = (
-        'ritual_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStr'
-        'ingE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QList'
-          'I7QStringE')
-    address = self.uglySide.call(ritual, self._valueOf(args))
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
-
-  def onRegistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::onRegistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#onRegistered
-    """
-    #  void Qt3DCore::QAbstractAspect::onRegistered()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv'
-    self.uglySide.call(ritual)
-
-  def onUnregistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::onUnregistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#onUnregistered
-    """
-    #  void Qt3DCore::QAbstractAspect::onUnregistered()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv'
-    self.uglySide.call(ritual)
-
-  def onEngineStartup(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::onEngineStartup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#onEngineStartup
-    """
-    #  void Qt3DCore::QAbstractAspect::onEngineStartup()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv'
-    self.uglySide.call(ritual)
-
-  def onEngineShutdown(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::onEngineShutdown()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#onEngineShutdown
-    """
-    #  void Qt3DCore::QAbstractAspect::onEngineShutdown()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv'
-    self.uglySide.call(ritual)
-
-  def jobsDone(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::jobsDone()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#jobsDone
-    """
-    #  void Qt3DCore::QAbstractAspect::jobsDone()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv'
-    self.uglySide.call(ritual)
-
-  def frameDone(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QAbstractAspect::frameDone()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#frameDone
-    """
-    #  void Qt3DCore::QAbstractAspect::frameDone()
-    ritual = 'ritual_ZN8Qt3DCore15QAbstractAspect9frameDoneEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore15QAbstractAspect9frameDoneEv'
-    self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[Qt3DCore.QAbstractAspectPrivate]:
-    """
-    Calls Qt's 'QAbstractAspectPrivate *Qt3DCore::QAbstractAspect::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QAbstractAspectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractAspectPrivate *Qt3DCore::QAbstractAspect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QAbstractAspect6d_funcEv',
-    )
-    return Qt3DCore.QAbstractAspectPrivate._cuteAt(address)
 
   @overload(int)
   def jobsToExecute(self, time: int) -> list:

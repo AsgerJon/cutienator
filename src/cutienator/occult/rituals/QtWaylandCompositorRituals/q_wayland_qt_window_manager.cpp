@@ -6,6 +6,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qurl.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandQtWindowManager that Python can take functions over in. Every QWaylandQtWindowManager
 //  Python makes is one. Each function below asks the Python
@@ -27,10 +28,10 @@ public:
   //  void QWaylandQtWindowManager::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandQtWindowManagerCall0 call = reinterpret_cast<CuteQWaylandQtWindowManagerCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQtWindowManagerCall0 cuteCall = reinterpret_cast<CuteQWaylandQtWindowManagerCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQtWindowManager::initialize();
   }
@@ -69,21 +70,6 @@ QString *ritual_ZN23QWaylandQtWindowManager2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandQtWindowManager::tr(s, c, n));
-}
-
-//  QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandQtWindowManagerPrivate *ritual_ZN23QWaylandQtWindowManager6d_funcEv(
-    QWaylandQtWindowManager *self) {
-  return self->d_func();
-}
-
-//  const QWaylandQtWindowManagerPrivate *QWaylandQtWindowManager::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QWaylandQtWindowManagerPrivate *ritual_ZNK23QWaylandQtWindowManager6d_funcEv(
-    const QWaylandQtWindowManager *self) {
-  return self->d_func();
 }
 
 //  QWaylandQtWindowManager::QWaylandQtWindowManager()
@@ -169,19 +155,6 @@ bool ritual_take_QWaylandQtWindowManager(
   return static_cast<CuteQWaylandQtWindowManager *>(self)->take(key, call);
 }
 
-//  void QWaylandQtWindowManager::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN23QWaylandQtWindowManager10initializeEv(
-    QWaylandQtWindowManager *self) {
-  self->QWaylandQtWindowManager::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandQtWindowManager, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QWaylandQtWindowManager() {
@@ -193,4 +166,11 @@ QMetaType *ritual_meta_type_QWaylandQtWindowManager() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandQtWindowManager() {
   return &QWaylandQtWindowManager::staticMetaObject;
+}
+
+//  void QWaylandQtWindowManager::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN23QWaylandQtWindowManager10initializeEv(
+    QWaylandQtWindowManager *self) {
+  self->QWaylandQtWindowManager::initialize();
 }

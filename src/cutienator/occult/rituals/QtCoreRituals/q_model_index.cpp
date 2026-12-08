@@ -156,27 +156,7 @@ bool ritual_ZgeRK11QModelIndexS1_(
   return operator>=(*lhs, *rhs);
 }
 
-//  QModelIndex::QModelIndex(int arow, int acolumn, const void *ptr, const
-//      QAbstractItemModel *amodel)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_ZN11QModelIndexC1EiiPKvPK18QAbstractItemModel(
-    int arow,
-    int acolumn,
-    const void *ptr,
-    const QAbstractItemModel *amodel) {
-  return new QModelIndex(arow, acolumn, ptr, amodel);
-}
 
-//  QModelIndex::QModelIndex(int arow, int acolumn, quintptr id, const
-//      QAbstractItemModel *amodel)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_ZN11QModelIndexC1EiiyPK18QAbstractItemModel(
-    int arow,
-    int acolumn,
-    quintptr id,
-    const QAbstractItemModel *amodel) {
-  return new QModelIndex(arow, acolumn, id, amodel);
-}
 
 //  QModelIndex::~QModelIndex()
 extern "C" Q_DECL_EXPORT
@@ -234,41 +214,11 @@ QModelIndex *ritual_ZN11QModelIndexC1ERKS_(const QModelIndex *other) {
   return new QModelIndex(*other);
 }
 
-//  reads the data member int QModelIndex::r
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QModelIndex1r(QModelIndex *self) {
-  return self->r;
-}
 
-//  writes the data member int QModelIndex::r
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QModelIndex1r(QModelIndex *self, int value) {
-  self->r = value;
-}
 
-//  reads the data member int QModelIndex::c
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QModelIndex1c(QModelIndex *self) {
-  return self->c;
-}
 
-//  writes the data member int QModelIndex::c
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QModelIndex1c(QModelIndex *self, int value) {
-  self->c = value;
-}
 
-//  reads the data member quintptr QModelIndex::i
-extern "C" Q_DECL_EXPORT
-quintptr ritual_get_11QModelIndex1i(QModelIndex *self) {
-  return self->i;
-}
 
-//  writes the data member quintptr QModelIndex::i
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QModelIndex1i(QModelIndex *self, quintptr value) {
-  self->i = value;
-}
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)

@@ -33,17 +33,6 @@ qsizetype ritual_ZNK27QStaticByteArrayMatcherBase9indexOfInEPKcmS1_xx(
   return self->indexOfIn(needle, nlen, haystack, hlen, from);
 }
 
-//  Skiptable QStaticByteArrayMatcherBase::generate(const char *pattern,
-//      size_t n)
-extern "C" Q_DECL_EXPORT
-QStaticByteArrayMatcherBase::Skiptable *ritual_ZN27QStaticByteArrayMatcherBase8generateEPKcm(
-    const char *pattern,
-    size_t n) {
-  return new QStaticByteArrayMatcherBase::Skiptable(
-      QStaticByteArrayMatcherBase::generate(
-          pattern,
-          n));
-}
 
 //  a QStaticByteArrayMatcherBase::Skiptable a ritual of
 //      QStaticByteArrayMatcherBase gave

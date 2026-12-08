@@ -186,25 +186,7 @@ bool ritual_ZneRK15QWebEngineFrameS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  void QWebEngineFrame::runJavaScriptImpl(const QString &scriptSource,
-//      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QWebEngineFrame17runJavaScriptImplERK7QStringjPN9QtPrivate15QSlotObjectBaseE(
-    QWebEngineFrame *self,
-    const QString *scriptSource,
-    quint32 worldId,
-    QtPrivate::QSlotObjectBase *callback) {
-  self->runJavaScriptImpl(*scriptSource, worldId, callback);
-}
 
-//  QWebEngineFrame::QWebEngineFrame(QWeakPointer<QtWebEngineCore::WebContent
-//      sAdapter> adapter, quint64 id)
-extern "C" Q_DECL_EXPORT
-QWebEngineFrame *ritual_ZN15QWebEngineFrameC1E12QWeakPointerIN15QtWebEngineCore18WebContentsAdapterEEy(
-    const QWeakPointer<QtWebEngineCore::WebContentsAdapter> *adapter,
-    quint64 id) {
-  return new QWebEngineFrame(*adapter, id);
-}
 
 //  QList<QWebEngineFrame>::QList()
 extern "C" Q_DECL_EXPORT
@@ -245,19 +227,7 @@ void ritual_list_drop_QWebEngineFrame(QList<QWebEngineFrame> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member quint64 QWebEngineFrame::m_id
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_15QWebEngineFrame4m_id(QWebEngineFrame *self) {
-  return self->m_id;
-}
 
-//  writes the data member quint64 QWebEngineFrame::m_id
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QWebEngineFrame4m_id(
-    QWebEngineFrame *self,
-    quint64 value) {
-  self->m_id = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -362,14 +332,6 @@ void cuteFramePrintToPdfSlot(
   }
 }
 
-//  void QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase
-//      *callback)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObjectBaseE(
-    QWebEngineFrame *self,
-    QtPrivate::QSlotObjectBase *callback) {
-  cuteFramePrintToPdfSlot(self, callback);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

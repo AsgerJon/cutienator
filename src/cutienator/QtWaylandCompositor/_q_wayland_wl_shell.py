@@ -46,11 +46,11 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandWlShell that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
-  'initialize', 'shellSurfaces', 'shellSurfacesForClient', 'mappedPopups',
-  'popupClient', 'interface', 'interfaceName', 'closeAllPopups',
-  'wlShellSurfaceRequested', 'wlShellSurfaceCreated'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 12 names in all: 'metaObject', 'tr', 'initialize',
+  'shellSurfaces', 'shellSurfacesForClient', 'mappedPopups', 'popupClient',
+  'interface', 'interfaceName', 'closeAllPopups', 'wlShellSurfaceRequested',
+  'wlShellSurfaceCreated'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +59,11 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandWlShell::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandWlShellPrivate *QWaylandWlShell::d_func() const':
-    takes in Python what 'QWaylandWlShellPrivate *QWaylandWlShell::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -402,22 +399,6 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandWlShellPrivate *QWaylandWlShell::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandwlshell.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandWlShellPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandWlShellPrivate *QWaylandWlShell::d_func()
-    return self.uglySide.call('ritual_ZN15QWaylandWlShell6d_funcEv')
 
   def initialize(self) -> None:
     """

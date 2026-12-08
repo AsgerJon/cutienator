@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,8 +54,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   'state', 'foregroundColor', 'backgroundColor', 'interface_cast',
   'actionNames', 'doAction', 'keyBindingsForAction', 'widget',
   'parentObject', 'addControllingSignal'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QAccessibleWidget that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +64,6 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     type Python has no way to take yet.
   - Qt's 'QAccessibleWidget::~QAccessibleWidget()': the destructor: Python
     never removes a C++ QAccessibleWidget.
-  - Qt's 'writes the data member QAccessibleWidgetPrivate *
-    QAccessibleWidget::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -119,28 +114,12 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAccessibleWidget, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QAccessibleWidgetPrivate * QAccessibleWidget::d'.
-    """
-    #  reads the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
-    return self._callAs(
-        'QAccessibleWidget', 'ritual_get_17QAccessibleWidget1d',
-    )
 
   def isValid(self) -> bool:
     """
@@ -152,7 +131,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget7isValidEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget7isValidEv'
-    return self._callAs('QAccessibleWidget', ritual)
+    return self.uglySide.call(ritual)
 
   def window(self) -> Optional[QWindow]:
     """
@@ -171,7 +150,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget6windowEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget6windowEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QWindow
     return QWindow._cuteAt(address)
 
@@ -185,7 +164,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget10childCountEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget10childCountEv'
-    return self._callAs('QAccessibleWidget', ritual)
+    return self.uglySide.call(ritual)
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
@@ -213,10 +192,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       ritual = (
           'ritual_own_ZNK17QAccessibleWidget12indexOfChildEPK20QAccessibleI'
           'nterface')
-    return self._callAs(
-        'QAccessibleWidget', ritual,
-        self._addressOf(child, 'QAccessibleInterface'),
-    )
+    return self.uglySide.call(ritual, self._addressOf(child))
 
   def focusChild(self) -> Optional[QAccessibleInterface]:
     """
@@ -235,7 +211,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget10focusChildEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget10focusChildEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   def rect(self) -> QRect:
@@ -254,7 +230,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget4rectEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget4rectEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -275,7 +251,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget6parentEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget6parentEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   @overload(int)
@@ -303,7 +279,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget5childEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget5childEi'
-    address = self._callAs('QAccessibleWidget', ritual, index)
+    address = self.uglySide.call(ritual, index)
     return QAccessibleInterface._cuteAt(address)
 
   @overload(QAccessible.Text)
@@ -329,7 +305,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget4textEN11QAccessible4TextE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget4textEN11QAccessible4TextE'
-    return self._callAs('QAccessibleWidget', ritual, t.value)
+    return self.uglySide.call(ritual, t.value)
 
   def role(self) -> QAccessible.Role:
     """
@@ -349,7 +325,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget4roleEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget4roleEv'
-    return QAccessible.Role(self._callAs('QAccessibleWidget', ritual))
+    return QAccessible.Role(self.uglySide.call(ritual))
 
   def state(self) -> QAccessible.State:
     """
@@ -368,7 +344,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget5stateEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget5stateEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     return QAccessible.State._cuteOwning(address)
 
   def foregroundColor(self) -> QColor:
@@ -388,7 +364,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget15foregroundColorEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget15foregroundColorEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -409,7 +385,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget15backgroundColorEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget15backgroundColorEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -429,7 +405,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZNK17QAccessibleWidget11actionNamesEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleWidget11actionNamesEv'
-    address = self._callAs('QAccessibleWidget', ritual)
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -460,7 +436,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       ritual = (
           'ritual_own_ZNK17QAccessibleWidget20keyBindingsForActionERK7QStri'
           'ng')
-    address = self._callAs('QAccessibleWidget', ritual, actionName)
+    address = self.uglySide.call(ritual, actionName)
     return QStringList._cuteOwning(address)
 
   def widget(self) -> Optional[QWidget]:
@@ -477,9 +453,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       no object.
     """
     #  QWidget *QAccessibleWidget::widget() const
-    address = self._callAs(
-        'QAccessibleWidget', 'ritual_ZNK17QAccessibleWidget6widgetEv',
-    )
+    address = self.uglySide.call('ritual_ZNK17QAccessibleWidget6widgetEv')
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -498,8 +472,8 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       no object.
     """
     #  QObject *QAccessibleWidget::parentObject() const
-    address = self._callAs(
-        'QAccessibleWidget', 'ritual_ZNK17QAccessibleWidget12parentObjectEv',
+    address = self.uglySide.call(
+        'ritual_ZNK17QAccessibleWidget12parentObjectEv',
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
@@ -643,7 +617,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       ritual = (
           'ritual_own_ZN17QAccessibleWidget14interface_castEN11QAccessible1'
           '3InterfaceTypeE')
-    return self._callAs('QAccessibleWidget', ritual, t.value)
+    return self.uglySide.call(ritual, t.value)
 
   @overload(str)
   def doAction(self, actionName: str) -> None:
@@ -662,7 +636,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     ritual = 'ritual_ZN17QAccessibleWidget8doActionERK7QString'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QAccessibleWidget8doActionERK7QString'
-    self._callAs('QAccessibleWidget', ritual, actionName)
+    self.uglySide.call(ritual, actionName)
 
   @overload(str)
   def addControllingSignal(self, signal: str) -> None:
@@ -680,8 +654,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QAccessibleWidget::addControllingSignal(const QString &signal)
-    self._callAs(
-        'QAccessibleWidget',
+    self.uglySide.call(
         'ritual_ZN17QAccessibleWidget20addControllingSignalERK7QString',
         signal,
     )

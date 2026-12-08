@@ -15,10 +15,8 @@
     "ritual_ZN18QQuick3DInstancing2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QQuick3DInstancing6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QQuick3DInstancing6d_funcEv": ["address", "address"],
-    "ritual_ZN18QQuick3DInstancing24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
+    "ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject": [
+      "address", "address"
     ],
     "ritual_ZN18QQuick3DInstancingD1Ev": ["nothing", "address"],
     "ritual_ZN18QQuick3DInstancing14instanceBufferEPi": [
@@ -98,21 +96,12 @@
     "ritual_ZN18QQuick3DInstancing33calculateTableEntryFromQuaternionERK9QVector3DS2_RK11QQuaternionRK6QColorRK9QVector4D": [
       "address", "address", "address", "address", "address", "address"
     ],
-    "ritual_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGraphObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN18QQuick3DInstancing16getInstanceEntryEi": [
-      "address", "address", "int"
-    ],
     "ritual_take_QQuick3DInstancing": [
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QQuick3DInstancing": ["address"],
     "ritual_own_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
-    ],
-    "ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject": [
-      "address", "address"
     ]
   }
 }

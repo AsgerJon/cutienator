@@ -17,15 +17,6 @@
     "ritual_ZN28QVirtualKeyboardInputContext2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN28QVirtualKeyboardInputContext6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QVirtualKeyboardInputContext6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN28QVirtualKeyboardInputContext22qt_qmlMarker_singletonEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN28QVirtualKeyboardInputContextC1EP7QObject": [
       "address", "address"
     ],
@@ -90,9 +81,6 @@
     ],
     "ritual_ZNK28QVirtualKeyboardInputContext28cursorRectIntersectsClipRectEv": [
       "bool", "address"
-    ],
-    "ritual_ZNK28QVirtualKeyboardInputContext4privEv": [
-      "address", "address"
     ],
     "ritual_ZNK28QVirtualKeyboardInputContext16keyboardObserverEv": [
       "address", "address"

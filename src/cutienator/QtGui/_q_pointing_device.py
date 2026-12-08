@@ -22,15 +22,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QEventPoint, QPointerEvent, QPointingDevicePrivate
-  from . import QPointingDeviceUniqueId
+  from . import QEventPoint, QPointerEvent, QPointingDeviceUniqueId
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEventPoint = WAIT['QEventPoint']
   QPointerEvent = WAIT['QPointerEvent']
-  QPointingDevicePrivate = WAIT['QPointingDevicePrivate']
   QPointingDeviceUniqueId = WAIT['QPointingDeviceUniqueId']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,10 +48,10 @@ class QPointingDevice(QInputDevice):
   -----------
 
   Every function of Qt's QPointingDevice that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'setType',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'setType',
   'setCapabilities', 'setMaximumTouchPoints', 'pointerType', 'maximumPoints',
   'buttonCount', 'uniqueId', 'primaryPointingDevice', '__eq__',
-  'grabChanged'. It can be made from Python, in 3 ways; see '__init__'.
+  'grabChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,16 +60,13 @@ class QPointingDevice(QInputDevice):
     own inner workings.
   - Qt's 'int QPointingDevice::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPointingDevicePrivate *QPointingDevice::d_func() const':
-    takes in Python what 'QPointingDevicePrivate *QPointingDevice::d_func()'
-    takes.
   - Qt's 'QPointingDevice::~QPointingDevice()': the destructor: Python never
     removes a C++ QPointingDevice.
 
   What has no ritual
   ------------------
 
-  6 of the 26 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 26 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -439,7 +434,7 @@ class QPointingDevice(QInputDevice):
     #  QPointingDevice::QPointingDevice(QObject *parent)
     self._noteCreation(QPointingDevice, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPointingDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(
@@ -538,41 +533,7 @@ class QPointingDevice(QInputDevice):
         'eUniqueIdP7QObject',
         name, systemId, devType.value, pType.value, caps.value, maxPoints,
         buttonCount, seatName, self._valueOf(uniqueId),
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QPointingDevicePrivate, QObject)
-  @overload(QPointingDevicePrivate, NoneType)
-  def __init__(
-      self,
-      d: QPointingDevicePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPointingDevice::QPointingDevice(QPointingDevicePrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpointingdevice.html#QPointingDevice
-
-    Parameters
-    ----------
-
-    d : QPointingDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPointingDevice::QPointingDevice(QPointingDevicePrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QPointingDevice, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN15QPointingDeviceC1ER22QPointingDevicePrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,24 +555,6 @@ class QPointingDevice(QInputDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPointingDevicePrivate]:
-    """
-    Calls Qt's 'QPointingDevicePrivate *QPointingDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpointingdevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPointingDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPointingDevicePrivate *QPointingDevice::d_func()
-    address = self.uglySide.call('ritual_ZN15QPointingDevice6d_funcEv')
-    from . import QPointingDevicePrivate
-    return QPointingDevicePrivate._cuteAt(address)
 
   @overload(QObject, GrabTransition, QPointerEvent, QEventPoint)
   @overload(QObject, GrabTransition, NoneType, QEventPoint)
@@ -655,6 +598,6 @@ class QPointingDevice(QInputDevice):
     self.uglySide.call(
         'ritual_ZNK15QPointingDevice11grabChangedEP7QObjectNS_14GrabTransit'
         'ionEPK13QPointerEventRK11QEventPoint',
-        self._addressOf(grabber, 'QObject'), transition.value,
-        self._addressOf(event), self._valueOf(point),
+        self._addressOf(grabber), transition.value, self._addressOf(event),
+        self._valueOf(point),
     )

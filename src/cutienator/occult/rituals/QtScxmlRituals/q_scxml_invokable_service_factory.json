@@ -17,12 +17,6 @@
     "ritual_ZN29QScxmlInvokableServiceFactory2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN29QScxmlInvokableServiceFactory6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK29QScxmlInvokableServiceFactory6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN29QScxmlInvokableServiceFactoryC1ERKN23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS4_INS0_13ParameterInfoEEP7QObject": [
       "address", "address", "address", "address", "address"
     ],
@@ -37,9 +31,6 @@
     ],
     "ritual_ZNK29QScxmlInvokableServiceFactory5namesEv": [
       "address", "address"
-    ],
-    "ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableServiceFactoryPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QScxmlInvokableServiceFactory": [
       "bool", "address", "chars", "address"

@@ -3,6 +3,10 @@
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_QOBJECT)
 #include <QtCore/qobject.h>
+#include <QtCore/qatomic.h>
+#include <QtCore/qbindingstorage.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QObjectData::~QObjectData()
 extern "C" Q_DECL_EXPORT
@@ -18,17 +22,6 @@ const QMetaObject *ritual_ZNK11QObjectData17dynamicMetaObjectEv(
   return self->dynamicMetaObject();
 }
 #endif
-
-#endif  // !defined(QT_NO_QOBJECT)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_QOBJECT)
-#include <QtCore/qatomic.h>
-#include <QtCore/qbindingstorage.h>
-#include <QtCore/qlist.h>
 
 //  reads the data member QObject * QObjectData::q_ptr
 extern "C" Q_DECL_EXPORT
@@ -248,21 +241,6 @@ void ritual_set_11QObjectData12postedEvents(
   self->postedEvents = *value;
 }
 
-//  reads the data member QDynamicMetaObjectData * QObjectData::metaObject
-extern "C" Q_DECL_EXPORT
-QDynamicMetaObjectData *ritual_get_11QObjectData10metaObject(
-    QObjectData *self) {
-  return self->metaObject;
-}
-
-//  writes the data member QDynamicMetaObjectData * QObjectData::metaObject
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QObjectData10metaObject(
-    QObjectData *self,
-    QDynamicMetaObjectData *value) {
-  self->metaObject = value;
-}
-
 //  reads the data member QBindingStorage QObjectData::bindingStorage
 extern "C" Q_DECL_EXPORT
 QBindingStorage *ritual_get_11QObjectData14bindingStorage(
@@ -277,16 +255,6 @@ void ritual_set_11QObjectData14bindingStorage(
     const QBindingStorage *value) {
   self->bindingStorage = *value;
 }
-
-#endif  // !defined(QT_NO_QOBJECT)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_QOBJECT)
 
 //  the QMetaType of QObjectData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

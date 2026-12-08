@@ -8,6 +8,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsTransform that Python can take functions over in. Every QGraphicsTransform
 //  Python makes is one. Each function below asks the Python
@@ -97,10 +98,10 @@ public:
   //  void QGraphicsTransform::applyTo(QMatrix4x4 *matrix) const
   void applyTo(QMatrix4x4 *matrix) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall0 call = reinterpret_cast<CuteQGraphicsTransformCall0>(taken[0]);
-      call(this, matrix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall0 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall0>(taken[0]);
+      cuteCall(this, matrix, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(graphicsview)
@@ -109,10 +110,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall1 call = reinterpret_cast<CuteQGraphicsTransformCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall1 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -122,10 +123,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall2 call = reinterpret_cast<CuteQGraphicsTransformCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall2 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -135,10 +136,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall3 call = reinterpret_cast<CuteQGraphicsTransformCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall3 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -148,10 +149,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall4 call = reinterpret_cast<CuteQGraphicsTransformCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall4 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -161,10 +162,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall5 call = reinterpret_cast<CuteQGraphicsTransformCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall5 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -174,10 +175,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall6 call = reinterpret_cast<CuteQGraphicsTransformCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall6 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -187,10 +188,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsTransformCall7 call = reinterpret_cast<CuteQGraphicsTransformCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsTransformCall7 cuteCall = reinterpret_cast<CuteQGraphicsTransformCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -307,29 +308,6 @@ void ritual_ZN18QGraphicsTransform6updateEv(QGraphicsTransform *self) {
   self->update();
 }
 
-//  QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGraphicsTransform *ritual_ZN18QGraphicsTransformC1ER25QGraphicsTransformPrivateP7QObject(
-    QGraphicsTransformPrivate *p,
-    QObject *parent) {
-  return new CuteQGraphicsTransform(*p, parent);
-}
-
-//  QGraphicsTransformPrivate *QGraphicsTransform::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsTransformPrivate *ritual_ZN18QGraphicsTransform6d_funcEv(
-    QGraphicsTransform *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsTransformPrivate *QGraphicsTransform::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsTransformPrivate *ritual_ZNK18QGraphicsTransform6d_funcEv(
-    const QGraphicsTransform *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsTransform, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -384,18 +362,6 @@ void ritual_list_drop_QGraphicsTransform_ptr(
     QList<QGraphicsTransform *> *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
 
 //  the QMetaType of QList<QGraphicsTransform *>, as QMetaType::fromType
 //      gives it

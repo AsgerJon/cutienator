@@ -510,38 +510,10 @@ void ritual_ZN7QThread21setTerminationEnabledEb(bool enabled) {
   QThread::setTerminationEnabled(enabled);
 }
 
-//  QThread::QThread(QThreadPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QThread *ritual_ZN7QThreadC1ER14QThreadPrivateP7QObject(
-    QThreadPrivate *dd,
-    QObject *parent) {
-  return new CuteQThread(*dd, parent);
-}
 
-//  QThreadPrivate *QThread::d_func()
-extern "C" Q_DECL_EXPORT
-QThreadPrivate *ritual_ZN7QThread6d_funcEv(QThread *self) {
-  return self->d_func();
-}
 
-//  const QThreadPrivate *QThread::d_func() const
-extern "C" Q_DECL_EXPORT
-const QThreadPrivate *ritual_ZNK7QThread6d_funcEv(const QThread *self) {
-  return self->d_func();
-}
 
-//  QThread *QThread::createThreadImpl(std::future<void> &&future)
-extern "C" Q_DECL_EXPORT
-QThread *ritual_ZN7QThread16createThreadImplEOSt6futureIvE(
-    std::future<void> *future) {
-  return QThread::createThreadImpl(std::move(*future));
-}
 
-//  Qt::HANDLE QThread::currentThreadIdImpl()
-extern "C" Q_DECL_EXPORT
-Qt::HANDLE ritual_ZN7QThread19currentThreadIdImplEv() {
-  return QThread::currentThreadIdImpl();
-}
 
 //  a Python function taken by a CuteQThread, for the function named by the
 //      key

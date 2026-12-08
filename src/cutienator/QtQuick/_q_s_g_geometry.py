@@ -17,7 +17,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,13 +53,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   'updateColoredRectGeometry', 'setIndexDataPattern', 'indexDataPattern',
   'setVertexDataPattern', 'vertexDataPattern', 'markIndexDataDirty',
   'markVertexDataDirty', 'lineWidth', 'setLineWidth'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QSGGeometry that
-  Python can read are attributes, 15 in all: 'm_drawing_mode',
-  'm_vertex_count', 'm_index_count', 'm_index_type', 'm_attributes',
-  'm_data', 'm_index_data_offset', 'm_server_data', 'm_owns_data',
-  'm_index_usage_pattern', 'm_vertex_usage_pattern', 'm_dirty_index_data',
-  'm_dirty_vertex_data', 'm_reserved_bits', 'm_line_width'; see the section
-  'NAMESPACE'.
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +72,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     *QSGGeometry::vertexDataAsColoredPoint2D()' takes.
   - Qt's 'const void *QSGGeometry::indexData() const': takes in Python what
     'void *QSGGeometry::indexData()' takes.
-  - Qt's 'writes the data member void * QSGGeometry::m_data': a data member
-    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1055,19 +1046,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           nx, ny, nr, ng, nb, na,
       )
 
-  #  Qt's 'QList<QSGGeometry::ColoredPoint2D>': the list of
-  #  QSGGeometry::ColoredPoint2D, which 'QList[ColoredPoint2D]' gives. It is
-  #  made here, so that there is one as soon as there can be a
-  #  QSGGeometry::ColoredPoint2D.
-  QList.createSpecialization(
-      ColoredPoint2D, 'value',
-      make='ritual_list_make_QSGGeometry__ColoredPoint2D',
-      add='ritual_list_add_QSGGeometry__ColoredPoint2D',
-      size='ritual_list_size_QSGGeometry__ColoredPoint2D',
-      at='ritual_list_at_QSGGeometry__ColoredPoint2D',
-      drop='ritual_list_drop_QSGGeometry__ColoredPoint2D',
-  )
-
   class Point2D(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QSGGeometry::Point2D: a plain Python object
@@ -1759,164 +1737,12 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGGeometry, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_drawing_mode = Field()
-  m_vertex_count = Field()
-  m_index_count = Field()
-  m_index_type = Field()
-  m_attributes = Field()
-  m_data = Field()
-  m_index_data_offset = Field()
-  m_server_data = Field()
-  m_owns_data = Field()
-  m_index_usage_pattern = Field()
-  m_vertex_usage_pattern = Field()
-  m_dirty_index_data = Field()
-  m_dirty_vertex_data = Field()
-  m_reserved_bits = Field()
-  m_line_width = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_drawing_mode.GET
-  def _getM_drawing_mode(self) -> int:
-    """
-    Reads Qt's data member 'int QSGGeometry::m_drawing_mode'.
-    """
-    #  reads the data member int QSGGeometry::m_drawing_mode
-    return self.uglySide.call('ritual_get_11QSGGeometry14m_drawing_mode')
-
-  @m_vertex_count.GET
-  def _getM_vertex_count(self) -> int:
-    """
-    Reads Qt's data member 'int QSGGeometry::m_vertex_count'.
-    """
-    #  reads the data member int QSGGeometry::m_vertex_count
-    return self.uglySide.call('ritual_get_11QSGGeometry14m_vertex_count')
-
-  @m_index_count.GET
-  def _getM_index_count(self) -> int:
-    """
-    Reads Qt's data member 'int QSGGeometry::m_index_count'.
-    """
-    #  reads the data member int QSGGeometry::m_index_count
-    return self.uglySide.call('ritual_get_11QSGGeometry13m_index_count')
-
-  @m_index_type.GET
-  def _getM_index_type(self) -> int:
-    """
-    Reads Qt's data member 'int QSGGeometry::m_index_type'.
-    """
-    #  reads the data member int QSGGeometry::m_index_type
-    return self.uglySide.call('ritual_get_11QSGGeometry12m_index_type')
-
-  @m_attributes.GET
-  def _getM_attributes(self) -> AttributeSet:
-    """
-    Reads Qt's data member 'const QSGGeometry::AttributeSet &
-    QSGGeometry::m_attributes'.
-    """
-    #  reads the data member const AttributeSet & QSGGeometry::m_attributes
-    address = self.uglySide.call('ritual_get_11QSGGeometry12m_attributes')
-    return QSGGeometry.AttributeSet._cuteOwning(address)
-
-  @m_data.GET
-  def _getM_data(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QSGGeometry::m_data'.
-    """
-    #  reads the data member void * QSGGeometry::m_data
-    return self.uglySide.call('ritual_get_11QSGGeometry6m_data')
-
-  @m_index_data_offset.GET
-  def _getM_index_data_offset(self) -> int:
-    """
-    Reads Qt's data member 'int QSGGeometry::m_index_data_offset'.
-    """
-    #  reads the data member int QSGGeometry::m_index_data_offset
-    return self.uglySide.call(
-        'ritual_get_11QSGGeometry19m_index_data_offset',
-    )
-
-  @m_server_data.GET
-  def _getM_server_data(self) -> Optional[QSGGeometryData]:
-    """
-    Reads Qt's data member 'QSGGeometryData * QSGGeometry::m_server_data'.
-    """
-    #  reads the data member QSGGeometryData * QSGGeometry::m_server_data
-    address = self.uglySide.call('ritual_get_11QSGGeometry13m_server_data')
-    from . import QSGGeometryData
-    return QSGGeometryData._cuteAt(address)
-
-  @m_owns_data.GET
-  def _getM_owns_data(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_owns_data'.
-    """
-    #  reads the data member uint QSGGeometry::m_owns_data
-    return self.uglySide.call('ritual_get_11QSGGeometry11m_owns_data')
-
-  @m_index_usage_pattern.GET
-  def _getM_index_usage_pattern(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_index_usage_pattern'.
-    """
-    #  reads the data member uint QSGGeometry::m_index_usage_pattern
-    return self.uglySide.call(
-        'ritual_get_11QSGGeometry21m_index_usage_pattern',
-    )
-
-  @m_vertex_usage_pattern.GET
-  def _getM_vertex_usage_pattern(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_vertex_usage_pattern'.
-    """
-    #  reads the data member uint QSGGeometry::m_vertex_usage_pattern
-    return self.uglySide.call(
-        'ritual_get_11QSGGeometry22m_vertex_usage_pattern',
-    )
-
-  @m_dirty_index_data.GET
-  def _getM_dirty_index_data(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_dirty_index_data'.
-    """
-    #  reads the data member uint QSGGeometry::m_dirty_index_data
-    return self.uglySide.call('ritual_get_11QSGGeometry18m_dirty_index_data')
-
-  @m_dirty_vertex_data.GET
-  def _getM_dirty_vertex_data(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_dirty_vertex_data'.
-    """
-    #  reads the data member uint QSGGeometry::m_dirty_vertex_data
-    return self.uglySide.call(
-        'ritual_get_11QSGGeometry19m_dirty_vertex_data',
-    )
-
-  @m_reserved_bits.GET
-  def _getM_reserved_bits(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGGeometry::m_reserved_bits'.
-    """
-    #  reads the data member uint QSGGeometry::m_reserved_bits
-    return self.uglySide.call('ritual_get_11QSGGeometry15m_reserved_bits')
-
-  @m_line_width.GET
-  def _getM_line_width(self) -> float:
-    """
-    Reads Qt's data member 'float QSGGeometry::m_line_width'.
-    """
-    #  reads the data member float QSGGeometry::m_line_width
-    return self.uglySide.call('ritual_get_11QSGGeometry12m_line_width')
 
   def drawingMode(self) -> int:
     """
@@ -2080,160 +1906,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_drawing_mode.SET
-  def _setM_drawing_mode(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGGeometry::m_drawing_mode'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_drawing_mode', value, int)
-    #  writes the data member int QSGGeometry::m_drawing_mode
-    self.uglySide.call('ritual_set_11QSGGeometry14m_drawing_mode', value)
-
-  @m_vertex_count.SET
-  def _setM_vertex_count(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGGeometry::m_vertex_count'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_vertex_count', value, int)
-    #  writes the data member int QSGGeometry::m_vertex_count
-    self.uglySide.call('ritual_set_11QSGGeometry14m_vertex_count', value)
-
-  @m_index_count.SET
-  def _setM_index_count(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGGeometry::m_index_count'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_index_count', value, int)
-    #  writes the data member int QSGGeometry::m_index_count
-    self.uglySide.call('ritual_set_11QSGGeometry13m_index_count', value)
-
-  @m_index_type.SET
-  def _setM_index_type(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGGeometry::m_index_type'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_index_type', value, int)
-    #  writes the data member int QSGGeometry::m_index_type
-    self.uglySide.call('ritual_set_11QSGGeometry12m_index_type', value)
-
-  @m_index_data_offset.SET
-  def _setM_index_data_offset(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGGeometry::m_index_data_offset'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_index_data_offset', value, int)
-    #  writes the data member int QSGGeometry::m_index_data_offset
-    self.uglySide.call(
-        'ritual_set_11QSGGeometry19m_index_data_offset', value,
-    )
-
-  @m_server_data.SET
-  def _setM_server_data(self, value: QSGGeometryData) -> None:
-    """
-    Writes Qt's data member 'QSGGeometryData * QSGGeometry::m_server_data'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QSGGeometryData
-    if not isinstance(value, (QSGGeometryData, NoneType)):
-      raise TypeException('m_server_data', value, QSGGeometryData, NoneType)
-    #  writes the data member QSGGeometryData * QSGGeometry::m_server_data
-    self.uglySide.call(
-        'ritual_set_11QSGGeometry13m_server_data', self._addressOf(value),
-    )
-
-  @m_owns_data.SET
-  def _setM_owns_data(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_owns_data'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_owns_data', value, int)
-    #  writes the data member uint QSGGeometry::m_owns_data
-    self.uglySide.call('ritual_set_11QSGGeometry11m_owns_data', value)
-
-  @m_index_usage_pattern.SET
-  def _setM_index_usage_pattern(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_index_usage_pattern'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_index_usage_pattern', value, int)
-    #  writes the data member uint QSGGeometry::m_index_usage_pattern
-    self.uglySide.call(
-        'ritual_set_11QSGGeometry21m_index_usage_pattern', value,
-    )
-
-  @m_vertex_usage_pattern.SET
-  def _setM_vertex_usage_pattern(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_vertex_usage_pattern'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_vertex_usage_pattern', value, int)
-    #  writes the data member uint QSGGeometry::m_vertex_usage_pattern
-    self.uglySide.call(
-        'ritual_set_11QSGGeometry22m_vertex_usage_pattern', value,
-    )
-
-  @m_dirty_index_data.SET
-  def _setM_dirty_index_data(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_dirty_index_data'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_dirty_index_data', value, int)
-    #  writes the data member uint QSGGeometry::m_dirty_index_data
-    self.uglySide.call('ritual_set_11QSGGeometry18m_dirty_index_data', value)
-
-  @m_dirty_vertex_data.SET
-  def _setM_dirty_vertex_data(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_dirty_vertex_data'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_dirty_vertex_data', value, int)
-    #  writes the data member uint QSGGeometry::m_dirty_vertex_data
-    self.uglySide.call(
-        'ritual_set_11QSGGeometry19m_dirty_vertex_data', value,
-    )
-
-  @m_reserved_bits.SET
-  def _setM_reserved_bits(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGGeometry::m_reserved_bits'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_reserved_bits', value, int)
-    #  writes the data member uint QSGGeometry::m_reserved_bits
-    self.uglySide.call('ritual_set_11QSGGeometry15m_reserved_bits', value)
-
-  @m_line_width.SET
-  def _setM_line_width(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float QSGGeometry::m_line_width'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('m_line_width', value, int, float)
-    #  writes the data member float QSGGeometry::m_line_width
-    self.uglySide.call('ritual_set_11QSGGeometry12m_line_width', value)
 
   @overload(int)
   def setDrawingMode(self, mode: int) -> None:

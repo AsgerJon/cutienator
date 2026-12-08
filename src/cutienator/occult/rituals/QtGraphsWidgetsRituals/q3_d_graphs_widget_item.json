@@ -311,9 +311,6 @@
     "ritual_ZN19Q3DGraphsWidgetItem9setWidgetEP12QQuickWidget": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QObjectRK7QString": [
-      "address", "address", "address", "text"
-    ],
     "ritual_ZN19Q3DGraphsWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
     ],
@@ -468,8 +465,6 @@
     "ritual_ZN19Q3DGraphsWidgetItem19gridLineTypeChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19Q3DGraphsWidgetItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK19Q3DGraphsWidgetItem6d_funcEv": ["address", "address"],
     "ritual_take_Q3DGraphsWidgetItem": [
       "bool", "address", "chars", "address"
     ],

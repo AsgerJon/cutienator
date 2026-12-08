@@ -103,10 +103,10 @@ public:
   //  QAbstractSeries::SeriesType QAreaSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAreaSeriesCall0 call = reinterpret_cast<CuteQAreaSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall0 cuteCall = reinterpret_cast<CuteQAreaSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
     return QAreaSeries::type();
   }
@@ -114,10 +114,10 @@ public:
   //  void QAbstractSeries::classBegin()
   void classBegin() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAreaSeriesCall1 call = reinterpret_cast<CuteQAreaSeriesCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall1 cuteCall = reinterpret_cast<CuteQAreaSeriesCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSeries::classBegin();
   }
@@ -125,10 +125,10 @@ public:
   //  void QAbstractSeries::componentComplete()
   void componentComplete() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAreaSeriesCall2 call = reinterpret_cast<CuteQAreaSeriesCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall2 cuteCall = reinterpret_cast<CuteQAreaSeriesCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSeries::componentComplete();
   }
@@ -137,10 +137,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAreaSeriesCall3 call = reinterpret_cast<CuteQAreaSeriesCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall3 cuteCall = reinterpret_cast<CuteQAreaSeriesCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -150,10 +150,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAreaSeriesCall4 call = reinterpret_cast<CuteQAreaSeriesCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall4 cuteCall = reinterpret_cast<CuteQAreaSeriesCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAreaSeriesCall5 call = reinterpret_cast<CuteQAreaSeriesCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall5 cuteCall = reinterpret_cast<CuteQAreaSeriesCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -176,10 +176,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAreaSeriesCall6 call = reinterpret_cast<CuteQAreaSeriesCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall6 cuteCall = reinterpret_cast<CuteQAreaSeriesCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -189,10 +189,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAreaSeriesCall7 call = reinterpret_cast<CuteQAreaSeriesCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall7 cuteCall = reinterpret_cast<CuteQAreaSeriesCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -202,10 +202,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAreaSeriesCall8 call = reinterpret_cast<CuteQAreaSeriesCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall8 cuteCall = reinterpret_cast<CuteQAreaSeriesCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -215,10 +215,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQAreaSeriesCall9 call = reinterpret_cast<CuteQAreaSeriesCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAreaSeriesCall9 cuteCall = reinterpret_cast<CuteQAreaSeriesCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -439,37 +439,6 @@ void ritual_ZN11QAreaSeries14setLowerSeriesEP9QXYSeries(
   self->setLowerSeries(newLowerSeries);
 }
 
-//  QQuickShapeGradient *QAreaSeries::gradient() const
-extern "C" Q_DECL_EXPORT
-QQuickShapeGradient *ritual_ZNK11QAreaSeries8gradientEv(
-    const QAreaSeries *self) {
-  return self->gradient();
-}
-
-//  void QAreaSeries::setGradient(QQuickShapeGradient *newGradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAreaSeries11setGradientEP19QQuickShapeGradient(
-    QAreaSeries *self,
-    QQuickShapeGradient *newGradient) {
-  self->setGradient(newGradient);
-}
-
-//  QQuickShapeGradient *QAreaSeries::selectedGradient() const
-extern "C" Q_DECL_EXPORT
-QQuickShapeGradient *ritual_ZNK11QAreaSeries16selectedGradientEv(
-    const QAreaSeries *self) {
-  return self->selectedGradient();
-}
-
-//  void QAreaSeries::setSelectedGradient(QQuickShapeGradient
-//      *newSelectedGradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAreaSeries19setSelectedGradientEP19QQuickShapeGradient(
-    QAreaSeries *self,
-    QQuickShapeGradient *newSelectedGradient) {
-  self->setSelectedGradient(newSelectedGradient);
-}
-
 //  void QAreaSeries::colorChanged(QColor newColor)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QAreaSeries12colorChangedE6QColor(
@@ -527,23 +496,6 @@ void ritual_ZN11QAreaSeries18lowerSeriesChangedEv(QAreaSeries *self) {
   self->lowerSeriesChanged();
 }
 
-//  void QAreaSeries::gradientChanged(QQuickShapeGradient *newGradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAreaSeries15gradientChangedEP19QQuickShapeGradient(
-    QAreaSeries *self,
-    QQuickShapeGradient *newGradient) {
-  self->gradientChanged(newGradient);
-}
-
-//  void QAreaSeries::selectedGradientChanged(QQuickShapeGradient
-//      *newGradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAreaSeries23selectedGradientChangedEP19QQuickShapeGradient(
-    QAreaSeries *self,
-    QQuickShapeGradient *newGradient) {
-  self->selectedGradientChanged(newGradient);
-}
-
 //  void QAreaSeries::clicked(QPoint point)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QAreaSeries7clickedE6QPoint(
@@ -574,27 +526,6 @@ void ritual_ZN11QAreaSeries8releasedE6QPoint(
     QAreaSeries *self,
     const QPoint *point) {
   self->released(*point);
-}
-
-//  QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAreaSeries *ritual_ZN11QAreaSeriesC1ER18QAreaSeriesPrivateP7QObject(
-    QAreaSeriesPrivate *dd,
-    QObject *parent) {
-  return new CuteQAreaSeries(*dd, parent);
-}
-
-//  QAreaSeriesPrivate *QAreaSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QAreaSeriesPrivate *ritual_ZN11QAreaSeries6d_funcEv(QAreaSeries *self) {
-  return self->d_func();
-}
-
-//  const QAreaSeriesPrivate *QAreaSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAreaSeriesPrivate *ritual_ZNK11QAreaSeries6d_funcEv(
-    const QAreaSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQAreaSeries, for the function named by

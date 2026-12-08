@@ -5,17 +5,17 @@
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #include <QtVirtualKeyboard/qvirtualkeyboardselectionlistmodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QVirtualKeyboardSelectionListModel that Python can take functions over in. Every QVirtualKeyboardSelectionListModel
 //  Python makes is one. Each function below asks the Python
@@ -1162,37 +1162,6 @@ QString *ritual_ZN34QVirtualKeyboardSelectionListModel2trEPKcS1_i(
   return new QString(QVirtualKeyboardSelectionListModel::tr(s, c, n));
 }
 
-//  QVirtualKeyboardSelectionListModelPrivate
-//      *QVirtualKeyboardSelectionListModel::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardSelectionListModelPrivate *ritual_ZN34QVirtualKeyboardSelectionListModel6d_funcEv(
-    QVirtualKeyboardSelectionListModel *self) {
-  return self->d_func();
-}
-
-//  const QVirtualKeyboardSelectionListModelPrivate
-//      *QVirtualKeyboardSelectionListModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardSelectionListModelPrivate *ritual_ZNK34QVirtualKeyboardSelectionListModel6d_funcEv(
-    const QVirtualKeyboardSelectionListModel *self) {
-  return self->d_func();
-}
-
-//  void QVirtualKeyboardSelectionListModel::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN34QVirtualKeyboardSelectionListModel24qt_qmlMarker_uncreatableEv(
-    QVirtualKeyboardSelectionListModel *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
-//  QVirtualKeyboardSelectionListModel::QVirtualKeyboardSelectionListModel(QO
-//      bject *parent)
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardSelectionListModel *ritual_ZN34QVirtualKeyboardSelectionListModelC1EP7QObject(
-    QObject *parent) {
-  return new CuteQVirtualKeyboardSelectionListModel(parent);
-}
-
 //  QVirtualKeyboardSelectionListModel::~QVirtualKeyboardSelectionListModel()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN34QVirtualKeyboardSelectionListModelD1Ev(
@@ -1366,11 +1335,14 @@ QVariant *ritual_own_ZNK34QVirtualKeyboardSelectionListModel4dataERK11QModelInde
           role));
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
+//  QHash<int, QByteArray> QVirtualKeyboardSelectionListModel::roleNames()
+//      const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv(
+    const QVirtualKeyboardSelectionListModel *self) {
+  return new QHash<int, QByteArray>(
+      self->QVirtualKeyboardSelectionListModel::roleNames());
+}
 
 //  QList<QVirtualKeyboardSelectionListModel::Type>::QList()
 extern "C" Q_DECL_EXPORT
@@ -1410,25 +1382,6 @@ void ritual_list_drop_QVirtualKeyboardSelectionListModel__Type(
     QList<QVirtualKeyboardSelectionListModel::Type> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QHash<int, QByteArray> QVirtualKeyboardSelectionListModel::roleNames()
-//      const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv(
-    const QVirtualKeyboardSelectionListModel *self) {
-  return new QHash<int, QByteArray>(
-      self->QVirtualKeyboardSelectionListModel::roleNames());
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QVirtualKeyboardSelectionListModel::Type>, as
 //      QMetaType::fromType gives it

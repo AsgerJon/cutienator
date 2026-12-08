@@ -21,10 +21,6 @@
       "address", "address", "text", "address"
     ],
     "ritual_take_QOpcUaProvider": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QOpcUaProvider": ["address"],
-    "ritual_get_14QOpcUaProvider9m_plugins": ["address", "address"],
-    "ritual_set_14QOpcUaProvider9m_plugins": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QOpcUaProvider": ["address"]
   }
 }

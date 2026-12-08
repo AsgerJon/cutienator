@@ -3,6 +3,7 @@
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(spinbox)
 #include <QtWidgets/qstyleoption.h>
+#include <QtCore/qmetatype.h>
 
 //  QStyleOptionSpinBox::QStyleOptionSpinBox()
 extern "C" Q_DECL_EXPORT
@@ -38,14 +39,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QStyleOptionSpinBoxD1Ev(QStyleOptionSpinBox *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(spinbox)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(spinbox)
 
 //  reads the data member QAbstractSpinBox::ButtonSymbols
 //      QStyleOptionSpinBox::buttonSymbols
@@ -94,16 +87,6 @@ void ritual_set_19QStyleOptionSpinBox5frame(
     bool value) {
   self->frame = value;
 }
-
-#endif  // QT_CONFIG(spinbox)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(spinbox)
 
 //  the QMetaType of QStyleOptionSpinBox, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

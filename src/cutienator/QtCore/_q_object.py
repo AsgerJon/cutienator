@@ -19,13 +19,13 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMap, QMetaObject, QSet, QtPrivate
+from . import Qt, QHash, QList, QMetaObject, QMap, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QBindingStorage, QByteArray, QChildEvent, QEvent, QMetaMethod
-  from . import QBindable, QObjectPrivate, QThread, QTimerEvent, QVariant
+  from . import QBindable, QThread, QTimerEvent, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +33,6 @@ else:
   QChildEvent = WAIT['QChildEvent']
   QEvent = WAIT['QEvent']
   QMetaMethod = WAIT['QMetaMethod']
-  QObjectPrivate = WAIT['QObjectPrivate']
   QThread = WAIT['QThread']
   QTimerEvent = WAIT['QTimerEvent']
   QVariant = WAIT['QVariant']
@@ -241,9 +240,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QObject7connectEPKS_PKcS1_S3_N2Qt14ConnectionTypeE',
-        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._bytesOf(signal),
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member), type.value,
+        CuteMixin._addressOf(sender), CuteMixin._bytesOf(signal),
+        CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
+        type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -307,9 +306,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN7QObject7connectEPKS_RK11QMetaMethodS1_S4_N2Qt14Connectio'
         'nTypeE',
-        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._valueOf(method), type.value,
+        CuteMixin._addressOf(sender), CuteMixin._valueOf(signal),
+        CuteMixin._addressOf(receiver), CuteMixin._valueOf(method),
+        type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -369,10 +368,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaObject::Connection QObject::connect(const QObject *sender, const
     #      char *signal, const char *member, Qt::ConnectionType type) const
-    address = self._callAs(
-        'QObject',
+    address = self.uglySide.call(
         'ritual_ZNK7QObject7connectEPKS_PKcS3_N2Qt14ConnectionTypeE',
-        self._addressOf(sender, 'QObject'), self._bytesOf(signal),
+        self._addressOf(sender), self._bytesOf(signal),
         self._bytesOf(member), type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
@@ -485,9 +483,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      const QObject *receiver, const char *member)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_PKcS1_S3_',
-        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._bytesOf(signal),
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member),
+        CuteMixin._addressOf(sender), CuteMixin._bytesOf(signal),
+        CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
     )
 
   @staticmethod
@@ -531,9 +528,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #      &signal, const QObject *receiver, const QMetaMethod &member)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_RK11QMetaMethodS1_S4_',
-        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._valueOf(member),
+        CuteMixin._addressOf(sender), CuteMixin._valueOf(signal),
+        CuteMixin._addressOf(receiver), CuteMixin._valueOf(member),
     )
 
   @overload()
@@ -580,9 +576,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QObject::disconnect(const char *signal, const QObject *receiver,
     #      const char *member) const
-    return self._callAs(
-        'QObject', 'ritual_ZNK7QObject10disconnectEPKcPKS_S1_',
-        self._bytesOf(signal), self._addressOf(receiver, 'QObject'),
+    return self.uglySide.call(
+        'ritual_ZNK7QObject10disconnectEPKcPKS_S1_',
+        self._bytesOf(signal), self._addressOf(receiver),
         self._bytesOf(member),
     )
 
@@ -614,9 +610,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QObject::disconnect(const QObject *receiver, const char *member)
     #      const
-    return self._callAs(
-        'QObject', 'ritual_ZNK7QObject10disconnectEPKS_PKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+    return self.uglySide.call(
+        'ritual_ZNK7QObject10disconnectEPKS_PKc',
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @staticmethod
@@ -676,222 +672,6 @@ class QObject(CuteMixin, metaclass=MetaCute):
       &a0)'
     """
     return QObject.disconnect(*args, **kwargs)
-
-  @staticmethod
-  @overload(
-      THIS, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, QMetaObject,
-  )
-  @overload(
-      THIS, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, NoneType,
-  )
-  @overload(
-      THIS, object, THIS, object, NoneType, Qt.ConnectionType, object,
-      QMetaObject,
-  )
-  @overload(
-      THIS, object, THIS, object, NoneType, Qt.ConnectionType, object,
-      NoneType,
-  )
-  @overload(
-      THIS, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, QMetaObject,
-  )
-  @overload(
-      THIS, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, NoneType,
-  )
-  @overload(
-      THIS, object, NoneType, object, NoneType, Qt.ConnectionType, object,
-      QMetaObject,
-  )
-  @overload(
-      THIS, object, NoneType, object, NoneType, Qt.ConnectionType, object,
-      NoneType,
-  )
-  @overload(
-      NoneType, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, QMetaObject,
-  )
-  @overload(
-      NoneType, object, THIS, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, NoneType,
-  )
-  @overload(
-      NoneType, object, THIS, object, NoneType, Qt.ConnectionType, object,
-      QMetaObject,
-  )
-  @overload(
-      NoneType, object, THIS, object, NoneType, Qt.ConnectionType, object,
-      NoneType,
-  )
-  @overload(
-      NoneType, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, QMetaObject,
-  )
-  @overload(
-      NoneType, object, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType, object, NoneType,
-  )
-  @overload(
-      NoneType, object, NoneType, object, NoneType, Qt.ConnectionType,
-      object, QMetaObject,
-  )
-  @overload(
-      NoneType, object, NoneType, object, NoneType, Qt.ConnectionType,
-      object, NoneType,
-  )
-  def connectImpl(
-      sender: Optional[QObject],
-      signal: object,
-      receiver: Optional[QObject],
-      slotPtr: object,
-      slot: Optional[QtPrivate.QSlotObjectBase],
-      type: Qt.ConnectionType,
-      types: object,
-      senderMetaObject: Optional[QMetaObject],
-  ) -> QMetaObject.Connection:
-    """
-    Calls Qt's 'QMetaObject::Connection QObject::connectImpl(const QObject
-    *sender, void **signal, const QObject *receiver, void **slotPtr,
-    QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
-    *types, const QMetaObject *senderMetaObject)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#connectImpl
-
-    Parameters
-    ----------
-
-    sender : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    signal : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slotPtr : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    slot : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    type : Qt.ConnectionType
-      Passed on as its number.
-
-    types : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
-
-    senderMetaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    QMetaObject.Connection
-      A new cute QMetaObject::Connection around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QMetaObject::Connection QObject::connectImpl(const QObject *sender,
-    #      void **signal, const QObject *receiver, void **slotPtr,
-    #      QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const
-    #      int *types, const QMetaObject *senderMetaObject)
-    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
-    slotPtr = CuteMixin._memoryOf(slotPtr, ctypes.c_void_p, True)
-    types = CuteMixin._memoryOf(types, ctypes.c_int, False)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObj'
-        'ectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject',
-        CuteMixin._addressOf(sender, 'QObject'), signal[0],
-        CuteMixin._addressOf(receiver, 'QObject'), slotPtr[0],
-        CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value,
-        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
-    )
-    return QMetaObject.Connection._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, object, THIS, object, QMetaObject)
-  @overload(THIS, object, THIS, object, NoneType)
-  @overload(THIS, object, NoneType, object, QMetaObject)
-  @overload(THIS, object, NoneType, object, NoneType)
-  @overload(NoneType, object, THIS, object, QMetaObject)
-  @overload(NoneType, object, THIS, object, NoneType)
-  @overload(NoneType, object, NoneType, object, QMetaObject)
-  @overload(NoneType, object, NoneType, object, NoneType)
-  def disconnectImpl(
-      sender: Optional[QObject],
-      signal: object,
-      receiver: Optional[QObject],
-      slot: object,
-      senderMetaObject: Optional[QMetaObject],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QObject::disconnectImpl(const QObject *sender, void
-    **signal, const QObject *receiver, void **slot, const QMetaObject
-    *senderMetaObject)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#disconnectImpl
-
-    Parameters
-    ----------
-
-    sender : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    signal : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slot : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    senderMetaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QObject::disconnectImpl(const QObject *sender, void **signal,
-    #      const QObject *receiver, void **slot, const QMetaObject
-    #      *senderMetaObject)
-    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
-    slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN7QObject14disconnectImplEPKS_PPvS1_S3_PK11QMetaObject',
-        CuteMixin._addressOf(sender, 'QObject'), signal[0],
-        CuteMixin._addressOf(receiver, 'QObject'), slot[0],
-        CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1002,7 +782,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QMetaObject *QObject::metaObject() const
-    address = self._callAs('QObject', 'ritual_ZNK7QObject10metaObjectEv')
+    address = self.uglySide.call('ritual_ZNK7QObject10metaObjectEv')
     return QMetaObject._cuteAt(address)
 
   def objectName(self) -> str:
@@ -1018,7 +798,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QObject::objectName() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject10objectNameEv')
+    return self.uglySide.call('ritual_ZNK7QObject10objectNameEv')
 
   def isWidgetType(self) -> bool:
     """
@@ -1027,7 +807,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#isWidgetType
     """
     #  bool QObject::isWidgetType() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject12isWidgetTypeEv')
+    return self.uglySide.call('ritual_ZNK7QObject12isWidgetTypeEv')
 
   def isWindowType(self) -> bool:
     """
@@ -1036,7 +816,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#isWindowType
     """
     #  bool QObject::isWindowType() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject12isWindowTypeEv')
+    return self.uglySide.call('ritual_ZNK7QObject12isWindowTypeEv')
 
   def isQuickItemType(self) -> bool:
     """
@@ -1045,7 +825,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#isQuickItemType
     """
     #  bool QObject::isQuickItemType() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject15isQuickItemTypeEv')
+    return self.uglySide.call('ritual_ZNK7QObject15isQuickItemTypeEv')
 
   def isQmlExposed(self) -> bool:
     """
@@ -1054,7 +834,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#isQmlExposed
     """
     #  bool QObject::isQmlExposed() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject12isQmlExposedEv')
+    return self.uglySide.call('ritual_ZNK7QObject12isQmlExposedEv')
 
   def signalsBlocked(self) -> bool:
     """
@@ -1063,7 +843,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#signalsBlocked
     """
     #  bool QObject::signalsBlocked() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject14signalsBlockedEv')
+    return self.uglySide.call('ritual_ZNK7QObject14signalsBlockedEv')
 
   def thread(self) -> Optional[QThread]:
     """
@@ -1079,7 +859,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QThread *QObject::thread() const
-    address = self._callAs('QObject', 'ritual_ZNK7QObject6threadEv')
+    address = self.uglySide.call('ritual_ZNK7QObject6threadEv')
     from . import QThread
     return QThread._cuteAt(address)
 
@@ -1096,7 +876,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  const QObjectList &QObject::children() const
-    address = self._callAs('QObject', 'ritual_ZNK7QObject8childrenEv')
+    address = self.uglySide.call('ritual_ZNK7QObject8childrenEv')
     return QList[QObject]._cuteOwning(address)
 
   @overload(str)
@@ -1120,8 +900,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QObject::property(const char *name) const
-    address = self._callAs(
-        'QObject', 'ritual_ZNK7QObject8propertyEPKc', self._bytesOf(name),
+    address = self.uglySide.call(
+        'ritual_ZNK7QObject8propertyEPKc', self._bytesOf(name),
     )
     from . import QVariant
     return QVariant._cuteOwning(address)
@@ -1139,8 +919,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QObject::dynamicPropertyNames() const
-    address = self._callAs(
-        'QObject', 'ritual_ZNK7QObject20dynamicPropertyNamesEv',
+    address = self.uglySide.call(
+        'ritual_ZNK7QObject20dynamicPropertyNamesEv',
     )
     from . import QByteArray
     return QList[QByteArray]._cuteOwning(address)
@@ -1159,7 +939,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QObject *QObject::parent() const
-    address = self._callAs('QObject', 'ritual_ZNK7QObject6parentEv')
+    address = self.uglySide.call('ritual_ZNK7QObject6parentEv')
     return QObject._cuteAt(address)
 
   @overload(str)
@@ -1177,9 +957,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  bool QObject::inherits(const char *classname) const
-    return self._callAs(
-        'QObject', 'ritual_ZNK7QObject8inheritsEPKc',
-        self._bytesOf(classname),
+    return self.uglySide.call(
+        'ritual_ZNK7QObject8inheritsEPKc', self._bytesOf(classname),
     )
 
   def sender(self) -> Optional[QObject]:
@@ -1196,7 +975,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QObject *QObject::sender() const
-    address = self._callAs('QObject', 'ritual_ZNK7QObject6senderEv')
+    address = self.uglySide.call('ritual_ZNK7QObject6senderEv')
     return QObject._cuteAt(address)
 
   def senderSignalIndex(self) -> int:
@@ -1206,7 +985,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#senderSignalIndex
     """
     #  int QObject::senderSignalIndex() const
-    return self._callAs('QObject', 'ritual_ZNK7QObject17senderSignalIndexEv')
+    return self.uglySide.call('ritual_ZNK7QObject17senderSignalIndexEv')
 
   @overload(str)
   @overload(NoneType)
@@ -1223,8 +1002,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  int QObject::receivers(const char *signal) const
-    return self._callAs(
-        'QObject', 'ritual_ZNK7QObject9receiversEPKc', self._bytesOf(signal),
+    return self.uglySide.call(
+        'ritual_ZNK7QObject9receiversEPKc', self._bytesOf(signal),
     )
 
   @overload(QMetaMethod)
@@ -1243,8 +1022,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QObject::isSignalConnected(const QMetaMethod &signal) const
-    return self._callAs(
-        'QObject', 'ritual_ZNK7QObject17isSignalConnectedERK11QMetaMethod',
+    return self.uglySide.call(
+        'ritual_ZNK7QObject17isSignalConnectedERK11QMetaMethod',
         self._valueOf(signal),
     )
 
@@ -1266,8 +1045,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QObject::setObjectName(QAnyStringView name)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject13setObjectNameE14QAnyStringView', name,
+    self.uglySide.call(
+        'ritual_ZN7QObject13setObjectNameE14QAnyStringView', name,
     )
 
   @overload(THIS)
@@ -1286,9 +1065,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QObject::setParent(QObject *parent)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject9setParentEPS_',
-        self._addressOf(parent, 'QObject'),
+    self.uglySide.call(
+        'ritual_ZN7QObject9setParentEPS_', self._addressOf(parent),
     )
 
   @overload(str, QVariant)
@@ -1311,8 +1089,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QObject::setProperty(const char *name, const QVariant &value)
-    return self._callAs(
-        'QObject', 'ritual_ZN7QObject11setPropertyEPKcRK8QVariant',
+    return self.uglySide.call(
+        'ritual_ZN7QObject11setPropertyEPKcRK8QVariant',
         self._bytesOf(name), self._valueOf(value),
     )
 
@@ -1387,40 +1165,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  QObject::QObject(QObject *parent)
     self._noteCreation(QObject, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QObjectC1EPS_',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QObjectPrivate)
-  @overload(QObjectPrivate, THIS)
-  @overload(QObjectPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QObjectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QObject::QObject(QObjectPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#QObject
-
-    Parameters
-    ----------
-
-    dd : QObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QObject::QObject(QObjectPrivate &dd, QObject *parent)
-    self._noteCreation(QObject, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QObjectC1ER14QObjectPrivatePS_',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
+        'QtCore', 'ritual_ZN7QObjectC1EPS_', self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1443,24 +1188,6 @@ class QObject(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QObjectPrivate]:
-    """
-    Calls Qt's 'QObjectPrivate *QObject::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#d_func
-
-    Returns
-    -------
-
-    Optional[QObjectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QObjectPrivate *QObject::d_func()
-    address = self._callAs('QObject', 'ritual_ZN7QObject6d_funcEv')
-    from . import QObjectPrivate
-    return QObjectPrivate._cuteAt(address)
-
   @overload(QEvent)
   @overload(NoneType)
   def event(self, event: Optional[QEvent]) -> bool:
@@ -1480,7 +1207,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject5eventEP6QEvent'
-    return self._callAs('QObject', ritual, self._addressOf(event))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(THIS, QEvent)
   @overload(THIS, NoneType)
@@ -1511,9 +1238,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject11eventFilterEPS_P6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject11eventFilterEPS_P6QEvent'
-    return self._callAs(
-        'QObject', ritual,
-        self._addressOf(watched, 'QObject'), self._addressOf(event),
+    return self.uglySide.call(
+        ritual, self._addressOf(watched), self._addressOf(event),
     )
 
   @overload(bool)
@@ -1530,7 +1256,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QObject::blockSignals(bool b)
-    return self._callAs('QObject', 'ritual_ZN7QObject12blockSignalsEb', b)
+    return self.uglySide.call('ritual_ZN7QObject12blockSignalsEb', b)
 
   @overload(QThread)
   @overload(NoneType)
@@ -1590,8 +1316,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Qt.TimerType.CoarseTimer.
     """
     #  int QObject::startTimer(int interval, Qt::TimerType timerType)
-    return self._callAs(
-        'QObject', 'ritual_ZN7QObject10startTimerEiN2Qt9TimerTypeE',
+    return self.uglySide.call(
+        'ritual_ZN7QObject10startTimerEiN2Qt9TimerTypeE',
         interval, timerType.value,
     )
 
@@ -1609,7 +1335,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QObject::killTimer(int id)
-    self._callAs('QObject', 'ritual_ZN7QObject9killTimerEi', id)
+    self.uglySide.call('ritual_ZN7QObject9killTimerEi', id)
 
   @overload(Qt.TimerId)
   def killTimer(self, id: Qt.TimerId) -> None:
@@ -1625,9 +1351,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QObject::killTimer(Qt::TimerId id)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject9killTimerEN2Qt7TimerIdE', id.value,
-    )
+    self.uglySide.call('ritual_ZN7QObject9killTimerEN2Qt7TimerIdE', id.value)
 
   @overload(THIS)
   @overload(NoneType)
@@ -1645,9 +1369,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QObject::installEventFilter(QObject *filterObj)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject18installEventFilterEPS_',
-        self._addressOf(filterObj, 'QObject'),
+    self.uglySide.call(
+        'ritual_ZN7QObject18installEventFilterEPS_',
+        self._addressOf(filterObj),
     )
 
   @overload(THIS)
@@ -1666,9 +1390,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QObject::removeEventFilter(QObject *obj)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject17removeEventFilterEPS_',
-        self._addressOf(obj, 'QObject'),
+    self.uglySide.call(
+        'ritual_ZN7QObject17removeEventFilterEPS_', self._addressOf(obj),
     )
 
   def dumpObjectTree(self) -> None:
@@ -1678,7 +1401,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#dumpObjectTree
     """
     #  void QObject::dumpObjectTree() const
-    self._callAs('QObject', 'ritual_ZNK7QObject14dumpObjectTreeEv')
+    self.uglySide.call('ritual_ZNK7QObject14dumpObjectTreeEv')
 
   def dumpObjectInfo(self) -> None:
     """
@@ -1687,7 +1410,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#dumpObjectInfo
     """
     #  void QObject::dumpObjectInfo() const
-    self._callAs('QObject', 'ritual_ZNK7QObject14dumpObjectInfoEv')
+    self.uglySide.call('ritual_ZNK7QObject14dumpObjectInfoEv')
 
   def bindingStorage(self) -> Optional[QBindingStorage]:
     """
@@ -1703,7 +1426,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QBindingStorage *QObject::bindingStorage()
-    address = self._callAs('QObject', 'ritual_ZN7QObject14bindingStorageEv')
+    address = self.uglySide.call('ritual_ZN7QObject14bindingStorageEv')
     from . import QBindingStorage
     return QBindingStorage._cuteAt(address)
 
@@ -1724,9 +1447,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
       object. May be left out, as in Qt: it is then None.
     """
     #  void QObject::destroyed(QObject *a0)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject9destroyedEPS_',
-        self._addressOf(a0, 'QObject'),
+    self.uglySide.call(
+        'ritual_ZN7QObject9destroyedEPS_', self._addressOf(a0),
     )
 
   @overload(str)
@@ -1745,8 +1467,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  void QObject::objectNameChanged(const QString &objectName,
     #      QPrivateSignal a1)
-    self._callAs(
-        'QObject',
+    self.uglySide.call(
         'ritual_ZN7QObject17objectNameChangedERK7QStringNS_14QPrivateSignal'
         'E',
         objectName,
@@ -1759,7 +1480,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
     """
     #  void QObject::deleteLater()
-    self._callAs('QObject', 'ritual_ZN7QObject11deleteLaterEv')
+    self.uglySide.call('ritual_ZN7QObject11deleteLaterEv')
 
   @overload(QTimerEvent)
   @overload(NoneType)
@@ -1780,7 +1501,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject10timerEventEP11QTimerEvent'
-    self._callAs('QObject', ritual, self._addressOf(event))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QChildEvent)
   @overload(NoneType)
@@ -1801,7 +1522,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject10childEventEP11QChildEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject10childEventEP11QChildEvent'
-    self._callAs('QObject', ritual, self._addressOf(event))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
   @overload(NoneType)
@@ -1822,7 +1543,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject11customEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject11customEventEP6QEvent'
-    self._callAs('QObject', ritual, self._addressOf(event))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMetaMethod)
   def connectNotify(self, signal: QMetaMethod) -> None:
@@ -1842,7 +1563,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject13connectNotifyERK11QMetaMethod'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject13connectNotifyERK11QMetaMethod'
-    self._callAs('QObject', ritual, self._valueOf(signal))
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   @overload(QMetaMethod)
   def disconnectNotify(self, signal: QMetaMethod) -> None:
@@ -1862,62 +1583,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QObject16disconnectNotifyERK11QMetaMethod'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QObject16disconnectNotifyERK11QMetaMethod'
-    self._callAs('QObject', ritual, self._valueOf(signal))
-
-  @overload(str)
-  def doSetObjectName(self, name: str) -> None:
-    """
-    Calls Qt's 'void QObject::doSetObjectName(const QString &name)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#doSetObjectName
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QObject::doSetObjectName(const QString &name)
-    self._callAs(
-        'QObject', 'ritual_ZN7QObject15doSetObjectNameERK7QString', name,
-    )
-
-  @overload(str, QVariant, QVariant)
-  @overload(str, QVariant, NoneType)
-  @overload(NoneType, QVariant, QVariant)
-  @overload(NoneType, QVariant, NoneType)
-  def doSetProperty(
-      self,
-      name: Optional[str],
-      value: QVariant,
-      rvalue: Optional[QVariant],
-  ) -> bool:
-    """
-    Calls Qt's 'bool QObject::doSetProperty(const char *name, const QVariant
-    &value, QVariant *rvalue)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#doSetProperty
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    value : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    rvalue : Optional[QVariant]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QObject::doSetProperty(const char *name, const QVariant &value,
-    #      QVariant *rvalue)
-    return self._callAs(
-        'QObject', 'ritual_ZN7QObject13doSetPropertyEPKcRK8QVariantPS2_',
-        self._bytesOf(name), self._valueOf(value), self._addressOf(rvalue),
-    )
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   def bindableObjectName(self) -> QBindable:
     """
@@ -2050,18 +1716,6 @@ QObjectList = QList.createSpecialization(
 )
 
 
-#  Qt's 'QSet<QObject *>': the set of QObject, which 'QSet[QObject]' gives.
-#  It is made here, so that there is one as soon as there can be a QObject.
-QSet.createSpecialization(
-    QObject, 'address',
-    make='ritual_qset_make_QObject_ptr',
-    add='ritual_qset_add_QObject_ptr',
-    size='ritual_qset_size_QObject_ptr',
-    at='ritual_qset_at_QObject_ptr',
-    drop='ritual_qset_drop_QObject_ptr',
-)
-
-
 #  Qt's 'QHash<QObject *, bool>', which 'QHash[QObject, 'bool']' gives. It is
 #  completed here, in the file of the class whose rituals it has.
 QHash.createSpecialization(
@@ -2090,34 +1744,4 @@ QHash.createSpecialization(
     has='ritual_map_has_QHash_QString_QObject_ptr',
     get='ritual_map_get_QHash_QString_QObject_ptr',
     drop='ritual_map_drop_QHash_QString_QObject_ptr',
-)
-
-
-#  Qt's 'QHash<int, QObject *>', which 'QHash[int, QObject]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    int, QObject, 'address',
-    make='ritual_map_make_QHash_int_QObject_ptr',
-    put='ritual_map_put_QHash_int_QObject_ptr',
-    size='ritual_map_size_QHash_int_QObject_ptr',
-    key='ritual_map_key_QHash_int_QObject_ptr',
-    value='ritual_map_value_QHash_int_QObject_ptr',
-    has='ritual_map_has_QHash_int_QObject_ptr',
-    get='ritual_map_get_QHash_int_QObject_ptr',
-    drop='ritual_map_drop_QHash_int_QObject_ptr',
-)
-
-
-#  Qt's 'QMap<int, QObject *>', which 'QMap[int, QObject]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QObject, 'address',
-    make='ritual_map_make_QMap_int_QObject_ptr',
-    put='ritual_map_put_QMap_int_QObject_ptr',
-    size='ritual_map_size_QMap_int_QObject_ptr',
-    key='ritual_map_key_QMap_int_QObject_ptr',
-    value='ritual_map_value_QMap_int_QObject_ptr',
-    has='ritual_map_has_QMap_int_QObject_ptr',
-    get='ritual_map_get_QMap_int_QObject_ptr',
-    drop='ritual_map_drop_QMap_int_QObject_ptr',
 )

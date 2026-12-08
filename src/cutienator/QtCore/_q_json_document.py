@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -20,14 +19,13 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QCborValue, QDebug, QJsonArray, QJsonObject
-  from . import QJsonParseError, QJsonValue, QLatin1String, QVariant
+  from . import QByteArray, QDebug, QJsonArray, QJsonObject, QJsonParseError
+  from . import QJsonValue, QLatin1String, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QCborValue = WAIT['QCborValue']
   QDebug = WAIT['QDebug']
   QJsonArray = WAIT['QJsonArray']
   QJsonObject = WAIT['QJsonObject']
@@ -56,9 +54,7 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   call so far, 17 names in all: 'swap', 'fromVariant', 'toVariant',
   'fromJson', 'toJson', 'isEmpty', 'isArray', 'isObject', 'object', 'array',
   'setObject', 'setArray', '__getitem__', 'isNull', '__rlshift__', '__eq__',
-  '__ne__'. It can be made from Python, in 5 ways; see '__init__'. The data
-  members of Qt's QJsonDocument that Python can read are attributes, 1 in
-  all: 'd'; see the section 'NAMESPACE'.
+  '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +74,11 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QJsonValue QJsonDocument::operator[](QStringView key) const':
     takes in Python what 'const QJsonValue QJsonDocument::operator[](const
     QString &key) const' takes.
-  - Qt's 'writes the data member QJsonDocumentPrivate * QJsonDocument::d': a
-    data member of a type Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 31 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -198,26 +197,12 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QJsonDocument, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QJsonDocumentPrivate * QJsonDocument::d'.
-    """
-    #  reads the data member QJsonDocumentPrivate * QJsonDocument::d
-    return self.uglySide.call('ritual_get_13QJsonDocument1d')
 
   def toVariant(self) -> QVariant:
     """
@@ -652,27 +637,6 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QJsonDocument::QJsonDocument(const QJsonDocument &other)
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QCborValue)
-  def __init__(self, data: QCborValue) -> None:
-    """
-    Notes what was given, for Qt's 'QJsonDocument::QJsonDocument(QCborValue
-    data)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsondocument.html#QJsonDocument
-
-    Parameters
-    ----------
-
-    data : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-    """
-    #  QJsonDocument::QJsonDocument(QCborValue data)
-    self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QJsonDocumentC1E10QCborValue',
-        self._valueOf(data),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

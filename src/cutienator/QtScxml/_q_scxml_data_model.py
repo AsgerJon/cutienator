@@ -22,12 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QBindable, QMetaObject, QVariant
-  from . import QScxmlDataModelPrivate, QScxmlEvent, QScxmlStateMachine
+  from . import QScxmlEvent, QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QScxmlDataModelPrivate = WAIT['QScxmlDataModelPrivate']
   QScxmlEvent = WAIT['QScxmlEvent']
   QScxmlStateMachine = WAIT['QScxmlStateMachine']
   QVariant = WAIT['QVariant']
@@ -713,42 +712,7 @@ class QScxmlDataModel(QObject):
     #  QScxmlDataModel::QScxmlDataModel(QObject *parent)
     self._noteCreation(QScxmlDataModel, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN15QScxmlDataModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QScxmlDataModelPrivate)
-  @overload(QScxmlDataModelPrivate, QObject)
-  @overload(QScxmlDataModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QScxmlDataModelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmldatamodel.html#QScxmlDataModel
-
-    Parameters
-    ----------
-
-    dd : QScxmlDataModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QScxmlDataModel, lambda: Rituals.callFrom(
-        'QtScxml',
-        'ritual_ZN15QScxmlDataModelC1ER22QScxmlDataModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -770,24 +734,6 @@ class QScxmlDataModel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlDataModelPrivate]:
-    """
-    Calls Qt's 'QScxmlDataModelPrivate *QScxmlDataModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlDataModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlDataModelPrivate *QScxmlDataModel::d_func()
-    address = self.uglySide.call('ritual_ZN15QScxmlDataModel6d_funcEv')
-    from . import QScxmlDataModelPrivate
-    return QScxmlDataModelPrivate._cuteAt(address)
 
   @overload(QMap[str, QVariant])
   @abstract

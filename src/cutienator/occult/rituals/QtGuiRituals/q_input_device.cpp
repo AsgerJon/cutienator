@@ -265,18 +265,7 @@ QString *ritual_ZN12QInputDevice2trEPKcS1_i(
   return new QString(QInputDevice::tr(s, c, n));
 }
 
-//  QInputDevicePrivate *QInputDevice::d_func()
-extern "C" Q_DECL_EXPORT
-QInputDevicePrivate *ritual_ZN12QInputDevice6d_funcEv(QInputDevice *self) {
-  return self->d_func();
-}
 
-//  const QInputDevicePrivate *QInputDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QInputDevicePrivate *ritual_ZNK12QInputDevice6d_funcEv(
-    const QInputDevice *self) {
-  return self->d_func();
-}
 
 //  QInputDevice::QInputDevice(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -393,13 +382,6 @@ void ritual_ZN12QInputDevice19capabilitiesChangedE6QFlagsINS_10CapabilityEE(
       QFlags<QInputDevice::Capability>::fromInt(capabilities));
 }
 
-//  QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QInputDevice *ritual_ZN12QInputDeviceC1ER19QInputDevicePrivateP7QObject(
-    QInputDevicePrivate *d,
-    QObject *parent) {
-  return new CuteQInputDevice(*d, parent);
-}
 
 //  a Python function taken by a CuteQInputDevice, for the function named by
 //      the key

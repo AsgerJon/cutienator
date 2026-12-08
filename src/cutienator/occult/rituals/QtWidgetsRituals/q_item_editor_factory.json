@@ -20,20 +20,16 @@
     "ritual_ZN18QItemEditorFactory17setDefaultFactoryEPS_": [
       "nothing", "address"
     ],
+    "ritual_ZN18QItemEditorFactoryC1ERKS_": ["address", "address"],
     "ritual_take_QItemEditorFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QItemEditorFactory": ["address"],
     "ritual_own_ZNK18QItemEditorFactory12createEditorEiP7QWidget": [
       "address", "address", "int", "address"
     ],
     "ritual_own_ZNK18QItemEditorFactory17valuePropertyNameEi": [
       "address", "address", "int"
-    ],
-    "ritual_ZN18QItemEditorFactoryC1ERKS_": ["address", "address"],
-    "ritual_get_18QItemEditorFactory10creatorMap": ["address", "address"],
-    "ritual_set_18QItemEditorFactory10creatorMap": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QItemEditorFactory": ["address"]
+    ]
   }
 }

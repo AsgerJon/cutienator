@@ -22,8 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QSizeF
   from ..QtGui import QSurfaceFormat
-  from . import Q3DBarsPrivate, QAbstract3DAxis, QBar3DSeries
-  from . import QCategory3DAxis, QValue3DAxis
+  from . import QAbstract3DAxis, QBar3DSeries, QCategory3DAxis, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +51,7 @@ class Q3DBars(QAbstract3DGraph):
   -----------
 
   Every function of Qt's Q3DBars that has a ritual and that Python can call
-  so far, 43 names in all: 'metaObject', 'tr', 'setPrimarySeries',
+  so far, 41 names in all: 'metaObject', 'tr', 'setPrimarySeries',
   'primarySeries', 'addSeries', 'removeSeries', 'insertSeries', 'seriesList',
   'setMultiSeriesUniform', 'isMultiSeriesUniform', 'setBarThickness',
   'barThickness', 'setBarSpacing', 'barSpacing', 'setBarSpacingRelative',
@@ -63,8 +62,7 @@ class Q3DBars(QAbstract3DGraph):
   'barThicknessChanged', 'barSpacingChanged', 'barSpacingRelativeChanged',
   'barSeriesMarginChanged', 'rowAxisChanged', 'columnAxisChanged',
   'valueAxisChanged', 'primarySeriesChanged', 'selectedSeriesChanged',
-  'floorLevelChanged', 'dptr', 'dptrc'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'floorLevelChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +77,7 @@ class Q3DBars(QAbstract3DGraph):
   What has no ritual
   ------------------
 
-  4 of the 51 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 51 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -387,24 +385,6 @@ class Q3DBars(QAbstract3DGraph):
     """
     #  float Q3DBars::floorLevel() const
     return self.uglySide.call('ritual_ZNK7Q3DBars10floorLevelEv')
-
-  def dptrc(self) -> Optional[Q3DBarsPrivate]:
-    """
-    Calls Qt's 'const Q3DBarsPrivate *Q3DBars::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dbars.html#dptrc
-
-    Returns
-    -------
-
-    Optional[Q3DBarsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const Q3DBarsPrivate *Q3DBars::dptrc() const
-    address = self.uglySide.call('ritual_ZNK7Q3DBars5dptrcEv')
-    from . import Q3DBarsPrivate
-    return Q3DBarsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -994,21 +974,3 @@ class Q3DBars(QAbstract3DGraph):
     """
     #  void Q3DBars::floorLevelChanged(float level)
     self.uglySide.call('ritual_ZN7Q3DBars17floorLevelChangedEf', level)
-
-  def dptr(self) -> Optional[Q3DBarsPrivate]:
-    """
-    Calls Qt's 'Q3DBarsPrivate *Q3DBars::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dbars.html#dptr
-
-    Returns
-    -------
-
-    Optional[Q3DBarsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DBarsPrivate *Q3DBars::dptr()
-    address = self.uglySide.call('ritual_ZN7Q3DBars4dptrEv')
-    from . import Q3DBarsPrivate
-    return Q3DBarsPrivate._cuteAt(address)

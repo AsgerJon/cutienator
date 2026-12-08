@@ -15,7 +15,9 @@
     "ritual_set_22QStyleOptionTabBarBase5shape": [
       "nothing", "address", "int"
     ],
-    "ritual_get_22QStyleOptionTabBarBase10tabBarRect": ["address", "address"],
+    "ritual_get_22QStyleOptionTabBarBase10tabBarRect": [
+      "address", "address"
+    ],
     "ritual_set_22QStyleOptionTabBarBase10tabBarRect": [
       "nothing", "address", "address"
     ],

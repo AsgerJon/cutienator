@@ -401,7 +401,7 @@ class QMouseEventTransition(QEventTransition):
         'QtStateMachine',
         'ritual_ZN21QMouseEventTransitionC1EP7QObjectN6QEvent4TypeEN2Qt11Mo'
         'useButtonEP6QState',
-        self._addressOf(object, 'QObject'), type.value, button.value,
+        self._addressOf(object), type.value, button.value,
         self._addressOf(sourceState),
     ))
 
@@ -468,23 +468,6 @@ class QMouseEventTransition(QEventTransition):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QMouseEventTransition9eventTestEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QMouseEventTransitionPrivate
-    *QMouseEventTransition::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmouseeventtransition.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QMouseEventTransitionPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
-    return self.uglySide.call('ritual_ZN21QMouseEventTransition6d_funcEv')
 
   def bindableButton(self) -> QBindable:
     """

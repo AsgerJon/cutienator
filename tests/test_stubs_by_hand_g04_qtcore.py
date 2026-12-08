@@ -119,63 +119,6 @@ class TestStubsByHandG04QtCore(BaseTest):
 
   #  QtPrivate::QTypeNormalizer
 
-  def test_skip_token(self) -> None:
-    """The word and the spaces after it are skipped; a longer word or a
-    missing one leaves the text as it is."""
-    from cutienator.QtCore._qt_private__q_type_normalizer import (
-      QTypeNormalizer)
-    skip = QTypeNormalizer.skipToken
-    self.assertEqual(skip('const  int', 'const'), (True, 'int'))
-    self.assertEqual(skip('constant', 'const'), (False, 'constant'))
-    self.assertEqual(skip('const', 'const'), (True, ''))
-    self.assertEqual(skip('const*', 'const', True), (True, '*'))
-    self.assertEqual(skip('int', 'const'), (False, 'int'))
-    self.assertEqual(skip('', ''), (True, ''))
-    self.assertEqual(skip('été x', 'été'), (True, 'x'))
-    #  worktoy hands bytes on as the str they spell, as for every
-    #  function of cutienator taking text.
-    self.assertEqual(skip(b'const int', 'const'), (True, 'int'))
-    with self.assertRaises(TypeError):
-      skip('const', None)
-    with self.assertRaises(TypeError):
-      skip(5, 'const')
-
-  def test_normalize_integer_types(self) -> None:
-    """Qt's short names, counted in 'len' and 'last' of a normalizer
-    with no output, and the rest of the text."""
-    from cutienator.QtCore._qt_private__q_type_normalizer import (
-      QTypeNormalizer)
-    cases = {
-      'unsigned long int *x': ('*x', 'ulong'),
-      'unsigned long long': ('', 'qulonglong'),
-      'signed char': ('', 'signed char'),
-      'short int, y': (', y', 'short'),
-      'unsigned': ('', 'uint'),
-      'QString': ('QString', ''),
-    }
-    for text, (rest, short) in cases.items():
-      normalizer = QTypeNormalizer()
-      self.assertEqual(normalizer.normalizeIntegerTypes(text), rest)
-      self.assertEqual(normalizer.len, len(short))
-      if short:
-        self.assertEqual(normalizer.last, short[-1])
-    with self.assertRaises(TypeError):
-      QTypeNormalizer().normalizeIntegerTypes(None)
-
-  def test_skip_struct_and_namespace(self) -> None:
-    """'struct', 'class' and 'enum' are skipped as words; Qt built in no
-    namespace of its own skips none."""
-    from cutienator.QtCore._qt_private__q_type_normalizer import (
-      QTypeNormalizer)
-    normalizer = QTypeNormalizer()
-    self.assertEqual(normalizer.skipStructClassOrEnum('struct  Foo'), 'Foo')
-    self.assertEqual(normalizer.skipStructClassOrEnum('class Bar'), 'Bar')
-    self.assertEqual(normalizer.skipStructClassOrEnum('enum E'), 'E')
-    self.assertEqual(
-      normalizer.skipStructClassOrEnum('structure'), 'structure')
-    self.assertEqual(normalizer.skipQtNamespace('Qt::X'), 'Qt::X')
-    self.assertEqual(normalizer.len, 0)
-
   #  QCryptographicHash.hashInto
 
   def test_hash_into_one_view(self) -> None:

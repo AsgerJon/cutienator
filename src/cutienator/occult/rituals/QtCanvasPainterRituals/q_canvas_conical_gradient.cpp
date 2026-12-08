@@ -117,12 +117,6 @@ void ritual_ZN22QCanvasConicalGradient13setStartAngleEd(
   self->setStartAngle(angle);
 }
 
-//  QCanvasConicalGradient::QCanvasConicalGradient(const QCanvasBrush &brush)
-extern "C" Q_DECL_EXPORT
-QCanvasConicalGradient *ritual_ZN22QCanvasConicalGradientC1ERK12QCanvasBrush(
-    const QCanvasBrush *brush) {
-  return new QCanvasConicalGradient(*brush);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

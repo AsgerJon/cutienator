@@ -27,8 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QUrl, QVariant
   from . import QAbstractTextDocumentLayout, QAbstractUndoItem, QFont
   from . import QPagedPaintDevice, QPainter, QTextBlock, QTextCursor
-  from . import QTextDocumentPrivate, QTextFormat, QTextFrame, QTextObject
-  from . import QTextOption
+  from . import QTextFormat, QTextFrame, QTextObject, QTextOption
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,7 +41,6 @@ else:
   QRegularExpression = WAIT['QRegularExpression']
   QSizeF = WAIT['QSizeF']
   QTextCursor = WAIT['QTextCursor']
-  QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
   QTextFormat = WAIT['QTextFormat']
   QTextOption = WAIT['QTextOption']
   QUrl = WAIT['QUrl']
@@ -347,8 +345,7 @@ class QTextDocument(QObject):
     """
     #  QTextDocument *QTextDocument::clone(QObject *parent) const
     address = self.uglySide.call(
-        'ritual_ZNK13QTextDocument5cloneEP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'ritual_ZNK13QTextDocument5cloneEP7QObject', self._addressOf(parent),
     )
     return QTextDocument._cuteAt(address)
 
@@ -1798,7 +1795,7 @@ class QTextDocument(QObject):
     #  QTextDocument::QTextDocument(QObject *parent)
     self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QTextDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str)
@@ -1824,40 +1821,7 @@ class QTextDocument(QObject):
     #  QTextDocument::QTextDocument(const QString &text, QObject *parent)
     self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QTextDocumentC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QTextDocumentPrivate, QObject)
-  @overload(QTextDocumentPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QTextDocumentPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextdocument.html#QTextDocument
-
-    Parameters
-    ----------
-
-    dd : QTextDocumentPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN13QTextDocumentC1ER20QTextDocumentPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        text, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2347,24 +2311,6 @@ class QTextDocument(QObject):
     address = self.uglySide.call(ritual, type, self._valueOf(name))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
-
-  def d_func(self) -> Optional[QTextDocumentPrivate]:
-    """
-    Calls Qt's 'QTextDocumentPrivate *QTextDocument::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextdocument.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextDocumentPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextDocumentPrivate *QTextDocument::d_func()
-    address = self.uglySide.call('ritual_ZN13QTextDocument6d_funcEv')
-    from . import QTextDocumentPrivate
-    return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
   def defaultResourceProvider() -> Optional[Callable]:

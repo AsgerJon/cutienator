@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1204,19 +1205,6 @@ void ritual_ZNK12QRadioButton15initStyleOptionEP18QStyleOptionButton(
     const QRadioButton *self,
     QStyleOptionButton *button) {
   self->initStyleOption(button);
-}
-
-//  QRadioButtonPrivate *QRadioButton::d_func()
-extern "C" Q_DECL_EXPORT
-QRadioButtonPrivate *ritual_ZN12QRadioButton6d_funcEv(QRadioButton *self) {
-  return self->d_func();
-}
-
-//  const QRadioButtonPrivate *QRadioButton::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRadioButtonPrivate *ritual_ZNK12QRadioButton6d_funcEv(
-    const QRadioButton *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQRadioButton, for the function named by

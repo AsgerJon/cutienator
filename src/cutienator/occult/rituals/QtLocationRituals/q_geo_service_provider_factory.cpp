@@ -7,6 +7,7 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGeoServiceProviderFactory that Python can take functions over in. Every QGeoServiceProviderFactory
 //  Python makes is one. Each function below asks the Python
@@ -146,19 +147,6 @@ QGeoCodingManagerEngine *ritual_ZNK26QGeoServiceProviderFactory28createGeocoding
   return self->createGeocodingManagerEngine(*parameters, error, errorString);
 }
 
-//  QGeoMappingManagerEngine
-//      *QGeoServiceProviderFactory::createMappingManagerEngine(const
-//      QVariantMap &parameters, QGeoServiceProvider::Error *error, QString
-//      *errorString) const
-extern "C" Q_DECL_EXPORT
-QGeoMappingManagerEngine *ritual_ZNK26QGeoServiceProviderFactory26createMappingManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_(
-    const QGeoServiceProviderFactory *self,
-    const QMap<QString, QVariant> *parameters,
-    QGeoServiceProvider::Error *error,
-    QString *errorString) {
-  return self->createMappingManagerEngine(*parameters, error, errorString);
-}
-
 //  QGeoRoutingManagerEngine
 //      *QGeoServiceProviderFactory::createRoutingManagerEngine(const
 //      QVariantMap &parameters, QGeoServiceProvider::Error *error, QString
@@ -193,28 +181,6 @@ void ritual_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine(
   self->setQmlEngine(engine);
 }
 
-//  a Python function taken by a CuteQGeoServiceProviderFactory, for the
-//      function named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QGeoServiceProviderFactory(
-    QGeoServiceProviderFactory *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQGeoServiceProviderFactory *>(self)->take(key, call);
-}
-
-//  void QGeoServiceProviderFactory::setQmlEngine(QQmlEngine *engine)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine(
-    QGeoServiceProviderFactory *self,
-    QQmlEngine *engine) {
-  self->QGeoServiceProviderFactory::setQmlEngine(engine);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QGeoServiceProviderFactory::QGeoServiceProviderFactory()
 extern "C" Q_DECL_EXPORT
 QGeoServiceProviderFactory *ritual_ZN26QGeoServiceProviderFactoryC1Ev() {
@@ -229,9 +195,22 @@ QGeoServiceProviderFactory *ritual_ZN26QGeoServiceProviderFactoryC1ERKS_(
   return new CuteQGeoServiceProviderFactory(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
+//  a Python function taken by a CuteQGeoServiceProviderFactory, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QGeoServiceProviderFactory(
+    QGeoServiceProviderFactory *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQGeoServiceProviderFactory *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGeoServiceProviderFactory, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoServiceProviderFactory() {
+  return new QMetaType(QMetaType::fromType<QGeoServiceProviderFactory>());
+}
 
 //  QGeoCodingManagerEngine
 //      *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
@@ -297,15 +276,10 @@ QPlaceManagerEngine *ritual_own_ZNK26QGeoServiceProviderFactory24createPlaceMana
       errorString);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QGeoServiceProviderFactory, as QMetaType::fromType gives
-//      it
+//  void QGeoServiceProviderFactory::setQmlEngine(QQmlEngine *engine)
 extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGeoServiceProviderFactory() {
-  return new QMetaType(QMetaType::fromType<QGeoServiceProviderFactory>());
+void ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine(
+    QGeoServiceProviderFactory *self,
+    QQmlEngine *engine) {
+  self->QGeoServiceProviderFactory::setQmlEngine(engine);
 }

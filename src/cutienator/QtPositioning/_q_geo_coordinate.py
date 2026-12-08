@@ -21,14 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug
-  from . import QGeoCoordinatePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
-  QGeoCoordinatePrivate = WAIT['QGeoCoordinatePrivate']
 
 
 class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
@@ -44,12 +42,11 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoCoordinate that has a ritual and that Python can
-  call so far, 20 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  call so far, 16 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'type', 'setLatitude', 'latitude', 'setLongitude', 'longitude',
   'setAltitude', 'altitude', 'distanceTo', 'azimuthTo',
-  'atDistanceAndAzimuth', 'toString', 'equals', '__rlshift__',
-  'debugStreaming', 'dataStreamOut', 'dataStreamIn'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  'atDistanceAndAzimuth', 'toString', '__rlshift__'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,7 +66,7 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 34 functions Qt declares: 3 not a gap.
+  8 of the 34 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -115,149 +112,6 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoCoordinate, rhs: QGeoCoordinate) -> bool:
-    """
-    Calls Qt's 'bool QGeoCoordinate::equals(const QGeoCoordinate &lhs, const
-    QGeoCoordinate &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocoordinate.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoCoordinate
-      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
-      Python's own.
-
-    rhs : QGeoCoordinate
-      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
-      Python's own.
-    """
-    #  bool QGeoCoordinate::equals(const QGeoCoordinate &lhs, const
-    #      QGeoCoordinate &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QGeoCoordinate6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, coord: QGeoCoordinate) -> QDebug:
-    """
-    Calls Qt's 'QDebug QGeoCoordinate::debugStreaming(QDebug dbg, const
-    QGeoCoordinate &coord)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocoordinate.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    coord : QGeoCoordinate
-      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QGeoCoordinate::debugStreaming(QDebug dbg, const QGeoCoordinate
-    #      &coord)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN14QGeoCoordinate14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(coord),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamOut(
-      stream: QDataStream,
-      coordinate: QGeoCoordinate,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoCoordinate::dataStreamOut(QDataStream
-    &stream, const QGeoCoordinate &coordinate)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocoordinate.html#dataStreamOut
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    coordinate : QGeoCoordinate
-      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoCoordinate::dataStreamOut(QDataStream &stream, const
-    #      QGeoCoordinate &coordinate)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN14QGeoCoordinate13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(coordinate),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamIn(
-      stream: QDataStream,
-      coordinate: QGeoCoordinate,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoCoordinate::dataStreamIn(QDataStream
-    &stream, QGeoCoordinate &coordinate)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocoordinate.html#dataStreamIn
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    coordinate : QGeoCoordinate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoCoordinate::dataStreamIn(QDataStream &stream,
-    #      QGeoCoordinate &coordinate)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN14QGeoCoordinate12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(coordinate),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,12 +119,6 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoCoordinate'
-
-  #  What C++ makes a QGeoCoordinate of, unasked, where a QGeoCoordinate is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QGeoCoordinate is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QGeoCoordinatePrivate',)
 
   #  Qt's '~QGeoCoordinate()'. Naming it makes this a value class: Python
   #  owns every C++ QGeoCoordinate behind a cute one, and removes it by this
@@ -753,29 +601,6 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  @overload(QGeoCoordinatePrivate)
-  def __init__(self, dd: QGeoCoordinatePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoCoordinate::QGeoCoordinate(QGeoCoordinatePrivate &dd)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocoordinate.html#QGeoCoordinate
-
-    Parameters
-    ----------
-
-    dd : QGeoCoordinatePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QGeoCoordinate::QGeoCoordinate(QGeoCoordinatePrivate &dd)
-    self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN14QGeoCoordinateC1ER21QGeoCoordinatePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -826,17 +651,4 @@ QList.createSpecialization(
     size='ritual_list_size_QGeoCoordinate',
     at='ritual_list_at_QGeoCoordinate',
     drop='ritual_list_drop_QGeoCoordinate',
-)
-
-
-#  Qt's 'QList<QList<QGeoCoordinate>>': the list of QList<QGeoCoordinate>,
-#  which 'QList[QList[QGeoCoordinate]]' gives. It is made here, so that there
-#  is one as soon as there can be a QList<QGeoCoordinate>.
-QList.createSpecialization(
-    QList[QGeoCoordinate], 'list',
-    make='ritual_list_make_QList_QGeoCoordinate',
-    add='ritual_list_add_QList_QGeoCoordinate',
-    size='ritual_list_size_QList_QGeoCoordinate',
-    at='ritual_list_at_QList_QGeoCoordinate',
-    drop='ritual_list_drop_QList_QGeoCoordinate',
 )

@@ -3,6 +3,7 @@
 #include <Qt3DCore/qbackendnode.h>
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A Qt3DCore::QBackendNodeMapper that Python can take functions over in. Every Qt3DCore::QBackendNodeMapper
 //  Python makes is one. Each function below asks the Python
@@ -34,32 +35,32 @@ public:
   //  QBackendNode *Qt3DCore::QBackendNodeMapper::create(QNodeId id) const
   Qt3DCore::QBackendNode *create(Qt3DCore::QNodeId id) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QBackendNodeMapperCall0 call = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall0>(taken[0]);
-      void * given = call(this, &id, &handled);
-      if (handled) return static_cast<Qt3DCore::QBackendNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DCore_QBackendNodeMapperCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QBackendNode *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QBackendNode *Qt3DCore::QBackendNodeMapper::get(QNodeId id) const
   Qt3DCore::QBackendNode *get(Qt3DCore::QNodeId id) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QBackendNodeMapperCall1 call = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall1>(taken[1]);
-      void * given = call(this, &id, &handled);
-      if (handled) return static_cast<Qt3DCore::QBackendNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DCore_QBackendNodeMapperCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QBackendNode *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void Qt3DCore::QBackendNodeMapper::destroy(QNodeId id) const
   void destroy(Qt3DCore::QNodeId id) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DCore_QBackendNodeMapperCall2 call = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall2>(taken[2]);
-      call(this, &id, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QBackendNodeMapperCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QBackendNodeMapperCall2>(taken[2]);
+      cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -95,6 +96,12 @@ void ritual_ZNK8Qt3DCore18QBackendNodeMapper7destroyENS_7QNodeIdE(
   self->destroy(*id);
 }
 
+//  Qt3DCore::QBackendNodeMapper::QBackendNodeMapper()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNodeMapper *ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev() {
+  return new CuteQt3DCore_QBackendNodeMapper();
+}
+
 //  a Python function taken by a CuteQt3DCore_QBackendNodeMapper, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -104,22 +111,6 @@ bool ritual_take_Qt3DCore_QBackendNodeMapper(
     void *call) {
   return static_cast<CuteQt3DCore_QBackendNodeMapper *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  Qt3DCore::QBackendNodeMapper::QBackendNodeMapper()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QBackendNodeMapper *ritual_ZN8Qt3DCore18QBackendNodeMapperC1Ev() {
-  return new CuteQt3DCore_QBackendNodeMapper();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DCore::QBackendNodeMapper, as QMetaType::fromType
 //      gives it

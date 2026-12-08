@@ -16,8 +16,6 @@
     "ritual_ZN24QPlainTextDocumentLayout2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN24QPlainTextDocumentLayout6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QPlainTextDocumentLayout6d_funcEv": ["address", "address"],
     "ritual_ZN24QPlainTextDocumentLayoutC1EP13QTextDocument": [
       "address", "address"
     ],
@@ -53,19 +51,6 @@
     "ritual_ZN24QPlainTextDocumentLayout15documentChangedEiii": [
       "nothing", "address", "int", "int", "int"
     ],
-    "ritual_ZN24QPlainTextDocumentLayout12setTextWidthEd": [
-      "nothing", "address", "double"
-    ],
-    "ritual_ZNK24QPlainTextDocumentLayout9textWidthEv": [
-      "double", "address"
-    ],
-    "ritual_ZN24QPlainTextDocumentLayout11layoutBlockERK10QTextBlock": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN24QPlainTextDocumentLayout10blockWidthERK10QTextBlock": [
-      "double", "address", "address"
-    ],
-    "ritual_ZNK24QPlainTextDocumentLayout4privEv": ["address", "address"],
     "ritual_take_QPlainTextDocumentLayout": [
       "bool", "address", "chars", "address"
     ],

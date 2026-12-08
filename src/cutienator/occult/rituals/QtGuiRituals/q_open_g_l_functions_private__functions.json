@@ -4,12 +4,12 @@
     "QtGui/qopenglfunctions.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1Ev": ["address"],
     "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_23QOpenGLFunctionsPrivate9Functions11BindTexture": [
       "address", "address"

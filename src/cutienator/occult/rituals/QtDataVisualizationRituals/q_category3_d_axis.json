@@ -22,7 +22,6 @@
     ],
     "ritual_ZNK15QCategory3DAxis6labelsEv": ["address", "address"],
     "ritual_ZN15QCategory3DAxis13labelsChangedEv": ["nothing", "address"],
-    "ritual_ZN15QCategory3DAxis4dptrEv": ["address", "address"],
     "ritual_take_QCategory3DAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCategory3DAxis": ["address"]
   }

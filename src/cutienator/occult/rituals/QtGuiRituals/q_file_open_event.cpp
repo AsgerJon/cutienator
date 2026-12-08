@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QFileOpenEvent that Python can take functions over in. Every QFileOpenEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  QFileOpenEvent *QFileOpenEvent::clone() const
   QFileOpenEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFileOpenEventCall0 call = reinterpret_cast<CuteQFileOpenEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QFileOpenEvent *>(given);
+      int cuteHandled = 0;
+      CuteQFileOpenEventCall0 cuteCall = reinterpret_cast<CuteQFileOpenEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QFileOpenEvent *>(cuteGiven);
     }
     return QFileOpenEvent::clone();
   }
@@ -42,10 +43,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFileOpenEventCall1 call = reinterpret_cast<CuteQFileOpenEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFileOpenEventCall1 cuteCall = reinterpret_cast<CuteQFileOpenEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -126,53 +127,15 @@ bool ritual_take_QFileOpenEvent(
   return static_cast<CuteQFileOpenEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QFileOpenEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFileOpenEvent() {
+  return new QMetaType(QMetaType::fromType<QFileOpenEvent>());
+}
+
 //  QFileOpenEvent *QFileOpenEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QFileOpenEvent *ritual_own_ZNK14QFileOpenEvent5cloneEv(
     const QFileOpenEvent *self) {
   return self->QFileOpenEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QString QFileOpenEvent::m_file
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_14QFileOpenEvent6m_file(QFileOpenEvent *self) {
-  return new QString(self->m_file);
-}
-
-//  writes the data member QString QFileOpenEvent::m_file
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QFileOpenEvent6m_file(
-    QFileOpenEvent *self,
-    const QString *value) {
-  self->m_file = *value;
-}
-
-//  reads the data member QUrl QFileOpenEvent::m_url
-extern "C" Q_DECL_EXPORT
-QUrl *ritual_get_14QFileOpenEvent5m_url(QFileOpenEvent *self) {
-  return &self->m_url;
-}
-
-//  writes the data member QUrl QFileOpenEvent::m_url
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QFileOpenEvent5m_url(
-    QFileOpenEvent *self,
-    const QUrl *value) {
-  self->m_url = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QFileOpenEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QFileOpenEvent() {
-  return new QMetaType(QMetaType::fromType<QFileOpenEvent>());
 }

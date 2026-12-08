@@ -22,24 +22,6 @@ void ritual_ZN21QProtobufMapEntryBaseD1Ev(QProtobufMapEntryBase *self) {
   delete self;
 }
 
-//  QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()
-extern "C" Q_DECL_EXPORT
-QProtobufMapEntryBasePrivate *ritual_ZN21QProtobufMapEntryBase6d_funcEv(
-    QProtobufMapEntryBase *self) {
-  return self->d_func();
-}
-
-//  const QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProtobufMapEntryBasePrivate *ritual_ZNK21QProtobufMapEntryBase6d_funcEv(
-    const QProtobufMapEntryBase *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
 //  the QMetaType of QProtobufMapEntryBase, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QProtobufMapEntryBase() {

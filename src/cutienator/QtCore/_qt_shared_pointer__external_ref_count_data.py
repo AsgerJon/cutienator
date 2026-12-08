@@ -126,7 +126,7 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN15QtSharedPointer20ExternalRefCountData9getAndRefEPK7QObj'
         'ect',
-        CuteMixin._addressOf(obj, 'QObject'),
+        CuteMixin._addressOf(obj),
     )
     return ExternalRefCountData._cuteAt(address)
 
@@ -200,7 +200,7 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QtSharedPointer20ExternalRefCountData16setQObjectShared'
         'EPK7QObjectb',
-        self._addressOf(a0, 'QObject'), enable,
+        self._addressOf(a0), enable,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,5 +365,5 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QtSharedPointer20ExternalRefCountData18checkQObjectShar'
         'edEPK7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(a0),
     )

@@ -45,19 +45,9 @@
     "ritual_ZNK24QSGOpaqueTextureMaterial15anisotropyLevelEv": [
       "int", "address"
     ],
-    "ritual_take_QSGOpaqueTextureMaterial": [
-      "bool", "address", "chars", "address"
-    ],
-    "ritual_own_ZNK24QSGOpaqueTextureMaterial4typeEv": [
+    "ritual_get_24QSGOpaqueTextureMaterial9m_texture": [
       "address", "address"
     ],
-    "ritual_own_ZNK24QSGOpaqueTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
-      "address", "address", "int"
-    ],
-    "ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial": [
-      "int", "address", "address"
-    ],
-    "ritual_get_24QSGOpaqueTextureMaterial9m_texture": ["address", "address"],
     "ritual_set_24QSGOpaqueTextureMaterial9m_texture": [
       "nothing", "address", "address"
     ],
@@ -97,6 +87,18 @@
     "ritual_set_24QSGOpaqueTextureMaterial10m_reserved": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_meta_type_QSGOpaqueTextureMaterial": ["address"]
+    "ritual_take_QSGOpaqueTextureMaterial": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSGOpaqueTextureMaterial": ["address"],
+    "ritual_own_ZNK24QSGOpaqueTextureMaterial4typeEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK24QSGOpaqueTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
+      "address", "address", "int"
+    ],
+    "ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial": [
+      "int", "address", "address"
+    ]
   }
 }

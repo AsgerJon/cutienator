@@ -51,8 +51,6 @@
     ],
     "ritual_ZN17QNetworkDiskCache5clearEv": ["nothing", "address"],
     "ritual_ZN17QNetworkDiskCache6expireEv": ["long long", "address"],
-    "ritual_ZN17QNetworkDiskCache6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QNetworkDiskCache6d_funcEv": ["address", "address"],
     "ritual_take_QNetworkDiskCache": ["bool", "address", "chars", "address"],
     "ritual_method_list_QNetworkDiskCache": ["address"],
     "ritual_own_ZNK17QNetworkDiskCache9cacheSizeEv": [

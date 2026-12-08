@@ -90,15 +90,6 @@ bool ritual_ZNK16QQmlScriptString14booleanLiteralEPb(
   return self->booleanLiteral(ok);
 }
 
-//  QQmlScriptString::QQmlScriptString(const QString &script, QQmlContext
-//      *context, QObject *scope)
-extern "C" Q_DECL_EXPORT
-QQmlScriptString *ritual_ZN16QQmlScriptStringC1ERK7QStringP11QQmlContextP7QObject(
-    const QString *script,
-    QQmlContext *context,
-    QObject *scope) {
-  return new QQmlScriptString(*script, context, scope);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

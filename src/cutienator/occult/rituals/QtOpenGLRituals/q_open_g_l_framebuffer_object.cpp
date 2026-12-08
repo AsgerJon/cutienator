@@ -8,20 +8,7 @@
 #include <QtCore/qlist.h>
 #include <QtCore/QList>
 
-//  QOpenGLFramebufferObjectPrivate *QOpenGLFramebufferObject::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLFramebufferObjectPrivate *ritual_ZN24QOpenGLFramebufferObject6d_funcEv(
-    QOpenGLFramebufferObject *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLFramebufferObjectPrivate *QOpenGLFramebufferObject::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QOpenGLFramebufferObjectPrivate *ritual_ZNK24QOpenGLFramebufferObject6d_funcEv(
-    const QOpenGLFramebufferObject *self) {
-  return self->d_func();
-}
 
 //  QOpenGLFramebufferObject::QOpenGLFramebufferObject(const QSize &size,
 //      GLenum target)

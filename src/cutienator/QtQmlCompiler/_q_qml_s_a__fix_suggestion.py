@@ -34,17 +34,14 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::FixSuggestion that has a ritual and that
-  Python can call so far, 11 names in all: 'd_func', 'description',
-  'location', 'addDocumentEdit', 'documentEdits', 'setFileName', 'fileName',
+  Python can call so far, 10 names in all: 'description', 'location',
+  'addDocumentEdit', 'documentEdits', 'setFileName', 'fileName',
   'setAutoApplicable', 'isAutoApplicable', '__eq__', '__ne__'. It can be made
   from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func() const':
-    takes in Python what 'FixSuggestionPrivate
-    *QQmlSA::FixSuggestion::d_func()' takes.
   - Qt's 'QQmlSA::FixSuggestion::FixSuggestion(FixSuggestion &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'FixSuggestion &QQmlSA::FixSuggestion::operator=(const FixSuggestion
@@ -53,8 +50,11 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     &&a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::FixSuggestion::~FixSuggestion()': the destructor: Python
     removes its C++ QQmlSA::FixSuggestion by it, and has no other use for it.
-  - Qt's 'bool QQmlSA::FixSuggestion::operatorEqualsImpl(const FixSuggestion
-    &a0, const FixSuggestion &a1)': an operator Python has no name for.
+
+  What has no ritual
+  ------------------
+
+  3 of the 20 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -444,23 +444,6 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.FixSuggestionPrivate]:
-    """
-    Calls Qt's 'FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.FixSuggestionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA13FixSuggestion6d_funcEv')
-    return QQmlSA.FixSuggestionPrivate._cuteAt(address)
 
   @overload(WAIT['QQmlSA.DocumentEdit'])
   def addDocumentEdit(self, edit: QQmlSA.DocumentEdit) -> None:

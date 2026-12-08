@@ -85,18 +85,10 @@
     "ritual_ZNK7QRegioncv8QVariantEv": ["address", "address"],
     "ritual_ZlsR11QDataStreamRK7QRegion": ["address", "address", "address"],
     "ritual_ZrsR11QDataStreamR7QRegion": ["address", "address", "address"],
-    "ritual_ZNK7QRegion4copyEv": ["address", "address"],
-    "ritual_ZN7QRegion6detachEv": ["nothing", "address"],
-    "ritual_ZN7QRegion4execERK10QByteArrayiN11QDataStream9ByteOrderE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN7QRegion7cleanUpEPNS_11QRegionDataE": ["nothing", "address"],
     "ritual_drop_QRegion__QRegion_const_reverse_iterator": [
       "nothing", "address"
     ],
     "ritual_drop_QRegion__QSpan_const_QRect": ["nothing", "address"],
-    "ritual_get_7QRegion1d": ["address", "address"],
-    "ritual_set_7QRegion1d": ["nothing", "address", "address"],
     "ritual_cute_region_rect_at": ["address", "address", "long long"],
     "ritual_meta_type_QRegion": ["address"]
   }

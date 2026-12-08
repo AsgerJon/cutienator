@@ -115,13 +115,6 @@ int ritual_ZNK31QRegularExpressionMatchIterator12matchOptionsEv(
   return static_cast<int>(self->matchOptions().toInt());
 }
 
-//  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator(QRegular
-//      ExpressionMatchIteratorPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QRegularExpressionMatchIterator *ritual_ZN31QRegularExpressionMatchIteratorC1ER38QRegularExpressionMatchIteratorPrivate(
-    QRegularExpressionMatchIteratorPrivate *dd) {
-  return new QRegularExpressionMatchIterator(*dd);
-}
 
 #endif  // QT_CONFIG(regularexpression)
 #endif  // QT_CONFIG(regularexpression)

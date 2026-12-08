@@ -2,6 +2,7 @@
 //  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QFocusEvent that Python can take functions over in. Every QFocusEvent
 //  Python makes is one. Each function below asks the Python
@@ -29,10 +30,10 @@ public:
   //  QFocusEvent *QFocusEvent::clone() const
   QFocusEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFocusEventCall0 call = reinterpret_cast<CuteQFocusEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QFocusEvent *>(given);
+      int cuteHandled = 0;
+      CuteQFocusEventCall0 cuteCall = reinterpret_cast<CuteQFocusEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QFocusEvent *>(cuteGiven);
     }
     return QFocusEvent::clone();
   }
@@ -40,10 +41,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFocusEventCall1 call = reinterpret_cast<CuteQFocusEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFocusEventCall1 cuteCall = reinterpret_cast<CuteQFocusEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -111,38 +112,14 @@ bool ritual_take_QFocusEvent(
   return static_cast<CuteQFocusEvent *>(self)->take(key, call);
 }
 
-//  QFocusEvent *QFocusEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QFocusEvent *ritual_own_ZNK11QFocusEvent5cloneEv(const QFocusEvent *self) {
-  return self->QFocusEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member Qt::FocusReason QFocusEvent::m_reason
-extern "C" Q_DECL_EXPORT
-Qt::FocusReason ritual_get_11QFocusEvent8m_reason(QFocusEvent *self) {
-  return self->m_reason;
-}
-
-//  writes the data member Qt::FocusReason QFocusEvent::m_reason
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QFocusEvent8m_reason(
-    QFocusEvent *self,
-    Qt::FocusReason value) {
-  self->m_reason = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QFocusEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QFocusEvent() {
   return new QMetaType(QMetaType::fromType<QFocusEvent>());
+}
+
+//  QFocusEvent *QFocusEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QFocusEvent *ritual_own_ZNK11QFocusEvent5cloneEv(const QFocusEvent *self) {
+  return self->QFocusEvent::clone();
 }

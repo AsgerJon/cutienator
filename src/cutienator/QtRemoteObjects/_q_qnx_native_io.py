@@ -40,12 +40,12 @@ class QQnxNativeIo(QIODevice):
   -----------
 
   Every function of Qt's QQnxNativeIo that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
-  'connectToServer', 'disconnectFromServer', 'setServerName', 'serverName',
-  'abort', 'isSequential', 'bytesAvailable', 'bytesToWrite', 'open', 'close',
-  'state', 'waitForBytesWritten', 'waitForReadyRead', 'connected',
-  'disconnected', 'error', 'stateChanged', 'readData', 'writeData'. It can be
-  made from Python, in 1 way; see '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'connectToServer',
+  'disconnectFromServer', 'setServerName', 'serverName', 'abort',
+  'isSequential', 'bytesAvailable', 'bytesToWrite', 'open', 'close', 'state',
+  'waitForBytesWritten', 'waitForReadyRead', 'connected', 'disconnected',
+  'error', 'stateChanged', 'readData', 'writeData'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,16 +54,14 @@ class QQnxNativeIo(QIODevice):
     inner workings.
   - Qt's 'int QQnxNativeIo::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQnxNativeIoPrivate *QQnxNativeIo::d_func() const': takes in
-    Python what 'QQnxNativeIoPrivate *QQnxNativeIo::d_func()' takes.
   - Qt's 'QQnxNativeIo::~QQnxNativeIo()': the destructor: Python never
     removes a C++ QQnxNativeIo.
 
   What has no ritual
   ------------------
 
-  9 of the 37 functions Qt declares: 5 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 2 not a gap; 2 forbidden.
+  11 of the 37 functions Qt declares: 5 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -301,7 +299,7 @@ class QQnxNativeIo(QIODevice):
     #  QQnxNativeIo::QQnxNativeIo(QObject *parent)
     self._noteCreation(QQnxNativeIo, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN12QQnxNativeIoC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,22 +321,6 @@ class QQnxNativeIo(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QQnxNativeIoPrivate *QQnxNativeIo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqnxnativeio.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QQnxNativeIoPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QQnxNativeIoPrivate *QQnxNativeIo::d_func()
-    return self.uglySide.call('ritual_ZN12QQnxNativeIo6d_funcEv')
 
   @overload()
   @overload(QIODeviceBase.OpenMode)

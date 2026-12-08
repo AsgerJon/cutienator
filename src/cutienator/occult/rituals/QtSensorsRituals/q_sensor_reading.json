@@ -23,10 +23,6 @@
     ],
     "ritual_ZNK14QSensorReading10valueCountEv": ["int", "address"],
     "ritual_ZNK14QSensorReading5valueEi": ["address", "address", "int"],
-    "ritual_ZN14QSensorReadingC1EP7QObjectP21QSensorReadingPrivate": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN14QSensorReading5d_ptrEv": ["address", "address"],
     "ritual_ZN14QSensorReading14copyValuesFromEPS_": [
       "nothing", "address", "address"
     ],

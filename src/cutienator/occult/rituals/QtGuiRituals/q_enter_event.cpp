@@ -3,6 +3,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QEnterEvent that Python can take functions over in. Every QEnterEvent
 //  Python makes is one. Each function below asks the Python
@@ -50,10 +51,10 @@ public:
   //  QEnterEvent *QEnterEvent::clone() const
   QEnterEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQEnterEventCall0 call = reinterpret_cast<CuteQEnterEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QEnterEvent *>(given);
+      int cuteHandled = 0;
+      CuteQEnterEventCall0 cuteCall = reinterpret_cast<CuteQEnterEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QEnterEvent *>(cuteGiven);
     }
     return QEnterEvent::clone();
   }
@@ -61,10 +62,10 @@ public:
   //  bool QSinglePointEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQEnterEventCall1 call = reinterpret_cast<CuteQEnterEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQEnterEventCall1 cuteCall = reinterpret_cast<CuteQEnterEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isBeginEvent();
   }
@@ -72,10 +73,10 @@ public:
   //  bool QSinglePointEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQEnterEventCall2 call = reinterpret_cast<CuteQEnterEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQEnterEventCall2 cuteCall = reinterpret_cast<CuteQEnterEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isUpdateEvent();
   }
@@ -83,10 +84,10 @@ public:
   //  bool QSinglePointEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQEnterEventCall3 call = reinterpret_cast<CuteQEnterEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQEnterEventCall3 cuteCall = reinterpret_cast<CuteQEnterEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isEndEvent();
   }
@@ -94,10 +95,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQEnterEventCall4 call = reinterpret_cast<CuteQEnterEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEnterEventCall4 cuteCall = reinterpret_cast<CuteQEnterEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -105,10 +106,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQEnterEventCall5 call = reinterpret_cast<CuteQEnterEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEnterEventCall5 cuteCall = reinterpret_cast<CuteQEnterEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -245,20 +246,14 @@ bool ritual_take_QEnterEvent(
   return static_cast<CuteQEnterEvent *>(self)->take(key, call);
 }
 
-//  QEnterEvent *QEnterEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QEnterEvent *ritual_own_ZNK11QEnterEvent5cloneEv(const QEnterEvent *self) {
-  return self->QEnterEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QEnterEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QEnterEvent() {
   return new QMetaType(QMetaType::fromType<QEnterEvent>());
+}
+
+//  QEnterEvent *QEnterEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QEnterEvent *ritual_own_ZNK11QEnterEvent5cloneEv(const QEnterEvent *self) {
+  return self->QEnterEvent::clone();
 }

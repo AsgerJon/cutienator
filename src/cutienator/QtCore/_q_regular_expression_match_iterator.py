@@ -56,9 +56,11 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     &QRegularExpressionMatchIterator::operator=(
     QRegularExpressionMatchIterator &&iterator)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'QRegularExpressionMatchIterator::QRegularExpressionMatchIterator(
-    QRegularExpressionMatchIteratorPrivate &dd)': names
-    'QRegularExpressionMatchIteratorPrivate', which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 15 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------

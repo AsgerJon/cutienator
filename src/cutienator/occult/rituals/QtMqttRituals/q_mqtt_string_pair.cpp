@@ -2,6 +2,7 @@
 //  QtMqtt/qmqtttype.h, Qt 6.12.0. Changes made here are lost.
 #include <QtMqtt/qmqtttype.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QMqttStringPair::QMqttStringPair()
 extern "C" Q_DECL_EXPORT
@@ -82,12 +83,6 @@ QMqttStringPair *ritual_ZN15QMqttStringPairaSERKS_(
     const QMqttStringPair *a0) {
   return &(self->operator=(*a0));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QMqttStringPair, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

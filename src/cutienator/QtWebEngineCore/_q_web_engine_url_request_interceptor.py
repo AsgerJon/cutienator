@@ -234,7 +234,7 @@ class QWebEngineUrlRequestInterceptor(QObject):
         QWebEngineUrlRequestInterceptor, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN31QWebEngineUrlRequestInterceptorC1EP7QObject',
-            self._addressOf(p, 'QObject'),
+            self._addressOf(p),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

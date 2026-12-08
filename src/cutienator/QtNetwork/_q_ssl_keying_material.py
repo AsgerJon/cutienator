@@ -11,16 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,10 +41,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSslKeyingMaterial that has a ritual and that Python
   can call so far, 10 names in all: 'isValid', 'label', 'context', 'value',
   'requestedSize', 'clone', 'swap', '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QSslKeyingMaterial that Python can read are attributes, 5 in all:
-  'm_label', 'm_context', 'm_value', 'm_requestedSize', 'm_reserved'; see the
-  section 'NAMESPACE'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +56,6 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSslKeyingMaterial::~QSslKeyingMaterial()': the destructor: Python
     removes its C++ QSslKeyingMaterial by it, and has no other use for it.
-  - Qt's 'writes the data member void * QSslKeyingMaterial::m_reserved': a
-    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -102,79 +93,12 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSslKeyingMaterial, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_label = Field()
-  m_context = Field()
-  m_value = Field()
-  m_requestedSize = Field()
-  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_label.GET
-  def _getM_label(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray QSslKeyingMaterial::m_label' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QSslKeyingMaterial. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QByteArray QSslKeyingMaterial::m_label
-    address = self.uglySide.call('ritual_get_18QSslKeyingMaterial7m_label')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
-
-  @m_context.GET
-  def _getM_context(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray QSslKeyingMaterial::m_context' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QSslKeyingMaterial. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QByteArray QSslKeyingMaterial::m_context
-    address = self.uglySide.call('ritual_get_18QSslKeyingMaterial9m_context')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
-
-  @m_value.GET
-  def _getM_value(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray QSslKeyingMaterial::m_value' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QSslKeyingMaterial. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QByteArray QSslKeyingMaterial::m_value
-    address = self.uglySide.call('ritual_get_18QSslKeyingMaterial7m_value')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
-
-  @m_requestedSize.GET
-  def _getM_requestedSize(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QSslKeyingMaterial::m_requestedSize'.
-    """
-    #  reads the data member qsizetype QSslKeyingMaterial::m_requestedSize
-    return self.uglySide.call(
-        'ritual_get_18QSslKeyingMaterial15m_requestedSize',
-    )
-
-  @m_reserved.GET
-  def _getM_reserved(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QSslKeyingMaterial::m_reserved'.
-    """
-    #  reads the data member void * QSslKeyingMaterial::m_reserved
-    return self.uglySide.call('ritual_get_18QSslKeyingMaterial10m_reserved')
 
   def isValid(self) -> bool:
     """
@@ -268,61 +192,6 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_label.SET
-  def _setM_label(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray QSslKeyingMaterial::m_label'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('m_label', value, QByteArray)
-    #  writes the data member QByteArray QSslKeyingMaterial::m_label
-    self.uglySide.call(
-        'ritual_set_18QSslKeyingMaterial7m_label', self._valueOf(value),
-    )
-
-  @m_context.SET
-  def _setM_context(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray QSslKeyingMaterial::m_context'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('m_context', value, QByteArray)
-    #  writes the data member QByteArray QSslKeyingMaterial::m_context
-    self.uglySide.call(
-        'ritual_set_18QSslKeyingMaterial9m_context', self._valueOf(value),
-    )
-
-  @m_value.SET
-  def _setM_value(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray QSslKeyingMaterial::m_value'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('m_value', value, QByteArray)
-    #  writes the data member QByteArray QSslKeyingMaterial::m_value
-    self.uglySide.call(
-        'ritual_set_18QSslKeyingMaterial7m_value', self._valueOf(value),
-    )
-
-  @m_requestedSize.SET
-  def _setM_requestedSize(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QSslKeyingMaterial::m_requestedSize'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_requestedSize', value, int)
-    #  writes the data member qsizetype QSslKeyingMaterial::m_requestedSize
-    self.uglySide.call(
-        'ritual_set_18QSslKeyingMaterial15m_requestedSize', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

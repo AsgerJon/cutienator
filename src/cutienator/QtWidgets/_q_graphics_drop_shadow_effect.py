@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from ..QtGui import QColor, QPainter
-  from . import QGraphicsDropShadowEffectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,11 +48,11 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
   -----------
 
   Every function of Qt's QGraphicsDropShadowEffect that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr',
+  Python can call so far, 17 names in all: 'metaObject', 'tr',
   'boundingRectFor', 'offset', 'xOffset', 'yOffset', 'blurRadius', 'color',
   'setOffset', 'setXOffset', 'setYOffset', 'setBlurRadius', 'setColor',
-  'offsetChanged', 'blurRadiusChanged', 'colorChanged', 'draw', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'offsetChanged', 'blurRadiusChanged', 'colorChanged', 'draw'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,15 +63,11 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsDropShadowEffect::~QGraphicsDropShadowEffect()': the
     destructor: Python never removes a C++ QGraphicsDropShadowEffect.
-  - Qt's 'const QGraphicsDropShadowEffectPrivate
-    *QGraphicsDropShadowEffect::d_func() const': takes in Python what
-    'QGraphicsDropShadowEffectPrivate *QGraphicsDropShadowEffect::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -327,7 +322,7 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     #  void QGraphicsDropShadowEffect::setOffset(const QPointF &ofs)
     self.uglySide.call(
         'ritual_ZN25QGraphicsDropShadowEffect9setOffsetERK7QPointF',
-        self._valueOf(ofs, 'QPointF'),
+        self._valueOf(ofs),
     )
 
   @overload(float, float)
@@ -484,7 +479,7 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     #  QGraphicsDropShadowEffect::QGraphicsDropShadowEffect(QObject *parent)
     self._noteCreation(QGraphicsDropShadowEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN25QGraphicsDropShadowEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -526,7 +521,7 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     #  void QGraphicsDropShadowEffect::offsetChanged(const QPointF &offset)
     self.uglySide.call(
         'ritual_ZN25QGraphicsDropShadowEffect13offsetChangedERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        self._valueOf(offset),
     )
 
   @overload(float)
@@ -593,25 +588,3 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN25QGraphicsDropShadowEffect4drawEP8QPainter'
     self.uglySide.call(ritual, self._addressOf(painter))
-
-  def d_func(self) -> Optional[QGraphicsDropShadowEffectPrivate]:
-    """
-    Calls Qt's 'QGraphicsDropShadowEffectPrivate
-    *QGraphicsDropShadowEffect::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsdropshadoweffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsDropShadowEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsDropShadowEffectPrivate *QGraphicsDropShadowEffect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN25QGraphicsDropShadowEffect6d_funcEv',
-    )
-    from . import QGraphicsDropShadowEffectPrivate
-    return QGraphicsDropShadowEffectPrivate._cuteAt(address)

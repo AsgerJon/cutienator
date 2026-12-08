@@ -141,11 +141,6 @@
     "ritual_ZNK16QAbstractSpinBox11stepEnabledEv": ["int", "address"],
     "ritual_ZN16QAbstractSpinBox15editingFinishedEv": ["nothing", "address"],
     "ritual_ZN16QAbstractSpinBox13returnPressedEv": ["nothing", "address"],
-    "ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QAbstractSpinBox6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QAbstractSpinBox6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractSpinBox": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAbstractSpinBox": ["address"],
     "ritual_own_ZNK16QAbstractSpinBox8sizeHintEv": ["address", "address"],
@@ -157,6 +152,12 @@
     ],
     "ritual_own_ZNK16QAbstractSpinBox16inputMethodQueryEN2Qt16InputMethodQueryE": [
       "address", "address", "int"
+    ],
+    "ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi": [
+      "int", "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QAbstractSpinBox5fixupER7QString": [
+      "nothing", "address", "address"
     ],
     "ritual_own_ZN16QAbstractSpinBox6stepByEi": [
       "nothing", "address", "int"
@@ -213,12 +214,6 @@
     "ritual_own_ZNK16QAbstractSpinBox15initStyleOptionEP19QStyleOptionSpinBox": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK16QAbstractSpinBox11stepEnabledEv": ["int", "address"],
-    "ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi": [
-      "int", "address", "address", "address"
-    ],
-    "ritual_own_ZNK16QAbstractSpinBox5fixupER7QString": [
-      "nothing", "address", "address"
-    ]
+    "ritual_own_ZNK16QAbstractSpinBox11stepEnabledEv": ["int", "address"]
   }
 }

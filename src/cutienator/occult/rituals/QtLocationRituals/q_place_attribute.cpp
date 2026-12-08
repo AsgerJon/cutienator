@@ -105,13 +105,6 @@ bool ritual_ZNK15QPlaceAttribute7isEmptyEv(const QPlaceAttribute *self) {
   return self->isEmpty();
 }
 
-//  bool QPlaceAttribute::isEqual(const QPlaceAttribute &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK15QPlaceAttribute7isEqualERKS_(
-    const QPlaceAttribute *self,
-    const QPlaceAttribute *other) {
-  return self->isEqual(*other);
-}
 
 //  QMap<QString, QPlaceAttribute>: QMap<QString, QPlaceAttribute>()
 extern "C" Q_DECL_EXPORT

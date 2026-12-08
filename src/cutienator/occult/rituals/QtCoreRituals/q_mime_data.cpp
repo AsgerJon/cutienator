@@ -481,19 +481,6 @@ QVariant *ritual_ZNK9QMimeData12retrieveDataERK7QString9QMetaType(
   return new QVariant(self->retrieveData(*mimetype, *preferredType));
 }
 
-//  QMimeDataPrivate *QMimeData::d_func()
-extern "C" Q_DECL_EXPORT
-QMimeDataPrivate *ritual_ZN9QMimeData6d_funcEv(QMimeData *self) {
-  return self->d_func();
-}
-
-//  const QMimeDataPrivate *QMimeData::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMimeDataPrivate *ritual_ZNK9QMimeData6d_funcEv(
-    const QMimeData *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQMimeData, for the function named by the
 //      key
 extern "C" Q_DECL_EXPORT
@@ -516,6 +503,12 @@ bool ritual_own_ZNK9QMimeData9hasFormatERK7QString(
   return self->QMimeData::hasFormat(*mimetype);
 }
 
+//  QStringList QMimeData::formats() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK9QMimeData7formatsEv(const QMimeData *self) {
+  return new QList<QString>(self->QMimeData::formats());
+}
+
 //  QVariant QMimeData::retrieveData(const QString &mimetype, QMetaType
 //      preferredType) const
 extern "C" Q_DECL_EXPORT
@@ -527,14 +520,4 @@ QVariant *ritual_own_ZNK9QMimeData12retrieveDataERK7QString9QMetaType(
       static_cast<const OwnQMimeData *>(self)->OwnQMimeData::retrieveData(
           *mimetype,
           *preferredType));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QStringList QMimeData::formats() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK9QMimeData7formatsEv(const QMimeData *self) {
-  return new QList<QString>(self->QMimeData::formats());
 }

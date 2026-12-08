@@ -55,20 +55,7 @@ QJSListForOfIterator *ritual_ZN20QJSListForOfIteratorC1ERKS_(
   return new QJSListForOfIterator(*other);
 }
 
-//  reads the data member qsizetype QJSListForOfIterator::m_index
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_20QJSListForOfIterator7m_index(
-    QJSListForOfIterator *self) {
-  return self->m_index;
-}
 
-//  writes the data member qsizetype QJSListForOfIterator::m_index
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QJSListForOfIterator7m_index(
-    QJSListForOfIterator *self,
-    qsizetype value) {
-  self->m_index = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

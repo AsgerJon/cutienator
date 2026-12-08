@@ -7,6 +7,7 @@
 #include <QtWidgets/qinputdialog.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1121,19 +1122,6 @@ QString *ritual_ZN12QInputDialog2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QInputDialog::tr(s, c, n));
-}
-
-//  QInputDialogPrivate *QInputDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QInputDialogPrivate *ritual_ZN12QInputDialog6d_funcEv(QInputDialog *self) {
-  return self->d_func();
-}
-
-//  const QInputDialogPrivate *QInputDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QInputDialogPrivate *ritual_ZNK12QInputDialog6d_funcEv(
-    const QInputDialog *self) {
-  return self->d_func();
 }
 
 //  QInputDialog::QInputDialog(QWidget *parent, Qt::WindowFlags flags)

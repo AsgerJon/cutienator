@@ -24,7 +24,7 @@ from . import Qt, QList, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Tuple
 
-  from . import QCalendar, QDate, QDateTime, QLocalePrivate, QTime
+  from . import QCalendar, QDate, QDateTime, QTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +32,6 @@ else:
   QCalendar = WAIT['QCalendar']
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
-  QLocalePrivate = WAIT['QLocalePrivate']
   QTime = WAIT['QTime']
 
 
@@ -1651,7 +1650,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   #  argument of each constructor Qt does not declare 'explicit'. A call
   #  given one of these where a QLocale is taken makes one of it; see
   #  'CuteSpace'.
-  __implicit_from__ = ('QLocale.Language', 'QLocalePrivate',)
+  __implicit_from__ = ('QLocale.Language',)
 
   #  Qt's '~QLocale()'. Naming it makes this a value class: Python owns every
   #  C++ QLocale behind a cute one, and removes it by this ritual.
@@ -3693,25 +3692,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         self._valueOf(strl),
     )
 
-  @overload(THIS)
-  def equals(self, other: QLocale) -> bool:
-    """
-    Calls Qt's 'bool QLocale::equals(const QLocale &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#equals
-
-    Parameters
-    ----------
-
-    other : QLocale
-      Passed on as a value: Qt reads the C++ QLocale, which stays Python's
-      own.
-    """
-    #  bool QLocale::equals(const QLocale &other) const
-    return self.uglySide.call(
-        'ritual_ZNK7QLocale6equalsERKS_', self._valueOf(other),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3939,27 +3919,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QLocale::QLocale(const QLocale &other)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocaleC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QLocalePrivate)
-  def __init__(self, dd: QLocalePrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QLocale::QLocale(QLocalePrivate &dd)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#QLocale
-
-    Parameters
-    ----------
-
-    dd : QLocalePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QLocale::QLocale(QLocalePrivate &dd)
-    self._noteCreation(QLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLocaleC1ER14QLocalePrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

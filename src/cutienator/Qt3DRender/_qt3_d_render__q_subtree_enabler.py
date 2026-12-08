@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,9 +40,9 @@ class QSubtreeEnabler(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QSubtreeEnabler that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'enablement', 'setEnablement', 'requestUpdate', 'enablementChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'enablement', 'setEnablement', 'requestUpdate', 'enablementChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QSubtreeEnabler(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSubtreeEnabler::~QSubtreeEnabler()': the destructor:
     Python never removes a C++ Qt3DRender::QSubtreeEnabler.
-  - Qt's 'const QSubtreeEnablerPrivate *Qt3DRender::QSubtreeEnabler::d_func()
-    const': takes in Python what 'QSubtreeEnablerPrivate
-    *Qt3DRender::QSubtreeEnabler::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  4 of the 14 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -328,24 +325,3 @@ class QSubtreeEnabler(Qt3DRender.QFrameGraphNode):
         'ablementE',
         enablement.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QSubtreeEnablerPrivate]:
-    """
-    Calls Qt's 'QSubtreeEnablerPrivate
-    *Qt3DRender::QSubtreeEnabler::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qsubtreeenabler.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QSubtreeEnablerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSubtreeEnablerPrivate *Qt3DRender::QSubtreeEnabler::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender15QSubtreeEnabler6d_funcEv',
-    )
-    return Qt3DRender.QSubtreeEnablerPrivate._cuteAt(address)

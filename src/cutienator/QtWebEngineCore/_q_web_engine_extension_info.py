@@ -13,24 +13,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QUrl
-  from . import QWebEngineExtensionInfoPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWebEngineExtensionInfoPrivate = WAIT['QWebEngineExtensionInfoPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
@@ -48,7 +36,7 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWebEngineExtensionInfo that has a ritual and that
   Python can call so far, 10 names in all: 'swap', 'name', 'id',
   'description', 'path', 'error', 'actionPopupUrl', 'isEnabled', 'isLoaded',
-  'isInstalled'. It can be made from Python, in 3 ways; see '__init__'.
+  'isInstalled'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,7 +57,7 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 3 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -313,33 +301,6 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QWebEngineExtensionInfoPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QWebEngineExtensionInfoPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineExtensionInfo::QWebEngineExtensionInfo(
-    QWebEngineExtensionInfoPrivate *d)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineextensioninfo.html
-
-    Parameters
-    ----------
-
-    d : Optional[QWebEngineExtensionInfoPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineExtensionInfo::QWebEngineExtensionInfo(
-    #      QWebEngineExtensionInfoPrivate *d)
-    self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN23QWebEngineExtensionInfoC1EP30QWebEngineExtensionInfoPri'
-        'vate',
-        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

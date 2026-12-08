@@ -2,21 +2,10 @@
 //  QtQml/qqmlcontext.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQml/QtQml>
 #include <QtQml/qqmlcontext.h>
-
-//  QQmlContext::PropertyPair::~PropertyPair()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QQmlContext12PropertyPairD1Ev(
-    QQmlContext::PropertyPair *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QQmlContext::PropertyPair::PropertyPair()
 extern "C" Q_DECL_EXPORT
@@ -30,6 +19,13 @@ extern "C" Q_DECL_EXPORT
 QQmlContext::PropertyPair *ritual_ZN11QQmlContext12PropertyPairC1ERKS0_(
     const QQmlContext::PropertyPair *other) {
   return new QQmlContext::PropertyPair(*other);
+}
+
+//  QQmlContext::PropertyPair::~PropertyPair()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlContext12PropertyPairD1Ev(
+    QQmlContext::PropertyPair *self) {
+  delete self;
 }
 
 //  reads the data member QString QQmlContext::PropertyPair::name
@@ -60,6 +56,13 @@ void ritual_set_11QQmlContext12PropertyPair5value(
     QQmlContext::PropertyPair *self,
     const QVariant *value) {
   self->value = *value;
+}
+
+//  the QMetaType of QQmlContext::PropertyPair, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlContext_PropertyPair() {
+  return new QMetaType(QMetaType::fromType<QQmlContext::PropertyPair>());
 }
 
 //  QList<QQmlContext::PropertyPair>::QList()
@@ -98,19 +101,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlContext__PropertyPair(
     QList<QQmlContext::PropertyPair> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlContext::PropertyPair, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlContext_PropertyPair() {
-  return new QMetaType(QMetaType::fromType<QQmlContext::PropertyPair>());
 }
 
 //  the QMetaType of QList<QQmlContext::PropertyPair>, as QMetaType::fromType

@@ -13,12 +13,9 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN10QSGTexture2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN10QSGTexture6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QSGTexture6d_funcEv": ["address", "address"],
     "ritual_ZN10QSGTextureC1Ev": ["address"],
     "ritual_ZN10QSGTextureD1Ev": ["nothing", "address"],
     "ritual_ZNK10QSGTexture13comparisonKeyEv": ["long long", "address"],
-    "ritual_ZNK10QSGTexture10rhiTextureEv": ["address", "address"],
     "ritual_ZNK10QSGTexture11textureSizeEv": ["address", "address"],
     "ritual_ZNK10QSGTexture15hasAlphaChannelEv": ["bool", "address"],
     "ritual_ZNK10QSGTexture10hasMipmapsEv": ["bool", "address"],
@@ -26,12 +23,6 @@
       "address", "address"
     ],
     "ritual_ZNK10QSGTexture14isAtlasTextureEv": ["bool", "address"],
-    "ritual_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpdateBatch": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhiResourceUpdateBatch": [
-      "nothing", "address", "address", "address"
-    ],
     "ritual_ZN10QSGTexture18setMipmapFilteringENS_9FilteringE": [
       "nothing", "address", "int"
     ],
@@ -58,7 +49,6 @@
     "ritual_ZNK10QSGTexture16resolveInterfaceEPKci": [
       "address", "address", "chars", "int"
     ],
-    "ritual_ZN10QSGTextureC1ER17QSGTexturePrivate": ["address", "address"],
     "ritual_take_QSGTexture": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSGTexture": ["address"],
     "ritual_own_ZNK10QSGTexture10rhiTextureEv": ["address", "address"],

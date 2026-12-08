@@ -5,6 +5,7 @@
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerMetaDataBaseItemInterface that Python can take functions over in. Every QDesignerMetaDataBaseItemInterface
 //  Python makes is one. Each function below asks the Python
@@ -117,6 +118,12 @@ public:
   }
 };
 
+//  QDesignerMetaDataBaseItemInterface::QDesignerMetaDataBaseItemInterface()
+extern "C" Q_DECL_EXPORT
+QDesignerMetaDataBaseItemInterface *ritual_ZN34QDesignerMetaDataBaseItemInterfaceC1Ev() {
+  return new CuteQDesignerMetaDataBaseItemInterface();
+}
+
 //  QDesignerMetaDataBaseItemInterface::~QDesignerMetaDataBaseItemInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN34QDesignerMetaDataBaseItemInterfaceD1Ev(
@@ -179,22 +186,6 @@ bool ritual_take_QDesignerMetaDataBaseItemInterface(
     void *call) {
   return static_cast<CuteQDesignerMetaDataBaseItemInterface *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerMetaDataBaseItemInterface::QDesignerMetaDataBaseItemInterface()
-extern "C" Q_DECL_EXPORT
-QDesignerMetaDataBaseItemInterface *ritual_ZN34QDesignerMetaDataBaseItemInterfaceC1Ev() {
-  return new CuteQDesignerMetaDataBaseItemInterface();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerMetaDataBaseItemInterface, as
 //      QMetaType::fromType gives it

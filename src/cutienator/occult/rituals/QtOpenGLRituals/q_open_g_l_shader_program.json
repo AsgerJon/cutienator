@@ -447,12 +447,6 @@
     "ritual_ZN20QOpenGLShaderProgram23hasOpenGLShaderProgramsEP14QOpenGLContext": [
       "bool", "address"
     ],
-    "ritual_ZN20QOpenGLShaderProgram15shaderDestroyedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN20QOpenGLShaderProgram6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QOpenGLShaderProgram6d_funcEv": ["address", "address"],
-    "ritual_ZN20QOpenGLShaderProgram4initEv": ["bool", "address"],
     "ritual_take_QOpenGLShaderProgram": [
       "bool", "address", "chars", "address"
     ],

@@ -5,8 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN19QHttpHeaderRangeSet6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QHttpHeaderRangeSet6d_funcEv": ["address", "address"],
     "ritual_ZN19QHttpHeaderRangeSetC1Ev": ["address"],
     "ritual_ZN19QHttpHeaderRangeSetC1ERKS_": ["address", "address"],
     "ritual_ZN19QHttpHeaderRangeSetC1EOS_": ["address", "address"],

@@ -17,6 +17,9 @@
     "ritual_ZN28QDesignerFormWindowInterface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
+      "address", "address", "int"
+    ],
     "ritual_ZN28QDesignerFormWindowInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZNK28QDesignerFormWindowInterface8fileNameEv": [
       "text", "address"
@@ -84,12 +87,6 @@
     ],
     "ritual_ZN28QDesignerFormWindowInterface23setResourceFileSaveModeENS_20ResourceFileSaveModeE": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZNK28QDesignerFormWindowInterface11resourceSetEv": [
-      "address", "address"
-    ],
-    "ritual_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResourceSet": [
-      "nothing", "address", "address"
     ],
     "ritual_ZNK28QDesignerFormWindowInterface23activeResourceFilePathsEv": [
       "address", "address"
@@ -247,9 +244,6 @@
     "ritual_method_list_QDesignerFormWindowInterface": ["address"],
     "ritual_own_ZNK28QDesignerFormWindowInterface4coreEv": [
       "address", "address"
-    ],
-    "ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
-      "address", "address", "int"
     ]
   }
 }

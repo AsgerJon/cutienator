@@ -6,6 +6,7 @@
 #include <QtDBus/qdbuspendingcall.h>
 #include <QtDBus/qdbusmessage.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qmetatype.h>
 
 //  QDBusPendingReplyBase::QDBusPendingReplyBase()
 extern "C" Q_DECL_EXPORT
@@ -95,16 +96,6 @@ void ritual_ZN21QDBusPendingReplyBase12setMetaTypesEiPK9QMetaType(
     const QMetaType *metaTypes) {
   self->setMetaTypes(count, metaTypes);
 }
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_DBUS)
 
 //  the QMetaType of QDBusPendingReplyBase, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

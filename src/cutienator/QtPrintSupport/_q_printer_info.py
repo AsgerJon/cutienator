@@ -18,8 +18,6 @@ from ..QtCore import QList, QStringList
 from . import QPrinter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QDebug
   from ..QtGui import QPageSize
 else:
@@ -42,15 +40,14 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPrinterInfo that has a ritual and that Python can
-  call so far, 25 names in all: 'printerName', 'description', 'location',
+  call so far, 24 names in all: 'printerName', 'description', 'location',
   'makeAndModel', 'isNull', 'isDefault', 'isRemote', 'state',
   'supportedPageSizes', 'defaultPageSize', 'supportsCustomPageSizes',
   'minimumPhysicalPageSize', 'maximumPhysicalPageSize',
   'supportedResolutions', 'defaultDuplexMode', 'supportedDuplexModes',
   'defaultColorMode', 'supportedColorModes', 'availablePrinterNames',
   'availablePrinters', 'defaultPrinterName', 'defaultPrinter', 'printerInfo',
-  '__rlshift__', 'd_func'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +56,11 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     C++ QPrinterInfo by it, and has no other use for it.
   - Qt's 'QPrinterInfo &QPrinterInfo::operator=(const QPrinterInfo &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QPrinterInfoPrivate *QPrinterInfo::d_func() const': takes in
-    Python what 'QPrinterInfoPrivate *QPrinterInfo::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 32 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -625,25 +625,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
         self._addressOf(printer),
     ))
 
-  @overload(str)
-  def __init__(self, name: str) -> None:
-    """
-    Notes what was given, for Qt's 'QPrinterInfo::QPrinterInfo(const QString
-    &name)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#QPrinterInfo
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  QPrinterInfo::QPrinterInfo(const QString &name)
-    self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK7QString', name,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,22 +644,6 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPrinterInfoPrivate *QPrinterInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPrinterInfoPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QPrinterInfoPrivate *QPrinterInfo::d_func()
-    return self.uglySide.call('ritual_ZN12QPrinterInfo6d_funcEv')
 
 
 #  Qt's 'QList<QPrinterInfo>': the list of QPrinterInfo, which

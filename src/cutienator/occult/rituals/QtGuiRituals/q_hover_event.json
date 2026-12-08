@@ -19,11 +19,11 @@
     "ritual_ZNK11QHoverEvent13isUpdateEventEv": ["bool", "address"],
     "ritual_ZNK11QHoverEvent6oldPosEv": ["address", "address"],
     "ritual_ZNK11QHoverEvent7oldPosFEv": ["address", "address"],
-    "ritual_take_QHoverEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QHoverEvent5cloneEv": ["address", "address"],
-    "ritual_own_ZNK11QHoverEvent13isUpdateEventEv": ["bool", "address"],
     "ritual_get_11QHoverEvent8m_oldPos": ["address", "address"],
     "ritual_set_11QHoverEvent8m_oldPos": ["nothing", "address", "address"],
-    "ritual_meta_type_QHoverEvent": ["address"]
+    "ritual_take_QHoverEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QHoverEvent": ["address"],
+    "ritual_own_ZNK11QHoverEvent5cloneEv": ["address", "address"],
+    "ritual_own_ZNK11QHoverEvent13isUpdateEventEv": ["bool", "address"]
   }
 }

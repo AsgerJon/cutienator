@@ -114,9 +114,6 @@
     "ritual_ZNK22QQuickWebEngineProfile19isSpellCheckEnabledEv": [
       "bool", "address"
     ],
-    "ritual_ZNK22QQuickWebEngineProfile11userScriptsEv": [
-      "address", "address"
-    ],
     "ritual_ZNK22QQuickWebEngineProfile12downloadPathEv": [
       "text", "address"
     ],
@@ -205,12 +202,6 @@
     "ritual_ZN22QQuickWebEngineProfile19presentNotificationEP22QWebEngineNotification": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QQuickWebEngineProfile6d_funcEv": ["address", "address"],
-    "ritual_ZNK22QQuickWebEngineProfile6d_funcEv": ["address", "address"],
-    "ritual_ZN22QQuickWebEngineProfileC1EP29QQuickWebEngineProfilePrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK22QQuickWebEngineProfile8settingsEv": ["address", "address"],
     "ritual_take_QQuickWebEngineProfile": [
       "bool", "address", "chars", "address"
     ],

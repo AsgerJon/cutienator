@@ -17,9 +17,7 @@ from ..occult import Rituals
 from . import QPlaceSearchResult
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QPlace, QPlaceResultPrivate
+  from . import QPlace
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,9 +41,9 @@ class QPlaceResult(QPlaceSearchResult):
   -----------
 
   Every function of Qt's QPlaceResult that has a ritual and that Python can
-  call so far, 7 names in all: 'distance', 'setDistance', 'place',
-  'setPlace', 'isSponsored', 'setSponsored', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  call so far, 6 names in all: 'distance', 'setDistance', 'place',
+  'setPlace', 'isSponsored', 'setSponsored'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +54,7 @@ class QPlaceResult(QPlaceSearchResult):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 leans on
-  'QSharedDataPointer<QPlaceSearchResultPrivate>.
+  2 of the 12 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -135,24 +132,6 @@ class QPlaceResult(QPlaceSearchResult):
     """
     #  bool QPlaceResult::isSponsored() const
     return self.uglySide.call('ritual_ZNK12QPlaceResult11isSponsoredEv')
-
-  def d_func(self) -> Optional[QPlaceResultPrivate]:
-    """
-    Calls Qt's 'const QPlaceResultPrivate *QPlaceResult::d_func() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaceresult.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceResultPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QPlaceResultPrivate *QPlaceResult::d_func() const
-    address = self.uglySide.call('ritual_ZNK12QPlaceResult6d_funcEv')
-    from . import QPlaceResultPrivate
-    return QPlaceResultPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

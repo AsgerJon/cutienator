@@ -181,10 +181,10 @@ public:
       QPainter *a0,
       const QAbstractTextDocumentLayout::PaintContext &a1) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall0 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall0>(taken[0]);
-      call(this, a0, &a1, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall0 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall0>(taken[0]);
+      cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlainTextDocumentLayout::draw(a0, a1);
   }
@@ -195,10 +195,10 @@ public:
   //      Qt::HitTestAccuracy a1) const
   int hitTest(const QPointF &a0, Qt::HitTestAccuracy a1) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall1 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall1>(taken[1]);
-      int given = call(this, &a0, static_cast<int>(a1), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall1 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &a0, static_cast<int>(a1), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlainTextDocumentLayout::hitTest(a0, a1);
   }
@@ -208,10 +208,10 @@ public:
   //  int QPlainTextDocumentLayout::pageCount() const
   int pageCount() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall2 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall2 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlainTextDocumentLayout::pageCount();
   }
@@ -221,10 +221,10 @@ public:
   //  QSizeF QPlainTextDocumentLayout::documentSize() const
   QSizeF documentSize() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall3 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall3>(taken[3]);
-      const QSizeF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall3 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall3>(taken[3]);
+      const QSizeF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlainTextDocumentLayout::documentSize();
   }
@@ -235,10 +235,10 @@ public:
   //      const
   QRectF frameBoundingRect(QTextFrame *a0) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall4 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall4>(taken[4]);
-      const QRectF * given = call(this, a0, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall4 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall4>(taken[4]);
+      const QRectF * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlainTextDocumentLayout::frameBoundingRect(a0);
   }
@@ -249,10 +249,10 @@ public:
   //      &block) const
   QRectF blockBoundingRect(const QTextBlock &block) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall5 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall5>(taken[5]);
-      const QRectF * given = call(this, &block, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall5 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall5>(taken[5]);
+      const QRectF * cuteGiven = cuteCall(this, &block, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlainTextDocumentLayout::blockBoundingRect(block);
   }
@@ -263,10 +263,10 @@ public:
   //      charsAdded)
   void documentChanged(int from, int a1, int charsAdded) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall6 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall6>(taken[6]);
-      call(this, from, a1, charsAdded, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall6 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall6>(taken[6]);
+      cuteCall(this, from, a1, charsAdded, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlainTextDocumentLayout::documentChanged(from, a1, charsAdded);
   }
@@ -280,10 +280,10 @@ public:
       int posInDocument,
       const QTextFormat &format) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall7 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall7>(taken[7]);
-      call(this, &item, posInDocument, &format, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall7 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall7>(taken[7]);
+      cuteCall(this, &item, posInDocument, &format, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractTextDocumentLayout::resizeInlineObject(item, posInDocument, format);
   }
@@ -296,10 +296,10 @@ public:
       int posInDocument,
       const QTextFormat &format) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall8 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall8>(taken[8]);
-      call(this, &item, posInDocument, &format, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall8 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall8>(taken[8]);
+      cuteCall(this, &item, posInDocument, &format, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractTextDocumentLayout::positionInlineObject(item, posInDocument, format);
   }
@@ -314,10 +314,10 @@ public:
       int posInDocument,
       const QTextFormat &format) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall9 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall9>(taken[9]);
-      call(this, painter, &rect, &object, posInDocument, &format, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall9 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall9>(taken[9]);
+      cuteCall(this, painter, &rect, &object, posInDocument, &format, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractTextDocumentLayout::drawInlineObject(painter, rect, object, posInDocument, format);
   }
@@ -326,10 +326,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall10 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall10>(taken[10]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall10 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -339,10 +339,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall11 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall11>(taken[11]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall11 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -352,10 +352,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall12 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall12 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -365,10 +365,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall13 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall13 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -378,10 +378,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall14 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall14 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -391,10 +391,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall15 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall15 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -404,10 +404,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQPlainTextDocumentLayoutCall16 call = reinterpret_cast<CuteQPlainTextDocumentLayoutCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlainTextDocumentLayoutCall16 cuteCall = reinterpret_cast<CuteQPlainTextDocumentLayoutCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -495,21 +495,6 @@ QString *ritual_ZN24QPlainTextDocumentLayout2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QPlainTextDocumentLayout::tr(s, c, n));
-}
-
-//  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QPlainTextDocumentLayoutPrivate *ritual_ZN24QPlainTextDocumentLayout6d_funcEv(
-    QPlainTextDocumentLayout *self) {
-  return self->d_func();
-}
-
-//  const QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QPlainTextDocumentLayoutPrivate *ritual_ZNK24QPlainTextDocumentLayout6d_funcEv(
-    const QPlainTextDocumentLayout *self) {
-  return self->d_func();
 }
 
 //  QPlainTextDocumentLayout::QPlainTextDocumentLayout(QTextDocument
@@ -617,44 +602,6 @@ void ritual_ZN24QPlainTextDocumentLayout15documentChangedEiii(
     int a1,
     int charsAdded) {
   self->documentChanged(from, a1, charsAdded);
-}
-
-//  void QPlainTextDocumentLayout::setTextWidth(qreal newWidth)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QPlainTextDocumentLayout12setTextWidthEd(
-    QPlainTextDocumentLayout *self,
-    qreal newWidth) {
-  self->setTextWidth(newWidth);
-}
-
-//  qreal QPlainTextDocumentLayout::textWidth() const
-extern "C" Q_DECL_EXPORT
-qreal ritual_ZNK24QPlainTextDocumentLayout9textWidthEv(
-    const QPlainTextDocumentLayout *self) {
-  return self->textWidth();
-}
-
-//  void QPlainTextDocumentLayout::layoutBlock(const QTextBlock &block)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QPlainTextDocumentLayout11layoutBlockERK10QTextBlock(
-    QPlainTextDocumentLayout *self,
-    const QTextBlock *block) {
-  self->layoutBlock(*block);
-}
-
-//  qreal QPlainTextDocumentLayout::blockWidth(const QTextBlock &block)
-extern "C" Q_DECL_EXPORT
-qreal ritual_ZN24QPlainTextDocumentLayout10blockWidthERK10QTextBlock(
-    QPlainTextDocumentLayout *self,
-    const QTextBlock *block) {
-  return self->blockWidth(*block);
-}
-
-//  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv() const
-extern "C" Q_DECL_EXPORT
-QPlainTextDocumentLayoutPrivate *ritual_ZNK24QPlainTextDocumentLayout4privEv(
-    const QPlainTextDocumentLayout *self) {
-  return self->priv();
 }
 
 //  a Python function taken by a CuteQPlainTextDocumentLayout, for the

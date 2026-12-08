@@ -5,6 +5,7 @@
 #include <QtNetwork/qsslcipher.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslCipher::QSslCipher()
 extern "C" Q_DECL_EXPORT
@@ -132,6 +133,12 @@ QSsl::SslProtocol ritual_ZNK10QSslCipher8protocolEv(const QSslCipher *self) {
   return self->protocol();
 }
 
+//  the QMetaType of QSslCipher, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslCipher() {
+  return new QMetaType(QMetaType::fromType<QSslCipher>());
+}
+
 //  QList<QSslCipher>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QSslCipher> *ritual_list_make_QSslCipher() {
@@ -164,22 +171,6 @@ QSslCipher *ritual_list_at_QSslCipher(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSslCipher(QList<QSslCipher> *self) {
   delete self;
-}
-
-#endif  // !defined(QT_NO_SSL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_SSL)
-
-//  the QMetaType of QSslCipher, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSslCipher() {
-  return new QMetaType(QMetaType::fromType<QSslCipher>());
 }
 
 //  the QMetaType of QList<QSslCipher>, as QMetaType::fromType gives it

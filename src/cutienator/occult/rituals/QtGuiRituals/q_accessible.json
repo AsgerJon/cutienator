@@ -49,7 +49,6 @@
     "ritual_ZN11QAccessible29qAccessibleTextBoundaryHelperERK11QTextCursorNS_16TextBoundaryTypeE": [
       "address", "address", "int"
     ],
-    "ritual_ZN11QAccessibleC1Ev": ["address"],
     "ritual_ZN11QAccessibleD1Ev": ["nothing", "address"],
     "ritual_drop_QAccessible__std_pair_int_int": ["nothing", "address"],
     "ritual_ZN11QAccessibleC1ERKS_": ["address", "address"],

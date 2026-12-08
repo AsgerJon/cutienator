@@ -17,12 +17,6 @@
     "ritual_ZN31QBluetoothServiceDiscoveryAgent2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN31QBluetoothServiceDiscoveryAgent6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK31QBluetoothServiceDiscoveryAgent6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN31QBluetoothServiceDiscoveryAgentC1EP7QObject": [
       "address", "address"
     ],
@@ -81,12 +75,6 @@
     "ritual_take_QBluetoothServiceDiscoveryAgent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QBluetoothServiceDiscoveryAgent": ["address"],
-    "ritual_get_31QBluetoothServiceDiscoveryAgent5d_ptr": [
-      "address", "address"
-    ],
-    "ritual_set_31QBluetoothServiceDiscoveryAgent5d_ptr": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QBluetoothServiceDiscoveryAgent": ["address"]
   }
 }

@@ -321,7 +321,7 @@ class QPdfPageRenderer(QObject):
     #  QPdfPageRenderer::QPdfPageRenderer(QObject *parent)
     self._noteCreation(QPdfPageRenderer, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN16QPdfPageRendererC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

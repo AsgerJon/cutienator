@@ -3,14 +3,7 @@
 #include <QtGui/qtextlayout.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qtextformat.h>
-
-//  QTextInlineObject::QTextInlineObject(int i, QTextEngine *e)
-extern "C" Q_DECL_EXPORT
-QTextInlineObject *ritual_ZN17QTextInlineObjectC1EiP11QTextEngine(
-    int i,
-    QTextEngine *e) {
-  return new QTextInlineObject(i, e);
-}
+#include <QtCore/qmetatype.h>
 
 //  QTextInlineObject::QTextInlineObject()
 extern "C" Q_DECL_EXPORT
@@ -107,16 +100,6 @@ QTextFormat *ritual_ZNK17QTextInlineObject6formatEv(
   return new QTextFormat(self->format());
 }
 
-//  QTextInlineObject::~QTextInlineObject()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QTextInlineObjectD1Ev(QTextInlineObject *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)
 extern "C" Q_DECL_EXPORT
 QTextInlineObject *ritual_ZN17QTextInlineObjectC1ERKS_(
@@ -124,37 +107,11 @@ QTextInlineObject *ritual_ZN17QTextInlineObjectC1ERKS_(
   return new QTextInlineObject(*other);
 }
 
-//  reads the data member int QTextInlineObject::itm
+//  QTextInlineObject::~QTextInlineObject()
 extern "C" Q_DECL_EXPORT
-int ritual_get_17QTextInlineObject3itm(QTextInlineObject *self) {
-  return self->itm;
+void ritual_ZN17QTextInlineObjectD1Ev(QTextInlineObject *self) {
+  delete self;
 }
-
-//  writes the data member int QTextInlineObject::itm
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QTextInlineObject3itm(QTextInlineObject *self, int value) {
-  self->itm = value;
-}
-
-//  reads the data member QTextEngine * QTextInlineObject::eng
-extern "C" Q_DECL_EXPORT
-QTextEngine *ritual_get_17QTextInlineObject3eng(QTextInlineObject *self) {
-  return self->eng;
-}
-
-//  writes the data member QTextEngine * QTextInlineObject::eng
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QTextInlineObject3eng(
-    QTextInlineObject *self,
-    QTextEngine *value) {
-  self->eng = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QTextInlineObject, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -245,19 +245,7 @@ QString *ritual_ZN10Qt3DRender15QRenderStateSet2trEPKcS2_i(
   return new QString(Qt3DRender::QRenderStateSet::tr(s, c, n));
 }
 
-//  QRenderStateSetPrivate *Qt3DRender::QRenderStateSet::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderStateSetPrivate *ritual_ZN10Qt3DRender15QRenderStateSet6d_funcEv(
-    Qt3DRender::QRenderStateSet *self) {
-  return self->d_func();
-}
 
-//  const QRenderStateSetPrivate *Qt3DRender::QRenderStateSet::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderStateSetPrivate *ritual_ZNK10Qt3DRender15QRenderStateSet6d_funcEv(
-    const Qt3DRender::QRenderStateSet *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QRenderStateSet, for the
 //      function named by the key

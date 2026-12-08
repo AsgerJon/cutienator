@@ -7,6 +7,7 @@
 #include <QtWidgets/qprogressdialog.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1129,20 +1130,6 @@ QString *ritual_ZN15QProgressDialog2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QProgressDialog::tr(s, c, n));
-}
-
-//  QProgressDialogPrivate *QProgressDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QProgressDialogPrivate *ritual_ZN15QProgressDialog6d_funcEv(
-    QProgressDialog *self) {
-  return self->d_func();
-}
-
-//  const QProgressDialogPrivate *QProgressDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProgressDialogPrivate *ritual_ZNK15QProgressDialog6d_funcEv(
-    const QProgressDialog *self) {
-  return self->d_func();
 }
 
 //  QProgressDialog::QProgressDialog(QWidget *parent, Qt::WindowFlags flags)

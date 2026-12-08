@@ -63,20 +63,7 @@ QSocketDescriptor *ritual_ZN17QSocketDescriptorC1ERKS_(
   return new QSocketDescriptor(*other);
 }
 
-//  reads the data member DescriptorType QSocketDescriptor::sockfd
-extern "C" Q_DECL_EXPORT
-QSocketDescriptor::DescriptorType ritual_get_17QSocketDescriptor6sockfd(
-    QSocketDescriptor *self) {
-  return self->sockfd;
-}
 
-//  writes the data member DescriptorType QSocketDescriptor::sockfd
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QSocketDescriptor6sockfd(
-    QSocketDescriptor *self,
-    QSocketDescriptor::DescriptorType value) {
-  self->sockfd = value;
-}
 
 //  Written by hand on 2026-12-07, for QSocketDescriptor.__int__: Qt's
 //  'operator DescriptorType()', the descriptor as a whole number of 64

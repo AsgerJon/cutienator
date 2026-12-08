@@ -19,12 +19,10 @@ from . import QCanvasGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
-  from . import QCanvasBrush
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasBrush = WAIT['QCanvasBrush']
   QPointF = WAIT['QPointF']
 
 
@@ -46,7 +44,7 @@ class QCanvasLinearGradient(QCanvasGradient):
   Every function of Qt's QCanvasLinearGradient that has a ritual and that
   Python can call so far, 5 names in all: 'swap', 'startPosition',
   'setStartPosition', 'endPosition', 'setEndPosition'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +60,11 @@ class QCanvasLinearGradient(QCanvasGradient):
   - Qt's 'QCanvasLinearGradient::~QCanvasLinearGradient()': the destructor:
     Python removes its C++ QCanvasLinearGradient by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 16 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -191,7 +194,7 @@ class QCanvasLinearGradient(QCanvasGradient):
     #  void QCanvasLinearGradient::setStartPosition(QPointF start)
     self.uglySide.call(
         'ritual_ZN21QCanvasLinearGradient16setStartPositionE7QPointF',
-        self._valueOf(start, 'QPointF'),
+        self._valueOf(start),
     )
 
   @overload(float, float)
@@ -235,7 +238,7 @@ class QCanvasLinearGradient(QCanvasGradient):
     #  void QCanvasLinearGradient::setEndPosition(QPointF end)
     self.uglySide.call(
         'ritual_ZN21QCanvasLinearGradient14setEndPositionE7QPointF',
-        self._valueOf(end, 'QPointF'),
+        self._valueOf(end),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,7 +343,7 @@ class QCanvasLinearGradient(QCanvasGradient):
     #      end)
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1E7QPointFS0_',
-        self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF'),
+        self._valueOf(start), self._valueOf(end),
     ))
 
   @overload(THIS)
@@ -365,31 +368,6 @@ class QCanvasLinearGradient(QCanvasGradient):
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1ERKS_',
         self._valueOf(a0),
-    ))
-
-  @overload(QCanvasBrush)
-  def __init__(self, brush: QCanvasBrush) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasLinearGradient::QCanvasLinearGradient(const QCanvasBrush
-    &brush)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaslineargradient.html#QCanvasLinearGradient
-
-    Parameters
-    ----------
-
-    brush : QCanvasBrush
-      Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
-      Python's own.
-    """
-    #  QCanvasLinearGradient::QCanvasLinearGradient(const QCanvasBrush
-    #      &brush)
-    self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN21QCanvasLinearGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

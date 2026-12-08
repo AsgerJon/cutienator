@@ -16,7 +16,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtGui import QWindow
-from . import QWebViewFactory
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Callable, Never, Optional
@@ -412,26 +411,6 @@ class QWebView(QWindow):
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EP7QWindow',
         self._addressOf(parent),
-    ))
-
-  @overload(QWebViewFactory.Hint)
-  def __init__(self, a0: QWebViewFactory.Hint) -> None:
-    """
-    Notes what was given, for Qt's 'QWebView::QWebView(QWebViewFactory::Hint
-    a0)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebview.html#QWebView
-
-    Parameters
-    ----------
-
-    a0 : QWebViewFactory.Hint
-      Passed on as its number.
-    """
-    #  QWebView::QWebView(QWebViewFactory::Hint a0)
-    self._noteCreation(QWebView, lambda: Rituals.callFrom(
-        'QtWebView', 'ritual_ZN8QWebViewC1EN15QWebViewFactory4HintE',
-        a0.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

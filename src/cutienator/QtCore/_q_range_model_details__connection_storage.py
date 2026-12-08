@@ -202,7 +202,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_18QRangeModelDetails17ConnectionStorage10Connection6s'
           'ender',
-          self._addressOf(value, 'QObject'),
+          self._addressOf(value),
       )
 
     @role.SET

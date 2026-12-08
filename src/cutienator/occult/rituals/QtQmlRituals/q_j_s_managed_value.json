@@ -110,12 +110,7 @@
     "ritual_ZNK15QJSManagedValue17jsMetaInstantiateERK5QListI8QJSValueE": [
       "address", "address", "address"
     ],
-    "ritual_ZN15QJSManagedValueC1EPN3QV415ExecutionEngineE": [
-      "address", "address"
-    ],
     "ritual_drop_QJSManagedValue__QJSManagedValue": ["nothing", "address"],
-    "ritual_get_15QJSManagedValue1d": ["address", "address"],
-    "ritual_set_15QJSManagedValue1d": ["nothing", "address", "address"],
     "ritual_meta_type_QJSManagedValue": ["address"]
   }
 }

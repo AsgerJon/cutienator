@@ -17,8 +17,6 @@
     "ritual_ZN15QBarModelMapper2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QBarModelMapper6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QBarModelMapper6d_funcEv": ["address", "address"],
     "ritual_ZN15QBarModelMapperC1EP7QObject": ["address", "address"],
     "ritual_ZN15QBarModelMapperD1Ev": ["nothing", "address"],
     "ritual_ZNK15QBarModelMapper5modelEv": ["address", "address"],
@@ -65,18 +63,6 @@
     "ritual_ZN15QBarModelMapper12countChangedEv": ["nothing", "address"],
     "ritual_ZN15QBarModelMapper18orientationChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN15QBarModelMapperC1ER22QBarModelMapperPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN15QBarModelMapper13onValuesAddedExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN15QBarModelMapper17onBarLabelChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN15QBarModelMapper17onBarValueChangedEx": [
-      "nothing", "address", "long long"
     ],
     "ritual_take_QBarModelMapper": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBarModelMapper": ["address"]

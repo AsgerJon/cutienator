@@ -127,12 +127,6 @@ qreal ritual_ZNK15QSGGeometryNode16inheritedOpacityEv(
   return self->inheritedOpacity();
 }
 
-//  QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSGGeometryNode *ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate(
-    QSGGeometryNodePrivate *dd) {
-  return new CuteQSGGeometryNode(*dd);
-}
 
 //  a Python function taken by a CuteQSGGeometryNode, for the function named
 //      by the key
@@ -148,63 +142,13 @@ bool ritual_take_QSGGeometryNode(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member int QSGGeometryNode::m_render_order
-extern "C" Q_DECL_EXPORT
-int ritual_get_15QSGGeometryNode14m_render_order(QSGGeometryNode *self) {
-  return self->m_render_order;
-}
 
-//  writes the data member int QSGGeometryNode::m_render_order
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QSGGeometryNode14m_render_order(
-    QSGGeometryNode *self,
-    int value) {
-  self->m_render_order = value;
-}
 
-//  reads the data member QSGMaterial * QSGGeometryNode::m_material
-extern "C" Q_DECL_EXPORT
-QSGMaterial *ritual_get_15QSGGeometryNode10m_material(
-    QSGGeometryNode *self) {
-  return self->m_material;
-}
 
-//  writes the data member QSGMaterial * QSGGeometryNode::m_material
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QSGGeometryNode10m_material(
-    QSGGeometryNode *self,
-    QSGMaterial *value) {
-  self->m_material = value;
-}
 
-//  reads the data member QSGMaterial * QSGGeometryNode::m_opaque_material
-extern "C" Q_DECL_EXPORT
-QSGMaterial *ritual_get_15QSGGeometryNode17m_opaque_material(
-    QSGGeometryNode *self) {
-  return self->m_opaque_material;
-}
 
-//  writes the data member QSGMaterial * QSGGeometryNode::m_opaque_material
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QSGGeometryNode17m_opaque_material(
-    QSGGeometryNode *self,
-    QSGMaterial *value) {
-  self->m_opaque_material = value;
-}
 
-//  reads the data member qreal QSGGeometryNode::m_opacity
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_15QSGGeometryNode9m_opacity(QSGGeometryNode *self) {
-  return self->m_opacity;
-}
 
-//  writes the data member qreal QSGGeometryNode::m_opacity
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QSGGeometryNode9m_opacity(
-    QSGGeometryNode *self,
-    qreal value) {
-  self->m_opacity = value;
-}
 
 //  Added by hand on 2026-11-30: the rituals of QHash<int, QSGGeometryNode
 //  *>, which the cute class calls; written as the generator writes those of

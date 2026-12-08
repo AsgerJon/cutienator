@@ -257,20 +257,7 @@ QString *ritual_ZN10QtTaskTree20QNetworkReplyWrapper2trEPKcS2_i(
   return new QString(QtTaskTree::QNetworkReplyWrapper::tr(s, c, n));
 }
 
-//  QNetworkReplyWrapperPrivate *QtTaskTree::QNetworkReplyWrapper::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QNetworkReplyWrapperPrivate *ritual_ZN10QtTaskTree20QNetworkReplyWrapper6d_funcEv(
-    QtTaskTree::QNetworkReplyWrapper *self) {
-  return self->d_func();
-}
 
-//  const QNetworkReplyWrapperPrivate
-//      *QtTaskTree::QNetworkReplyWrapper::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QNetworkReplyWrapperPrivate *ritual_ZNK10QtTaskTree20QNetworkReplyWrapper6d_funcEv(
-    const QtTaskTree::QNetworkReplyWrapper *self) {
-  return self->d_func();
-}
 
 //  QtTaskTree::QNetworkReplyWrapper::QNetworkReplyWrapper()
 extern "C" Q_DECL_EXPORT

@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -22,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QColor, QFont, QPen
-  from . import QPieSeries, QPieSlicePrivate
+  from . import QPieSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,7 +48,7 @@ class QPieSlice(QObject):
   -----------
 
   Every function of Qt's QPieSlice that has a ritual and that Python can call
-  so far, 56 names in all: 'metaObject', 'tr', 'setLabel', 'label',
+  so far, 55 names in all: 'metaObject', 'tr', 'setLabel', 'label',
   'setValue', 'value', 'setLabelVisible', 'isLabelVisible', 'labelPosition',
   'setLabelPosition', 'setExploded', 'isExploded', 'setPen', 'pen',
   'borderColor', 'setBorderColor', 'borderWidth', 'setBorderWidth',
@@ -62,10 +61,8 @@ class QPieSlice(QObject):
   'labelVisibleChanged', 'penChanged', 'brushChanged', 'labelBrushChanged',
   'labelFontChanged', 'percentageChanged', 'startAngleChanged',
   'angleSpanChanged', 'colorChanged', 'borderColorChanged',
-  'borderWidthChanged', 'labelColorChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QPieSlice that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'borderWidthChanged', 'labelColorChanged'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,13 +73,11 @@ class QPieSlice(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSlice::~QPieSlice()': the destructor: Python never removes a
     C++ QPieSlice.
-  - Qt's 'const QPieSlicePrivate *QPieSlice::d_func() const': takes in Python
-    what 'QPieSlicePrivate *QPieSlice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 66 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 66 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -189,28 +184,12 @@ class QPieSlice(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPieSlice, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QPieSlicePrivate]:
-    """
-    Reads Qt's data member 'QPieSlicePrivate * QPieSlice::d_ptr'.
-    """
-    #  reads the data member QPieSlicePrivate *const QPieSlice::d_ptr
-    address = self.uglySide.call('ritual_get_9QPieSlice5d_ptr')
-    from . import QPieSlicePrivate
-    return QPieSlicePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -713,7 +692,7 @@ class QPieSlice(QObject):
     #  QPieSlice::QPieSlice(QObject *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN9QPieSliceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, float)
@@ -747,7 +726,7 @@ class QPieSlice(QObject):
     #  QPieSlice::QPieSlice(QString label, qreal value, QObject *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN9QPieSliceC1E7QStringdP7QObject',
-        label, value, self._addressOf(parent, 'QObject'),
+        label, value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1026,24 +1005,6 @@ class QPieSlice(QObject):
     """
     #  void QPieSlice::labelColorChanged()
     self.uglySide.call('ritual_ZN9QPieSlice17labelColorChangedEv')
-
-  def d_func(self) -> Optional[QPieSlicePrivate]:
-    """
-    Calls Qt's 'QPieSlicePrivate *QPieSlice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpieslice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPieSlicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPieSlicePrivate *QPieSlice::d_func()
-    address = self.uglySide.call('ritual_ZN9QPieSlice6d_funcEv')
-    from . import QPieSlicePrivate
-    return QPieSlicePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QPieSlice *>': the list of QPieSlice, which 'QList[QPieSlice]'

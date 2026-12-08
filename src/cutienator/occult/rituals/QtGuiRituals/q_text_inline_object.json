@@ -4,9 +4,6 @@
     "QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QTextInlineObjectC1EiP11QTextEngine": [
-      "address", "int", "address"
-    ],
     "ritual_ZN17QTextInlineObjectC1Ev": ["address"],
     "ritual_ZNK17QTextInlineObject7isValidEv": ["bool", "address"],
     "ritual_ZNK17QTextInlineObject4rectEv": ["address", "address"],
@@ -27,12 +24,8 @@
     "ritual_ZNK17QTextInlineObject12textPositionEv": ["int", "address"],
     "ritual_ZNK17QTextInlineObject11formatIndexEv": ["int", "address"],
     "ritual_ZNK17QTextInlineObject6formatEv": ["address", "address"],
-    "ritual_ZN17QTextInlineObjectD1Ev": ["nothing", "address"],
     "ritual_ZN17QTextInlineObjectC1ERKS_": ["address", "address"],
-    "ritual_get_17QTextInlineObject3itm": ["int", "address"],
-    "ritual_set_17QTextInlineObject3itm": ["nothing", "address", "int"],
-    "ritual_get_17QTextInlineObject3eng": ["address", "address"],
-    "ritual_set_17QTextInlineObject3eng": ["nothing", "address", "address"],
+    "ritual_ZN17QTextInlineObjectD1Ev": ["nothing", "address"],
     "ritual_meta_type_QTextInlineObject": ["address"]
   }
 }

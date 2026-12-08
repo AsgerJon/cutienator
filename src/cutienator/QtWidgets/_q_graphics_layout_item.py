@@ -15,20 +15,19 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QRectF, QSizeF
-  from . import QGraphicsItem, QGraphicsLayoutItemPrivate
+  from . import QGraphicsItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGraphicsItem = WAIT['QGraphicsItem']
-  QGraphicsLayoutItemPrivate = WAIT['QGraphicsLayoutItemPrivate']
   QRectF = WAIT['QRectF']
   QSizeF = WAIT['QSizeF']
 
@@ -46,7 +45,7 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsLayoutItem that has a ritual and that
-  Python can call so far, 36 names in all: 'setSizePolicy', 'sizePolicy',
+  Python can call so far, 35 names in all: 'setSizePolicy', 'sizePolicy',
   'setMinimumSize', 'minimumSize', 'setMinimumWidth', 'minimumWidth',
   'setMinimumHeight', 'minimumHeight', 'setPreferredSize', 'preferredSize',
   'setPreferredWidth', 'preferredWidth', 'setPreferredHeight',
@@ -55,22 +54,19 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   'geometry', 'getContentsMargins', 'contentsRect', 'effectiveSizeHint',
   'updateGeometry', 'isEmpty', 'parentLayoutItem', 'setParentLayoutItem',
   'isLayout', 'graphicsItem', 'ownedByLayout', 'setGraphicsItem',
-  'setOwnedByLayout', 'sizeHint', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setOwnedByLayout', 'sizeHint'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLayoutItem::~QGraphicsLayoutItem()': the destructor:
     Python never removes a C++ QGraphicsLayoutItem.
-  - Qt's 'const QGraphicsLayoutItemPrivate *QGraphicsLayoutItem::d_func()
-    const': takes in Python what 'QGraphicsLayoutItemPrivate
-    *QGraphicsLayoutItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  1 of the 45 functions Qt declares: 1 not a gap.
+  4 of the 45 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -102,12 +98,6 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsLayoutItem'
-
-  #  What C++ makes a QGraphicsLayoutItem of, unasked, where a
-  #  QGraphicsLayoutItem is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QGraphicsLayoutItem is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QGraphicsLayoutItemPrivate',)
 
   #  A C++ QGraphicsLayoutItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -997,31 +987,6 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
     ))
 
-  @overload(QGraphicsLayoutItemPrivate)
-  def __init__(self, dd: QGraphicsLayoutItemPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicslayoutitem.html#QGraphicsLayoutItem
-
-    Parameters
-    ----------
-
-    dd : QGraphicsLayoutItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
-    #      &dd)
-    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN19QGraphicsLayoutItemC1ER26QGraphicsLayoutItemPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1087,36 +1052,3 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QGraphicsLayoutItem14updateGeometryEv'
     self._callAs('QGraphicsLayoutItem', ritual)
-
-  def d_func(self) -> Optional[QGraphicsLayoutItemPrivate]:
-    """
-    Calls Qt's 'QGraphicsLayoutItemPrivate *QGraphicsLayoutItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicslayoutitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsLayoutItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsLayoutItemPrivate *QGraphicsLayoutItem::d_func()
-    address = self._callAs(
-        'QGraphicsLayoutItem', 'ritual_ZN19QGraphicsLayoutItem6d_funcEv',
-    )
-    from . import QGraphicsLayoutItemPrivate
-    return QGraphicsLayoutItemPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QGraphicsLayoutItem *>': the list of QGraphicsLayoutItem,
-#  which 'QList[QGraphicsLayoutItem]' gives. It is made here, so that there
-#  is one as soon as there can be a QGraphicsLayoutItem.
-QList.createSpecialization(
-    QGraphicsLayoutItem, 'address',
-    make='ritual_list_make_QGraphicsLayoutItem_ptr',
-    add='ritual_list_add_QGraphicsLayoutItem_ptr',
-    size='ritual_list_size_QGraphicsLayoutItem_ptr',
-    at='ritual_list_at_QGraphicsLayoutItem_ptr',
-    drop='ritual_list_drop_QGraphicsLayoutItem_ptr',
-)

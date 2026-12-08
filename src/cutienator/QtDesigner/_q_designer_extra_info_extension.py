@@ -10,27 +10,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtWidgets import QWidget
-  from . import DomUI, DomWidget, QDesignerFormEditorInterface
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  DomUI = WAIT['DomUI']
-  DomWidget = WAIT['DomWidget']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from . import QDesignerFormEditorInterface
 
 
 class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
@@ -42,12 +30,9 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerExtraInfoExtension that has a ritual and
-  that Python can call so far, 8 names in all: 'core', 'widget',
-  'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo',
-  'loadWidgetExtraInfo', 'workingDirectory', 'setWorkingDirectory'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDesignerExtraInfoExtension that Python can read are attributes, 1 in all:
-  'm_workingDirectory'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'core', 'widget',
+  'workingDirectory', 'setWorkingDirectory'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +43,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 4 forbidden.
+  8 of the 14 functions Qt declares: 4 forbidden; 4 not a gap.
 
   What to expect
   --------------
@@ -91,6 +76,28 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDesignerExtraInfoExtension'
 
   #  The functions Qt calls itself that QDesignerExtraInfoExtension is the
+  #  first to declare and that cannot be handed to Python yet, each as Qt
+  #  declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'saveUiExtraInfo': (
+          'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *)',
+      ),
+      'loadUiExtraInfo': (
+          'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *)',
+      ),
+      'saveWidgetExtraInfo': (
+          'bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget '
+          '*)',
+      ),
+      'loadWidgetExtraInfo': (
+          'bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget '
+          '*)',
+      ),
+  }
+
+  #  The functions Qt calls itself that QDesignerExtraInfoExtension is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -105,36 +112,6 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtWidgets:QWidget'),
            ()),
       ),
-      'saveUiExtraInfo': (
-          ('_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI',
-           ('bool', 'number', ''),
-           (
-               ('address', 'address', 'QtDesigner:DomUI'),
-           )),
-      ),
-      'loadUiExtraInfo': (
-          ('_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI',
-           ('bool', 'number', ''),
-           (
-               ('address', 'address', 'QtDesigner:DomUI'),
-           )),
-      ),
-      'saveWidgetExtraInfo': (
-          ('_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9DomWidg'
-           'et',
-           ('bool', 'number', ''),
-           (
-               ('address', 'address', 'QtDesigner:DomWidget'),
-           )),
-      ),
-      'loadWidgetExtraInfo': (
-          ('_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9DomWidg'
-           'et',
-           ('bool', 'number', ''),
-           (
-               ('address', 'address', 'QtDesigner:DomWidget'),
-           )),
-      ),
   }
 
   #  Fallback Variables
@@ -142,30 +119,12 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDesignerExtraInfoExtension, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_workingDirectory = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_workingDirectory.GET
-  def _getM_workingDirectory(self) -> str:
-    """
-    Reads Qt's data member 'QString
-    QDesignerExtraInfoExtension::m_workingDirectory'.
-    """
-    #  reads the data member QString
-    #      QDesignerExtraInfoExtension::m_workingDirectory
-    return self.uglySide.call(
-        'ritual_get_27QDesignerExtraInfoExtension18m_workingDirectory',
-    )
 
   @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
@@ -227,22 +186,6 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_workingDirectory.SET
-  def _setM_workingDirectory(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString
-    QDesignerExtraInfoExtension::m_workingDirectory'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_workingDirectory', value, str)
-    #  writes the data member QString
-    #      QDesignerExtraInfoExtension::m_workingDirectory
-    self.uglySide.call(
-        'ritual_set_27QDesignerExtraInfoExtension18m_workingDirectory',
-        value,
-    )
 
   @overload(str)
   def setWorkingDirectory(self, workingDirectory: str) -> None:
@@ -313,89 +256,3 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(DomUI)
-  @overload(NoneType)
-  @abstract
-  def saveUiExtraInfo(self, ui: Optional[DomUI]) -> bool:
-    """
-    Qt's 'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)', an
-    abstract method: a class built on QDesignerExtraInfoExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#saveUiExtraInfo
-
-    Parameters
-    ----------
-
-    ui : Optional[DomUI]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-
-  @overload(DomUI)
-  @overload(NoneType)
-  @abstract
-  def loadUiExtraInfo(self, ui: Optional[DomUI]) -> bool:
-    """
-    Qt's 'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)', an
-    abstract method: a class built on QDesignerExtraInfoExtension writes it,
-    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
-    class that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerextrainfoextension.html#loadUiExtraInfo
-
-    Parameters
-    ----------
-
-    ui : Optional[DomUI]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-
-  @overload(DomWidget)
-  @overload(NoneType)
-  @abstract
-  def saveWidgetExtraInfo(self, ui_widget: Optional[DomWidget]) -> bool:
-    """
-    Qt's 'bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
-    *ui_widget)', an abstract method: a class built on
-    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerextrainfoextension.html
-
-    Parameters
-    ----------
-
-    ui_widget : Optional[DomWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-
-  @overload(DomWidget)
-  @overload(NoneType)
-  @abstract
-  def loadWidgetExtraInfo(self, ui_widget: Optional[DomWidget]) -> bool:
-    """
-    Qt's 'bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
-    *ui_widget)', an abstract method: a class built on
-    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerextrainfoextension.html
-
-    Parameters
-    ----------
-
-    ui_widget : Optional[DomWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """

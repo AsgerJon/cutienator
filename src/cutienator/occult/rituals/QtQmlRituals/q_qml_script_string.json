@@ -22,9 +22,6 @@
     "ritual_ZNK16QQmlScriptString14booleanLiteralEPb": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QQmlScriptStringC1ERK7QStringP11QQmlContextP7QObject": [
-      "address", "text", "address", "address"
-    ],
     "ritual_meta_type_QQmlScriptString": ["address"],
     "ritual_method_list_QQmlScriptString": ["address"]
   }

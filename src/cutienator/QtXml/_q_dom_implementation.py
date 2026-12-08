@@ -11,27 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomDocument, QDomDocumentType, QDomImplementationPrivate
+  from . import QDomDocument, QDomDocumentType
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDomDocumentType = WAIT['QDomDocumentType']
-  QDomImplementationPrivate = WAIT['QDomImplementationPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomImplementation(CuteMixin, metaclass=MetaCute):
@@ -49,9 +40,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDomImplementation that has a ritual and that Python
   can call so far, 8 names in all: '__eq__', '__ne__', 'hasFeature',
   'createDocumentType', 'createDocument', 'invalidDataPolicy',
-  'setInvalidDataPolicy', 'isNull'. It can be made from Python, in 3 ways;
-  see '__init__'. The data members of Qt's QDomImplementation that Python can
-  read are attributes, 1 in all: 'impl'; see the section 'NAMESPACE'.
+  'setInvalidDataPolicy', 'isNull'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +51,11 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDomImplementation &QDomImplementation::operator=(const
     QDomImplementation &other)': assignment: Python binds a name and has no
     operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 13 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -147,12 +142,6 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomImplementation'
 
-  #  What C++ makes a QDomImplementation of, unasked, where a
-  #  QDomImplementation is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QDomImplementation is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomImplementationPrivate',)
-
   #  Qt's '~QDomImplementation()'. Naming it makes this a value class: Python
   #  owns every C++ QDomImplementation behind a cute one, and removes it by
   #  this ritual.
@@ -163,30 +152,12 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDomImplementation, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @impl.GET
-  def _getImpl(self) -> Optional[QDomImplementationPrivate]:
-    """
-    Reads Qt's data member 'QDomImplementationPrivate *
-    QDomImplementation::impl'.
-    """
-    #  reads the data member QDomImplementationPrivate *
-    #      QDomImplementation::impl
-    address = self.uglySide.call('ritual_get_18QDomImplementation4impl')
-    from . import QDomImplementationPrivate
-    return QDomImplementationPrivate._cuteAt(address)
 
   @overload(str, str)
   def hasFeature(self, feature: str, version: str) -> bool:
@@ -215,22 +186,6 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @impl.SET
-  def _setImpl(self, value: QDomImplementationPrivate) -> None:
-    """
-    Writes Qt's data member 'QDomImplementationPrivate *
-    QDomImplementation::impl'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QDomImplementationPrivate
-    if not isinstance(value, (QDomImplementationPrivate, NoneType)):
-      raise TypeException('impl', value, QDomImplementationPrivate, NoneType)
-    #  writes the data member QDomImplementationPrivate *
-    #      QDomImplementation::impl
-    self.uglySide.call(
-        'ritual_set_18QDomImplementation4impl', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,31 +308,6 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN18QDomImplementationC1ERKS_',
         self._valueOf(implementation),
-    ))
-
-  @overload(QDomImplementationPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomImplementationPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomImplementation::QDomImplementation(QDomImplementationPrivate *a0)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomimplementation.html#QDomImplementation
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomImplementationPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomImplementation::QDomImplementation(QDomImplementationPrivate *a0)
-    self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
-        'QtXml',
-        'ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

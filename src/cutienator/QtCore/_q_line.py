@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,8 +41,7 @@ class QLine(CuteMixin, metaclass=MetaCute):
   far, 19 names in all: 'isNull', 'p1', 'p2', 'x1', 'y1', 'x2', 'y2', 'dx',
   'dy', 'translate', 'translated', 'center', 'setP1', 'setP2', 'setPoints',
   'setLine', 'toLineF', '__eq__', '__ne__'. It can be made from Python, in 4
-  ways; see '__init__'. The data members of Qt's QLine that Python can read
-  are attributes, 2 in all: 'pt1', 'pt2'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,43 +83,12 @@ class QLine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLine, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  pt1 = Field()
-  pt2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @pt1.GET
-  def _getPt1(self) -> QPoint:
-    """
-    Reads Qt's data member 'QPoint QLine::pt1' in place: what it gives stands
-    for the member itself, and a change made through it changes this QLine.
-    It keeps this object alive while it is held.
-    """
-    #  reads the data member QPoint QLine::pt1
-    address = self.uglySide.call('ritual_get_5QLine3pt1')
-    from . import QPoint
-    return QPoint._cuteInside(address, self)
-
-  @pt2.GET
-  def _getPt2(self) -> QPoint:
-    """
-    Reads Qt's data member 'QPoint QLine::pt2' in place: what it gives stands
-    for the member itself, and a change made through it changes this QLine.
-    It keeps this object alive while it is held.
-    """
-    #  reads the data member QPoint QLine::pt2
-    address = self.uglySide.call('ritual_get_5QLine3pt2')
-    from . import QPoint
-    return QPoint._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -310,30 +276,6 @@ class QLine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @pt1.SET
-  def _setPt1(self, value: QPoint) -> None:
-    """
-    Writes Qt's data member 'QPoint QLine::pt1'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QPoint
-    if not isinstance(value, QPoint):
-      raise TypeException('pt1', value, QPoint)
-    #  writes the data member QPoint QLine::pt1
-    self.uglySide.call('ritual_set_5QLine3pt1', self._valueOf(value))
-
-  @pt2.SET
-  def _setPt2(self, value: QPoint) -> None:
-    """
-    Writes Qt's data member 'QPoint QLine::pt2'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QPoint
-    if not isinstance(value, QPoint):
-      raise TypeException('pt2', value, QPoint)
-    #  writes the data member QPoint QLine::pt2
-    self.uglySide.call('ritual_set_5QLine3pt2', self._valueOf(value))
 
   @overload(QPoint)
   def setP1(self, p1: QPoint) -> None:

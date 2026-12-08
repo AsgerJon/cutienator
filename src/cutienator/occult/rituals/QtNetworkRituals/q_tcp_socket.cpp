@@ -749,36 +749,9 @@ bool ritual_ZN10QTcpSocket4bindEN12QHostAddress14SpecialAddressEt6QFlagsIN15QAbs
 }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0) && !defined(Q_QDOC)
 
-//  QTcpSocket::QTcpSocket(QTcpSocketPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QTcpSocket *ritual_ZN10QTcpSocketC1ER17QTcpSocketPrivateP7QObject(
-    QTcpSocketPrivate *dd,
-    QObject *parent) {
-  return new CuteQTcpSocket(*dd, parent);
-}
 
-//  QTcpSocket::QTcpSocket(QAbstractSocket::SocketType socketType,
-//      QTcpSocketPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QTcpSocket *ritual_ZN10QTcpSocketC1EN15QAbstractSocket10SocketTypeER17QTcpSocketPrivateP7QObject(
-    QAbstractSocket::SocketType socketType,
-    QTcpSocketPrivate *dd,
-    QObject *parent) {
-  return new CuteQTcpSocket(socketType, *dd, parent);
-}
 
-//  QTcpSocketPrivate *QTcpSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QTcpSocketPrivate *ritual_ZN10QTcpSocket6d_funcEv(QTcpSocket *self) {
-  return self->d_func();
-}
 
-//  const QTcpSocketPrivate *QTcpSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTcpSocketPrivate *ritual_ZNK10QTcpSocket6d_funcEv(
-    const QTcpSocket *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQTcpSocket, for the function named by
 //      the key

@@ -4,6 +4,8 @@
 #if !defined(QT_NO_INPUTMETHOD)
 #include <QtGui/qevent.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s, int l,
 //      QVariant val)
@@ -25,28 +27,19 @@ QInputMethodEvent::Attribute *ritual_ZN17QInputMethodEvent9AttributeC1ENS_13Attr
   return new QInputMethodEvent::Attribute(typ, s, l);
 }
 
-//  QInputMethodEvent::Attribute::~Attribute()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QInputMethodEvent9AttributeD1Ev(
-    QInputMethodEvent::Attribute *self) {
-  delete self;
-}
-
-#endif  // !defined(QT_NO_INPUTMETHOD)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_INPUTMETHOD)
-#include <QtCore/qlist.h>
-
 //  QInputMethodEvent::Attribute::Attribute(const
 //      QInputMethodEvent::Attribute &other)
 extern "C" Q_DECL_EXPORT
 QInputMethodEvent::Attribute *ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_(
     const QInputMethodEvent::Attribute *other) {
   return new QInputMethodEvent::Attribute(*other);
+}
+
+//  QInputMethodEvent::Attribute::~Attribute()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QInputMethodEvent9AttributeD1Ev(
+    QInputMethodEvent::Attribute *self) {
+  delete self;
 }
 
 //  reads the data member AttributeType QInputMethodEvent::Attribute::type
@@ -109,6 +102,13 @@ void ritual_set_17QInputMethodEvent9Attribute5value(
   self->value = *value;
 }
 
+//  the QMetaType of QInputMethodEvent::Attribute, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QInputMethodEvent_Attribute() {
+  return new QMetaType(QMetaType::fromType<QInputMethodEvent::Attribute>());
+}
+
 //  QList<QInputMethodEvent::Attribute>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QInputMethodEvent::Attribute> *ritual_list_make_QInputMethodEvent__Attribute() {
@@ -145,23 +145,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QInputMethodEvent__Attribute(
     QList<QInputMethodEvent::Attribute> *self) {
   delete self;
-}
-
-#endif  // !defined(QT_NO_INPUTMETHOD)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_INPUTMETHOD)
-
-//  the QMetaType of QInputMethodEvent::Attribute, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QInputMethodEvent_Attribute() {
-  return new QMetaType(QMetaType::fromType<QInputMethodEvent::Attribute>());
 }
 
 //  the QMetaType of QList<QInputMethodEvent::Attribute>, as

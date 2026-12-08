@@ -7,17 +7,14 @@
 #include <QtWidgets/qundoview.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -2249,19 +2246,6 @@ QString *ritual_ZN9QUndoView2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QUndoView::tr(s, c, n));
-}
-
-//  QUndoViewPrivate *QUndoView::d_func()
-extern "C" Q_DECL_EXPORT
-QUndoViewPrivate *ritual_ZN9QUndoView6d_funcEv(QUndoView *self) {
-  return self->d_func();
-}
-
-//  const QUndoViewPrivate *QUndoView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QUndoViewPrivate *ritual_ZNK9QUndoView6d_funcEv(
-    const QUndoView *self) {
-  return self->d_func();
 }
 
 //  QUndoView::QUndoView(QWidget *parent)

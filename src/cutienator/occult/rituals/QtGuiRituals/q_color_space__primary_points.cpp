@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qcolorspace.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qcolorspace.h>
+#include <QtCore/qpoint.h>
+#include <QtCore/qmetatype.h>
 
 //  PrimaryPoints QColorSpace::PrimaryPoints::fromPrimaries(Primaries
 //      primaries)
@@ -19,19 +21,6 @@ bool ritual_ZNK11QColorSpace13PrimaryPoints7isValidEv(
   return self->isValid();
 }
 
-//  QColorSpace::PrimaryPoints::~PrimaryPoints()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QColorSpace13PrimaryPointsD1Ev(
-    QColorSpace::PrimaryPoints *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qpoint.h>
-
 //  QColorSpace::PrimaryPoints::PrimaryPoints()
 extern "C" Q_DECL_EXPORT
 QColorSpace::PrimaryPoints *ritual_ZN11QColorSpace13PrimaryPointsC1Ev() {
@@ -44,6 +33,13 @@ extern "C" Q_DECL_EXPORT
 QColorSpace::PrimaryPoints *ritual_ZN11QColorSpace13PrimaryPointsC1ERKS0_(
     const QColorSpace::PrimaryPoints *other) {
   return new QColorSpace::PrimaryPoints(*other);
+}
+
+//  QColorSpace::PrimaryPoints::~PrimaryPoints()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QColorSpace13PrimaryPointsD1Ev(
+    QColorSpace::PrimaryPoints *self) {
+  delete self;
 }
 
 //  reads the data member QPointF QColorSpace::PrimaryPoints::whitePoint
@@ -105,12 +101,6 @@ void ritual_set_11QColorSpace13PrimaryPoints9bluePoint(
     const QPointF *value) {
   self->bluePoint = *value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QColorSpace::PrimaryPoints, as QMetaType::fromType gives
 //      it

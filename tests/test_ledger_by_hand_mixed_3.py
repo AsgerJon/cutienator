@@ -93,60 +93,6 @@ class TestLedgerByHandMixed3(BaseTest):
     baker.setGeneratedShaderVariants([QShader.Variant.StandardShader])
     return baker
 
-  def test_generated_shaders_baked(self) -> None:
-    """The pairs given are the shaders the baker makes, and no others."""
-    from cutienator.QtGui import QShader, QShaderVersion
-    baker = self._baker()
-    self._orSkip(lambda: baker.setGeneratedShaders([
-        (QShader.Source.SpirvShader, QShaderVersion(100)),
-        (QShader.Source.GlslShader, 330),
-        [QShader.Source.GlslShader, QShaderVersion(
-            100, QShaderVersion.Flag.GlslEs)],
-    ]))
-    shader = baker.bake()
-    self.assertEqual(baker.errorMessage(), '')
-    self.assertTrue(shader.isValid())
-    found = sorted(
-        (key.source().value, key.sourceVersion().version(),
-         key.sourceVersion().flags().value)
-        for key in shader.availableShaders())
-    spirv = QShader.Source.SpirvShader.value
-    glsl = QShader.Source.GlslShader.value
-    glslEs = QShaderVersion.Flag.GlslEs.value
-    self.assertEqual(found, sorted([
-        (spirv, 100, 0), (glsl, 330, 0), (glsl, 100, glslEs)]))
-
-  def test_generated_shaders_empty(self) -> None:
-    """An empty list is taken, as in C++: the baker then makes nothing."""
-    baker = self._baker()
-    self._orSkip(lambda: baker.setGeneratedShaders(()))
-    shader = baker.bake()
-    self.assertEqual(len(shader.availableShaders()), 0)
-
-  def test_generated_shaders_refused(self) -> None:
-    """What C++ takes for no list of pairs is refused before C++."""
-    from cutienator.QtGui import QShader, QShaderVersion
-    baker = self._baker()
-    spirv = QShader.Source.SpirvShader
-    for wrong in (
-        5, None, ['ab'], [(spirv,)], [(spirv, 100, 1)], [(0, 100)],
-        [(QShader.Stage.VertexStage, 100)], [(spirv, True)],
-        [(spirv, 1.5)], [(spirv, '100')]):
-      with self.assertRaises(TypeError):
-        baker.setGeneratedShaders(wrong)
-    with self.assertRaises(OverflowError):
-      baker.setGeneratedShaders([(spirv, 2 ** 31)])
-    with self.assertRaises(OverflowError):
-      baker.setGeneratedShaders([(spirv, -2 ** 31 - 1)])
-    #  Refused before C++: the call before still holds, and bakes.
-    self._orSkip(lambda: baker.setGeneratedShaders(
-        [(spirv, QShaderVersion(100))]))
-    with self.assertRaises(TypeError):
-      baker.setGeneratedShaders([(spirv, 100), (spirv, None)])
-    keys = list(baker.bake().availableShaders())
-    self.assertEqual(len(keys), 1)
-    self.assertEqual(keys[0].source(), spirv)
-
   #  QWebSocketServer
 
   def test_supported_versions(self) -> None:

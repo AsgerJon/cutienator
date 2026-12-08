@@ -264,19 +264,7 @@ QDebug *ritual_Zls6QDebugRK16QGrpcCallOptions(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcCallOptionsPrivate *ritual_ZN16QGrpcCallOptions6d_funcEv(
-    QGrpcCallOptions *self) {
-  return self->d_func();
-}
 
-//  const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGrpcCallOptionsPrivate *ritual_ZNK16QGrpcCallOptions6d_funcEv(
-    const QGrpcCallOptions *self) {
-  return self->d_func();
-}
 
 //  a std::optional<std::chrono::milliseconds> a ritual of QGrpcCallOptions
 //      gave

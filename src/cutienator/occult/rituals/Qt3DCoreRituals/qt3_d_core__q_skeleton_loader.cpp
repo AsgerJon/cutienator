@@ -85,10 +85,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall0 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -98,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall1 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -111,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall2 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -124,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall3 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -137,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall4 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall5 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall5 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DCore_QSkeletonLoaderCall6 call = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QSkeletonLoaderCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QSkeletonLoaderCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -356,37 +356,6 @@ void ritual_ZN8Qt3DCore15QSkeletonLoader16rootJointChangedEPNS_6QJointE(
     Qt3DCore::QSkeletonLoader *self,
     Qt3DCore::QJoint *rootJoint) {
   self->rootJointChanged(rootJoint);
-}
-
-//  Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QSkeletonLoader *ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivateEPNS_5QNodeE(
-    Qt3DCore::QSkeletonLoaderPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DCore_QSkeletonLoader(*dd, parent);
-}
-
-//  QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QSkeletonLoaderPrivate *ritual_ZN8Qt3DCore15QSkeletonLoader6d_funcEv(
-    Qt3DCore::QSkeletonLoader *self) {
-  return self->d_func();
-}
-
-//  const QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QSkeletonLoaderPrivate *ritual_ZNK8Qt3DCore15QSkeletonLoader6d_funcEv(
-    const Qt3DCore::QSkeletonLoader *self) {
-  return self->d_func();
-}
-
-//  void Qt3DCore::QSkeletonLoader::setRootJoint(QJoint *rootJoint)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QSkeletonLoader12setRootJointEPNS_6QJointE(
-    Qt3DCore::QSkeletonLoader *self,
-    Qt3DCore::QJoint *rootJoint) {
-  self->setRootJoint(rootJoint);
 }
 
 //  a Python function taken by a CuteQt3DCore_QSkeletonLoader, for the

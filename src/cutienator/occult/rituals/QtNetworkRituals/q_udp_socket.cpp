@@ -881,19 +881,6 @@ qint64 ritual_ZN10QUdpSocket13writeDatagramERK10QByteArrayRK12QHostAddresst(
   return self->writeDatagram(*datagram, *host, port);
 }
 
-//  QUdpSocketPrivate *QUdpSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QUdpSocketPrivate *ritual_ZN10QUdpSocket6d_funcEv(QUdpSocket *self) {
-  return self->d_func();
-}
-
-//  const QUdpSocketPrivate *QUdpSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QUdpSocketPrivate *ritual_ZNK10QUdpSocket6d_funcEv(
-    const QUdpSocket *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQUdpSocket, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT

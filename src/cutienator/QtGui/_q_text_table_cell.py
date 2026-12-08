@@ -11,27 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QTextFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QTextCharFormat, QTextCursor, QTextTable
+  from . import QTextCharFormat, QTextCursor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextCharFormat = WAIT['QTextCharFormat']
-  QTextTable = WAIT['QTextTable']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTextTableCell(CuteMixin, metaclass=MetaCute):
@@ -50,10 +41,8 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   call so far, 16 names in all: 'setFormat', 'format', 'row', 'column',
   'rowSpan', 'columnSpan', 'isValid', 'firstCursorPosition',
   'lastCursorPosition', 'firstPosition', 'lastPosition', '__eq__', '__ne__',
-  'begin', 'end', 'tableCellFormatIndex'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QTextTableCell that Python
-  can read are attributes, 2 in all: 'table', 'fragment'; see the section
-  'NAMESPACE'.
+  'begin', 'end', 'tableCellFormatIndex'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +51,11 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     its C++ QTextTableCell by it, and has no other use for it.
   - Qt's 'QTextTableCell &QTextTableCell::operator=(const QTextTableCell
     &o)': assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 21 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -99,37 +93,12 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextTableCell, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  table = Field()
-  fragment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @table.GET
-  def _getTable(self) -> Optional[QTextTable]:
-    """
-    Reads Qt's data member 'const QTextTable * QTextTableCell::table'.
-    """
-    #  reads the data member const QTextTable * QTextTableCell::table
-    address = self.uglySide.call('ritual_get_14QTextTableCell5table')
-    from . import QTextTable
-    return QTextTable._cuteAt(address)
-
-  @fragment.GET
-  def _getFragment(self) -> int:
-    """
-    Reads Qt's data member 'int QTextTableCell::fragment'.
-    """
-    #  reads the data member int QTextTableCell::fragment
-    return self.uglySide.call('ritual_get_14QTextTableCell8fragment')
 
   def format(self) -> QTextCharFormat:
     """
@@ -302,31 +271,6 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @table.SET
-  def _setTable(self, value: QTextTable) -> None:
-    """
-    Writes Qt's data member 'const QTextTable * QTextTableCell::table'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTextTable
-    if not isinstance(value, (QTextTable, NoneType)):
-      raise TypeException('table', value, QTextTable, NoneType)
-    #  writes the data member const QTextTable * QTextTableCell::table
-    self.uglySide.call(
-        'ritual_set_14QTextTableCell5table', self._addressOf(value),
-    )
-
-  @fragment.SET
-  def _setFragment(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextTableCell::fragment'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('fragment', value, int)
-    #  writes the data member int QTextTableCell::fragment
-    self.uglySide.call('ritual_set_14QTextTableCell8fragment', value)
-
   @overload(QTextCharFormat)
   def setFormat(self, format: QTextCharFormat) -> None:
     """
@@ -461,31 +405,6 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
     #  QTextTableCell::QTextTableCell(const QTextTableCell &o)
     self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QTextTableCellC1ERKS_', self._valueOf(o),
-    ))
-
-  @overload(QTextTable, int)
-  @overload(NoneType, int)
-  def __init__(self, t: Optional[QTextTable], f: int) -> None:
-    """
-    Notes what was given, for Qt's 'QTextTableCell::QTextTableCell(const
-    QTextTable *t, int f)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtexttablecell.html#QTextTableCell
-
-    Parameters
-    ----------
-
-    t : Optional[QTextTable]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    f : int
-      Passed on as it is.
-    """
-    #  QTextTableCell::QTextTableCell(const QTextTable *t, int f)
-    self._noteCreation(QTextTableCell, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QTextTableCellC1EPK10QTextTablei',
-        self._addressOf(t), f,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QEvent, QLatin1String, QMetaObject
   from ..QtCore import QMetaType
   from ..QtProtobuf import QProtobufMessage
-  from . import QGrpcOperationContext, QGrpcOperationPrivate, QGrpcStatus
+  from . import QGrpcOperationContext, QGrpcStatus
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -532,24 +532,6 @@ class QGrpcOperation(QObject):
     """
     #  void QGrpcOperation::writesDone()
     self.uglySide.call('ritual_ZN14QGrpcOperation10writesDoneEv')
-
-  def d_func(self) -> Optional[QGrpcOperationPrivate]:
-    """
-    Calls Qt's 'QGrpcOperationPrivate *QGrpcOperation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgrpcoperation.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGrpcOperationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGrpcOperationPrivate *QGrpcOperation::d_func()
-    address = self.uglySide.call('ritual_ZN14QGrpcOperation6d_funcEv')
-    from . import QGrpcOperationPrivate
-    return QGrpcOperationPrivate._cuteAt(address)
 
   @overload(QEvent)
   @overload(NoneType)

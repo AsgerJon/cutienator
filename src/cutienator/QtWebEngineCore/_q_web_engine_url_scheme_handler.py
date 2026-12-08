@@ -237,7 +237,7 @@ class QWebEngineUrlSchemeHandler(QObject):
     self._noteCreation(QWebEngineUrlSchemeHandler, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN26QWebEngineUrlSchemeHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

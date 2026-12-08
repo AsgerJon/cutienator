@@ -146,12 +146,6 @@ QString *ritual_ZN20QQmlTypeNotAvailable2trEPKcS1_i(
   return new QString(QQmlTypeNotAvailable::tr(s, c, n));
 }
 
-//  void QQmlTypeNotAvailable::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQmlTypeNotAvailable24qt_qmlMarker_uncreatableEv(
-    QQmlTypeNotAvailable *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QQmlTypeNotAvailable::QQmlTypeNotAvailable(), the constructor C++ writes
 //  itself. Written by hand on 2026-12-07: RitualGenerator took it to lean

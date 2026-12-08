@@ -6,6 +6,7 @@
 #include <QtCore/qxmlstream.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlStreamEntityResolver that Python can take functions over in. Every QXmlStreamEntityResolver
 //  Python makes is one. Each function below asks the Python
@@ -33,13 +34,13 @@ public:
   //      QString &name)
   QString resolveUndeclaredEntity(const QString &name) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlStreamEntityResolverCall0 call = reinterpret_cast<CuteQXmlStreamEntityResolverCall0>(taken[0]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlStreamEntityResolverCall0 cuteCall = reinterpret_cast<CuteQXmlStreamEntityResolverCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QXmlStreamEntityResolver::resolveUndeclaredEntity(name);
@@ -89,6 +90,13 @@ bool ritual_take_QXmlStreamEntityResolver(
   return static_cast<CuteQXmlStreamEntityResolver *>(self)->take(key, call);
 }
 
+//  the QMetaType of QXmlStreamEntityResolver, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamEntityResolver() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamEntityResolver>());
+}
+
 //  QString QXmlStreamEntityResolver::resolveUndeclaredEntity(const QString
 //      &name)
 extern "C" Q_DECL_EXPORT
@@ -98,25 +106,6 @@ QString *ritual_own_ZN24QXmlStreamEntityResolver23resolveUndeclaredEntityERK7QSt
   return new QString(
       self->QXmlStreamEntityResolver::resolveUndeclaredEntity(
           *name));
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-
-//  the QMetaType of QXmlStreamEntityResolver, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QXmlStreamEntityResolver() {
-  return new QMetaType(QMetaType::fromType<QXmlStreamEntityResolver>());
 }
 
 #endif  // QT_CONFIG(xmlstream)

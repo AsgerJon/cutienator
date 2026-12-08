@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QQmlComponent2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QQmlComponent6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QQmlComponent6d_funcEv": ["address", "address"],
     "ritual_ZN13QQmlComponentC1EP7QObject": ["address", "address"],
     "ritual_ZN13QQmlComponentC1EP10QQmlEngineP7QObject": [
       "address", "address", "address"
@@ -65,9 +63,6 @@
     ],
     "ritual_ZNK13QQmlComponent15creationContextEv": ["address", "address"],
     "ritual_ZNK13QQmlComponent6engineEv": ["address", "address"],
-    "ritual_ZN13QQmlComponent21qmlAttachedPropertiesEP7QObject": [
-      "address", "address"
-    ],
     "ritual_ZN13QQmlComponent7loadUrlERK4QUrl": [
       "nothing", "address", "address"
     ],
@@ -86,9 +81,6 @@
     "ritual_ZN13QQmlComponent15progressChangedEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN13QQmlComponentC1ER20QQmlComponentPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QQmlComponent12createObjectEP14QQmlV4Function": [
       "nothing", "address", "address"
     ],
@@ -97,9 +89,6 @@
     ],
     "ritual_ZN13QQmlComponent14incubateObjectEP14QQmlV4Function": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN13QQmlComponentC1EP10QQmlEnginePN3QV425ExecutableCompilationUnitEiP7QObject": [
-      "address", "address", "address", "int", "address"
     ],
     "ritual_take_QQmlComponent": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQmlComponent": ["address"],

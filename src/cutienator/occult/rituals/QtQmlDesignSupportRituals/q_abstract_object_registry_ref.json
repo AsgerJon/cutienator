@@ -17,22 +17,12 @@
     "ritual_ZN26QAbstractObjectRegistryRef2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN26QAbstractObjectRegistryRef6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QAbstractObjectRegistryRef6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN26QAbstractObjectRegistryRef24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN26QAbstractObjectRegistryRefD1Ev": ["nothing", "address"],
     "ritual_ZNK26QAbstractObjectRegistryRef3keyEv": ["text", "address"],
     "ritual_ZN26QAbstractObjectRegistryRef6setKeyERK7QString": [
       "nothing", "address", "text"
     ],
     "ritual_ZN26QAbstractObjectRegistryRef4dataEv": ["address", "address"],
-    "ritual_ZN26QAbstractObjectRegistryRefC1ER33QAbstractObjectRegistryRefPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN26QAbstractObjectRegistryRef5eventEP6QEvent": [
       "bool", "address", "address"
     ],

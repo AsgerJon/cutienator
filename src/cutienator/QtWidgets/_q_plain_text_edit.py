@@ -30,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QPagedPaintDevice, QPaintEvent, QResizeEvent
   from ..QtGui import QShowEvent, QTextBlock, QTextCharFormat, QWheelEvent
-  from . import QMenu, QPlainTextEditPrivate
+  from . import QMenu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,7 +48,6 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPagedPaintDevice = WAIT['QPagedPaintDevice']
   QPaintEvent = WAIT['QPaintEvent']
-  QPlainTextEditPrivate = WAIT['QPlainTextEditPrivate']
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QRegularExpression = WAIT['QRegularExpression']
@@ -78,7 +77,7 @@ class QPlainTextEdit(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QPlainTextEdit that has a ritual and that Python can
-  call so far, 109 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
+  call so far, 108 names in all: 'metaObject', 'tr', 'setDocument',
   'document', 'setPlaceholderText', 'placeholderText', 'setTextCursor',
   'textCursor', 'isReadOnly', 'setReadOnly', 'setTextInteractionFlags',
   'textInteractionFlags', 'mergeCurrentCharFormat', 'setCurrentCharFormat',
@@ -107,7 +106,7 @@ class QPlainTextEdit(QAbstractScrollArea):
   'insertFromMimeData', 'inputMethodEvent', 'scrollContentsBy',
   'doSetTextCursor', 'firstVisibleBlock', 'contentOffset',
   'blockBoundingRect', 'blockBoundingGeometry', 'getPaintContext', 'zoomInF'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,15 +115,13 @@ class QPlainTextEdit(QAbstractScrollArea):
     inner workings.
   - Qt's 'int QPlainTextEdit::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPlainTextEditPrivate *QPlainTextEdit::d_func() const': takes
-    in Python what 'QPlainTextEditPrivate *QPlainTextEdit::d_func()' takes.
   - Qt's 'QPlainTextEdit::~QPlainTextEdit()': the destructor: Python never
     removes a C++ QPlainTextEdit.
 
   What has no ritual
   ------------------
 
-  4 of the 124 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 124 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1380,39 +1377,6 @@ class QPlainTextEdit(QAbstractScrollArea):
         text, self._addressOf(parent),
     ))
 
-  @overload(QPlainTextEditPrivate, QWidget)
-  @overload(QPlainTextEditPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QPlainTextEditPrivate,
-      parent: Optional[QWidget],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaintextedit.html#QPlainTextEdit
-
-    Parameters
-    ----------
-
-    dd : QPlainTextEditPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
-    #      *parent)
-    self._noteCreation(QPlainTextEdit, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN14QPlainTextEditC1ER21QPlainTextEditPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1432,24 +1396,6 @@ class QPlainTextEdit(QAbstractScrollArea):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPlainTextEditPrivate]:
-    """
-    Calls Qt's 'QPlainTextEditPrivate *QPlainTextEdit::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaintextedit.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlainTextEditPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlainTextEditPrivate *QPlainTextEdit::d_func()
-    address = self.uglySide.call('ritual_ZN14QPlainTextEdit6d_funcEv')
-    from . import QPlainTextEditPrivate
-    return QPlainTextEditPrivate._cuteAt(address)
 
   @overload(QTextCharFormat)
   def mergeCurrentCharFormat(self, modifier: QTextCharFormat) -> None:

@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -21,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QAudioDevice, QSoundEffectPrivate
+  from . import QAudioDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,16 +45,14 @@ class QSoundEffect(QObject):
   -----------
 
   Every function of Qt's QSoundEffect that has a ritual and that Python can
-  call so far, 29 names in all: 'metaObject', 'tr', 'supportedMimeTypes',
+  call so far, 28 names in all: 'metaObject', 'tr', 'supportedMimeTypes',
   'source', 'setSource', 'loopCount', 'loopsRemaining', 'setLoopCount',
   'audioDevice', 'setAudioDevice', 'volume', 'setVolume', 'isMuted',
   'setMuted', 'isLoaded', 'isPlaying', 'status', 'sourceChanged',
   'loopCountChanged', 'loopsRemainingChanged', 'volumeChanged',
   'mutedChanged', 'loadedChanged', 'playingChanged', 'statusChanged',
-  'audioDeviceChanged', 'play', 'stop', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QSoundEffect that
-  Python can read are attributes, 1 in all: 'unused'; see the section
-  'NAMESPACE'.
+  'audioDeviceChanged', 'play', 'stop'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +63,11 @@ class QSoundEffect(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSoundEffect::~QSoundEffect()': the destructor: Python never
     removes a C++ QSoundEffect.
-  - Qt's 'const QSoundEffectPrivate *QSoundEffect::d_func() const': takes in
-    Python what 'QSoundEffectPrivate *QSoundEffect::d_func()' takes.
-  - Qt's 'writes the data member void * QSoundEffect::unused': a data member
-    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 39 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -204,26 +197,12 @@ class QSoundEffect(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSoundEffect, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QSoundEffect::unused'.
-    """
-    #  reads the data member void * QSoundEffect::unused
-    return self.uglySide.call('ritual_get_12QSoundEffect6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -455,7 +434,7 @@ class QSoundEffect(QObject):
     #  QSoundEffect::QSoundEffect(QObject *parent)
     self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QSoundEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAudioDevice)
@@ -489,7 +468,7 @@ class QSoundEffect(QObject):
     self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QSoundEffectC1ERK12QAudioDeviceP7QObject',
-        self._valueOf(audioDevice), self._addressOf(parent, 'QObject'),
+        self._valueOf(audioDevice), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,21 +608,3 @@ class QSoundEffect(QObject):
     """
     #  void QSoundEffect::stop()
     self.uglySide.call('ritual_ZN12QSoundEffect4stopEv')
-
-  def d_func(self) -> Optional[QSoundEffectPrivate]:
-    """
-    Calls Qt's 'QSoundEffectPrivate *QSoundEffect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsoundeffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSoundEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSoundEffectPrivate *QSoundEffect::d_func()
-    address = self.uglySide.call('ritual_ZN12QSoundEffect6d_funcEv')
-    from . import QSoundEffectPrivate
-    return QSoundEffectPrivate._cuteAt(address)

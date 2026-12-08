@@ -19,8 +19,6 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QQuickStyle',
     'QQuickAttachedPropertyPropagator',
-    'QQuickStylePrivate',
-    'QQuickStylePlugin',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,31 +26,24 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_quick_style import QQuickStyle
   from ._q_quick_attached_property_propagator import QQuickAttachedPropertyPropagator
-  from ._q_quick_style_private import QQuickStylePrivate
-  from ._q_quick_style_plugin import QQuickStylePlugin
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QQuickStyle': '_q_quick_style',
       'QQuickAttachedPropertyPropagator': '_q_quick_attached_property_propagator',
-      'QQuickStylePrivate': '_q_quick_style_private',
-      'QQuickStylePlugin': '_q_quick_style_plugin',
   }
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_quick_style_plugin',
-       'QQuickStylePlugin.ObserverDeleter'):
-          'QQuickStylePlugin.ObserverDeleter',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQuickControls2 import QQuickStylePlugin'. Python calls
+    as by 'from cutienator.QtQuickControls2 import QQuickAttachedPropertyPropagator'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

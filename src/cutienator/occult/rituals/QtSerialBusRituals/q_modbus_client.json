@@ -13,8 +13,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QModbusClient2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QModbusClient6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QModbusClient6d_funcEv": ["address", "address"],
     "ritual_ZN13QModbusClientC1EP7QObject": ["address", "address"],
     "ritual_ZN13QModbusClientD1Ev": ["nothing", "address"],
     "ritual_ZN13QModbusClient15sendReadRequestERK15QModbusDataUniti": [
@@ -37,9 +35,6 @@
     ],
     "ritual_ZN13QModbusClient14timeoutChangedEi": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN13QModbusClientC1ER20QModbusClientPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_ZN13QModbusClient15processResponseERK15QModbusResponseP15QModbusDataUnit": [
       "bool", "address", "address", "address"

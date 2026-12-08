@@ -17,8 +17,6 @@
     "ritual_ZN22QWaylandIviApplication2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN22QWaylandIviApplication6d_funcEv": ["address", "address"],
-    "ritual_ZNK22QWaylandIviApplication6d_funcEv": ["address", "address"],
     "ritual_ZN22QWaylandIviApplicationC1Ev": ["address"],
     "ritual_ZN22QWaylandIviApplicationC1EP18QWaylandCompositor": [
       "address", "address"
@@ -37,10 +35,10 @@
     "ritual_take_QWaylandIviApplication": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QWaylandIviApplication": ["address"],
+    "ritual_method_list_QWaylandIviApplication": ["address"],
     "ritual_own_ZN22QWaylandIviApplication10initializeEv": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QWaylandIviApplication": ["address"],
-    "ritual_method_list_QWaylandIviApplication": ["address"]
+    ]
   }
 }

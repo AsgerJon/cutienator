@@ -6,6 +6,7 @@
 #include <QtNetwork/qdnslookup.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QDnsDomainNameRecord::QDnsDomainNameRecord()
 extern "C" Q_DECL_EXPORT
@@ -74,6 +75,12 @@ QString *ritual_ZNK20QDnsDomainNameRecord5valueEv(
   return new QString(self->value());
 }
 
+//  the QMetaType of QDnsDomainNameRecord, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDnsDomainNameRecord() {
+  return new QMetaType(QMetaType::fromType<QDnsDomainNameRecord>());
+}
+
 //  QList<QDnsDomainNameRecord>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDnsDomainNameRecord> *ritual_list_make_QDnsDomainNameRecord() {
@@ -110,24 +117,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDnsDomainNameRecord(
     QList<QDnsDomainNameRecord> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(dnslookup)
-#endif  // QT_CONFIG(dnslookup)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dnslookup)
-#if QT_CONFIG(dnslookup)
-
-//  the QMetaType of QDnsDomainNameRecord, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QDnsDomainNameRecord() {
-  return new QMetaType(QMetaType::fromType<QDnsDomainNameRecord>());
 }
 
 //  the QMetaType of QList<QDnsDomainNameRecord>, as QMetaType::fromType

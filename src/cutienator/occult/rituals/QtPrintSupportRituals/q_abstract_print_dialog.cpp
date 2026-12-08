@@ -10,6 +10,7 @@
 #include <QtCore/qstring.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1086,20 +1087,6 @@ public:
   }
 };
 
-//  QAbstractPrintDialogPrivate *QAbstractPrintDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractPrintDialogPrivate *ritual_ZN20QAbstractPrintDialog6d_funcEv(
-    QAbstractPrintDialog *self) {
-  return self->d_func();
-}
-
-//  const QAbstractPrintDialogPrivate *QAbstractPrintDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractPrintDialogPrivate *ritual_ZNK20QAbstractPrintDialog6d_funcEv(
-    const QAbstractPrintDialog *self) {
-  return self->d_func();
-}
-
 //  const QMetaObject *QAbstractPrintDialog::metaObject() const
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_ZNK20QAbstractPrintDialog10metaObjectEv(
@@ -1224,16 +1211,6 @@ extern "C" Q_DECL_EXPORT
 QPrinter *ritual_ZNK20QAbstractPrintDialog7printerEv(
     const QAbstractPrintDialog *self) {
   return self->printer();
-}
-
-//  QAbstractPrintDialog::QAbstractPrintDialog(QAbstractPrintDialogPrivate
-//      &ptr, QPrinter *printer, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractPrintDialog *ritual_ZN20QAbstractPrintDialogC1ER27QAbstractPrintDialogPrivateP8QPrinterP7QWidget(
-    QAbstractPrintDialogPrivate *ptr,
-    QPrinter *printer,
-    QWidget *parent) {
-  return new CuteQAbstractPrintDialog(*ptr, printer, parent);
 }
 
 //  a Python function taken by a CuteQAbstractPrintDialog, for the function

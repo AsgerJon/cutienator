@@ -63,11 +63,6 @@
     "ritual_ZN10Qt3DRender13QClearBuffers18colorBufferChangedEPNS_19QRenderTargetOutputE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender13QClearBuffersC1ERNS_20QClearBuffersPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QClearBuffers6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender13QClearBuffers6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QClearBuffers": [
       "bool", "address", "chars", "address"
     ],

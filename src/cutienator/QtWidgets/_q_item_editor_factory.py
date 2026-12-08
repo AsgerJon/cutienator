@@ -11,12 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,9 +47,7 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QItemEditorFactory that has a ritual and that Python
   can call so far, 5 names in all: 'createEditor', 'valuePropertyName',
   'registerEditor', 'defaultFactory', 'setDefaultFactory'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QItemEditorFactory that Python can read are attributes, 1 in all:
-  'creatorMap'; see the section 'NAMESPACE'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,34 +165,12 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QItemEditorFactory, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  creatorMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @creatorMap.GET
-  def _getCreatorMap(self) -> QHash[int, QItemEditorCreatorBase]:
-    """
-    Reads Qt's data member 'QHash<int, QItemEditorCreatorBase *>
-    QItemEditorFactory::creatorMap' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QItemEditorFactory. It keeps this object alive while it is held.
-    """
-    #  reads the data member QHash<int, QItemEditorCreatorBase *>
-    #      QItemEditorFactory::creatorMap
-    address = self.uglySide.call(
-        'ritual_get_18QItemEditorFactory10creatorMap',
-    )
-    from . import QItemEditorCreatorBase
-    return QHash[int, QItemEditorCreatorBase]._cuteInside(address, self)
 
   @overload(int, QWidget)
   @overload(int, NoneType)
@@ -271,28 +244,6 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @creatorMap.SET
-  def _setCreatorMap(
-      self,
-      value: QHash[int, QItemEditorCreatorBase],
-  ) -> None:
-    """
-    Writes Qt's data member 'QHash<int, QItemEditorCreatorBase *>
-    QItemEditorFactory::creatorMap'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QItemEditorCreatorBase
-    if isinstance(value, (list, tuple)):
-      value = QHash[int, QItemEditorCreatorBase](value)
-    if not isinstance(value, QHash[int, QItemEditorCreatorBase]):
-      raise TypeException(
-          'creatorMap', value, QHash[int, QItemEditorCreatorBase])
-    #  writes the data member QHash<int, QItemEditorCreatorBase *>
-    #      QItemEditorFactory::creatorMap
-    self.uglySide.call(
-        'ritual_set_18QItemEditorFactory10creatorMap', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

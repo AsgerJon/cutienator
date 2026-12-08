@@ -18,12 +18,6 @@
 #include <QtCore/QDateTime>
 #include <QtCore/QList>
 
-//  QTimeZone::QTimeZone(ShortData sd)
-extern "C" Q_DECL_EXPORT
-QTimeZone *ritual_ZN9QTimeZoneC1ENS_9ShortDataE(
-    const QTimeZone::ShortData *sd) {
-  return new QTimeZone(*sd);
-}
 
 //  QTimeZone::QTimeZone()
 extern "C" Q_DECL_EXPORT
@@ -504,11 +498,6 @@ QDebug *ritual_Zls6QDebugRK9QTimeZone(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QTimeZone::QTimeZone(QTimeZonePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QTimeZone *ritual_ZN9QTimeZoneC1ER16QTimeZonePrivate(QTimeZonePrivate *dd) {
-  return new QTimeZone(*dd);
-}
 
 //  a QLocale::Territory a ritual of QTimeZone gave
 extern "C" Q_DECL_EXPORT
@@ -527,11 +516,6 @@ void ritual_drop_QTimeZone__QTimeZone_OffsetDataList(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  reads the data member Data QTimeZone::d
-extern "C" Q_DECL_EXPORT
-QTimeZone::Data *ritual_get_9QTimeZone1d(QTimeZone *self) {
-  return &self->d;
-}
 
 //  Added by hand on 2026-12-07, for QTimeZone.transitions: the rituals of
 //  Qt's 'QList<QTimeZone::OffsetData>', which Qt names

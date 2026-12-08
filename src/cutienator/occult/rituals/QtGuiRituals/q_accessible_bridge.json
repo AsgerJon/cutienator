@@ -11,8 +11,8 @@
     "ritual_ZN17QAccessibleBridge25notifyAccessibilityUpdateEP16QAccessibleEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QAccessibleBridge": ["bool", "address", "chars", "address"],
     "ritual_ZN17QAccessibleBridgeC1Ev": ["address"],
+    "ritual_take_QAccessibleBridge": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QAccessibleBridge": ["address"]
   }
 }

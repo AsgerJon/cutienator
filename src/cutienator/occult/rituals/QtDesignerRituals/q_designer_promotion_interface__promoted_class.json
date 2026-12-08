@@ -5,12 +5,12 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QDesignerPromotionInterface13PromotedClassD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev": ["address"],
     "ritual_ZN27QDesignerPromotionInterface13PromotedClassC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN27QDesignerPromotionInterface13PromotedClassD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_27QDesignerPromotionInterface13PromotedClass8baseItem": [
       "address", "address"
@@ -24,6 +24,29 @@
     "ritual_set_27QDesignerPromotionInterface13PromotedClass12promotedItem": [
       "nothing", "address", "address"
     ],
-    "ritual_meta_type_QDesignerPromotionInterface_PromotedClass": ["address"]
+    "ritual_meta_type_QDesignerPromotionInterface_PromotedClass": [
+      "address"
+    ],
+    "ritual_list_make_QDesignerPromotionInterface__PromotedClass": [
+      "address"
+    ],
+    "ritual_list_add_QDesignerPromotionInterface__PromotedClass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDesignerPromotionInterface__PromotedClass": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QDesignerPromotionInterface__PromotedClass": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDesignerPromotionInterface__PromotedClass": [
+      "nothing", "address"
+    ],
+    "ritual_list_meta_type_QDesignerPromotionInterface__PromotedClass": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QDesignerPromotionInterface__PromotedClass": [
+      "address"
+    ]
   }
 }

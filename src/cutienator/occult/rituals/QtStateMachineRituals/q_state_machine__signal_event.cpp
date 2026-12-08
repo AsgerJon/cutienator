@@ -4,6 +4,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QStateMachine::SignalEvent that Python can take functions over in. Every QStateMachine::SignalEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQStateMachine_SignalEventCall0 call = reinterpret_cast<CuteQStateMachine_SignalEventCall0>(taken[0]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStateMachine_SignalEventCall0 cuteCall = reinterpret_cast<CuteQStateMachine_SignalEventCall0>(taken[0]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -42,10 +43,10 @@ public:
   //  QEvent *QEvent::clone() const
   QEvent *clone() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQStateMachine_SignalEventCall1 call = reinterpret_cast<CuteQStateMachine_SignalEventCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QEvent *>(given);
+      int cuteHandled = 0;
+      CuteQStateMachine_SignalEventCall1 cuteCall = reinterpret_cast<CuteQStateMachine_SignalEventCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QEvent *>(cuteGiven);
     }
     return QEvent::clone();
   }
@@ -89,6 +90,14 @@ QList<QVariant> *ritual_ZNK13QStateMachine11SignalEvent9argumentsEv(
   return new QList<QVariant>(self->arguments());
 }
 
+//  QStateMachine::SignalEvent::SignalEvent(const QStateMachine::SignalEvent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QStateMachine::SignalEvent *ritual_ZN13QStateMachine11SignalEventC1ERKS0_(
+    const QStateMachine::SignalEvent *other) {
+  return new CuteQStateMachine_SignalEvent(*other);
+}
+
 //  a Python function taken by a CuteQStateMachine_SignalEvent, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -98,71 +107,6 @@ bool ritual_take_QStateMachine_SignalEvent(
     void *call) {
   return static_cast<CuteQStateMachine_SignalEvent *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QStateMachine::SignalEvent::SignalEvent(const QStateMachine::SignalEvent
-//      &other)
-extern "C" Q_DECL_EXPORT
-QStateMachine::SignalEvent *ritual_ZN13QStateMachine11SignalEventC1ERKS0_(
-    const QStateMachine::SignalEvent *other) {
-  return new CuteQStateMachine_SignalEvent(*other);
-}
-
-//  reads the data member QObject * QStateMachine::SignalEvent::m_sender
-extern "C" Q_DECL_EXPORT
-QObject *ritual_get_13QStateMachine11SignalEvent8m_sender(
-    QStateMachine::SignalEvent *self) {
-  return self->m_sender;
-}
-
-//  writes the data member QObject * QStateMachine::SignalEvent::m_sender
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStateMachine11SignalEvent8m_sender(
-    QStateMachine::SignalEvent *self,
-    QObject *value) {
-  self->m_sender = value;
-}
-
-//  reads the data member int QStateMachine::SignalEvent::m_signalIndex
-extern "C" Q_DECL_EXPORT
-int ritual_get_13QStateMachine11SignalEvent13m_signalIndex(
-    QStateMachine::SignalEvent *self) {
-  return self->m_signalIndex;
-}
-
-//  writes the data member int QStateMachine::SignalEvent::m_signalIndex
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStateMachine11SignalEvent13m_signalIndex(
-    QStateMachine::SignalEvent *self,
-    int value) {
-  self->m_signalIndex = value;
-}
-
-//  reads the data member QList<QVariant>
-//      QStateMachine::SignalEvent::m_arguments
-extern "C" Q_DECL_EXPORT
-QList<QVariant> *ritual_get_13QStateMachine11SignalEvent11m_arguments(
-    QStateMachine::SignalEvent *self) {
-  return &self->m_arguments;
-}
-
-//  writes the data member QList<QVariant>
-//      QStateMachine::SignalEvent::m_arguments
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStateMachine11SignalEvent11m_arguments(
-    QStateMachine::SignalEvent *self,
-    const QList<QVariant> *value) {
-  self->m_arguments = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QStateMachine::SignalEvent, as QMetaType::fromType gives
 //      it

@@ -38,9 +38,8 @@ class QVirtualKeyboardObserver(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardObserver that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
-  'layout', 'layoutChanged', 'invalidateLayout'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'layout',
+  'layoutChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,15 +48,11 @@ class QVirtualKeyboardObserver(QObject):
     of Qt's own inner workings.
   - Qt's 'int QVirtualKeyboardObserver::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardObserverPrivate
-    *QVirtualKeyboardObserver::d_func() const': takes in Python what
-    'QVirtualKeyboardObserverPrivate *QVirtualKeyboardObserver::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 14 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -208,7 +203,7 @@ class QVirtualKeyboardObserver(QObject):
     self._noteCreation(QVirtualKeyboardObserver, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN24QVirtualKeyboardObserverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,24 +225,6 @@ class QVirtualKeyboardObserver(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QVirtualKeyboardObserverPrivate
-    *QVirtualKeyboardObserver::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardobserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QVirtualKeyboardObserverPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QVirtualKeyboardObserverPrivate *QVirtualKeyboardObserver::d_func()
-    return self.uglySide.call('ritual_ZN24QVirtualKeyboardObserver6d_funcEv')
 
   def layout(self) -> QVariant:
     """
@@ -279,16 +256,4 @@ class QVirtualKeyboardObserver(QObject):
     #  void QVirtualKeyboardObserver::layoutChanged()
     self.uglySide.call(
         'ritual_ZN24QVirtualKeyboardObserver13layoutChangedEv',
-    )
-
-  def invalidateLayout(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardObserver::invalidateLayout()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardobserver.html#invalidateLayout
-    """
-    #  void QVirtualKeyboardObserver::invalidateLayout()
-    self.uglySide.call(
-        'ritual_ZN24QVirtualKeyboardObserver16invalidateLayoutEv',
     )

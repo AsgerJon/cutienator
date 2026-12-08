@@ -22,8 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QSize
-  from . import QOffscreenSurfacePrivate, QPlatformOffscreenSurface
-  from . import QPlatformSurface, QScreen, QSurfaceFormat
+  from . import QScreen, QSurfaceFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -308,25 +307,6 @@ class QOffscreenSurface(QObject, QSurface):
     from . import QScreen
     return QScreen._cuteAt(address)
 
-  def handle(self) -> Optional[QPlatformOffscreenSurface]:
-    """
-    Calls Qt's 'QPlatformOffscreenSurface *QOffscreenSurface::handle()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qoffscreensurface.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformOffscreenSurface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformOffscreenSurface *QOffscreenSurface::handle() const
-    address = self.uglySide.call('ritual_ZNK17QOffscreenSurface6handleEv')
-    from . import QPlatformOffscreenSurface
-    return QPlatformOffscreenSurface._cuteAt(address)
-
   @overload(str, int)
   @overload(NoneType, int)
   def resolveInterface(
@@ -363,28 +343,6 @@ class QOffscreenSurface(QObject, QSurface):
         'ritual_ZNK17QOffscreenSurface16resolveInterfaceEPKci',
         self._bytesOf(name), revision,
     )
-
-  def surfaceHandle(self) -> Optional[QPlatformSurface]:
-    """
-    Calls Qt's 'QPlatformSurface *QOffscreenSurface::surfaceHandle() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoffscreensurface.html#surfaceHandle
-
-    Returns
-    -------
-
-    Optional[QPlatformSurface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformSurface *QOffscreenSurface::surfaceHandle() const
-    ritual = 'ritual_ZNK17QOffscreenSurface13surfaceHandleEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK17QOffscreenSurface13surfaceHandleEv'
-    address = self.uglySide.call(ritual)
-    from . import QPlatformSurface
-    return QPlatformSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,7 +436,7 @@ class QOffscreenSurface(QObject, QSurface):
     #  QOffscreenSurface::QOffscreenSurface(QScreen *screen, QObject *parent)
     self._noteCreation(QOffscreenSurface, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QOffscreenSurfaceC1EP7QScreenP7QObject',
-        self._addressOf(screen), self._addressOf(parent, 'QObject'),
+        self._addressOf(screen), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,24 +458,6 @@ class QOffscreenSurface(QObject, QSurface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOffscreenSurfacePrivate]:
-    """
-    Calls Qt's 'QOffscreenSurfacePrivate *QOffscreenSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qoffscreensurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOffscreenSurfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOffscreenSurfacePrivate *QOffscreenSurface::d_func()
-    address = self.uglySide.call('ritual_ZN17QOffscreenSurface6d_funcEv')
-    from . import QOffscreenSurfacePrivate
-    return QOffscreenSurfacePrivate._cuteAt(address)
 
   def create(self) -> None:
     """
@@ -557,28 +497,6 @@ class QOffscreenSurface(QObject, QSurface):
     self.uglySide.call(
         'ritual_ZN17QOffscreenSurface13screenChangedEP7QScreen',
         self._addressOf(screen),
-    )
-
-  @overload(QObject)
-  @overload(NoneType)
-  def screenDestroyed(self, screen: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void QOffscreenSurface::screenDestroyed(QObject *screen)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoffscreensurface.html#screenDestroyed
-
-    Parameters
-    ----------
-
-    screen : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QOffscreenSurface::screenDestroyed(QObject *screen)
-    self.uglySide.call(
-        'ritual_ZN17QOffscreenSurface15screenDestroyedEP7QObject',
-        self._addressOf(screen, 'QObject'),
     )
 
   def nativeInterface(self, cls: type) -> Optional[Any]:

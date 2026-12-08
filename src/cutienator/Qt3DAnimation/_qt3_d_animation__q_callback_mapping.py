@@ -39,10 +39,9 @@ class QCallbackMapping(Qt3DAnimation.QAbstractChannelMapping):
   -----------
 
   Every function of Qt's Qt3DAnimation::QCallbackMapping that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'channelName', 'callback', 'setCallback', 'setChannelName',
-  'channelNameChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'channelNameChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +52,11 @@ class QCallbackMapping(Qt3DAnimation.QAbstractChannelMapping):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QCallbackMapping::~QCallbackMapping()': the
     destructor: Python never removes a C++ Qt3DAnimation::QCallbackMapping.
-  - Qt's 'const QCallbackMappingPrivate
-    *Qt3DAnimation::QCallbackMapping::d_func() const': takes in Python what
-    'QCallbackMappingPrivate *Qt3DAnimation::QCallbackMapping::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  5 of the 16 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -328,43 +323,6 @@ class QCallbackMapping(Qt3DAnimation.QAbstractChannelMapping):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QCallbackMappingPrivate'])
-  @overload(WAIT['Qt3DAnimation.QCallbackMappingPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DAnimation.QCallbackMappingPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QCallbackMappingPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QCallbackMapping::QCallbackMapping(
-    QCallbackMappingPrivate &dd, Qt3DCore::QNode *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qcallbackmapping.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QCallbackMappingPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QCallbackMapping::QCallbackMapping(
-    #      QCallbackMappingPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QCallbackMapping, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation16QCallbackMappingC1ERNS_23QCallbackMappin'
-        'gPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,24 +366,3 @@ class QCallbackMapping(Qt3DAnimation.QAbstractChannelMapping):
         'tring',
         channelName,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QCallbackMappingPrivate]:
-    """
-    Calls Qt's 'QCallbackMappingPrivate
-    *Qt3DAnimation::QCallbackMapping::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qcallbackmapping.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QCallbackMappingPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCallbackMappingPrivate *Qt3DAnimation::QCallbackMapping::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation16QCallbackMapping6d_funcEv',
-    )
-    return Qt3DAnimation.QCallbackMappingPrivate._cuteAt(address)

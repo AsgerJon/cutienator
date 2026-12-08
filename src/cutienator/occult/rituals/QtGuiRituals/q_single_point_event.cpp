@@ -4,6 +4,7 @@
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSinglePointEvent that Python can take functions over in. Every QSinglePointEvent
 //  Python makes is one. Each function below asks the Python
@@ -51,10 +52,10 @@ public:
   //  QSinglePointEvent *QSinglePointEvent::clone() const
   QSinglePointEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSinglePointEventCall0 call = reinterpret_cast<CuteQSinglePointEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSinglePointEvent *>(given);
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall0 cuteCall = reinterpret_cast<CuteQSinglePointEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSinglePointEvent *>(cuteGiven);
     }
     return QSinglePointEvent::clone();
   }
@@ -62,10 +63,10 @@ public:
   //  bool QSinglePointEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSinglePointEventCall1 call = reinterpret_cast<CuteQSinglePointEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall1 cuteCall = reinterpret_cast<CuteQSinglePointEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isBeginEvent();
   }
@@ -73,10 +74,10 @@ public:
   //  bool QSinglePointEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSinglePointEventCall2 call = reinterpret_cast<CuteQSinglePointEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall2 cuteCall = reinterpret_cast<CuteQSinglePointEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isUpdateEvent();
   }
@@ -84,10 +85,10 @@ public:
   //  bool QSinglePointEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSinglePointEventCall3 call = reinterpret_cast<CuteQSinglePointEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall3 cuteCall = reinterpret_cast<CuteQSinglePointEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isEndEvent();
   }
@@ -95,10 +96,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSinglePointEventCall4 call = reinterpret_cast<CuteQSinglePointEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall4 cuteCall = reinterpret_cast<CuteQSinglePointEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -106,10 +107,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSinglePointEventCall5 call = reinterpret_cast<CuteQSinglePointEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSinglePointEventCall5 cuteCall = reinterpret_cast<CuteQSinglePointEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -265,48 +266,6 @@ QSinglePointEvent *ritual_ZN17QSinglePointEventC1EN6QEvent4TypeEPK15QPointingDev
       source);
 }
 
-//  a Python function taken by a CuteQSinglePointEvent, for the function
-//      named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QSinglePointEvent(
-    QSinglePointEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQSinglePointEvent *>(self)->take(key, call);
-}
-
-//  QSinglePointEvent *QSinglePointEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QSinglePointEvent *ritual_own_ZNK17QSinglePointEvent5cloneEv(
-    const QSinglePointEvent *self) {
-  return self->QSinglePointEvent::clone();
-}
-
-//  bool QSinglePointEvent::isBeginEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK17QSinglePointEvent12isBeginEventEv(
-    const QSinglePointEvent *self) {
-  return self->QSinglePointEvent::isBeginEvent();
-}
-
-//  bool QSinglePointEvent::isUpdateEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK17QSinglePointEvent13isUpdateEventEv(
-    const QSinglePointEvent *self) {
-  return self->QSinglePointEvent::isUpdateEvent();
-}
-
-//  bool QSinglePointEvent::isEndEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK17QSinglePointEvent10isEndEventEv(
-    const QSinglePointEvent *self) {
-  return self->QSinglePointEvent::isEndEvent();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member Qt::MouseButton QSinglePointEvent::m_button
 extern "C" Q_DECL_EXPORT
 Qt::MouseButton ritual_get_17QSinglePointEvent8m_button(
@@ -424,11 +383,15 @@ void ritual_set_17QSinglePointEvent19m_invertedScrolling(
   self->m_invertedScrolling = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQSinglePointEvent, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSinglePointEvent(
+    QSinglePointEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSinglePointEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QSinglePointEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
@@ -440,4 +403,32 @@ QMetaType *ritual_meta_type_QSinglePointEvent() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QSinglePointEvent() {
   return &QSinglePointEvent::staticMetaObject;
+}
+
+//  QSinglePointEvent *QSinglePointEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QSinglePointEvent *ritual_own_ZNK17QSinglePointEvent5cloneEv(
+    const QSinglePointEvent *self) {
+  return self->QSinglePointEvent::clone();
+}
+
+//  bool QSinglePointEvent::isBeginEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK17QSinglePointEvent12isBeginEventEv(
+    const QSinglePointEvent *self) {
+  return self->QSinglePointEvent::isBeginEvent();
+}
+
+//  bool QSinglePointEvent::isUpdateEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK17QSinglePointEvent13isUpdateEventEv(
+    const QSinglePointEvent *self) {
+  return self->QSinglePointEvent::isUpdateEvent();
+}
+
+//  bool QSinglePointEvent::isEndEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK17QSinglePointEvent10isEndEventEv(
+    const QSinglePointEvent *self) {
+  return self->QSinglePointEvent::isEndEvent();
 }

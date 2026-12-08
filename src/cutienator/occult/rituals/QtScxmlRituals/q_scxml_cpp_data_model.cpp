@@ -467,18 +467,11 @@ QString *ritual_ZN18QScxmlCppDataModel2trEPKcS1_i(
   return new QString(QScxmlCppDataModel::tr(s, c, n));
 }
 
-//  QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func()
+//  QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)
 extern "C" Q_DECL_EXPORT
-QScxmlCppDataModelPrivate *ritual_ZN18QScxmlCppDataModel6d_funcEv(
-    QScxmlCppDataModel *self) {
-  return self->d_func();
-}
-
-//  const QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScxmlCppDataModelPrivate *ritual_ZNK18QScxmlCppDataModel6d_funcEv(
-    const QScxmlCppDataModel *self) {
-  return self->d_func();
+QScxmlCppDataModel *ritual_ZN18QScxmlCppDataModelC1EP7QObject(
+    QObject *parent) {
+  return new CuteQScxmlCppDataModel(parent);
 }
 
 //  bool QScxmlCppDataModel::setup(const QVariantMap &initialDataValues)
@@ -588,54 +581,12 @@ const QMetaObject *ritual_method_list_QScxmlCppDataModel() {
   return &QScxmlCppDataModel::staticMetaObject;
 }
 
-//  QVariant QScxmlCppDataModel::scxmlProperty(const QString &name) const
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString(
-    const QScxmlCppDataModel *self,
-    const QString *name) {
-  return new QVariant(self->QScxmlCppDataModel::scxmlProperty(*name));
-}
-
-//  bool QScxmlCppDataModel::hasScxmlProperty(const QString &name) const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK18QScxmlCppDataModel16hasScxmlPropertyERK7QString(
-    const QScxmlCppDataModel *self,
-    const QString *name) {
-  return self->QScxmlCppDataModel::hasScxmlProperty(*name);
-}
-
-//  bool QScxmlCppDataModel::setScxmlProperty(const QString &name, const
-//      QVariant &value, const QString &context)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_(
-    QScxmlCppDataModel *self,
-    const QString *name,
-    const QVariant *value,
-    const QString *context) {
-  return self->QScxmlCppDataModel::setScxmlProperty(*name, *value, *context);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
 //  bool QScxmlCppDataModel::setup(const QVariantMap &initialDataValues)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE(
     QScxmlCppDataModel *self,
     const QMap<QString, QVariant> *initialDataValues) {
   return self->QScxmlCppDataModel::setup(*initialDataValues);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QScxmlCppDataModel *ritual_ZN18QScxmlCppDataModelC1EP7QObject(
-    QObject *parent) {
-  return new CuteQScxmlCppDataModel(parent);
 }
 
 //  void QScxmlCppDataModel::evaluateAssignment(QScxmlExecutableContent::Eval
@@ -668,4 +619,31 @@ void ritual_own_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxmlDataModel15
     bool *ok,
     QScxmlDataModel::ForeachLoopBody *body) {
   self->QScxmlCppDataModel::evaluateForeach(id, ok, body);
+}
+
+//  QVariant QScxmlCppDataModel::scxmlProperty(const QString &name) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString(
+    const QScxmlCppDataModel *self,
+    const QString *name) {
+  return new QVariant(self->QScxmlCppDataModel::scxmlProperty(*name));
+}
+
+//  bool QScxmlCppDataModel::hasScxmlProperty(const QString &name) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK18QScxmlCppDataModel16hasScxmlPropertyERK7QString(
+    const QScxmlCppDataModel *self,
+    const QString *name) {
+  return self->QScxmlCppDataModel::hasScxmlProperty(*name);
+}
+
+//  bool QScxmlCppDataModel::setScxmlProperty(const QString &name, const
+//      QVariant &value, const QString &context)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_(
+    QScxmlCppDataModel *self,
+    const QString *name,
+    const QVariant *value,
+    const QString *context) {
+  return self->QScxmlCppDataModel::setScxmlProperty(*name, *value, *context);
 }

@@ -273,20 +273,7 @@ std::shared_ptr<QAbstractGrpcChannel> *ritual_ZNK23QQmlAbstractGrpcChannel7chann
   return new std::shared_ptr<QAbstractGrpcChannel>(self->channel());
 }
 
-//  QQmlAbstractGrpcChannelPrivate *QQmlAbstractGrpcChannel::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlAbstractGrpcChannelPrivate *ritual_ZN23QQmlAbstractGrpcChannel6d_funcEv(
-    QQmlAbstractGrpcChannel *self) {
-  return self->d_func();
-}
 
-//  const QQmlAbstractGrpcChannelPrivate *QQmlAbstractGrpcChannel::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QQmlAbstractGrpcChannelPrivate *ritual_ZNK23QQmlAbstractGrpcChannel6d_funcEv(
-    const QQmlAbstractGrpcChannel *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQQmlAbstractGrpcChannel, for the
 //      function named by the key

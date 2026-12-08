@@ -8,10 +8,23 @@
     "ritual_ZNK25QAbstractExtensionFactory9extensionEP7QObjectRK7QString": [
       "address", "address", "address", "text"
     ],
+    "ritual_ZN25QAbstractExtensionFactoryC1Ev": ["address"],
     "ritual_take_QAbstractExtensionFactory": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN25QAbstractExtensionFactoryC1Ev": ["address"],
-    "ritual_meta_type_QAbstractExtensionFactory": ["address"]
+    "ritual_meta_type_QAbstractExtensionFactory": ["address"],
+    "ritual_list_make_QAbstractExtensionFactory_ptr": ["address"],
+    "ritual_list_add_QAbstractExtensionFactory_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractExtensionFactory_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QAbstractExtensionFactory_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractExtensionFactory_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QAbstractExtensionFactory_ptr": ["address"],
+    "ritual_list_meta_sequence_QAbstractExtensionFactory_ptr": ["address"]
   }
 }

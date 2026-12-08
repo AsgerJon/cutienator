@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAudioBuffer, QAudioBufferOutputPrivate, QAudioFormat
+  from . import QAudioBuffer, QAudioFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,8 +44,8 @@ class QAudioBufferOutput(QObject):
   -----------
 
   Every function of Qt's QAudioBufferOutput that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'format',
-  'audioBufferReceived', 'd_func'. It can be made from Python, in 2 ways; see
+  can call so far, 4 names in all: 'metaObject', 'tr', 'format',
+  'audioBufferReceived'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,14 +57,11 @@ class QAudioBufferOutput(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioBufferOutput::~QAudioBufferOutput()': the destructor: Python
     never removes a C++ QAudioBufferOutput.
-  - Qt's 'const QAudioBufferOutputPrivate *QAudioBufferOutput::d_func()
-    const': takes in Python what 'QAudioBufferOutputPrivate
-    *QAudioBufferOutput::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 15 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -232,7 +229,7 @@ class QAudioBufferOutput(QObject):
     #  QAudioBufferOutput::QAudioBufferOutput(QObject *parent)
     self._noteCreation(QAudioBufferOutput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QAudioBufferOutputC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAudioFormat)
@@ -267,7 +264,7 @@ class QAudioBufferOutput(QObject):
     self._noteCreation(QAudioBufferOutput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QAudioBufferOutputC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
+        self._valueOf(format), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,21 +310,3 @@ class QAudioBufferOutput(QObject):
         'r',
         self._valueOf(buffer),
     )
-
-  def d_func(self) -> Optional[QAudioBufferOutputPrivate]:
-    """
-    Calls Qt's 'QAudioBufferOutputPrivate *QAudioBufferOutput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiobufferoutput.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAudioBufferOutputPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAudioBufferOutputPrivate *QAudioBufferOutput::d_func()
-    address = self.uglySide.call('ritual_ZN18QAudioBufferOutput6d_funcEv')
-    from . import QAudioBufferOutputPrivate
-    return QAudioBufferOutputPrivate._cuteAt(address)

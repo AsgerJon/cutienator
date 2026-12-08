@@ -176,7 +176,7 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
           '4QMapI7QString8QVariantEP7QObjectPS1_')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+        self._valueOf(parameters), self._addressOf(parent),
         self._addressOf(errorString),
     )
     from . import QTextToSpeechEngine

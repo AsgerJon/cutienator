@@ -16,15 +16,6 @@
     "ritual_ZN10QtTaskTree21QSingleTaskTreeRunner5resetEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10QtTaskTree21QSingleTaskTreeRunner6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10QtTaskTree21QSingleTaskTreeRunner6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE": [
-      "nothing", "address", "address", "address", "address", "int"
-    ],
     "ritual_cute_tree_setup_handler": [
       "address", "address", "address", "address"
     ],

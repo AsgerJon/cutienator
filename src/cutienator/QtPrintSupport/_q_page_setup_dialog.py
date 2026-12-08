@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QPageSetupDialogPrivate, QPrinter
+  from . import QPrinter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,9 +44,8 @@ class QPageSetupDialog(QDialog):
   -----------
 
   Every function of Qt's QPageSetupDialog that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'exec',
-  'open', 'done', 'printer'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'exec', 'open',
+  'done', 'printer'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,16 +54,13 @@ class QPageSetupDialog(QDialog):
     own inner workings.
   - Qt's 'int QPageSetupDialog::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPageSetupDialogPrivate *QPageSetupDialog::d_func() const':
-    takes in Python what 'QPageSetupDialogPrivate
-    *QPageSetupDialog::d_func()' takes.
   - Qt's 'QPageSetupDialog::~QPageSetupDialog()': the destructor: Python
     never removes a C++ QPageSetupDialog.
 
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -271,24 +267,6 @@ class QPageSetupDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QPageSetupDialogPrivate]:
-    """
-    Calls Qt's 'QPageSetupDialogPrivate *QPageSetupDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpagesetupdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPageSetupDialogPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPageSetupDialogPrivate *QPageSetupDialog::d_func()
-    address = self.uglySide.call('ritual_ZN16QPageSetupDialog6d_funcEv')
-    from . import QPageSetupDialogPrivate
-    return QPageSetupDialogPrivate._cuteAt(address)
-
   def exec(self) -> int:
     """
     Calls Qt's 'int QPageSetupDialog::exec()'.
@@ -325,7 +303,7 @@ class QPageSetupDialog(QDialog):
     #  void QPageSetupDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN16QPageSetupDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(int)

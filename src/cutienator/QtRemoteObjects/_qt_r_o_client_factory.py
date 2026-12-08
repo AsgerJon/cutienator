@@ -240,7 +240,7 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
     #      *parent)
     address = self.uglySide.call(
         'ritual_ZN17QtROClientFactory6createERK4QUrlP7QObject',
-        self._valueOf(url), self._addressOf(parent, 'QObject'),
+        self._valueOf(url), self._addressOf(parent),
     )
     from . import QtROClientIoDevice
     return QtROClientIoDevice._cuteAt(address)

@@ -44,12 +44,11 @@ class QGeometry(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QGeometry that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'attributes',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'attributes',
   'addAttribute', 'removeAttribute', 'boundingVolumePositionAttribute',
   'minExtent', 'maxExtent', 'setBoundingVolumePositionAttribute',
   'boundingVolumePositionAttributeChanged', 'minExtentChanged',
-  'maxExtentChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'maxExtentChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +59,11 @@ class QGeometry(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QGeometry::~QGeometry()': the destructor: Python never
     removes a C++ Qt3DCore::QGeometry.
-  - Qt's 'const QGeometryPrivate *Qt3DCore::QGeometry::d_func() const': takes
-    in Python what 'QGeometryPrivate *Qt3DCore::QGeometry::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -326,40 +323,6 @@ class QGeometry(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QGeometryPrivate'])
-  @overload(WAIT['Qt3DCore.QGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QGeometry::QGeometry(QGeometryPrivate &dd, Qt3DCore::QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qgeometry.html#QGeometry
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QGeometry::QGeometry(QGeometryPrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QGeometry, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore9QGeometryC1ERNS_16QGeometryPrivateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,20 +466,3 @@ class QGeometry(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore9QGeometry16maxExtentChangedERK9QVector3D',
         self._valueOf(maxExtent),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QGeometryPrivate]:
-    """
-    Calls Qt's 'QGeometryPrivate *Qt3DCore::QGeometry::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qgeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeometryPrivate *Qt3DCore::QGeometry::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore9QGeometry6d_funcEv')
-    return Qt3DCore.QGeometryPrivate._cuteAt(address)

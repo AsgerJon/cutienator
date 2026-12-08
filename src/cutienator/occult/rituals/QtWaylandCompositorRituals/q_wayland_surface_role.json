@@ -9,12 +9,8 @@
       "address", "address"
     ],
     "ritual_ZN19QWaylandSurfaceRole4nameEv": ["address", "address"],
-    "ritual_ZN19QWaylandSurfaceRoleD1Ev": ["nothing", "address"],
     "ritual_ZN19QWaylandSurfaceRoleC1ERKS_": ["address", "address"],
-    "ritual_get_19QWaylandSurfaceRole6m_name": ["address", "address"],
-    "ritual_set_19QWaylandSurfaceRole6m_name": [
-      "nothing", "address", "address"
-    ],
+    "ritual_ZN19QWaylandSurfaceRoleD1Ev": ["nothing", "address"],
     "ritual_meta_type_QWaylandSurfaceRole": ["address"]
   }
 }

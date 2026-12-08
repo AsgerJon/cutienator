@@ -481,18 +481,10 @@ QString *ritual_ZN15QScxmlDataModel2trEPKcS1_i(
   return new QString(QScxmlDataModel::tr(s, c, n));
 }
 
-//  QScxmlDataModelPrivate *QScxmlDataModel::d_func()
+//  QScxmlDataModel::QScxmlDataModel(QObject *parent)
 extern "C" Q_DECL_EXPORT
-QScxmlDataModelPrivate *ritual_ZN15QScxmlDataModel6d_funcEv(
-    QScxmlDataModel *self) {
-  return self->d_func();
-}
-
-//  const QScxmlDataModelPrivate *QScxmlDataModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScxmlDataModelPrivate *ritual_ZNK15QScxmlDataModel6d_funcEv(
-    const QScxmlDataModel *self) {
-  return self->d_func();
+QScxmlDataModel *ritual_ZN15QScxmlDataModelC1EP7QObject(QObject *parent) {
+  return new CuteQScxmlDataModel(parent);
 }
 
 //  QScxmlDataModel *QScxmlDataModel::createScxmlDataModel(const QString
@@ -674,23 +666,4 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QScxmlDataModel__QBindable_QScxmlStateMachine(
     QBindable<QScxmlStateMachine *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QScxmlDataModel::QScxmlDataModel(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QScxmlDataModel *ritual_ZN15QScxmlDataModelC1EP7QObject(QObject *parent) {
-  return new CuteQScxmlDataModel(parent);
-}
-
-//  QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QScxmlDataModel *ritual_ZN15QScxmlDataModelC1ER22QScxmlDataModelPrivateP7QObject(
-    QScxmlDataModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQScxmlDataModel(*dd, parent);
 }

@@ -11,12 +11,12 @@
     ],
     "ritual_ZN19QTextToSpeechPluginC1Ev": ["address"],
     "ritual_ZN19QTextToSpeechPluginC1ERKS_": ["address", "address"],
-    "ritual_own_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineERK4QMapI7QString8QVariantEP7QObjectPS1_": [
-      "address", "address", "address", "address", "address"
-    ],
     "ritual_take_QTextToSpeechPlugin": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QTextToSpeechPlugin": ["address"]
+    "ritual_meta_type_QTextToSpeechPlugin": ["address"],
+    "ritual_own_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineERK4QMapI7QString8QVariantEP7QObjectPS1_": [
+      "address", "address", "address", "address", "address"
+    ]
   }
 }

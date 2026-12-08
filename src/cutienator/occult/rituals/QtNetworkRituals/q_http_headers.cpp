@@ -532,14 +532,6 @@ QDataStream *ritual_ZrsR11QDataStreamR12QHttpHeaders(
 }
 #endif  // !defined(QT_NO_DATASTREAM)
 
-//  void QHttpHeaders::verify(qsizetype pos, qsizetype n) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK12QHttpHeaders6verifyExx(
-    const QHttpHeaders *self,
-    qsizetype pos,
-    qsizetype n) {
-  self->verify(pos, n);
-}
 
 //  a std::optional<qint64> a ritual of QHttpHeaders gave
 extern "C" Q_DECL_EXPORT

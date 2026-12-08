@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDataStream, QIODevice, QRect
-  from . import QPaintEngine, QPainter, QPicturePrivate
+  from . import QPaintEngine, QPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -29,7 +29,6 @@ else:
   QDataStream = WAIT['QDataStream']
   QIODevice = WAIT['QIODevice']
   QPainter = WAIT['QPainter']
-  QPicturePrivate = WAIT['QPicturePrivate']
   QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,16 +52,14 @@ class QPicture(QPaintDevice):
   -----------
 
   Every function of Qt's QPicture that has a ritual and that Python can call
-  so far, 18 names in all: 'd_func', 'isNull', 'devType', 'size', 'data',
-  'setData', 'play', 'load', 'save', 'boundingRect', 'setBoundingRect',
-  'swap', 'detach', 'isDetached', '__rlshift__', 'paintEngine', 'metric',
-  'exec'. It can be made from Python, in 3 ways; see '__init__'.
+  so far, 16 names in all: 'isNull', 'devType', 'size', 'data', 'setData',
+  'play', 'load', 'save', 'boundingRect', 'setBoundingRect', 'swap',
+  'detach', 'isDetached', '__rlshift__', 'paintEngine', 'metric'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QPicturePrivate *QPicture::d_func() const': takes in Python
-    what 'QPicturePrivate *QPicture::d_func()' takes.
   - Qt's 'QPicture::~QPicture()': the destructor: Python removes its C++
     QPicture by it, and has no other use for it.
   - Qt's 'QPicture &QPicture::operator=(const QPicture &p)': assignment:
@@ -74,6 +71,11 @@ class QPicture(QPaintDevice):
   - Qt's 'DataPtr &QPicture::data_ptr()': gives
     'QExplicitlySharedDataPointer<QPicturePrivate>', which has no cute class
     yet.
+
+  What has no ritual
+  ------------------
+
+  4 of the 29 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -108,12 +110,6 @@ class QPicture(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPicture'
-
-  #  What C++ makes a QPicture of, unasked, where a QPicture is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QPicture is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QPicturePrivate',)
 
   #  A C++ QPicture Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -408,27 +404,6 @@ class QPicture(QPaintDevice):
         'QtGui', 'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0),
     ))
 
-  @overload(QPicturePrivate)
-  def __init__(self, data: QPicturePrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QPicture::QPicture(QPicturePrivate
-    &data)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#QPicture
-
-    Parameters
-    ----------
-
-    data : QPicturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QPicture::QPicture(QPicturePrivate &data)
-    self._noteCreation(QPicture, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPictureC1ER15QPicturePrivate',
-        self._addressOf(data),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,24 +423,6 @@ class QPicture(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPicturePrivate]:
-    """
-    Calls Qt's 'QPicturePrivate *QPicture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPicturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPicturePrivate *QPicture::d_func()
-    address = self.uglySide.call('ritual_ZN8QPicture6d_funcEv')
-    from . import QPicturePrivate
-    return QPicturePrivate._cuteAt(address)
 
   @overload(QPainter)
   @overload(NoneType)
@@ -584,34 +541,6 @@ class QPicture(QPaintDevice):
     """
     #  void QPicture::detach()
     self.uglySide.call('ritual_ZN8QPicture6detachEv')
-
-  @overload(QPainter, QDataStream, int)
-  @overload(NoneType, QDataStream, int)
-  def exec(self, p: Optional[QPainter], ds: QDataStream, i: int) -> bool:
-    """
-    Calls Qt's 'bool QPicture::exec(QPainter *p, QDataStream &ds, int i)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#exec
-
-    Parameters
-    ----------
-
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    ds : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    i : int
-      Passed on as it is.
-    """
-    #  bool QPicture::exec(QPainter *p, QDataStream &ds, int i)
-    return self.uglySide.call(
-        'ritual_ZN8QPicture4execEP8QPainterR11QDataStreami',
-        self._addressOf(p), self._addressOf(ds), i,
-    )
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:

@@ -27,11 +27,6 @@
     "ritual_ZN21QWebEngineHistoryItem4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QWebEngineHistoryItemC1EP28QWebEngineHistoryItemPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN21QWebEngineHistoryItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QWebEngineHistoryItem6d_funcEv": ["address", "address"],
     "ritual_list_make_QWebEngineHistoryItem": ["address"],
     "ritual_list_add_QWebEngineHistoryItem": [
       "nothing", "address", "address"

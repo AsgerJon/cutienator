@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -23,16 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray
-  from . import QCoapOptionPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCoapOption(CuteMixin, metaclass=MetaCute):
@@ -48,11 +41,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapOption that has a ritual and that Python can
-  call so far, 10 names in all: 'swap', 'opaqueValue', 'uintValue',
-  'stringValue', 'length', 'name', 'isValid', '__eq__', '__ne__', 'd_func'.
-  It can be made from Python, in 4 ways; see '__init__'. The data members of
-  Qt's QCoapOption that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  call so far, 9 names in all: 'swap', 'opaqueValue', 'uintValue',
+  'stringValue', 'length', 'name', 'isValid', '__eq__', '__ne__'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +56,11 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapOption &QCoapOption::operator=(QCoapOption &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QCoapOptionPrivate *QCoapOption::d_func() const': takes in
-    Python what 'QCoapOptionPrivate *QCoapOption::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 19 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -139,28 +133,12 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCoapOption, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QCoapOptionPrivate]:
-    """
-    Reads Qt's data member 'QCoapOptionPrivate * QCoapOption::d_ptr'.
-    """
-    #  reads the data member QCoapOptionPrivate * QCoapOption::d_ptr
-    address = self.uglySide.call('ritual_get_11QCoapOption5d_ptr')
-    from . import QCoapOptionPrivate
-    return QCoapOptionPrivate._cuteAt(address)
 
   def opaqueValue(self) -> QByteArray:
     """
@@ -243,20 +221,6 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QCoapOptionPrivate) -> None:
-    """
-    Writes Qt's data member 'QCoapOptionPrivate * QCoapOption::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QCoapOptionPrivate
-    if not isinstance(value, (QCoapOptionPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QCoapOptionPrivate, NoneType)
-    #  writes the data member QCoapOptionPrivate * QCoapOption::d_ptr
-    self.uglySide.call(
-        'ritual_set_11QCoapOption5d_ptr', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,24 +442,6 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QCoapOption4swapERS_', self._addressOf(other),
     )
-
-  def d_func(self) -> Optional[QCoapOptionPrivate]:
-    """
-    Calls Qt's 'QCoapOptionPrivate *QCoapOption::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapoption.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapOptionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapOptionPrivate *QCoapOption::d_func()
-    address = self.uglySide.call('ritual_ZN11QCoapOption6d_funcEv')
-    from . import QCoapOptionPrivate
-    return QCoapOptionPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QCoapOption>': the list of QCoapOption, which

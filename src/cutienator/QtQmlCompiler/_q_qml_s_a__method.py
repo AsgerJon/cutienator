@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
 
 class Method(CuteMixin, metaclass=MetaCute):
@@ -33,15 +33,12 @@ class Method(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Method that has a ritual and that Python can
-  call so far, 6 names in all: 'd_func', 'methodName', 'sourceLocation',
-  'methodType', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 5 names in all: 'methodName', 'sourceLocation', 'methodType',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const MethodPrivate *QQmlSA::Method::d_func() const': takes in
-    Python what 'MethodPrivate *QQmlSA::Method::d_func()' takes.
   - Qt's 'QQmlSA::Method::Method(Method &&a0)': takes a type Python has no
     way to hand over yet.
   - Qt's 'Method &QQmlSA::Method::operator=(const Method &a0)': assignment:
@@ -50,8 +47,11 @@ class Method(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QQmlSA::Method::~Method()': the destructor: Python removes its C++
     QQmlSA::Method by it, and has no other use for it.
-  - Qt's 'bool QQmlSA::Method::operatorEqualsImpl(const Method &a0, const
-    Method &a1)': an operator Python has no name for.
+
+  What has no ritual
+  ------------------
+
+  3 of the 14 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -82,16 +82,12 @@ class Method(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    Every function of Qt's QQmlSA::Method::Methods that has a ritual and that
-    Python can call so far, 1 name in all: 'd_func'. It can be made from
+    No function of Qt's QQmlSA::Method::Methods yet. It can be made from
     Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'const MethodsPrivate *QQmlSA::Method::Methods::d_func() const':
-      takes in Python what 'MethodsPrivate
-      *QQmlSA::Method::Methods::d_func()' takes.
     - Qt's 'QQmlSA::Method::Methods::~Methods()': the destructor: Python
       removes its C++ QQmlSA::Method::Methods by it, and has no other use for
       it.
@@ -115,6 +111,11 @@ class Method(CuteMixin, metaclass=MetaCute):
       'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no
       cute class: '__iter__' goes through the elements where the class has
       'at' and 'size'.
+
+    What has no ritual
+    ------------------
+
+    2 of the 9 functions Qt declares: 2 not a gap.
 
     What to expect
     --------------
@@ -245,26 +246,6 @@ class Method(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def d_func(self) -> Optional[QQmlSA.MethodsPrivate]:
-      """
-      Calls Qt's 'MethodsPrivate *QQmlSA::Method::Methods::d_func()'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qqmlsa-method-methods.html#d_func
-
-      Returns
-      -------
-
-      Optional[QQmlSA.MethodsPrivate]
-        The cute object standing for what Qt gave back. None when Qt gave
-        back no object.
-      """
-      #  MethodsPrivate *QQmlSA::Method::Methods::d_func()
-      address = self.uglySide.call(
-          'ritual_ZN6QQmlSA6Method7Methods6d_funcEv',
-      )
-      return QQmlSA.MethodsPrivate._cuteAt(address)
 
     @staticmethod
     def begin(*__, **_) -> Never:
@@ -556,20 +537,3 @@ class Method(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.MethodPrivate]:
-    """
-    Calls Qt's 'MethodPrivate *QQmlSA::Method::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-method.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.MethodPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  MethodPrivate *QQmlSA::Method::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA6Method6d_funcEv')
-    return QQmlSA.MethodPrivate._cuteAt(address)

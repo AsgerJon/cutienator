@@ -17,13 +17,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QObjectRegistry',
-    'QObjectRegistryAttachedType',
-    'QAbstractObjectRegistryRefPrivate',
     'QAbstractObjectRegistryRef',
-    'QMultiObjectRegistryRefPrivate',
-    'QObjectRegistryRefPrivate',
-    'QObjectRegistrySingleton',
     'QMultiObjectRegistryRef',
     'QObjectRegistryRef',
 )
@@ -31,26 +25,14 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_object_registry import QObjectRegistry
-  from ._q_object_registry_attached_type import QObjectRegistryAttachedType
-  from ._q_abstract_object_registry_ref_private import QAbstractObjectRegistryRefPrivate
   from ._q_abstract_object_registry_ref import QAbstractObjectRegistryRef
-  from ._q_multi_object_registry_ref_private import QMultiObjectRegistryRefPrivate
-  from ._q_object_registry_ref_private import QObjectRegistryRefPrivate
-  from ._q_object_registry_singleton import QObjectRegistrySingleton
   from ._q_multi_object_registry_ref import QMultiObjectRegistryRef
   from ._q_object_registry_ref import QObjectRegistryRef
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QObjectRegistry': '_q_object_registry',
-      'QObjectRegistryAttachedType': '_q_object_registry_attached_type',
-      'QAbstractObjectRegistryRefPrivate': '_q_abstract_object_registry_ref_private',
       'QAbstractObjectRegistryRef': '_q_abstract_object_registry_ref',
-      'QMultiObjectRegistryRefPrivate': '_q_multi_object_registry_ref_private',
-      'QObjectRegistryRefPrivate': '_q_object_registry_ref_private',
-      'QObjectRegistrySingleton': '_q_object_registry_singleton',
       'QMultiObjectRegistryRef': '_q_multi_object_registry_ref',
       'QObjectRegistryRef': '_q_object_registry_ref',
   }
@@ -58,12 +40,6 @@ else:
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_object_registry',
-       'QObjectRegistry.TargetGuard'):
-          'QObjectRegistry.TargetGuard',
-      ('_q_object_registry_singleton',
-       'QObjectRegistrySingleton.ObjectGuard'):
-          'QObjectRegistrySingleton.ObjectGuard',
   }
 
 

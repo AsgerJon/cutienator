@@ -27,7 +27,9 @@
     "ritual_set_23QStyleOptionProgressBar4text": [
       "nothing", "address", "text"
     ],
-    "ritual_get_23QStyleOptionProgressBar13textAlignment": ["int", "address"],
+    "ritual_get_23QStyleOptionProgressBar13textAlignment": [
+      "int", "address"
+    ],
     "ritual_set_23QStyleOptionProgressBar13textAlignment": [
       "nothing", "address", "int"
     ],

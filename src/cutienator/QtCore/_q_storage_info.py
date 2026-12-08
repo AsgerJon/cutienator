@@ -17,14 +17,13 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QByteArray, QDebug, QDir, QStorageInfoPrivate
+  from . import QByteArray, QDebug, QDir
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
   QDir = WAIT['QDir']
-  QStorageInfoPrivate = WAIT['QStorageInfoPrivate']
 
 
 class QStorageInfo(CuteMixin, metaclass=MetaCute):
@@ -44,7 +43,7 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   'subvolume', 'fileSystemType', 'name', 'displayName', 'bytesTotal',
   'bytesFree', 'bytesAvailable', 'blockSize', 'isRoot', 'isReadOnly',
   'isReady', 'isValid', 'refresh', 'mountedVolumes', 'root', '__eq__',
-  '__ne__', '__rlshift__'. It can be made from Python, in 5 ways; see
+  '__ne__', '__rlshift__'. It can be made from Python, in 4 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -58,6 +57,11 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QStorageInfo &QStorageInfo::operator=(QStorageInfo &&other)':
     assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 31 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -516,28 +520,6 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     #  QStorageInfo::QStorageInfo(const QStorageInfo &other)
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QStorageInfoPrivate)
-  def __init__(self, dd: QStorageInfoPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#QStorageInfo
-
-    Parameters
-    ----------
-
-    dd : QStorageInfoPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)
-    self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

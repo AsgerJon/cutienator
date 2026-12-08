@@ -5,8 +5,6 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN20QHttpServerResponder6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QHttpServerResponder6d_funcEv": ["address", "address"],
     "ritual_ZN20QHttpServerResponderC1EOS_": ["address", "address"],
     "ritual_ZN20QHttpServerResponderaSEOS_": [
       "address", "address", "address"
@@ -62,13 +60,6 @@
     ],
     "ritual_ZNK20QHttpServerResponder18isResponseCanceledEv": [
       "bool", "address"
-    ],
-    "ritual_ZN20QHttpServerResponderC1EP17QHttpServerStream": [
-      "address", "address"
-    ],
-    "ritual_get_20QHttpServerResponder5d_ptr": ["address", "address"],
-    "ritual_set_20QHttpServerResponder5d_ptr": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QHttpServerResponder": ["address"],
     "ritual_method_list_QHttpServerResponder": ["address"]

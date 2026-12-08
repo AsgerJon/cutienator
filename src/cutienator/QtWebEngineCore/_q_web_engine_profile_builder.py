@@ -113,7 +113,7 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
         'QtWebEngineCore',
         'ritual_ZN24QWebEngineProfileBuilder25createOffTheRecordProfileEP7Q'
         'Object',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QWebEngineProfile._cuteAt(address)
 
@@ -175,7 +175,7 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK24QWebEngineProfileBuilder13createProfileERK7QStringP7QO'
         'bject',
-        storageName, self._addressOf(parent, 'QObject'),
+        storageName, self._addressOf(parent),
     )
     return QWebEngineProfile._cuteAt(address)
 

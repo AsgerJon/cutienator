@@ -13,20 +13,8 @@
     "ritual_ZN17QJSNumberCoercion9toIntegerEd": ["int", "double"],
     "ritual_ZN17QJSNumberCoercion6equalsEdd": ["bool", "double", "double"],
     "ritual_ZN17QJSNumberCoercion13roundTowards0Ed": ["double", "double"],
-    "ritual_ZN17QJSNumberCoercionC1Ed": ["address", "double"],
-    "ritual_ZNK17QJSNumberCoercion4signEv": ["int", "address"],
-    "ritual_ZNK17QJSNumberCoercion10isDenormalEv": ["bool", "address"],
-    "ritual_ZNK17QJSNumberCoercion8exponentEv": ["int", "address"],
-    "ritual_ZNK17QJSNumberCoercion11significantEv": [
-      "unsigned long long", "address"
-    ],
-    "ritual_ZN17QJSNumberCoercion9toIntegerEv": ["int", "address"],
     "ritual_ZN17QJSNumberCoercionD1Ev": ["nothing", "address"],
     "ritual_ZN17QJSNumberCoercionC1ERKS_": ["address", "address"],
-    "ritual_get_17QJSNumberCoercion1d": ["unsigned long long", "address"],
-    "ritual_set_17QJSNumberCoercion1d": [
-      "nothing", "address", "unsigned long long"
-    ],
     "ritual_meta_type_QJSNumberCoercion": ["address"]
   }
 }

@@ -6,9 +6,6 @@
   ],
   "sigils": {
     "ritual_ZN16QMetaAssociationC1Ev": ["address"],
-    "ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAssociationInterfaceE": [
-      "address", "address"
-    ],
     "ritual_ZNK16QMetaAssociation11keyMetaTypeEv": ["address", "address"],
     "ritual_ZNK16QMetaAssociation14mappedMetaTypeEv": ["address", "address"],
     "ritual_ZNK16QMetaAssociation12canInsertKeyEv": ["bool", "address"],
@@ -73,10 +70,8 @@
     "ritual_ZNK16QMetaAssociation24createConstIteratorAtKeyEPKvS1_": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZNK16QMetaAssociation5ifaceEv": ["address", "address"],
     "ritual_ZeqRK16QMetaAssociationS1_": ["bool", "address", "address"],
     "ritual_ZneRK16QMetaAssociationS1_": ["bool", "address", "address"],
-    "ritual_ZNK16QMetaAssociation1dEv": ["address", "address"],
     "ritual_ZN16QMetaAssociationD1Ev": ["nothing", "address"],
     "ritual_ZN16QMetaAssociation13fromContainerI4QMapI7QString8QVariantEEES_v": [
       "address"

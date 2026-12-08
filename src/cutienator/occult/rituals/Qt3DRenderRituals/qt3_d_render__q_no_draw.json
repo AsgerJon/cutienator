@@ -18,7 +18,9 @@
       "address", "address"
     ],
     "ritual_ZN10Qt3DRender7QNoDrawD1Ev": ["nothing", "address"],
-    "ritual_take_Qt3DRender_QNoDraw": ["bool", "address", "chars", "address"],
+    "ritual_take_Qt3DRender_QNoDraw": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_Qt3DRender_QNoDraw": ["address"]
   }
 }

@@ -61,9 +61,7 @@
     "ritual_Zls6QDebugRK22QCanMessageDescription": [
       "address", "address", "address"
     ],
-    "ritual_ZN22QCanMessageDescription14debugStreamingE6QDebugRKS_": [
-      "address", "address", "address"
-    ],
+    "ritual_meta_type_QCanMessageDescription": ["address"],
     "ritual_list_make_QCanMessageDescription": ["address"],
     "ritual_list_add_QCanMessageDescription": [
       "nothing", "address", "address"
@@ -73,7 +71,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QCanMessageDescription": ["nothing", "address"],
-    "ritual_meta_type_QCanMessageDescription": ["address"],
     "ritual_list_meta_type_QCanMessageDescription": ["address"],
     "ritual_list_meta_sequence_QCanMessageDescription": ["address"]
   }

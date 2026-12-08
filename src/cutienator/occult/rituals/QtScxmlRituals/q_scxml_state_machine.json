@@ -5,8 +5,6 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN18QScxmlStateMachine6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QScxmlStateMachine6d_funcEv": ["address", "address"],
     "ritual_ZNK18QScxmlStateMachine10metaObjectEv": ["address", "address"],
     "ritual_ZN18QScxmlStateMachine11qt_metacastEPKc": [
       "address", "address", "chars"
@@ -18,9 +16,6 @@
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN18QScxmlStateMachineC1EPK11QMetaObjectP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN18QScxmlStateMachineC1ER25QScxmlStateMachinePrivateP7QObject": [
       "address", "address", "address"
     ],
     "ritual_ZN18QScxmlStateMachine8fromFileERK7QString": ["address", "text"],
@@ -141,12 +136,6 @@
     "ritual_ZN18QScxmlStateMachine4stopEv": ["nothing", "address"],
     "ritual_ZN18QScxmlStateMachine4initEv": ["bool", "address"],
     "ritual_ZNK18QScxmlStateMachine8isActiveEi": ["bool", "address", "int"],
-    "ritual_ZN18QScxmlStateMachine18connectToStateImplERK7QStringPK7QObjectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE": [
-      "address", "address", "text", "address", "address", "address", "int"
-    ],
-    "ritual_ZN18QScxmlStateMachine18connectToEventImplERK7QStringPK7QObjectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE": [
-      "address", "address", "text", "address", "address", "address", "int"
-    ],
     "ritual_drop_QScxmlStateMachine__QBindable_bool": ["nothing", "address"],
     "ritual_drop_QScxmlStateMachine__QBindable_QScxmlDataModel": [
       "nothing", "address"

@@ -11,10 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DLogic
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,9 +38,8 @@ class QFrameAction(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DLogic::QFrameAction that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'triggered',
-  'd_func', 'onTriggered'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'triggered'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,14 +50,11 @@ class QFrameAction(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DLogic::QFrameAction::~QFrameAction()': the destructor: Python
     never removes a C++ Qt3DLogic::QFrameAction.
-  - Qt's 'const QFrameActionPrivate *Qt3DLogic::QFrameAction::d_func()
-    const': takes in Python what 'QFrameActionPrivate
-    *Qt3DLogic::QFrameAction::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  6 of the 13 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -135,12 +130,6 @@ class QFrameAction(Qt3DCore.QComponent):
   #  The signals Qt declares in Qt3DLogic::QFrameAction, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('triggered',)
-
-  #  What C++ makes a Qt3DLogic::QFrameAction of, unasked, where a
-  #  Qt3DLogic::QFrameAction is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  Qt3DLogic::QFrameAction is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DLogic.QFrameActionPrivate',)
 
   #  A C++ Qt3DLogic::QFrameAction Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -223,42 +212,6 @@ class QFrameAction(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'])
-  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DLogic.QFrameActionPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DLogic::QFrameAction::QFrameAction(QFrameActionPrivate &dd, QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dlogic-qframeaction.html#QFrameAction
-
-    Parameters
-    ----------
-
-    dd : Qt3DLogic.QFrameActionPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DLogic::QFrameAction::QFrameAction(QFrameActionPrivate &dd, QNode
-    #      *parent)
-    self._noteCreation(QFrameAction, lambda: Rituals.callFrom(
-        'Qt3DLogic',
-        'ritual_ZN9Qt3DLogic12QFrameActionC1ERNS_19QFrameActionPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,41 +248,3 @@ class QFrameAction(Qt3DCore.QComponent):
     """
     #  void Qt3DLogic::QFrameAction::triggered(float dt)
     self.uglySide.call('ritual_ZN9Qt3DLogic12QFrameAction9triggeredEf', dt)
-
-  def d_func(self) -> Optional[Qt3DLogic.QFrameActionPrivate]:
-    """
-    Calls Qt's 'QFrameActionPrivate *Qt3DLogic::QFrameAction::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dlogic-qframeaction.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DLogic.QFrameActionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFrameActionPrivate *Qt3DLogic::QFrameAction::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DLogic12QFrameAction6d_funcEv',
-    )
-    return Qt3DLogic.QFrameActionPrivate._cuteAt(address)
-
-  @overload(float)
-  def onTriggered(self, dt: float) -> None:
-    """
-    Calls Qt's 'void Qt3DLogic::QFrameAction::onTriggered(float dt)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dlogic-qframeaction.html#onTriggered
-
-    Parameters
-    ----------
-
-    dt : float
-      Passed on as it is.
-    """
-    #  void Qt3DLogic::QFrameAction::onTriggered(float dt)
-    self.uglySide.call(
-        'ritual_ZN9Qt3DLogic12QFrameAction11onTriggeredEf', dt,
-    )

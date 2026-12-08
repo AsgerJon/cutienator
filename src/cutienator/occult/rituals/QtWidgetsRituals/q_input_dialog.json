@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QInputDialog2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QInputDialog6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QInputDialog6d_funcEv": ["address", "address"],
     "ritual_ZN12QInputDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
       "address", "address", "int"
     ],

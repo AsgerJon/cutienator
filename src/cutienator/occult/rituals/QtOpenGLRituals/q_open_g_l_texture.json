@@ -239,8 +239,6 @@
     ],
     "ritual_ZNK14QOpenGLTexture17levelofDetailBiasEv": ["float", "address"],
     "ritual_Zls6QDebugPK14QOpenGLTexture": ["address", "address", "address"],
-    "ritual_ZN14QOpenGLTexture6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QOpenGLTexture6d_funcEv": ["address", "address"],
     "ritual_drop_QOpenGLTexture__std_pair_int_int": ["nothing", "address"],
     "ritual_drop_QOpenGLTexture__std_pair_QOpenGLTexture_Filter_QOpenGLTexture_Filter": [
       "nothing", "address"

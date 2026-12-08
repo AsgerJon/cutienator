@@ -253,7 +253,7 @@ class QSignalTransition(QAbstractTransition):
     #  void QSignalTransition::setSenderObject(const QObject *sender)
     self.uglySide.call(
         'ritual_ZN17QSignalTransition15setSenderObjectEPK7QObject',
-        self._addressOf(sender, 'QObject'),
+        self._addressOf(sender),
     )
 
   @overload(QByteArray)
@@ -358,7 +358,7 @@ class QSignalTransition(QAbstractTransition):
     self._noteCreation(QSignalTransition, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState',
-        self._addressOf(sender, 'QObject'), self._bytesOf(signal),
+        self._addressOf(sender), self._bytesOf(signal),
         self._addressOf(sourceState),
     ))
 
@@ -471,22 +471,6 @@ class QSignalTransition(QAbstractTransition):
     self.uglySide.call(
         'ritual_ZN17QSignalTransition13signalChangedENS_14QPrivateSignalE',
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSignalTransitionPrivate *QSignalTransition::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsignaltransition.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSignalTransitionPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QSignalTransitionPrivate *QSignalTransition::d_func()
-    return self.uglySide.call('ritual_ZN17QSignalTransition6d_funcEv')
 
   def bindableSenderObject(self) -> QBindable:
     """

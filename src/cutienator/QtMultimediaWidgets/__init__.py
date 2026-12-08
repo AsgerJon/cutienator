@@ -17,7 +17,6 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QVideoWidgetPrivate',
     'QVideoWidget',
     'QGraphicsVideoItem',
 )
@@ -25,14 +24,12 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_video_widget_private import QVideoWidgetPrivate
   from ._q_video_widget import QVideoWidget
   from ._q_graphics_video_item import QGraphicsVideoItem
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QVideoWidgetPrivate': '_q_video_widget_private',
       'QVideoWidget': '_q_video_widget',
       'QGraphicsVideoItem': '_q_graphics_video_item',
   }

@@ -317,28 +317,8 @@ void ritual_ZN10Qt3DRender12QLayerFilter17filterModeChangedENS0_10FilterModeE(
   self->filterModeChanged(filterMode);
 }
 
-//  Qt3DRender::QLayerFilter::QLayerFilter(QLayerFilterPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QLayerFilter *ritual_ZN10Qt3DRender12QLayerFilterC1ERNS_19QLayerFilterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QLayerFilterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QLayerFilter(*dd, parent);
-}
 
-//  QLayerFilterPrivate *Qt3DRender::QLayerFilter::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QLayerFilterPrivate *ritual_ZN10Qt3DRender12QLayerFilter6d_funcEv(
-    Qt3DRender::QLayerFilter *self) {
-  return self->d_func();
-}
 
-//  const QLayerFilterPrivate *Qt3DRender::QLayerFilter::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QLayerFilterPrivate *ritual_ZNK10Qt3DRender12QLayerFilter6d_funcEv(
-    const Qt3DRender::QLayerFilter *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QLayerFilter, for the
 //      function named by the key

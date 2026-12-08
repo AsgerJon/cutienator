@@ -39,9 +39,9 @@ class QAxis(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAxis that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'addInput',
-  'removeInput', 'inputs', 'value', 'valueChanged', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'addInput',
+  'removeInput', 'inputs', 'value', 'valueChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +52,11 @@ class QAxis(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAxis::~QAxis()': the destructor: Python never removes a
     C++ Qt3DInput::QAxis.
-  - Qt's 'const QAxisPrivate *Qt3DInput::QAxis::d_func() const': takes in
-    Python what 'QAxisPrivate *Qt3DInput::QAxis::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -315,23 +313,6 @@ class QAxis(Qt3DCore.QNode):
     """
     #  void Qt3DInput::QAxis::valueChanged(float value)
     self.uglySide.call('ritual_ZN9Qt3DInput5QAxis12valueChangedEf', value)
-
-  def d_func(self) -> Optional[Qt3DInput.QAxisPrivate]:
-    """
-    Calls Qt's 'QAxisPrivate *Qt3DInput::QAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAxisPrivate *Qt3DInput::QAxis::d_func()
-    address = self.uglySide.call('ritual_ZN9Qt3DInput5QAxis6d_funcEv')
-    return Qt3DInput.QAxisPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DInput::QAxis *>': the list of Qt3DInput::QAxis, which

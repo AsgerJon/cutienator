@@ -15,28 +15,4 @@ int ritual_ZN26QDBusAbstractInterfaceBase11qt_metacallEN11QMetaObject4CallEiPPv(
   return self->qt_metacall(a0, a1, a2);
 }
 
-//  QDBusAbstractInterfaceBase::QDBusAbstractInterfaceBase(QDBusAbstractInter
-//      facePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QDBusAbstractInterfaceBase *ritual_ZN26QDBusAbstractInterfaceBaseC1ER29QDBusAbstractInterfacePrivateP7QObject(
-    QDBusAbstractInterfacePrivate *dd,
-    QObject *parent) {
-  return new QDBusAbstractInterfaceBase(*dd, parent);
-}
-
-//  QDBusAbstractInterfacePrivate *QDBusAbstractInterfaceBase::d_func()
-extern "C" Q_DECL_EXPORT
-QDBusAbstractInterfacePrivate *ritual_ZN26QDBusAbstractInterfaceBase6d_funcEv(
-    QDBusAbstractInterfaceBase *self) {
-  return self->d_func();
-}
-
-//  const QDBusAbstractInterfacePrivate *QDBusAbstractInterfaceBase::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QDBusAbstractInterfacePrivate *ritual_ZNK26QDBusAbstractInterfaceBase6d_funcEv(
-    const QDBusAbstractInterfaceBase *self) {
-  return self->d_func();
-}
-
 #endif  // !defined(QT_NO_DBUS)

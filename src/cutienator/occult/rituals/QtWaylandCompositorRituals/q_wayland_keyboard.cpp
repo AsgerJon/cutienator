@@ -39,20 +39,6 @@ QString *ritual_ZN16QWaylandKeyboard2trEPKcS1_i(
   return new QString(QWaylandKeyboard::tr(s, c, n));
 }
 
-//  QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandKeyboardPrivate *ritual_ZN16QWaylandKeyboard6d_funcEv(
-    QWaylandKeyboard *self) {
-  return self->d_func();
-}
-
-//  const QWaylandKeyboardPrivate *QWaylandKeyboard::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandKeyboardPrivate *ritual_ZNK16QWaylandKeyboard6d_funcEv(
-    const QWaylandKeyboard *self) {
-  return self->d_func();
-}
-
 //  QWaylandKeyboard::QWaylandKeyboard(QWaylandSeat *seat, QObject *parent)
 extern "C" Q_DECL_EXPORT
 QWaylandKeyboard *ritual_ZN16QWaylandKeyboardC1EP12QWaylandSeatP7QObject(
@@ -194,20 +180,6 @@ void ritual_ZN16QWaylandKeyboard18repeatDelayChangedEj(
     QWaylandKeyboard *self,
     quint32 repeatDelay) {
   self->repeatDelayChanged(repeatDelay);
-}
-
-//  void QWaylandKeyboard::focusDestroyed(void *data)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QWaylandKeyboard14focusDestroyedEPv(
-    QWaylandKeyboard *self,
-    void *data) {
-  self->focusDestroyed(data);
-}
-
-//  void QWaylandKeyboard::updateKeymap()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QWaylandKeyboard12updateKeymapEv(QWaylandKeyboard *self) {
-  self->updateKeymap();
 }
 
 //  void QWaylandKeyboard::setFocus(QWaylandSurface *surface)

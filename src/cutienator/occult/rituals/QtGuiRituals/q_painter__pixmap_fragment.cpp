@@ -3,6 +3,8 @@
 #include <QtGui/qpainter.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  PixmapFragment QPainter::PixmapFragment::create(const QPointF &pos, const
 //      QRectF &sourceRect, qreal scaleX, qreal scaleY, qreal rotation, qreal
@@ -25,18 +27,6 @@ QPainter::PixmapFragment *ritual_ZN8QPainter14PixmapFragment6createERK7QPointFRK
           opacity));
 }
 
-//  QPainter::PixmapFragment::~PixmapFragment()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QPainter14PixmapFragmentD1Ev(QPainter::PixmapFragment *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QPainter::PixmapFragment::PixmapFragment()
 extern "C" Q_DECL_EXPORT
 QPainter::PixmapFragment *ritual_ZN8QPainter14PixmapFragmentC1Ev() {
@@ -49,6 +39,12 @@ extern "C" Q_DECL_EXPORT
 QPainter::PixmapFragment *ritual_ZN8QPainter14PixmapFragmentC1ERKS0_(
     const QPainter::PixmapFragment *other) {
   return new QPainter::PixmapFragment(*other);
+}
+
+//  QPainter::PixmapFragment::~PixmapFragment()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8QPainter14PixmapFragmentD1Ev(QPainter::PixmapFragment *self) {
+  delete self;
 }
 
 //  reads the data member qreal QPainter::PixmapFragment::x
@@ -201,6 +197,13 @@ void ritual_set_8QPainter14PixmapFragment7opacity(
   self->opacity = value;
 }
 
+//  the QMetaType of QPainter::PixmapFragment, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPainter_PixmapFragment() {
+  return new QMetaType(QMetaType::fromType<QPainter::PixmapFragment>());
+}
+
 //  QList<QPainter::PixmapFragment>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QPainter::PixmapFragment> *ritual_list_make_QPainter__PixmapFragment() {
@@ -237,19 +240,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPainter__PixmapFragment(
     QList<QPainter::PixmapFragment> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPainter::PixmapFragment, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPainter_PixmapFragment() {
-  return new QMetaType(QMetaType::fromType<QPainter::PixmapFragment>());
 }
 
 //  the QMetaType of QList<QPainter::PixmapFragment>, as QMetaType::fromType

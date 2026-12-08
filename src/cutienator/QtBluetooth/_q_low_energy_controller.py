@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -24,8 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from . import QBluetoothAddress, QBluetoothDeviceInfo, QBluetoothUuid
   from . import QLowEnergyAdvertisingData, QLowEnergyAdvertisingParameters
-  from . import QLowEnergyConnectionParameters, QLowEnergyControllerPrivate
-  from . import QLowEnergyService, QLowEnergyServiceData
+  from . import QLowEnergyConnectionParameters, QLowEnergyService
+  from . import QLowEnergyServiceData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -55,7 +53,7 @@ class QLowEnergyController(QObject):
   -----------
 
   Every function of Qt's QLowEnergyController that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr',
+  Python can call so far, 34 names in all: 'metaObject', 'tr',
   'createCentral', 'createPeripheral', 'localAddress', 'remoteAddress',
   'remoteDeviceUuid', 'remoteName', 'state', 'remoteAddressType',
   'setRemoteAddressType', 'connectToDevice', 'disconnectFromDevice',
@@ -63,10 +61,9 @@ class QLowEnergyController(QObject):
   'stopAdvertising', 'addService', 'requestConnectionUpdate', 'error',
   'errorString', 'role', 'mtu', 'readRssi', 'connected', 'disconnected',
   'stateChanged', 'errorOccurred', 'mtuChanged', 'rssiRead',
-  'serviceDiscovered', 'discoveryFinished', 'connectionUpdated', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QLowEnergyController that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  'serviceDiscovered', 'discoveryFinished', 'connectionUpdated'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,14 +74,11 @@ class QLowEnergyController(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QLowEnergyController::~QLowEnergyController()': the destructor:
     Python never removes a C++ QLowEnergyController.
-  - Qt's 'const QLowEnergyControllerPrivate *QLowEnergyController::d_func()
-    const': takes in Python what 'QLowEnergyControllerPrivate
-    *QLowEnergyController::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 45 functions Qt declares: 2 not a gap.
+  6 of the 45 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -242,8 +236,7 @@ class QLowEnergyController(QObject):
         'QtBluetooth',
         'ritual_ZN20QLowEnergyController13createCentralERK20QBluetoothDevic'
         'eInfoP7QObject',
-        CuteMixin._valueOf(remoteDevice), CuteMixin._addressOf(parent,
-        'QObject'),
+        CuteMixin._valueOf(remoteDevice), CuteMixin._addressOf(parent),
     )
     return QLowEnergyController._cuteAt(address)
 
@@ -294,7 +287,7 @@ class QLowEnergyController(QObject):
         'ritual_ZN20QLowEnergyController13createCentralERK20QBluetoothDevic'
         'eInfoRK17QBluetoothAddressP7QObject',
         CuteMixin._valueOf(remoteDevice), CuteMixin._valueOf(localDevice),
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QLowEnergyController._cuteAt(address)
 
@@ -338,8 +331,7 @@ class QLowEnergyController(QObject):
         'QtBluetooth',
         'ritual_ZN20QLowEnergyController16createPeripheralERK17QBluetoothAd'
         'dressP7QObject',
-        CuteMixin._valueOf(localDevice), CuteMixin._addressOf(parent,
-        'QObject'),
+        CuteMixin._valueOf(localDevice), CuteMixin._addressOf(parent),
     )
     return QLowEnergyController._cuteAt(address)
 
@@ -376,7 +368,7 @@ class QLowEnergyController(QObject):
     address = Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN20QLowEnergyController16createPeripheralEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QLowEnergyController._cuteAt(address)
 
@@ -405,30 +397,12 @@ class QLowEnergyController(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLowEnergyController, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QLowEnergyControllerPrivate]:
-    """
-    Reads Qt's data member 'QLowEnergyControllerPrivate *
-    QLowEnergyController::d_ptr'.
-    """
-    #  reads the data member QLowEnergyControllerPrivate *
-    #      QLowEnergyController::d_ptr
-    address = self.uglySide.call('ritual_get_20QLowEnergyController5d_ptr')
-    from . import QLowEnergyControllerPrivate
-    return QLowEnergyControllerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -661,23 +635,6 @@ class QLowEnergyController(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QLowEnergyControllerPrivate) -> None:
-    """
-    Writes Qt's data member 'QLowEnergyControllerPrivate *
-    QLowEnergyController::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QLowEnergyControllerPrivate
-    if not isinstance(value, (QLowEnergyControllerPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QLowEnergyControllerPrivate, NoneType)
-    #  writes the data member QLowEnergyControllerPrivate *
-    #      QLowEnergyController::d_ptr
-    self.uglySide.call(
-        'ritual_set_20QLowEnergyController5d_ptr', self._addressOf(value),
-    )
-
   @overload(RemoteAddressType)
   def setRemoteAddressType(self, type: RemoteAddressType) -> None:
     """
@@ -712,85 +669,6 @@ class QLowEnergyController(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QBluetoothAddress)
-  @overload(QBluetoothAddress, QObject)
-  @overload(QBluetoothAddress, NoneType)
-  def __init__(
-      self,
-      localDevice: QBluetoothAddress,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLowEnergyController::QLowEnergyController(const QBluetoothAddress
-    &localDevice, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergycontroller.html#QLowEnergyController
-
-    Parameters
-    ----------
-
-    localDevice : QBluetoothAddress
-      Passed on as a value: Qt reads the C++ QBluetoothAddress, which stays
-      Python's own.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLowEnergyController::QLowEnergyController(const QBluetoothAddress
-    #      &localDevice, QObject *parent)
-    self._noteCreation(QLowEnergyController, lambda: Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN20QLowEnergyControllerC1ERK17QBluetoothAddressP7QObject',
-        self._valueOf(localDevice), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QBluetoothDeviceInfo, QBluetoothAddress)
-  @overload(QBluetoothDeviceInfo, QBluetoothAddress, QObject)
-  @overload(QBluetoothDeviceInfo, QBluetoothAddress, NoneType)
-  def __init__(
-      self,
-      remoteDevice: QBluetoothDeviceInfo,
-      localDevice: QBluetoothAddress,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLowEnergyController::QLowEnergyController(const QBluetoothDeviceInfo
-    &remoteDevice, const QBluetoothAddress &localDevice, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergycontroller.html#QLowEnergyController
-
-    Parameters
-    ----------
-
-    remoteDevice : QBluetoothDeviceInfo
-      Passed on as a value: Qt reads the C++ QBluetoothDeviceInfo, which
-      stays Python's own.
-
-    localDevice : QBluetoothAddress
-      Passed on as a value: Qt reads the C++ QBluetoothAddress, which stays
-      Python's own.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLowEnergyController::QLowEnergyController(const QBluetoothDeviceInfo
-    #      &remoteDevice, const QBluetoothAddress &localDevice, QObject
-    #      *parent)
-    self._noteCreation(QLowEnergyController, lambda: Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN20QLowEnergyControllerC1ERK20QBluetoothDeviceInfoRK17QBlu'
-        'etoothAddressP7QObject',
-        self._valueOf(remoteDevice), self._valueOf(localDevice),
-        self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,7 +761,7 @@ class QLowEnergyController(QObject):
     address = self.uglySide.call(
         'ritual_ZN20QLowEnergyController19createServiceObjectERK14QBluetoot'
         'hUuidP7QObject',
-        self._valueOf(service), self._addressOf(parent, 'QObject'),
+        self._valueOf(service), self._addressOf(parent),
     )
     from . import QLowEnergyService
     return QLowEnergyService._cuteAt(address)
@@ -986,7 +864,7 @@ class QLowEnergyController(QObject):
     address = self.uglySide.call(
         'ritual_ZN20QLowEnergyController10addServiceERK21QLowEnergyServiceD'
         'ataP7QObject',
-        self._valueOf(service), self._addressOf(parent, 'QObject'),
+        self._valueOf(service), self._addressOf(parent),
     )
     from . import QLowEnergyService
     return QLowEnergyService._cuteAt(address)
@@ -1189,21 +1067,3 @@ class QLowEnergyController(QObject):
         'onnectionParameters',
         self._valueOf(parameters),
     )
-
-  def d_func(self) -> Optional[QLowEnergyControllerPrivate]:
-    """
-    Calls Qt's 'QLowEnergyControllerPrivate *QLowEnergyController::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlowenergycontroller.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLowEnergyControllerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLowEnergyControllerPrivate *QLowEnergyController::d_func()
-    address = self.uglySide.call('ritual_ZN20QLowEnergyController6d_funcEv')
-    from . import QLowEnergyControllerPrivate
-    return QLowEnergyControllerPrivate._cuteAt(address)

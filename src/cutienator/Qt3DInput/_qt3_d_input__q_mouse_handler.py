@@ -39,12 +39,11 @@ class QMouseHandler(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DInput::QMouseHandler that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr',
+  Python can call so far, 17 names in all: 'metaObject', 'tr',
   'sourceDevice', 'containsMouse', 'setSourceDevice', 'sourceDeviceChanged',
   'containsMouseChanged', 'clicked', 'doubleClicked', 'entered', 'exited',
   'pressed', 'released', 'pressAndHold', 'positionChanged', 'wheel',
-  'setContainsMouse', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setContainsMouse'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +54,11 @@ class QMouseHandler(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QMouseHandler::~QMouseHandler()': the destructor: Python
     never removes a C++ Qt3DInput::QMouseHandler.
-  - Qt's 'const QMouseHandlerPrivate *Qt3DInput::QMouseHandler::d_func()
-    const': takes in Python what 'QMouseHandlerPrivate
-    *Qt3DInput::QMouseHandler::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  4 of the 25 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -562,23 +558,3 @@ class QMouseHandler(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput13QMouseHandler5wheelEPNS_11QWheelEventE',
         self._addressOf(wheel),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QMouseHandlerPrivate]:
-    """
-    Calls Qt's 'QMouseHandlerPrivate *Qt3DInput::QMouseHandler::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qmousehandler.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QMouseHandlerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMouseHandlerPrivate *Qt3DInput::QMouseHandler::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput13QMouseHandler6d_funcEv',
-    )
-    return Qt3DInput.QMouseHandlerPrivate._cuteAt(address)

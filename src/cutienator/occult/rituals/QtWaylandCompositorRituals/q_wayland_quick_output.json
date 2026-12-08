@@ -53,9 +53,6 @@
     "ritual_ZN19QWaylandQuickOutput17componentCompleteEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QWaylandQuickOutput16doFrameCallbacksEv": [
-      "nothing", "address"
-    ],
     "ritual_cast_QWaylandQuickOutput_QQmlParserStatus": [
       "address", "address"
     ],
@@ -71,22 +68,6 @@
     ],
     "ritual_drop_QWaylandQuickOutput__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_get_19QWaylandQuickOutput10m_children": ["address", "address"],
-    "ritual_set_19QWaylandQuickOutput10m_children": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QWaylandQuickOutput17m_updateScheduled": [
-      "bool", "address"
-    ],
-    "ritual_set_19QWaylandQuickOutput17m_updateScheduled": [
-      "nothing", "address", "bool"
-    ],
-    "ritual_get_19QWaylandQuickOutput24m_automaticFrameCallback": [
-      "bool", "address"
-    ],
-    "ritual_set_19QWaylandQuickOutput24m_automaticFrameCallback": [
-      "nothing", "address", "bool"
     ]
   }
 }

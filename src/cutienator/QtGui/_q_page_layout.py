@@ -42,14 +42,14 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPageLayout that has a ritual and that Python can
-  call so far, 31 names in all: 'swap', 'isEquivalentTo', 'isValid',
+  call so far, 30 names in all: 'swap', 'isEquivalentTo', 'isValid',
   'setMode', 'mode', 'setPageSize', 'pageSize', 'setOrientation',
   'orientation', 'setUnits', 'units', 'setMargins', 'setLeftMargin',
   'setRightMargin', 'setTopMargin', 'setBottomMargin', 'margins',
   'marginsPoints', 'marginsPixels', 'setMinimumMargins', 'minimumMargins',
   'maximumMargins', 'fullRect', 'fullRectPoints', 'fullRectPixels',
-  'paintRect', 'paintRectPoints', 'paintRectPixels', 'equals', '__eq__',
-  '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  'paintRect', 'paintRectPoints', 'paintRectPixels', '__eq__', '__ne__'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +60,11 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPageLayout::~QPageLayout()': the destructor: Python removes its
     C++ QPageLayout by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 40 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -542,25 +547,6 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
-
-  @overload(THIS)
-  def equals(self, other: QPageLayout) -> bool:
-    """
-    Calls Qt's 'bool QPageLayout::equals(const QPageLayout &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpagelayout.html#equals
-
-    Parameters
-    ----------
-
-    other : QPageLayout
-      Passed on as a value: Qt reads the C++ QPageLayout, which stays
-      Python's own.
-    """
-    #  bool QPageLayout::equals(const QPageLayout &other) const
-    return self.uglySide.call(
-        'ritual_ZNK11QPageLayout6equalsERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@
 #include <QtWidgets/qprogressbar.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1235,19 +1236,6 @@ void ritual_ZNK12QProgressBar15initStyleOptionEP23QStyleOptionProgressBar(
     const QProgressBar *self,
     QStyleOptionProgressBar *option) {
   self->initStyleOption(option);
-}
-
-//  QProgressBarPrivate *QProgressBar::d_func()
-extern "C" Q_DECL_EXPORT
-QProgressBarPrivate *ritual_ZN12QProgressBar6d_funcEv(QProgressBar *self) {
-  return self->d_func();
-}
-
-//  const QProgressBarPrivate *QProgressBar::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProgressBarPrivate *ritual_ZNK12QProgressBar6d_funcEv(
-    const QProgressBar *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQProgressBar, for the function named by

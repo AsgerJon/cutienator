@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -774,20 +775,6 @@ QString *ritual_ZN13QRasterWindow2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QRasterWindow::tr(s, c, n));
-}
-
-//  QRasterWindowPrivate *QRasterWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QRasterWindowPrivate *ritual_ZN13QRasterWindow6d_funcEv(
-    QRasterWindow *self) {
-  return self->d_func();
-}
-
-//  const QRasterWindowPrivate *QRasterWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRasterWindowPrivate *ritual_ZNK13QRasterWindow6d_funcEv(
-    const QRasterWindow *self) {
-  return self->d_func();
 }
 
 //  QRasterWindow::QRasterWindow(QWindow *parent)

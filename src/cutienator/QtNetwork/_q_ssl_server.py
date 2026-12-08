@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QSslConfiguration, QSslError, QSslPreSharedKeyAuthenticator
-  from . import QSslServerPrivate, QSslSocket
+  from . import QSslSocket
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,12 +48,12 @@ class QSslServer(QTcpServer):
   -----------
 
   Every function of Qt's QSslServer that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'setSslConfiguration',
+  call so far, 15 names in all: 'metaObject', 'tr', 'setSslConfiguration',
   'sslConfiguration', 'setHandshakeTimeout', 'handshakeTimeout', 'sslErrors',
   'peerVerifyError', 'errorOccurred', 'preSharedKeyAuthenticationRequired',
   'alertSent', 'alertReceived', 'handshakeInterruptedOnError',
-  'startedEncryptionHandshake', 'incomingConnection', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'startedEncryptionHandshake', 'incomingConnection'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +64,11 @@ class QSslServer(QTcpServer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSslServer::~QSslServer()': the destructor: Python never removes a
     C++ QSslServer.
-  - Qt's 'const QSslServerPrivate *QSslServer::d_func() const': takes in
-    Python what 'QSslServerPrivate *QSslServer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 27 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 27 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -290,7 +288,7 @@ class QSslServer(QTcpServer):
     #  QSslServer::QSslServer(QObject *parent)
     self._noteCreation(QSslServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QSslServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,21 +595,3 @@ class QSslServer(QTcpServer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslServer18incomingConnectionEx'
     self.uglySide.call(ritual, socket)
-
-  def d_func(self) -> Optional[QSslServerPrivate]:
-    """
-    Calls Qt's 'QSslServerPrivate *QSslServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsslserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSslServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSslServerPrivate *QSslServer::d_func()
-    address = self.uglySide.call('ritual_ZN10QSslServer6d_funcEv')
-    from . import QSslServerPrivate
-    return QSslServerPrivate._cuteAt(address)

@@ -8,10 +8,10 @@
     "ritual_ZN11QAccessible18ActivationObserver26accessibilityActiveChangedEb": [
       "nothing", "address", "bool"
     ],
+    "ritual_ZN11QAccessible18ActivationObserverC1Ev": ["address"],
     "ritual_take_QAccessible_ActivationObserver": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN11QAccessible18ActivationObserverC1Ev": ["address"],
     "ritual_meta_type_QAccessible_ActivationObserver": ["address"]
   }
 }

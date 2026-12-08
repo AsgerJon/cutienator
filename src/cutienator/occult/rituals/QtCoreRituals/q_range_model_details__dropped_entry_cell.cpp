@@ -4,6 +4,7 @@
 #if QT_CONFIG(rangemodel)
 #if !defined(Q_QDOC)
 #include <QtCore/qrangemodel.h>
+#include <QtCore/qmetatype.h>
 
 //  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell()
 extern "C" Q_DECL_EXPORT
@@ -36,29 +37,19 @@ bool ritual_ZN18QRangeModelDetailsneERKNS_16DroppedEntryCellES2_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QRangeModelDetails::DroppedEntryCell::~DroppedEntryCell()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QRangeModelDetails16DroppedEntryCellD1Ev(
-    QRangeModelDetails::DroppedEntryCell *self) {
-  delete self;
-}
-
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
-
 //  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell(const
 //      QRangeModelDetails::DroppedEntryCell &other)
 extern "C" Q_DECL_EXPORT
 QRangeModelDetails::DroppedEntryCell *ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_(
     const QRangeModelDetails::DroppedEntryCell *other) {
   return new QRangeModelDetails::DroppedEntryCell(*other);
+}
+
+//  QRangeModelDetails::DroppedEntryCell::~DroppedEntryCell()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRangeModelDetails16DroppedEntryCellD1Ev(
+    QRangeModelDetails::DroppedEntryCell *self) {
+  delete self;
 }
 
 //  reads the data member int QRangeModelDetails::DroppedEntryCell::m_row
@@ -90,18 +81,6 @@ void ritual_set_18QRangeModelDetails16DroppedEntryCell8m_column(
     int value) {
   self->m_column = value;
 }
-
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
 
 //  the QMetaType of QRangeModelDetails::DroppedEntryCell, as
 //      QMetaType::fromType gives it

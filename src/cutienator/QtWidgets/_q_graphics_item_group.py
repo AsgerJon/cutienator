@@ -46,23 +46,20 @@ class QGraphicsItemGroup(QGraphicsItem):
   -----------
 
   Every function of Qt's QGraphicsItemGroup that has a ritual and that Python
-  can call so far, 8 names in all: 'addToGroup', 'removeFromGroup',
-  'boundingRect', 'paint', 'isObscuredBy', 'opaqueArea', 'type', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'addToGroup', 'removeFromGroup',
+  'boundingRect', 'paint', 'isObscuredBy', 'opaqueArea', 'type'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsItemGroup::~QGraphicsItemGroup()': the destructor: Python
     never removes a C++ QGraphicsItemGroup.
-  - Qt's 'const QGraphicsItemGroupPrivate *QGraphicsItemGroup::d_func()
-    const': takes in Python what 'QGraphicsItemGroupPrivate
-    *QGraphicsItemGroup::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 forbidden.
+  4 of the 13 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -342,19 +339,3 @@ class QGraphicsItemGroup(QGraphicsItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsItemGroupPrivate *QGraphicsItemGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitemgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsItemGroupPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsItemGroupPrivate *QGraphicsItemGroup::d_func()
-    return self.uglySide.call('ritual_ZN18QGraphicsItemGroup6d_funcEv')

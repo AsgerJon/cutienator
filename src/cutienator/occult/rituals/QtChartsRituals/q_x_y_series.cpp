@@ -349,13 +349,6 @@ QString *ritual_ZN9QXYSeries2trEPKcS1_i(
   return new QString(QXYSeries::tr(s, c, n));
 }
 
-//  QXYSeries::QXYSeries(QXYSeriesPrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QXYSeries *ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject(
-    QXYSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQXYSeries(*d, parent);
-}
 
 //  QXYSeries::~QXYSeries()
 extern "C" Q_DECL_EXPORT
@@ -1114,18 +1107,7 @@ void ritual_ZN9QXYSeries17markerSizeChangedEd(QXYSeries *self, qreal size) {
   self->markerSizeChanged(size);
 }
 
-//  QXYSeriesPrivate *QXYSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QXYSeriesPrivate *ritual_ZN9QXYSeries6d_funcEv(QXYSeries *self) {
-  return self->d_func();
-}
 
-//  const QXYSeriesPrivate *QXYSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QXYSeriesPrivate *ritual_ZNK9QXYSeries6d_funcEv(
-    const QXYSeries *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQXYSeries, for the function named by the
 //      key

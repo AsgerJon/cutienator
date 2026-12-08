@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtMultimedia/qvideoframe.h>
 #include <QtGui/qmatrix4x4.h>
+#include <QtCore/qmetatype.h>
 
 //  QVideoFrameFormat::QVideoFrameFormat()
 extern "C" Q_DECL_EXPORT
@@ -371,12 +372,6 @@ QString *ritual_ZN17QVideoFrameFormat19pixelFormatToStringENS_11PixelFormatE(
     QVideoFrameFormat::PixelFormat pixelFormat) {
   return new QString(QVideoFrameFormat::pixelFormatToString(pixelFormat));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QVideoFrameFormat, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

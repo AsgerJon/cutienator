@@ -1,32 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplacesearchresult.h, Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplacesearchresult.h>
 #include <QtCore/qstring.h>
 #include <QtLocation/qplaceicon.h>
 #include <QtCore/qlist.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/qplacesearchresult.h>
-#include <QtLocation/private/qplacesearchresult_p.h>
-#include <QtLocation/qplaceresult.h>
-#include <QtCore/qnumeric.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtlocation/src/location/places/qplacesearchresult.cpp, line 22, as _ZNK18QPlaceSearchResult6d_funcEv
-inline const QPlaceSearchResultPrivate *QPlaceSearchResult::d_func() const
-{
-    return static_cast<const QPlaceSearchResultPrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QPlaceSearchResult::QPlaceSearchResult()
 extern "C" Q_DECL_EXPORT
@@ -111,18 +89,10 @@ void ritual_ZN18QPlaceSearchResult7setIconERK10QPlaceIcon(
   self->setIcon(*icon);
 }
 
-//  QPlaceSearchResult::QPlaceSearchResult(QPlaceSearchResultPrivate *d)
+//  the QMetaType of QPlaceSearchResult, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QPlaceSearchResult *ritual_ZN18QPlaceSearchResultC1EP25QPlaceSearchResultPrivate(
-    QPlaceSearchResultPrivate *d) {
-  return new QPlaceSearchResult(d);
-}
-
-//  const QPlaceSearchResultPrivate *QPlaceSearchResult::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceSearchResultPrivate *ritual_ZNK18QPlaceSearchResult6d_funcEv(
-    const QPlaceSearchResult *self) {
-  return self->d_func();
+QMetaType *ritual_meta_type_QPlaceSearchResult() {
+  return new QMetaType(QMetaType::fromType<QPlaceSearchResult>());
 }
 
 //  QList<QPlaceSearchResult>::QList()
@@ -159,18 +129,6 @@ QPlaceSearchResult *ritual_list_at_QPlaceSearchResult(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlaceSearchResult(QList<QPlaceSearchResult> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPlaceSearchResult, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPlaceSearchResult() {
-  return new QMetaType(QMetaType::fromType<QPlaceSearchResult>());
 }
 
 //  the QMetaType of QList<QPlaceSearchResult>, as QMetaType::fromType gives

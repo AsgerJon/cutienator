@@ -11,9 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -42,13 +40,11 @@ class QDoubleValidator(QValidator):
   -----------
 
   Every function of Qt's QDoubleValidator that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'validate', 'fixup',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'validate', 'fixup',
   'setRange', 'setBottom', 'setTop', 'setDecimals', 'setNotation', 'bottom',
   'top', 'decimals', 'notation', 'bottomChanged', 'topChanged',
-  'decimalsChanged', 'notationChanged', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QDoubleValidator that
-  Python can read are attributes, 3 in all: 'b', 't', 'dec'; see the section
-  'NAMESPACE'.
+  'decimalsChanged', 'notationChanged'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +55,11 @@ class QDoubleValidator(QValidator):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDoubleValidator::~QDoubleValidator()': the destructor: Python
     never removes a C++ QDoubleValidator.
-  - Qt's 'const QDoubleValidatorPrivate *QDoubleValidator::d_func() const':
-    takes in Python what 'QDoubleValidatorPrivate
-    *QDoubleValidator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -166,44 +159,12 @@ class QDoubleValidator(QValidator):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDoubleValidator, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  b = Field()
-  t = Field()
-  dec = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @b.GET
-  def _getB(self) -> float:
-    """
-    Reads Qt's data member 'double QDoubleValidator::b'.
-    """
-    #  reads the data member double QDoubleValidator::b
-    return self.uglySide.call('ritual_get_16QDoubleValidator1b')
-
-  @t.GET
-  def _getT(self) -> float:
-    """
-    Reads Qt's data member 'double QDoubleValidator::t'.
-    """
-    #  reads the data member double QDoubleValidator::t
-    return self.uglySide.call('ritual_get_16QDoubleValidator1t')
-
-  @dec.GET
-  def _getDec(self) -> int:
-    """
-    Reads Qt's data member 'int QDoubleValidator::dec'.
-    """
-    #  reads the data member int QDoubleValidator::dec
-    return self.uglySide.call('ritual_get_16QDoubleValidator3dec')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -316,39 +277,6 @@ class QDoubleValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @b.SET
-  def _setB(self, value: float) -> None:
-    """
-    Writes Qt's data member 'double QDoubleValidator::b'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('b', value, int, float)
-    #  writes the data member double QDoubleValidator::b
-    self.uglySide.call('ritual_set_16QDoubleValidator1b', value)
-
-  @t.SET
-  def _setT(self, value: float) -> None:
-    """
-    Writes Qt's data member 'double QDoubleValidator::t'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('t', value, int, float)
-    #  writes the data member double QDoubleValidator::t
-    self.uglySide.call('ritual_set_16QDoubleValidator1t', value)
-
-  @dec.SET
-  def _setDec(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QDoubleValidator::dec'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('dec', value, int)
-    #  writes the data member int QDoubleValidator::dec
-    self.uglySide.call('ritual_set_16QDoubleValidator3dec', value)
 
   @overload(float, float, int)
   def setRange(self, bottom: float, top: float, decimals: int) -> None:
@@ -500,7 +428,7 @@ class QDoubleValidator(QValidator):
     #  QDoubleValidator::QDoubleValidator(QObject *parent)
     self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDoubleValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(float, float, int)
@@ -541,7 +469,7 @@ class QDoubleValidator(QValidator):
     #      decimals, QObject *parent)
     self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDoubleValidatorC1EddiP7QObject',
-        bottom, top, decimals, self._addressOf(parent, 'QObject'),
+        bottom, top, decimals, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,19 +595,3 @@ class QDoubleValidator(QValidator):
         'ritual_ZN16QDoubleValidator15notationChangedENS_8NotationE',
         notation.value,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QDoubleValidatorPrivate *QDoubleValidator::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdoublevalidator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QDoubleValidatorPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QDoubleValidatorPrivate *QDoubleValidator::d_func()
-    return self.uglySide.call('ritual_ZN16QDoubleValidator6d_funcEv')

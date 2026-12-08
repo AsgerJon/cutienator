@@ -539,19 +539,6 @@ QString *ritual_ZN11QSerialPort2trEPKcS1_i(
   return new QString(QSerialPort::tr(s, c, n));
 }
 
-//  QSerialPortPrivate *QSerialPort::d_func()
-extern "C" Q_DECL_EXPORT
-QSerialPortPrivate *ritual_ZN11QSerialPort6d_funcEv(QSerialPort *self) {
-  return self->d_func();
-}
-
-//  const QSerialPortPrivate *QSerialPort::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSerialPortPrivate *ritual_ZNK11QSerialPort6d_funcEv(
-    const QSerialPort *self) {
-  return self->d_func();
-}
-
 //  QSerialPort::QSerialPort(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QSerialPort *ritual_ZN11QSerialPortC1EP7QObject(QObject *parent) {
@@ -1109,6 +1096,17 @@ qint64 ritual_own_ZN11QSerialPort12readLineDataEPcx(
       maxSize);
 }
 
+//  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN11QSerialPort9writeDataEPKcx(
+    QSerialPort *self,
+    const char *data,
+    qint64 maxSize) {
+  return static_cast<OwnQSerialPort *>(self)->OwnQSerialPort::writeData(
+      data,
+      maxSize);
+}
+
 //  a QBindable<QSerialPort::DataBits> a ritual of QSerialPort gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSerialPort__QBindable_QSerialPort_DataBits(
@@ -1148,19 +1146,4 @@ void ritual_drop_QSerialPort__QBindable_QSerialPort_SerialPortError(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSerialPort__QBindable_bool(QBindable<bool> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
-extern "C" Q_DECL_EXPORT
-qint64 ritual_own_ZN11QSerialPort9writeDataEPKcx(
-    QSerialPort *self,
-    const char *data,
-    qint64 maxSize) {
-  return static_cast<OwnQSerialPort *>(self)->OwnQSerialPort::writeData(
-      data,
-      maxSize);
 }

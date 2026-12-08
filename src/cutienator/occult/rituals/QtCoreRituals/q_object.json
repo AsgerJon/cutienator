@@ -18,8 +18,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN7QObject2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN7QObject6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QObject6d_funcEv": ["address", "address"],
     "ritual_ZN7QObjectC1EPS_": ["address", "address"],
     "ritual_ZN7QObjectD1Ev": ["nothing", "address"],
     "ritual_ZN7QObject5eventEP6QEvent": ["bool", "address", "address"],
@@ -128,22 +126,6 @@
     ],
     "ritual_ZN7QObject16disconnectNotifyERK11QMetaMethod": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN7QObjectC1ER14QObjectPrivatePS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN7QObject15doSetObjectNameERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN7QObject13doSetPropertyEPKcRK8QVariantPS2_": [
-      "bool", "address", "chars", "address", "address"
-    ],
-    "ritual_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject": [
-      "address", "address", "address", "address", "address", "address",
-      "int", "address", "address"
-    ],
-    "ritual_ZN7QObject14disconnectImplEPKS_PPvS1_S3_PK11QMetaObject": [
-      "bool", "address", "address", "address", "address", "address"
     ],
     "ritual_take_QObject": ["bool", "address", "chars", "address"],
     "ritual_method_list_QObject": ["address"],

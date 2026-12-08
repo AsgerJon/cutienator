@@ -691,44 +691,11 @@ void ritual_ZN12QPainterPathmIERKS_(
   self->operator-=(*other);
 }
 
-//  void QPainterPath::ensureData()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPainterPath10ensureDataEv(QPainterPath *self) {
-  self->ensureData();
-}
 
-//  void QPainterPath::ensureData_helper()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPainterPath17ensureData_helperEv(QPainterPath *self) {
-  self->ensureData_helper();
-}
 
-//  void QPainterPath::setDirty(bool a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPainterPath8setDirtyEb(QPainterPath *self, bool a0) {
-  self->setDirty(a0);
-}
 
-//  void QPainterPath::computeBoundingRect() const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK12QPainterPath19computeBoundingRectEv(
-    const QPainterPath *self) {
-  self->computeBoundingRect();
-}
 
-//  void QPainterPath::computeControlPointRect() const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK12QPainterPath23computeControlPointRectEv(
-    const QPainterPath *self) {
-  self->computeControlPointRect();
-}
 
-//  QPainterPathPrivate *QPainterPath::d_func() const
-extern "C" Q_DECL_EXPORT
-QPainterPathPrivate *ritual_ZNK12QPainterPath6d_funcEv(
-    const QPainterPath *self) {
-  return self->d_func();
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)
@@ -788,19 +755,7 @@ void ritual_list_drop_QPainterPath(QList<QPainterPath> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QPainterPathPrivate * QPainterPath::d_ptr
-extern "C" Q_DECL_EXPORT
-QPainterPathPrivate *ritual_get_12QPainterPath5d_ptr(QPainterPath *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QPainterPathPrivate * QPainterPath::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPainterPath5d_ptr(
-    QPainterPath *self,
-    QPainterPathPrivate *value) {
-  self->d_ptr = value;
-}
 
 //  QList<QPainterPath::ElementType>::QList()
 extern "C" Q_DECL_EXPORT

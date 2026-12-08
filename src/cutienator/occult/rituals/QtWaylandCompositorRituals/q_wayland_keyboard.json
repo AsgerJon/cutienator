@@ -15,8 +15,6 @@
     "ritual_ZN16QWaylandKeyboard2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QWaylandKeyboard6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QWaylandKeyboard6d_funcEv": ["address", "address"],
     "ritual_ZN16QWaylandKeyboardC1EP12QWaylandSeatP7QObject": [
       "address", "address", "address"
     ],
@@ -63,10 +61,6 @@
     "ritual_ZN16QWaylandKeyboard18repeatDelayChangedEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN16QWaylandKeyboard14focusDestroyedEPv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN16QWaylandKeyboard12updateKeymapEv": ["nothing", "address"],
     "ritual_own_ZN16QWaylandKeyboard8setFocusEP15QWaylandSurface": [
       "nothing", "address", "address"
     ],

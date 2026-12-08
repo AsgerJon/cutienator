@@ -16,9 +16,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QPainterPath, QPainterPathStrokerPrivate, QPen
+  from . import QPainterPath, QPen
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +34,7 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPathStroker that has a ritual and that
-  Python can call so far, 16 names in all: 'd_func', 'setWidth', 'width',
+  Python can call so far, 15 names in all: 'setWidth', 'width',
   'setCapStyle', 'capStyle', 'setJoinStyle', 'joinStyle', 'setMiterLimit',
   'miterLimit', 'setCurveThreshold', 'curveThreshold', 'setDashPattern',
   'dashPattern', 'setDashOffset', 'dashOffset', 'createStroke'. It can be
@@ -45,16 +43,13 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QPainterPathStrokerPrivate *QPainterPathStroker::d_func()
-    const': takes in Python what 'QPainterPathStrokerPrivate
-    *QPainterPathStroker::d_func()' takes.
   - Qt's 'QPainterPathStroker::~QPainterPathStroker()': the destructor:
     Python never removes a C++ QPainterPathStroker.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 forbidden.
+  4 of the 23 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -458,21 +453,3 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPainterPathStrokerPrivate]:
-    """
-    Calls Qt's 'QPainterPathStrokerPrivate *QPainterPathStroker::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainterpathstroker.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPainterPathStrokerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPainterPathStrokerPrivate *QPainterPathStroker::d_func()
-    address = self.uglySide.call('ritual_ZN19QPainterPathStroker6d_funcEv')
-    from . import QPainterPathStrokerPrivate
-    return QPainterPathStrokerPrivate._cuteAt(address)

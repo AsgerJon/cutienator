@@ -72,17 +72,3 @@ Qt3DRender::QRenderCaptureReply *ritual_ZN10Qt3DRender14QRenderCapture14requestC
     const QRect *rect) {
   return self->requestCapture(*rect);
 }
-
-//  QRenderCapturePrivate *Qt3DRender::QRenderCapture::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderCapturePrivate *ritual_ZN10Qt3DRender14QRenderCapture6d_funcEv(
-    Qt3DRender::QRenderCapture *self) {
-  return self->d_func();
-}
-
-//  const QRenderCapturePrivate *Qt3DRender::QRenderCapture::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderCapturePrivate *ritual_ZNK10Qt3DRender14QRenderCapture6d_funcEv(
-    const Qt3DRender::QRenderCapture *self) {
-  return self->d_func();
-}

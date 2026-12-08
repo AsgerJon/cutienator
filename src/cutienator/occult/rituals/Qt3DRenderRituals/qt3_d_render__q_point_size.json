@@ -34,8 +34,6 @@
     "ritual_ZN10Qt3DRender10QPointSize12valueChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender10QPointSize6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QPointSize6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QPointSize": [
       "bool", "address", "chars", "address"
     ],

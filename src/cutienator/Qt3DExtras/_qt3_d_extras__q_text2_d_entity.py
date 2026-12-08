@@ -15,7 +15,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,11 +46,11 @@ class QText2DEntity(Qt3DCore.QEntity):
   -----------
 
   Every function of Qt's Qt3DExtras::QText2DEntity that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr', 'font',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'font',
   'setFont', 'color', 'setColor', 'text', 'setText', 'width', 'height',
   'setWidth', 'setHeight', 'alignment', 'setAlignment', 'fontChanged',
-  'colorChanged', 'textChanged', 'widthChanged', 'heightChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'colorChanged', 'textChanged', 'widthChanged', 'heightChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +61,11 @@ class QText2DEntity(Qt3DCore.QEntity):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QText2DEntity::~QText2DEntity()': the destructor:
     Python never removes a C++ Qt3DExtras::QText2DEntity.
-  - Qt's 'const QText2DEntityPrivate *Qt3DExtras::QText2DEntity::d_func()
-    const': takes in Python what 'QText2DEntityPrivate
-    *Qt3DExtras::QText2DEntity::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 not a gap.
+  4 of the 27 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -568,23 +564,3 @@ class QText2DEntity(Qt3DCore.QEntity):
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras13QText2DEntity13heightChangedEf', height,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QText2DEntityPrivate]:
-    """
-    Calls Qt's 'QText2DEntityPrivate *Qt3DExtras::QText2DEntity::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qtext2dentity.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QText2DEntityPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QText2DEntityPrivate *Qt3DExtras::QText2DEntity::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras13QText2DEntity6d_funcEv',
-    )
-    return Qt3DExtras.QText2DEntityPrivate._cuteAt(address)

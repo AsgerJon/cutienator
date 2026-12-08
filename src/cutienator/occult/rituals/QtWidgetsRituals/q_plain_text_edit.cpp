@@ -1375,19 +1375,7 @@ QString *ritual_ZN14QPlainTextEdit2trEPKcS1_i(
   return new QString(QPlainTextEdit::tr(s, c, n));
 }
 
-//  QPlainTextEditPrivate *QPlainTextEdit::d_func()
-extern "C" Q_DECL_EXPORT
-QPlainTextEditPrivate *ritual_ZN14QPlainTextEdit6d_funcEv(
-    QPlainTextEdit *self) {
-  return self->d_func();
-}
 
-//  const QPlainTextEditPrivate *QPlainTextEdit::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlainTextEditPrivate *ritual_ZNK14QPlainTextEdit6d_funcEv(
-    const QPlainTextEdit *self) {
-  return self->d_func();
-}
 
 //  QPlainTextEdit::QPlainTextEdit(QWidget *parent)
 extern "C" Q_DECL_EXPORT
@@ -2208,14 +2196,6 @@ void ritual_ZN14QPlainTextEdit16inputMethodEventEP17QInputMethodEvent(
   self->inputMethodEvent(a0);
 }
 
-//  QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QPlainTextEdit *ritual_ZN14QPlainTextEditC1ER21QPlainTextEditPrivateP7QWidget(
-    QPlainTextEditPrivate *dd,
-    QWidget *parent) {
-  return new CuteQPlainTextEdit(*dd, parent);
-}
 
 //  void QPlainTextEdit::scrollContentsBy(int dx, int dy)
 extern "C" Q_DECL_EXPORT

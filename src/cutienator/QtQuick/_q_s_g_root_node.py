@@ -10,19 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QSGNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QSGRootNode(QSGNode):
@@ -36,17 +26,19 @@ class QSGRootNode(QSGNode):
   What exists
   -----------
 
-  Every function of Qt's QSGRootNode that has a ritual and that Python can
-  call so far, 1 name in all: 'notifyNodeChange'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QSGRootNode that Python
-  can read are attributes, 1 in all: 'm_renderers'; see the section
-  'NAMESPACE'.
+  No function of Qt's QSGRootNode yet. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGRootNode::~QSGRootNode()': the destructor: Python never removes
     a C++ QSGRootNode.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -83,12 +75,6 @@ class QSGRootNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGRootNode, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_renderers = Field()
 
   #  Virtual Variables
 
@@ -96,44 +82,9 @@ class QSGRootNode(QSGNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_renderers.GET
-  def _getM_renderers(self) -> QList[QSGAbstractRenderer]:
-    """
-    Reads Qt's data member 'QList<QSGAbstractRenderer *>
-    QSGRootNode::m_renderers' in place: what it gives stands for the member
-    itself, and a change made through it changes this QSGRootNode. It keeps
-    this object alive while it is held.
-    """
-    #  reads the data member QList<QSGAbstractRenderer *>
-    #      QSGRootNode::m_renderers
-    address = self._callAs(
-        'QSGRootNode', 'ritual_get_11QSGRootNode11m_renderers',
-    )
-    from . import QSGAbstractRenderer
-    return QList[QSGAbstractRenderer]._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_renderers.SET
-  def _setM_renderers(self, value: QList[QSGAbstractRenderer]) -> None:
-    """
-    Writes Qt's data member 'QList<QSGAbstractRenderer *>
-    QSGRootNode::m_renderers'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QSGAbstractRenderer
-    if isinstance(value, (list, tuple)):
-      value = QList[QSGAbstractRenderer](value)
-    if not isinstance(value, QList[QSGAbstractRenderer]):
-      raise TypeException('m_renderers', value, QList[QSGAbstractRenderer])
-    #  writes the data member QList<QSGAbstractRenderer *>
-    #      QSGRootNode::m_renderers
-    self._callAs(
-        'QSGRootNode', 'ritual_set_11QSGRootNode11m_renderers',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,34 +130,3 @@ class QSGRootNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QSGNode, QSGNode.DirtyState)
-  @overload(NoneType, QSGNode.DirtyState)
-  def notifyNodeChange(
-      self,
-      node: Optional[QSGNode],
-      state: QSGNode.DirtyState,
-  ) -> None:
-    """
-    Calls Qt's 'void QSGRootNode::notifyNodeChange(QSGNode *node, DirtyState
-    state)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgrootnode.html#notifyNodeChange
-
-    Parameters
-    ----------
-
-    node : Optional[QSGNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    state : QSGNode.DirtyState
-      Passed on as its number.
-    """
-    #  void QSGRootNode::notifyNodeChange(QSGNode *node, DirtyState state)
-    self._callAs(
-        'QSGRootNode',
-        'ritual_ZN11QSGRootNode16notifyNodeChangeEP7QSGNode6QFlagsINS0_13Di'
-        'rtyStateBitEE',
-        self._addressOf(node, 'QSGNode'), state.value,
-    )

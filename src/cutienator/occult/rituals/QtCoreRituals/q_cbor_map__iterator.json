@@ -4,9 +4,6 @@
     "QtCore/qcbormap.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QCborMap8IteratorC1EP21QCborContainerPrivatex": [
-      "address", "address", "long long"
-    ],
     "ritual_ZN8QCborMap8IteratorC1Ev": ["address"],
     "ritual_ZN8QCborMap8IteratorC1ERKS0_": ["address", "address"],
     "ritual_ZN8QCborMap8IteratorD1Ev": ["nothing", "address"],
@@ -28,18 +25,6 @@
     "ritual_ZNK8QCborMap8IteratormiEx": ["address", "address", "long long"],
     "ritual_ZNK8QCborMap8IteratormiES0_": [
       "long long", "address", "address"
-    ],
-    "ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_S2_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_RKNS_13ConstIteratorE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_S2_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_RKNS_13ConstIteratorE": [
-      "address", "address", "address"
     ],
     "ritual_ZeqRKN8QCborMap8IteratorES2_": ["bool", "address", "address"],
     "ritual_ZneRKN8QCborMap8IteratorES2_": ["bool", "address", "address"],
@@ -86,8 +71,6 @@
     "ritual_drop_QCborMap_Iterator__QCborMap_Iterator_value_type": [
       "nothing", "address"
     ],
-    "ritual_get_8QCborMap8Iterator4item": ["address", "address"],
-    "ritual_set_8QCborMap8Iterator4item": ["nothing", "address", "address"],
     "ritual_meta_type_QCborMap_Iterator": ["address"]
   }
 }

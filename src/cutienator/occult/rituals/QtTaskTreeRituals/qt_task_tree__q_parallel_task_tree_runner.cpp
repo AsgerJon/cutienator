@@ -40,20 +40,7 @@ void ritual_ZN10QtTaskTree23QParallelTaskTreeRunner5resetEv(
   self->reset();
 }
 
-//  QParallelTaskTreeRunnerPrivate *QtTaskTree::QParallelTaskTreeRunner::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QParallelTaskTreeRunnerPrivate *ritual_ZN10QtTaskTree23QParallelTaskTreeRunner6d_funcEv(
-    QtTaskTree::QParallelTaskTreeRunner *self) {
-  return self->d_func();
-}
 
-//  const QParallelTaskTreeRunnerPrivate
-//      *QtTaskTree::QParallelTaskTreeRunner::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QParallelTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree23QParallelTaskTreeRunner6d_funcEv(
-    const QtTaskTree::QParallelTaskTreeRunner *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -61,22 +48,6 @@ const QtTaskTree::QParallelTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree23QParal
 
 #include <QtTaskTree/qtasktree.h>
 
-//  void QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group &recipe,
-//      const TreeSetupHandler &setupHandler, const TreeDoneHandler
-//      &doneHandler, CallDone callDone)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree23QParallelTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE(
-    QtTaskTree::QParallelTaskTreeRunner *self,
-    const QtTaskTree::Group *recipe,
-    const QtTaskTree::TreeSetupHandler *setupHandler,
-    const QtTaskTree::TreeDoneHandler *doneHandler,
-    int callDone) {
-  self->startImpl(
-      *recipe,
-      *setupHandler,
-      *doneHandler,
-      QFlags<QtTaskTree::CallDoneFlag>::fromInt(callDone));
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

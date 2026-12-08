@@ -2,6 +2,7 @@
 //  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QScreenOrientationChangeEvent that Python can take functions over in. Every QScreenOrientationChangeEvent
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //      const
   QScreenOrientationChangeEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScreenOrientationChangeEventCall0 call = reinterpret_cast<CuteQScreenOrientationChangeEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QScreenOrientationChangeEvent *>(given);
+      int cuteHandled = 0;
+      CuteQScreenOrientationChangeEventCall0 cuteCall = reinterpret_cast<CuteQScreenOrientationChangeEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QScreenOrientationChangeEvent *>(cuteGiven);
     }
     return QScreenOrientationChangeEvent::clone();
   }
@@ -41,10 +42,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQScreenOrientationChangeEventCall1 call = reinterpret_cast<CuteQScreenOrientationChangeEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScreenOrientationChangeEventCall1 cuteCall = reinterpret_cast<CuteQScreenOrientationChangeEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -116,59 +117,17 @@ bool ritual_take_QScreenOrientationChangeEvent(
   return static_cast<CuteQScreenOrientationChangeEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QScreenOrientationChangeEvent, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScreenOrientationChangeEvent() {
+  return new QMetaType(QMetaType::fromType<QScreenOrientationChangeEvent>());
+}
+
 //  QScreenOrientationChangeEvent *QScreenOrientationChangeEvent::clone()
 //      const
 extern "C" Q_DECL_EXPORT
 QScreenOrientationChangeEvent *ritual_own_ZNK29QScreenOrientationChangeEvent5cloneEv(
     const QScreenOrientationChangeEvent *self) {
   return self->QScreenOrientationChangeEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QScreen * QScreenOrientationChangeEvent::m_screen
-extern "C" Q_DECL_EXPORT
-QScreen *ritual_get_29QScreenOrientationChangeEvent8m_screen(
-    QScreenOrientationChangeEvent *self) {
-  return self->m_screen;
-}
-
-//  writes the data member QScreen * QScreenOrientationChangeEvent::m_screen
-extern "C" Q_DECL_EXPORT
-void ritual_set_29QScreenOrientationChangeEvent8m_screen(
-    QScreenOrientationChangeEvent *self,
-    QScreen *value) {
-  self->m_screen = value;
-}
-
-//  reads the data member Qt::ScreenOrientation
-//      QScreenOrientationChangeEvent::m_orientation
-extern "C" Q_DECL_EXPORT
-Qt::ScreenOrientation ritual_get_29QScreenOrientationChangeEvent13m_orientation(
-    QScreenOrientationChangeEvent *self) {
-  return self->m_orientation;
-}
-
-//  writes the data member Qt::ScreenOrientation
-//      QScreenOrientationChangeEvent::m_orientation
-extern "C" Q_DECL_EXPORT
-void ritual_set_29QScreenOrientationChangeEvent13m_orientation(
-    QScreenOrientationChangeEvent *self,
-    Qt::ScreenOrientation value) {
-  self->m_orientation = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QScreenOrientationChangeEvent, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScreenOrientationChangeEvent() {
-  return new QMetaType(QMetaType::fromType<QScreenOrientationChangeEvent>());
 }

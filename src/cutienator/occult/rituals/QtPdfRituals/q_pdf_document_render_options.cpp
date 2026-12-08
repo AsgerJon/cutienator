@@ -3,6 +3,7 @@
 #include <QtPdf/qpdfdocumentrenderoptions.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qmetatype.h>
 
 //  QPdfDocumentRenderOptions::QPdfDocumentRenderOptions()
 extern "C" Q_DECL_EXPORT
@@ -80,17 +81,6 @@ bool ritual_ZeqRK25QPdfDocumentRenderOptionsS1_(
   return operator==(*lhs, *rhs);
 }
 
-//  QPdfDocumentRenderOptions::~QPdfDocumentRenderOptions()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QPdfDocumentRenderOptionsD1Ev(
-    QPdfDocumentRenderOptions *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QPdfDocumentRenderOptions::QPdfDocumentRenderOptions(const
 //      QPdfDocumentRenderOptions &other)
 extern "C" Q_DECL_EXPORT
@@ -99,101 +89,12 @@ QPdfDocumentRenderOptions *ritual_ZN25QPdfDocumentRenderOptionsC1ERKS_(
   return new QPdfDocumentRenderOptions(*other);
 }
 
-//  reads the data member QRect QPdfDocumentRenderOptions::m_clipRect
+//  QPdfDocumentRenderOptions::~QPdfDocumentRenderOptions()
 extern "C" Q_DECL_EXPORT
-QRect *ritual_get_25QPdfDocumentRenderOptions10m_clipRect(
+void ritual_ZN25QPdfDocumentRenderOptionsD1Ev(
     QPdfDocumentRenderOptions *self) {
-  return &self->m_clipRect;
+  delete self;
 }
-
-//  writes the data member QRect QPdfDocumentRenderOptions::m_clipRect
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions10m_clipRect(
-    QPdfDocumentRenderOptions *self,
-    const QRect *value) {
-  self->m_clipRect = *value;
-}
-
-//  reads the data member QSize QPdfDocumentRenderOptions::m_scaledSize
-extern "C" Q_DECL_EXPORT
-QSize *ritual_get_25QPdfDocumentRenderOptions12m_scaledSize(
-    QPdfDocumentRenderOptions *self) {
-  return &self->m_scaledSize;
-}
-
-//  writes the data member QSize QPdfDocumentRenderOptions::m_scaledSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions12m_scaledSize(
-    QPdfDocumentRenderOptions *self,
-    const QSize *value) {
-  self->m_scaledSize = *value;
-}
-
-//  reads the data member quint32 QPdfDocumentRenderOptions::m_renderFlags
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_25QPdfDocumentRenderOptions13m_renderFlags(
-    QPdfDocumentRenderOptions *self) {
-  return self->m_renderFlags;
-}
-
-//  writes the data member quint32 QPdfDocumentRenderOptions::m_renderFlags
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions13m_renderFlags(
-    QPdfDocumentRenderOptions *self,
-    quint32 value) {
-  self->m_renderFlags = value;
-}
-
-//  reads the data member quint32 QPdfDocumentRenderOptions::m_rotation
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_25QPdfDocumentRenderOptions10m_rotation(
-    QPdfDocumentRenderOptions *self) {
-  return self->m_rotation;
-}
-
-//  writes the data member quint32 QPdfDocumentRenderOptions::m_rotation
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions10m_rotation(
-    QPdfDocumentRenderOptions *self,
-    quint32 value) {
-  self->m_rotation = value;
-}
-
-//  reads the data member quint32 QPdfDocumentRenderOptions::m_reserved
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_25QPdfDocumentRenderOptions10m_reserved(
-    QPdfDocumentRenderOptions *self) {
-  return self->m_reserved;
-}
-
-//  writes the data member quint32 QPdfDocumentRenderOptions::m_reserved
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions10m_reserved(
-    QPdfDocumentRenderOptions *self,
-    quint32 value) {
-  self->m_reserved = value;
-}
-
-//  reads the data member quint32 QPdfDocumentRenderOptions::m_reserved2
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_25QPdfDocumentRenderOptions11m_reserved2(
-    QPdfDocumentRenderOptions *self) {
-  return self->m_reserved2;
-}
-
-//  writes the data member quint32 QPdfDocumentRenderOptions::m_reserved2
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QPdfDocumentRenderOptions11m_reserved2(
-    QPdfDocumentRenderOptions *self,
-    quint32 value) {
-  self->m_reserved2 = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPdfDocumentRenderOptions, as QMetaType::fromType gives
 //      it

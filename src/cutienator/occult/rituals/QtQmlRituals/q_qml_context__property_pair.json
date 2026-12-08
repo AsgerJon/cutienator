@@ -4,9 +4,9 @@
     "QtQml/qqmlcontext.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QQmlContext12PropertyPairD1Ev": ["nothing", "address"],
     "ritual_ZN11QQmlContext12PropertyPairC1Ev": ["address"],
     "ritual_ZN11QQmlContext12PropertyPairC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QQmlContext12PropertyPairD1Ev": ["nothing", "address"],
     "ritual_get_11QQmlContext12PropertyPair4name": ["text", "address"],
     "ritual_set_11QQmlContext12PropertyPair4name": [
       "nothing", "address", "text"
@@ -15,6 +15,7 @@
     "ritual_set_11QQmlContext12PropertyPair5value": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QQmlContext_PropertyPair": ["address"],
     "ritual_list_make_QQmlContext__PropertyPair": ["address"],
     "ritual_list_add_QQmlContext__PropertyPair": [
       "nothing", "address", "address"
@@ -24,7 +25,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QQmlContext__PropertyPair": ["nothing", "address"],
-    "ritual_meta_type_QQmlContext_PropertyPair": ["address"],
     "ritual_list_meta_type_QQmlContext__PropertyPair": ["address"],
     "ritual_list_meta_sequence_QQmlContext__PropertyPair": ["address"]
   }

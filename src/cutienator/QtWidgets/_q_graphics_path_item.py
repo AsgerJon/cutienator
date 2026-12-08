@@ -50,24 +50,21 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsPathItem that has a ritual and that Python
-  can call so far, 13 names in all: 'path', 'setPath', 'boundingRect',
+  can call so far, 12 names in all: 'path', 'setPath', 'boundingRect',
   'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type',
-  'supportsExtension', 'setExtension', 'extension', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'supportsExtension', 'setExtension', 'extension'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsPathItem::~QGraphicsPathItem()': the destructor: Python
     never removes a C++ QGraphicsPathItem.
-  - Qt's 'const QGraphicsPathItemPrivate *QGraphicsPathItem::d_func() const':
-    takes in Python what 'QGraphicsPathItemPrivate
-    *QGraphicsPathItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 forbidden.
+  4 of the 19 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -188,7 +185,7 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK17QGraphicsPathItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsPathItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -504,19 +501,3 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicspathitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsPathItemPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()
-    return self.uglySide.call('ritual_ZN17QGraphicsPathItem6d_funcEv')

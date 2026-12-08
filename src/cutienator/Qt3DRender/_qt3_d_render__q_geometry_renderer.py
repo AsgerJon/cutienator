@@ -10,14 +10,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -42,7 +39,7 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
   -----------
 
   Every function of Qt's Qt3DRender::QGeometryRenderer that has a ritual and
-  that Python can call so far, 39 names in all: 'metaObject', 'tr',
+  that Python can call so far, 38 names in all: 'metaObject', 'tr',
   'instanceCount', 'vertexCount', 'indexOffset', 'firstInstance',
   'firstVertex', 'indexBufferByteOffset', 'restartIndexValue',
   'verticesPerPatch', 'primitiveRestartEnabled', 'geometry', 'primitiveType',
@@ -54,10 +51,8 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
   'indexOffsetChanged', 'firstInstanceChanged', 'firstVertexChanged',
   'indexBufferByteOffsetChanged', 'restartIndexValueChanged',
   'verticesPerPatchChanged', 'primitiveRestartEnabledChanged',
-  'geometryChanged', 'primitiveTypeChanged', 'sortIndexChanged', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's Qt3DRender::QGeometryRenderer that Python can read are attributes, 1
-  in all: 'm_sortIndex'; see the section 'NAMESPACE'.
+  'geometryChanged', 'primitiveTypeChanged', 'sortIndexChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +63,11 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QGeometryRenderer::~QGeometryRenderer()': the
     destructor: Python never removes a C++ Qt3DRender::QGeometryRenderer.
-  - Qt's 'const QGeometryRendererPrivate
-    *Qt3DRender::QGeometryRenderer::d_func() const': takes in Python what
-    'QGeometryRendererPrivate *Qt3DRender::QGeometryRenderer::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 47 functions Qt declares: 2 not a gap.
+  5 of the 47 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -193,29 +184,12 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's Qt3DRender::QGeometryRenderer, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_sortIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_sortIndex.GET
-  def _getM_sortIndex(self) -> float:
-    """
-    Reads Qt's data member 'float
-    Qt3DRender::QGeometryRenderer::m_sortIndex'.
-    """
-    #  reads the data member float Qt3DRender::QGeometryRenderer::m_sortIndex
-    return self.uglySide.call(
-        'ritual_get_10Qt3DRender17QGeometryRenderer11m_sortIndex',
-    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -408,21 +382,6 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_sortIndex.SET
-  def _setM_sortIndex(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float
-    Qt3DRender::QGeometryRenderer::m_sortIndex'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('m_sortIndex', value, int, float)
-    #  writes the data member float
-    #      Qt3DRender::QGeometryRenderer::m_sortIndex
-    self.uglySide.call(
-        'ritual_set_10Qt3DRender17QGeometryRenderer11m_sortIndex', value,
-    )
 
   @overload(int)
   def setInstanceCount(self, instanceCount: int) -> None:
@@ -730,43 +689,6 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'])
-  @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QGeometryRendererPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QGeometryRenderer::QGeometryRenderer(
-    QGeometryRendererPrivate &dd, Qt3DCore::QNode *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qgeometryrenderer.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QGeometryRendererPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QGeometryRenderer::QGeometryRenderer(
-    #      QGeometryRendererPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QGeometryRenderer, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender17QGeometryRendererC1ERNS_24QGeometryRenderer'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1067,24 +989,3 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
         'ritual_ZN10Qt3DRender17QGeometryRenderer16sortIndexChangedEf',
         sortIndex,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QGeometryRendererPrivate]:
-    """
-    Calls Qt's 'QGeometryRendererPrivate
-    *Qt3DRender::QGeometryRenderer::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qgeometryrenderer.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QGeometryRendererPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeometryRendererPrivate *Qt3DRender::QGeometryRenderer::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender17QGeometryRenderer6d_funcEv',
-    )
-    return Qt3DRender.QGeometryRendererPrivate._cuteAt(address)

@@ -22,9 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from . import QImage, QTextBlock, QTextBlockFormat, QTextCharFormat
-  from . import QTextCursorPrivate, QTextDocumentFragment
-  from . import QTextDocumentPrivate, QTextFrame, QTextImageFormat, QTextList
-  from . import QTextTable, QTextTableFormat
+  from . import QTextDocumentFragment, QTextFrame, QTextImageFormat
+  from . import QTextList, QTextTable, QTextTableFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,9 +32,7 @@ else:
   QTextBlock = WAIT['QTextBlock']
   QTextBlockFormat = WAIT['QTextBlockFormat']
   QTextCharFormat = WAIT['QTextCharFormat']
-  QTextCursorPrivate = WAIT['QTextCursorPrivate']
   QTextDocumentFragment = WAIT['QTextDocumentFragment']
-  QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
   QTextFrame = WAIT['QTextFrame']
   QTextImageFormat = WAIT['QTextImageFormat']
   QTextTableFormat = WAIT['QTextTableFormat']
@@ -74,7 +71,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   'insertMarkdown', 'insertImage', 'beginEditBlock', 'joinPreviousEditBlock',
   'endEditBlock', '__ne__', '__lt__', '__le__', '__eq__', '__ge__', '__gt__',
   'isCopyOf', 'blockNumber', 'columnNumber', 'document'. It can be made from
-  Python, in 7 ways; see '__init__'.
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +82,11 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextCursor::~QTextCursor()': the destructor: Python removes its
     C++ QTextCursor by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  2 of the 84 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -910,54 +912,6 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP13QTextDocument',
         self._addressOf(document),
-    ))
-
-  @overload(QTextDocumentPrivate, int)
-  @overload(NoneType, int)
-  def __init__(self, p: Optional[QTextDocumentPrivate], pos: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextCursor::QTextCursor(QTextDocumentPrivate *p, int pos)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextcursor.html#QTextCursor
-
-    Parameters
-    ----------
-
-    p : Optional[QTextDocumentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pos : int
-      Passed on as it is.
-    """
-    #  QTextCursor::QTextCursor(QTextDocumentPrivate *p, int pos)
-    self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextCursorC1EP20QTextDocumentPrivatei',
-        self._addressOf(p), pos,
-    ))
-
-  @overload(QTextCursorPrivate)
-  def __init__(self, d: Optional[QTextCursorPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextCursor::QTextCursor(QTextCursorPrivate *d)', which is called at the
-    first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextcursor.html#QTextCursor
-
-    Parameters
-    ----------
-
-    d : Optional[QTextCursorPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextCursor::QTextCursor(QTextCursorPrivate *d)
-    self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextCursorC1EP18QTextCursorPrivate',
-        self._addressOf(d),
     ))
 
   @overload(QTextFrame)

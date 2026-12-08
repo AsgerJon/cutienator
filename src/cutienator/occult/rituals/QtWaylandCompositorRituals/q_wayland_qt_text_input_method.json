@@ -14,8 +14,6 @@
     "ritual_ZN25QWaylandQtTextInputMethod11qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
     ],
-    "ritual_ZN25QWaylandQtTextInputMethod6d_funcEv": ["address", "address"],
-    "ritual_ZNK25QWaylandQtTextInputMethod6d_funcEv": ["address", "address"],
     "ritual_ZN25QWaylandQtTextInputMethodD1Ev": ["nothing", "address"],
     "ritual_cute_qt_text_input_method_new": [
       "address", "address", "address"

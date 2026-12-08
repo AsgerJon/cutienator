@@ -26,7 +26,6 @@
     ],
     "ritual_ZeqRK12QCanvasImageS1_": ["bool", "address", "address"],
     "ritual_ZneRK12QCanvasImageS1_": ["bool", "address", "address"],
-    "ritual_ZN12QCanvasImage6detachEv": ["nothing", "address"],
     "ritual_Zls6QDebugRK12QCanvasImage": ["address", "address", "address"],
     "ritual_list_make_QCanvasImage": ["address"],
     "ritual_list_add_QCanvasImage": ["nothing", "address", "address"],

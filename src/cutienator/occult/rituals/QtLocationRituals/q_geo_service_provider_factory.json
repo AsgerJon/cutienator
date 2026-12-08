@@ -9,9 +9,6 @@
     "ritual_ZNK26QGeoServiceProviderFactory28createGeocodingManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
       "address", "address", "address", "address", "address"
     ],
-    "ritual_ZNK26QGeoServiceProviderFactory26createMappingManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
-      "address", "address", "address", "address", "address"
-    ],
     "ritual_ZNK26QGeoServiceProviderFactory26createRoutingManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
       "address", "address", "address", "address", "address"
     ],
@@ -21,14 +18,12 @@
     "ritual_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine": [
       "nothing", "address", "address"
     ],
+    "ritual_ZN26QGeoServiceProviderFactoryC1Ev": ["address"],
+    "ritual_ZN26QGeoServiceProviderFactoryC1ERKS_": ["address", "address"],
     "ritual_take_QGeoServiceProviderFactory": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN26QGeoServiceProviderFactoryC1Ev": ["address"],
-    "ritual_ZN26QGeoServiceProviderFactoryC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QGeoServiceProviderFactory": ["address"],
     "ritual_own_ZNK26QGeoServiceProviderFactory28createGeocodingManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
       "address", "address", "address", "address", "address"
     ],
@@ -41,6 +36,8 @@
     "ritual_own_ZNK26QGeoServiceProviderFactory24createPlaceManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
       "address", "address", "address", "address", "address"
     ],
-    "ritual_meta_type_QGeoServiceProviderFactory": ["address"]
+    "ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine": [
+      "nothing", "address", "address"
+    ]
   }
 }

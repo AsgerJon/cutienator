@@ -21,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QEvent, QMetaObject, QPauseAnimation
-  from . import QSequentialAnimationGroupPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QSequentialAnimationGroupPrivate = WAIT['QSequentialAnimationGroupPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -272,43 +270,7 @@ class QSequentialAnimationGroup(QAnimationGroup):
     #  QSequentialAnimationGroup::QSequentialAnimationGroup(QObject *parent)
     self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QSequentialAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSequentialAnimationGroupPrivate, QObject)
-  @overload(QSequentialAnimationGroupPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QSequentialAnimationGroupPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSequentialAnimationGroup::QSequentialAnimationGroup(
-    QSequentialAnimationGroupPrivate &dd, QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsequentialanimationgroup.html
-
-    Parameters
-    ----------
-
-    dd : QSequentialAnimationGroupPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QSequentialAnimationGroup::QSequentialAnimationGroup(
-    #      QSequentialAnimationGroupPrivate &dd, QObject *parent)
-    self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGrou'
-        'pPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,28 +487,6 @@ class QSequentialAnimationGroup(QAnimationGroup):
           'ritual_own_ZN25QSequentialAnimationGroup15updateDirectionEN18QAb'
           'stractAnimation9DirectionE')
     self.uglySide.call(ritual, direction.value)
-
-  def d_func(self) -> Optional[QSequentialAnimationGroupPrivate]:
-    """
-    Calls Qt's 'QSequentialAnimationGroupPrivate
-    *QSequentialAnimationGroup::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsequentialanimationgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSequentialAnimationGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN25QSequentialAnimationGroup6d_funcEv',
-    )
-    from . import QSequentialAnimationGroupPrivate
-    return QSequentialAnimationGroupPrivate._cuteAt(address)
 
   def bindableCurrentAnimation(self) -> QBindable:
     """

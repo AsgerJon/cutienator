@@ -22,13 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
-  from . import QCoapMessagePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QCoapMessagePrivate = WAIT['QCoapMessagePrivate']
 
 
 class QCoapMessage(CuteMixin, metaclass=MetaCute):
@@ -44,12 +42,11 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapMessage that has a ritual and that Python can
-  call so far, 21 names in all: 'swap', 'version', 'type', 'token',
+  call so far, 20 names in all: 'swap', 'version', 'type', 'token',
   'tokenLength', 'messageId', 'payload', 'setVersion', 'setToken',
   'setMessageId', 'setPayload', 'setOptions', 'optionAt', 'option',
   'hasOption', 'options', 'optionCount', 'addOption', 'removeOption',
-  'clearOptions', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'clearOptions'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +59,11 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'void QCoapMessage::setType(const Type &type)': names
     'QCoapMessage::Type', which has no cute class yet.
-  - Qt's 'const QCoapMessagePrivate *QCoapMessage::d_func() const': takes in
-    Python what 'QCoapMessagePrivate *QCoapMessage::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 32 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -484,28 +484,6 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
         'QtCoap', 'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QCoapMessagePrivate)
-  def __init__(self, dd: QCoapMessagePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#QCoapMessage
-
-    Parameters
-    ----------
-
-    dd : QCoapMessagePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)
-    self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,24 +625,6 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     """
     #  void QCoapMessage::clearOptions()
     self.uglySide.call('ritual_ZN12QCoapMessage12clearOptionsEv')
-
-  def d_func(self) -> Optional[QCoapMessagePrivate]:
-    """
-    Calls Qt's 'QCoapMessagePrivate *QCoapMessage::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapMessagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapMessagePrivate *QCoapMessage::d_func()
-    address = self.uglySide.call('ritual_ZN12QCoapMessage6d_funcEv')
-    from . import QCoapMessagePrivate
-    return QCoapMessagePrivate._cuteAt(address)
 
   @staticmethod
   def setType(*__, **_) -> Never:

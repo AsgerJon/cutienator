@@ -6,6 +6,7 @@
 #if QT_CONFIG(xcb_glx_plugin) || defined(Q_QDOC)
 #include <QtGui/qopenglcontext.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeInterface::QGLXContext that Python can take functions over in. Every QNativeInterface::QGLXContext
 //  Python makes is one. Each function below asks the Python
@@ -37,12 +38,12 @@ public:
   //  GLXContext QNativeInterface::QGLXContext::nativeContext() const
   GLXContext nativeContext() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_QGLXContextCall0 call = reinterpret_cast<CuteQNativeInterface_QGLXContextCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<GLXContext>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QGLXContextCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_QGLXContextCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<GLXContext>(cuteGiven);
     }
-    return {};
+    return GLXContext();
   }
 #endif  // QT_CONFIG(xcb_glx_plugin) || defined(Q_QDOC)
 #endif  // !defined(QT_NO_OPENGL)
@@ -101,20 +102,6 @@ bool ritual_take_QNativeInterface_QGLXContext(
     void *call) {
   return static_cast<CuteQNativeInterface_QGLXContext *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(xcb_glx_plugin) || defined(Q_QDOC)
-#endif  // !defined(QT_NO_OPENGL)
-#endif  // QT_CONFIG(opengl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(opengl)
-#if !defined(QT_NO_OPENGL)
-#if QT_CONFIG(xcb_glx_plugin) || defined(Q_QDOC)
 
 //  the QMetaType of QNativeInterface::QGLXContext, as QMetaType::fromType
 //      gives it

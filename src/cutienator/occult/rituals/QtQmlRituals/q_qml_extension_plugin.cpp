@@ -305,18 +305,11 @@ QString *ritual_ZN19QQmlExtensionPlugin2trEPKcS1_i(
   return new QString(QQmlExtensionPlugin::tr(s, c, n));
 }
 
-//  QQmlExtensionPluginPrivate *QQmlExtensionPlugin::d_func()
+//  QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)
 extern "C" Q_DECL_EXPORT
-QQmlExtensionPluginPrivate *ritual_ZN19QQmlExtensionPlugin6d_funcEv(
-    QQmlExtensionPlugin *self) {
-  return self->d_func();
-}
-
-//  const QQmlExtensionPluginPrivate *QQmlExtensionPlugin::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlExtensionPluginPrivate *ritual_ZNK19QQmlExtensionPlugin6d_funcEv(
-    const QQmlExtensionPlugin *self) {
-  return self->d_func();
+QQmlExtensionPlugin *ritual_ZN19QQmlExtensionPluginC1EP7QObject(
+    QObject *parent) {
+  return new CuteQQmlExtensionPlugin(parent);
 }
 
 //  QQmlExtensionPlugin::~QQmlExtensionPlugin()
@@ -388,17 +381,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QQmlExtensionPlugin15unregisterTypesEv(
     QQmlExtensionPlugin *self) {
   self->QQmlExtensionPlugin::unregisterTypes();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQmlExtensionPlugin *ritual_ZN19QQmlExtensionPluginC1EP7QObject(
-    QObject *parent) {
-  return new CuteQQmlExtensionPlugin(parent);
 }
 
 //  void QQmlExtensionPlugin::initializeEngine(QQmlEngine *engine, const char

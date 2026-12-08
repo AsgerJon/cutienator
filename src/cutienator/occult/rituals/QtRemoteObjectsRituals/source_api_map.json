@@ -5,6 +5,7 @@
     "here are lost."
   ],
   "sigils": {
+    "ritual_ZN12SourceApiMapC1Ev": ["address"],
     "ritual_ZN12SourceApiMapD1Ev": ["nothing", "address"],
     "ritual_ZNK12SourceApiMap4nameEv": ["text", "address"],
     "ritual_ZNK12SourceApiMap8typeNameEv": ["text", "address"],
@@ -66,7 +67,14 @@
     "ritual_ZNK12SourceApiMap17isAdapterPropertyEi": [
       "bool", "address", "int"
     ],
+    "ritual_get_12SourceApiMap8m_models": ["address", "address"],
+    "ritual_set_12SourceApiMap8m_models": ["nothing", "address", "address"],
+    "ritual_get_12SourceApiMap12m_subclasses": ["address", "address"],
+    "ritual_set_12SourceApiMap12m_subclasses": [
+      "nothing", "address", "address"
+    ],
     "ritual_take_SourceApiMap": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_SourceApiMap": ["address"],
     "ritual_own_ZNK12SourceApiMap9classNameEv": ["address", "address"],
     "ritual_own_ZNK12SourceApiMap9isDynamicEv": ["bool", "address"],
     "ritual_own_ZNK12SourceApiMap15isAdapterSignalEi": [
@@ -78,19 +86,11 @@
     "ritual_own_ZNK12SourceApiMap17isAdapterPropertyEi": [
       "bool", "address", "int"
     ],
-    "ritual_get_12SourceApiMap8m_models": ["address", "address"],
-    "ritual_set_12SourceApiMap8m_models": ["nothing", "address", "address"],
-    "ritual_get_12SourceApiMap12m_subclasses": ["address", "address"],
-    "ritual_set_12SourceApiMap12m_subclasses": [
-      "nothing", "address", "address"
-    ],
     "ritual_list_make_SourceApiMap_ptr": ["address"],
     "ritual_list_add_SourceApiMap_ptr": ["nothing", "address", "address"],
     "ritual_list_size_SourceApiMap_ptr": ["long long", "address"],
     "ritual_list_at_SourceApiMap_ptr": ["address", "address", "long long"],
     "ritual_list_drop_SourceApiMap_ptr": ["nothing", "address"],
-    "ritual_ZN12SourceApiMapC1Ev": ["address"],
-    "ritual_meta_type_SourceApiMap": ["address"],
     "ritual_list_meta_type_SourceApiMap_ptr": ["address"],
     "ritual_list_meta_sequence_SourceApiMap_ptr": ["address"]
   }

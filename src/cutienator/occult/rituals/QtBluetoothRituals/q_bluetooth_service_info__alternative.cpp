@@ -4,6 +4,7 @@
 #include <QtBluetooth/qbluetoothserviceinfo.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QBluetoothServiceInfo::Alternative::Alternative()
 extern "C" Q_DECL_EXPORT
@@ -19,17 +20,6 @@ QBluetoothServiceInfo::Alternative *ritual_ZN21QBluetoothServiceInfo11Alternativ
   return new QBluetoothServiceInfo::Alternative(*list);
 }
 
-//  QBluetoothServiceInfo::Alternative::~Alternative()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QBluetoothServiceInfo11AlternativeD1Ev(
-    QBluetoothServiceInfo::Alternative *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QBluetoothServiceInfo::Alternative::Alternative(const
 //      QBluetoothServiceInfo::Alternative &other)
 extern "C" Q_DECL_EXPORT
@@ -38,11 +28,12 @@ QBluetoothServiceInfo::Alternative *ritual_ZN21QBluetoothServiceInfo11Alternativ
   return new QBluetoothServiceInfo::Alternative(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QBluetoothServiceInfo::Alternative::~Alternative()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QBluetoothServiceInfo11AlternativeD1Ev(
+    QBluetoothServiceInfo::Alternative *self) {
+  delete self;
+}
 
 //  the QMetaType of QBluetoothServiceInfo::Alternative, as
 //      QMetaType::fromType gives it

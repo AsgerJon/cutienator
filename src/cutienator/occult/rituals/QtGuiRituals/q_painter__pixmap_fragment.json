@@ -7,9 +7,9 @@
     "ritual_ZN8QPainter14PixmapFragment6createERK7QPointFRK6QRectFdddd": [
       "address", "address", "address", "double", "double", "double", "double"
     ],
-    "ritual_ZN8QPainter14PixmapFragmentD1Ev": ["nothing", "address"],
     "ritual_ZN8QPainter14PixmapFragmentC1Ev": ["address"],
     "ritual_ZN8QPainter14PixmapFragmentC1ERKS0_": ["address", "address"],
+    "ritual_ZN8QPainter14PixmapFragmentD1Ev": ["nothing", "address"],
     "ritual_get_8QPainter14PixmapFragment1x": ["double", "address"],
     "ritual_set_8QPainter14PixmapFragment1x": [
       "nothing", "address", "double"
@@ -18,7 +18,9 @@
     "ritual_set_8QPainter14PixmapFragment1y": [
       "nothing", "address", "double"
     ],
-    "ritual_get_8QPainter14PixmapFragment10sourceLeft": ["double", "address"],
+    "ritual_get_8QPainter14PixmapFragment10sourceLeft": [
+      "double", "address"
+    ],
     "ritual_set_8QPainter14PixmapFragment10sourceLeft": [
       "nothing", "address", "double"
     ],
@@ -50,6 +52,7 @@
     "ritual_set_8QPainter14PixmapFragment7opacity": [
       "nothing", "address", "double"
     ],
+    "ritual_meta_type_QPainter_PixmapFragment": ["address"],
     "ritual_list_make_QPainter__PixmapFragment": ["address"],
     "ritual_list_add_QPainter__PixmapFragment": [
       "nothing", "address", "address"
@@ -59,7 +62,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QPainter__PixmapFragment": ["nothing", "address"],
-    "ritual_meta_type_QPainter_PixmapFragment": ["address"],
     "ritual_list_meta_type_QPainter__PixmapFragment": ["address"],
     "ritual_list_meta_sequence_QPainter__PixmapFragment": ["address"]
   }

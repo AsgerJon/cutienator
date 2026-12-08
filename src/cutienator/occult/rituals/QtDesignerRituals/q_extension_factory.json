@@ -24,9 +24,6 @@
     "ritual_ZNK17QExtensionFactory16extensionManagerEv": [
       "address", "address"
     ],
-    "ritual_ZN17QExtensionFactory15objectDestroyedEP7QObject": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZNK17QExtensionFactory15createExtensionEP7QObjectRK7QStringS1_": [
       "address", "address", "address", "text", "address"
     ],
@@ -38,10 +35,6 @@
     ],
     "ritual_own_ZNK17QExtensionFactory15createExtensionEP7QObjectRK7QStringS1_": [
       "address", "address", "address", "text", "address"
-    ],
-    "ritual_get_17QExtensionFactory10m_extended": ["address", "address"],
-    "ritual_set_17QExtensionFactory10m_extended": [
-      "nothing", "address", "address"
     ]
   }
 }

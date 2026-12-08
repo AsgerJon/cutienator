@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAbstractAxis
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QValueAxisPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QValueAxisPrivate = WAIT['QtGraphs:QValueAxisPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,7 +38,7 @@ class QValueAxis(QAbstractAxis):
   -----------
 
   Every function of Qt's QValueAxis that has a ritual and that Python can
-  call so far, 40 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
+  call so far, 39 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
   'setMax', 'max', 'setRange', 'setSubTickCount', 'subTickCount',
   'setTickAnchor', 'tickAnchor', 'setTickInterval', 'tickInterval',
   'setLabelFormat', 'labelFormat', 'setLabelPostFormat', 'labelPostFormat',
@@ -52,8 +46,8 @@ class QValueAxis(QAbstractAxis):
   'visualMin', 'visualMax', 'minChanged', 'maxChanged', 'rangeChanged',
   'subTickCountChanged', 'labelFormatChanged', 'labelPostFormatChanged',
   'labelDecimalsChanged', 'tickAnchorChanged', 'tickIntervalChanged',
-  'zoomChanged', 'panChanged', 'visualMinChanged', 'visualMaxChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'zoomChanged', 'panChanged', 'visualMinChanged', 'visualMaxChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +58,11 @@ class QValueAxis(QAbstractAxis):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QValueAxis::~QValueAxis()': the destructor: Python never removes a
     C++ QValueAxis.
-  - Qt's 'const QValueAxisPrivate *QValueAxis::d_func() const': takes in
-    Python what 'QValueAxisPrivate *QValueAxis::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 50 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 50 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -150,12 +142,6 @@ class QValueAxis(QAbstractAxis):
       'tickAnchorChanged', 'tickIntervalChanged', 'zoomChanged',
       'panChanged', 'visualMinChanged', 'visualMaxChanged',
   )
-
-  #  What C++ makes a QValueAxis of, unasked, where a QValueAxis is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QValueAxis is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QValueAxisPrivate',)
 
   #  A C++ QValueAxis Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -551,38 +537,7 @@ class QValueAxis(QAbstractAxis):
     #  QValueAxis::QValueAxis(QObject *parent)
     self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QValueAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QValueAxisPrivate)
-  @overload(QValueAxisPrivate, QObject)
-  @overload(QValueAxisPrivate, NoneType)
-  def __init__(
-      self,
-      d: QValueAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QValueAxis::QValueAxis(QValueAxisPrivate
-    &d, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalueaxis.html#QValueAxis
-
-    Parameters
-    ----------
-
-    d : QValueAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QValueAxis::QValueAxis(QValueAxisPrivate &d, QObject *parent)
-    self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN10QValueAxisC1ER17QValueAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -837,21 +792,3 @@ class QValueAxis(QAbstractAxis):
     self.uglySide.call(
         'ritual_ZN10QValueAxis16visualMaxChangedEd', newVisualMax,
     )
-
-  def d_func(self) -> Optional[QValueAxisPrivate]:
-    """
-    Calls Qt's 'QValueAxisPrivate *QValueAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalueaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QValueAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QValueAxisPrivate *QValueAxis::d_func()
-    address = self.uglySide.call('ritual_ZN10QValueAxis6d_funcEv')
-    from . import QValueAxisPrivate
-    return QValueAxisPrivate._cuteAt(address)

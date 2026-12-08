@@ -12,6 +12,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandSurface that Python can take functions over in. Every QWaylandSurface
 //  Python makes is one. Each function below asks the Python
@@ -92,10 +93,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall0 call = reinterpret_cast<CuteQWaylandSurfaceCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -105,10 +106,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall1 call = reinterpret_cast<CuteQWaylandSurfaceCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -118,10 +119,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall2 call = reinterpret_cast<CuteQWaylandSurfaceCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall2 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -131,10 +132,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall3 call = reinterpret_cast<CuteQWaylandSurfaceCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall3 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -144,10 +145,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall4 call = reinterpret_cast<CuteQWaylandSurfaceCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall4 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -157,10 +158,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall5 call = reinterpret_cast<CuteQWaylandSurfaceCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall5 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -170,10 +171,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandSurfaceCall6 call = reinterpret_cast<CuteQWaylandSurfaceCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandSurfaceCall6 cuteCall = reinterpret_cast<CuteQWaylandSurfaceCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -260,27 +261,6 @@ QString *ritual_ZN15QWaylandSurface2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandSurface::tr(s, c, n));
-}
-
-//  QWaylandSurfacePrivate *QWaylandSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandSurfacePrivate *ritual_ZN15QWaylandSurface6d_funcEv(
-    QWaylandSurface *self) {
-  return self->d_func();
-}
-
-//  const QWaylandSurfacePrivate *QWaylandSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandSurfacePrivate *ritual_ZNK15QWaylandSurface6d_funcEv(
-    const QWaylandSurface *self) {
-  return self->d_func();
-}
-
-//  void QWaylandSurface::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QWaylandSurface24qt_qmlMarker_uncreatableEv(
-    QWaylandSurface *self) {
-  self->qt_qmlMarker_uncreatable();
 }
 
 //  QWaylandSurface::QWaylandSurface()
@@ -744,12 +724,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWaylandSurface_ptr(QList<QWaylandSurface *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QWaylandSurface *>, as QMetaType::fromType gives
 //      it

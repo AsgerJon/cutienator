@@ -234,7 +234,7 @@ class QAccessibleTextInsertEvent(QAccessibleTextCursorEvent):
     self._noteCreation(QAccessibleTextInsertEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibleTextInsertEventC1EP7QObjectiRK7QString',
-        self._addressOf(obj, 'QObject'), position, text,
+        self._addressOf(obj), position, text,
     ))
 
   @overload(QAccessibleInterface, int, str)
@@ -272,7 +272,7 @@ class QAccessibleTextInsertEvent(QAccessibleTextCursorEvent):
         'QtGui',
         'ritual_ZN26QAccessibleTextInsertEventC1EP20QAccessibleInterfaceiRK'
         '7QString',
-        self._addressOf(iface, 'QAccessibleInterface'), position, text,
+        self._addressOf(iface), position, text,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

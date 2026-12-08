@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -23,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QVariant
-  from . import QSqlDriver, QSqlError, QSqlRecord, QSqlResultPrivate
+  from . import QSqlDriver, QSqlError, QSqlRecord
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSqlDriver = WAIT['QSqlDriver']
   QSqlError = WAIT['QSqlError']
-  QSqlResultPrivate = WAIT['QSqlResultPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,27 +44,23 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlResult that has a ritual and that Python can
-  call so far, 52 names in all: 'd_func', 'handle', 'at', 'lastQuery',
-  'lastError', 'isValid', 'isActive', 'isSelect', 'isForwardOnly', 'driver',
-  'setAt', 'setActive', 'setLastError', 'setQuery', 'setSelect',
-  'setForwardOnly', 'exec', 'prepare', 'savePrepare', 'bindValue',
-  'addBindValue', 'boundValue', 'bindValueType', 'boundValueCount',
-  'boundValues', 'executedQuery', 'boundValueNames', 'boundValueName',
-  'clear', 'hasOutValues', 'bindingSyntax', 'data', 'isNull', 'reset',
-  'fetch', 'fetchNext', 'fetchPrevious', 'fetchFirst', 'fetchLast', 'size',
+  call so far, 51 names in all: 'handle', 'at', 'lastQuery', 'lastError',
+  'isValid', 'isActive', 'isSelect', 'isForwardOnly', 'driver', 'setAt',
+  'setActive', 'setLastError', 'setQuery', 'setSelect', 'setForwardOnly',
+  'exec', 'prepare', 'savePrepare', 'bindValue', 'addBindValue',
+  'boundValue', 'bindValueType', 'boundValueCount', 'boundValues',
+  'executedQuery', 'boundValueNames', 'boundValueName', 'clear',
+  'hasOutValues', 'bindingSyntax', 'data', 'isNull', 'reset', 'fetch',
+  'fetchNext', 'fetchPrevious', 'fetchFirst', 'fetchLast', 'size',
   'numRowsAffected', 'record', 'lastInsertId', 'virtual_hook', 'execBatch',
   'detachFromResultSet', 'setNumericalPrecisionPolicy',
   'numericalPrecisionPolicy', 'setPositionalBindingEnabled',
   'isPositionalBindingEnabled', 'nextResult', 'resetBindCount'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSqlResult that Python can read are attributes, 1 in all: 'd_ptr'; see the
-  section 'NAMESPACE'.
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QSqlResultPrivate *QSqlResult::d_func() const': takes in
-    Python what 'QSqlResultPrivate *QSqlResult::d_func()' takes.
   - Qt's 'QSqlResult::~QSqlResult()': the destructor: Python never removes a
     C++ QSqlResult.
   - Qt's 'QVariantList &QSqlResult::boundValues(Qt::Disambiguated_t a0)':
@@ -76,7 +69,7 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 62 functions Qt declares: 2 forbidden.
+  5 of the 62 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -119,12 +112,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlResult'
-
-  #  What C++ makes a QSqlResult of, unasked, where a QSqlResult is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QSqlResult is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QSqlResultPrivate',)
 
   #  A C++ QSqlResult Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -328,28 +315,12 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSqlResult, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QSqlResultPrivate]:
-    """
-    Reads Qt's data member 'QSqlResultPrivate * QSqlResult::d_ptr'.
-    """
-    #  reads the data member QSqlResultPrivate * QSqlResult::d_ptr
-    address = self.uglySide.call('ritual_get_10QSqlResult5d_ptr')
-    from . import QSqlResultPrivate
-    return QSqlResultPrivate._cuteAt(address)
 
   def handle(self) -> QVariant:
     """
@@ -766,20 +737,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QSqlResultPrivate) -> None:
-    """
-    Writes Qt's data member 'QSqlResultPrivate * QSqlResult::d_ptr'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QSqlResultPrivate
-    if not isinstance(value, (QSqlResultPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QSqlResultPrivate, NoneType)
-    #  writes the data member QSqlResultPrivate * QSqlResult::d_ptr
-    self.uglySide.call(
-        'ritual_set_10QSqlResult5d_ptr', self._addressOf(value),
-    )
-
   @overload(int)
   def setAt(self, at: int) -> None:
     """
@@ -978,27 +935,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
         self._addressOf(db),
     ))
 
-  @overload(QSqlResultPrivate)
-  def __init__(self, dd: QSqlResultPrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QSqlResult::QSqlResult(QSqlResultPrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#QSqlResult
-
-    Parameters
-    ----------
-
-    dd : QSqlResultPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QSqlResult::QSqlResult(QSqlResultPrivate &dd)
-    self._noteCreation(QSqlResult, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN10QSqlResultC1ER17QSqlResultPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1018,24 +954,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSqlResultPrivate]:
-    """
-    Calls Qt's 'QSqlResultPrivate *QSqlResult::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSqlResultPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSqlResultPrivate *QSqlResult::d_func()
-    address = self.uglySide.call('ritual_ZN10QSqlResult6d_funcEv')
-    from . import QSqlResultPrivate
-    return QSqlResultPrivate._cuteAt(address)
 
   def exec(self) -> bool:
     """

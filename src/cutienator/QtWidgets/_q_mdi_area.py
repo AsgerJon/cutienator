@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QChildEvent, QEvent, QMetaObject, QSize, QTimerEvent
   from ..QtGui import QBrush, QPaintEvent, QResizeEvent, QShowEvent
-  from . import QMdiAreaPrivate, QMdiSubWindow
+  from . import QMdiSubWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,7 +53,7 @@ class QMdiArea(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QMdiArea that has a ritual and that Python can call
-  so far, 46 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
+  so far, 45 names in all: 'metaObject', 'tr', 'sizeHint', 'minimumSizeHint',
   'currentSubWindow', 'activeSubWindow', 'subWindowList', 'addSubWindow',
   'removeSubWindow', 'background', 'setBackground', 'activationOrder',
   'setActivationOrder', 'setOption', 'testOption', 'setViewMode', 'viewMode',
@@ -64,8 +64,8 @@ class QMdiArea(QAbstractScrollArea):
   'closeActiveSubWindow', 'closeAllSubWindows', 'activateNextSubWindow',
   'activatePreviousSubWindow', 'setupViewport', 'event', 'eventFilter',
   'paintEvent', 'childEvent', 'resizeEvent', 'timerEvent', 'showEvent',
-  'viewportEvent', 'scrollContentsBy', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'viewportEvent', 'scrollContentsBy'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,13 +76,11 @@ class QMdiArea(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMdiArea::~QMdiArea()': the destructor: Python never removes a C++
     QMdiArea.
-  - Qt's 'const QMdiAreaPrivate *QMdiArea::d_func() const': takes in Python
-    what 'QMdiAreaPrivate *QMdiArea::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 55 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 55 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -932,7 +930,7 @@ class QMdiArea(QAbstractScrollArea):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMdiArea11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
 
   @overload(QPaintEvent)
@@ -1082,21 +1080,3 @@ class QMdiArea(QAbstractScrollArea):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMdiArea16scrollContentsByEii'
     self.uglySide.call(ritual, dx, dy)
-
-  def d_func(self) -> Optional[QMdiAreaPrivate]:
-    """
-    Calls Qt's 'QMdiAreaPrivate *QMdiArea::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmdiarea.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMdiAreaPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMdiAreaPrivate *QMdiArea::d_func()
-    address = self.uglySide.call('ritual_ZN8QMdiArea6d_funcEv')
-    from . import QMdiAreaPrivate
-    return QMdiAreaPrivate._cuteAt(address)

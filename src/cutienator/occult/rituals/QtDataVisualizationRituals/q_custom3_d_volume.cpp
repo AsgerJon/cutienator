@@ -781,19 +781,7 @@ void ritual_ZN15QCustom3DVolume28sliceFrameThicknessesChangedERK9QVector3D(
   self->sliceFrameThicknessesChanged(*values);
 }
 
-//  QCustom3DVolumePrivate *QCustom3DVolume::dptr()
-extern "C" Q_DECL_EXPORT
-QCustom3DVolumePrivate *ritual_ZN15QCustom3DVolume4dptrEv(
-    QCustom3DVolume *self) {
-  return self->dptr();
-}
 
-//  const QCustom3DVolumePrivate *QCustom3DVolume::dptrc() const
-extern "C" Q_DECL_EXPORT
-const QCustom3DVolumePrivate *ritual_ZNK15QCustom3DVolume5dptrcEv(
-    const QCustom3DVolume *self) {
-  return self->dptrc();
-}
 
 //  a Python function taken by a CuteQCustom3DVolume, for the function named
 //      by the key

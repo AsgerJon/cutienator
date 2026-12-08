@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -23,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QDataStream, QDebug
-  from . import QFontPrivate, QPaintDevice
+  from . import QPaintDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
-  QFontPrivate = WAIT['QFontPrivate']
   QPaintDevice = WAIT['QPaintDevice']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +48,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFont that has a ritual and that Python can call so
-  far, 83 names in all: 'swap', 'family', 'setFamily', 'families',
+  far, 82 names in all: 'swap', 'family', 'setFamily', 'families',
   'setFamilies', 'styleName', 'setStyleName', 'pointSize', 'setPointSize',
   'pointSizeF', 'setPointSizeF', 'pixelSize', 'setPixelSize', 'weight',
   'setWeight', 'bold', 'setBold', 'setStyle', 'style', 'italic', 'setItalic',
@@ -69,10 +66,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
   'substitutions', 'insertSubstitution', 'insertSubstitutions',
   'removeSubstitutions', 'initialize', 'cleanup', 'cacheStatistics',
   'defaultFamily', 'resolve', 'resolveMask', 'setResolveMask',
-  'setLegacyWeight', 'legacyWeight', 'detach', '__rlshift__'. It can be made
-  from Python, in 6 ways; see '__init__'. The data members of Qt's QFont that
-  Python can read are attributes, 1 in all: 'resolve_mask'; see the section
-  'NAMESPACE'.
+  'setLegacyWeight', 'legacyWeight', '__rlshift__'. It can be made from
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,7 +88,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 99 functions Qt declares: 3 not a gap.
+  5 of the 99 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -261,8 +256,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     call so far, 12 names in all: 'isValid', 'value', 'toString',
     'fromValue', 'fromString', '__rlshift__', '__eq__', '__ne__', '__lt__',
     '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
-    '__init__'. The data members of Qt's QFont::Tag that Python can read are
-    attributes, 1 in all: 'm_value'; see the section 'NAMESPACE'.
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -378,26 +372,12 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QFont::Tag, each read and written by rituals
-    #  of its own. A member that is a value of a class is read in place: what
-    #  reading it gives stands for the member itself, so a change made
-    #  through it changes this object, as in C++. One that cannot be changed
-    #  has no function writing it, and writing it is refused.
-    m_value = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @m_value.GET
-    def _getM_value(self) -> int:
-      """
-      Reads Qt's data member 'quint32 QFont::Tag::m_value'.
-      """
-      #  reads the data member quint32 QFont::Tag::m_value
-      return self.uglySide.call('ritual_get_5QFont3Tag7m_value')
 
     def isValid(self) -> bool:
       """
@@ -437,17 +417,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @m_value.SET
-    def _setM_value(self, value: int) -> None:
-      """
-      Writes Qt's data member 'quint32 QFont::Tag::m_value'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('m_value', value, int)
-      #  writes the data member quint32 QFont::Tag::m_value
-      self.uglySide.call('ritual_set_5QFont3Tag7m_value', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -983,26 +952,12 @@ class QFont(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QFont, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  resolve_mask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @resolve_mask.GET
-  def _getResolve_mask(self) -> int:
-    """
-    Reads Qt's data member 'uint QFont::resolve_mask'.
-    """
-    #  reads the data member uint QFont::resolve_mask
-    return self.uglySide.call('ritual_get_5QFont12resolve_mask')
 
   def family(self) -> str:
     """
@@ -1519,17 +1474,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @resolve_mask.SET
-  def _setResolve_mask(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QFont::resolve_mask'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('resolve_mask', value, int)
-    #  writes the data member uint QFont::resolve_mask
-    self.uglySide.call('ritual_set_5QFont12resolve_mask', value)
 
   @overload(str)
   def setFamily(self, family: str) -> None:
@@ -2298,27 +2242,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN5QFontC1ERKS_', self._valueOf(font),
     ))
 
-  @overload(QFontPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QFontPrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QFont::QFont(QFontPrivate *a0)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfont.html#QFont
-
-    Parameters
-    ----------
-
-    a0 : Optional[QFontPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QFont::QFont(QFontPrivate *a0)
-    self._noteCreation(QFont, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QFontC1EP12QFontPrivate', self._addressOf(a0),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2429,12 +2352,3 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN5QFont10fromStringERK7QString', descrip,
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QFont::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfont.html#detach
-    """
-    #  void QFont::detach()
-    self.uglySide.call('ritual_ZN5QFont6detachEv')

@@ -11,10 +11,12 @@
     ],
     "ritual_ZeqRK20QOpenGLVersionStatusS1_": ["bool", "address", "address"],
     "ritual_ZneRK20QOpenGLVersionStatusS1_": ["bool", "address", "address"],
-    "ritual_ZN20QOpenGLVersionStatusD1Ev": ["nothing", "address"],
     "ritual_ZN20QOpenGLVersionStatusC1ERKS_": ["address", "address"],
+    "ritual_ZN20QOpenGLVersionStatusD1Ev": ["nothing", "address"],
     "ritual_get_20QOpenGLVersionStatus6status": ["int", "address"],
-    "ritual_set_20QOpenGLVersionStatus6status": ["nothing", "address", "int"],
+    "ritual_set_20QOpenGLVersionStatus6status": [
+      "nothing", "address", "int"
+    ],
     "ritual_meta_type_QOpenGLVersionStatus": ["address"]
   }
 }

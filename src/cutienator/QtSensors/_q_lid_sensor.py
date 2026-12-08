@@ -215,7 +215,7 @@ class QLidSensor(QSensor):
     #  QLidSensor::QLidSensor(QObject *parent)
     self._noteCreation(QLidSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN10QLidSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

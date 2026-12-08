@@ -45,43 +45,11 @@ double ritual_ZN17QJSNumberCoercion13roundTowards0Ed(double d) {
   return QJSNumberCoercion::roundTowards0(d);
 }
 
-//  QJSNumberCoercion::QJSNumberCoercion(double dbl)
-extern "C" Q_DECL_EXPORT
-QJSNumberCoercion *ritual_ZN17QJSNumberCoercionC1Ed(double dbl) {
-  return new QJSNumberCoercion(dbl);
-}
 
-//  int QJSNumberCoercion::sign() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK17QJSNumberCoercion4signEv(const QJSNumberCoercion *self) {
-  return self->sign();
-}
 
-//  bool QJSNumberCoercion::isDenormal() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK17QJSNumberCoercion10isDenormalEv(
-    const QJSNumberCoercion *self) {
-  return self->isDenormal();
-}
 
-//  int QJSNumberCoercion::exponent() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK17QJSNumberCoercion8exponentEv(const QJSNumberCoercion *self) {
-  return self->exponent();
-}
 
-//  quint64 QJSNumberCoercion::significant() const
-extern "C" Q_DECL_EXPORT
-quint64 ritual_ZNK17QJSNumberCoercion11significantEv(
-    const QJSNumberCoercion *self) {
-  return self->significant();
-}
 
-//  int QJSNumberCoercion::toInteger()
-extern "C" Q_DECL_EXPORT
-int ritual_ZN17QJSNumberCoercion9toIntegerEv(QJSNumberCoercion *self) {
-  return self->toInteger();
-}
 
 //  QJSNumberCoercion::~QJSNumberCoercion()
 extern "C" Q_DECL_EXPORT
@@ -100,19 +68,7 @@ QJSNumberCoercion *ritual_ZN17QJSNumberCoercionC1ERKS_(
   return new QJSNumberCoercion(*other);
 }
 
-//  reads the data member quint64 QJSNumberCoercion::d
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_17QJSNumberCoercion1d(QJSNumberCoercion *self) {
-  return self->d;
-}
 
-//  writes the data member quint64 QJSNumberCoercion::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QJSNumberCoercion1d(
-    QJSNumberCoercion *self,
-    quint64 value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

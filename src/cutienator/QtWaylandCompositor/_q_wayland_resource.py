@@ -12,10 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,24 +38,18 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWaylandResource that has a ritual and that Python
   can call so far, 1 name in all: 'resource'. It can be made from Python, in
-  3 ways; see '__init__'. The data members of Qt's QWaylandResource that
-  Python can read are attributes, 1 in all: 'm_resource'; see the section
-  'NAMESPACE'.
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QWaylandResource::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QWaylandResource::~QWaylandResource()': the destructor: Python
     removes its C++ QWaylandResource by it, and has no other use for it.
-  - Qt's 'writes the data member wl_resource * QWaylandResource::m_resource':
-    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 not a gap.
+  4 of the 9 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -72,18 +64,6 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   - A function giving a QWaylandResource back gives a copy the ritual made
     for Python, in a new cute QWaylandResource.
   """
-
-  #  The enums Qt writes inside QWaylandResource, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandResource::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,26 +87,12 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandResource, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_resource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_resource.GET
-  def _getM_resource(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'wl_resource * QWaylandResource::m_resource'.
-    """
-    #  reads the data member wl_resource * QWaylandResource::m_resource
-    return self.uglySide.call('ritual_get_16QWaylandResource10m_resource')
 
   def resource(self) -> Optional[int]:
     """

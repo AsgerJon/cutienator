@@ -35,9 +35,6 @@
     "ritual_ZN18QCanvasBoxGradient9setRadiusEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN18QCanvasBoxGradientC1ERK12QCanvasBrush": [
-      "address", "address"
-    ],
     "ritual_meta_type_QCanvasBoxGradient": ["address"]
   }
 }

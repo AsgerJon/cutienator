@@ -39,10 +39,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyAdvertisingParameters that has a ritual
-  and that Python can call so far, 12 names in all: '__eq__', '__ne__',
+  and that Python can call so far, 11 names in all: '__eq__', '__ne__',
   'setMode', 'mode', 'setWhiteList', 'whiteList', 'filterPolicy',
-  'setInterval', 'minimumInterval', 'maximumInterval', 'swap', 'equals'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'setInterval', 'minimumInterval', 'maximumInterval', 'swap'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +55,11 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     &QLowEnergyAdvertisingParameters::operator=(const
     QLowEnergyAdvertisingParameters &other)': assignment: Python binds a name
     and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 16 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -113,11 +118,11 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QLowEnergyAdvertisingParameters::AddressInfo that
-    has a ritual and that Python can call so far, 3 names in all: '__eq__',
-    '__ne__', 'equals'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's
-    QLowEnergyAdvertisingParameters::AddressInfo that Python can read are
-    attributes, 2 in all: 'address', 'type'; see the section 'NAMESPACE'.
+    has a ritual and that Python can call so far, 2 names in all: '__eq__',
+    '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's QLowEnergyAdvertisingParameters::AddressInfo that Python
+    can read are attributes, 2 in all: 'address', 'type'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -126,6 +131,11 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QLowEnergyAdvertisingParameters::AddressInfo by it, and has no other
       use for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 7 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -151,42 +161,6 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def equals(
-        a: QLowEnergyAdvertisingParameters.AddressInfo,
-        b: QLowEnergyAdvertisingParameters.AddressInfo,
-    ) -> bool:
-      """
-      Calls Qt's 'bool
-      QLowEnergyAdvertisingParameters::AddressInfo::equals(const AddressInfo
-      &a, const AddressInfo &b)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qlowenergyadvertisingparameters-addressinfo.html
-
-      Parameters
-      ----------
-
-      a : QLowEnergyAdvertisingParameters.AddressInfo
-        Passed on as a value: Qt reads the C++
-        QLowEnergyAdvertisingParameters::AddressInfo, which stays Python's
-        own.
-
-      b : QLowEnergyAdvertisingParameters.AddressInfo
-        Passed on as a value: Qt reads the C++
-        QLowEnergyAdvertisingParameters::AddressInfo, which stays Python's
-        own.
-      """
-      #  bool QLowEnergyAdvertisingParameters::AddressInfo::equals(const
-      #      AddressInfo &a, const AddressInfo &b)
-      return Rituals.callFrom(
-          'QtBluetooth',
-          'ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfo6equalsER'
-          'KS0_S2_',
-          CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,40 +484,6 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(
-      a: QLowEnergyAdvertisingParameters,
-      b: QLowEnergyAdvertisingParameters,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyAdvertisingParameters::equals(const
-    QLowEnergyAdvertisingParameters &a, const QLowEnergyAdvertisingParameters
-    &b)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergyadvertisingparameters.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyAdvertisingParameters
-      Passed on as a value: Qt reads the C++ QLowEnergyAdvertisingParameters,
-      which stays Python's own.
-
-    b : QLowEnergyAdvertisingParameters
-      Passed on as a value: Qt reads the C++ QLowEnergyAdvertisingParameters,
-      which stays Python's own.
-    """
-    #  bool QLowEnergyAdvertisingParameters::equals(const
-    #      QLowEnergyAdvertisingParameters &a, const
-    #      QLowEnergyAdvertisingParameters &b)
-    return Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN31QLowEnergyAdvertisingParameters6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

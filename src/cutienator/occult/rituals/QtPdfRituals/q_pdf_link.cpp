@@ -141,31 +141,8 @@ void ritual_ZNK8QPdfLink15copyToClipboardEN10QClipboard4ModeE(
   self->copyToClipboard(mode);
 }
 
-//  QPdfLink::QPdfLink(int page, QPointF location, qreal zoom)
-extern "C" Q_DECL_EXPORT
-QPdfLink *ritual_ZN8QPdfLinkC1Ei7QPointFd(
-    int page,
-    const QPointF *location,
-    qreal zoom) {
-  return new QPdfLink(page, *location, zoom);
-}
 
-//  QPdfLink::QPdfLink(int page, QList<QRectF> rects, QString contextBefore,
-//      QString contextAfter)
-extern "C" Q_DECL_EXPORT
-QPdfLink *ritual_ZN8QPdfLinkC1Ei5QListI6QRectFE7QStringS3_(
-    int page,
-    const QList<QRectF> *rects,
-    const QString *contextBefore,
-    const QString *contextAfter) {
-  return new QPdfLink(page, *rects, *contextBefore, *contextAfter);
-}
 
-//  QPdfLink::QPdfLink(QPdfLinkPrivate *d)
-extern "C" Q_DECL_EXPORT
-QPdfLink *ritual_ZN8QPdfLinkC1EP15QPdfLinkPrivate(QPdfLinkPrivate *d) {
-  return new QPdfLink(d);
-}
 
 //  QList<QPdfLink>::QList()
 extern "C" Q_DECL_EXPORT

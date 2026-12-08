@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleValueChangeEvent that Python can take functions over in. Every QAccessibleValueChangeEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  QAccessibleInterface *QAccessibleEvent::accessibleInterface() const
   QAccessibleInterface *accessibleInterface() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleValueChangeEventCall0 call = reinterpret_cast<CuteQAccessibleValueChangeEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleValueChangeEventCall0 cuteCall = reinterpret_cast<CuteQAccessibleValueChangeEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleEvent::accessibleInterface();
   }
@@ -81,24 +82,6 @@ QVariant *ritual_ZNK27QAccessibleValueChangeEvent5valueEv(
   return new QVariant(self->value());
 }
 
-//  a Python function taken by a CuteQAccessibleValueChangeEvent, for the
-//      function named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QAccessibleValueChangeEvent(
-    QAccessibleValueChangeEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQAccessibleValueChangeEvent *>(self)->take(key, call);
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-
 //  reads the data member QVariant QAccessibleValueChangeEvent::m_value
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_get_27QAccessibleValueChangeEvent7m_value(
@@ -114,15 +97,15 @@ void ritual_set_27QAccessibleValueChangeEvent7m_value(
   self->m_value = *value;
 }
 
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
+//  a Python function taken by a CuteQAccessibleValueChangeEvent, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAccessibleValueChangeEvent(
+    QAccessibleValueChangeEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAccessibleValueChangeEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QAccessibleValueChangeEvent, as QMetaType::fromType
 //      gives it

@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,9 +38,7 @@ class QSGClipNode(QSGBasicGeometryNode):
   Every function of Qt's QSGClipNode that has a ritual and that Python can
   call so far, 4 names in all: 'setIsRectangular', 'isRectangular',
   'setClipRect', 'clipRect'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSGClipNode that Python can read are
-  attributes, 3 in all: 'm_is_rectangular', 'm_reserved', 'm_clip_rect'; see
-  the section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,48 +81,12 @@ class QSGClipNode(QSGBasicGeometryNode):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGClipNode, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_is_rectangular = Field()
-  m_reserved = Field()
-  m_clip_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_is_rectangular.GET
-  def _getM_is_rectangular(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGClipNode::m_is_rectangular'.
-    """
-    #  reads the data member uint QSGClipNode::m_is_rectangular
-    return self.uglySide.call('ritual_get_11QSGClipNode16m_is_rectangular')
-
-  @m_reserved.GET
-  def _getM_reserved(self) -> int:
-    """
-    Reads Qt's data member 'uint QSGClipNode::m_reserved'.
-    """
-    #  reads the data member uint QSGClipNode::m_reserved
-    return self.uglySide.call('ritual_get_11QSGClipNode10m_reserved')
-
-  @m_clip_rect.GET
-  def _getM_clip_rect(self) -> QRectF:
-    """
-    Reads Qt's data member 'QRectF QSGClipNode::m_clip_rect' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this QSGClipNode. It keeps this object alive while it is held.
-    """
-    #  reads the data member QRectF QSGClipNode::m_clip_rect
-    address = self.uglySide.call('ritual_get_11QSGClipNode11m_clip_rect')
-    from ..QtCore import QRectF
-    return QRectF._cuteInside(address, self)
 
   def isRectangular(self) -> bool:
     """
@@ -157,42 +117,6 @@ class QSGClipNode(QSGBasicGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_is_rectangular.SET
-  def _setM_is_rectangular(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGClipNode::m_is_rectangular'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_is_rectangular', value, int)
-    #  writes the data member uint QSGClipNode::m_is_rectangular
-    self.uglySide.call('ritual_set_11QSGClipNode16m_is_rectangular', value)
-
-  @m_reserved.SET
-  def _setM_reserved(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QSGClipNode::m_reserved'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_reserved', value, int)
-    #  writes the data member uint QSGClipNode::m_reserved
-    self.uglySide.call('ritual_set_11QSGClipNode10m_reserved', value)
-
-  @m_clip_rect.SET
-  def _setM_clip_rect(self, value: QRectF) -> None:
-    """
-    Writes Qt's data member 'QRectF QSGClipNode::m_clip_rect'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QRectF
-    if not isinstance(value, QRectF):
-      raise TypeException('m_clip_rect', value, QRectF)
-    #  writes the data member QRectF QSGClipNode::m_clip_rect
-    self.uglySide.call(
-        'ritual_set_11QSGClipNode11m_clip_rect', self._valueOf(value),
-    )
 
   @overload(bool)
   def setIsRectangular(self, rectHint: bool) -> None:

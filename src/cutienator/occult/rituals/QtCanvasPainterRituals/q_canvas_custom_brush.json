@@ -21,14 +21,8 @@
     "ritual_ZN18QCanvasCustomBrush17setFragmentShaderERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN18QCanvasCustomBrush17setFragmentShaderERK7QShader": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QString": [
       "nothing", "address", "text"
-    ],
-    "ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QShader": [
-      "nothing", "address", "address"
     ],
     "ritual_ZNK18QCanvasCustomBrush18isAnimationRunningEv": [
       "bool", "address"
@@ -53,9 +47,6 @@
     ],
     "ritual_ZeqRK18QCanvasCustomBrushS1_": ["bool", "address", "address"],
     "ritual_ZneRK18QCanvasCustomBrushS1_": ["bool", "address", "address"],
-    "ritual_ZN18QCanvasCustomBrushC1EP25QCanvasCustomBrushPrivate": [
-      "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK18QCanvasCustomBrush": [
       "address", "address", "address"
     ],

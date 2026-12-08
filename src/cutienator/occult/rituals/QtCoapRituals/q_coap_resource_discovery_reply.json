@@ -22,15 +22,6 @@
     ],
     "ritual_ZN27QCoapResourceDiscoveryReply10discoveredEPS_5QListI13QCoapResourceE": [
       "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN27QCoapResourceDiscoveryReplyC1ERK12QCoapRequestP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN27QCoapResourceDiscoveryReply6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QCoapResourceDiscoveryReply6d_funcEv": [
-      "address", "address"
     ]
   }
 }

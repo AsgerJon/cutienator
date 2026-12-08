@@ -416,7 +416,7 @@ class QVBarModelMapper(QBarModelMapper):
     #  QVBarModelMapper::QVBarModelMapper(QObject *parent)
     self._noteCreation(QVBarModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QVBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

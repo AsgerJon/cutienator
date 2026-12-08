@@ -39,12 +39,6 @@
     ],
     "ritual_own_ZNK17QExtensionManager9extensionEP7QObjectRK7QString": [
       "address", "address", "address", "text"
-    ],
-    "ritual_get_17QExtensionManager17m_globalExtension": [
-      "address", "address"
-    ],
-    "ritual_set_17QExtensionManager17m_globalExtension": [
-      "nothing", "address", "address"
     ]
   }
 }

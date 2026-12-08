@@ -433,7 +433,7 @@ class QBoxSet(QObject):
     #  QBoxSet::QBoxSet(const QString label, QObject *parent)
     self._noteCreation(QBoxSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN7QBoxSetC1E7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject'),
+        label, self._addressOf(parent),
     ))
 
   @overload(float, float, float, float, float)
@@ -487,7 +487,7 @@ class QBoxSet(QObject):
     #      qreal uq, const qreal ue, const QString label, QObject *parent)
     self._noteCreation(QBoxSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN7QBoxSetC1Eddddd7QStringP7QObject',
-        le, lq, m, uq, ue, label, self._addressOf(parent, 'QObject'),
+        le, lq, m, uq, ue, label, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

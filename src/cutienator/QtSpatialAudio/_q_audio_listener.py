@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,20 +45,19 @@ class QAudioListener(QObject):
   -----------
 
   Every function of Qt's QAudioListener that has a ritual and that Python can
-  call so far, 6 names in all: 'setPosition', 'position', 'setRotation',
-  'rotation', 'engine', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QAudioListener that Python can read
-  are attributes, 1 in all: 'unused'; see the section 'NAMESPACE'.
+  call so far, 5 names in all: 'setPosition', 'position', 'setRotation',
+  'rotation', 'engine'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAudioListener::~QAudioListener()': the destructor: Python never
     removes a C++ QAudioListener.
-  - Qt's 'const QAudioListenerPrivate *QAudioListener::d_func() const': takes
-    in Python what 'QAudioListenerPrivate *QAudioListener::d_func()' takes.
-  - Qt's 'writes the data member void * QAudioListener::unused': a data
-    member of a type Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -99,26 +97,12 @@ class QAudioListener(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioListener, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QAudioListener::unused'.
-    """
-    #  reads the data member void * QAudioListener::unused
-    return self.uglySide.call('ritual_get_14QAudioListener6unused')
 
   def position(self) -> QVector3D:
     """
@@ -270,19 +254,3 @@ class QAudioListener(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAudioListenerPrivate *QAudioListener::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiolistener.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAudioListenerPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QAudioListenerPrivate *QAudioListener::d_func()
-    return self.uglySide.call('ritual_ZN14QAudioListener6d_funcEv')

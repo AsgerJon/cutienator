@@ -264,20 +264,7 @@ QString *ritual_ZN26QOpcUaGenericStructHandler2trEPKcS1_i(
   return new QString(QOpcUaGenericStructHandler::tr(s, c, n));
 }
 
-//  QOpcUaGenericStructHandlerPrivate *QOpcUaGenericStructHandler::d_func()
-extern "C" Q_DECL_EXPORT
-QOpcUaGenericStructHandlerPrivate *ritual_ZN26QOpcUaGenericStructHandler6d_funcEv(
-    QOpcUaGenericStructHandler *self) {
-  return self->d_func();
-}
 
-//  const QOpcUaGenericStructHandlerPrivate
-//      *QOpcUaGenericStructHandler::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpcUaGenericStructHandlerPrivate *ritual_ZNK26QOpcUaGenericStructHandler6d_funcEv(
-    const QOpcUaGenericStructHandler *self) {
-  return self->d_func();
-}
 
 //  QOpcUaGenericStructHandler::QOpcUaGenericStructHandler(QOpcUaClient
 //      *client, QObject *parent)

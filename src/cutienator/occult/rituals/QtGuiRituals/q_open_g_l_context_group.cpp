@@ -258,19 +258,7 @@ QString *ritual_ZN19QOpenGLContextGroup2trEPKcS1_i(
   return new QString(QOpenGLContextGroup::tr(s, c, n));
 }
 
-//  QOpenGLContextGroupPrivate *QOpenGLContextGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLContextGroupPrivate *ritual_ZN19QOpenGLContextGroup6d_funcEv(
-    QOpenGLContextGroup *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLContextGroupPrivate *QOpenGLContextGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLContextGroupPrivate *ritual_ZNK19QOpenGLContextGroup6d_funcEv(
-    const QOpenGLContextGroup *self) {
-  return self->d_func();
-}
 
 //  QOpenGLContextGroup::~QOpenGLContextGroup()
 extern "C" Q_DECL_EXPORT
@@ -291,11 +279,6 @@ QOpenGLContextGroup *ritual_ZN19QOpenGLContextGroup19currentContextGroupEv() {
   return QOpenGLContextGroup::currentContextGroup();
 }
 
-//  QOpenGLContextGroup::QOpenGLContextGroup()
-extern "C" Q_DECL_EXPORT
-QOpenGLContextGroup *ritual_ZN19QOpenGLContextGroupC1Ev() {
-  return new CuteQOpenGLContextGroup();
-}
 
 //  a Python function taken by a CuteQOpenGLContextGroup, for the function
 //      named by the key

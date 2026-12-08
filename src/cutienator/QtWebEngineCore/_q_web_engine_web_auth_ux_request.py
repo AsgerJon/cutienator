@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
@@ -22,12 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QWebEngineWebAuthPinRequest
-  from . import QWebEngineWebAuthUxRequestPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWebEngineWebAuthUxRequestPrivate = WAIT['QWebEngineWebAuthUxRequestPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,11 +40,11 @@ class QWebEngineWebAuthUxRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineWebAuthUxRequest that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject', 'tr',
+  that Python can call so far, 12 names in all: 'metaObject', 'tr',
   'userNames', 'relyingPartyId', 'pinRequest', 'state',
   'requestFailureReason', 'stateChanged', 'cancel', 'retry',
-  'setSelectedAccount', 'setPin', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setSelectedAccount', 'setPin'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +55,11 @@ class QWebEngineWebAuthUxRequest(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineWebAuthUxRequest::~QWebEngineWebAuthUxRequest()': the
     destructor: Python never removes a C++ QWebEngineWebAuthUxRequest.
-  - Qt's 'const QWebEngineWebAuthUxRequestPrivate
-    *QWebEngineWebAuthUxRequest::d_func() const': takes in Python what
-    'QWebEngineWebAuthUxRequestPrivate *QWebEngineWebAuthUxRequest::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -413,34 +403,6 @@ class QWebEngineWebAuthUxRequest(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QWebEngineWebAuthUxRequestPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QWebEngineWebAuthUxRequestPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineWebAuthUxRequest::QWebEngineWebAuthUxRequest(
-    QWebEngineWebAuthUxRequestPrivate *a0)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginewebauthuxrequest.html
-
-    Parameters
-    ----------
-
-    p : Optional[QWebEngineWebAuthUxRequestPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineWebAuthUxRequest::QWebEngineWebAuthUxRequest(
-    #      QWebEngineWebAuthUxRequestPrivate *a0)
-    self._noteCreation(QWebEngineWebAuthUxRequest, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN26QWebEngineWebAuthUxRequestC1EP33QWebEngineWebAuthUxRequ'
-        'estPrivate',
-        self._addressOf(p),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,26 +466,3 @@ class QWebEngineWebAuthUxRequest(QObject):
     """
     #  void QWebEngineWebAuthUxRequest::retry()
     self.uglySide.call('ritual_ZN26QWebEngineWebAuthUxRequest5retryEv')
-
-  def d_func(self) -> Optional[QWebEngineWebAuthUxRequestPrivate]:
-    """
-    Calls Qt's 'QWebEngineWebAuthUxRequestPrivate
-    *QWebEngineWebAuthUxRequest::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginewebauthuxrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineWebAuthUxRequestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineWebAuthUxRequestPrivate
-    #      *QWebEngineWebAuthUxRequest::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QWebEngineWebAuthUxRequest6d_funcEv',
-    )
-    from . import QWebEngineWebAuthUxRequestPrivate
-    return QWebEngineWebAuthUxRequestPrivate._cuteAt(address)

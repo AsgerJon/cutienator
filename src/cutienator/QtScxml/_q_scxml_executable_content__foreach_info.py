@@ -16,7 +16,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
 
 
 class ForeachInfo(CuteMixin, metaclass=MetaCute):
@@ -292,17 +291,3 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<QScxmlExecutableContent::ForeachInfo>': the list of
-#  QScxmlExecutableContent::ForeachInfo, which 'QList[ForeachInfo]' gives. It
-#  is made here, so that there is one as soon as there can be a
-#  QScxmlExecutableContent::ForeachInfo.
-QList.createSpecialization(
-    ForeachInfo, 'value',
-    make='ritual_list_make_QScxmlExecutableContent__ForeachInfo',
-    add='ritual_list_add_QScxmlExecutableContent__ForeachInfo',
-    size='ritual_list_size_QScxmlExecutableContent__ForeachInfo',
-    at='ritual_list_at_QScxmlExecutableContent__ForeachInfo',
-    drop='ritual_list_drop_QScxmlExecutableContent__ForeachInfo',
-)

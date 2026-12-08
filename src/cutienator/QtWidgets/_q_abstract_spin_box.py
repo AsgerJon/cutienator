@@ -26,12 +26,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QCloseEvent, QContextMenuEvent, QFocusEvent, QHideEvent
   from ..QtGui import QKeyEvent, QMouseEvent, QPaintEvent, QResizeEvent
   from ..QtGui import QShowEvent, QWheelEvent
-  from . import QAbstractSpinBoxPrivate, QLineEdit, QStyleOptionSpinBox
+  from . import QLineEdit, QStyleOptionSpinBox
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractSpinBoxPrivate = WAIT['QAbstractSpinBoxPrivate']
   QCloseEvent = WAIT['QCloseEvent']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QEvent = WAIT['QEvent']
@@ -64,7 +63,7 @@ class QAbstractSpinBox(QWidget):
   -----------
 
   Every function of Qt's QAbstractSpinBox that has a ritual and that Python
-  can call so far, 59 names in all: 'metaObject', 'tr', 'buttonSymbols',
+  can call so far, 58 names in all: 'metaObject', 'tr', 'buttonSymbols',
   'setButtonSymbols', 'setCorrectionMode', 'correctionMode',
   'hasAcceptableInput', 'text', 'specialValueText', 'setSpecialValueText',
   'wrapping', 'setWrapping', 'setReadOnly', 'isReadOnly',
@@ -78,8 +77,8 @@ class QAbstractSpinBox(QWidget):
   'closeEvent', 'hideEvent', 'mousePressEvent', 'mouseReleaseEvent',
   'mouseMoveEvent', 'timerEvent', 'paintEvent', 'showEvent',
   'initStyleOption', 'lineEdit', 'setLineEdit', 'stepEnabled',
-  'editingFinished', 'returnPressed', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'editingFinished', 'returnPressed'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,14 +89,11 @@ class QAbstractSpinBox(QWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSpinBox::~QAbstractSpinBox()': the destructor: Python
     never removes a C++ QAbstractSpinBox.
-  - Qt's 'const QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func() const':
-    takes in Python what 'QAbstractSpinBoxPrivate
-    *QAbstractSpinBox::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 69 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -216,12 +212,6 @@ class QAbstractSpinBox(QWidget):
   #  The signals Qt declares in QAbstractSpinBox, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = ('editingFinished', 'returnPressed')
-
-  #  What C++ makes a QAbstractSpinBox of, unasked, where a QAbstractSpinBox
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QAbstractSpinBox is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractSpinBoxPrivate',)
 
   #  A C++ QAbstractSpinBox Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -871,41 +861,6 @@ class QAbstractSpinBox(QWidget):
         self._addressOf(parent),
     ))
 
-  @overload(QAbstractSpinBoxPrivate)
-  @overload(QAbstractSpinBoxPrivate, QWidget)
-  @overload(QAbstractSpinBoxPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractSpinBoxPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractspinbox.html#QAbstractSpinBox
-
-    Parameters
-    ----------
-
-    dd : QAbstractSpinBoxPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd,
-    #      QWidget *parent)
-    self._noteCreation(QAbstractSpinBox, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1443,21 +1398,3 @@ class QAbstractSpinBox(QWidget):
     """
     #  void QAbstractSpinBox::returnPressed()
     self.uglySide.call('ritual_ZN16QAbstractSpinBox13returnPressedEv')
-
-  def d_func(self) -> Optional[QAbstractSpinBoxPrivate]:
-    """
-    Calls Qt's 'QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractspinbox.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractSpinBoxPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func()
-    address = self.uglySide.call('ritual_ZN16QAbstractSpinBox6d_funcEv')
-    from . import QAbstractSpinBoxPrivate
-    return QAbstractSpinBoxPrivate._cuteAt(address)

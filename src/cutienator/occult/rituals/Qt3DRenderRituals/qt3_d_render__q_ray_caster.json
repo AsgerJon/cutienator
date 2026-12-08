@@ -48,9 +48,6 @@
     "ritual_ZN10Qt3DRender10QRayCaster13lengthChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender10QRayCasterC1ERNS_25QAbstractRayCasterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRayCaster": [
       "bool", "address", "chars", "address"
     ],

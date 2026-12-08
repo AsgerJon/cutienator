@@ -61,12 +61,6 @@
     "ritual_ZN10Qt3DRender15QComputeCommand14runTypeChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10Qt3DRender15QComputeCommand6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QComputeCommand6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QComputeCommand": [
       "bool", "address", "chars", "address"
     ],

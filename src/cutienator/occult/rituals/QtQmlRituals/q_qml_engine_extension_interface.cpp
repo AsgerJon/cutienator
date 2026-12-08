@@ -3,6 +3,7 @@
 #include <QtQml/QtQml>
 #include <QtQml/qqmlextensioninterface.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlEngineExtensionInterface that Python can take functions over in. Every QQmlEngineExtensionInterface
 //  Python makes is one. Each function below asks the Python
@@ -49,12 +50,6 @@ void ritual_ZN28QQmlEngineExtensionInterface16initializeEngineEP10QQmlEnginePKc(
     const char *uri) {
   self->initializeEngine(engine, uri);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  QQmlEngineExtensionInterface::QQmlEngineExtensionInterface()
 extern "C" Q_DECL_EXPORT

@@ -4,6 +4,7 @@
 #include <QtNfc/qndefrecord.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QNdefNfcIconRecord::QNdefNfcIconRecord()
 extern "C" Q_DECL_EXPORT
@@ -33,10 +34,23 @@ QByteArray *ritual_ZNK18QNdefNfcIconRecord4dataEv(
   return new QByteArray(self->data());
 }
 
+//  QNdefNfcIconRecord::QNdefNfcIconRecord(const QNdefNfcIconRecord &other)
+extern "C" Q_DECL_EXPORT
+QNdefNfcIconRecord *ritual_ZN18QNdefNfcIconRecordC1ERKS_(
+    const QNdefNfcIconRecord *other) {
+  return new QNdefNfcIconRecord(*other);
+}
+
 //  QNdefNfcIconRecord::~QNdefNfcIconRecord()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN18QNdefNfcIconRecordD1Ev(QNdefNfcIconRecord *self) {
   delete self;
+}
+
+//  the QMetaType of QNdefNfcIconRecord, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNdefNfcIconRecord() {
+  return new QMetaType(QMetaType::fromType<QNdefNfcIconRecord>());
 }
 
 //  QList<QNdefNfcIconRecord>::QList()
@@ -73,29 +87,6 @@ QNdefNfcIconRecord *ritual_list_at_QNdefNfcIconRecord(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QNdefNfcIconRecord(QList<QNdefNfcIconRecord> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QNdefNfcIconRecord::QNdefNfcIconRecord(const QNdefNfcIconRecord &other)
-extern "C" Q_DECL_EXPORT
-QNdefNfcIconRecord *ritual_ZN18QNdefNfcIconRecordC1ERKS_(
-    const QNdefNfcIconRecord *other) {
-  return new QNdefNfcIconRecord(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QNdefNfcIconRecord, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QNdefNfcIconRecord() {
-  return new QMetaType(QMetaType::fromType<QNdefNfcIconRecord>());
 }
 
 //  the QMetaType of QList<QNdefNfcIconRecord>, as QMetaType::fromType gives

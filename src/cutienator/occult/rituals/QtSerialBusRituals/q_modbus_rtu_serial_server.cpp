@@ -6,8 +6,8 @@
 #include <QtSerialBus/qmodbusrtuserialserver.h>
 #include <QtCore/qstring.h>
 #include <QtSerialBus/qmodbuspdu.h>
-#include <QtCore/qvariant.h>
 #include <QtSerialBus/qmodbusdataunit.h>
+#include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -26,7 +26,7 @@ typedef bool (*CuteQModbusRtuSerialServerCall0)(const void *, int *);
 typedef bool (*CuteQModbusRtuSerialServerCall1)(const void *, int *);
 typedef void (*CuteQModbusRtuSerialServerCall2)(const void *, int *);
 typedef const QModbusResponse * (*CuteQModbusRtuSerialServerCall3)(const void *, const QModbusPdu *, int *);
-typedef bool (*CuteQModbusRtuSerialServerCall4)(const void *, const QModbusDataUnitMap *, int *);
+typedef bool (*CuteQModbusRtuSerialServerCall4)(const void *, const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *, int *);
 typedef const QVariant * (*CuteQModbusRtuSerialServerCall5)(const void *, int, int *);
 typedef bool (*CuteQModbusRtuSerialServerCall6)(const void *, int, const QVariant *, int *);
 typedef bool (*CuteQModbusRtuSerialServerCall7)(const void *, const QModbusDataUnit *, int *);
@@ -147,10 +147,10 @@ public:
   //  bool QModbusRtuSerialServer::processesBroadcast() const
   bool processesBroadcast() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall0 call = reinterpret_cast<CuteQModbusRtuSerialServerCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall0 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusRtuSerialServer::processesBroadcast();
   }
@@ -158,10 +158,10 @@ public:
   //  bool QModbusRtuSerialServer::open()
   bool open() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall1 call = reinterpret_cast<CuteQModbusRtuSerialServerCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall1 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusRtuSerialServer::open();
   }
@@ -169,10 +169,10 @@ public:
   //  void QModbusRtuSerialServer::close()
   void close() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall2 call = reinterpret_cast<CuteQModbusRtuSerialServerCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall2 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QModbusRtuSerialServer::close();
   }
@@ -181,10 +181,10 @@ public:
   //      QModbusPdu &request)
   QModbusResponse processRequest(const QModbusPdu &request) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall3 call = reinterpret_cast<CuteQModbusRtuSerialServerCall3>(taken[3]);
-      const QModbusResponse * given = call(this, &request, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall3 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall3>(taken[3]);
+      const QModbusResponse * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QModbusRtuSerialServer::processRequest(request);
   }
@@ -192,10 +192,10 @@ public:
   //  bool QModbusServer::setMap(const QModbusDataUnitMap &map)
   bool setMap(const QModbusDataUnitMap &map) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall4 call = reinterpret_cast<CuteQModbusRtuSerialServerCall4>(taken[4]);
-      bool given = call(this, &map, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall4 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &map, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusServer::setMap(map);
   }
@@ -203,10 +203,10 @@ public:
   //  QVariant QModbusServer::value(int option) const
   QVariant value(int option) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall5 call = reinterpret_cast<CuteQModbusRtuSerialServerCall5>(taken[5]);
-      const QVariant * given = call(this, option, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall5 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, option, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QModbusServer::value(option);
   }
@@ -214,10 +214,10 @@ public:
   //  bool QModbusServer::setValue(int option, const QVariant &value)
   bool setValue(int option, const QVariant &value) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall6 call = reinterpret_cast<CuteQModbusRtuSerialServerCall6>(taken[6]);
-      bool given = call(this, option, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall6 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, option, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusServer::setValue(option, value);
   }
@@ -225,10 +225,10 @@ public:
   //  bool QModbusServer::writeData(const QModbusDataUnit &unit)
   bool writeData(const QModbusDataUnit &unit) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall7 call = reinterpret_cast<CuteQModbusRtuSerialServerCall7>(taken[7]);
-      bool given = call(this, &unit, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall7 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &unit, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusServer::writeData(unit);
   }
@@ -236,10 +236,10 @@ public:
   //  bool QModbusServer::readData(QModbusDataUnit *newData) const
   bool readData(QModbusDataUnit *newData) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall8 call = reinterpret_cast<CuteQModbusRtuSerialServerCall8>(taken[8]);
-      bool given = call(this, newData, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall8 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, newData, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusServer::readData(newData);
   }
@@ -248,10 +248,10 @@ public:
   //      &request)
   QModbusResponse processPrivateRequest(const QModbusPdu &request) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall9 call = reinterpret_cast<CuteQModbusRtuSerialServerCall9>(taken[9]);
-      const QModbusResponse * given = call(this, &request, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall9 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall9>(taken[9]);
+      const QModbusResponse * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QModbusServer::processPrivateRequest(request);
   }
@@ -260,10 +260,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall10 call = reinterpret_cast<CuteQModbusRtuSerialServerCall10>(taken[10]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall10 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -273,10 +273,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall11 call = reinterpret_cast<CuteQModbusRtuSerialServerCall11>(taken[11]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall11 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -286,10 +286,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall12 call = reinterpret_cast<CuteQModbusRtuSerialServerCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall12 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -299,10 +299,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall13 call = reinterpret_cast<CuteQModbusRtuSerialServerCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall13 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -312,10 +312,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall14 call = reinterpret_cast<CuteQModbusRtuSerialServerCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall14 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -325,10 +325,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall15 call = reinterpret_cast<CuteQModbusRtuSerialServerCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall15 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -338,10 +338,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQModbusRtuSerialServerCall16 call = reinterpret_cast<CuteQModbusRtuSerialServerCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusRtuSerialServerCall16 cuteCall = reinterpret_cast<CuteQModbusRtuSerialServerCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -431,21 +431,6 @@ QString *ritual_ZN22QModbusRtuSerialServer2trEPKcS1_i(
   return new QString(QModbusRtuSerialServer::tr(s, c, n));
 }
 
-//  QModbusRtuSerialServerPrivate *QModbusRtuSerialServer::d_func()
-extern "C" Q_DECL_EXPORT
-QModbusRtuSerialServerPrivate *ritual_ZN22QModbusRtuSerialServer6d_funcEv(
-    QModbusRtuSerialServer *self) {
-  return self->d_func();
-}
-
-//  const QModbusRtuSerialServerPrivate *QModbusRtuSerialServer::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QModbusRtuSerialServerPrivate *ritual_ZNK22QModbusRtuSerialServer6d_funcEv(
-    const QModbusRtuSerialServer *self) {
-  return self->d_func();
-}
-
 //  QModbusRtuSerialServer::QModbusRtuSerialServer(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QModbusRtuSerialServer *ritual_ZN22QModbusRtuSerialServerC1EP7QObject(
@@ -479,15 +464,6 @@ void ritual_ZN22QModbusRtuSerialServer18setInterFrameDelayEi(
     QModbusRtuSerialServer *self,
     int microseconds) {
   self->setInterFrameDelay(microseconds);
-}
-
-//  QModbusRtuSerialServer::QModbusRtuSerialServer(QModbusRtuSerialServerPriv
-//      ate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QModbusRtuSerialServer *ritual_ZN22QModbusRtuSerialServerC1ER29QModbusRtuSerialServerPrivateP7QObject(
-    QModbusRtuSerialServerPrivate *dd,
-    QObject *parent) {
-  return new CuteQModbusRtuSerialServer(*dd, parent);
 }
 
 //  bool QModbusRtuSerialServer::open()
@@ -549,13 +525,6 @@ void ritual_own_ZN22QModbusRtuSerialServer5closeEv(
     QModbusRtuSerialServer *self) {
   static_cast<OwnQModbusRtuSerialServer *>(self)->OwnQModbusRtuSerialServer::close();
 }
-
-#endif  // QT_CONFIG(modbus_serialport)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(modbus_serialport)
 
 //  QModbusResponse QModbusRtuSerialServer::processRequest(const QModbusPdu
 //      &request)

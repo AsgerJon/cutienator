@@ -4,9 +4,7 @@
 #if QT_CONFIG(charts_boxplot_chart)
 #include <QtCharts/qboxplotseries.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(charts_boxplot_chart)
 #include <QtCharts/qboxset.h>
-#endif
 #include <QtGui/qbrush.h>
 #include <QtGui/qpen.h>
 #include <QtCore/qmetaobject.h>
@@ -96,10 +94,10 @@ public:
   //  QAbstractSeries::SeriesType QBoxPlotSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall0 call = reinterpret_cast<CuteQBoxPlotSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall0 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
     return QBoxPlotSeries::type();
   }
@@ -108,10 +106,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall1 call = reinterpret_cast<CuteQBoxPlotSeriesCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall1 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -121,10 +119,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall2 call = reinterpret_cast<CuteQBoxPlotSeriesCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall2 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -134,10 +132,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall3 call = reinterpret_cast<CuteQBoxPlotSeriesCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall3 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -147,10 +145,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall4 call = reinterpret_cast<CuteQBoxPlotSeriesCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall4 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -160,10 +158,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall5 call = reinterpret_cast<CuteQBoxPlotSeriesCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall5 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -173,10 +171,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall6 call = reinterpret_cast<CuteQBoxPlotSeriesCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall6 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -186,10 +184,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQBoxPlotSeriesCall7 call = reinterpret_cast<CuteQBoxPlotSeriesCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBoxPlotSeriesCall7 cuteCall = reinterpret_cast<CuteQBoxPlotSeriesCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -499,20 +497,6 @@ void ritual_ZN14QBoxPlotSeries14boxsetsRemovedERK5QListIP7QBoxSetE(
     QBoxPlotSeries *self,
     const QList<QBoxSet *> *sets) {
   self->boxsetsRemoved(*sets);
-}
-
-//  QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QBoxPlotSeriesPrivate *ritual_ZN14QBoxPlotSeries6d_funcEv(
-    QBoxPlotSeries *self) {
-  return self->d_func();
-}
-
-//  const QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBoxPlotSeriesPrivate *ritual_ZNK14QBoxPlotSeries6d_funcEv(
-    const QBoxPlotSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQBoxPlotSeries, for the function named

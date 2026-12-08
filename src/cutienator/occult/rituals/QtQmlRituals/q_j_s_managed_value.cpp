@@ -448,12 +448,6 @@ QJSManagedValue *ritual_ZNK15QJSManagedValue17jsMetaInstantiateERK5QListI8QJSVal
   return new QJSManagedValue(self->jsMetaInstantiate(*values));
 }
 
-//  QJSManagedValue::QJSManagedValue(QV4::ExecutionEngine *engine)
-extern "C" Q_DECL_EXPORT
-QJSManagedValue *ritual_ZN15QJSManagedValueC1EPN3QV415ExecutionEngineE(
-    QV4::ExecutionEngine *engine) {
-  return new QJSManagedValue(engine);
-}
 
 //  a QJSManagedValue a ritual of QJSManagedValue gave
 extern "C" Q_DECL_EXPORT
@@ -465,19 +459,7 @@ void ritual_drop_QJSManagedValue__QJSManagedValue(QJSManagedValue *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QV4::Value * QJSManagedValue::d
-extern "C" Q_DECL_EXPORT
-QV4::Value *ritual_get_15QJSManagedValue1d(QJSManagedValue *self) {
-  return self->d;
-}
 
-//  writes the data member QV4::Value * QJSManagedValue::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QJSManagedValue1d(
-    QJSManagedValue *self,
-    QV4::Value *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

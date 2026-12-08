@@ -45,11 +45,11 @@ class QGraphicsScale(QGraphicsTransform):
   -----------
 
   Every function of Qt's QGraphicsScale that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
+  call so far, 16 names in all: 'metaObject', 'tr', 'origin', 'setOrigin',
   'xScale', 'setXScale', 'yScale', 'setYScale', 'zScale', 'setZScale',
   'applyTo', 'originChanged', 'xScaleChanged', 'yScaleChanged',
-  'zScaleChanged', 'scaleChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'zScaleChanged', 'scaleChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +60,11 @@ class QGraphicsScale(QGraphicsTransform):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsScale::~QGraphicsScale()': the destructor: Python never
     removes a C++ QGraphicsScale.
-  - Qt's 'const QGraphicsScalePrivate *QGraphicsScale::d_func() const': takes
-    in Python what 'QGraphicsScalePrivate *QGraphicsScale::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -334,7 +332,7 @@ class QGraphicsScale(QGraphicsTransform):
     #  QGraphicsScale::QGraphicsScale(QObject *parent)
     self._noteCreation(QGraphicsScale, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsScaleC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,19 +420,3 @@ class QGraphicsScale(QGraphicsTransform):
     """
     #  void QGraphicsScale::scaleChanged()
     self.uglySide.call('ritual_ZN14QGraphicsScale12scaleChangedEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsScalePrivate *QGraphicsScale::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsscale.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsScalePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsScalePrivate *QGraphicsScale::d_func()
-    return self.uglySide.call('ritual_ZN14QGraphicsScale6d_funcEv')

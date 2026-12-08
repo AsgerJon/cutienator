@@ -241,8 +241,6 @@
     "ritual_ZN26QItemModelSurfaceDataProxy25multiMatchBehaviorChangedENS_18MultiMatchBehaviorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN26QItemModelSurfaceDataProxy4dptrEv": ["address", "address"],
-    "ritual_ZNK26QItemModelSurfaceDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QItemModelSurfaceDataProxy": [
       "bool", "address", "chars", "address"
     ],

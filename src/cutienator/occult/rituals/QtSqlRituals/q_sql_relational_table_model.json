@@ -62,8 +62,6 @@
     "ritual_ZNK24QSqlRelationalTableModel13orderByClauseEv": [
       "text", "address"
     ],
-    "ritual_ZN24QSqlRelationalTableModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QSqlRelationalTableModel6d_funcEv": ["address", "address"],
     "ritual_take_QSqlRelationalTableModel": [
       "bool", "address", "chars", "address"
     ],

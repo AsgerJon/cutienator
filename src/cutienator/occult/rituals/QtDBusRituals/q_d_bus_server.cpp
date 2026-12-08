@@ -88,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDBusServerCall0 call = reinterpret_cast<CuteQDBusServerCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDBusServerCall0 cuteCall = reinterpret_cast<CuteQDBusServerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDBusServerCall1 call = reinterpret_cast<CuteQDBusServerCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDBusServerCall1 cuteCall = reinterpret_cast<CuteQDBusServerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDBusServerCall2 call = reinterpret_cast<CuteQDBusServerCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusServerCall2 cuteCall = reinterpret_cast<CuteQDBusServerCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDBusServerCall3 call = reinterpret_cast<CuteQDBusServerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusServerCall3 cuteCall = reinterpret_cast<CuteQDBusServerCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDBusServerCall4 call = reinterpret_cast<CuteQDBusServerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusServerCall4 cuteCall = reinterpret_cast<CuteQDBusServerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDBusServerCall5 call = reinterpret_cast<CuteQDBusServerCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusServerCall5 cuteCall = reinterpret_cast<CuteQDBusServerCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDBusServerCall6 call = reinterpret_cast<CuteQDBusServerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusServerCall6 cuteCall = reinterpret_cast<CuteQDBusServerCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -334,28 +334,6 @@ bool ritual_take_QDBusServer(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QDBusServer() {
   return &QDBusServer::staticMetaObject;
-}
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_DBUS)
-
-//  reads the data member QDBusConnectionPrivate * QDBusServer::d
-extern "C" Q_DECL_EXPORT
-QDBusConnectionPrivate *ritual_get_11QDBusServer1d(QDBusServer *self) {
-  return self->d;
-}
-
-//  writes the data member QDBusConnectionPrivate * QDBusServer::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDBusServer1d(
-    QDBusServer *self,
-    QDBusConnectionPrivate *value) {
-  self->d = value;
 }
 
 #endif  // !defined(QT_NO_DBUS)

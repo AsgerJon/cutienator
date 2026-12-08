@@ -3,7 +3,6 @@ The namespace 'Qt3DRender' of Qt, a package of 'cutienator.Qt3DQuickScene2D':
 what Qt writes inside it, under the names C++ has for it.
 
   from cutienator.Qt3DQuickScene2D import Qt3DRender
-  Qt3DRender.QuickScene2DNodeFactory
 
 A class is brought in the first time it is asked for.
 """
@@ -17,29 +16,22 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QuickScene2DNodeFactory',
     'Quick',
-    'Render',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from .._qt3_d_render__quick_scene2_d_node_factory import QuickScene2DNodeFactory
   from . import Quick
-  from . import Render
 else:
   #  Where each class is: the file in the folder of the part
   #  that is brought in the first time the class is asked for.
   __class_files__ = {
-      'QuickScene2DNodeFactory': '_qt3_d_render__quick_scene2_d_node_factory',
   }
   #  The namespaces right inside this one, each a package.
-  __space_packages__ = ('Quick', 'Render',)
+  __space_packages__ = ('Quick',)
   #  The same namespace in the other parts that write in it.
   __also_in__ = (
-      '...Qt3DQuickRender.Qt3DRender',
-      '...Qt3DQuickScene3D.Qt3DRender',
       '...Qt3DRender.Qt3DRender',
   )
 
@@ -47,9 +39,9 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class or a namespace of this namespace the first time it is
-    asked for, as by 'Qt3DRender.QuickScene2DNodeFactory'. Python calls this
-    for a name the package does not hold yet, and what it gives is kept here
-    for the next time.
+    asked for, as by 'from cutienator.Qt3DQuickScene2D import Qt3DRender'.
+    Python calls this for a name the package does not hold yet, and what it
+    gives is kept here for the next time.
 
     Raises
     ------

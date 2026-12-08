@@ -24,14 +24,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QChildEvent, QEvent, QMargins, QMetaObject, QRect
   from ..QtCore import QSize
-  from . import QLayoutPrivate, QWidget
+  from . import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QChildEvent = WAIT['QChildEvent']
   QEvent = WAIT['QEvent']
-  QLayoutPrivate = WAIT['QLayoutPrivate']
   QMargins = WAIT['QMargins']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
@@ -56,22 +55,21 @@ class QLayout(QObject, QLayoutItem):
   -----------
 
   Every function of Qt's QLayout that has a ritual and that Python can call
-  so far, 56 names in all: 'metaObject', 'tr', 'd_func', 'spacing',
-  'setSpacing', 'setContentsMargins', 'unsetContentsMargins',
-  'getContentsMargins', 'contentsMargins', 'contentsRect', 'setAlignment',
-  'setSizeConstraint', 'sizeConstraint', 'setSizeConstraints',
-  'setHorizontalSizeConstraint', 'horizontalSizeConstraint',
-  'setVerticalSizeConstraint', 'verticalSizeConstraint', 'setMenuBar',
-  'menuBar', 'parentWidget', 'invalidate', 'geometry', 'activate', 'update',
-  'addWidget', 'addItem', 'removeWidget', 'removeItem',
-  'expandingDirections', 'minimumSize', 'maximumSize', 'setGeometry',
-  'itemAt', 'takeAt', 'indexOf', 'count', 'isEmpty', 'controlTypes',
-  'replaceWidget', 'totalMinimumHeightForWidth', 'totalHeightForWidth',
-  'totalMinimumSize', 'totalMaximumSize', 'totalSizeHint', 'layout',
-  'setEnabled', 'isEnabled', 'closestAcceptableSize', 'widgetEvent',
-  'childEvent', 'addChildLayout', 'addChildWidget', 'adoptLayout',
-  'alignmentRect', 'activateRecursiveHelper'. It can be made from Python, in
-  2 ways; see '__init__'.
+  so far, 54 names in all: 'metaObject', 'tr', 'spacing', 'setSpacing',
+  'setContentsMargins', 'unsetContentsMargins', 'getContentsMargins',
+  'contentsMargins', 'contentsRect', 'setAlignment', 'setSizeConstraint',
+  'sizeConstraint', 'setSizeConstraints', 'setHorizontalSizeConstraint',
+  'horizontalSizeConstraint', 'setVerticalSizeConstraint',
+  'verticalSizeConstraint', 'setMenuBar', 'menuBar', 'parentWidget',
+  'invalidate', 'geometry', 'activate', 'update', 'addWidget', 'addItem',
+  'removeWidget', 'removeItem', 'expandingDirections', 'minimumSize',
+  'maximumSize', 'setGeometry', 'itemAt', 'takeAt', 'indexOf', 'count',
+  'isEmpty', 'controlTypes', 'replaceWidget', 'totalMinimumHeightForWidth',
+  'totalHeightForWidth', 'totalMinimumSize', 'totalMaximumSize',
+  'totalSizeHint', 'layout', 'setEnabled', 'isEnabled',
+  'closestAcceptableSize', 'widgetEvent', 'childEvent', 'addChildLayout',
+  'addChildWidget', 'adoptLayout', 'alignmentRect'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,15 +78,13 @@ class QLayout(QObject, QLayoutItem):
     workings.
   - Qt's 'int QLayout::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QLayoutPrivate *QLayout::d_func() const': takes in Python
-    what 'QLayoutPrivate *QLayout::d_func()' takes.
   - Qt's 'QLayout::~QLayout()': the destructor: Python never removes a C++
     QLayout.
 
   What has no ritual
   ------------------
 
-  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 69 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -201,30 +197,6 @@ class QLayout(QObject, QLayoutItem):
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
-
-  @staticmethod
-  @overload(QLayoutItem)
-  @overload(NoneType)
-  def activateRecursiveHelper(item: Optional[QLayoutItem]) -> None:
-    """
-    Calls Qt's 'void QLayout::activateRecursiveHelper(QLayoutItem *item)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlayout.html#activateRecursiveHelper
-
-    Parameters
-    ----------
-
-    item : Optional[QLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QLayout::activateRecursiveHelper(QLayoutItem *item)
-    Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN7QLayout23activateRecursiveHelperEP11QLayoutItem',
-        CuteMixin._addressOf(item, 'QLayoutItem'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,7 +837,7 @@ class QLayout(QObject, QLayoutItem):
     #  void QLayout::setContentsMargins(const QMargins &margins)
     self.uglySide.call(
         'ritual_ZN7QLayout18setContentsMarginsERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        self._valueOf(margins),
     )
 
   @overload(QWidget, Qt.Alignment)
@@ -1106,43 +1078,6 @@ class QLayout(QObject, QLayoutItem):
         self._addressOf(parent),
     ))
 
-  @overload(QLayoutPrivate, THIS, QWidget)
-  @overload(QLayoutPrivate, THIS, NoneType)
-  @overload(QLayoutPrivate, NoneType, QWidget)
-  @overload(QLayoutPrivate, NoneType, NoneType)
-  def __init__(
-      self,
-      d: QLayoutPrivate,
-      lay: Optional[QLayout],
-      w: Optional[QWidget],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QLayout::QLayout(QLayoutPrivate &d,
-    QLayout *a1, QWidget *a2)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlayout.html#QLayout
-
-    Parameters
-    ----------
-
-    d : QLayoutPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    lay : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QLayout::QLayout(QLayoutPrivate &d, QLayout *a1, QWidget *a2)
-    self._noteCreation(QLayout, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QLayoutC1ER14QLayoutPrivatePS_P7QWidget',
-        self._addressOf(d), self._addressOf(lay), self._addressOf(w),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1162,24 +1097,6 @@ class QLayout(QObject, QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QLayoutPrivate]:
-    """
-    Calls Qt's 'QLayoutPrivate *QLayout::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLayoutPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLayoutPrivate *QLayout::d_func()
-    address = self.uglySide.call('ritual_ZN7QLayout6d_funcEv')
-    from . import QLayoutPrivate
-    return QLayoutPrivate._cuteAt(address)
 
   def unsetContentsMargins(self) -> None:
     """

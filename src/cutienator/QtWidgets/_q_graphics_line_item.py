@@ -50,24 +50,21 @@ class QGraphicsLineItem(QGraphicsItem):
   -----------
 
   Every function of Qt's QGraphicsLineItem that has a ritual and that Python
-  can call so far, 15 names in all: 'pen', 'setPen', 'line', 'setLine',
+  can call so far, 14 names in all: 'pen', 'setPen', 'line', 'setLine',
   'boundingRect', 'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea',
-  'type', 'supportsExtension', 'setExtension', 'extension', 'd_func'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  'type', 'supportsExtension', 'setExtension', 'extension'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLineItem::~QGraphicsLineItem()': the destructor: Python
     never removes a C++ QGraphicsLineItem.
-  - Qt's 'const QGraphicsLineItemPrivate *QGraphicsLineItem::d_func() const':
-    takes in Python what 'QGraphicsLineItemPrivate
-    *QGraphicsLineItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 forbidden.
+  4 of the 23 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -205,7 +202,7 @@ class QGraphicsLineItem(QGraphicsItem):
     ritual = 'ritual_ZNK17QGraphicsLineItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsLineItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -613,19 +610,3 @@ class QGraphicsLineItem(QGraphicsItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsLineItemPrivate *QGraphicsLineItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicslineitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsLineItemPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsLineItemPrivate *QGraphicsLineItem::d_func()
-    return self.uglySide.call('ritual_ZN17QGraphicsLineItem6d_funcEv')

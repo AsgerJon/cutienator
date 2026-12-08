@@ -219,28 +219,8 @@ QList<QGlyphRun> *ritual_ZNK9QTextLine9glyphRunsEii(
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #endif  // !defined(QT_NO_RAWFONT)
 
-//  QTextLine::QTextLine(int line, QTextEngine *e)
-extern "C" Q_DECL_EXPORT
-QTextLine *ritual_ZN9QTextLineC1EiP11QTextEngine(int line, QTextEngine *e) {
-  return new QTextLine(line, e);
-}
 
-//  void QTextLine::layout_helper(int numGlyphs)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTextLine13layout_helperEi(QTextLine *self, int numGlyphs) {
-  self->layout_helper(numGlyphs);
-}
 
-//  void QTextLine::draw_internal(QPainter *p, const QPointF &pos, const
-//      QTextLayout::FormatRange *selection) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK9QTextLine13draw_internalEP8QPainterRK7QPointFPKN11QTextLayout11FormatRangeE(
-    const QTextLine *self,
-    QPainter *p,
-    const QPointF *pos,
-    const QTextLayout::FormatRange *selection) {
-  self->draw_internal(p, *pos, selection);
-}
 
 //  QTextLine::~QTextLine()
 extern "C" Q_DECL_EXPORT
@@ -258,29 +238,9 @@ QTextLine *ritual_ZN9QTextLineC1ERKS_(const QTextLine *other) {
   return new QTextLine(*other);
 }
 
-//  reads the data member int QTextLine::index
-extern "C" Q_DECL_EXPORT
-int ritual_get_9QTextLine5index(QTextLine *self) {
-  return self->index;
-}
 
-//  writes the data member int QTextLine::index
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QTextLine5index(QTextLine *self, int value) {
-  self->index = value;
-}
 
-//  reads the data member QTextEngine * QTextLine::eng
-extern "C" Q_DECL_EXPORT
-QTextEngine *ritual_get_9QTextLine3eng(QTextLine *self) {
-  return self->eng;
-}
 
-//  writes the data member QTextEngine * QTextLine::eng
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QTextLine3eng(QTextLine *self, QTextEngine *value) {
-  self->eng = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

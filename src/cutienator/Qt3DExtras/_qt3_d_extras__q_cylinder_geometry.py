@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,12 +38,12 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
   -----------
 
   Every function of Qt's Qt3DExtras::QCylinderGeometry that has a ritual and
-  that Python can call so far, 21 names in all: 'metaObject', 'tr',
+  that Python can call so far, 20 names in all: 'metaObject', 'tr',
   'updateVertices', 'updateIndices', 'rings', 'slices', 'radius', 'length',
   'positionAttribute', 'normalAttribute', 'texCoordAttribute',
   'indexAttribute', 'setRings', 'setSlices', 'setRadius', 'setLength',
-  'radiusChanged', 'ringsChanged', 'slicesChanged', 'lengthChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'radiusChanged', 'ringsChanged', 'slicesChanged', 'lengthChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,15 +54,11 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QCylinderGeometry::~QCylinderGeometry()': the
     destructor: Python never removes a C++ Qt3DExtras::QCylinderGeometry.
-  - Qt's 'const QCylinderGeometryPrivate
-    *Qt3DExtras::QCylinderGeometry::d_func() const': takes in Python what
-    'QCylinderGeometryPrivate *Qt3DExtras::QCylinderGeometry::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  5 of the 29 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -142,13 +137,6 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
   __qt_signals__ = (
       'radiusChanged', 'ringsChanged', 'slicesChanged', 'lengthChanged',
   )
-
-  #  What C++ makes a Qt3DExtras::QCylinderGeometry of, unasked, where a
-  #  Qt3DExtras::QCylinderGeometry is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DExtras::QCylinderGeometry is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DExtras.QCylinderGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QCylinderGeometry Python makes is of a Cute++ class,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -443,43 +431,6 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QCylinderGeometryPrivate'])
-  @overload(WAIT['Qt3DExtras.QCylinderGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QCylinderGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QCylinderGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QCylinderGeometry::QCylinderGeometry(
-    QCylinderGeometryPrivate &dd, QNode *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qcylindergeometry.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QCylinderGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QCylinderGeometry::QCylinderGeometry(
-    #      QCylinderGeometryPrivate &dd, QNode *parent)
-    self._noteCreation(QCylinderGeometry, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras17QCylinderGeometryC1ERNS_24QCylinderGeometry'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,24 +553,3 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras17QCylinderGeometry13lengthChangedEf', length,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QCylinderGeometryPrivate]:
-    """
-    Calls Qt's 'QCylinderGeometryPrivate
-    *Qt3DExtras::QCylinderGeometry::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qcylindergeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QCylinderGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCylinderGeometryPrivate *Qt3DExtras::QCylinderGeometry::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras17QCylinderGeometry6d_funcEv',
-    )
-    return Qt3DExtras.QCylinderGeometryPrivate._cuteAt(address)

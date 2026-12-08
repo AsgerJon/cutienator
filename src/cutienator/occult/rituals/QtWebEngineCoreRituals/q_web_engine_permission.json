@@ -32,12 +32,8 @@
     ],
     "ritual_ZeqRK20QWebEnginePermissionS1_": ["bool", "address", "address"],
     "ritual_ZneRK20QWebEnginePermissionS1_": ["bool", "address", "address"],
-    "ritual_ZNK20QWebEnginePermission6equalsERKS_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN20QWebEnginePermissionC1EP27QWebEnginePermissionPrivate": [
-      "address", "address"
-    ],
+    "ritual_meta_type_QWebEnginePermission": ["address"],
+    "ritual_method_list_QWebEnginePermission": ["address"],
     "ritual_list_make_QWebEnginePermission": ["address"],
     "ritual_list_add_QWebEnginePermission": [
       "nothing", "address", "address"
@@ -47,8 +43,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QWebEnginePermission": ["nothing", "address"],
-    "ritual_meta_type_QWebEnginePermission": ["address"],
-    "ritual_method_list_QWebEnginePermission": ["address"],
     "ritual_list_meta_type_QWebEnginePermission": ["address"],
     "ritual_list_meta_sequence_QWebEnginePermission": ["address"]
   }

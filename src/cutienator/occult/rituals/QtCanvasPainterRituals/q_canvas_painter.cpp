@@ -15,6 +15,7 @@
 #include <QtGui/qimage.h>
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qmetatype.h>
 
 //  QCanvasPainter::QCanvasPainter()
 extern "C" Q_DECL_EXPORT
@@ -914,19 +915,6 @@ QCanvasImage *ritual_ZN14QCanvasPainter8addImageERK6QImage6QFlagsINS_9ImageFlagE
           QFlags<QCanvasPainter::ImageFlag>::fromInt(flags)));
 }
 
-//  QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
-//      QCanvasPainter::ImageFlags flags)
-extern "C" Q_DECL_EXPORT
-QCanvasImage *ritual_ZN14QCanvasPainter8addImageEP11QRhiTexture6QFlagsINS_9ImageFlagEE(
-    QCanvasPainter *self,
-    QRhiTexture *texture,
-    int flags) {
-  return new QCanvasImage(
-      self->addImage(
-          texture,
-          QFlags<QCanvasPainter::ImageFlag>::fromInt(flags)));
-}
-
 //  QCanvasImage QCanvasPainter::addImage(const QCanvasOffscreenCanvas
 //      &canvas, QCanvasPainter::ImageFlags flags)
 extern "C" Q_DECL_EXPORT
@@ -998,26 +986,6 @@ void ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas(
     QCanvasOffscreenCanvas *canvas) {
   self->destroyCanvas(*canvas);
 }
-
-//  QCanvasPainterPrivate *QCanvasPainter::d_func()
-extern "C" Q_DECL_EXPORT
-QCanvasPainterPrivate *ritual_ZN14QCanvasPainter6d_funcEv(
-    QCanvasPainter *self) {
-  return self->d_func();
-}
-
-//  const QCanvasPainterPrivate *QCanvasPainter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCanvasPainterPrivate *ritual_ZNK14QCanvasPainter6d_funcEv(
-    const QCanvasPainter *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCanvasPainter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

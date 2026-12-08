@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QBluetoothAddress::QBluetoothAddress()
 extern "C" Q_DECL_EXPORT
@@ -131,16 +132,11 @@ QDebug *ritual_Zls6QDebugRK17QBluetoothAddress(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-#if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QBluetoothAddress::streamingOperator(QDebug a0, const
-//      QBluetoothAddress &address)
+//  the QMetaType of QBluetoothAddress, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN17QBluetoothAddress17streamingOperatorE6QDebugRKS_(
-    const QDebug *a0,
-    const QBluetoothAddress *address) {
-  return new QDebug(QBluetoothAddress::streamingOperator(*a0, *address));
+QMetaType *ritual_meta_type_QBluetoothAddress() {
+  return new QMetaType(QMetaType::fromType<QBluetoothAddress>());
 }
-#endif  // !defined(QT_NO_DEBUG_STREAM)
 
 //  QList<QBluetoothAddress>::QList()
 extern "C" Q_DECL_EXPORT
@@ -175,36 +171,6 @@ QBluetoothAddress *ritual_list_at_QBluetoothAddress(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QBluetoothAddress(QList<QBluetoothAddress> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member quint64 QBluetoothAddress::m_address
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_17QBluetoothAddress9m_address(QBluetoothAddress *self) {
-  return self->m_address;
-}
-
-//  writes the data member quint64 QBluetoothAddress::m_address
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QBluetoothAddress9m_address(
-    QBluetoothAddress *self,
-    quint64 value) {
-  self->m_address = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QBluetoothAddress, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QBluetoothAddress() {
-  return new QMetaType(QMetaType::fromType<QBluetoothAddress>());
 }
 
 //  the QMetaType of QList<QBluetoothAddress>, as QMetaType::fromType gives

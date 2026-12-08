@@ -34,8 +34,6 @@
     "ritual_ZNK19QDtlsClientVerifier15dtlsErrorStringEv": [
       "text", "address"
     ],
-    "ritual_ZN19QDtlsClientVerifier6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QDtlsClientVerifier6d_funcEv": ["address", "address"],
     "ritual_take_QDtlsClientVerifier": [
       "bool", "address", "chars", "address"
     ],

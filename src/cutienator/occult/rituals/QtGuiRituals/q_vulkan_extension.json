@@ -4,9 +4,9 @@
     "QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QVulkanExtensionD1Ev": ["nothing", "address"],
     "ritual_ZN16QVulkanExtensionC1Ev": ["address"],
     "ritual_ZN16QVulkanExtensionC1ERKS_": ["address", "address"],
+    "ritual_ZN16QVulkanExtensionD1Ev": ["nothing", "address"],
     "ritual_get_16QVulkanExtension4name": ["address", "address"],
     "ritual_set_16QVulkanExtension4name": ["nothing", "address", "address"],
     "ritual_get_16QVulkanExtension7version": ["unsigned int", "address"],

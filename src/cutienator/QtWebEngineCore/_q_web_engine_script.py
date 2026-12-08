@@ -53,14 +53,11 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineScript &QWebEngineScript::operator=(const
     QWebEngineScript &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QWebEngineScript::QWebEngineScript(const
-    QtWebEngineCore::UserScript &a0)': names 'QtWebEngineCore::UserScript',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 3 not a gap.
+  4 of the 23 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

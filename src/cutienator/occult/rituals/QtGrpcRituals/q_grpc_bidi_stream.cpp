@@ -46,18 +46,6 @@ QString *ritual_ZN15QGrpcBidiStream2trEPKcS1_i(
   return new QString(QGrpcBidiStream::tr(s, c, n));
 }
 
-//  QGrpcBidiStream::QGrpcBidiStream(QLatin1StringView service,
-//      QLatin1StringView method, const QGrpcCallOptions &options,
-//      std::weak_ptr<QAbstractGrpcChannel> channel, PrivateConstructor a4)
-extern "C" Q_DECL_EXPORT
-QGrpcBidiStream *ritual_ZN15QGrpcBidiStreamC1E13QLatin1StringS0_RK16QGrpcCallOptionsSt8weak_ptrI20QAbstractGrpcChannelENS_18PrivateConstructorE(
-    const QLatin1String *service,
-    const QLatin1String *method,
-    const QGrpcCallOptions *options,
-    const std::weak_ptr<QAbstractGrpcChannel> *channel,
-    const QGrpcBidiStream::PrivateConstructor *a4) {
-  return new QGrpcBidiStream(*service, *method, *options, *channel, *a4);
-}
 
 //  QGrpcBidiStream::~QGrpcBidiStream()
 extern "C" Q_DECL_EXPORT

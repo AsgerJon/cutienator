@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomEntityPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomEntityPrivate = WAIT['QDomEntityPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomEntity(QDomNode):
@@ -48,7 +33,7 @@ class QDomEntity(QDomNode):
 
   Every function of Qt's QDomEntity that has a ritual and that Python can
   call so far, 4 names in all: 'publicId', 'systemId', 'notationName',
-  'nodeType'. It can be made from Python, in 3 ways; see '__init__'.
+  'nodeType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +42,11 @@ class QDomEntity(QDomNode):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDomEntity::~QDomEntity()': the destructor: Python removes its C++
     QDomEntity by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 9 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -82,12 +72,6 @@ class QDomEntity(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomEntity'
-
-  #  What C++ makes a QDomEntity of, unasked, where a QDomEntity is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QDomEntity is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QDomEntityPrivate',)
 
   #  Qt's '~QDomEntity()'. Naming it makes this a value class: Python owns
   #  every C++ QDomEntity behind a cute one, and removes it by this ritual.
@@ -227,28 +211,6 @@ class QDomEntity(QDomNode):
     #  QDomEntity::QDomEntity(const QDomEntity &entity)
     self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN10QDomEntityC1ERKS_', self._valueOf(entity),
-    ))
-
-  @overload(QDomEntityPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomEntityPrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QDomEntity::QDomEntity(QDomEntityPrivate
-    *a0)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomentity.html#QDomEntity
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomEntityPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomEntity::QDomEntity(QDomEntityPrivate *a0)
-    self._noteCreation(QDomEntity, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN10QDomEntityC1EP17QDomEntityPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

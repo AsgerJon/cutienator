@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN11QSerialPort2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN11QSerialPort6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QSerialPort6d_funcEv": ["address", "address"],
     "ritual_ZN11QSerialPortC1EP7QObject": ["address", "address"],
     "ritual_ZN11QSerialPortC1ERK7QStringP7QObject": [
       "address", "text", "address"
@@ -168,6 +166,9 @@
     "ritual_own_ZN11QSerialPort12readLineDataEPcx": [
       "long long", "address", "address", "long long"
     ],
+    "ritual_own_ZN11QSerialPort9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
+    ],
     "ritual_drop_QSerialPort__QBindable_QSerialPort_DataBits": [
       "nothing", "address"
     ],
@@ -183,9 +184,6 @@
     "ritual_drop_QSerialPort__QBindable_QSerialPort_SerialPortError": [
       "nothing", "address"
     ],
-    "ritual_drop_QSerialPort__QBindable_bool": ["nothing", "address"],
-    "ritual_own_ZN11QSerialPort9writeDataEPKcx": [
-      "long long", "address", "chars", "long long"
-    ]
+    "ritual_drop_QSerialPort__QBindable_bool": ["nothing", "address"]
   }
 }

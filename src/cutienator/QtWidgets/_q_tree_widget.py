@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
   from ..QtCore import QModelIndex, QPoint, QRect
   from ..QtGui import QDropEvent
-  from . import QTreeWidgetItem, QTreeWidgetPrivate
+  from . import QTreeWidgetItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +52,7 @@ class QTreeWidget(QTreeView):
   -----------
 
   Every function of Qt's QTreeWidget that has a ritual and that Python can
-  call so far, 62 names in all: 'metaObject', 'tr', 'columnCount',
+  call so far, 61 names in all: 'metaObject', 'tr', 'columnCount',
   'setColumnCount', 'invisibleRootItem', 'topLevelItem', 'topLevelItemCount',
   'insertTopLevelItem', 'addTopLevelItem', 'takeTopLevelItem',
   'indexOfTopLevelItem', 'insertTopLevelItems', 'addTopLevelItems',
@@ -67,8 +67,8 @@ class QTreeWidget(QTreeView):
   'itemClicked', 'itemDoubleClicked', 'itemActivated', 'itemEntered',
   'itemChanged', 'itemExpanded', 'itemCollapsed', 'currentItemChanged',
   'itemSelectionChanged', 'event', 'mimeTypes', 'mimeData', 'dropMimeData',
-  'supportedDropActions', 'dropEvent', 'setModel', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'supportedDropActions', 'dropEvent', 'setModel'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,13 +79,11 @@ class QTreeWidget(QTreeView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTreeWidget::~QTreeWidget()': the destructor: Python never removes
     a C++ QTreeWidget.
-  - Qt's 'const QTreeWidgetPrivate *QTreeWidget::d_func() const': takes in
-    Python what 'QTreeWidgetPrivate *QTreeWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 74 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 74 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1873,21 +1871,3 @@ class QTreeWidget(QTreeView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QTreeWidget9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QTreeWidgetPrivate]:
-    """
-    Calls Qt's 'QTreeWidgetPrivate *QTreeWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTreeWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTreeWidgetPrivate *QTreeWidget::d_func()
-    address = self.uglySide.call('ritual_ZN11QTreeWidget6d_funcEv')
-    from . import QTreeWidgetPrivate
-    return QTreeWidgetPrivate._cuteAt(address)

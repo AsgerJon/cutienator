@@ -535,7 +535,7 @@ class Q3DCamera(Q3DObject):
     #  Q3DCamera::Q3DCamera(QObject *parent)
     self._noteCreation(Q3DCamera, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN9Q3DCameraC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

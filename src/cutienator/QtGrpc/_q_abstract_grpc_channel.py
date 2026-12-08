@@ -19,8 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtProtobuf import QAbstractProtobufSerializer
-  from . import QAbstractGrpcChannelPrivate, QGrpcChannelOptions
-  from . import QGrpcInterceptorChain
+  from . import QGrpcChannelOptions, QGrpcInterceptorChain
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -251,10 +250,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel()': the class is
       abstract, so C++ cannot make one, and the Cute++ class does not fill in
       every function it leaves open.
-    - Qt's
-      'QAbstractGrpcChannel::QAbstractGrpcChannel(QAbstractGrpcChannelPrivate
-      &dd)': the class is abstract, so C++ cannot make one, and the Cute++
-      class does not fill in every function it leaves open.
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(const
       QGrpcChannelOptions &options)': the class is abstract, so C++ cannot
       make one, and the Cute++ class does not fill in every function it
@@ -272,9 +267,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
         "'QAbstractGrpcChannel::QAbstractGrpcChannel()': the class is "
         "abstract, so C++ cannot make one, and the Cute++ class does not "
         "fill in every function it leaves open. Qt's "
-        "'QAbstractGrpcChannel::QAbstractGrpcChannel(QAbstractGrpcChannelPri"
-        "vate &dd)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open. Qt's "
         "'QAbstractGrpcChannel::QAbstractGrpcChannel(const "
         "QGrpcChannelOptions &options)': the class is abstract, so C++ "
         "cannot make one, and the Cute++ class does not fill in every "
@@ -287,44 +279,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
         "interceptorChain)': the class is abstract, so C++ cannot make one, "
         "and the Cute++ class does not fill in every function it leaves "
         "open.")
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractGrpcChannelPrivate]:
-    """
-    Calls Qt's 'QAbstractGrpcChannelPrivate *QAbstractGrpcChannel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractgrpcchannel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractGrpcChannelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractGrpcChannelPrivate *QAbstractGrpcChannel::d_func()
-    address = self.uglySide.call('ritual_ZN20QAbstractGrpcChannel6d_funcEv')
-    from . import QAbstractGrpcChannelPrivate
-    return QAbstractGrpcChannelPrivate._cuteAt(address)
 
   @overload(WAIT['QGrpcOperationContext'], WAIT['QByteArray'])
   def bidiStream(
@@ -472,3 +426,23 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
         'ritual_cute_grpc_channel_server_stream',
         self._addressOf(operationContext), self._valueOf(messageData),
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -187,27 +187,8 @@ void ritual_ZN18QPlaceMatchRequest5clearEv(QPlaceMatchRequest *self) {
   self->clear();
 }
 
-//  bool QPlaceMatchRequest::isEqual(const QPlaceMatchRequest &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK18QPlaceMatchRequest7isEqualERKS_(
-    const QPlaceMatchRequest *self,
-    const QPlaceMatchRequest *other) {
-  return self->isEqual(*other);
-}
 
-//  QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
-extern "C" Q_DECL_EXPORT
-QPlaceMatchRequestPrivate *ritual_ZN18QPlaceMatchRequest6d_funcEv(
-    QPlaceMatchRequest *self) {
-  return self->d_func();
-}
 
-//  const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceMatchRequestPrivate *ritual_ZNK18QPlaceMatchRequest6d_funcEv(
-    const QPlaceMatchRequest *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

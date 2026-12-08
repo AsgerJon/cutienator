@@ -19,13 +19,12 @@ from . import QFileDevice, QIODeviceBase, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QFilePrivate, QMetaObject, QString
+  from . import QByteArray, QMetaObject, QString
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QFilePrivate = WAIT['QFilePrivate']
   QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,12 +44,11 @@ class QFile(QFileDevice):
   -----------
 
   Every function of Qt's QFile that has a ritual and that Python can call so
-  far, 22 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
-  'filesystemFileName', 'setFileName', 'encodeName', 'decodeName', 'exists',
-  'symLinkTarget', 'filesystemSymLinkTarget', 'remove',
-  'supportsMoveToTrash', 'moveToTrash', 'rename', 'link', 'copy', 'open',
-  'size', 'resize', 'permissions', 'setPermissions'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  far, 21 names in all: 'metaObject', 'tr', 'fileName', 'filesystemFileName',
+  'setFileName', 'encodeName', 'decodeName', 'exists', 'symLinkTarget',
+  'filesystemSymLinkTarget', 'remove', 'supportsMoveToTrash', 'moveToTrash',
+  'rename', 'link', 'copy', 'open', 'size', 'resize', 'permissions',
+  'setPermissions'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +57,12 @@ class QFile(QFileDevice):
     workings.
   - Qt's 'int QFile::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QFilePrivate *QFile::d_func() const': takes in Python what
-    'QFilePrivate *QFile::d_func()' takes.
   - Qt's 'QFile::~QFile()': the destructor: Python never removes a C++ QFile.
 
   What has no ritual
   ------------------
 
-  19 of the 64 functions Qt declares: 15 a template; 2 not a gap; 2
+  22 of the 64 functions Qt declares: 15 a template; 5 not a gap; 2
   forbidden.
 
   What to expect
@@ -235,12 +231,6 @@ class QFile(QFileDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFile'
-
-  #  What C++ makes a QFile of, unasked, where a QFile is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QFile is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QFilePrivate',)
 
   #  A C++ QFile Python makes is of a Cute++ class, in which Python can take
   #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
@@ -632,8 +622,7 @@ class QFile(QFileDevice):
     """
     #  QFile::QFile(QObject *parent)
     self._noteCreation(QFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QFileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtCore', 'ritual_ZN5QFileC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str, QObject)
@@ -658,38 +647,7 @@ class QFile(QFileDevice):
     #  QFile::QFile(const QString &name, QObject *parent)
     self._noteCreation(QFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QFilePrivate)
-  @overload(QFilePrivate, QObject)
-  @overload(QFilePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QFilePrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QFile::QFile(QFilePrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
-
-    Parameters
-    ----------
-
-    dd : QFilePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QFile::QFile(QFilePrivate &dd, QObject *parent)
-    self._noteCreation(QFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QFileC1ER12QFilePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        name, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,24 +669,6 @@ class QFile(QFileDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QFilePrivate]:
-    """
-    Calls Qt's 'QFilePrivate *QFile::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfile.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFilePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFilePrivate *QFile::d_func()
-    address = self.uglySide.call('ritual_ZN5QFile6d_funcEv')
-    from . import QFilePrivate
-    return QFilePrivate._cuteAt(address)
 
   @overload()
   def remove(self) -> bool:

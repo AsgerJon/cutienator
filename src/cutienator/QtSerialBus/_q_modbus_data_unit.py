@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -36,9 +34,7 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   can call so far, 11 names in all: 'registerType', 'setRegisterType',
   'startAddress', 'setStartAddress', 'values', 'setValues', 'valueCount',
   'setValueCount', 'setValue', 'value', 'isValid'. It can be made from
-  Python, in 5 ways; see '__init__'. The data members of Qt's QModbusDataUnit
-  that Python can read are attributes, 4 in all: 'm_type', 'm_startAddress',
-  'm_values', 'm_valueCount'; see the section 'NAMESPACE'.
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,60 +93,12 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModbusDataUnit, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_type = Field()
-  m_startAddress = Field()
-  m_values = Field()
-  m_valueCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_type.GET
-  def _getM_type(self) -> RegisterType:
-    """
-    Reads Qt's data member 'QModbusDataUnit::RegisterType
-    QModbusDataUnit::m_type'.
-    """
-    #  reads the data member RegisterType QModbusDataUnit::m_type
-    return QModbusDataUnit.RegisterType(self.uglySide.call(
-        'ritual_get_15QModbusDataUnit6m_type',
-    ))
-
-  @m_startAddress.GET
-  def _getM_startAddress(self) -> int:
-    """
-    Reads Qt's data member 'int QModbusDataUnit::m_startAddress'.
-    """
-    #  reads the data member int QModbusDataUnit::m_startAddress
-    return self.uglySide.call('ritual_get_15QModbusDataUnit14m_startAddress')
-
-  @m_values.GET
-  def _getM_values(self) -> QList['quint16']:
-    """
-    Reads Qt's data member 'QList<quint16> QModbusDataUnit::m_values' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QModbusDataUnit. It keeps this object alive while
-    it is held.
-    """
-    #  reads the data member QList<quint16> QModbusDataUnit::m_values
-    address = self.uglySide.call('ritual_get_15QModbusDataUnit8m_values')
-    return QList['quint16']._cuteInside(address, self)
-
-  @m_valueCount.GET
-  def _getM_valueCount(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QModbusDataUnit::m_valueCount'.
-    """
-    #  reads the data member qsizetype QModbusDataUnit::m_valueCount
-    return self.uglySide.call('ritual_get_15QModbusDataUnit12m_valueCount')
 
   def registerType(self) -> RegisterType:
     """
@@ -233,55 +181,6 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_type.SET
-  def _setM_type(self, value: RegisterType) -> None:
-    """
-    Writes Qt's data member 'QModbusDataUnit::RegisterType
-    QModbusDataUnit::m_type'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, QModbusDataUnit.RegisterType):
-      raise TypeException('m_type', value, QModbusDataUnit.RegisterType)
-    #  writes the data member RegisterType QModbusDataUnit::m_type
-    self.uglySide.call('ritual_set_15QModbusDataUnit6m_type', value.value)
-
-  @m_startAddress.SET
-  def _setM_startAddress(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QModbusDataUnit::m_startAddress'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_startAddress', value, int)
-    #  writes the data member int QModbusDataUnit::m_startAddress
-    self.uglySide.call('ritual_set_15QModbusDataUnit14m_startAddress', value)
-
-  @m_values.SET
-  def _setM_values(self, value: QList['quint16']) -> None:
-    """
-    Writes Qt's data member 'QList<quint16> QModbusDataUnit::m_values'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList['quint16'](value)
-    if not isinstance(value, QList['quint16']):
-      raise TypeException('m_values', value, QList['quint16'])
-    #  writes the data member QList<quint16> QModbusDataUnit::m_values
-    self.uglySide.call(
-        'ritual_set_15QModbusDataUnit8m_values', self._valueOf(value),
-    )
-
-  @m_valueCount.SET
-  def _setM_valueCount(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QModbusDataUnit::m_valueCount'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_valueCount', value, int)
-    #  writes the data member qsizetype QModbusDataUnit::m_valueCount
-    self.uglySide.call('ritual_set_15QModbusDataUnit12m_valueCount', value)
 
   @overload(RegisterType)
   def setRegisterType(self, type: RegisterType) -> None:

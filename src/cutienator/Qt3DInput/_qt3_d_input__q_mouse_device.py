@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QStringList
 from ..Qt3DCore import Qt3DCore
@@ -41,12 +41,12 @@ class QMouseDevice(Qt3DInput.QAbstractPhysicalDevice):
   -----------
 
   Every function of Qt's Qt3DInput::QMouseDevice that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'axisCount',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'axisCount',
   'buttonCount', 'axisNames', 'buttonNames', 'axisIdentifier',
   'buttonIdentifier', 'sensitivity', 'updateAxesContinuously',
   'setSensitivity', 'setUpdateAxesContinuously', 'sensitivityChanged',
-  'updateAxesContinuouslyChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'updateAxesContinuouslyChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +57,11 @@ class QMouseDevice(Qt3DInput.QAbstractPhysicalDevice):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QMouseDevice::~QMouseDevice()': the destructor: Python
     never removes a C++ Qt3DInput::QMouseDevice.
-  - Qt's 'const QMouseDevicePrivate *Qt3DInput::QMouseDevice::d_func()
-    const': takes in Python what 'QMouseDevicePrivate
-    *Qt3DInput::QMouseDevice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -472,22 +469,3 @@ class QMouseDevice(Qt3DInput.QAbstractPhysicalDevice):
         'ritual_ZN9Qt3DInput12QMouseDevice29updateAxesContinuouslyChangedEb',
         updateAxesContinuously,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QMouseDevicePrivate]:
-    """
-    Calls Qt's 'QMouseDevicePrivate *Qt3DInput::QMouseDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qmousedevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QMouseDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMouseDevicePrivate *Qt3DInput::QMouseDevice::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput12QMouseDevice6d_funcEv',
-    )
-    return Qt3DInput.QMouseDevicePrivate._cuteAt(address)

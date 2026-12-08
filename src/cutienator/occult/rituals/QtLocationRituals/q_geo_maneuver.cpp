@@ -7,6 +7,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QGeoManeuver::QGeoManeuver()
 extern "C" Q_DECL_EXPORT
@@ -183,20 +184,6 @@ QMap<QString, QVariant> *ritual_ZNK12QGeoManeuver18extendedAttributesEv(
     const QGeoManeuver *self) {
   return new QMap<QString, QVariant>(self->extendedAttributes());
 }
-
-//  bool QGeoManeuver::isEqual(const QGeoManeuver &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK12QGeoManeuver7isEqualERKS_(
-    const QGeoManeuver *self,
-    const QGeoManeuver *other) {
-  return self->isEqual(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QGeoManeuver, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

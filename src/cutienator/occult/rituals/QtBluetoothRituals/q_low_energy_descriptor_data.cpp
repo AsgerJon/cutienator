@@ -5,6 +5,7 @@
 #include <QtBluetooth/qbluetoothuuid.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLowEnergyDescriptorData::QLowEnergyDescriptorData()
 extern "C" Q_DECL_EXPORT
@@ -162,13 +163,11 @@ void ritual_ZN24QLowEnergyDescriptorData4swapERS_(
   self->swap(*other);
 }
 
-//  bool QLowEnergyDescriptorData::equals(const QLowEnergyDescriptorData &a,
-//      const QLowEnergyDescriptorData &b)
+//  the QMetaType of QLowEnergyDescriptorData, as QMetaType::fromType gives
+//      it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QLowEnergyDescriptorData6equalsERKS_S1_(
-    const QLowEnergyDescriptorData *a,
-    const QLowEnergyDescriptorData *b) {
-  return QLowEnergyDescriptorData::equals(*a, *b);
+QMetaType *ritual_meta_type_QLowEnergyDescriptorData() {
+  return new QMetaType(QMetaType::fromType<QLowEnergyDescriptorData>());
 }
 
 //  QList<QLowEnergyDescriptorData>::QList()
@@ -207,19 +206,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLowEnergyDescriptorData(
     QList<QLowEnergyDescriptorData> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QLowEnergyDescriptorData, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QLowEnergyDescriptorData() {
-  return new QMetaType(QMetaType::fromType<QLowEnergyDescriptorData>());
 }
 
 //  the QMetaType of QList<QLowEnergyDescriptorData>, as QMetaType::fromType

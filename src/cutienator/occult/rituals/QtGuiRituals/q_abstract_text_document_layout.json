@@ -17,12 +17,6 @@
     "ritual_ZN27QAbstractTextDocumentLayout2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN27QAbstractTextDocumentLayout6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QAbstractTextDocumentLayout6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN27QAbstractTextDocumentLayoutC1EP13QTextDocument": [
       "address", "address"
     ],
@@ -86,9 +80,6 @@
     ],
     "ritual_ZN27QAbstractTextDocumentLayout16pageCountChangedEi": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN27QAbstractTextDocumentLayoutC1ER34QAbstractTextDocumentLayoutPrivateP13QTextDocument": [
-      "address", "address", "address"
     ],
     "ritual_ZN27QAbstractTextDocumentLayout15documentChangedEiii": [
       "nothing", "address", "int", "int", "int"

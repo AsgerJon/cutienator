@@ -215,7 +215,7 @@ class QCompass(QSensor):
     #  QCompass::QCompass(QObject *parent)
     self._noteCreation(QCompass, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN8QCompassC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

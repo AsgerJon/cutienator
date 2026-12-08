@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qfontvariableaxis.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QFontInfo::QFontInfo(const QFont &a0)
 extern "C" Q_DECL_EXPORT
@@ -152,12 +153,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK9QFontInfo10exactMatchEv(const QFontInfo *self) {
   return self->exactMatch();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QFontInfo, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

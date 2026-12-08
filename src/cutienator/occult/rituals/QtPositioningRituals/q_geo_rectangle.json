@@ -64,21 +64,19 @@
     "ritual_ZNK13QGeoRectangleorERKS_": ["address", "address", "address"],
     "ritual_ZN13QGeoRectangleoRERKS_": ["nothing", "address", "address"],
     "ritual_ZNK13QGeoRectangle8toStringEv": ["text", "address"],
-    "ritual_ZN13QGeoRectangle6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QGeoRectangle6d_funcEv": ["address", "address"],
     "ritual_ZlsR11QDataStreamRK13QGeoRectangle": [
       "address", "address", "address"
     ],
     "ritual_ZrsR11QDataStreamR13QGeoRectangle": [
       "address", "address", "address"
     ],
+    "ritual_meta_type_QGeoRectangle": ["address"],
+    "ritual_method_list_QGeoRectangle": ["address"],
     "ritual_list_make_QGeoRectangle": ["address"],
     "ritual_list_add_QGeoRectangle": ["nothing", "address", "address"],
     "ritual_list_size_QGeoRectangle": ["long long", "address"],
     "ritual_list_at_QGeoRectangle": ["address", "address", "long long"],
     "ritual_list_drop_QGeoRectangle": ["nothing", "address"],
-    "ritual_meta_type_QGeoRectangle": ["address"],
-    "ritual_method_list_QGeoRectangle": ["address"],
     "ritual_list_meta_type_QGeoRectangle": ["address"],
     "ritual_list_meta_sequence_QGeoRectangle": ["address"]
   }

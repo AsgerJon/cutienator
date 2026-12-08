@@ -46,12 +46,11 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoAreaMonitorInfo that has a ritual and that
-  Python can call so far, 21 names in all: 'swap', '__eq__', '__ne__',
+  Python can call so far, 17 names in all: 'swap', '__eq__', '__ne__',
   'name', 'setName', 'identifier', 'isValid', 'area', 'setArea',
   'expiration', 'setExpiration', 'isPersistent', 'setPersistent',
-  'notificationParameters', 'setNotificationParameters', 'detach', 'equals',
-  '__rlshift__', 'dataStreamOut', 'dataStreamIn', 'debugStreaming'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'notificationParameters', 'setNotificationParameters', 'detach',
+  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +69,11 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &ds, QGeoAreaMonitorInfo
     &monitor)': an operator between other classes, written inside this one.
 
+  What has no ritual
+  ------------------
+
+  4 of the 29 functions Qt declares: 4 not a gap.
+
   What to expect
   --------------
 
@@ -87,152 +91,6 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoAreaMonitorInfo, rhs: QGeoAreaMonitorInfo) -> bool:
-    """
-    Calls Qt's 'bool QGeoAreaMonitorInfo::equals(const QGeoAreaMonitorInfo
-    &lhs, const QGeoAreaMonitorInfo &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoAreaMonitorInfo
-      Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
-      Python's own.
-
-    rhs : QGeoAreaMonitorInfo
-      Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
-      Python's own.
-    """
-    #  bool QGeoAreaMonitorInfo::equals(const QGeoAreaMonitorInfo &lhs, const
-    #      QGeoAreaMonitorInfo &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamOut(
-      ds: QDataStream,
-      monitor: QGeoAreaMonitorInfo,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream
-    &ds, const QGeoAreaMonitorInfo &monitor)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#dataStreamOut
-
-    Parameters
-    ----------
-
-    ds : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    monitor : QGeoAreaMonitorInfo
-      Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds, const
-    #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN19QGeoAreaMonitorInfo13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(ds), CuteMixin._valueOf(monitor),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamIn(
-      ds: QDataStream,
-      monitor: QGeoAreaMonitorInfo,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream
-    &ds, QGeoAreaMonitorInfo &monitor)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#dataStreamIn
-
-    Parameters
-    ----------
-
-    ds : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    monitor : QGeoAreaMonitorInfo
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
-    #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN19QGeoAreaMonitorInfo12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(ds), CuteMixin._addressOf(monitor),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, monitor: QGeoAreaMonitorInfo) -> QDebug:
-    """
-    Calls Qt's 'QDebug QGeoAreaMonitorInfo::debugStreaming(QDebug dbg, const
-    QGeoAreaMonitorInfo &monitor)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    monitor : QGeoAreaMonitorInfo
-      Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QGeoAreaMonitorInfo::debugStreaming(QDebug dbg, const
-    #      QGeoAreaMonitorInfo &monitor)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN19QGeoAreaMonitorInfo14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(monitor),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

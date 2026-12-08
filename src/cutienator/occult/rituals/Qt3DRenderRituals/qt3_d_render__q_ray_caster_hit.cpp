@@ -4,6 +4,8 @@
 #include <Qt3DCore/qnodeid.h>
 #include <QtGui/qvectornd.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  Qt3DRender::QRayCasterHit::QRayCasterHit()
 extern "C" Q_DECL_EXPORT
@@ -138,20 +140,19 @@ QString *ritual_ZN10Qt3DRender13QRayCasterHit8toStringEv(
   return new QString(self->toString());
 }
 
-//  void Qt3DRender::QRayCasterHit::setEntity(Qt3DCore::QEntity *entity)
-//      const
+//  the QMetaType of Qt3DRender::QRayCasterHit, as QMetaType::fromType gives
+//      it
 extern "C" Q_DECL_EXPORT
-void ritual_ZNK10Qt3DRender13QRayCasterHit9setEntityEPN8Qt3DCore7QEntityE(
-    const Qt3DRender::QRayCasterHit *self,
-    Qt3DCore::QEntity *entity) {
-  self->setEntity(entity);
+QMetaType *ritual_meta_type_Qt3DRender_QRayCasterHit() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::QRayCasterHit>());
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
+//  the meta-object moc wrote for Qt3DRender::QRayCasterHit, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DRender_QRayCasterHit() {
+  return &Qt3DRender::QRayCasterHit::staticMetaObject;
+}
 
 //  QList<Qt3DRender::QRayCasterHit>::QList()
 extern "C" Q_DECL_EXPORT
@@ -189,26 +190,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_Qt3DRender__QRayCasterHit(
     QList<Qt3DRender::QRayCasterHit> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of Qt3DRender::QRayCasterHit, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_Qt3DRender_QRayCasterHit() {
-  return new QMetaType(QMetaType::fromType<Qt3DRender::QRayCasterHit>());
-}
-
-//  the meta-object moc wrote for Qt3DRender::QRayCasterHit, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_Qt3DRender_QRayCasterHit() {
-  return &Qt3DRender::QRayCasterHit::staticMetaObject;
 }
 
 //  the QMetaType of QList<Qt3DRender::QRayCasterHit>, as QMetaType::fromType

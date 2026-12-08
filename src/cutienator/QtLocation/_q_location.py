@@ -7,28 +7,16 @@ QLocation stands for the namespace 'QLocation' of Qt.
 #  Changes made here are lost.
 from __future__ import annotations
 
-from worktoy.keenum import Kee
-
-from ..cute import CuteFlags, CuteNum
+from ..cute import CuteFlags
 
 
 class QLocation:
   """
-  The namespace 'QLocation' of Qt, which holds no objects. It holds the 2
+  The namespace 'QLocation' of Qt, which holds no objects. It holds the 1
   enums Qt writes in it, each under its name, and the 1 names Qt has for the
   combinations of a flags enum, each holding the class of that enum. It is
   never made into an object.
   """
-
-  class ReferenceSurface(CuteNum, scoped=True):
-    """
-    The enum 'QLocation::ReferenceSurface' of Qt, with the 2 names Qt gives
-    in it. C++ keeps these names inside the enum, so the class that holds the
-    enum does not have them.
-    """
-
-    Map = Kee[int](0)
-    Globe = Kee[int](1)
 
   class Visibility(CuteFlags):
     """

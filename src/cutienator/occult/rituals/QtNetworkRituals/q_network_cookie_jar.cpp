@@ -449,20 +449,6 @@ bool ritual_ZNK17QNetworkCookieJar14validateCookieERK14QNetworkCookieRK4QUrl(
   return self->validateCookie(*cookie, *url);
 }
 
-//  QNetworkCookieJarPrivate *QNetworkCookieJar::d_func()
-extern "C" Q_DECL_EXPORT
-QNetworkCookieJarPrivate *ritual_ZN17QNetworkCookieJar6d_funcEv(
-    QNetworkCookieJar *self) {
-  return self->d_func();
-}
-
-//  const QNetworkCookieJarPrivate *QNetworkCookieJar::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNetworkCookieJarPrivate *ritual_ZNK17QNetworkCookieJar6d_funcEv(
-    const QNetworkCookieJar *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQNetworkCookieJar, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -478,6 +464,27 @@ bool ritual_take_QNetworkCookieJar(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QNetworkCookieJar() {
   return &QNetworkCookieJar::staticMetaObject;
+}
+
+//  QList<QNetworkCookie> QNetworkCookieJar::cookiesForUrl(const QUrl &url)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<QNetworkCookie> *ritual_own_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl(
+    const QNetworkCookieJar *self,
+    const QUrl *url) {
+  return new QList<QNetworkCookie>(
+      self->QNetworkCookieJar::cookiesForUrl(
+          *url));
+}
+
+//  bool QNetworkCookieJar::setCookiesFromUrl(const QList<QNetworkCookie>
+//      &cookieList, const QUrl &url)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14QNetworkCookieERK4QUrl(
+    QNetworkCookieJar *self,
+    const QList<QNetworkCookie> *cookieList,
+    const QUrl *url) {
+  return self->QNetworkCookieJar::setCookiesFromUrl(*cookieList, *url);
 }
 
 //  bool QNetworkCookieJar::insertCookie(const QNetworkCookie &cookie)
@@ -514,29 +521,4 @@ bool ritual_own_ZNK17QNetworkCookieJar14validateCookieERK14QNetworkCookieRK4QUrl
   return static_cast<const OwnQNetworkCookieJar *>(self)->OwnQNetworkCookieJar::validateCookie(
       *cookie,
       *url);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QList<QNetworkCookie> QNetworkCookieJar::cookiesForUrl(const QUrl &url)
-//      const
-extern "C" Q_DECL_EXPORT
-QList<QNetworkCookie> *ritual_own_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl(
-    const QNetworkCookieJar *self,
-    const QUrl *url) {
-  return new QList<QNetworkCookie>(
-      self->QNetworkCookieJar::cookiesForUrl(
-          *url));
-}
-
-//  bool QNetworkCookieJar::setCookiesFromUrl(const QList<QNetworkCookie>
-//      &cookieList, const QUrl &url)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14QNetworkCookieERK4QUrl(
-    QNetworkCookieJar *self,
-    const QList<QNetworkCookie> *cookieList,
-    const QUrl *url) {
-  return self->QNetworkCookieJar::setCookiesFromUrl(*cookieList, *url);
 }

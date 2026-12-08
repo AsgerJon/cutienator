@@ -14,14 +14,12 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QShaderLanguage',
     'Qt3DRender',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from . import QShaderLanguage
   from . import Qt3DRender
 else:
   #  Where each class is: the file that is brought in the first
@@ -29,260 +27,109 @@ else:
   __class_files__ = {
   }
   #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QShaderLanguage', 'Qt3DRender',)
+  __space_packages__ = ('Qt3DRender',)
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_qt3_d_render__camera_lens_request',
-       'CameraLensRequest'):
-          'Qt3DRender.CameraLensRequest',
-      ('_qt3_d_render__graphics_api_filter_data',
-       'GraphicsApiFilterData'):
-          'Qt3DRender.GraphicsApiFilterData',
-      ('_qt3_d_render__mesh_download_request',
-       'MeshDownloadRequest'):
-          'Qt3DRender.MeshDownloadRequest',
-      ('_qt3_d_render__mesh_loader_functor',
-       'MeshLoaderFunctor'):
-          'Qt3DRender.MeshLoaderFunctor',
       ('_qt3_d_render__property_reader_interface',
        'PropertyReaderInterface'):
           'Qt3DRender.PropertyReaderInterface',
       ('_qt3_d_render__q_abstract_light',
        'QAbstractLight'):
           'Qt3DRender.QAbstractLight',
-      ('_qt3_d_render__q_abstract_light_private',
-       'QAbstractLightPrivate'):
-          'Qt3DRender.QAbstractLightPrivate',
       ('_qt3_d_render__q_abstract_ray_caster',
        'QAbstractRayCaster'):
           'Qt3DRender.QAbstractRayCaster',
-      ('_qt3_d_render__q_abstract_ray_caster_private',
-       'QAbstractRayCasterPrivate'):
-          'Qt3DRender.QAbstractRayCasterPrivate',
       ('_qt3_d_render__q_abstract_texture',
        'QAbstractTexture'):
           'Qt3DRender.QAbstractTexture',
       ('_qt3_d_render__q_abstract_texture_image',
        'QAbstractTextureImage'):
           'Qt3DRender.QAbstractTextureImage',
-      ('_qt3_d_render__q_abstract_texture_image_private',
-       'QAbstractTextureImagePrivate'):
-          'Qt3DRender.QAbstractTextureImagePrivate',
-      ('_qt3_d_render__q_abstract_texture_private',
-       'QAbstractTexturePrivate'):
-          'Qt3DRender.QAbstractTexturePrivate',
       ('_qt3_d_render__q_alpha_coverage',
        'QAlphaCoverage'):
           'Qt3DRender.QAlphaCoverage',
       ('_qt3_d_render__q_alpha_test', 'QAlphaTest'): 'Qt3DRender.QAlphaTest',
-      ('_qt3_d_render__q_alpha_test_data',
-       'QAlphaTestData'):
-          'Qt3DRender.QAlphaTestData',
-      ('_qt3_d_render__q_alpha_test_private',
-       'QAlphaTestPrivate'):
-          'Qt3DRender.QAlphaTestPrivate',
-      ('_qt3_d_render__q_axis_aligned_bounding_box',
-       'QAxisAlignedBoundingBox'):
-          'Qt3DRender.QAxisAlignedBoundingBox',
       ('_qt3_d_render__q_blend_equation',
        'QBlendEquation'):
           'Qt3DRender.QBlendEquation',
       ('_qt3_d_render__q_blend_equation_arguments',
        'QBlendEquationArguments'):
           'Qt3DRender.QBlendEquationArguments',
-      ('_qt3_d_render__q_blend_equation_arguments_private',
-       'QBlendEquationArgumentsPrivate'):
-          'Qt3DRender.QBlendEquationArgumentsPrivate',
-      ('_qt3_d_render__q_blend_equation_data',
-       'QBlendEquationData'):
-          'Qt3DRender.QBlendEquationData',
-      ('_qt3_d_render__q_blend_equation_private',
-       'QBlendEquationPrivate'):
-          'Qt3DRender.QBlendEquationPrivate',
       ('_qt3_d_render__q_blit_framebuffer',
        'QBlitFramebuffer'):
           'Qt3DRender.QBlitFramebuffer',
-      ('_qt3_d_render__q_blit_framebuffer_private',
-       'QBlitFramebufferPrivate'):
-          'Qt3DRender.QBlitFramebufferPrivate',
       ('_qt3_d_render__q_buffer_capture',
        'QBufferCapture'):
           'Qt3DRender.QBufferCapture',
-      ('_qt3_d_render__q_buffer_capture_private',
-       'QBufferCapturePrivate'):
-          'Qt3DRender.QBufferCapturePrivate',
       ('_qt3_d_render__q_camera', 'QCamera'): 'Qt3DRender.QCamera',
       ('_qt3_d_render__q_camera_lens',
        'QCameraLens'):
           'Qt3DRender.QCameraLens',
-      ('_qt3_d_render__q_camera_lens_data',
-       'QCameraLensData'):
-          'Qt3DRender.QCameraLensData',
-      ('_qt3_d_render__q_camera_lens_private',
-       'QCameraLensPrivate'):
-          'Qt3DRender.QCameraLensPrivate',
-      ('_qt3_d_render__q_camera_private',
-       'QCameraPrivate'):
-          'Qt3DRender.QCameraPrivate',
       ('_qt3_d_render__q_camera_selector',
        'QCameraSelector'):
           'Qt3DRender.QCameraSelector',
-      ('_qt3_d_render__q_camera_selector_private',
-       'QCameraSelectorPrivate'):
-          'Qt3DRender.QCameraSelectorPrivate',
       ('_qt3_d_render__q_clear_buffers',
        'QClearBuffers'):
           'Qt3DRender.QClearBuffers',
-      ('_qt3_d_render__q_clear_buffers_private',
-       'QClearBuffersPrivate'):
-          'Qt3DRender.QClearBuffersPrivate',
       ('_qt3_d_render__q_clip_plane', 'QClipPlane'): 'Qt3DRender.QClipPlane',
-      ('_qt3_d_render__q_clip_plane_private',
-       'QClipPlanePrivate'):
-          'Qt3DRender.QClipPlanePrivate',
       ('_qt3_d_render__q_color_mask', 'QColorMask'): 'Qt3DRender.QColorMask',
-      ('_qt3_d_render__q_color_mask_private',
-       'QColorMaskPrivate'):
-          'Qt3DRender.QColorMaskPrivate',
       ('_qt3_d_render__q_compute_command',
        'QComputeCommand'):
           'Qt3DRender.QComputeCommand',
-      ('_qt3_d_render__q_compute_command_data',
-       'QComputeCommandData'):
-          'Qt3DRender.QComputeCommandData',
-      ('_qt3_d_render__q_compute_command_private',
-       'QComputeCommandPrivate'):
-          'Qt3DRender.QComputeCommandPrivate',
       ('_qt3_d_render__q_cull_face', 'QCullFace'): 'Qt3DRender.QCullFace',
-      ('_qt3_d_render__q_cull_face_private',
-       'QCullFacePrivate'):
-          'Qt3DRender.QCullFacePrivate',
       ('_qt3_d_render__q_debug_overlay',
        'QDebugOverlay'):
           'Qt3DRender.QDebugOverlay',
-      ('_qt3_d_render__q_debug_overlay_private',
-       'QDebugOverlayPrivate'):
-          'Qt3DRender.QDebugOverlayPrivate',
       ('_qt3_d_render__q_depth_range',
        'QDepthRange'):
           'Qt3DRender.QDepthRange',
-      ('_qt3_d_render__q_depth_range_private',
-       'QDepthRangePrivate'):
-          'Qt3DRender.QDepthRangePrivate',
       ('_qt3_d_render__q_depth_test', 'QDepthTest'): 'Qt3DRender.QDepthTest',
-      ('_qt3_d_render__q_depth_test_private',
-       'QDepthTestPrivate'):
-          'Qt3DRender.QDepthTestPrivate',
       ('_qt3_d_render__q_directional_light',
        'QDirectionalLight'):
           'Qt3DRender.QDirectionalLight',
-      ('_qt3_d_render__q_directional_light_private',
-       'QDirectionalLightPrivate'):
-          'Qt3DRender.QDirectionalLightPrivate',
       ('_qt3_d_render__q_dispatch_compute',
        'QDispatchCompute'):
           'Qt3DRender.QDispatchCompute',
-      ('_qt3_d_render__q_dispatch_compute_private',
-       'QDispatchComputePrivate'):
-          'Qt3DRender.QDispatchComputePrivate',
       ('_qt3_d_render__q_dithering', 'QDithering'): 'Qt3DRender.QDithering',
       ('_qt3_d_render__q_effect', 'QEffect'): 'Qt3DRender.QEffect',
-      ('_qt3_d_render__q_effect_private',
-       'QEffectPrivate'):
-          'Qt3DRender.QEffectPrivate',
       ('_qt3_d_render__q_environment_light',
        'QEnvironmentLight'):
           'Qt3DRender.QEnvironmentLight',
-      ('_qt3_d_render__q_environment_light_private',
-       'QEnvironmentLightPrivate'):
-          'Qt3DRender.QEnvironmentLightPrivate',
       ('_qt3_d_render__q_filter_key', 'QFilterKey'): 'Qt3DRender.QFilterKey',
-      ('_qt3_d_render__q_filter_key_private',
-       'QFilterKeyPrivate'):
-          'Qt3DRender.QFilterKeyPrivate',
       ('_qt3_d_render__q_frame_graph_node',
        'QFrameGraphNode'):
           'Qt3DRender.QFrameGraphNode',
-      ('_qt3_d_render__q_frame_graph_node_private',
-       'QFrameGraphNodePrivate'):
-          'Qt3DRender.QFrameGraphNodePrivate',
       ('_qt3_d_render__q_front_face', 'QFrontFace'): 'Qt3DRender.QFrontFace',
-      ('_qt3_d_render__q_front_face_private',
-       'QFrontFacePrivate'):
-          'Qt3DRender.QFrontFacePrivate',
       ('_qt3_d_render__q_frustum_culling',
        'QFrustumCulling'):
           'Qt3DRender.QFrustumCulling',
-      ('_qt3_d_render__q_geometry_loader_factory',
-       'QGeometryLoaderFactory'):
-          'Qt3DRender.QGeometryLoaderFactory',
-      ('_qt3_d_render__q_geometry_loader_interface',
-       'QGeometryLoaderInterface'):
-          'Qt3DRender.QGeometryLoaderInterface',
       ('_qt3_d_render__q_geometry_renderer',
        'QGeometryRenderer'):
           'Qt3DRender.QGeometryRenderer',
-      ('_qt3_d_render__q_geometry_renderer_private',
-       'QGeometryRendererPrivate'):
-          'Qt3DRender.QGeometryRendererPrivate',
       ('_qt3_d_render__q_graphics_api_filter',
        'QGraphicsApiFilter'):
           'Qt3DRender.QGraphicsApiFilter',
-      ('_qt3_d_render__q_graphics_api_filter_private',
-       'QGraphicsApiFilterPrivate'):
-          'Qt3DRender.QGraphicsApiFilterPrivate',
-      ('_qt3_d_render__q_image_texture_data_functor',
-       'QImageTextureDataFunctor'):
-          'Qt3DRender.QImageTextureDataFunctor',
       ('_qt3_d_render__q_layer', 'QLayer'): 'Qt3DRender.QLayer',
-      ('_qt3_d_render__q_layer_data', 'QLayerData'): 'Qt3DRender.QLayerData',
       ('_qt3_d_render__q_layer_filter',
        'QLayerFilter'):
           'Qt3DRender.QLayerFilter',
-      ('_qt3_d_render__q_layer_filter_private',
-       'QLayerFilterPrivate'):
-          'Qt3DRender.QLayerFilterPrivate',
-      ('_qt3_d_render__q_layer_private',
-       'QLayerPrivate'):
-          'Qt3DRender.QLayerPrivate',
       ('_qt3_d_render__q_level_of_detail',
        'QLevelOfDetail'):
           'Qt3DRender.QLevelOfDetail',
       ('_qt3_d_render__q_level_of_detail_bounding_sphere',
        'QLevelOfDetailBoundingSphere'):
           'Qt3DRender.QLevelOfDetailBoundingSphere',
-      ('_qt3_d_render__q_level_of_detail_data',
-       'QLevelOfDetailData'):
-          'Qt3DRender.QLevelOfDetailData',
-      ('_qt3_d_render__q_level_of_detail_private',
-       'QLevelOfDetailPrivate'):
-          'Qt3DRender.QLevelOfDetailPrivate',
       ('_qt3_d_render__q_level_of_detail_switch',
        'QLevelOfDetailSwitch'):
           'Qt3DRender.QLevelOfDetailSwitch',
-      ('_qt3_d_render__q_level_of_detail_switch_private',
-       'QLevelOfDetailSwitchPrivate'):
-          'Qt3DRender.QLevelOfDetailSwitchPrivate',
       ('_qt3_d_render__q_line_width', 'QLineWidth'): 'Qt3DRender.QLineWidth',
-      ('_qt3_d_render__q_line_width_private',
-       'QLineWidthPrivate'):
-          'Qt3DRender.QLineWidthPrivate',
       ('_qt3_d_render__q_material', 'QMaterial'): 'Qt3DRender.QMaterial',
-      ('_qt3_d_render__q_material_private',
-       'QMaterialPrivate'):
-          'Qt3DRender.QMaterialPrivate',
       ('_qt3_d_render__q_memory_barrier',
        'QMemoryBarrier'):
           'Qt3DRender.QMemoryBarrier',
-      ('_qt3_d_render__q_memory_barrier_private',
-       'QMemoryBarrierPrivate'):
-          'Qt3DRender.QMemoryBarrierPrivate',
       ('_qt3_d_render__q_mesh', 'QMesh'): 'Qt3DRender.QMesh',
-      ('_qt3_d_render__q_mesh_private',
-       'QMeshPrivate'):
-          'Qt3DRender.QMeshPrivate',
       ('_qt3_d_render__q_multi_sample_anti_aliasing',
        'QMultiSampleAntiAliasing'):
           'Qt3DRender.QMultiSampleAntiAliasing',
@@ -294,29 +141,11 @@ else:
       ('_qt3_d_render__q_object_picker',
        'QObjectPicker'):
           'Qt3DRender.QObjectPicker',
-      ('_qt3_d_render__q_object_picker_event',
-       'QObjectPickerEvent'):
-          'Qt3DRender.QObjectPickerEvent',
-      ('_qt3_d_render__q_object_picker_private',
-       'QObjectPickerPrivate'):
-          'Qt3DRender.QObjectPickerPrivate',
       ('_qt3_d_render__q_painted_texture_image',
        'QPaintedTextureImage'):
           'Qt3DRender.QPaintedTextureImage',
-      ('_qt3_d_render__q_painted_texture_image_data_generator',
-       'QPaintedTextureImageDataGenerator'):
-          'Qt3DRender.QPaintedTextureImageDataGenerator',
-      ('_qt3_d_render__q_painted_texture_image_private',
-       'QPaintedTextureImagePrivate'):
-          'Qt3DRender.QPaintedTextureImagePrivate',
       ('_qt3_d_render__q_parameter', 'QParameter'): 'Qt3DRender.QParameter',
-      ('_qt3_d_render__q_parameter_private',
-       'QParameterPrivate'):
-          'Qt3DRender.QParameterPrivate',
       ('_qt3_d_render__q_pick_event', 'QPickEvent'): 'Qt3DRender.QPickEvent',
-      ('_qt3_d_render__q_pick_event_private',
-       'QPickEventPrivate'):
-          'Qt3DRender.QPickEventPrivate',
       ('_qt3_d_render__q_pick_line_event',
        'QPickLineEvent'):
           'Qt3DRender.QPickLineEvent',
@@ -326,49 +155,25 @@ else:
       ('_qt3_d_render__q_pick_triangle_event',
        'QPickTriangleEvent'):
           'Qt3DRender.QPickTriangleEvent',
-      ('_qt3_d_render__q_pick_triangle_event_private',
-       'QPickTriangleEventPrivate'):
-          'Qt3DRender.QPickTriangleEventPrivate',
       ('_qt3_d_render__q_picking_proxy',
        'QPickingProxy'):
           'Qt3DRender.QPickingProxy',
-      ('_qt3_d_render__q_picking_proxy_private',
-       'QPickingProxyPrivate'):
-          'Qt3DRender.QPickingProxyPrivate',
       ('_qt3_d_render__q_picking_settings',
        'QPickingSettings'):
           'Qt3DRender.QPickingSettings',
-      ('_qt3_d_render__q_picking_settings_private',
-       'QPickingSettingsPrivate'):
-          'Qt3DRender.QPickingSettingsPrivate',
       ('_qt3_d_render__q_point_light',
        'QPointLight'):
           'Qt3DRender.QPointLight',
-      ('_qt3_d_render__q_point_light_private',
-       'QPointLightPrivate'):
-          'Qt3DRender.QPointLightPrivate',
       ('_qt3_d_render__q_point_size', 'QPointSize'): 'Qt3DRender.QPointSize',
-      ('_qt3_d_render__q_point_size_private',
-       'QPointSizePrivate'):
-          'Qt3DRender.QPointSizePrivate',
       ('_qt3_d_render__q_polygon_offset',
        'QPolygonOffset'):
           'Qt3DRender.QPolygonOffset',
-      ('_qt3_d_render__q_polygon_offset_private',
-       'QPolygonOffsetPrivate'):
-          'Qt3DRender.QPolygonOffsetPrivate',
       ('_qt3_d_render__q_proximity_filter',
        'QProximityFilter'):
           'Qt3DRender.QProximityFilter',
-      ('_qt3_d_render__q_proximity_filter_private',
-       'QProximityFilterPrivate'):
-          'Qt3DRender.QProximityFilterPrivate',
       ('_qt3_d_render__q_raster_mode',
        'QRasterMode'):
           'Qt3DRender.QRasterMode',
-      ('_qt3_d_render__q_raster_mode_private',
-       'QRasterModePrivate'):
-          'Qt3DRender.QRasterModePrivate',
       ('_qt3_d_render__q_ray_caster', 'QRayCaster'): 'Qt3DRender.QRayCaster',
       ('_qt3_d_render__q_ray_caster_hit',
        'QRayCasterHit'):
@@ -376,123 +181,48 @@ else:
       ('_qt3_d_render__q_render_aspect',
        'QRenderAspect'):
           'Qt3DRender.QRenderAspect',
-      ('_qt3_d_render__q_render_aspect_private',
-       'QRenderAspectPrivate'):
-          'Qt3DRender.QRenderAspectPrivate',
       ('_qt3_d_render__q_render_capabilities',
        'QRenderCapabilities'):
           'Qt3DRender.QRenderCapabilities',
-      ('_qt3_d_render__q_render_capabilities_private',
-       'QRenderCapabilitiesPrivate'):
-          'Qt3DRender.QRenderCapabilitiesPrivate',
       ('_qt3_d_render__q_render_capture',
        'QRenderCapture'):
           'Qt3DRender.QRenderCapture',
-      ('_qt3_d_render__q_render_capture_private',
-       'QRenderCapturePrivate'):
-          'Qt3DRender.QRenderCapturePrivate',
       ('_qt3_d_render__q_render_capture_reply',
        'QRenderCaptureReply'):
           'Qt3DRender.QRenderCaptureReply',
-      ('_qt3_d_render__q_render_capture_reply_private',
-       'QRenderCaptureReplyPrivate'):
-          'Qt3DRender.QRenderCaptureReplyPrivate',
-      ('_qt3_d_render__q_render_capture_request',
-       'QRenderCaptureRequest'):
-          'Qt3DRender.QRenderCaptureRequest',
       ('_qt3_d_render__q_render_pass',
        'QRenderPass'):
           'Qt3DRender.QRenderPass',
       ('_qt3_d_render__q_render_pass_filter',
        'QRenderPassFilter'):
           'Qt3DRender.QRenderPassFilter',
-      ('_qt3_d_render__q_render_pass_filter_private',
-       'QRenderPassFilterPrivate'):
-          'Qt3DRender.QRenderPassFilterPrivate',
-      ('_qt3_d_render__q_render_pass_private',
-       'QRenderPassPrivate'):
-          'Qt3DRender.QRenderPassPrivate',
       ('_qt3_d_render__q_render_settings',
        'QRenderSettings'):
           'Qt3DRender.QRenderSettings',
-      ('_qt3_d_render__q_render_settings_data',
-       'QRenderSettingsData'):
-          'Qt3DRender.QRenderSettingsData',
-      ('_qt3_d_render__q_render_settings_private',
-       'QRenderSettingsPrivate'):
-          'Qt3DRender.QRenderSettingsPrivate',
       ('_qt3_d_render__q_render_state',
        'QRenderState'):
           'Qt3DRender.QRenderState',
-      ('_qt3_d_render__q_render_state_private',
-       'QRenderStatePrivate'):
-          'Qt3DRender.QRenderStatePrivate',
       ('_qt3_d_render__q_render_state_set',
        'QRenderStateSet'):
           'Qt3DRender.QRenderStateSet',
-      ('_qt3_d_render__q_render_state_set_private',
-       'QRenderStateSetPrivate'):
-          'Qt3DRender.QRenderStateSetPrivate',
       ('_qt3_d_render__q_render_surface_selector',
        'QRenderSurfaceSelector'):
           'Qt3DRender.QRenderSurfaceSelector',
-      ('_qt3_d_render__q_render_surface_selector_private',
-       'QRenderSurfaceSelectorPrivate'):
-          'Qt3DRender.QRenderSurfaceSelectorPrivate',
       ('_qt3_d_render__q_render_target',
        'QRenderTarget'):
           'Qt3DRender.QRenderTarget',
-      ('_qt3_d_render__q_render_target_data',
-       'QRenderTargetData'):
-          'Qt3DRender.QRenderTargetData',
       ('_qt3_d_render__q_render_target_output',
        'QRenderTargetOutput'):
           'Qt3DRender.QRenderTargetOutput',
-      ('_qt3_d_render__q_render_target_output_data',
-       'QRenderTargetOutputData'):
-          'Qt3DRender.QRenderTargetOutputData',
-      ('_qt3_d_render__q_render_target_output_private',
-       'QRenderTargetOutputPrivate'):
-          'Qt3DRender.QRenderTargetOutputPrivate',
-      ('_qt3_d_render__q_render_target_private',
-       'QRenderTargetPrivate'):
-          'Qt3DRender.QRenderTargetPrivate',
       ('_qt3_d_render__q_render_target_selector',
        'QRenderTargetSelector'):
           'Qt3DRender.QRenderTargetSelector',
-      ('_qt3_d_render__q_render_target_selector_private',
-       'QRenderTargetSelectorPrivate'):
-          'Qt3DRender.QRenderTargetSelectorPrivate',
-      ('_qt3_d_render__q_scene_export_factory',
-       'QSceneExportFactory'):
-          'Qt3DRender.QSceneExportFactory',
-      ('_qt3_d_render__q_scene_export_plugin',
-       'QSceneExportPlugin'):
-          'Qt3DRender.QSceneExportPlugin',
-      ('_qt3_d_render__q_scene_exporter',
-       'QSceneExporter'):
-          'Qt3DRender.QSceneExporter',
-      ('_qt3_d_render__q_scene_import_factory',
-       'QSceneImportFactory'):
-          'Qt3DRender.QSceneImportFactory',
-      ('_qt3_d_render__q_scene_import_plugin',
-       'QSceneImportPlugin'):
-          'Qt3DRender.QSceneImportPlugin',
-      ('_qt3_d_render__q_scene_importer',
-       'QSceneImporter'):
-          'Qt3DRender.QSceneImporter',
       ('_qt3_d_render__q_scene_loader',
        'QSceneLoader'):
           'Qt3DRender.QSceneLoader',
-      ('_qt3_d_render__q_scene_loader_private',
-       'QSceneLoaderPrivate'):
-          'Qt3DRender.QSceneLoaderPrivate',
       ('_qt3_d_render__q_scissor_test',
        'QScissorTest'):
           'Qt3DRender.QScissorTest',
-      ('_qt3_d_render__q_scissor_test_private',
-       'QScissorTestPrivate'):
-          'Qt3DRender.QScissorTestPrivate',
       ('_qt3_d_render__q_screen_ray_caster',
        'QScreenRayCaster'):
           'Qt3DRender.QScreenRayCaster',
@@ -500,137 +230,47 @@ else:
        'QSeamlessCubemap'):
           'Qt3DRender.QSeamlessCubemap',
       ('_qt3_d_render__q_set_fence', 'QSetFence'): 'Qt3DRender.QSetFence',
-      ('_qt3_d_render__q_set_fence_private',
-       'QSetFencePrivate'):
-          'Qt3DRender.QSetFencePrivate',
       ('_qt3_d_render__q_shader_data',
        'QShaderData'):
           'Qt3DRender.QShaderData',
-      ('_qt3_d_render__q_shader_data_private',
-       'QShaderDataPrivate'):
-          'Qt3DRender.QShaderDataPrivate',
-      ('_qt3_d_render__q_shader_data_property_reader',
-       'QShaderDataPropertyReader'):
-          'Qt3DRender.QShaderDataPropertyReader',
-      ('_qt3_d_render__q_shader_format',
-       'QShaderFormat'):
-          'Qt3DRender.QShaderFormat',
-      ('_qt3_d_render__q_shader_generator',
-       'QShaderGenerator'):
-          'Qt3DRender.QShaderGenerator',
-      ('_qt3_d_render__q_shader_graph',
-       'QShaderGraph'):
-          'Qt3DRender.QShaderGraph',
-      ('_qt3_d_render__q_shader_graph',
-       'QShaderGraph.Edge'):
-          'Qt3DRender.QShaderGraph.Edge',
-      ('_qt3_d_render__q_shader_graph',
-       'QShaderGraph.Statement'):
-          'Qt3DRender.QShaderGraph.Statement',
-      ('_qt3_d_render__q_shader_graph_loader',
-       'QShaderGraphLoader'):
-          'Qt3DRender.QShaderGraphLoader',
       ('_qt3_d_render__q_shader_image',
        'QShaderImage'):
           'Qt3DRender.QShaderImage',
-      ('_qt3_d_render__q_shader_image_private',
-       'QShaderImagePrivate'):
-          'Qt3DRender.QShaderImagePrivate',
-      ('_qt3_d_render__q_shader_node',
-       'QShaderNode'):
-          'Qt3DRender.QShaderNode',
-      ('_qt3_d_render__q_shader_node',
-       'QShaderNode.Rule'):
-          'Qt3DRender.QShaderNode.Rule',
-      ('_qt3_d_render__q_shader_node_port',
-       'QShaderNodePort'):
-          'Qt3DRender.QShaderNodePort',
-      ('_qt3_d_render__q_shader_nodes_loader',
-       'QShaderNodesLoader'):
-          'Qt3DRender.QShaderNodesLoader',
       ('_qt3_d_render__q_shader_program',
        'QShaderProgram'):
           'Qt3DRender.QShaderProgram',
       ('_qt3_d_render__q_shader_program_builder',
        'QShaderProgramBuilder'):
           'Qt3DRender.QShaderProgramBuilder',
-      ('_qt3_d_render__q_shader_program_builder_private',
-       'QShaderProgramBuilderPrivate'):
-          'Qt3DRender.QShaderProgramBuilderPrivate',
-      ('_qt3_d_render__q_shader_program_private',
-       'QShaderProgramPrivate'):
-          'Qt3DRender.QShaderProgramPrivate',
       ('_qt3_d_render__q_shared_g_l_texture',
        'QSharedGLTexture'):
           'Qt3DRender.QSharedGLTexture',
       ('_qt3_d_render__q_sort_policy',
        'QSortPolicy'):
           'Qt3DRender.QSortPolicy',
-      ('_qt3_d_render__q_sort_policy_private',
-       'QSortPolicyPrivate'):
-          'Qt3DRender.QSortPolicyPrivate',
       ('_qt3_d_render__q_spot_light', 'QSpotLight'): 'Qt3DRender.QSpotLight',
-      ('_qt3_d_render__q_spot_light_private',
-       'QSpotLightPrivate'):
-          'Qt3DRender.QSpotLightPrivate',
       ('_qt3_d_render__q_stencil_mask',
        'QStencilMask'):
           'Qt3DRender.QStencilMask',
-      ('_qt3_d_render__q_stencil_mask_private',
-       'QStencilMaskPrivate'):
-          'Qt3DRender.QStencilMaskPrivate',
       ('_qt3_d_render__q_stencil_operation',
        'QStencilOperation'):
           'Qt3DRender.QStencilOperation',
       ('_qt3_d_render__q_stencil_operation_arguments',
        'QStencilOperationArguments'):
           'Qt3DRender.QStencilOperationArguments',
-      ('_qt3_d_render__q_stencil_operation_arguments_data',
-       'QStencilOperationArgumentsData'):
-          'Qt3DRender.QStencilOperationArgumentsData',
-      ('_qt3_d_render__q_stencil_operation_arguments_private',
-       'QStencilOperationArgumentsPrivate'):
-          'Qt3DRender.QStencilOperationArgumentsPrivate',
-      ('_qt3_d_render__q_stencil_operation_data',
-       'QStencilOperationData'):
-          'Qt3DRender.QStencilOperationData',
-      ('_qt3_d_render__q_stencil_operation_private',
-       'QStencilOperationPrivate'):
-          'Qt3DRender.QStencilOperationPrivate',
       ('_qt3_d_render__q_stencil_test',
        'QStencilTest'):
           'Qt3DRender.QStencilTest',
       ('_qt3_d_render__q_stencil_test_arguments',
        'QStencilTestArguments'):
           'Qt3DRender.QStencilTestArguments',
-      ('_qt3_d_render__q_stencil_test_arguments_data',
-       'QStencilTestArgumentsData'):
-          'Qt3DRender.QStencilTestArgumentsData',
-      ('_qt3_d_render__q_stencil_test_arguments_private',
-       'QStencilTestArgumentsPrivate'):
-          'Qt3DRender.QStencilTestArgumentsPrivate',
-      ('_qt3_d_render__q_stencil_test_data',
-       'QStencilTestData'):
-          'Qt3DRender.QStencilTestData',
-      ('_qt3_d_render__q_stencil_test_private',
-       'QStencilTestPrivate'):
-          'Qt3DRender.QStencilTestPrivate',
       ('_qt3_d_render__q_subtree_enabler',
        'QSubtreeEnabler'):
           'Qt3DRender.QSubtreeEnabler',
-      ('_qt3_d_render__q_subtree_enabler_private',
-       'QSubtreeEnablerPrivate'):
-          'Qt3DRender.QSubtreeEnablerPrivate',
       ('_qt3_d_render__q_technique', 'QTechnique'): 'Qt3DRender.QTechnique',
       ('_qt3_d_render__q_technique_filter',
        'QTechniqueFilter'):
           'Qt3DRender.QTechniqueFilter',
-      ('_qt3_d_render__q_technique_filter_private',
-       'QTechniqueFilterPrivate'):
-          'Qt3DRender.QTechniqueFilterPrivate',
-      ('_qt3_d_render__q_technique_private',
-       'QTechniquePrivate'):
-          'Qt3DRender.QTechniquePrivate',
       ('_qt3_d_render__q_texture1_d', 'QTexture1D'): 'Qt3DRender.QTexture1D',
       ('_qt3_d_render__q_texture1_d_array',
        'QTexture1DArray'):
@@ -661,15 +301,6 @@ else:
       ('_qt3_d_render__q_texture_data_update',
        'QTextureDataUpdate'):
           'Qt3DRender.QTextureDataUpdate',
-      ('_qt3_d_render__q_texture_data_update_private',
-       'QTextureDataUpdatePrivate'):
-          'Qt3DRender.QTextureDataUpdatePrivate',
-      ('_qt3_d_render__q_texture_from_source_generator',
-       'QTextureFromSourceGenerator'):
-          'Qt3DRender.QTextureFromSourceGenerator',
-      ('_qt3_d_render__q_texture_generator',
-       'QTextureGenerator'):
-          'Qt3DRender.QTextureGenerator',
       ('_qt3_d_render__q_texture_image',
        'QTextureImage'):
           'Qt3DRender.QTextureImage',
@@ -679,18 +310,9 @@ else:
       ('_qt3_d_render__q_texture_image_data_generator',
        'QTextureImageDataGenerator'):
           'Qt3DRender.QTextureImageDataGenerator',
-      ('_qt3_d_render__q_texture_image_data_private',
-       'QTextureImageDataPrivate'):
-          'Qt3DRender.QTextureImageDataPrivate',
-      ('_qt3_d_render__q_texture_image_private',
-       'QTextureImagePrivate'):
-          'Qt3DRender.QTextureImagePrivate',
       ('_qt3_d_render__q_texture_loader',
        'QTextureLoader'):
           'Qt3DRender.QTextureLoader',
-      ('_qt3_d_render__q_texture_loader_private',
-       'QTextureLoaderPrivate'):
-          'Qt3DRender.QTextureLoaderPrivate',
       ('_qt3_d_render__q_texture_rectangle',
        'QTextureRectangle'):
           'Qt3DRender.QTextureRectangle',
@@ -698,722 +320,7 @@ else:
        'QTextureWrapMode'):
           'Qt3DRender.QTextureWrapMode',
       ('_qt3_d_render__q_viewport', 'QViewport'): 'Qt3DRender.QViewport',
-      ('_qt3_d_render__q_viewport_private',
-       'QViewportPrivate'):
-          'Qt3DRender.QViewportPrivate',
       ('_qt3_d_render__q_wait_fence', 'QWaitFence'): 'Qt3DRender.QWaitFence',
-      ('_qt3_d_render__q_wait_fence_private',
-       'QWaitFencePrivate'):
-          'Qt3DRender.QWaitFencePrivate',
-      ('_qt3_d_render__ray_casting__bounding_sphere',
-       'BoundingSphere'):
-          'Qt3DRender.RayCasting.BoundingSphere',
-      ('_qt3_d_render__ray_casting__q_abstract_collision_query_service',
-       'QAbstractCollisionQueryService'):
-          'Qt3DRender.RayCasting.QAbstractCollisionQueryService',
-      ('_qt3_d_render__ray_casting__q_abstract_collision_query_service_private',
-       'QAbstractCollisionQueryServicePrivate'):
-          'Qt3DRender.RayCasting.QAbstractCollisionQueryServicePrivate',
-      ('_qt3_d_render__ray_casting__q_bounding_volume',
-       'QBoundingVolume'):
-          'Qt3DRender.RayCasting.QBoundingVolume',
-      ('_qt3_d_render__ray_casting__q_bounding_volume_provider',
-       'QBoundingVolumeProvider'):
-          'Qt3DRender.RayCasting.QBoundingVolumeProvider',
-      ('_qt3_d_render__ray_casting__q_collision_query_result',
-       'QCollisionQueryResult'):
-          'Qt3DRender.RayCasting.QCollisionQueryResult',
-      ('_qt3_d_render__ray_casting__q_collision_query_result',
-       'QCollisionQueryResult.Hit'):
-          'Qt3DRender.RayCasting.QCollisionQueryResult.Hit',
-      ('_qt3_d_render__ray_casting__q_collision_query_result_private',
-       'QCollisionQueryResultPrivate'):
-          'Qt3DRender.RayCasting.QCollisionQueryResultPrivate',
-      ('_qt3_d_render__ray_casting__q_ray3_d',
-       'QRay3D'):
-          'Qt3DRender.RayCasting.QRay3D',
-      ('_qt3_d_render__ray_casting__q_ray_casting_service',
-       'QRayCastingService'):
-          'Qt3DRender.RayCasting.QRayCastingService',
-      ('_qt3_d_render__ray_casting__q_ray_casting_service_private',
-       'QRayCastingServicePrivate'):
-          'Qt3DRender.RayCasting.QRayCastingServicePrivate',
-      ('_qt3_d_render__ray_casting__q_ray_casting_service_private',
-       'QRayCastingServicePrivate.Query'):
-          'Qt3DRender.RayCasting.QRayCastingServicePrivate.Query',
-      ('_qt3_d_render__render__abstract_picking_job',
-       'AbstractPickingJob'):
-          'Qt3DRender.Render.AbstractPickingJob',
-      ('_qt3_d_render__render__abstract_renderer',
-       'AbstractRenderer'):
-          'Qt3DRender.Render.AbstractRenderer',
-      ('_qt3_d_render__render__alpha_coverage',
-       'AlphaCoverage'):
-          'Qt3DRender.Render.AlphaCoverage',
-      ('_qt3_d_render__render__alpha_func',
-       'AlphaFunc'):
-          'Qt3DRender.Render.AlphaFunc',
-      ('_qt3_d_render__render__armature',
-       'Armature'):
-          'Qt3DRender.Render.Armature',
-      ('_qt3_d_render__render__armature_manager',
-       'ArmatureManager'):
-          'Qt3DRender.Render.ArmatureManager',
-      ('_qt3_d_render__render__attachment',
-       'Attachment'):
-          'Qt3DRender.Render.Attachment',
-      ('_qt3_d_render__render__attachment_manager',
-       'AttachmentManager'):
-          'Qt3DRender.Render.AttachmentManager',
-      ('_qt3_d_render__render__attachment_pack',
-       'AttachmentPack'):
-          'Qt3DRender.Render.AttachmentPack',
-      ('_qt3_d_render__render__attribute',
-       'Attribute'):
-          'Qt3DRender.Render.Attribute',
-      ('_qt3_d_render__render__attribute_manager',
-       'AttributeManager'):
-          'Qt3DRender.Render.AttributeManager',
-      ('_qt3_d_render__render__backend_node',
-       'BackendNode'):
-          'Qt3DRender.Render.BackendNode',
-      ('_qt3_d_render__render__blend_equation',
-       'BlendEquation'):
-          'Qt3DRender.Render.BlendEquation',
-      ('_qt3_d_render__render__blend_equation_arguments',
-       'BlendEquationArguments'):
-          'Qt3DRender.Render.BlendEquationArguments',
-      ('_qt3_d_render__render__blit_framebuffer',
-       'BlitFramebuffer'):
-          'Qt3DRender.Render.BlitFramebuffer',
-      ('_qt3_d_render__render__buffer',
-       'Buffer'):
-          'Qt3DRender.Render.Buffer',
-      ('_qt3_d_render__render__buffer_capture',
-       'BufferCapture'):
-          'Qt3DRender.Render.BufferCapture',
-      ('_qt3_d_render__render__buffer_functor',
-       'BufferFunctor'):
-          'Qt3DRender.Render.BufferFunctor',
-      ('_qt3_d_render__render__buffer_info',
-       'BufferInfo'):
-          'Qt3DRender.Render.BufferInfo',
-      ('_qt3_d_render__render__buffer_manager',
-       'BufferManager'):
-          'Qt3DRender.Render.BufferManager',
-      ('_qt3_d_render__render__calculate_bounding_volume_job',
-       'CalculateBoundingVolumeJob'):
-          'Qt3DRender.Render.CalculateBoundingVolumeJob',
-      ('_qt3_d_render__render__camera_lens',
-       'CameraLens'):
-          'Qt3DRender.Render.CameraLens',
-      ('_qt3_d_render__render__camera_lens_functor',
-       'CameraLensFunctor'):
-          'Qt3DRender.Render.CameraLensFunctor',
-      ('_qt3_d_render__render__camera_manager',
-       'CameraManager'):
-          'Qt3DRender.Render.CameraManager',
-      ('_qt3_d_render__render__camera_selector',
-       'CameraSelector'):
-          'Qt3DRender.Render.CameraSelector',
-      ('_qt3_d_render__render__clear_buffers',
-       'ClearBuffers'):
-          'Qt3DRender.Render.ClearBuffers',
-      ('_qt3_d_render__render__clip_plane',
-       'ClipPlane'):
-          'Qt3DRender.Render.ClipPlane',
-      ('_qt3_d_render__render__color_mask',
-       'ColorMask'):
-          'Qt3DRender.Render.ColorMask',
-      ('_qt3_d_render__render__compute_command',
-       'ComputeCommand'):
-          'Qt3DRender.Render.ComputeCommand',
-      ('_qt3_d_render__render__compute_command_manager',
-       'ComputeCommandManager'):
-          'Qt3DRender.Render.ComputeCommandManager',
-      ('_qt3_d_render__render__compute_filtered_bounding_volume_job',
-       'ComputeFilteredBoundingVolumeJob'):
-          'Qt3DRender.Render.ComputeFilteredBoundingVolumeJob',
-      ('_qt3_d_render__render__coordinate_reader',
-       'CoordinateReader'):
-          'Qt3DRender.Render.CoordinateReader',
-      ('_qt3_d_render__render__cull_face',
-       'CullFace'):
-          'Qt3DRender.Render.CullFace',
-      ('_qt3_d_render__render__debug_overlay',
-       'DebugOverlay'):
-          'Qt3DRender.Render.DebugOverlay',
-      ('_qt3_d_render__render__depth_range',
-       'DepthRange'):
-          'Qt3DRender.Render.DepthRange',
-      ('_qt3_d_render__render__depth_test',
-       'DepthTest'):
-          'Qt3DRender.Render.DepthTest',
-      ('_qt3_d_render__render__dispatch_compute',
-       'DispatchCompute'):
-          'Qt3DRender.Render.DispatchCompute',
-      ('_qt3_d_render__render__dithering',
-       'Dithering'):
-          'Qt3DRender.Render.Dithering',
-      ('_qt3_d_render__render__effect',
-       'Effect'):
-          'Qt3DRender.Render.Effect',
-      ('_qt3_d_render__render__effect_manager',
-       'EffectManager'):
-          'Qt3DRender.Render.EffectManager',
-      ('_qt3_d_render__render__entity',
-       'Entity'):
-          'Qt3DRender.Render.Entity',
-      ('_qt3_d_render__render__entity_accumulator',
-       'EntityAccumulator'):
-          'Qt3DRender.Render.EntityAccumulator',
-      ('_qt3_d_render__render__entity_manager',
-       'EntityManager'):
-          'Qt3DRender.Render.EntityManager',
-      ('_qt3_d_render__render__entity_private',
-       'EntityPrivate'):
-          'Qt3DRender.Render.EntityPrivate',
-      ('_qt3_d_render__render__entity_visitor',
-       'EntityVisitor'):
-          'Qt3DRender.Render.EntityVisitor',
-      ('_qt3_d_render__render__environment_light',
-       'EnvironmentLight'):
-          'Qt3DRender.Render.EnvironmentLight',
-      ('_qt3_d_render__render__environment_light_manager',
-       'EnvironmentLightManager'):
-          'Qt3DRender.Render.EnvironmentLightManager',
-      ('_qt3_d_render__render__expand_bounding_volume_job',
-       'ExpandBoundingVolumeJob'):
-          'Qt3DRender.Render.ExpandBoundingVolumeJob',
-      ('_qt3_d_render__render__filter_compatible_technique_job',
-       'FilterCompatibleTechniqueJob'):
-          'Qt3DRender.Render.FilterCompatibleTechniqueJob',
-      ('_qt3_d_render__render__filter_key',
-       'FilterKey'):
-          'Qt3DRender.Render.FilterKey',
-      ('_qt3_d_render__render__filter_key_manager',
-       'FilterKeyManager'):
-          'Qt3DRender.Render.FilterKeyManager',
-      ('_qt3_d_render__render__filter_layer_entity_job',
-       'FilterLayerEntityJob'):
-          'Qt3DRender.Render.FilterLayerEntityJob',
-      ('_qt3_d_render__render__filter_proximity_distance_job',
-       'FilterProximityDistanceJob'):
-          'Qt3DRender.Render.FilterProximityDistanceJob',
-      ('_qt3_d_render__render__frame_cleanup_job',
-       'FrameCleanupJob'):
-          'Qt3DRender.Render.FrameCleanupJob',
-      ('_qt3_d_render__render__frame_graph_manager',
-       'FrameGraphManager'):
-          'Qt3DRender.Render.FrameGraphManager',
-      ('_qt3_d_render__render__frame_graph_node',
-       'FrameGraphNode'):
-          'Qt3DRender.Render.FrameGraphNode',
-      ('_qt3_d_render__render__frame_graph_visitor',
-       'FrameGraphVisitor'):
-          'Qt3DRender.Render.FrameGraphVisitor',
-      ('_qt3_d_render__render__front_face',
-       'FrontFace'):
-          'Qt3DRender.Render.FrontFace',
-      ('_qt3_d_render__render__frustum_culling',
-       'FrustumCulling'):
-          'Qt3DRender.Render.FrustumCulling',
-      ('_qt3_d_render__render__frustum_culling_job',
-       'FrustumCullingJob'):
-          'Qt3DRender.Render.FrustumCullingJob',
-      ('_qt3_d_render__render__frustum_culling_job',
-       'FrustumCullingJob.Plane'):
-          'Qt3DRender.Render.FrustumCullingJob.Plane',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader'):
-          'Qt3DRender.Render.GLTFSkeletonLoader',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.AccessorData'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.AccessorData',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.BufferData'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.BufferData',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.BufferView'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.BufferView',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.Node'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.Node',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.RawData'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.RawData',
-      ('_qt3_d_render__render__g_l_t_f_skeleton_loader',
-       'GLTFSkeletonLoader.Skin'):
-          'Qt3DRender.Render.GLTFSkeletonLoader.Skin',
-      ('_qt3_d_render__render__geometry',
-       'Geometry'):
-          'Qt3DRender.Render.Geometry',
-      ('_qt3_d_render__render__geometry_functor_result',
-       'GeometryFunctorResult'):
-          'Qt3DRender.Render.GeometryFunctorResult',
-      ('_qt3_d_render__render__geometry_manager',
-       'GeometryManager'):
-          'Qt3DRender.Render.GeometryManager',
-      ('_qt3_d_render__render__geometry_renderer',
-       'GeometryRenderer'):
-          'Qt3DRender.Render.GeometryRenderer',
-      ('_qt3_d_render__render__geometry_renderer_functor',
-       'GeometryRendererFunctor'):
-          'Qt3DRender.Render.GeometryRendererFunctor',
-      ('_qt3_d_render__render__geometry_renderer_manager',
-       'GeometryRendererManager'):
-          'Qt3DRender.Render.GeometryRendererManager',
-      ('_qt3_d_render__render__joint', 'Joint'): 'Qt3DRender.Render.Joint',
-      ('_qt3_d_render__render__joint_functor',
-       'JointFunctor'):
-          'Qt3DRender.Render.JointFunctor',
-      ('_qt3_d_render__render__joint_info',
-       'JointInfo'):
-          'Qt3DRender.Render.JointInfo',
-      ('_qt3_d_render__render__joint_manager',
-       'JointManager'):
-          'Qt3DRender.Render.JointManager',
-      ('_qt3_d_render__render__layer', 'Layer'): 'Qt3DRender.Render.Layer',
-      ('_qt3_d_render__render__layer_filter_node',
-       'LayerFilterNode'):
-          'Qt3DRender.Render.LayerFilterNode',
-      ('_qt3_d_render__render__layer_manager',
-       'LayerManager'):
-          'Qt3DRender.Render.LayerManager',
-      ('_qt3_d_render__render__level_of_detail',
-       'LevelOfDetail'):
-          'Qt3DRender.Render.LevelOfDetail',
-      ('_qt3_d_render__render__level_of_detail_manager',
-       'LevelOfDetailManager'):
-          'Qt3DRender.Render.LevelOfDetailManager',
-      ('_qt3_d_render__render__light', 'Light'): 'Qt3DRender.Render.Light',
-      ('_qt3_d_render__render__light_gatherer',
-       'LightGatherer'):
-          'Qt3DRender.Render.LightGatherer',
-      ('_qt3_d_render__render__light_manager',
-       'LightManager'):
-          'Qt3DRender.Render.LightManager',
-      ('_qt3_d_render__render__light_source',
-       'LightSource'):
-          'Qt3DRender.Render.LightSource',
-      ('_qt3_d_render__render__line_width',
-       'LineWidth'):
-          'Qt3DRender.Render.LineWidth',
-      ('_qt3_d_render__render__load_geometry_job',
-       'LoadGeometryJob'):
-          'Qt3DRender.Render.LoadGeometryJob',
-      ('_qt3_d_render__render__load_scene_job',
-       'LoadSceneJob'):
-          'Qt3DRender.Render.LoadSceneJob',
-      ('_qt3_d_render__render__load_scene_job_private',
-       'LoadSceneJobPrivate'):
-          'Qt3DRender.Render.LoadSceneJobPrivate',
-      ('_qt3_d_render__render__load_skeleton_job',
-       'LoadSkeletonJob'):
-          'Qt3DRender.Render.LoadSkeletonJob',
-      ('_qt3_d_render__render__m_s_a_a_enabled',
-       'MSAAEnabled'):
-          'Qt3DRender.Render.MSAAEnabled',
-      ('_qt3_d_render__render__material',
-       'Material'):
-          'Qt3DRender.Render.Material',
-      ('_qt3_d_render__render__material_manager',
-       'MaterialManager'):
-          'Qt3DRender.Render.MaterialManager',
-      ('_qt3_d_render__render__material_parameter_gatherer_job',
-       'MaterialParameterGathererJob'):
-          'Qt3DRender.Render.MaterialParameterGathererJob',
-      ('_qt3_d_render__render__matrix_manager',
-       'MatrixManager'):
-          'Qt3DRender.Render.MatrixManager',
-      ('_qt3_d_render__render__memory_barrier',
-       'MemoryBarrier'):
-          'Qt3DRender.Render.MemoryBarrier',
-      ('_qt3_d_render__render__no_depth_mask',
-       'NoDepthMask'):
-          'Qt3DRender.Render.NoDepthMask',
-      ('_qt3_d_render__render__no_draw',
-       'NoDraw'):
-          'Qt3DRender.Render.NoDraw',
-      ('_qt3_d_render__render__no_picking',
-       'NoPicking'):
-          'Qt3DRender.Render.NoPicking',
-      ('_qt3_d_render__render__node_managers',
-       'NodeManagers'):
-          'Qt3DRender.Render.NodeManagers',
-      ('_qt3_d_render__render__object_picker',
-       'ObjectPicker'):
-          'Qt3DRender.Render.ObjectPicker',
-      ('_qt3_d_render__render__object_picker_manager',
-       'ObjectPickerManager'):
-          'Qt3DRender.Render.ObjectPickerManager',
-      ('_qt3_d_render__render__offscreen_surface_helper',
-       'OffscreenSurfaceHelper'):
-          'Qt3DRender.Render.OffscreenSurfaceHelper',
-      ('_qt3_d_render__render__parameter',
-       'Parameter'):
-          'Qt3DRender.Render.Parameter',
-      ('_qt3_d_render__render__parameter_info',
-       'ParameterInfo'):
-          'Qt3DRender.Render.ParameterInfo',
-      ('_qt3_d_render__render__parameter_manager',
-       'ParameterManager'):
-          'Qt3DRender.Render.ParameterManager',
-      ('_qt3_d_render__render__parameter_pack',
-       'ParameterPack'):
-          'Qt3DRender.Render.ParameterPack',
-      ('_qt3_d_render__render__pick_bounding_volume_job',
-       'PickBoundingVolumeJob'):
-          'Qt3DRender.Render.PickBoundingVolumeJob',
-      ('_qt3_d_render__render__pick_event_filter',
-       'PickEventFilter'):
-          'Qt3DRender.Render.PickEventFilter',
-      ('_qt3_d_render__render__picking_proxy',
-       'PickingProxy'):
-          'Qt3DRender.Render.PickingProxy',
-      ('_qt3_d_render__render__picking_proxy_functor',
-       'PickingProxyFunctor'):
-          'Qt3DRender.Render.PickingProxyFunctor',
-      ('_qt3_d_render__render__picking_proxy_manager',
-       'PickingProxyManager'):
-          'Qt3DRender.Render.PickingProxyManager',
-      ('_qt3_d_render__render__picking_utils__abstract_collision_gatherer_functor',
-       'AbstractCollisionGathererFunctor'):
-          'Qt3DRender.Render.PickingUtils.AbstractCollisionGathererFunctor',
-      ('_qt3_d_render__render__picking_utils__entity_collision_gatherer_functor',
-       'EntityCollisionGathererFunctor'):
-          'Qt3DRender.Render.PickingUtils.EntityCollisionGathererFunctor',
-      ('_qt3_d_render__render__picking_utils__hierarchical_entity_picker',
-       'HierarchicalEntityPicker'):
-          'Qt3DRender.Render.PickingUtils.HierarchicalEntityPicker',
-      ('_qt3_d_render__render__picking_utils__line_collision_gatherer_functor',
-       'LineCollisionGathererFunctor'):
-          'Qt3DRender.Render.PickingUtils.LineCollisionGathererFunctor',
-      ('_qt3_d_render__render__picking_utils__pick_configuration',
-       'PickConfiguration'):
-          'Qt3DRender.Render.PickingUtils.PickConfiguration',
-      ('_qt3_d_render__render__picking_utils__point_collision_gatherer_functor',
-       'PointCollisionGathererFunctor'):
-          'Qt3DRender.Render.PickingUtils.PointCollisionGathererFunctor',
-      ('_qt3_d_render__render__picking_utils__triangle_collision_gatherer_functor',
-       'TriangleCollisionGathererFunctor'):
-          'Qt3DRender.Render.PickingUtils.TriangleCollisionGathererFunctor',
-      ('_qt3_d_render__render__picking_utils__viewport_camera_area_details',
-       'ViewportCameraAreaDetails'):
-          'Qt3DRender.Render.PickingUtils.ViewportCameraAreaDetails',
-      ('_qt3_d_render__render__picking_utils__viewport_camera_area_gatherer',
-       'ViewportCameraAreaGatherer'):
-          'Qt3DRender.Render.PickingUtils.ViewportCameraAreaGatherer',
-      ('_qt3_d_render__render__platform_surface_filter',
-       'PlatformSurfaceFilter'):
-          'Qt3DRender.Render.PlatformSurfaceFilter',
-      ('_qt3_d_render__render__point_size',
-       'PointSize'):
-          'Qt3DRender.Render.PointSize',
-      ('_qt3_d_render__render__points_visitor',
-       'PointsVisitor'):
-          'Qt3DRender.Render.PointsVisitor',
-      ('_qt3_d_render__render__polygon_offset',
-       'PolygonOffset'):
-          'Qt3DRender.Render.PolygonOffset',
-      ('_qt3_d_render__render__proximity_filter',
-       'ProximityFilter'):
-          'Qt3DRender.Render.ProximityFilter',
-      ('_qt3_d_render__render__q_render_plugin',
-       'QRenderPlugin'):
-          'Qt3DRender.Render.QRenderPlugin',
-      ('_qt3_d_render__render__q_render_plugin_factory',
-       'QRenderPluginFactory'):
-          'Qt3DRender.Render.QRenderPluginFactory',
-      ('_qt3_d_render__render__q_render_plugin_factory_if',
-       'QRenderPluginFactoryIf'):
-          'Qt3DRender.Render.QRenderPluginFactoryIf',
-      ('_qt3_d_render__render__q_renderer_plugin',
-       'QRendererPlugin'):
-          'Qt3DRender.Render.QRendererPlugin',
-      ('_qt3_d_render__render__q_renderer_plugin_factory',
-       'QRendererPluginFactory'):
-          'Qt3DRender.Render.QRendererPluginFactory',
-      ('_qt3_d_render__render__raster_mode',
-       'RasterMode'):
-          'Qt3DRender.Render.RasterMode',
-      ('_qt3_d_render__render__ray_caster',
-       'RayCaster'):
-          'Qt3DRender.Render.RayCaster',
-      ('_qt3_d_render__render__ray_caster_manager',
-       'RayCasterManager'):
-          'Qt3DRender.Render.RayCasterManager',
-      ('_qt3_d_render__render__ray_casting_job',
-       'RayCastingJob'):
-          'Qt3DRender.Render.RayCastingJob',
-      ('_qt3_d_render__render__render_backend_resource_accessor',
-       'RenderBackendResourceAccessor'):
-          'Qt3DRender.Render.RenderBackendResourceAccessor',
-      ('_qt3_d_render__render__render_capture',
-       'RenderCapture'):
-          'Qt3DRender.Render.RenderCapture',
-      ('_qt3_d_render__render__render_entity_functor',
-       'RenderEntityFunctor'):
-          'Qt3DRender.Render.RenderEntityFunctor',
-      ('_qt3_d_render__render__render_light_functor',
-       'RenderLightFunctor'):
-          'Qt3DRender.Render.RenderLightFunctor',
-      ('_qt3_d_render__render__render_pass',
-       'RenderPass'):
-          'Qt3DRender.Render.RenderPass',
-      ('_qt3_d_render__render__render_pass_filter',
-       'RenderPassFilter'):
-          'Qt3DRender.Render.RenderPassFilter',
-      ('_qt3_d_render__render__render_pass_manager',
-       'RenderPassManager'):
-          'Qt3DRender.Render.RenderPassManager',
-      ('_qt3_d_render__render__render_pass_parameter_data',
-       'RenderPassParameterData'):
-          'Qt3DRender.Render.RenderPassParameterData',
-      ('_qt3_d_render__render__render_scene_functor',
-       'RenderSceneFunctor'):
-          'Qt3DRender.Render.RenderSceneFunctor',
-      ('_qt3_d_render__render__render_settings',
-       'RenderSettings'):
-          'Qt3DRender.Render.RenderSettings',
-      ('_qt3_d_render__render__render_settings_functor',
-       'RenderSettingsFunctor'):
-          'Qt3DRender.Render.RenderSettingsFunctor',
-      ('_qt3_d_render__render__render_shader_data_functor',
-       'RenderShaderDataFunctor'):
-          'Qt3DRender.Render.RenderShaderDataFunctor',
-      ('_qt3_d_render__render__render_state_impl',
-       'RenderStateImpl'):
-          'Qt3DRender.Render.RenderStateImpl',
-      ('_qt3_d_render__render__render_state_manager',
-       'RenderStateManager'):
-          'Qt3DRender.Render.RenderStateManager',
-      ('_qt3_d_render__render__render_state_node',
-       'RenderStateNode'):
-          'Qt3DRender.Render.RenderStateNode',
-      ('_qt3_d_render__render__render_state_set',
-       'RenderStateSet'):
-          'Qt3DRender.Render.RenderStateSet',
-      ('_qt3_d_render__render__render_surface_selector',
-       'RenderSurfaceSelector'):
-          'Qt3DRender.Render.RenderSurfaceSelector',
-      ('_qt3_d_render__render__render_target',
-       'RenderTarget'):
-          'Qt3DRender.Render.RenderTarget',
-      ('_qt3_d_render__render__render_target_functor',
-       'RenderTargetFunctor'):
-          'Qt3DRender.Render.RenderTargetFunctor',
-      ('_qt3_d_render__render__render_target_manager',
-       'RenderTargetManager'):
-          'Qt3DRender.Render.RenderTargetManager',
-      ('_qt3_d_render__render__render_target_output',
-       'RenderTargetOutput'):
-          'Qt3DRender.Render.RenderTargetOutput',
-      ('_qt3_d_render__render__render_target_selector',
-       'RenderTargetSelector'):
-          'Qt3DRender.Render.RenderTargetSelector',
-      ('_qt3_d_render__render__resource_accessor',
-       'ResourceAccessor'):
-          'Qt3DRender.Render.ResourceAccessor',
-      ('_qt3_d_render__render__scene', 'Scene'): 'Qt3DRender.Render.Scene',
-      ('_qt3_d_render__render__scene_downloader',
-       'SceneDownloader'):
-          'Qt3DRender.Render.SceneDownloader',
-      ('_qt3_d_render__render__scene_manager',
-       'SceneManager'):
-          'Qt3DRender.Render.SceneManager',
-      ('_qt3_d_render__render__scissor_test',
-       'ScissorTest'):
-          'Qt3DRender.Render.ScissorTest',
-      ('_qt3_d_render__render__seamless_cubemap',
-       'SeamlessCubemap'):
-          'Qt3DRender.Render.SeamlessCubemap',
-      ('_qt3_d_render__render__segments_visitor',
-       'SegmentsVisitor'):
-          'Qt3DRender.Render.SegmentsVisitor',
-      ('_qt3_d_render__render__send_buffer_capture_job',
-       'SendBufferCaptureJob'):
-          'Qt3DRender.Render.SendBufferCaptureJob',
-      ('_qt3_d_render__render__set_fence',
-       'SetFence'):
-          'Qt3DRender.Render.SetFence',
-      ('_qt3_d_render__render__shader',
-       'Shader'):
-          'Qt3DRender.Render.Shader',
-      ('_qt3_d_render__render__shader_builder',
-       'ShaderBuilder'):
-          'Qt3DRender.Render.ShaderBuilder',
-      ('_qt3_d_render__render__shader_builder_manager',
-       'ShaderBuilderManager'):
-          'Qt3DRender.Render.ShaderBuilderManager',
-      ('_qt3_d_render__render__shader_builder_update',
-       'ShaderBuilderUpdate'):
-          'Qt3DRender.Render.ShaderBuilderUpdate',
-      ('_qt3_d_render__render__shader_data',
-       'ShaderData'):
-          'Qt3DRender.Render.ShaderData',
-      ('_qt3_d_render__render__shader_data',
-       'ShaderData.PropertyValue'):
-          'Qt3DRender.Render.ShaderData.PropertyValue',
-      ('_qt3_d_render__render__shader_data_manager',
-       'ShaderDataManager'):
-          'Qt3DRender.Render.ShaderDataManager',
-      ('_qt3_d_render__render__shader_functor',
-       'ShaderFunctor'):
-          'Qt3DRender.Render.ShaderFunctor',
-      ('_qt3_d_render__render__shader_image',
-       'ShaderImage'):
-          'Qt3DRender.Render.ShaderImage',
-      ('_qt3_d_render__render__shader_image_manager',
-       'ShaderImageManager'):
-          'Qt3DRender.Render.ShaderImageManager',
-      ('_qt3_d_render__render__shader_manager',
-       'ShaderManager'):
-          'Qt3DRender.Render.ShaderManager',
-      ('_qt3_d_render__render__skeleton',
-       'Skeleton'):
-          'Qt3DRender.Render.Skeleton',
-      ('_qt3_d_render__render__skeleton_data',
-       'SkeletonData'):
-          'Qt3DRender.Render.SkeletonData',
-      ('_qt3_d_render__render__skeleton_functor',
-       'SkeletonFunctor'):
-          'Qt3DRender.Render.SkeletonFunctor',
-      ('_qt3_d_render__render__skeleton_manager',
-       'SkeletonManager'):
-          'Qt3DRender.Render.SkeletonManager',
-      ('_qt3_d_render__render__sort_policy',
-       'SortPolicy'):
-          'Qt3DRender.Render.SortPolicy',
-      ('_qt3_d_render__render__sphere',
-       'Sphere'):
-          'Qt3DRender.Render.Sphere',
-      ('_qt3_d_render__render__state_set_node',
-       'StateSetNode'):
-          'Qt3DRender.Render.StateSetNode',
-      ('_qt3_d_render__render__state_variant',
-       'StateVariant'):
-          'Qt3DRender.Render.StateVariant',
-      ('_qt3_d_render__render__state_variant',
-       'StateVariant.u_Data'):
-          'Qt3DRender.Render.StateVariant.u_Data',
-      ('_qt3_d_render__render__stencil_mask',
-       'StencilMask'):
-          'Qt3DRender.Render.StencilMask',
-      ('_qt3_d_render__render__stencil_op',
-       'StencilOp'):
-          'Qt3DRender.Render.StencilOp',
-      ('_qt3_d_render__render__stencil_test',
-       'StencilTest'):
-          'Qt3DRender.Render.StencilTest',
-      ('_qt3_d_render__render__string_to_int',
-       'StringToInt'):
-          'Qt3DRender.Render.StringToInt',
-      ('_qt3_d_render__render__subtree_enabler',
-       'SubtreeEnabler'):
-          'Qt3DRender.Render.SubtreeEnabler',
-      ('_qt3_d_render__render__surface_locker',
-       'SurfaceLocker'):
-          'Qt3DRender.Render.SurfaceLocker',
-      ('_qt3_d_render__render__technique',
-       'Technique'):
-          'Qt3DRender.Render.Technique',
-      ('_qt3_d_render__render__technique_filter',
-       'TechniqueFilter'):
-          'Qt3DRender.Render.TechniqueFilter',
-      ('_qt3_d_render__render__technique_functor',
-       'TechniqueFunctor'):
-          'Qt3DRender.Render.TechniqueFunctor',
-      ('_qt3_d_render__render__technique_manager',
-       'TechniqueManager'):
-          'Qt3DRender.Render.TechniqueManager',
-      ('_qt3_d_render__render__texture',
-       'Texture'):
-          'Qt3DRender.Render.Texture',
-      ('_qt3_d_render__render__texture',
-       'Texture.TextureUpdateInfo'):
-          'Qt3DRender.Render.Texture.TextureUpdateInfo',
-      ('_qt3_d_render__render__texture_functor',
-       'TextureFunctor'):
-          'Qt3DRender.Render.TextureFunctor',
-      ('_qt3_d_render__render__texture_image',
-       'TextureImage'):
-          'Qt3DRender.Render.TextureImage',
-      ('_qt3_d_render__render__texture_image_functor',
-       'TextureImageFunctor'):
-          'Qt3DRender.Render.TextureImageFunctor',
-      ('_qt3_d_render__render__texture_image_manager',
-       'TextureImageManager'):
-          'Qt3DRender.Render.TextureImageManager',
-      ('_qt3_d_render__render__texture_manager',
-       'TextureManager'):
-          'Qt3DRender.Render.TextureManager',
-      ('_qt3_d_render__render__texture_parameters',
-       'TextureParameters'):
-          'Qt3DRender.Render.TextureParameters',
-      ('_qt3_d_render__render__texture_properties',
-       'TextureProperties'):
-          'Qt3DRender.Render.TextureProperties',
-      ('_qt3_d_render__render__transform',
-       'Transform'):
-          'Qt3DRender.Render.Transform',
-      ('_qt3_d_render__render__transform_manager',
-       'TransformManager'):
-          'Qt3DRender.Render.TransformManager',
-      ('_qt3_d_render__render__triangle_bounding_volume',
-       'TriangleBoundingVolume'):
-          'Qt3DRender.Render.TriangleBoundingVolume',
-      ('_qt3_d_render__render__triangles_visitor',
-       'TrianglesVisitor'):
-          'Qt3DRender.Render.TrianglesVisitor',
-      ('_qt3_d_render__render__uniform_block_value_builder',
-       'UniformBlockValueBuilder'):
-          'Qt3DRender.Render.UniformBlockValueBuilder',
-      ('_qt3_d_render__render__uniform_value',
-       'UniformValue'):
-          'Qt3DRender.Render.UniformValue',
-      ('_qt3_d_render__render__update_entity_layers_job',
-       'UpdateEntityLayersJob'):
-          'Qt3DRender.Render.UpdateEntityLayersJob',
-      ('_qt3_d_render__render__update_level_of_detail_job',
-       'UpdateLevelOfDetailJob'):
-          'Qt3DRender.Render.UpdateLevelOfDetailJob',
-      ('_qt3_d_render__render__update_shader_data_transform_job',
-       'UpdateShaderDataTransformJob'):
-          'Qt3DRender.Render.UpdateShaderDataTransformJob',
-      ('_qt3_d_render__render__update_skinning_palette_job',
-       'UpdateSkinningPaletteJob'):
-          'Qt3DRender.Render.UpdateSkinningPaletteJob',
-      ('_qt3_d_render__render__update_tree_enabled_job',
-       'UpdateTreeEnabledJob'):
-          'Qt3DRender.Render.UpdateTreeEnabledJob',
-      ('_qt3_d_render__render__update_world_bounding_volume_job',
-       'UpdateWorldBoundingVolumeJob'):
-          'Qt3DRender.Render.UpdateWorldBoundingVolumeJob',
-      ('_qt3_d_render__render__update_world_transform_job',
-       'UpdateWorldTransformJob'):
-          'Qt3DRender.Render.UpdateWorldTransformJob',
-      ('_qt3_d_render__render__v_sync_frame_advance_service',
-       'VSyncFrameAdvanceService'):
-          'Qt3DRender.Render.VSyncFrameAdvanceService',
-      ('_qt3_d_render__render__viewport_node',
-       'ViewportNode'):
-          'Qt3DRender.Render.ViewportNode',
-      ('_qt3_d_render__render__wait_fence',
-       'WaitFence'):
-          'Qt3DRender.Render.WaitFence',
-      ('_qt3_d_render__render__wait_fence',
-       'WaitFence.Data'):
-          'Qt3DRender.Render.WaitFence.Data',
-      ('_qt3_d_render__render_capture_data',
-       'RenderCaptureData'):
-          'Qt3DRender.RenderCaptureData',
-      ('_qt3_d_render__texture_download_request',
-       'TextureDownloadRequest'):
-          'Qt3DRender.TextureDownloadRequest',
-      ('_qt3_d_render__texture_loading_helper',
-       'TextureLoadingHelper'):
-          'Qt3DRender.TextureLoadingHelper',
   }
 
 

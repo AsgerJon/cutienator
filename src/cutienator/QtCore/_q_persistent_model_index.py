@@ -18,6 +18,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 from . import Qt, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,10 +35,6 @@ else:
   QDebug = WAIT['QDebug']
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
@@ -144,30 +143,12 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPersistentModelIndex, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPersistentModelIndexData]:
-    """
-    Reads Qt's data member 'QPersistentModelIndexData *
-    QPersistentModelIndex::d'.
-    """
-    #  reads the data member QPersistentModelIndexData *
-    #      QPersistentModelIndex::d
-    address = self.uglySide.call('ritual_get_21QPersistentModelIndex1d')
-    from . import QPersistentModelIndexData
-    return QPersistentModelIndexData._cuteAt(address)
 
   def row(self) -> int:
     """
@@ -409,22 +390,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QPersistentModelIndexData) -> None:
-    """
-    Writes Qt's data member 'QPersistentModelIndexData *
-    QPersistentModelIndex::d'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QPersistentModelIndexData
-    if not isinstance(value, (QPersistentModelIndexData, NoneType)):
-      raise TypeException('d', value, QPersistentModelIndexData, NoneType)
-    #  writes the data member QPersistentModelIndexData *
-    #      QPersistentModelIndex::d
-    self.uglySide.call(
-        'ritual_set_21QPersistentModelIndex1d', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -955,17 +920,4 @@ QList.createSpecialization(
     size='ritual_list_size_QPersistentModelIndex',
     at='ritual_list_at_QPersistentModelIndex',
     drop='ritual_list_drop_QPersistentModelIndex',
-)
-
-
-#  Qt's 'QSet<QPersistentModelIndex>': the set of QPersistentModelIndex,
-#  which 'QSet[QPersistentModelIndex]' gives. It is made here, so that there
-#  is one as soon as there can be a QPersistentModelIndex.
-QSet.createSpecialization(
-    QPersistentModelIndex, 'value',
-    make='ritual_qset_make_QPersistentModelIndex',
-    add='ritual_qset_add_QPersistentModelIndex',
-    size='ritual_qset_size_QPersistentModelIndex',
-    at='ritual_qset_at_QPersistentModelIndex',
-    drop='ritual_qset_drop_QPersistentModelIndex',
 )

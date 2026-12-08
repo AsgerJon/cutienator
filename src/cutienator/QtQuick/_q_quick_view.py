@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QSize, QTimerEvent, QUrl, QVariant
   from ..QtGui import QKeyEvent, QMouseEvent, QResizeEvent
   from ..QtQml import QQmlComponent, QQmlContext, QQmlEngine, QQmlError
-  from . import QQuickItem, QQuickRenderControl, QQuickViewPrivate
+  from . import QQuickItem, QQuickRenderControl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -56,13 +56,13 @@ class QQuickView(QQuickWindow):
   -----------
 
   Every function of Qt's QQuickView that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'source', 'engine',
+  call so far, 24 names in all: 'metaObject', 'tr', 'source', 'engine',
   'rootContext', 'rootObject', 'resizeMode', 'setResizeMode', 'status',
   'errors', 'sizeHint', 'initialSize', 'setSource', 'loadFromModule',
-  'setInitialProperties', 'setContent', 'statusChanged', 'continueExecute',
-  'resizeEvent', 'timerEvent', 'keyPressEvent', 'keyReleaseEvent',
-  'mousePressEvent', 'mouseReleaseEvent', 'mouseMoveEvent', 'd_func'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  'setInitialProperties', 'setContent', 'statusChanged', 'resizeEvent',
+  'timerEvent', 'keyPressEvent', 'keyReleaseEvent', 'mousePressEvent',
+  'mouseReleaseEvent', 'mouseMoveEvent'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,13 +73,11 @@ class QQuickView(QQuickWindow):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickView::~QQuickView()': the destructor: Python never removes a
     C++ QQuickView.
-  - Qt's 'const QQuickViewPrivate *QQuickView::d_func() const': takes in
-    Python what 'QQuickViewPrivate *QQuickView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 39 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -470,8 +468,8 @@ class QQuickView(QQuickWindow):
     #      QObject *item)
     self.uglySide.call(
         'ritual_ZN10QQuickView10setContentERK4QUrlP13QQmlComponentP7QObject',
-        self._valueOf(url), self._addressOf(component), self._addressOf(item,
-        'QObject'),
+        self._valueOf(url), self._addressOf(component),
+        self._addressOf(item),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -695,15 +693,6 @@ class QQuickView(QQuickWindow):
         'ritual_ZN10QQuickView13statusChangedENS_6StatusE', status.value,
     )
 
-  def continueExecute(self) -> None:
-    """
-    Calls Qt's 'void QQuickView::continueExecute()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickview.html#continueExecute
-    """
-    #  void QQuickView::continueExecute()
-    self.uglySide.call('ritual_ZN10QQuickView15continueExecuteEv')
-
   @overload(QResizeEvent)
   @overload(NoneType)
   def resizeEvent(self, e: Optional[QResizeEvent]) -> None:
@@ -850,21 +839,3 @@ class QQuickView(QQuickWindow):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickView14mouseMoveEventEP11QMouseEvent'
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QQuickViewPrivate]:
-    """
-    Calls Qt's 'QQuickViewPrivate *QQuickView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickViewPrivate *QQuickView::d_func()
-    address = self.uglySide.call('ritual_ZN10QQuickView6d_funcEv')
-    from . import QQuickViewPrivate
-    return QQuickViewPrivate._cuteAt(address)

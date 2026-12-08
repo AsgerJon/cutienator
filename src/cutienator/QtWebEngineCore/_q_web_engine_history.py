@@ -21,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QWebEngineHistoryItem, QWebEngineHistoryModel
-  from . import QWebEngineHistoryPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWebEngineHistoryItem = WAIT['QWebEngineHistoryItem']
-  QWebEngineHistoryPrivate = WAIT['QWebEngineHistoryPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,12 +44,12 @@ class QWebEngineHistory(QObject):
   -----------
 
   Every function of Qt's QWebEngineHistory that has a ritual and that Python
-  can call so far, 22 names in all: 'metaObject', 'tr', 'clear', 'items',
+  can call so far, 20 names in all: 'metaObject', 'tr', 'clear', 'items',
   'backItems', 'forwardItems', 'canGoBack', 'canGoForward', 'back',
   'forward', 'goToItem', 'backItem', 'currentItem', 'forwardItem', 'itemAt',
   'currentItemIndex', 'count', 'itemsModel', 'backItemsModel',
-  'forwardItemsModel', 'd_func', 'reset'. It can be made from Python, in 1
-  way; see '__init__'.
+  'forwardItemsModel'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +58,6 @@ class QWebEngineHistory(QObject):
     own inner workings.
   - Qt's 'int QWebEngineHistory::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWebEngineHistory::~QWebEngineHistory()': the destructor: Python
-    never removes a C++ QWebEngineHistory.
-  - Qt's 'const QWebEngineHistoryPrivate *QWebEngineHistory::d_func() const':
-    takes in Python what 'QWebEngineHistoryPrivate
-    *QWebEngineHistory::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QWebEngineHistory &a1)':
     an operator between other classes, written inside this one.
   - Qt's 'QDataStream &operator<<(QDataStream &a0, const QWebEngineHistory
@@ -73,7 +66,7 @@ class QWebEngineHistory(QObject):
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 33 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -145,12 +138,6 @@ class QWebEngineHistory(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistory'
-
-  #  What C++ makes a QWebEngineHistory of, unasked, where a
-  #  QWebEngineHistory is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QWebEngineHistory is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWebEngineHistoryPrivate',)
 
   #  Fallback Variables
 
@@ -468,31 +455,6 @@ class QWebEngineHistory(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QWebEngineHistoryPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QWebEngineHistoryPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineHistory::QWebEngineHistory(QWebEngineHistoryPrivate *d)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginehistory.html#QWebEngineHistory
-
-    Parameters
-    ----------
-
-    d : Optional[QWebEngineHistoryPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineHistory::QWebEngineHistory(QWebEngineHistoryPrivate *d)
-    self._noteCreation(QWebEngineHistory, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN17QWebEngineHistoryC1EP24QWebEngineHistoryPrivate',
-        self._addressOf(d),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,30 +522,3 @@ class QWebEngineHistory(QObject):
         'ritual_ZN17QWebEngineHistory8goToItemERK21QWebEngineHistoryItem',
         self._valueOf(item),
     )
-
-  def d_func(self) -> Optional[QWebEngineHistoryPrivate]:
-    """
-    Calls Qt's 'QWebEngineHistoryPrivate *QWebEngineHistory::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginehistory.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineHistoryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineHistoryPrivate *QWebEngineHistory::d_func()
-    address = self.uglySide.call('ritual_ZN17QWebEngineHistory6d_funcEv')
-    from . import QWebEngineHistoryPrivate
-    return QWebEngineHistoryPrivate._cuteAt(address)
-
-  def reset(self) -> None:
-    """
-    Calls Qt's 'void QWebEngineHistory::reset()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginehistory.html#reset
-    """
-    #  void QWebEngineHistory::reset()
-    self.uglySide.call('ritual_ZN17QWebEngineHistory5resetEv')

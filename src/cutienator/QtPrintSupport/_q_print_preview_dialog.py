@@ -45,9 +45,9 @@ class QPrintPreviewDialog(QDialog):
   -----------
 
   Every function of Qt's QPrintPreviewDialog that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'open', 'printer', 'setVisible', 'done', 'paintRequested'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr', 'open',
+  'printer', 'setVisible', 'done', 'paintRequested'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,16 +56,13 @@ class QPrintPreviewDialog(QDialog):
     Qt's own inner workings.
   - Qt's 'int QPrintPreviewDialog::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPrintPreviewDialogPrivate *QPrintPreviewDialog::d_func()
-    const': takes in Python what 'QPrintPreviewDialogPrivate
-    *QPrintPreviewDialog::d_func()' takes.
   - Qt's 'QPrintPreviewDialog::~QPrintPreviewDialog()': the destructor:
     Python never removes a C++ QPrintPreviewDialog.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -320,22 +317,6 @@ class QPrintPreviewDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPrintPreviewDialogPrivate *QPrintPreviewDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprintpreviewdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPrintPreviewDialogPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QPrintPreviewDialogPrivate *QPrintPreviewDialog::d_func()
-    return self.uglySide.call('ritual_ZN19QPrintPreviewDialog6d_funcEv')
-
   @overload(QObject, str)
   @overload(QObject, NoneType)
   @overload(NoneType, str)
@@ -360,7 +341,7 @@ class QPrintPreviewDialog(QDialog):
     #  void QPrintPreviewDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN19QPrintPreviewDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   def printer(self) -> Optional[QPrinter]:

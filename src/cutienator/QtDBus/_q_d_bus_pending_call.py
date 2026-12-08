@@ -16,20 +16,13 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDBusError, QDBusMessage, QDBusPendingCallPrivate
+  from . import QDBusError, QDBusMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusError = WAIT['QDBusError']
   QDBusMessage = WAIT['QDBusMessage']
-  QDBusPendingCallPrivate = WAIT['QDBusPendingCallPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
@@ -47,7 +40,7 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDBusPendingCall that has a ritual and that Python
   can call so far, 9 names in all: 'swap', 'isFinished', 'waitForFinished',
   'isError', 'isValid', 'error', 'reply', 'fromError', 'fromCompletedCall'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +54,11 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDBusPendingCall &QDBusPendingCall::operator=(const
     QDBusPendingCall &other)': assignment: Python binds a name and has no
     operator for it.
+
+  What has no ritual
+  ------------------
+
+  2 of the 16 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -150,12 +148,6 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusPendingCall'
-
-  #  What C++ makes a QDBusPendingCall of, unasked, where a QDBusPendingCall
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDBusPendingCall is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDBusPendingCallPrivate',)
 
   #  Qt's '~QDBusPendingCall()'. Naming it makes this a value class: Python
   #  owns every C++ QDBusPendingCall behind a cute one, and removes it by
@@ -293,44 +285,6 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN16QDBusPendingCallC1ERKS_',
         self._valueOf(other, 'QDBusPendingCall'),
-    ))
-
-  @overload(QDBusPendingCallPrivate)
-  @overload(NoneType)
-  def __init__(self, dd: Optional[QDBusPendingCallPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusPendingCall::QDBusPendingCall(QDBusPendingCallPrivate *dd)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbuspendingcall.html#QDBusPendingCall
-
-    Parameters
-    ----------
-
-    dd : Optional[QDBusPendingCallPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusPendingCall::QDBusPendingCall(QDBusPendingCallPrivate *dd)
-    self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate',
-        self._addressOf(dd),
-    ))
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QDBusPendingCall::QDBusPendingCall()',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbuspendingcall.html#QDBusPendingCall
-    """
-    #  QDBusPendingCall::QDBusPendingCall()
-    self._noteCreation(QDBusPendingCall, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN16QDBusPendingCallC1Ev',
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

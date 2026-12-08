@@ -13,6 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -190,3 +191,17 @@ class QAbstractExtensionFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QAbstractExtensionFactory *>': the list of
+#  QAbstractExtensionFactory, which 'QList[QAbstractExtensionFactory]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QAbstractExtensionFactory.
+QList.createSpecialization(
+    QAbstractExtensionFactory, 'address',
+    make='ritual_list_make_QAbstractExtensionFactory_ptr',
+    add='ritual_list_add_QAbstractExtensionFactory_ptr',
+    size='ritual_list_size_QAbstractExtensionFactory_ptr',
+    at='ritual_list_at_QAbstractExtensionFactory_ptr',
+    drop='ritual_list_drop_QAbstractExtensionFactory_ptr',
+)

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/qaudioformat.h, Qt 6.12.0. Changes made here are lost.
 #include <QtMultimedia/qaudioformat.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  bool QAudioFormat::isValid() const
 extern "C" Q_DECL_EXPORT
@@ -166,18 +168,6 @@ QAudioFormat::ChannelConfig ritual_ZN12QAudioFormat35defaultChannelConfigForChan
   return QAudioFormat::defaultChannelConfigForChannelCount(channelCount);
 }
 
-//  QAudioFormat::~QAudioFormat()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QAudioFormatD1Ev(QAudioFormat *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QAudioFormat::QAudioFormat()
 extern "C" Q_DECL_EXPORT
 QAudioFormat *ritual_ZN12QAudioFormatC1Ev() {
@@ -190,72 +180,16 @@ QAudioFormat *ritual_ZN12QAudioFormatC1ERKS_(const QAudioFormat *other) {
   return new QAudioFormat(*other);
 }
 
-//  reads the data member SampleFormat QAudioFormat::m_sampleFormat
+//  QAudioFormat::~QAudioFormat()
 extern "C" Q_DECL_EXPORT
-QAudioFormat::SampleFormat ritual_get_12QAudioFormat14m_sampleFormat(
-    QAudioFormat *self) {
-  return self->m_sampleFormat;
+void ritual_ZN12QAudioFormatD1Ev(QAudioFormat *self) {
+  delete self;
 }
 
-//  writes the data member SampleFormat QAudioFormat::m_sampleFormat
+//  the QMetaType of QAudioFormat, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioFormat14m_sampleFormat(
-    QAudioFormat *self,
-    QAudioFormat::SampleFormat value) {
-  self->m_sampleFormat = value;
-}
-
-//  reads the data member short QAudioFormat::m_channelCount
-extern "C" Q_DECL_EXPORT
-short ritual_get_12QAudioFormat14m_channelCount(QAudioFormat *self) {
-  return self->m_channelCount;
-}
-
-//  writes the data member short QAudioFormat::m_channelCount
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioFormat14m_channelCount(
-    QAudioFormat *self,
-    short value) {
-  self->m_channelCount = value;
-}
-
-//  reads the data member ChannelConfig QAudioFormat::m_channelConfig
-extern "C" Q_DECL_EXPORT
-QAudioFormat::ChannelConfig ritual_get_12QAudioFormat15m_channelConfig(
-    QAudioFormat *self) {
-  return self->m_channelConfig;
-}
-
-//  writes the data member ChannelConfig QAudioFormat::m_channelConfig
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioFormat15m_channelConfig(
-    QAudioFormat *self,
-    QAudioFormat::ChannelConfig value) {
-  self->m_channelConfig = value;
-}
-
-//  reads the data member int QAudioFormat::m_sampleRate
-extern "C" Q_DECL_EXPORT
-int ritual_get_12QAudioFormat12m_sampleRate(QAudioFormat *self) {
-  return self->m_sampleRate;
-}
-
-//  writes the data member int QAudioFormat::m_sampleRate
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioFormat12m_sampleRate(QAudioFormat *self, int value) {
-  self->m_sampleRate = value;
-}
-
-//  reads the data member quint64 QAudioFormat::reserved
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_12QAudioFormat8reserved(QAudioFormat *self) {
-  return self->reserved;
-}
-
-//  writes the data member quint64 QAudioFormat::reserved
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioFormat8reserved(QAudioFormat *self, quint64 value) {
-  self->reserved = value;
+QMetaType *ritual_meta_type_QAudioFormat() {
+  return new QMetaType(QMetaType::fromType<QAudioFormat>());
 }
 
 //  QList<QAudioFormat::SampleFormat>::QList()
@@ -294,18 +228,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QAudioFormat__SampleFormat(
     QList<QAudioFormat::SampleFormat> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QAudioFormat, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAudioFormat() {
-  return new QMetaType(QMetaType::fromType<QAudioFormat>());
 }
 
 //  the QMetaType of QList<QAudioFormat::SampleFormat>, as

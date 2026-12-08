@@ -9,6 +9,7 @@
 #include <QtCore/qnamespace.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QKeySequence::QKeySequence()
 extern "C" Q_DECL_EXPORT
@@ -225,32 +226,6 @@ bool ritual_ZNK12QKeySequence10isDetachedEv(const QKeySequence *self) {
   return self->isDetached();
 }
 
-//  int QKeySequence::assign(const QString &str)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN12QKeySequence6assignERK7QString(
-    QKeySequence *self,
-    const QString *str) {
-  return self->assign(*str);
-}
-
-//  int QKeySequence::assign(const QString &str, SequenceFormat format)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN12QKeySequence6assignERK7QStringNS_14SequenceFormatE(
-    QKeySequence *self,
-    const QString *str,
-    QKeySequence::SequenceFormat format) {
-  return self->assign(*str, format);
-}
-
-//  void QKeySequence::setKey(QKeyCombination key, int index)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QKeySequence6setKeyE15QKeyCombinationi(
-    QKeySequence *self,
-    const QKeyCombination *key,
-    int index) {
-  self->setKey(*key, index);
-}
-
 //  QDataStream &operator<<(QDataStream &in, const QKeySequence &ks)
 extern "C" Q_DECL_EXPORT
 QDataStream *ritual_ZlsR11QDataStreamRK12QKeySequence(
@@ -272,6 +247,18 @@ extern "C" Q_DECL_EXPORT
 QKeySequence::DataPtr *ritual_ZN12QKeySequence8data_ptrEv(
     QKeySequence *self) {
   return &(self->data_ptr());
+}
+
+//  the QMetaType of QKeySequence, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QKeySequence() {
+  return new QMetaType(QMetaType::fromType<QKeySequence>());
+}
+
+//  the meta-object moc wrote for QKeySequence, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QKeySequence() {
+  return &QKeySequence::staticMetaObject;
 }
 
 //  QList<QKeySequence>::QList()
@@ -306,54 +293,6 @@ QKeySequence *ritual_list_at_QKeySequence(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QKeySequence(QList<QKeySequence> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(shortcut)
-#endif  // QT_CONFIG(shortcut)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(shortcut)
-#if QT_CONFIG(shortcut)
-
-//  reads the data member QKeySequencePrivate * QKeySequence::d
-extern "C" Q_DECL_EXPORT
-QKeySequencePrivate *ritual_get_12QKeySequence1d(QKeySequence *self) {
-  return self->d;
-}
-
-//  writes the data member QKeySequencePrivate * QKeySequence::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QKeySequence1d(
-    QKeySequence *self,
-    QKeySequencePrivate *value) {
-  self->d = value;
-}
-
-#endif  // QT_CONFIG(shortcut)
-#endif  // QT_CONFIG(shortcut)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(shortcut)
-#if QT_CONFIG(shortcut)
-
-//  the QMetaType of QKeySequence, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QKeySequence() {
-  return new QMetaType(QMetaType::fromType<QKeySequence>());
-}
-
-//  the meta-object moc wrote for QKeySequence, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QKeySequence() {
-  return &QKeySequence::staticMetaObject;
 }
 
 //  the QMetaType of QList<QKeySequence>, as QMetaType::fromType gives it

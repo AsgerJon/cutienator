@@ -23,14 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QSize
-  from ..QtGui import QPaintDevice, QRhiRenderTarget, QRhiTexture
+  from ..QtGui import QPaintDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPaintDevice = WAIT['QPaintDevice']
-  QRhiRenderTarget = WAIT['QRhiRenderTarget']
-  QRhiTexture = WAIT['QRhiTexture']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -466,44 +464,6 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
-  @overload(QRhiRenderTarget)
-  @overload(NoneType)
-  def fromRhiRenderTarget(
-      renderTarget: Optional[QRhiRenderTarget],
-  ) -> QQuickRenderTarget:
-    """
-    Calls Qt's 'QQuickRenderTarget
-    QQuickRenderTarget::fromRhiRenderTarget(QRhiRenderTarget *renderTarget)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrendertarget.html#fromRhiRenderTarget
-
-    Parameters
-    ----------
-
-    renderTarget : Optional[QRhiRenderTarget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    QQuickRenderTarget
-      A new cute QQuickRenderTarget around the copy Qt gave back. Python owns
-      it.
-    """
-    #  QQuickRenderTarget
-    #      QQuickRenderTarget::fromRhiRenderTarget(QRhiRenderTarget
-    #      *renderTarget)
-    address = Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN18QQuickRenderTarget19fromRhiRenderTargetEP16QRhiRenderTa'
-        'rget',
-        CuteMixin._addressOf(renderTarget),
-    )
-    return QQuickRenderTarget._cuteOwning(address)
-
-  @staticmethod
   @overload(QPaintDevice)
   @overload(NoneType)
   def fromPaintDevice(device: Optional[QPaintDevice]) -> QQuickRenderTarget:
@@ -555,30 +515,12 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQuickRenderTarget, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QQuickRenderTargetPrivate]:
-    """
-    Reads Qt's data member 'QQuickRenderTargetPrivate *
-    QQuickRenderTarget::d'.
-    """
-    #  reads the data member QQuickRenderTargetPrivate *
-    #      QQuickRenderTarget::d
-    address = self.uglySide.call('ritual_get_18QQuickRenderTarget1d')
-    from . import QQuickRenderTargetPrivate
-    return QQuickRenderTargetPrivate._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -613,67 +555,9 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK18QQuickRenderTarget16mirrorVerticallyEv',
     )
 
-  def depthTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QQuickRenderTarget::depthTexture() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrendertarget.html#depthTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QQuickRenderTarget::depthTexture() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QQuickRenderTarget12depthTextureEv',
-    )
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QQuickRenderTarget) -> bool:
-    """
-    Calls Qt's 'bool QQuickRenderTarget::isEqual(const QQuickRenderTarget
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrendertarget.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QQuickRenderTarget
-      Passed on as a value: Qt reads the C++ QQuickRenderTarget, which stays
-      Python's own.
-    """
-    #  bool QQuickRenderTarget::isEqual(const QQuickRenderTarget &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK18QQuickRenderTarget7isEqualERKS_', self._valueOf(other),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QQuickRenderTargetPrivate) -> None:
-    """
-    Writes Qt's data member 'QQuickRenderTargetPrivate *
-    QQuickRenderTarget::d'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QQuickRenderTargetPrivate
-    if not isinstance(value, (QQuickRenderTargetPrivate, NoneType)):
-      raise TypeException('d', value, QQuickRenderTargetPrivate, NoneType)
-    #  writes the data member QQuickRenderTargetPrivate *
-    #      QQuickRenderTarget::d
-    self.uglySide.call(
-        'ritual_set_18QQuickRenderTarget1d', self._addressOf(value),
-    )
 
   @overload(float)
   def setDevicePixelRatio(self, ratio: float) -> None:
@@ -711,29 +595,6 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     #  void QQuickRenderTarget::setMirrorVertically(bool enable)
     self.uglySide.call(
         'ritual_ZN18QQuickRenderTarget19setMirrorVerticallyEb', enable,
-    )
-
-  @overload(QRhiTexture)
-  @overload(NoneType)
-  def setDepthTexture(self, texture: Optional[QRhiTexture]) -> None:
-    """
-    Calls Qt's 'void QQuickRenderTarget::setDepthTexture(QRhiTexture
-    *texture)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrendertarget.html#setDepthTexture
-
-    Parameters
-    ----------
-
-    texture : Optional[QRhiTexture]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickRenderTarget::setDepthTexture(QRhiTexture *texture)
-    self.uglySide.call(
-        'ritual_ZN18QQuickRenderTarget15setDepthTextureEP11QRhiTexture',
-        self._addressOf(texture),
     )
 
   @staticmethod
@@ -921,15 +782,6 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QQuickRenderTarget::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrendertarget.html#detach
-    """
-    #  void QQuickRenderTarget::detach()
-    self.uglySide.call('ritual_ZN18QQuickRenderTarget6detachEv')
 
   @staticmethod
   @overload(int, int, QSize)

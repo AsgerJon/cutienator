@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QRectF
   from ..QtGui import QPainter
-  from . import QGraphicsBlurEffectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +45,10 @@ class QGraphicsBlurEffect(QGraphicsEffect):
   -----------
 
   Every function of Qt's QGraphicsBlurEffect that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr',
+  Python can call so far, 10 names in all: 'metaObject', 'tr',
   'boundingRectFor', 'blurRadius', 'blurHints', 'setBlurRadius',
-  'setBlurHints', 'blurRadiusChanged', 'blurHintsChanged', 'draw', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'setBlurHints', 'blurRadiusChanged', 'blurHintsChanged', 'draw'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QGraphicsBlurEffect(QGraphicsEffect):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsBlurEffect::~QGraphicsBlurEffect()': the destructor:
     Python never removes a C++ QGraphicsBlurEffect.
-  - Qt's 'const QGraphicsBlurEffectPrivate *QGraphicsBlurEffect::d_func()
-    const': takes in Python what 'QGraphicsBlurEffectPrivate
-    *QGraphicsBlurEffect::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 20 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -341,7 +337,7 @@ class QGraphicsBlurEffect(QGraphicsEffect):
     #  QGraphicsBlurEffect::QGraphicsBlurEffect(QObject *parent)
     self._noteCreation(QGraphicsBlurEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QGraphicsBlurEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,21 +421,3 @@ class QGraphicsBlurEffect(QGraphicsEffect):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QGraphicsBlurEffect4drawEP8QPainter'
     self.uglySide.call(ritual, self._addressOf(painter))
-
-  def d_func(self) -> Optional[QGraphicsBlurEffectPrivate]:
-    """
-    Calls Qt's 'QGraphicsBlurEffectPrivate *QGraphicsBlurEffect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsblureffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsBlurEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsBlurEffectPrivate *QGraphicsBlurEffect::d_func()
-    address = self.uglySide.call('ritual_ZN19QGraphicsBlurEffect6d_funcEv')
-    from . import QGraphicsBlurEffectPrivate
-    return QGraphicsBlurEffectPrivate._cuteAt(address)

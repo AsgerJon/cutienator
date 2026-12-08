@@ -158,7 +158,6 @@
     "ritual_ZN9QDateTimemIENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE": [
       "nothing", "address", "long long"
     ],
-    "ritual_ZNK9QDateTime6equalsERKS_": ["bool", "address", "address"],
     "ritual_ZeqRK9QDateTimeS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QDateTimeS1_": ["bool", "address", "address"],
     "ritual_ZltRK9QDateTimeS1_": ["bool", "address", "address"],
@@ -170,8 +169,6 @@
     ],
     "ritual_ZrsR11QDataStreamR9QDateTime": ["address", "address", "address"],
     "ritual_Zls6QDebugRK9QDateTime": ["address", "address", "address"],
-    "ritual_get_9QDateTime1d": ["address", "address"],
-    "ritual_set_9QDateTime1d": ["nothing", "address", "address"],
     "ritual_cute_date_time_from_std_time_point": ["address", "long long"],
     "ritual_meta_type_QDateTime": ["address"]
   }

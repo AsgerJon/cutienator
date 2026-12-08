@@ -279,19 +279,7 @@ void *ritual_ZN14QDBusInterface11qt_metacastEPKc(
   return self->qt_metacast(a0);
 }
 
-//  QDBusInterfacePrivate *QDBusInterface::d_func()
-extern "C" Q_DECL_EXPORT
-QDBusInterfacePrivate *ritual_ZN14QDBusInterface6d_funcEv(
-    QDBusInterface *self) {
-  return self->d_func();
-}
 
-//  const QDBusInterfacePrivate *QDBusInterface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDBusInterfacePrivate *ritual_ZNK14QDBusInterface6d_funcEv(
-    const QDBusInterface *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQDBusInterface, for the function named
 //      by the key

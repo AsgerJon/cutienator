@@ -371,26 +371,8 @@ void ritual_ZN21QWebEngineCookieStore13cookieRemovedERK14QNetworkCookie(
   self->cookieRemoved(*cookie);
 }
 
-//  QWebEngineCookieStore::QWebEngineCookieStore(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QWebEngineCookieStore *ritual_ZN21QWebEngineCookieStoreC1EP7QObject(
-    QObject *parent) {
-  return new CuteQWebEngineCookieStore(parent);
-}
 
-//  QWebEngineCookieStorePrivate *QWebEngineCookieStore::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineCookieStorePrivate *ritual_ZN21QWebEngineCookieStore6d_funcEv(
-    QWebEngineCookieStore *self) {
-  return self->d_func();
-}
 
-//  const QWebEngineCookieStorePrivate *QWebEngineCookieStore::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEngineCookieStorePrivate *ritual_ZNK21QWebEngineCookieStore6d_funcEv(
-    const QWebEngineCookieStore *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQWebEngineCookieStore, for the function
 //      named by the key

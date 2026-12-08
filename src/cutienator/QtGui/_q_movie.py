@@ -674,7 +674,7 @@ class QMovie(QObject):
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject',
         self._addressOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload()
@@ -696,8 +696,7 @@ class QMovie(QObject):
     """
     #  QMovie::QMovie(QObject *parent)
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QMovieC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtGui', 'ritual_ZN6QMovieC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str)
@@ -738,7 +737,7 @@ class QMovie(QObject):
       format = QByteArray()
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1ERK7QStringRK10QByteArrayP7QObject',
-        fileName, self._valueOf(format), self._addressOf(parent, 'QObject'),
+        fileName, self._valueOf(format), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,22 +759,6 @@ class QMovie(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QMoviePrivate *QMovie::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmovie.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QMoviePrivate *', as a number; None when
-      Qt gave back no address.
-    """
-    #  QMoviePrivate *QMovie::d_func()
-    return self.uglySide.call('ritual_ZN6QMovie6d_funcEv')
 
   @overload(int)
   def jumpToFrame(self, frameNumber: int) -> bool:

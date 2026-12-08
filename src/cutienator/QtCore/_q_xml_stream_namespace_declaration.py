@@ -11,10 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QList
 
@@ -35,9 +33,6 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlStreamNamespaceDeclaration that has a ritual and
   that Python can call so far, 4 names in all: 'prefix', 'namespaceUri',
   '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
-  The data members of Qt's QXmlStreamNamespaceDeclaration that Python can
-  read are attributes, 2 in all: 'm_prefix', 'm_namespaceUri'; see the
-  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,51 +77,12 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXmlStreamNamespaceDeclaration, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_prefix = Field()
-  m_namespaceUri = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_prefix.GET
-  def _getM_prefix(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamNamespaceDeclaration::m_prefix' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QXmlStreamNamespaceDeclaration. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamNamespaceDeclaration::m_prefix
-    address = self.uglySide.call(
-        'ritual_get_30QXmlStreamNamespaceDeclaration8m_prefix',
-    )
-    return QtPrivate.QXmlString._cuteInside(address, self)
-
-  @m_namespaceUri.GET
-  def _getM_namespaceUri(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamNamespaceDeclaration::m_namespaceUri' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QXmlStreamNamespaceDeclaration. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamNamespaceDeclaration::m_namespaceUri
-    address = self.uglySide.call(
-        'ritual_get_30QXmlStreamNamespaceDeclaration14m_namespaceUri',
-    )
-    return QtPrivate.QXmlString._cuteInside(address, self)
 
   def prefix(self) -> str:
     """
@@ -168,38 +124,6 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_prefix.SET
-  def _setM_prefix(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamNamespaceDeclaration::m_prefix'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_prefix', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamNamespaceDeclaration::m_prefix
-    self.uglySide.call(
-        'ritual_set_30QXmlStreamNamespaceDeclaration8m_prefix',
-        self._valueOf(value),
-    )
-
-  @m_namespaceUri.SET
-  def _setM_namespaceUri(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamNamespaceDeclaration::m_namespaceUri'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_namespaceUri', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamNamespaceDeclaration::m_namespaceUri
-    self.uglySide.call(
-        'ritual_set_30QXmlStreamNamespaceDeclaration14m_namespaceUri',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

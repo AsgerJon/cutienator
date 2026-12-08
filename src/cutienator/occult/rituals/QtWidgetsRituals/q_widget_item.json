@@ -22,7 +22,10 @@
       "int", "address", "int"
     ],
     "ritual_ZNK11QWidgetItem12controlTypesEv": ["int", "address"],
+    "ritual_get_11QWidgetItem3wid": ["address", "address"],
+    "ritual_set_11QWidgetItem3wid": ["nothing", "address", "address"],
     "ritual_take_QWidgetItem": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QWidgetItem": ["address"],
     "ritual_own_ZNK11QWidgetItem8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK11QWidgetItem11minimumSizeEv": ["address", "address"],
     "ritual_own_ZNK11QWidgetItem11maximumSizeEv": ["address", "address"],
@@ -40,9 +43,6 @@
     "ritual_own_ZNK11QWidgetItem21minimumHeightForWidthEi": [
       "int", "address", "int"
     ],
-    "ritual_own_ZNK11QWidgetItem12controlTypesEv": ["int", "address"],
-    "ritual_get_11QWidgetItem3wid": ["address", "address"],
-    "ritual_set_11QWidgetItem3wid": ["nothing", "address", "address"],
-    "ritual_meta_type_QWidgetItem": ["address"]
+    "ritual_own_ZNK11QWidgetItem12controlTypesEv": ["int", "address"]
   }
 }

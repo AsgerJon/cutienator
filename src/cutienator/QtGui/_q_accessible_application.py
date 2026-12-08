@@ -142,9 +142,7 @@ class QAccessibleApplication(QAccessibleObject):
       ritual = (
           'ritual_own_ZNK22QAccessibleApplication12indexOfChildEPK20QAccess'
           'ibleInterface')
-    return self.uglySide.call(
-        ritual, self._addressOf(child, 'QAccessibleInterface'),
-    )
+    return self.uglySide.call(ritual, self._addressOf(child))
 
   def focusChild(self) -> Optional[QAccessibleInterface]:
     """

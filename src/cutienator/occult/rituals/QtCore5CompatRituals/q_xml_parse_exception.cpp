@@ -2,6 +2,7 @@
 //  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlParseException::QXmlParseException(const QString &name, int c, int l,
 //      const QString &p, const QString &s)
@@ -62,12 +63,6 @@ QString *ritual_ZNK18QXmlParseException7messageEv(
     const QXmlParseException *self) {
   return new QString(self->message());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlParseException, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

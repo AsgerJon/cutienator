@@ -642,42 +642,6 @@ class QGeometryView(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QGeometryViewPrivate'])
-  @overload(WAIT['Qt3DCore.QGeometryViewPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QGeometryViewPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QGeometryViewPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QGeometryView::QGeometryView(QGeometryViewPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qgeometryview.html#QGeometryView
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QGeometryViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QGeometryView::QGeometryView(QGeometryViewPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QGeometryView, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore13QGeometryViewC1ERNS_20QGeometryViewPrivateEPNS'
-        '_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -941,25 +905,6 @@ class QGeometryView(Qt3DCore.QNode):
         'itiveTypeE',
         primitiveType.value,
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QGeometryViewPrivate]:
-    """
-    Calls Qt's 'QGeometryViewPrivate *Qt3DCore::QGeometryView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qgeometryview.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QGeometryViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeometryViewPrivate *Qt3DCore::QGeometryView::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore13QGeometryView6d_funcEv',
-    )
-    return Qt3DCore.QGeometryViewPrivate._cuteAt(address)
 
   @staticmethod
   def geometryFactory(*__, **_) -> Never:

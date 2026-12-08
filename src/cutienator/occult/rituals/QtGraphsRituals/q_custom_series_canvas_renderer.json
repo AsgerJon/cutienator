@@ -25,6 +25,7 @@
     "ritual_take_QCustomSeriesCanvasRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QCustomSeriesCanvasRenderer": ["address"],
     "ritual_own_ZN27QCustomSeriesCanvasRenderer19initializeResourcesEP13QCustomSeriesP14QCanvasPainter": [
       "nothing", "address", "address", "address"
     ],
@@ -33,7 +34,6 @@
     ],
     "ritual_own_ZN27QCustomSeriesCanvasRenderer14canvasPrePaintEP14QCanvasPainter": [
       "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QCustomSeriesCanvasRenderer": ["address"]
+    ]
   }
 }

@@ -2,19 +2,8 @@
 //  QtQuick/qsgmaterialshader.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgmaterialshader.h>
-
-//  QSGMaterialShader::GraphicsPipelineState::~GraphicsPipelineState()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSGMaterialShader21GraphicsPipelineStateD1Ev(
-    QSGMaterialShader::GraphicsPipelineState *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtGui/qcolor.h>
+#include <QtCore/qmetatype.h>
 
 //  QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState()
 extern "C" Q_DECL_EXPORT
@@ -28,6 +17,13 @@ extern "C" Q_DECL_EXPORT
 QSGMaterialShader::GraphicsPipelineState *ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_(
     const QSGMaterialShader::GraphicsPipelineState *other) {
   return new QSGMaterialShader::GraphicsPipelineState(*other);
+}
+
+//  QSGMaterialShader::GraphicsPipelineState::~GraphicsPipelineState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSGMaterialShader21GraphicsPipelineStateD1Ev(
+    QSGMaterialShader::GraphicsPipelineState *self) {
+  delete self;
 }
 
 //  reads the data member bool
@@ -233,12 +229,6 @@ void ritual_set_17QSGMaterialShader21GraphicsPipelineState7opAlpha(
     QSGMaterialShader::GraphicsPipelineState::BlendOp value) {
   self->opAlpha = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGMaterialShader::GraphicsPipelineState, as
 //      QMetaType::fromType gives it

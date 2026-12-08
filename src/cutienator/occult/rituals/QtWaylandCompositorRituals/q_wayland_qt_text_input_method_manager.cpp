@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandQtTextInputMethodManager that Python can take functions over in. Every QWaylandQtTextInputMethodManager
 //  Python makes is one. Each function below asks the Python
@@ -26,10 +27,10 @@ public:
   //  void QWaylandQtTextInputMethodManager::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandQtTextInputMethodManagerCall0 call = reinterpret_cast<CuteQWaylandQtTextInputMethodManagerCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQtTextInputMethodManagerCall0 cuteCall = reinterpret_cast<CuteQWaylandQtTextInputMethodManagerCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQtTextInputMethodManager::initialize();
   }
@@ -69,22 +70,6 @@ QString *ritual_ZN32QWaylandQtTextInputMethodManager2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandQtTextInputMethodManager::tr(s, c, n));
-}
-
-//  QWaylandQtTextInputMethodManagerPrivate
-//      *QWaylandQtTextInputMethodManager::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandQtTextInputMethodManagerPrivate *ritual_ZN32QWaylandQtTextInputMethodManager6d_funcEv(
-    QWaylandQtTextInputMethodManager *self) {
-  return self->d_func();
-}
-
-//  const QWaylandQtTextInputMethodManagerPrivate
-//      *QWaylandQtTextInputMethodManager::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandQtTextInputMethodManagerPrivate *ritual_ZNK32QWaylandQtTextInputMethodManager6d_funcEv(
-    const QWaylandQtTextInputMethodManager *self) {
-  return self->d_func();
 }
 
 //  QWaylandQtTextInputMethodManager::QWaylandQtTextInputMethodManager()
@@ -130,19 +115,6 @@ bool ritual_take_QWaylandQtTextInputMethodManager(
   return static_cast<CuteQWaylandQtTextInputMethodManager *>(self)->take(key, call);
 }
 
-//  void QWaylandQtTextInputMethodManager::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN32QWaylandQtTextInputMethodManager10initializeEv(
-    QWaylandQtTextInputMethodManager *self) {
-  self->QWaylandQtTextInputMethodManager::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandQtTextInputMethodManager, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT
@@ -155,4 +127,11 @@ QMetaType *ritual_meta_type_QWaylandQtTextInputMethodManager() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandQtTextInputMethodManager() {
   return &QWaylandQtTextInputMethodManager::staticMetaObject;
+}
+
+//  void QWaylandQtTextInputMethodManager::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN32QWaylandQtTextInputMethodManager10initializeEv(
+    QWaylandQtTextInputMethodManager *self) {
+  self->QWaylandQtTextInputMethodManager::initialize();
 }

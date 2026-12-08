@@ -13,6 +13,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QNetworkRequestFactory::QNetworkRequestFactory()
 extern "C" Q_DECL_EXPORT
@@ -342,16 +343,6 @@ QDebug *ritual_Zls6QDebugRK22QNetworkRequestFactory(
   return new QDebug(operator<<(*debug, *reply));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
-
-#endif  // QT_CONFIG(http)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(http)
 
 //  the QMetaType of QNetworkRequestFactory, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

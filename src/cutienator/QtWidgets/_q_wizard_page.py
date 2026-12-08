@@ -44,13 +44,13 @@ class QWizardPage(QWidget):
   -----------
 
   Every function of Qt's QWizardPage that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'setTitle', 'title',
+  call so far, 24 names in all: 'metaObject', 'tr', 'setTitle', 'title',
   'setSubTitle', 'subTitle', 'setPixmap', 'pixmap', 'setFinalPage',
   'isFinalPage', 'setCommitPage', 'isCommitPage', 'setButtonText',
   'buttonText', 'initializePage', 'cleanupPage', 'validatePage',
   'isComplete', 'nextId', 'completeChanged', 'setField', 'field',
-  'registerField', 'wizard', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'registerField', 'wizard'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +61,11 @@ class QWizardPage(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWizardPage::~QWizardPage()': the destructor: Python never removes
     a C++ QWizardPage.
-  - Qt's 'const QWizardPagePrivate *QWizardPage::d_func() const': takes in
-    Python what 'QWizardPagePrivate *QWizardPage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 34 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 34 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -676,19 +674,3 @@ class QWizardPage(QWidget):
         name, self._addressOf(widget), self._bytesOf(property),
         self._bytesOf(changedSignal),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWizardPagePrivate *QWizardPage::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwizardpage.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWizardPagePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QWizardPagePrivate *QWizardPage::d_func()
-    return self.uglySide.call('ritual_ZN11QWizardPage6d_funcEv')

@@ -223,30 +223,12 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QJsonValue, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @value.GET
-  def _getValue(self) -> QCborValue:
-    """
-    Reads Qt's data member 'QCborValue QJsonValue::value' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QJsonValue. It keeps this object alive while it is held.
-    """
-    #  reads the data member QCborValue QJsonValue::value
-    address = self.uglySide.call('ritual_get_10QJsonValue5value')
-    from . import QCborValue
-    return QCborValue._cuteInside(address, self)
 
   def toVariant(self) -> QVariant:
     """
@@ -620,18 +602,6 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @value.SET
-  def _setValue(self, value: QCborValue) -> None:
-    """
-    Writes Qt's data member 'QCborValue QJsonValue::value'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QCborValue
-    if not isinstance(value, QCborValue):
-      raise TypeException('value', value, QCborValue)
-    #  writes the data member QCborValue QJsonValue::value
-    self.uglySide.call('ritual_set_10QJsonValue5value', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,8 +4,6 @@
     "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QQmlSA8Property6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QQmlSA8Property6d_funcEv": ["address", "address"],
     "ritual_ZN6QQmlSA8PropertyC1Ev": ["address"],
     "ritual_ZN6QQmlSA8PropertyC1ERKS0_": ["address", "address"],
     "ritual_ZN6QQmlSA8PropertyC1EOS0_": ["address", "address"],
@@ -18,9 +16,6 @@
     "ritual_ZNK6QQmlSA8Property4typeEv": ["address", "address"],
     "ritual_ZN6QQmlSAeqERKNS_8PropertyES2_": ["bool", "address", "address"],
     "ritual_ZN6QQmlSAneERKNS_8PropertyES2_": ["bool", "address", "address"],
-    "ritual_ZN6QQmlSA8Property18operatorEqualsImplERKS0_S2_": [
-      "bool", "address", "address"
-    ],
     "ritual_meta_type_QQmlSA_Property": ["address"]
   }
 }

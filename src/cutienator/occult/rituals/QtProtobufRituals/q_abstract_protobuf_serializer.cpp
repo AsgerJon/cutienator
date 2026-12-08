@@ -139,24 +139,7 @@ QString *ritual_ZNK27QAbstractProtobufSerializer15lastErrorStringEv(
   return new QString(self->lastErrorString());
 }
 
-//  QByteArray QAbstractProtobufSerializer::serializeMessage(const
-//      QProtobufMessage *message) const
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZNK27QAbstractProtobufSerializer16serializeMessageEPK16QProtobufMessage(
-    const QAbstractProtobufSerializer *self,
-    const QProtobufMessage *message) {
-  return new QByteArray(self->serializeMessage(message));
-}
 
-//  bool QAbstractProtobufSerializer::deserializeMessage(QProtobufMessage
-//      *message, QByteArrayView data) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK27QAbstractProtobufSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView(
-    const QAbstractProtobufSerializer *self,
-    QProtobufMessage *message,
-    const QByteArrayView *data) {
-  return self->deserializeMessage(message, *data);
-}
 
 //  a Python function taken by a CuteQAbstractProtobufSerializer, for the
 //      function named by the key

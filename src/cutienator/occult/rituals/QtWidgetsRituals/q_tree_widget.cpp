@@ -8,16 +8,13 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtWidgets/qstyleoption.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2990,19 +2987,6 @@ void ritual_ZN11QTreeWidget8setModelEP18QAbstractItemModel(
   self->setModel(model);
 }
 
-//  QTreeWidgetPrivate *QTreeWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QTreeWidgetPrivate *ritual_ZN11QTreeWidget6d_funcEv(QTreeWidget *self) {
-  return self->d_func();
-}
-
-//  const QTreeWidgetPrivate *QTreeWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTreeWidgetPrivate *ritual_ZNK11QTreeWidget6d_funcEv(
-    const QTreeWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQTreeWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -3034,6 +3018,24 @@ bool ritual_own_ZN11QTreeWidget5eventEP6QEvent(
     QTreeWidget *self,
     QEvent *e) {
   return static_cast<OwnQTreeWidget *>(self)->OwnQTreeWidget::event(e);
+}
+
+//  QStringList QTreeWidget::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK11QTreeWidget9mimeTypesEv(
+    const QTreeWidget *self) {
+  return new QList<QString>(
+      static_cast<const OwnQTreeWidget *>(self)->OwnQTreeWidget::mimeTypes());
+}
+
+//  QMimeData *QTreeWidget::mimeData(const QList<QTreeWidgetItem *> &items)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE(
+    const QTreeWidget *self,
+    const QList<QTreeWidgetItem *> *items) {
+  return static_cast<const OwnQTreeWidget *>(self)->OwnQTreeWidget::mimeData(
+      *items);
 }
 
 //  bool QTreeWidget::dropMimeData(QTreeWidgetItem *parent, int index, const
@@ -3076,34 +3078,6 @@ void ritual_own_ZN11QTreeWidget8setModelEP18QAbstractItemModel(
     QTreeWidget *self,
     QAbstractItemModel *model) {
   self->QTreeWidget::setModel(model);
-}
-
-#endif  // QT_CONFIG(treewidget)
-#endif  // QT_CONFIG(treewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(treewidget)
-#if QT_CONFIG(treewidget)
-
-//  QStringList QTreeWidget::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK11QTreeWidget9mimeTypesEv(
-    const QTreeWidget *self) {
-  return new QList<QString>(
-      static_cast<const OwnQTreeWidget *>(self)->OwnQTreeWidget::mimeTypes());
-}
-
-//  QMimeData *QTreeWidget::mimeData(const QList<QTreeWidgetItem *> &items)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE(
-    const QTreeWidget *self,
-    const QList<QTreeWidgetItem *> *items) {
-  return static_cast<const OwnQTreeWidget *>(self)->OwnQTreeWidget::mimeData(
-      *items);
 }
 
 #endif  // QT_CONFIG(treewidget)

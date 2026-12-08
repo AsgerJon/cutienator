@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QHorizontalStackedBarSeriesPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,8 +40,8 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
   -----------
 
   Every function of Qt's QHorizontalStackedBarSeries that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr', 'type',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'type'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +52,11 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHorizontalStackedBarSeries::~QHorizontalStackedBarSeries()': the
     destructor: Python never removes a C++ QHorizontalStackedBarSeries.
-  - Qt's 'const QHorizontalStackedBarSeriesPrivate
-    *QHorizontalStackedBarSeries::d_func() const': takes in Python what
-    'QHorizontalStackedBarSeriesPrivate
-    *QHorizontalStackedBarSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 13 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 13 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -236,7 +231,7 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
     #      *parent)
     self._noteCreation(QHorizontalStackedBarSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN27QHorizontalStackedBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,26 +253,3 @@ class QHorizontalStackedBarSeries(QAbstractBarSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHorizontalStackedBarSeriesPrivate]:
-    """
-    Calls Qt's 'QHorizontalStackedBarSeriesPrivate
-    *QHorizontalStackedBarSeries::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhorizontalstackedbarseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHorizontalStackedBarSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHorizontalStackedBarSeriesPrivate
-    #      *QHorizontalStackedBarSeries::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QHorizontalStackedBarSeries6d_funcEv',
-    )
-    from . import QHorizontalStackedBarSeriesPrivate
-    return QHorizontalStackedBarSeriesPrivate._cuteAt(address)

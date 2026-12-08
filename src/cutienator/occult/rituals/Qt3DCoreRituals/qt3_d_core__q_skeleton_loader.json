@@ -49,14 +49,6 @@
     "ritual_ZN8Qt3DCore15QSkeletonLoader16rootJointChangedEPNS_6QJointE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QSkeletonLoader6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore15QSkeletonLoader6d_funcEv": ["address", "address"],
-    "ritual_ZN8Qt3DCore15QSkeletonLoader12setRootJointEPNS_6QJointE": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_Qt3DCore_QSkeletonLoader": [
       "bool", "address", "chars", "address"
     ],

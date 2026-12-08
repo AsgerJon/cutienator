@@ -42,20 +42,6 @@
     "ritual_ZNK24QWebEngineUrlRequestInfo11httpHeadersEv": [
       "address", "address"
     ],
-    "ritual_ZN24QWebEngineUrlRequestInfo6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QWebEngineUrlRequestInfo6d_funcEv": ["address", "address"],
-    "ritual_ZN24QWebEngineUrlRequestInfo12resetChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN24QWebEngineUrlRequestInfoC1Ev": ["address"],
-    "ritual_ZN24QWebEngineUrlRequestInfoC1EP31QWebEngineUrlRequestInfoPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN24QWebEngineUrlRequestInfoC1EOS_": ["address", "address"],
-    "ritual_ZN24QWebEngineUrlRequestInfoaSEOS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN24QWebEngineUrlRequestInfoD1Ev": ["nothing", "address"],
     "ritual_drop_QWebEngineUrlRequestInfo__QHash_QByteArray_QByteArray": [
       "nothing", "address"
     ],

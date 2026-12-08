@@ -284,19 +284,7 @@ QString *ritual_ZN16QWebSocketServer2trEPKcS1_i(
   return new QString(QWebSocketServer::tr(s, c, n));
 }
 
-//  QWebSocketServerPrivate *QWebSocketServer::d_func()
-extern "C" Q_DECL_EXPORT
-QWebSocketServerPrivate *ritual_ZN16QWebSocketServer6d_funcEv(
-    QWebSocketServer *self) {
-  return self->d_func();
-}
 
-//  const QWebSocketServerPrivate *QWebSocketServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebSocketServerPrivate *ritual_ZNK16QWebSocketServer6d_funcEv(
-    const QWebSocketServer *self) {
-  return self->d_func();
-}
 
 //  QWebSocketServer::QWebSocketServer(const QString &serverName, SslMode
 //      secureMode, QObject *parent)

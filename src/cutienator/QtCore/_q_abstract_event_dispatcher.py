@@ -22,13 +22,12 @@ from . import Qt, QEventLoop, QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
-  from . import QAbstractEventDispatcherPrivate, QAbstractNativeEventFilter
-  from . import QByteArray, QMetaObject, QSocketNotifier, QThread
+  from . import QAbstractNativeEventFilter, QByteArray, QMetaObject
+  from . import QSocketNotifier, QThread
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractEventDispatcherPrivate = WAIT['QAbstractEventDispatcherPrivate']
   QAbstractNativeEventFilter = WAIT['QAbstractNativeEventFilter']
   QByteArray = WAIT['QByteArray']
   QSocketNotifier = WAIT['QSocketNotifier']
@@ -51,14 +50,13 @@ class QAbstractEventDispatcher(QObject):
   -----------
 
   Every function of Qt's QAbstractEventDispatcher that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
-  'instance', 'processEvents', 'registerSocketNotifier',
-  'unregisterSocketNotifier', 'registerTimer', 'unregisterTimer',
-  'unregisterTimers', 'registeredTimers', 'remainingTime', 'timersForObject',
-  'wakeUp', 'interrupt', 'startingUp', 'closingDown',
-  'installNativeEventFilter', 'removeNativeEventFilter', 'filterNativeEvent',
-  'aboutToBlock', 'awake'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 21 names in all: 'metaObject', 'tr', 'instance',
+  'processEvents', 'registerSocketNotifier', 'unregisterSocketNotifier',
+  'registerTimer', 'unregisterTimer', 'unregisterTimers', 'registeredTimers',
+  'remainingTime', 'timersForObject', 'wakeUp', 'interrupt', 'startingUp',
+  'closingDown', 'installNativeEventFilter', 'removeNativeEventFilter',
+  'filterNativeEvent', 'aboutToBlock', 'awake'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +65,6 @@ class QAbstractEventDispatcher(QObject):
     of Qt's own inner workings.
   - Qt's 'int QAbstractEventDispatcher::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractEventDispatcherPrivate
-    *QAbstractEventDispatcher::d_func() const': takes in Python what
-    'QAbstractEventDispatcherPrivate *QAbstractEventDispatcher::d_func()'
-    takes.
   - Qt's 'QAbstractEventDispatcher::~QAbstractEventDispatcher()': the
     destructor: Python never removes a C++ QAbstractEventDispatcher.
   - Qt's 'int QAbstractEventDispatcher::registerTimer(qint64 interval,
@@ -81,7 +75,7 @@ class QAbstractEventDispatcher(QObject):
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 2 not a gap.
+  5 of the 35 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -937,7 +931,7 @@ class QAbstractEventDispatcher(QObject):
     #      *object) const
     address = self.uglySide.call(
         'ritual_ZNK24QAbstractEventDispatcher15timersForObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
     return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
 
@@ -979,43 +973,7 @@ class QAbstractEventDispatcher(QObject):
     #  QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)
     self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QAbstractEventDispatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractEventDispatcherPrivate, QObject)
-  @overload(QAbstractEventDispatcherPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractEventDispatcherPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractEventDispatcher::QAbstractEventDispatcher(
-    QAbstractEventDispatcherPrivate &a0, QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracteventdispatcher.html
-
-    Parameters
-    ----------
-
-    dd : QAbstractEventDispatcherPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAbstractEventDispatcher::QAbstractEventDispatcher(
-    #      QAbstractEventDispatcherPrivate &a0, QObject *parent)
-    self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherP'
-        'rivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,28 +995,6 @@ class QAbstractEventDispatcher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractEventDispatcherPrivate]:
-    """
-    Calls Qt's 'QAbstractEventDispatcherPrivate
-    *QAbstractEventDispatcher::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracteventdispatcher.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractEventDispatcherPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractEventDispatcherPrivate *QAbstractEventDispatcher::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN24QAbstractEventDispatcher6d_funcEv',
-    )
-    from . import QAbstractEventDispatcherPrivate
-    return QAbstractEventDispatcherPrivate._cuteAt(address)
 
   @overload(QEventLoop.ProcessEventsFlags)
   @abstract
@@ -1172,7 +1108,7 @@ class QAbstractEventDispatcher(QObject):
     return Qt.TimerId(self.uglySide.call(
         'ritual_ZN24QAbstractEventDispatcher13registerTimerENSt6chrono8dura'
         'tionIlSt5ratioILl1ELl1000000000EEEEN2Qt9TimerTypeEP7QObject',
-        interval, timerType.value, self._addressOf(object, 'QObject'),
+        interval, timerType.value, self._addressOf(object),
     ))
 
   @overload(int, int, Qt.TimerType, QObject)
@@ -1251,8 +1187,7 @@ class QAbstractEventDispatcher(QObject):
         'ritual_ZN24QAbstractEventDispatcher13registerTimerEN2Qt7TimerIdENS'
         't6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7Q'
         'Object',
-        timerId.value, interval, timerType.value, self._addressOf(object,
-        'QObject'),
+        timerId.value, interval, timerType.value, self._addressOf(object),
     )
 
   @overload(int)

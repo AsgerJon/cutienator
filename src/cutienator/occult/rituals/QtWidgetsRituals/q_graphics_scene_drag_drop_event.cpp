@@ -6,6 +6,7 @@
 #include <QtWidgets/qgraphicssceneevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsSceneDragDropEvent that Python can take functions over in. Every QGraphicsSceneDragDropEvent
 //  Python makes is one. Each function below asks the Python
@@ -32,10 +33,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsSceneDragDropEventCall0 call = reinterpret_cast<CuteQGraphicsSceneDragDropEventCall0>(taken[0]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsSceneDragDropEventCall0 cuteCall = reinterpret_cast<CuteQGraphicsSceneDragDropEventCall0>(taken[0]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -43,10 +44,10 @@ public:
   //  QEvent *QEvent::clone() const
   QEvent *clone() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsSceneDragDropEventCall1 call = reinterpret_cast<CuteQGraphicsSceneDragDropEventCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QEvent *>(given);
+      int cuteHandled = 0;
+      CuteQGraphicsSceneDragDropEventCall1 cuteCall = reinterpret_cast<CuteQGraphicsSceneDragDropEventCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QEvent *>(cuteGiven);
     }
     return QEvent::clone();
   }
@@ -226,21 +227,6 @@ void ritual_ZN27QGraphicsSceneDragDropEvent11setMimeDataEPK9QMimeData(
   self->setMimeData(data);
 }
 
-//  QGraphicsSceneDragDropEventPrivate *QGraphicsSceneDragDropEvent::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsSceneDragDropEventPrivate *ritual_ZN27QGraphicsSceneDragDropEvent6d_funcEv(
-    QGraphicsSceneDragDropEvent *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsSceneDragDropEventPrivate
-//      *QGraphicsSceneDragDropEvent::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsSceneDragDropEventPrivate *ritual_ZNK27QGraphicsSceneDragDropEvent6d_funcEv(
-    const QGraphicsSceneDragDropEvent *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsSceneDragDropEvent, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -250,18 +236,6 @@ bool ritual_take_QGraphicsSceneDragDropEvent(
     void *call) {
   return static_cast<CuteQGraphicsSceneDragDropEvent *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
 
 //  the QMetaType of QGraphicsSceneDragDropEvent, as QMetaType::fromType
 //      gives it

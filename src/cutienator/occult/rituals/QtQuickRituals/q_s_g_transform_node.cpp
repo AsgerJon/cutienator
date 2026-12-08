@@ -4,6 +4,7 @@
 #include <QtQuick/qsgnode.h>
 #include <QtGui/qmatrix4x4.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGTransformNode that Python can take functions over in. Every QSGTransformNode
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGTransformNodeCall0 call = reinterpret_cast<CuteQSGTransformNodeCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGTransformNodeCall0 cuteCall = reinterpret_cast<CuteQSGTransformNodeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -41,10 +42,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGTransformNodeCall1 call = reinterpret_cast<CuteQSGTransformNodeCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGTransformNodeCall1 cuteCall = reinterpret_cast<CuteQSGTransformNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -101,45 +102,6 @@ bool ritual_take_QSGTransformNode(
     void *call) {
   return static_cast<CuteQSGTransformNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QMatrix4x4 QSGTransformNode::m_matrix
-extern "C" Q_DECL_EXPORT
-QMatrix4x4 *ritual_get_16QSGTransformNode8m_matrix(QSGTransformNode *self) {
-  return &self->m_matrix;
-}
-
-//  writes the data member QMatrix4x4 QSGTransformNode::m_matrix
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QSGTransformNode8m_matrix(
-    QSGTransformNode *self,
-    const QMatrix4x4 *value) {
-  self->m_matrix = *value;
-}
-
-//  reads the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
-extern "C" Q_DECL_EXPORT
-QMatrix4x4 *ritual_get_16QSGTransformNode17m_combined_matrix(
-    QSGTransformNode *self) {
-  return &self->m_combined_matrix;
-}
-
-//  writes the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QSGTransformNode17m_combined_matrix(
-    QSGTransformNode *self,
-    const QMatrix4x4 *value) {
-  self->m_combined_matrix = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGTransformNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

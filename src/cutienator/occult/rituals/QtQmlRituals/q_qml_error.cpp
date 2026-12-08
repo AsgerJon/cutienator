@@ -5,6 +5,7 @@
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QQmlError::QQmlError()
 extern "C" Q_DECL_EXPORT
@@ -142,6 +143,12 @@ bool ritual_ZeqRK9QQmlErrorS1_(const QQmlError *a, const QQmlError *b) {
   return operator==(*a, *b);
 }
 
+//  the QMetaType of QQmlError, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlError() {
+  return new QMetaType(QMetaType::fromType<QQmlError>());
+}
+
 //  QList<QQmlError>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QQmlError> *ritual_list_make_QQmlError() {
@@ -174,34 +181,6 @@ QQmlError *ritual_list_at_QQmlError(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlError(QList<QQmlError> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QQmlErrorPrivate * QQmlError::d
-extern "C" Q_DECL_EXPORT
-QQmlErrorPrivate *ritual_get_9QQmlError1d(QQmlError *self) {
-  return self->d;
-}
-
-//  writes the data member QQmlErrorPrivate * QQmlError::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QQmlError1d(QQmlError *self, QQmlErrorPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlError, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlError() {
-  return new QMetaType(QMetaType::fromType<QQmlError>());
 }
 
 //  the QMetaType of QList<QQmlError>, as QMetaType::fromType gives it

@@ -118,10 +118,10 @@ public:
   QSSGRenderGraphObject *updateSpatialNode(
       QSSGRenderGraphObject *node) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall0 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall0>(taken[0]);
-      void * given = call(this, node, &handled);
-      if (handled) return static_cast<QSSGRenderGraphObject *>(given);
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall0 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, node, &cuteHandled);
+      if (cuteHandled) return static_cast<QSSGRenderGraphObject *>(cuteGiven);
     }
     return QQuick3DRenderExtension::updateSpatialNode(node);
   }
@@ -129,10 +129,10 @@ public:
   //  void QQuick3DObject::markAllDirty()
   void markAllDirty() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall1 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall1 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::markAllDirty();
   }
@@ -143,10 +143,10 @@ public:
       QQuick3DObject::ItemChange a0,
       const QQuick3DObject::ItemChangeData &a1) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall2 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall2>(taken[2]);
-      call(this, static_cast<int>(a0), &a1, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall2 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(a0), &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::itemChange(a0, a1);
   }
@@ -154,10 +154,10 @@ public:
   //  void QQuick3DObject::classBegin()
   void classBegin() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall3 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall3 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::classBegin();
   }
@@ -165,10 +165,10 @@ public:
   //  void QQuick3DObject::componentComplete()
   void componentComplete() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall4 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall4 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::componentComplete();
   }
@@ -176,10 +176,10 @@ public:
   //  void QQuick3DObject::preSync()
   void preSync() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall5 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall5 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DObject::preSync();
   }
@@ -188,10 +188,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall6 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall6>(taken[6]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall6 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -201,10 +201,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall7 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall7 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -214,10 +214,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall8 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall8 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -227,10 +227,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall9 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall9 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -240,10 +240,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall10 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall10 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -253,10 +253,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall11 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall11 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -266,10 +266,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQQuick3DRenderExtensionCall12 call = reinterpret_cast<CuteQQuick3DRenderExtensionCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuick3DRenderExtensionCall12 cuteCall = reinterpret_cast<CuteQQuick3DRenderExtensionCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -359,13 +359,6 @@ QString *ritual_ZN23QQuick3DRenderExtension2trEPKcS1_i(
   return new QString(QQuick3DRenderExtension::tr(s, c, n));
 }
 
-//  void QQuick3DRenderExtension::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QQuick3DRenderExtension24qt_qmlMarker_uncreatableEv(
-    QQuick3DRenderExtension *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
 //  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObject *parent)
 extern "C" Q_DECL_EXPORT
 QQuick3DRenderExtension *ritual_ZN23QQuick3DRenderExtensionC1EP14QQuick3DObject(
@@ -377,25 +370,6 @@ QQuick3DRenderExtension *ritual_ZN23QQuick3DRenderExtensionC1EP14QQuick3DObject(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQuick3DRenderExtensionD1Ev(QQuick3DRenderExtension *self) {
   delete self;
-}
-
-//  QSSGRenderGraphObject
-//      *QQuick3DRenderExtension::updateSpatialNode(QSSGRenderGraphObject
-//      *node)
-extern "C" Q_DECL_EXPORT
-QSSGRenderGraphObject *ritual_ZN23QQuick3DRenderExtension17updateSpatialNodeEP21QSSGRenderGraphObject(
-    QQuick3DRenderExtension *self,
-    QSSGRenderGraphObject *node) {
-  return self->updateSpatialNode(node);
-}
-
-//  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
-//      &dd, QQuick3DObject *parent)
-extern "C" Q_DECL_EXPORT
-QQuick3DRenderExtension *ritual_ZN23QQuick3DRenderExtensionC1ER21QQuick3DObjectPrivateP14QQuick3DObject(
-    QQuick3DObjectPrivate *dd,
-    QQuick3DObject *parent) {
-  return new CuteQQuick3DRenderExtension(*dd, parent);
 }
 
 //  a Python function taken by a CuteQQuick3DRenderExtension, for the

@@ -3,6 +3,7 @@
 #include <QtSensors/qsensor.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QSensorFilter may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -35,21 +36,21 @@ public:
   //  bool QSensorFilter::filter(QSensorReading *reading)
   bool filter(QSensorReading *reading) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSensorFilterCall0 call = reinterpret_cast<CuteQSensorFilterCall0>(taken[0]);
-      bool given = call(this, reading, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSensorFilterCall0 cuteCall = reinterpret_cast<CuteQSensorFilterCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, reading, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QSensorFilter::setSensor(QSensor *sensor)
   void setSensor(QSensor *sensor) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSensorFilterCall1 call = reinterpret_cast<CuteQSensorFilterCall1>(taken[1]);
-      call(this, sensor, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorFilterCall1 cuteCall = reinterpret_cast<CuteQSensorFilterCall1>(taken[1]);
+      cuteCall(this, sensor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSensorFilter::setSensor(sensor);
   }
@@ -83,6 +84,20 @@ void ritual_ZN13QSensorFilter9setSensorEP7QSensor(
   self->setSensor(sensor);
 }
 
+//  reads the data member QSensor * QSensorFilter::m_sensor
+extern "C" Q_DECL_EXPORT
+QSensor *ritual_get_13QSensorFilter8m_sensor(QSensorFilter *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QSensor * QSensorFilter::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSensorFilter8m_sensor(
+    QSensorFilter *self,
+    QSensor *value) {
+  self->m_sensor = value;
+}
+
 //  a Python function taken by a CuteQSensorFilter, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -91,6 +106,12 @@ bool ritual_take_QSensorFilter(
     const char *key,
     void *call) {
   return static_cast<CuteQSensorFilter *>(self)->take(key, call);
+}
+
+//  the QMetaType of QSensorFilter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSensorFilter() {
+  return new QMetaType(QMetaType::fromType<QSensorFilter>());
 }
 
 //  void QSensorFilter::setSensor(QSensor *sensor)
@@ -134,36 +155,6 @@ QSensorFilter *ritual_list_at_QSensorFilter_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSensorFilter_ptr(QList<QSensorFilter *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSensor * QSensorFilter::m_sensor
-extern "C" Q_DECL_EXPORT
-QSensor *ritual_get_13QSensorFilter8m_sensor(QSensorFilter *self) {
-  return self->m_sensor;
-}
-
-//  writes the data member QSensor * QSensorFilter::m_sensor
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QSensorFilter8m_sensor(
-    QSensorFilter *self,
-    QSensor *value) {
-  self->m_sensor = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSensorFilter, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSensorFilter() {
-  return new QMetaType(QMetaType::fromType<QSensorFilter>());
 }
 
 //  the QMetaType of QList<QSensorFilter *>, as QMetaType::fromType gives it

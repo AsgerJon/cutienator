@@ -287,7 +287,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK20QAccessibleInterface6windowEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QAccessibleInterface6windowEv'
-    address = self._callAs('QAccessibleInterface', ritual)
+    address = self.uglySide.call(ritual)
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -310,7 +310,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK20QAccessibleInterface10focusChildEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QAccessibleInterface10focusChildEv'
-    address = self._callAs('QAccessibleInterface', ritual)
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   @overload(int, int)
@@ -512,7 +512,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK20QAccessibleInterface15foregroundColorEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QAccessibleInterface15foregroundColorEv'
-    address = self._callAs('QAccessibleInterface', ritual)
+    address = self.uglySide.call(ritual)
     from . import QColor
     return QColor._cuteOwning(address)
 
@@ -533,7 +533,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK20QAccessibleInterface15backgroundColorEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QAccessibleInterface15backgroundColorEv'
-    address = self._callAs('QAccessibleInterface', ritual)
+    address = self.uglySide.call(ritual)
     from . import QColor
     return QColor._cuteOwning(address)
 
@@ -625,8 +625,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleTextInterface *QAccessibleInterface::textInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface13textInterfaceEv',
     )
     from . import QAccessibleTextInterface
@@ -651,8 +650,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleEditableTextInterface
     #      *QAccessibleInterface::editableTextInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface21editableTextInterfaceEv',
     )
     from . import QAccessibleEditableTextInterface
@@ -674,8 +672,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleValueInterface *QAccessibleInterface::valueInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface14valueInterfaceEv',
     )
     from . import QAccessibleValueInterface
@@ -697,8 +694,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleActionInterface *QAccessibleInterface::actionInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface15actionInterfaceEv',
     )
     from . import QAccessibleActionInterface
@@ -720,8 +716,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleImageInterface *QAccessibleInterface::imageInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface14imageInterfaceEv',
     )
     from . import QAccessibleImageInterface
@@ -743,8 +738,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleTableInterface *QAccessibleInterface::tableInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface14tableInterfaceEv',
     )
     from . import QAccessibleTableInterface
@@ -767,8 +761,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleTableCellInterface
     #      *QAccessibleInterface::tableCellInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface18tableCellInterfaceEv',
     )
     from . import QAccessibleTableCellInterface
@@ -791,8 +784,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleHyperlinkInterface
     #      *QAccessibleInterface::hyperlinkInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface18hyperlinkInterfaceEv',
     )
     from . import QAccessibleHyperlinkInterface
@@ -815,8 +807,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleSelectionInterface
     #      *QAccessibleInterface::selectionInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface18selectionInterfaceEv',
     )
     from . import QAccessibleSelectionInterface
@@ -839,8 +830,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleAttributesInterface
     #      *QAccessibleInterface::attributesInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface19attributesInterfaceEv',
     )
     from . import QAccessibleAttributesInterface
@@ -863,8 +853,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleViewportInterface
     #      *QAccessibleInterface::viewportInterface()
-    address = self._callAs(
-        'QAccessibleInterface',
+    address = self.uglySide.call(
         'ritual_ZN20QAccessibleInterface17viewportInterfaceEv',
     )
     from . import QAccessibleViewportInterface
@@ -896,7 +885,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN20QAccessibleInterface12virtual_hookEiPv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QAccessibleInterface12virtual_hookEiPv'
-    self._callAs('QAccessibleInterface', ritual, id, data[0])
+    self.uglySide.call(ritual, id, data[0])
 
   @overload(QAccessible.InterfaceType)
   def interface_cast(self, a0: QAccessible.InterfaceType) -> Optional[int]:
@@ -929,7 +918,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QAccessibleInterface14interface_castEN11QAccessib'
           'le13InterfaceTypeE')
-    return self._callAs('QAccessibleInterface', ritual, a0.value)
+    return self.uglySide.call(ritual, a0.value)
 
   @overload()
   @overload(QAccessible.Relation)
@@ -1012,37 +1001,4 @@ QList.createSpecialization(
     size='ritual_list_size_QAccessibleInterface_ptr',
     at='ritual_list_at_QAccessibleInterface_ptr',
     drop='ritual_list_drop_QAccessibleInterface_ptr',
-)
-
-
-#  Qt's 'QHash<QAccessible::Id, QAccessibleInterface *>', which
-#  'QHash['quint32', QAccessibleInterface]' gives. It is completed here, in
-#  the file of the class whose rituals it has.
-QHash.createSpecialization(
-    'quint32', QAccessibleInterface, 'address',
-    make='ritual_map_make_QHash_quint32_QAccessibleInterface_ptr',
-    put='ritual_map_put_QHash_quint32_QAccessibleInterface_ptr',
-    size='ritual_map_size_QHash_quint32_QAccessibleInterface_ptr',
-    key='ritual_map_key_QHash_quint32_QAccessibleInterface_ptr',
-    value='ritual_map_value_QHash_quint32_QAccessibleInterface_ptr',
-    has='ritual_map_has_QHash_quint32_QAccessibleInterface_ptr',
-    get='ritual_map_get_QHash_quint32_QAccessibleInterface_ptr',
-    drop='ritual_map_drop_QHash_quint32_QAccessibleInterface_ptr',
-)
-
-
-#  Qt's 'QHash<QAccessibleInterface *, QAccessible::Id>', which
-#  'QHash[QAccessibleInterface, 'quint32']' gives. It is completed here, in
-#  the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QAccessibleInterface, 'quint32', 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QAccessibleInterface_ptr_quint32',
-    put='ritual_map_put_QHash_QAccessibleInterface_ptr_quint32',
-    size='ritual_map_size_QHash_QAccessibleInterface_ptr_quint32',
-    key='ritual_map_key_QHash_QAccessibleInterface_ptr_quint32',
-    value='ritual_map_value_QHash_QAccessibleInterface_ptr_quint32',
-    has='ritual_map_has_QHash_QAccessibleInterface_ptr_quint32',
-    get='ritual_map_get_QHash_QAccessibleInterface_ptr_quint32',
-    drop='ritual_map_drop_QHash_QAccessibleInterface_ptr_quint32',
 )

@@ -45,11 +45,10 @@
     "ritual_ZNK23QGraphicsSimpleTextItem9extensionERK8QVariant": [
       "address", "address", "address"
     ],
-    "ritual_ZN23QGraphicsSimpleTextItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QGraphicsSimpleTextItem6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSimpleTextItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QGraphicsSimpleTextItem": ["address"],
     "ritual_own_ZNK23QGraphicsSimpleTextItem12boundingRectEv": [
       "address", "address"
     ],
@@ -69,15 +68,14 @@
       "address", "address"
     ],
     "ritual_own_ZNK23QGraphicsSimpleTextItem4typeEv": ["int", "address"],
-    "ritual_own_ZNK23QGraphicsSimpleTextItem9extensionERK8QVariant": [
-      "address", "address", "address"
-    ],
     "ritual_own_ZNK23QGraphicsSimpleTextItem17supportsExtensionEN13QGraphicsItem9ExtensionE": [
       "bool", "address", "int"
     ],
     "ritual_own_ZN23QGraphicsSimpleTextItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_meta_type_QGraphicsSimpleTextItem": ["address"]
+    "ritual_own_ZNK23QGraphicsSimpleTextItem9extensionERK8QVariant": [
+      "address", "address", "address"
+    ]
   }
 }

@@ -276,28 +276,8 @@ QBluetoothUuid *ritual_ZNK20QBluetoothDeviceInfo10deviceUuidEv(
   return new QBluetoothUuid(self->deviceUuid());
 }
 
-//  bool QBluetoothDeviceInfo::equals(const QBluetoothDeviceInfo &a, const
-//      QBluetoothDeviceInfo &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QBluetoothDeviceInfo6equalsERKS_S1_(
-    const QBluetoothDeviceInfo *a,
-    const QBluetoothDeviceInfo *b) {
-  return QBluetoothDeviceInfo::equals(*a, *b);
-}
 
-//  QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func()
-extern "C" Q_DECL_EXPORT
-QBluetoothDeviceInfoPrivate *ritual_ZN20QBluetoothDeviceInfo6d_funcEv(
-    QBluetoothDeviceInfo *self) {
-  return self->d_func();
-}
 
-//  const QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBluetoothDeviceInfoPrivate *ritual_ZNK20QBluetoothDeviceInfo6d_funcEv(
-    const QBluetoothDeviceInfo *self) {
-  return self->d_func();
-}
 
 //  QList<QBluetoothDeviceInfo>::QList()
 extern "C" Q_DECL_EXPORT
@@ -362,22 +342,7 @@ void ritual_drop_QBluetoothDeviceInfo__QMultiHash_QBluetoothUuid_QByteArray(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QBluetoothDeviceInfoPrivate *
-//      QBluetoothDeviceInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-QBluetoothDeviceInfoPrivate *ritual_get_20QBluetoothDeviceInfo5d_ptr(
-    QBluetoothDeviceInfo *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QBluetoothDeviceInfoPrivate *
-//      QBluetoothDeviceInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QBluetoothDeviceInfo5d_ptr(
-    QBluetoothDeviceInfo *self,
-    QBluetoothDeviceInfoPrivate *value) {
-  self->d_ptr = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

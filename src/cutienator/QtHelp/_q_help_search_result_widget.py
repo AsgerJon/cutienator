@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,13 +19,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QUrl
-  from . import QHelpSearchEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QHelpSearchEngine = WAIT['QHelpSearchEngine']
   QPoint = WAIT['QPoint']
   QUrl = WAIT['QUrl']
 
@@ -48,9 +45,8 @@ class QHelpSearchResultWidget(QWidget):
 
   Every function of Qt's QHelpSearchResultWidget that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'linkAt',
-  'requestShowLink', 'changeEvent'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QHelpSearchResultWidget that Python
-  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'requestShowLink', 'changeEvent'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +57,11 @@ class QHelpSearchResultWidget(QWidget):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpSearchResultWidget::~QHelpSearchResultWidget()': the
     destructor: Python never removes a C++ QHelpSearchResultWidget.
-  - Qt's 'writes the data member QHelpSearchResultWidgetPrivate *
-    QHelpSearchResultWidget::d': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  3 of the 11 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -145,12 +138,6 @@ class QHelpSearchResultWidget(QWidget):
   #  makes each a 'Signal'.
   __qt_signals__ = ('requestShowLink',)
 
-  #  What C++ makes a QHelpSearchResultWidget of, unasked, where a
-  #  QHelpSearchResultWidget is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QHelpSearchResultWidget is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QHelpSearchEngine',)
-
   #  A C++ QHelpSearchResultWidget Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -161,28 +148,12 @@ class QHelpSearchResultWidget(QWidget):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpSearchResultWidget, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpSearchResultWidgetPrivate *
-    QHelpSearchResultWidget::d'.
-    """
-    #  reads the data member QHelpSearchResultWidgetPrivate *
-    #      QHelpSearchResultWidget::d
-    return self.uglySide.call('ritual_get_23QHelpSearchResultWidget1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -221,32 +192,6 @@ class QHelpSearchResultWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QHelpSearchEngine)
-  @overload(NoneType)
-  def __init__(self, engine: Optional[QHelpSearchEngine]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHelpSearchResultWidget::QHelpSearchResultWidget(QHelpSearchEngine
-    *engine)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpsearchresultwidget.html
-
-    Parameters
-    ----------
-
-    engine : Optional[QHelpSearchEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QHelpSearchResultWidget::QHelpSearchResultWidget(QHelpSearchEngine
-    #      *engine)
-    self._noteCreation(QHelpSearchResultWidget, lambda: Rituals.callFrom(
-        'QtHelp',
-        'ritual_ZN23QHelpSearchResultWidgetC1EP17QHelpSearchEngine',
-        self._addressOf(engine),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

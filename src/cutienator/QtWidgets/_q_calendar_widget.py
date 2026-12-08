@@ -54,7 +54,7 @@ class QCalendarWidget(QWidget):
   -----------
 
   Every function of Qt's QCalendarWidget that has a ritual and that Python
-  can call so far, 59 names in all: 'metaObject', 'tr', 'sizeHint',
+  can call so far, 58 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'selectedDate', 'yearShown', 'monthShown',
   'minimumDate', 'setMinimumDate', 'clearMinimumDate', 'maximumDate',
   'setMaximumDate', 'clearMaximumDate', 'firstDayOfWeek',
@@ -70,8 +70,8 @@ class QCalendarWidget(QWidget):
   'setDateRange', 'setCurrentPage', 'setGridVisible',
   'setNavigationBarVisible', 'showNextMonth', 'showPreviousMonth',
   'showNextYear', 'showPreviousYear', 'showSelectedDate', 'showToday',
-  'selectionChanged', 'clicked', 'activated', 'currentPageChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'selectionChanged', 'clicked', 'activated', 'currentPageChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,14 +82,11 @@ class QCalendarWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCalendarWidget::~QCalendarWidget()': the destructor: Python never
     removes a C++ QCalendarWidget.
-  - Qt's 'const QCalendarWidgetPrivate *QCalendarWidget::d_func() const':
-    takes in Python what 'QCalendarWidgetPrivate *QCalendarWidget::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 69 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1117,7 +1114,7 @@ class QCalendarWidget(QWidget):
       ritual = (
           'ritual_own_ZN15QCalendarWidget11eventFilterEP7QObjectP6QEvent')
     return self.uglySide.call(
-        ritual, self._addressOf(watched, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(watched), self._addressOf(event),
     )
 
   @overload(QMouseEvent)
@@ -1376,19 +1373,3 @@ class QCalendarWidget(QWidget):
     self.uglySide.call(
         'ritual_ZN15QCalendarWidget18currentPageChangedEii', year, month,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QCalendarWidgetPrivate *QCalendarWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcalendarwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QCalendarWidgetPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QCalendarWidgetPrivate *QCalendarWidget::d_func()
-    return self.uglySide.call('ritual_ZN15QCalendarWidget6d_funcEv')

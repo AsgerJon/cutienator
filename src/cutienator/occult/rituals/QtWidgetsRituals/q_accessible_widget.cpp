@@ -7,12 +7,11 @@
 #include <QtWidgets/qaccessiblewidget.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
-#if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
-#endif
 #include <QtGui/qcolor.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QList>
 #include <utility>
 #include <QtGui/QAccessibleInterface>
@@ -755,6 +754,12 @@ bool ritual_take_QAccessibleWidget(
   return static_cast<CuteQAccessibleWidget *>(self)->take(key, call);
 }
 
+//  the QMetaType of QAccessibleWidget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleWidget() {
+  return new QMetaType(QMetaType::fromType<QAccessibleWidget>());
+}
+
 //  bool QAccessibleWidget::isValid() const
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK17QAccessibleWidget7isValidEv(
@@ -858,62 +863,19 @@ void *ritual_own_ZN17QAccessibleWidget14interface_castEN11QAccessible13Interface
   return self->QAccessibleWidget::interface_cast(t);
 }
 
+//  QStringList QAccessibleWidget::actionNames() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK17QAccessibleWidget11actionNamesEv(
+    const QAccessibleWidget *self) {
+  return new QList<QString>(self->QAccessibleWidget::actionNames());
+}
+
 //  void QAccessibleWidget::doAction(const QString &actionName)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QAccessibleWidget8doActionERK7QString(
     QAccessibleWidget *self,
     const QString *actionName) {
   self->QAccessibleWidget::doAction(*actionName);
-}
-
-//  a QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> a
-//      ritual of QAccessibleWidget gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessible_Relation(
-    QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-
-//  reads the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
-extern "C" Q_DECL_EXPORT
-QAccessibleWidgetPrivate *ritual_get_17QAccessibleWidget1d(
-    QAccessibleWidget *self) {
-  return self->d;
-}
-
-//  writes the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QAccessibleWidget1d(
-    QAccessibleWidget *self,
-    QAccessibleWidgetPrivate *value) {
-  self->d = value;
-}
-
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-
-//  QStringList QAccessibleWidget::actionNames() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK17QAccessibleWidget11actionNamesEv(
-    const QAccessibleWidget *self) {
-  return new QList<QString>(self->QAccessibleWidget::actionNames());
 }
 
 //  QStringList QAccessibleWidget::keyBindingsForAction(const QString
@@ -927,22 +889,12 @@ QList<QString> *ritual_own_ZNK17QAccessibleWidget20keyBindingsForActionERK7QStri
           *actionName));
 }
 
-#endif  // QT_CONFIG(accessibility)
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-
-//  the QMetaType of QAccessibleWidget, as QMetaType::fromType gives it
+//  a QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> a
+//      ritual of QAccessibleWidget gave
 extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAccessibleWidget() {
-  return new QMetaType(QMetaType::fromType<QAccessibleWidget>());
+void ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessible_Relation(
+    QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(accessibility)

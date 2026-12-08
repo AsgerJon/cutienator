@@ -9,8 +9,6 @@
       "address", "address", "address", "address"
     ],
     "ritual_ZN21QProtobufMapEntryBaseD1Ev": ["nothing", "address"],
-    "ritual_ZN21QProtobufMapEntryBase6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QProtobufMapEntryBase6d_funcEv": ["address", "address"],
     "ritual_meta_type_QProtobufMapEntryBase": ["address"],
     "ritual_method_list_QProtobufMapEntryBase": ["address"]
   }

@@ -338,7 +338,7 @@ class QKeyEventTransition(QEventTransition):
     self._noteCreation(QKeyEventTransition, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN19QKeyEventTransitionC1EP7QObjectN6QEvent4TypeEiP6QState',
-        self._addressOf(object, 'QObject'), type.value, key,
+        self._addressOf(object), type.value, key,
         self._addressOf(sourceState),
     ))
 
@@ -404,22 +404,6 @@ class QKeyEventTransition(QEventTransition):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QKeyEventTransition9eventTestEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QKeyEventTransitionPrivate *QKeyEventTransition::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qkeyeventtransition.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QKeyEventTransitionPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
-    return self.uglySide.call('ritual_ZN19QKeyEventTransition6d_funcEv')
 
   def bindableKey(self) -> QBindable:
     """

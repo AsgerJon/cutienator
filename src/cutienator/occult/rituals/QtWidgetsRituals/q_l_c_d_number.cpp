@@ -7,6 +7,7 @@
 #include <QtWidgets/qlcdnumber.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1164,19 +1165,6 @@ void ritual_ZN10QLCDNumber10paintEventEP11QPaintEvent(
     QLCDNumber *self,
     QPaintEvent *a0) {
   self->paintEvent(a0);
-}
-
-//  QLCDNumberPrivate *QLCDNumber::d_func()
-extern "C" Q_DECL_EXPORT
-QLCDNumberPrivate *ritual_ZN10QLCDNumber6d_funcEv(QLCDNumber *self) {
-  return self->d_func();
-}
-
-//  const QLCDNumberPrivate *QLCDNumber::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLCDNumberPrivate *ritual_ZNK10QLCDNumber6d_funcEv(
-    const QLCDNumber *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQLCDNumber, for the function named by

@@ -7,9 +7,11 @@
     "ritual_ZN11QSGGeometry15TexturedPoint2D3setEffff": [
       "nothing", "address", "float", "float", "float", "float"
     ],
-    "ritual_ZN11QSGGeometry15TexturedPoint2DD1Ev": ["nothing", "address"],
     "ritual_ZN11QSGGeometry15TexturedPoint2DC1Ev": ["address"],
-    "ritual_ZN11QSGGeometry15TexturedPoint2DC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QSGGeometry15TexturedPoint2DC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN11QSGGeometry15TexturedPoint2DD1Ev": ["nothing", "address"],
     "ritual_get_11QSGGeometry15TexturedPoint2D1x": ["float", "address"],
     "ritual_set_11QSGGeometry15TexturedPoint2D1x": [
       "nothing", "address", "float"

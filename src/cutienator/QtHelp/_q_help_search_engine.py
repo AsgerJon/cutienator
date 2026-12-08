@@ -166,26 +166,12 @@ class QHelpSearchEngine(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpSearchEngine, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpSearchEnginePrivate * QHelpSearchEngine::d'.
-    """
-    #  reads the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
-    return self.uglySide.call('ritual_get_17QHelpSearchEngine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -352,7 +338,7 @@ class QHelpSearchEngine(QObject):
     self._noteCreation(QHelpSearchEngine, lambda: Rituals.callFrom(
         'QtHelp',
         'ritual_ZN17QHelpSearchEngineC1EP15QHelpEngineCoreP7QObject',
-        self._addressOf(helpEngine), self._addressOf(parent, 'QObject'),
+        self._addressOf(helpEngine), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,16 +537,6 @@ class QHelpSearchEngine(QObject):
         'ritual_ZN17QHelpSearchEngine17searchingFinishedEi',
         searchResultCount,
     )
-
-  def indexDocumentation(self) -> None:
-    """
-    Calls Qt's 'void QHelpSearchEngine::indexDocumentation()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpsearchengine.html#indexDocumentation
-    """
-    #  void QHelpSearchEngine::indexDocumentation()
-    self.uglySide.call('ritual_ZN17QHelpSearchEngine18indexDocumentationEv')
 
   @overload(int, int)
   def hits(self, start: int, end: int) -> List[Tuple[str, str]]:

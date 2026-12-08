@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QWaylandKeymapPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -162,7 +161,7 @@ class QWaylandKeymap(QObject):
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QOb'
         'jectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -286,30 +285,12 @@ class QWaylandKeymap(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandKeymap, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *> QWaylandKeymap::m_children' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QWaylandKeymap. It keeps this object alive while
-    it is held.
-    """
-    #  reads the data member QList<QObject *> QWaylandKeymap::m_children
-    address = self.uglySide.call('ritual_get_14QWaylandKeymap10m_children')
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -407,21 +388,6 @@ class QWaylandKeymap(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *> QWaylandKeymap::m_children'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *> QWaylandKeymap::m_children
-    self.uglySide.call(
-        'ritual_set_14QWaylandKeymap10m_children', self._valueOf(value),
-    )
 
   @overload(str)
   def setLayout(self, layout: str) -> None:
@@ -583,8 +549,7 @@ class QWaylandKeymap(QObject):
     self._noteCreation(QWaylandKeymap, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymapC1ERK7QStringS2_S2_S2_S2_P7QObject',
-        layout, variant, options, model, rules, self._addressOf(parent,
-        'QObject'),
+        layout, variant, options, model, rules, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,24 +571,6 @@ class QWaylandKeymap(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandKeymapPrivate]:
-    """
-    Calls Qt's 'QWaylandKeymapPrivate *QWaylandKeymap::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandKeymapPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandKeymapPrivate *QWaylandKeymap::d_func()
-    address = self.uglySide.call('ritual_ZN14QWaylandKeymap6d_funcEv')
-    from . import QWaylandKeymapPrivate
-    return QWaylandKeymapPrivate._cuteAt(address)
 
   def layoutChanged(self) -> None:
     """

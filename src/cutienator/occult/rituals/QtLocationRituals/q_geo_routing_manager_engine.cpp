@@ -103,12 +103,12 @@ public:
   //      QGeoRouteRequest &request)
   QGeoRouteReply *calculateRoute(const QGeoRouteRequest &request) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall0 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall0>(taken[0]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QGeoRouteReply *>(given);
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall0 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoRouteReply *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QGeoRouteReply *QGeoRoutingManagerEngine::updateRoute(const QGeoRoute
@@ -117,10 +117,10 @@ public:
       const QGeoRoute &route,
       const QGeoCoordinate &position) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall1 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall1>(taken[1]);
-      void * given = call(this, &route, &position, &handled);
-      if (handled) return static_cast<QGeoRouteReply *>(given);
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall1 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &route, &position, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoRouteReply *>(cuteGiven);
     }
     return QGeoRoutingManagerEngine::updateRoute(route, position);
   }
@@ -129,10 +129,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall2 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall2 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -142,10 +142,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall3 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall3 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall4 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall4 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall5 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall5 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall6 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall6 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -194,10 +194,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall7 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall7 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -207,10 +207,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGeoRoutingManagerEngineCall8 call = reinterpret_cast<CuteQGeoRoutingManagerEngineCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoRoutingManagerEngineCall8 cuteCall = reinterpret_cast<CuteQGeoRoutingManagerEngineCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -509,22 +509,6 @@ void ritual_ZN24QGeoRoutingManagerEngine27setSupportedManeuverDetailsE6QFlagsIN1
       QFlags<QGeoRouteRequest::ManeuverDetail>::fromInt(maneuverDetails));
 }
 
-//  void QGeoRoutingManagerEngine::setManagerName(const QString &managerName)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QGeoRoutingManagerEngine14setManagerNameERK7QString(
-    QGeoRoutingManagerEngine *self,
-    const QString *managerName) {
-  self->setManagerName(*managerName);
-}
-
-//  void QGeoRoutingManagerEngine::setManagerVersion(int managerVersion)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QGeoRoutingManagerEngine17setManagerVersionEi(
-    QGeoRoutingManagerEngine *self,
-    int managerVersion) {
-  self->setManagerVersion(managerVersion);
-}
-
 //  a Python function taken by a CuteQGeoRoutingManagerEngine, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -550,25 +534,4 @@ QGeoRouteReply *ritual_own_ZN24QGeoRoutingManagerEngine11updateRouteERK9QGeoRout
     const QGeoRoute *route,
     const QGeoCoordinate *position) {
   return self->QGeoRoutingManagerEngine::updateRoute(*route, *position);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QGeoRoutingManagerEnginePrivate *
-//      QGeoRoutingManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-QGeoRoutingManagerEnginePrivate *ritual_get_24QGeoRoutingManagerEngine5d_ptr(
-    QGeoRoutingManagerEngine *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QGeoRoutingManagerEnginePrivate *
-//      QGeoRoutingManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QGeoRoutingManagerEngine5d_ptr(
-    QGeoRoutingManagerEngine *self,
-    QGeoRoutingManagerEnginePrivate *value) {
-  self->d_ptr = value;
 }

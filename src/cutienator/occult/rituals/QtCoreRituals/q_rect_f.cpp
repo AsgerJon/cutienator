@@ -5,6 +5,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qmargins.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QRectF::QRectF()
 extern "C" Q_DECL_EXPORT
@@ -563,10 +564,22 @@ QRect *ritual_ZNK6QRectF13toAlignedRectEv(const QRectF *self) {
   return new QRect(self->toAlignedRect());
 }
 
+//  QRectF::QRectF(const QRectF &other)
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_ZN6QRectFC1ERKS_(const QRectF *other) {
+  return new QRectF(*other);
+}
+
 //  QRectF::~QRectF()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN6QRectFD1Ev(QRectF *self) {
   delete self;
+}
+
+//  the QMetaType of QRectF, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRectF() {
+  return new QMetaType(QMetaType::fromType<QRectF>());
 }
 
 //  QList<QRectF>::QList()
@@ -597,76 +610,6 @@ QRectF *ritual_list_at_QRectF(const QList<QRectF> *self, long long index) {
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QRectF(QList<QRectF> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QRectF::QRectF(const QRectF &other)
-extern "C" Q_DECL_EXPORT
-QRectF *ritual_ZN6QRectFC1ERKS_(const QRectF *other) {
-  return new QRectF(*other);
-}
-
-//  reads the data member qreal QRectF::xp
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QRectF2xp(QRectF *self) {
-  return self->xp;
-}
-
-//  writes the data member qreal QRectF::xp
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QRectF2xp(QRectF *self, qreal value) {
-  self->xp = value;
-}
-
-//  reads the data member qreal QRectF::yp
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QRectF2yp(QRectF *self) {
-  return self->yp;
-}
-
-//  writes the data member qreal QRectF::yp
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QRectF2yp(QRectF *self, qreal value) {
-  self->yp = value;
-}
-
-//  reads the data member qreal QRectF::w
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QRectF1w(QRectF *self) {
-  return self->w;
-}
-
-//  writes the data member qreal QRectF::w
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QRectF1w(QRectF *self, qreal value) {
-  self->w = value;
-}
-
-//  reads the data member qreal QRectF::h
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QRectF1h(QRectF *self) {
-  return self->h;
-}
-
-//  writes the data member qreal QRectF::h
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QRectF1h(QRectF *self, qreal value) {
-  self->h = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QRectF, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QRectF() {
-  return new QMetaType(QMetaType::fromType<QRectF>());
 }
 
 //  the QMetaType of QList<QRectF>, as QMetaType::fromType gives it

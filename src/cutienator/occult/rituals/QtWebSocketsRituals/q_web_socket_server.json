@@ -15,8 +15,6 @@
     "ritual_ZN16QWebSocketServer2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QWebSocketServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QWebSocketServer6d_funcEv": ["address", "address"],
     "ritual_ZN16QWebSocketServerC1ERK7QStringNS_7SslModeEP7QObject": [
       "address", "text", "int", "address"
     ],

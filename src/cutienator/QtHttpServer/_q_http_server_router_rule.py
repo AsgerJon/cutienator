@@ -7,8 +7,8 @@ QHttpServerRouterRule binding of the Qt C++
 #  QtHttpServer/qhttpserverrouterrule.h, Qt 6.12.0. Changes made here are
 #  lost, save '_findMetaType', '_findViewTraits', '_isMember',
 #  'bindCaptured', 'bindCapturedImpl', 'bind_front', 'createPathRegexp',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and '__init__', written by hand on
+#  2026-12-08, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,20 +17,18 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QtPrivate
 from . import QHttpServerRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Iterable, Never, Optional, Tuple
 
   from ..QtCore import QObject, QRegularExpressionMatch
-  from . import QHttpServerResponder, QHttpServerRouterRulePrivate
+  from . import QHttpServerRequest, QHttpServerResponder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHttpServerResponder = WAIT['QHttpServerResponder']
-  QHttpServerRouterRulePrivate = WAIT['QHttpServerRouterRulePrivate']
   QObject = WAIT['QObject']
   QRegularExpressionMatch = WAIT['QRegularExpressionMatch']
 
@@ -275,29 +273,32 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(
-      str, QHttpServerRequest.Methods, QObject,
-      WAIT['QtPrivate.QSlotObjectBase'],
-  )
-  @overload(str, QHttpServerRequest.Methods, QObject, NoneType)
-  @overload(
-      str, QHttpServerRequest.Methods, NoneType,
-      WAIT['QtPrivate.QSlotObjectBase'],
-  )
-  @overload(str, QHttpServerRequest.Methods, NoneType, NoneType)
+  @overload(str, QHttpServerRequest.Methods, QObject, object)
+  @overload(str, QHttpServerRequest.Methods, NoneType, object)
   def __init__(
       self,
       pathPattern: str,
       methods: QHttpServerRequest.Methods,
       context: Optional[QObject],
-      slotObjRaw: Optional[QtPrivate.QSlotObjectBase],
+      handler: Callable,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerRouterRule::QHttpServerRouterRule(const QString &pathPattern,
-    const QHttpServerRequest::Methods methods, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObjRaw)', which is called at the first
-    use.
+    Makes a rule that has Qt call a handler of Python for each request it
+    takes, as Qt's public template constructor
+    'QHttpServerRouterRule::QHttpServerRouterRule(const QString
+    &pathPattern, const QHttpServerRequest::Methods methods, const
+    ContextType *context, Handler &&func)' does with a functor of C++:
+    'QHttpServerRouterRule(r'/page/(\\d+)$', methods, server, handler)'.
+    Written by hand on 2026-12-08 (his decision of the day: Qt's public
+    API alone), on the hand ritual 'ritual_cute_http_rule_new', which hands
+    Qt's constructor a functor of C++ calling the handler.
+
+    Qt calls the handler with the QRegularExpressionMatch of the path, the
+    QHttpServerRequest and the QHttpServerResponder, by which the handler
+    answers; see 'QHttpServer._createFunctor' for what each is in Python.
+    A handler taking fewer is handed the first of them. The C++ rule is
+    made at once, as the handler goes with it: Python holds the handler as
+    long as Qt keeps the rule, and Qt calls it while the context lives.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttpserverrouterrule.html#QHttpServerRouterRule
@@ -306,55 +307,70 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     ----------
 
     pathPattern : str
-      Passed on as it is: a QString is made of it for the call.
+      The regular expression of the paths the rule takes.
 
     methods : QHttpServerRequest.Methods
-      Passed on as its number.
+      The methods of the requests the rule takes.
 
     context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      The object the handler goes with.
 
-    slotObjRaw : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    handler : Callable
+      Any callable of Python; a function of the class of the context is
+      called on the context.
+
+    Raises
+    ------
+
+    TypeException
+      'handler' cannot be called.
+
+    TypeError
+      What the C++ compiler refuses: a handler that cannot be called with
+      the match, the request and the responder, or with the first of
+      them. Nothing reaches C++ then.
     """
-    #  QHttpServerRouterRule::QHttpServerRouterRule(const QString
-    #      &pathPattern, const QHttpServerRequest::Methods methods, const
-    #      QObject *context, QtPrivate::QSlotObjectBase *slotObjRaw)
-    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN21QHttpServerRouterRuleC1ERK7QString6QFlagsIN18QHttpServe'
-        'rRequest6MethodEEPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
-        pathPattern, methods.value, self._addressOf(context, 'QObject'),
-        self._addressOf(slotObjRaw, 'QtPrivate::QSlotObjectBase'),
-    ))
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QHttpServer
+    call, drop, key = QHttpServer._createFunctor(
+        context, handler, ('match', 'request', 'responder'))
 
-  @overload(QHttpServerRouterRulePrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QHttpServerRouterRulePrivate]) -> None:
+    def create() -> int:
+      """Makes the C++ rule, which holds the functor from here on."""
+      try:
+        return Rituals.callFrom(
+            'QtHttpServer', 'ritual_cute_http_rule_new', pathPattern,
+            methods.value, CuteMixin._addressOf(context, 'QObject'), call,
+            ctypes.cast(drop, ctypes.c_void_p).value, key)
+      except BaseException:
+        #  No rule was made: Qt took no functor, and never lets go of it.
+        drop(key)
+        raise
+
+    self._noteCreation(QHttpServerRouterRule, create)
+    #  Made at once, so that the handler is held exactly as long as the
+    #  rule, which Qt removes; see '_createFunctor'.
+    self._getUglySide()
+
+  @overload(str, QObject, object)
+  @overload(str, NoneType, object)
+  def __init__(
+      self,
+      pathPattern: str,
+      context: Optional[QObject],
+      handler: Callable,
+  ) -> None:
     """
-    Notes what was given, for Qt's
-    'QHttpServerRouterRule::QHttpServerRouterRule(
-    QHttpServerRouterRulePrivate *d)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverrouterrule.html#QHttpServerRouterRule
-
-    Parameters
-    ----------
-
-    d : Optional[QHttpServerRouterRulePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Makes a rule of every method Qt knows, as Qt's public template
+    constructor 'QHttpServerRouterRule::QHttpServerRouterRule(const QString
+    &pathPattern, const ContextType *context, Handler &&func)' does: the
+    form above with 'QHttpServerRequest.Method.AnyKnown'. Written by hand
+    on 2026-12-08.
     """
-    #  QHttpServerRouterRule::QHttpServerRouterRule(
-    #      QHttpServerRouterRulePrivate *d)
-    self._noteCreation(QHttpServerRouterRule, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN21QHttpServerRouterRuleC1EP28QHttpServerRouterRulePrivate',
-        self._addressOf(d),
-    ))
+    self.__init__(pathPattern, QHttpServerRequest.Method.AnyKnown, context,
+                  handler)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,25 +391,6 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHttpServerRouterRulePrivate]:
-    """
-    Calls Qt's 'QHttpServerRouterRulePrivate
-    *QHttpServerRouterRule::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouterrule.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpServerRouterRulePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpServerRouterRulePrivate *QHttpServerRouterRule::d_func()
-    address = self.uglySide.call('ritual_ZN21QHttpServerRouterRule6d_funcEv')
-    from . import QHttpServerRouterRulePrivate
-    return QHttpServerRouterRulePrivate._cuteAt(address)
 
   @staticmethod
   @overload(QObject, object, QRegularExpressionMatch)

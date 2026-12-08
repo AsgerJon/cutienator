@@ -10,25 +10,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4
-  from . import QQuickItem, QQuickTransformPrivate
+  from . import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
   QQuickItem = WAIT['QQuickItem']
-  QQuickTransformPrivate = WAIT['QQuickTransformPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,9 +45,9 @@ class QQuickTransform(QObject):
   -----------
 
   Every function of Qt's QQuickTransform that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'appendToItem',
-  'prependToItem', 'applyTo', 'update', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'appendToItem',
+  'prependToItem', 'applyTo', 'update'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,18 +56,13 @@ class QQuickTransform(QObject):
     own inner workings.
   - Qt's 'int QQuickTransform::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickTransform::qt_qmlMarker_anonymous()': one of Qt's own
-    inner workings.
   - Qt's 'QQuickTransform::~QQuickTransform()': the destructor: Python never
     removes a C++ QQuickTransform.
-  - Qt's 'const QQuickTransformPrivate *QQuickTransform::d_func() const':
-    takes in Python what 'QQuickTransformPrivate *QQuickTransform::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  6 of the 16 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -86,18 +79,6 @@ class QQuickTransform(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QQuickTransform, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsAnonymous(CuteNum, scoped=True):
-    """
-    The enum 'QQuickTransform::QmlIsAnonymous' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,41 +221,7 @@ class QQuickTransform(QObject):
     #  QQuickTransform::QQuickTransform(QObject *parent)
     self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQuickTransformPrivate, QObject)
-  @overload(QQuickTransformPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickTransformPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquicktransform.html#QQuickTransform
-
-    Parameters
-    ----------
-
-    dd : QQuickTransformPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN15QQuickTransformC1ER22QQuickTransformPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,34 +314,3 @@ class QQuickTransform(QObject):
     """
     #  void QQuickTransform::update()
     self.uglySide.call('ritual_ZN15QQuickTransform6updateEv')
-
-  def d_func(self) -> Optional[QQuickTransformPrivate]:
-    """
-    Calls Qt's 'QQuickTransformPrivate *QQuickTransform::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquicktransform.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickTransformPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickTransformPrivate *QQuickTransform::d_func()
-    address = self.uglySide.call('ritual_ZN15QQuickTransform6d_funcEv')
-    from . import QQuickTransformPrivate
-    return QQuickTransformPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QQuickTransform *>': the list of QQuickTransform, which
-#  'QList[QQuickTransform]' gives. It is made here, so that there is one as
-#  soon as there can be a QQuickTransform.
-QList.createSpecialization(
-    QQuickTransform, 'address',
-    make='ritual_list_make_QQuickTransform_ptr',
-    add='ritual_list_add_QQuickTransform_ptr',
-    size='ritual_list_size_QQuickTransform_ptr',
-    at='ritual_list_at_QQuickTransform_ptr',
-    drop='ritual_list_drop_QQuickTransform_ptr',
-)

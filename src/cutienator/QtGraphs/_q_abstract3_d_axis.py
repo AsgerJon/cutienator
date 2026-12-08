@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstract3DAxisPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstract3DAxisPrivate = WAIT['QtGraphs:QAbstract3DAxisPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,18 +38,18 @@ class QAbstract3DAxis(QObject):
   -----------
 
   Every function of Qt's QAbstract3DAxis that has a ritual and that Python
-  can call so far, 44 names in all: 'metaObject', 'tr', 'd_func', 'setTitle',
-  'title', 'setLabels', 'labels', 'orientation', 'type', 'setMin', 'min',
-  'setMax', 'max', 'setAutoAdjustRange', 'isAutoAdjustRange',
-  'setScaleLabelsByCount', 'isScaleLabelsByCount', 'setLabelSize',
-  'labelSize', 'setRange', 'setLabelAutoAngle', 'labelAutoAngle',
-  'setTitleVisible', 'isTitleVisible', 'setLabelsVisible', 'labelsVisible',
-  'setTitleFixed', 'isTitleFixed', 'setTitleOffset', 'titleOffset',
-  'titleChanged', 'labelsChanged', 'orientationChanged', 'minChanged',
-  'maxChanged', 'rangeChanged', 'autoAdjustRangeChanged',
-  'scaleLabelsByCountChanged', 'labelSizeChanged', 'labelAutoAngleChanged',
-  'titleVisibleChanged', 'labelVisibleChanged', 'titleFixedChanged',
-  'titleOffsetChanged'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 43 names in all: 'metaObject', 'tr', 'setTitle', 'title',
+  'setLabels', 'labels', 'orientation', 'type', 'setMin', 'min', 'setMax',
+  'max', 'setAutoAdjustRange', 'isAutoAdjustRange', 'setScaleLabelsByCount',
+  'isScaleLabelsByCount', 'setLabelSize', 'labelSize', 'setRange',
+  'setLabelAutoAngle', 'labelAutoAngle', 'setTitleVisible', 'isTitleVisible',
+  'setLabelsVisible', 'labelsVisible', 'setTitleFixed', 'isTitleFixed',
+  'setTitleOffset', 'titleOffset', 'titleChanged', 'labelsChanged',
+  'orientationChanged', 'minChanged', 'maxChanged', 'rangeChanged',
+  'autoAdjustRangeChanged', 'scaleLabelsByCountChanged', 'labelSizeChanged',
+  'labelAutoAngleChanged', 'titleVisibleChanged', 'labelVisibleChanged',
+  'titleFixedChanged', 'titleOffsetChanged'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,18 +58,13 @@ class QAbstract3DAxis(QObject):
     own inner workings.
   - Qt's 'int QAbstract3DAxis::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstract3DAxisPrivate *QAbstract3DAxis::d_func() const':
-    takes in Python what 'QAbstract3DAxisPrivate *QAbstract3DAxis::d_func()'
-    takes.
-  - Qt's 'void QAbstract3DAxis::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QAbstract3DAxis::~QAbstract3DAxis()': the destructor: Python never
     removes a C++ QAbstract3DAxis.
 
   What has no ritual
   ------------------
 
-  4 of the 54 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 54 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -118,15 +107,6 @@ class QAbstract3DAxis(QObject):
     NULL = Kee[int](0)
     Category = Kee[int](1)
     Value = Kee[int](2)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QAbstract3DAxis::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,41 +632,6 @@ class QAbstract3DAxis(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstract3DAxisPrivate)
-  @overload(QAbstract3DAxisPrivate, QObject)
-  @overload(QAbstract3DAxisPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstract3DAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstract3daxis.html#QAbstract3DAxis
-
-    Parameters
-    ----------
-
-    d : QAbstract3DAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QAbstract3DAxis, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN15QAbstract3DAxisC1ER22QAbstract3DAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,24 +651,6 @@ class QAbstract3DAxis(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstract3DAxisPrivate]:
-    """
-    Calls Qt's 'QAbstract3DAxisPrivate *QAbstract3DAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstract3daxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstract3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstract3DAxisPrivate *QAbstract3DAxis::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstract3DAxis6d_funcEv')
-    from . import QAbstract3DAxisPrivate
-    return QAbstract3DAxisPrivate._cuteAt(address)
 
   @overload(str)
   def titleChanged(self, newTitle: str) -> None:

@@ -4,9 +4,9 @@
     "QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QJSPrimitiveUndefinedD1Ev": ["nothing", "address"],
     "ritual_ZN21QJSPrimitiveUndefinedC1Ev": ["address"],
     "ritual_ZN21QJSPrimitiveUndefinedC1ERKS_": ["address", "address"],
+    "ritual_ZN21QJSPrimitiveUndefinedD1Ev": ["nothing", "address"],
     "ritual_meta_type_QJSPrimitiveUndefined": ["address"]
   }
 }

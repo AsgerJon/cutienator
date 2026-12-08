@@ -10,11 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QNearFieldTarget
@@ -23,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QNearFieldManagerPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QNearFieldManagerPrivate = WAIT['QNearFieldManagerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,12 +39,11 @@ class QNearFieldManager(QObject):
   -----------
 
   Every function of Qt's QNearFieldManager that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
-  'isEnabled', 'isSupported', 'startTargetDetection', 'stopTargetDetection',
+  can call so far, 11 names in all: 'metaObject', 'tr', 'isEnabled',
+  'isSupported', 'startTargetDetection', 'stopTargetDetection',
   'setUserInformation', 'adapterStateChanged', 'targetDetectionStopped',
-  'targetDetected', 'targetLost'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QNearFieldManager that Python can read
-  are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'targetDetected', 'targetLost'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,16 +52,13 @@ class QNearFieldManager(QObject):
     own inner workings.
   - Qt's 'int QNearFieldManager::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QNearFieldManagerPrivate *QNearFieldManager::d_func() const':
-    takes in Python what 'QNearFieldManagerPrivate
-    *QNearFieldManager::d_func()' takes.
   - Qt's 'QNearFieldManager::~QNearFieldManager()': the destructor: Python
     never removes a C++ QNearFieldManager.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -174,30 +162,12 @@ class QNearFieldManager(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QNearFieldManager, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QNearFieldManagerPrivate]:
-    """
-    Reads Qt's data member 'QNearFieldManagerPrivate *
-    QNearFieldManager::d_ptr'.
-    """
-    #  reads the data member QNearFieldManagerPrivate *
-    #      QNearFieldManager::d_ptr
-    address = self.uglySide.call('ritual_get_17QNearFieldManager5d_ptr')
-    from . import QNearFieldManagerPrivate
-    return QNearFieldManagerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -261,22 +231,6 @@ class QNearFieldManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QNearFieldManagerPrivate) -> None:
-    """
-    Writes Qt's data member 'QNearFieldManagerPrivate *
-    QNearFieldManager::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QNearFieldManagerPrivate
-    if not isinstance(value, (QNearFieldManagerPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QNearFieldManagerPrivate, NoneType)
-    #  writes the data member QNearFieldManagerPrivate *
-    #      QNearFieldManager::d_ptr
-    self.uglySide.call(
-        'ritual_set_17QNearFieldManager5d_ptr', self._addressOf(value),
-    )
-
   @overload(str)
   def setUserInformation(self, message: str) -> None:
     """
@@ -310,44 +264,6 @@ class QNearFieldManager(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QNearFieldManagerPrivate)
-  @overload(QNearFieldManagerPrivate, QObject)
-  @overload(QNearFieldManagerPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      backend: Optional[QNearFieldManagerPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QNearFieldManager::QNearFieldManager(QNearFieldManagerPrivate *backend,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnearfieldmanager.html#QNearFieldManager
-
-    Parameters
-    ----------
-
-    backend : Optional[QNearFieldManagerPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QNearFieldManager::QNearFieldManager(QNearFieldManagerPrivate
-    #      *backend, QObject *parent)
-    self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
-        'QtNfc',
-        'ritual_ZN17QNearFieldManagerC1EP24QNearFieldManagerPrivateP7QObjec'
-        't',
-        self._addressOf(backend), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -370,7 +286,7 @@ class QNearFieldManager(QObject):
     #  QNearFieldManager::QNearFieldManager(QObject *parent)
     self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN17QNearFieldManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,24 +308,6 @@ class QNearFieldManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QNearFieldManagerPrivate]:
-    """
-    Calls Qt's 'QNearFieldManagerPrivate *QNearFieldManager::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnearfieldmanager.html#d_func
-
-    Returns
-    -------
-
-    Optional[QNearFieldManagerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNearFieldManagerPrivate *QNearFieldManager::d_func()
-    address = self.uglySide.call('ritual_ZN17QNearFieldManager6d_funcEv')
-    from . import QNearFieldManagerPrivate
-    return QNearFieldManagerPrivate._cuteAt(address)
 
   @overload(QNearFieldTarget.AccessMethod)
   def startTargetDetection(

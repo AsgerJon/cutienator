@@ -17,6 +17,9 @@
     "ritual_ZN35QDesignerFormWindowManagerInterface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject": [
+      "address", "address"
+    ],
     "ritual_ZN35QDesignerFormWindowManagerInterfaceD1Ev": [
       "nothing", "address"
     ],
@@ -134,9 +137,6 @@
     "ritual_take_QDesignerFormWindowManagerInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QDesignerFormWindowManagerInterface": ["address"],
-    "ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject": [
-      "address", "address"
-    ]
+    "ritual_method_list_QDesignerFormWindowManagerInterface": ["address"]
   }
 }

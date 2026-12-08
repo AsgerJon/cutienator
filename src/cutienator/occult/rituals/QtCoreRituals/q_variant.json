@@ -155,15 +155,6 @@
     "ritual_ZN8QVariant7compareERKS_S1_": ["address", "address", "address"],
     "ritual_ZeqRK8QVariantS1_": ["bool", "address", "address"],
     "ritual_ZneRK8QVariantS1_": ["bool", "address", "address"],
-    "ritual_ZNK8QVariant12qdebugHelperE6QDebug": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8QVariant13moveConstructE9QMetaTypePv": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8QVariant13copyConstructE9QMetaTypePKv": [
-      "address", "address", "address"
-    ],
     "ritual_ZN8QVariant6createEiPKv": [
       "nothing", "address", "int", "address"
     ],
@@ -173,12 +164,6 @@
     "ritual_ZNK8QVariant7convertEiPv": ["bool", "address", "int", "address"],
     "ritual_ZN8QVariant4viewEiPv": ["bool", "address", "int", "address"],
     "ritual_ZNK8QVariant6equalsERKS_": ["bool", "address", "address"],
-    "ritual_ZN8QVariantC1ESt10in_place_t9QMetaType": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8QVariant17prepareForEmplaceE9QMetaType": [
-      "address", "address", "address"
-    ],
     "ritual_ZN8QVariant8data_ptrEv": ["address", "address"],
     "ritual_ZNK8QVariant8data_ptrEv": ["address", "address"],
     "ritual_list_make_QVariant": ["address"],

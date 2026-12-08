@@ -78,23 +78,9 @@
     "ritual_ZN17QRemoteObjectNode24heartbeatIntervalChangedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN17QRemoteObjectNodeC1ER24QRemoteObjectNodePrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN17QRemoteObjectNode10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QRemoteObjectNode17initializeReplicaEP20QRemoteObjectReplicaRK7QString": [
-      "nothing", "address", "address", "text"
-    ],
-    "ritual_ZN17QRemoteObjectNode17persistPropertiesERK7QStringRK10QByteArrayRK5QListI8QVariantE": [
-      "nothing", "address", "text", "address", "address"
-    ],
-    "ritual_ZN17QRemoteObjectNode18retrievePropertiesERK7QStringRK10QByteArray": [
-      "address", "address", "text", "address"
-    ],
-    "ritual_ZN17QRemoteObjectNode6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QRemoteObjectNode6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectNode": ["bool", "address", "chars", "address"],
     "ritual_method_list_QRemoteObjectNode": ["address"],
     "ritual_own_ZN17QRemoteObjectNode7setNameERK7QString": [

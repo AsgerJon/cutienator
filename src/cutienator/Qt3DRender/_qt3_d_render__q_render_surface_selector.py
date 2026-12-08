@@ -46,11 +46,11 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderSurfaceSelector that has a ritual
-  and that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'surface', 'externalRenderTargetSize', 'surfacePixelRatio', 'setSurface',
   'setSurfacePixelRatio', 'setExternalRenderTargetSize', 'surfaceChanged',
-  'externalRenderTargetSizeChanged', 'surfacePixelRatioChanged', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'externalRenderTargetSizeChanged', 'surfacePixelRatioChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +63,11 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
   - Qt's 'Qt3DRender::QRenderSurfaceSelector::~QRenderSurfaceSelector()': the
     destructor: Python never removes a C++
     Qt3DRender::QRenderSurfaceSelector.
-  - Qt's 'const QRenderSurfaceSelectorPrivate
-    *Qt3DRender::QRenderSurfaceSelector::d_func() const': takes in Python
-    what 'QRenderSurfaceSelectorPrivate
-    *Qt3DRender::QRenderSurfaceSelector::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -277,7 +273,7 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender22QRenderSurfaceSelector10setSurfaceEP7QObjec'
         't',
-        self._addressOf(surfaceObject, 'QObject'),
+        self._addressOf(surfaceObject),
     )
 
   @overload(float)
@@ -366,43 +362,6 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QRenderSurfaceSelectorPrivate'])
-  @overload(WAIT['Qt3DRender.QRenderSurfaceSelectorPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderSurfaceSelectorPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderSurfaceSelectorPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderSurfaceSelector::QRenderSurfaceSelector(
-    QRenderSurfaceSelectorPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendersurfaceselector.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderSurfaceSelectorPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderSurfaceSelector::QRenderSurfaceSelector(
-    #      QRenderSurfaceSelectorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderSurfaceSelector, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender22QRenderSurfaceSelectorC1ERNS_29QRenderSurfa'
-        'ceSelectorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +404,7 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender22QRenderSurfaceSelector14surfaceChangedEP7QO'
         'bject',
-        self._addressOf(surface, 'QObject'),
+        self._addressOf(surface),
     )
 
   @overload(QSize)
@@ -496,25 +455,3 @@ class QRenderSurfaceSelector(Qt3DRender.QFrameGraphNode):
         'angedEf',
         ratio,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderSurfaceSelectorPrivate]:
-    """
-    Calls Qt's 'QRenderSurfaceSelectorPrivate
-    *Qt3DRender::QRenderSurfaceSelector::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendersurfaceselector.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderSurfaceSelectorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderSurfaceSelectorPrivate
-    #      *Qt3DRender::QRenderSurfaceSelector::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender22QRenderSurfaceSelector6d_funcEv',
-    )
-    return Qt3DRender.QRenderSurfaceSelectorPrivate._cuteAt(address)

@@ -39,10 +39,10 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslPreSharedKeyAuthenticator that has a ritual and
-  that Python can call so far, 11 names in all: 'swap', 'identityHint',
+  that Python can call so far, 10 names in all: 'swap', 'identityHint',
   'setIdentity', 'identity', 'maximumIdentityLength', 'setPreSharedKey',
-  'preSharedKey', 'maximumPreSharedKeyLength', 'isEqual', '__eq__', '__ne__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'preSharedKey', 'maximumPreSharedKeyLength', '__eq__', '__ne__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +61,7 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 3 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -193,29 +193,6 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK29QSslPreSharedKeyAuthenticator25maximumPreSharedKeyLeng'
         'thEv',
-    )
-
-  @overload(THIS)
-  def isEqual(self, other: QSslPreSharedKeyAuthenticator) -> bool:
-    """
-    Calls Qt's 'bool QSslPreSharedKeyAuthenticator::isEqual(const
-    QSslPreSharedKeyAuthenticator &other) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsslpresharedkeyauthenticator.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QSslPreSharedKeyAuthenticator
-      Passed on as a value: Qt reads the C++ QSslPreSharedKeyAuthenticator,
-      which stays Python's own.
-    """
-    #  bool QSslPreSharedKeyAuthenticator::isEqual(const
-    #      QSslPreSharedKeyAuthenticator &other) const
-    return self.uglySide.call(
-        'ritual_ZNK29QSslPreSharedKeyAuthenticator7isEqualERKS_',
-        self._valueOf(other),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

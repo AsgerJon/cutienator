@@ -15,9 +15,6 @@
     "ritual_ZN15QAbstract3DAxis2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QAbstract3DAxisC1EP22QAbstract3DAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN15QAbstract3DAxisD1Ev": ["nothing", "address"],
     "ritual_ZN15QAbstract3DAxis8setTitleERK7QString": [
       "nothing", "address", "text"

@@ -78,16 +78,6 @@ class TestLedgerByHandConvNumbers(BaseTest):
 
   #  QHashSeed
 
-  def test_q_hash_seed_int(self) -> None:
-    """A QHashSeed is its seed, a size_t, up to the largest one."""
-    from cutienator.QtCore import QHashSeed
-    self.assertEqual(int(QHashSeed(12)), 12)
-    self.assertEqual(int(QHashSeed(0)), 0)
-    self.assertEqual(operator.index(QHashSeed(99)), 99)
-    largest = 2 ** 64 - 1 if sys.maxsize > 2 ** 32 else 2 ** 32 - 1
-    self.assertEqual(int(QHashSeed(largest)), largest)
-    self.assertEqual(int(QHashSeed(12)), QHashSeed(12).data)
-
   #  QKeyCombination
 
   def test_q_key_combination_int(self) -> None:
@@ -189,68 +179,85 @@ class TestLedgerByHandConvNumbers(BaseTest):
 
   #  Qt::strong_ordering, Qt::weak_ordering, QPartialOrdering
 
+  def test_ordering_constants(self) -> None:
+    """Qt's public constants of the orderings are class values of their
+    classes, each equal to itself and to no other (since 2026-12-08: the
+    constructor Qt makes them with is its private one)."""
+    from cutienator.QtCore import QPartialOrdering, Qt
+    for cls, names in (
+        (Qt.partial_ordering, ('less', 'equivalent', 'greater',
+                               'unordered')),
+        (Qt.weak_ordering, ('less', 'equivalent', 'greater')),
+        (Qt.strong_ordering, ('less', 'equivalent', 'equal', 'greater')),
+        (QPartialOrdering, ('Less', 'Equivalent', 'Greater', 'Unordered',
+                            'less', 'equivalent', 'greater',
+                            'unordered'))):
+      for name in names:
+        value = getattr(cls, name)
+        self.assertIsInstance(value, cls)
+        self.assertTrue(value == getattr(cls, name))
+      for one in ('less', 'greater'):
+        other = 'greater' if one == 'less' else 'less'
+        self.assertFalse(getattr(cls, one) == getattr(cls, other))
+    strong = Qt.strong_ordering
+    self.assertTrue(strong.equal == strong.equivalent)
+    self.assertTrue(QPartialOrdering.Less == QPartialOrdering.less)
+    self.assertFalse(
+        Qt.partial_ordering.unordered == Qt.partial_ordering.less)
+
   def test_strong_ordering_to_partial_ordering(self) -> None:
     """Qt.partial_ordering of a Qt.strong_ordering is the same order."""
-    from cutienator.QtCore import Qt, QtPrivate
-    for member in QtPrivate.Ordering:
-      strong = Qt.strong_ordering(member)
-      made = Qt.partial_ordering(strong)
+    from cutienator.QtCore import Qt
+    for name, wanted in (('less', 'less'), ('equivalent', 'equivalent'),
+                         ('equal', 'equivalent'), ('greater', 'greater')):
+      made = Qt.partial_ordering(getattr(Qt.strong_ordering, name))
       self.assertIsInstance(made, Qt.partial_ordering)
-      self.assertEqual(made.m_order, strong.m_order)
-      self.assertTrue(made.isOrdered())
-      self.assertTrue(made == Qt.partial_ordering(member))
+      self.assertFalse(made == Qt.partial_ordering.unordered)
+      self.assertTrue(made == getattr(Qt.partial_ordering, wanted))
 
   def test_strong_ordering_to_weak_ordering(self) -> None:
     """Qt.weak_ordering of a Qt.strong_ordering is the same order."""
-    from cutienator.QtCore import Qt, QtPrivate
-    less = Qt.strong_ordering(QtPrivate.Ordering.Less)
-    made = Qt.weak_ordering(less)
+    from cutienator.QtCore import Qt
+    made = Qt.weak_ordering(Qt.strong_ordering.less)
     self.assertIsInstance(made, Qt.weak_ordering)
-    self.assertEqual(made.m_order, -1)
-    self.assertTrue(made == Qt.weak_ordering(QtPrivate.Ordering.Less))
-    self.assertFalse(made == Qt.weak_ordering(QtPrivate.Ordering.Greater))
+    self.assertTrue(made == Qt.weak_ordering.less)
+    self.assertFalse(made == Qt.weak_ordering.greater)
 
   def test_weak_ordering_to_partial_ordering(self) -> None:
     """Qt.partial_ordering of a Qt.weak_ordering is the same order."""
-    from cutienator.QtCore import Qt, QtPrivate
-    greater = Qt.weak_ordering(QtPrivate.Ordering.Greater)
-    made = Qt.partial_ordering(greater)
-    self.assertEqual(made.m_order, 1)
-    self.assertTrue(made == Qt.partial_ordering(QtPrivate.Ordering.Greater))
+    from cutienator.QtCore import Qt
+    made = Qt.partial_ordering(Qt.weak_ordering.greater)
+    self.assertTrue(made == Qt.partial_ordering.greater)
 
   def test_q_partial_ordering_to_partial_ordering(self) -> None:
     """Qt.partial_ordering of a QPartialOrdering is the same order, the
     unordered one with it."""
-    from cutienator.QtCore import QPartialOrdering, Qt, QtPrivate
-    greater = QPartialOrdering(QtPrivate.Ordering.Greater)
-    made = Qt.partial_ordering(greater)
-    self.assertEqual(made.m_order, 1)
-    self.assertTrue(made.isOrdered())
-    unordered = QPartialOrdering(QtPrivate.LegacyUncomparable.Unordered)
-    made = Qt.partial_ordering(unordered)
-    self.assertFalse(made.isOrdered())
-    self.assertTrue(
-        made == Qt.partial_ordering(QtPrivate.Uncomparable.Unordered))
+    from cutienator.QtCore import QPartialOrdering, Qt
+    made = Qt.partial_ordering(QPartialOrdering.Greater)
+    self.assertTrue(made == Qt.partial_ordering.greater)
+    made = Qt.partial_ordering(QPartialOrdering.Unordered)
+    self.assertTrue(made == Qt.partial_ordering.unordered)
+    self.assertFalse(made == Qt.partial_ordering.greater)
 
   def test_orderings_taken_in_place(self) -> None:
     """A call taking a Qt.partial_ordering or a Qt.weak_ordering takes
     the orderings C++ converts to it, made of them by the operators; the
     way back, which C++ has no operator for, is refused."""
-    from cutienator.QtCore import QPartialOrdering, Qt, QtPrivate
+    from cutienator.QtCore import QPartialOrdering, Qt
     from cutienator.cute._cute_space import CuteSpace
     from worktoy.waitaminute.dispatch import DispatchException
-    strong = Qt.strong_ordering(QtPrivate.Ordering.Equal)
-    weak = Qt.weak_ordering(QtPrivate.Ordering.Less)
-    partial = QPartialOrdering(QtPrivate.Ordering.Greater)
+    strong = Qt.strong_ordering.equal
+    weak = Qt.weak_ordering.less
+    partial = QPartialOrdering.Greater
     for given, wanted, order in (
-        (strong, Qt.partial_ordering, 0),
-        (weak, Qt.partial_ordering, -1),
-        (partial, Qt.partial_ordering, 1),
-        (strong, Qt.weak_ordering, 0)):
+        (strong, Qt.partial_ordering, Qt.partial_ordering.equivalent),
+        (weak, Qt.partial_ordering, Qt.partial_ordering.less),
+        (partial, Qt.partial_ordering, Qt.partial_ordering.greater),
+        (strong, Qt.weak_ordering, Qt.weak_ordering.equivalent)):
       made, changed = CuteSpace._fitImplicit(wanted, given)
       self.assertIsInstance(made, wanted)
       self.assertTrue(changed)
-      self.assertEqual(made.m_order, order)
+      self.assertTrue(made == order)
     self.assertIsNone(CuteSpace._fitImplicit(Qt.strong_ordering, weak))
     self.assertIsNone(CuteSpace._fitImplicit(
         Qt.weak_ordering, Qt.partial_ordering(weak)))

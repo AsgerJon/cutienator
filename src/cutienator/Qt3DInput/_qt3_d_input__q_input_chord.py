@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
@@ -40,9 +40,9 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::QInputChord that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'timeout',
-  'addChord', 'removeChord', 'chords', 'setTimeout', 'timeoutChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'timeout',
+  'addChord', 'removeChord', 'chords', 'setTimeout', 'timeoutChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QInputChord::~QInputChord()': the destructor: Python
     never removes a C++ Qt3DInput::QInputChord.
-  - Qt's 'const QInputChordPrivate *Qt3DInput::QInputChord::d_func() const':
-    takes in Python what 'QInputChordPrivate
-    *Qt3DInput::QInputChord::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -356,20 +353,3 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
     self.uglySide.call(
         'ritual_ZN9Qt3DInput11QInputChord14timeoutChangedEi', timeout,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QInputChordPrivate]:
-    """
-    Calls Qt's 'QInputChordPrivate *Qt3DInput::QInputChord::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qinputchord.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QInputChordPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputChordPrivate *Qt3DInput::QInputChord::d_func()
-    address = self.uglySide.call('ritual_ZN9Qt3DInput11QInputChord6d_funcEv')
-    return Qt3DInput.QInputChordPrivate._cuteAt(address)

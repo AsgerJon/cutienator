@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractButton, QButtonGroupPrivate
+  from . import QAbstractButton
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,12 +43,11 @@ class QButtonGroup(QObject):
   -----------
 
   Every function of Qt's QButtonGroup that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'setExclusive',
+  call so far, 20 names in all: 'metaObject', 'tr', 'setExclusive',
   'exclusive', 'addButton', 'removeButton', 'buttons', 'checkedButton',
   'button', 'setId', 'id', 'checkedId', 'buttonClicked', 'buttonPressed',
   'buttonReleased', 'buttonToggled', 'idClicked', 'idPressed', 'idReleased',
-  'idToggled', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'idToggled'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +58,11 @@ class QButtonGroup(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QButtonGroup::~QButtonGroup()': the destructor: Python never
     removes a C++ QButtonGroup.
-  - Qt's 'const QButtonGroupPrivate *QButtonGroup::d_func() const': takes in
-    Python what 'QButtonGroupPrivate *QButtonGroup::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 30 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 30 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -354,7 +351,7 @@ class QButtonGroup(QObject):
     #  QButtonGroup::QButtonGroup(QObject *parent)
     self._noteCreation(QButtonGroup, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QButtonGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,21 +579,3 @@ class QButtonGroup(QObject):
     """
     #  void QButtonGroup::idToggled(int a0, bool a1)
     self.uglySide.call('ritual_ZN12QButtonGroup9idToggledEib', a0, a1)
-
-  def d_func(self) -> Optional[QButtonGroupPrivate]:
-    """
-    Calls Qt's 'QButtonGroupPrivate *QButtonGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbuttongroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QButtonGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QButtonGroupPrivate *QButtonGroup::d_func()
-    address = self.uglySide.call('ritual_ZN12QButtonGroup6d_funcEv')
-    from . import QButtonGroupPrivate
-    return QButtonGroupPrivate._cuteAt(address)

@@ -45,8 +45,6 @@
     "ritual_ZN11QScxmlEvent15setErrorMessageERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_get_11QScxmlEvent1d": ["address", "address"],
-    "ritual_set_11QScxmlEvent1d": ["nothing", "address", "address"],
     "ritual_list_make_QScxmlEvent_ptr": ["address"],
     "ritual_list_add_QScxmlEvent_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QScxmlEvent_ptr": ["long long", "address"],

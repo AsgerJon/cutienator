@@ -499,7 +499,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
         'QtDesigner',
         'ritual_ZN20QDesignerIntegrationC1EP28QDesignerFormEditorInterfaceP'
         '7QObject',
-        self._addressOf(core), self._addressOf(parent, 'QObject'),
+        self._addressOf(core), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

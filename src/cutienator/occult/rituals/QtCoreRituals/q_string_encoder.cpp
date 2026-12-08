@@ -75,28 +75,8 @@ QStringEncoder::FinalizeResult *ritual_ZN14QStringEncoder8finalizeEv(
   return new QStringEncoder::FinalizeResult(self->finalize());
 }
 
-//  QByteArray QStringEncoder::invalidateAndReturnNull()
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN14QStringEncoder23invalidateAndReturnNullEv(
-    QStringEncoder *self) {
-  return new QByteArray(self->invalidateAndReturnNull());
-}
 
-//  QByteArray QStringEncoder::encodeAsByteArrayImpl(QStringView in)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN14QStringEncoder21encodeAsByteArrayImplE11QStringView(
-    QStringEncoder *self,
-    const QString *in) {
-  return new QByteArray(self->encodeAsByteArrayImpl(QStringView(*in)));
-}
 
-//  QByteArray QStringEncoder::encodeAsByteArray(QStringView in)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN14QStringEncoder17encodeAsByteArrayE11QStringView(
-    QStringEncoder *self,
-    const QString *in) {
-  return new QByteArray(self->encodeAsByteArray(QStringView(*in)));
-}
 
 //  a QStringEncoder::FinalizeResult a ritual of QStringEncoder gave
 extern "C" Q_DECL_EXPORT

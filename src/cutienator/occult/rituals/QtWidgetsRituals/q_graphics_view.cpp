@@ -10,16 +10,16 @@
 #include <QtCore/qrect.h>
 #include <QtGui/qtransform.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicsitem.h>
-#endif
 #include <QtGui/qpolygon.h>
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qbrush.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QGraphicsView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -2037,14 +2037,6 @@ void ritual_ZN13QGraphicsView13setupViewportEP7QWidget(
   self->setupViewport(widget);
 }
 
-//  QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QGraphicsView *ritual_ZN13QGraphicsViewC1ER20QGraphicsViewPrivateP7QWidget(
-    QGraphicsViewPrivate *a0,
-    QWidget *parent) {
-  return new CuteQGraphicsView(*a0, parent);
-}
-
 //  bool QGraphicsView::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN13QGraphicsView5eventEP6QEvent(
@@ -2262,20 +2254,6 @@ void ritual_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK24QStyleOp
     QGraphicsItem **items,
     const QStyleOptionGraphicsItem *options) {
   self->drawItems(painter, numItems, items, options);
-}
-
-//  QGraphicsViewPrivate *QGraphicsView::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsViewPrivate *ritual_ZN13QGraphicsView6d_funcEv(
-    QGraphicsView *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsViewPrivate *QGraphicsView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsViewPrivate *ritual_ZNK13QGraphicsView6d_funcEv(
-    const QGraphicsView *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsView, for the function named by
@@ -2549,6 +2527,22 @@ void ritual_own_ZN13QGraphicsView14drawForegroundEP8QPainterRK6QRectF(
       *rect);
 }
 
+//  void QGraphicsView::drawItems(QPainter *painter, int numItems,
+//      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK24QStyleOptionGraphicsItem(
+    QGraphicsView *self,
+    QPainter *painter,
+    int numItems,
+    QGraphicsItem **items,
+    const QStyleOptionGraphicsItem *options) {
+  static_cast<OwnQGraphicsView *>(self)->OwnQGraphicsView::drawItems(
+      painter,
+      numItems,
+      items,
+      options);
+}
+
 //  QList<QGraphicsView *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QGraphicsView *> *ritual_list_make_QGraphicsView_ptr() {
@@ -2582,34 +2576,6 @@ QGraphicsView *ritual_list_at_QGraphicsView_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGraphicsView_ptr(QList<QGraphicsView *> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  void QGraphicsView::drawItems(QPainter *painter, int numItems,
-//      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK24QStyleOptionGraphicsItem(
-    QGraphicsView *self,
-    QPainter *painter,
-    int numItems,
-    QGraphicsItem **items,
-    const QStyleOptionGraphicsItem *options) {
-  static_cast<OwnQGraphicsView *>(self)->OwnQGraphicsView::drawItems(
-      painter,
-      numItems,
-      items,
-      options);
 }
 
 //  the QMetaType of QList<QGraphicsView *>, as QMetaType::fromType gives it

@@ -16,33 +16,21 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QSerialPortInfoPrivate',
     'QSerialPort',
     'QSerialPortInfo',
-    'QWinOverlappedIoNotifier',
-    'QSerialPortErrorInfo',
-    'QSerialPortPrivate',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_serial_port_info_private import QSerialPortInfoPrivate
   from ._q_serial_port import QSerialPort
   from ._q_serial_port_info import QSerialPortInfo
-  from ._q_win_overlapped_io_notifier import QWinOverlappedIoNotifier
-  from ._q_serial_port_error_info import QSerialPortErrorInfo
-  from ._q_serial_port_private import QSerialPortPrivate
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QSerialPortInfoPrivate': '_q_serial_port_info_private',
       'QSerialPort': '_q_serial_port',
       'QSerialPortInfo': '_q_serial_port_info',
-      'QWinOverlappedIoNotifier': '_q_win_overlapped_io_notifier',
-      'QSerialPortErrorInfo': '_q_serial_port_error_info',
-      'QSerialPortPrivate': '_q_serial_port_private',
   }
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
@@ -54,7 +42,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtSerialPort import QSerialPortPrivate'. Python calls
+    as by 'from cutienator.QtSerialPort import QSerialPortInfo'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

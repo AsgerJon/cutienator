@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomNotationPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomNotationPrivate = WAIT['QDomNotationPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomNotation(QDomNode):
@@ -48,7 +33,7 @@ class QDomNotation(QDomNode):
 
   Every function of Qt's QDomNotation that has a ritual and that Python can
   call so far, 3 names in all: 'publicId', 'systemId', 'nodeType'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +42,11 @@ class QDomNotation(QDomNode):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDomNotation::~QDomNotation()': the destructor: Python removes its
     C++ QDomNotation by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 8 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -83,12 +73,6 @@ class QDomNotation(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNotation'
-
-  #  What C++ makes a QDomNotation of, unasked, where a QDomNotation is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDomNotation is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomNotationPrivate',)
 
   #  Qt's '~QDomNotation()'. Naming it makes this a value class: Python owns
   #  every C++ QDomNotation behind a cute one, and removes it by this ritual.
@@ -213,29 +197,6 @@ class QDomNotation(QDomNode):
     #  QDomNotation::QDomNotation(const QDomNotation &notation)
     self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomNotationC1ERKS_', self._valueOf(notation),
-    ))
-
-  @overload(QDomNotationPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomNotationPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomNotation::QDomNotation(QDomNotationPrivate *a0)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomnotation.html#QDomNotation
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomNotationPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomNotation::QDomNotation(QDomNotationPrivate *a0)
-    self._noteCreation(QDomNotation, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN12QDomNotationC1EP19QDomNotationPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

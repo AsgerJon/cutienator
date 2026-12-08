@@ -126,8 +126,7 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QDesktopServices13setUrlHandlerERK7QStringP7QObjectPKc',
-        scheme, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(method),
+        scheme, CuteMixin._addressOf(receiver), CuteMixin._bytesOf(method),
     )
 
   @staticmethod

@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QTimerEvent
   from ..QtGui import QKeyEvent, QWheelEvent
-  from . import QAbstractSliderPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractSliderPrivate = WAIT['QAbstractSliderPrivate']
   QEvent = WAIT['QEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QTimerEvent = WAIT['QTimerEvent']
@@ -50,7 +48,7 @@ class QAbstractSlider(QWidget):
   -----------
 
   Every function of Qt's QAbstractSlider that has a ritual and that Python
-  can call so far, 41 names in all: 'metaObject', 'tr', 'orientation',
+  can call so far, 40 names in all: 'metaObject', 'tr', 'orientation',
   'setMinimum', 'minimum', 'setMaximum', 'maximum', 'setSingleStep',
   'singleStep', 'setPageStep', 'pageStep', 'setTracking', 'hasTracking',
   'setSliderDown', 'isSliderDown', 'setSliderPosition', 'sliderPosition',
@@ -59,8 +57,8 @@ class QAbstractSlider(QWidget):
   'setRange', 'valueChanged', 'sliderPressed', 'sliderMoved',
   'sliderReleased', 'rangeChanged', 'actionTriggered', 'event',
   'setRepeatAction', 'repeatAction', 'sliderChange', 'keyPressEvent',
-  'timerEvent', 'wheelEvent', 'changeEvent', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'timerEvent', 'wheelEvent', 'changeEvent'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,14 +69,11 @@ class QAbstractSlider(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSlider::~QAbstractSlider()': the destructor: Python never
     removes a C++ QAbstractSlider.
-  - Qt's 'const QAbstractSliderPrivate *QAbstractSlider::d_func() const':
-    takes in Python what 'QAbstractSliderPrivate *QAbstractSlider::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 51 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 51 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -185,12 +180,6 @@ class QAbstractSlider(QWidget):
       'valueChanged', 'sliderPressed', 'sliderMoved', 'sliderReleased',
       'rangeChanged', 'actionTriggered',
   )
-
-  #  What C++ makes a QAbstractSlider of, unasked, where a QAbstractSlider is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QAbstractSlider is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractSliderPrivate',)
 
   #  A C++ QAbstractSlider Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -661,41 +650,6 @@ class QAbstractSlider(QWidget):
         self._addressOf(parent),
     ))
 
-  @overload(QAbstractSliderPrivate)
-  @overload(QAbstractSliderPrivate, QWidget)
-  @overload(QAbstractSliderPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractSliderPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractslider.html#QAbstractSlider
-
-    Parameters
-    ----------
-
-    dd : QAbstractSliderPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
-    #      *parent)
-    self._noteCreation(QAbstractSlider, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN15QAbstractSliderC1ER22QAbstractSliderPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -950,21 +904,3 @@ class QAbstractSlider(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractSlider11changeEventEP6QEvent'
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QAbstractSliderPrivate]:
-    """
-    Calls Qt's 'QAbstractSliderPrivate *QAbstractSlider::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractslider.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractSliderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSliderPrivate *QAbstractSlider::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstractSlider6d_funcEv')
-    from . import QAbstractSliderPrivate
-    return QAbstractSliderPrivate._cuteAt(address)

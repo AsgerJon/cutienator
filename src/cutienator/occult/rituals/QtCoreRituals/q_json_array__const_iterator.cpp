@@ -2,7 +2,7 @@
 //  QtCore/qjsonarray.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qjsonarray.h>
 #include <QtCore/qjsonvalue.h>
-#include <QtCore/qcompare.h>
+#include <QtCore/qmetatype.h>
 
 //  QJsonArray::const_iterator::const_iterator()
 extern "C" Q_DECL_EXPORT
@@ -135,28 +135,6 @@ qsizetype ritual_ZNK10QJsonArray14const_iteratormiES0_(
   return self->operator-(*j);
 }
 
-//  bool QJsonArray::const_iterator::comparesEqual_helper(const
-//      const_iterator &lhs, const const_iterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN10QJsonArray14const_iterator20comparesEqual_helperERKS0_S2_(
-    const QJsonArray::const_iterator *lhs,
-    const QJsonArray::const_iterator *rhs) {
-  return QJsonArray::const_iterator::comparesEqual_helper(*lhs, *rhs);
-}
-
-//  Qt::strong_ordering
-//      QJsonArray::const_iterator::compareThreeWay_helper(const
-//      const_iterator &lhs, const const_iterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN10QJsonArray14const_iterator22compareThreeWay_helperERKS0_S2_(
-    const QJsonArray::const_iterator *lhs,
-    const QJsonArray::const_iterator *rhs) {
-  return new Qt::strong_ordering(
-      QJsonArray::const_iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
-
 //  bool operator==(const const_iterator &lhs, const const_iterator &rhs)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZeqRKN10QJsonArray14const_iteratorES2_(
@@ -211,23 +189,6 @@ void ritual_ZN10QJsonArray14const_iteratorD1Ev(
     QJsonArray::const_iterator *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QJsonValueConstRef QJsonArray::const_iterator::item
-extern "C" Q_DECL_EXPORT
-QJsonValueConstRef *ritual_get_10QJsonArray14const_iterator4item(
-    QJsonArray::const_iterator *self) {
-  return &self->item;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QJsonArray::const_iterator, as QMetaType::fromType gives
 //      it

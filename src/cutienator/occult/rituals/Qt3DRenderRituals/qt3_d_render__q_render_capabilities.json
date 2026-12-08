@@ -112,12 +112,6 @@
     "ritual_ZNK10Qt3DRender19QRenderCapabilities26maxComputeSharedMemorySizeEv": [
       "int", "address"
     ],
-    "ritual_ZN10Qt3DRender19QRenderCapabilities6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender19QRenderCapabilities6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderCapabilities": [
       "bool", "address", "chars", "address"
     ],

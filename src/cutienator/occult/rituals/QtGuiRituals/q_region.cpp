@@ -418,36 +418,11 @@ QDataStream *ritual_ZrsR11QDataStreamR7QRegion(
 }
 #endif  // !defined(QT_NO_DATASTREAM)
 
-//  QRegion QRegion::copy() const
-extern "C" Q_DECL_EXPORT
-QRegion *ritual_ZNK7QRegion4copyEv(const QRegion *self) {
-  return new QRegion(self->copy());
-}
 
-//  void QRegion::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QRegion6detachEv(QRegion *self) {
-  self->detach();
-}
 
 #if !defined(QT_NO_DATASTREAM)
-//  void QRegion::exec(const QByteArray &ba, int ver, QDataStream::ByteOrder
-//      byteOrder)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QRegion4execERK10QByteArrayiN11QDataStream9ByteOrderE(
-    QRegion *self,
-    const QByteArray *ba,
-    int ver,
-    QDataStream::ByteOrder byteOrder) {
-  self->exec(*ba, ver, byteOrder);
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
-//  void QRegion::cleanUp(QRegionData *x)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QRegion7cleanUpEPNS_11QRegionDataE(QRegion::QRegionData *x) {
-  QRegion::cleanUp(x);
-}
 
 //  a QRegion::const_reverse_iterator a ritual of QRegion gave
 extern "C" Q_DECL_EXPORT
@@ -466,19 +441,7 @@ void ritual_drop_QRegion__QSpan_const_QRect(QSpan<const QRect> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member struct QRegionData * QRegion::d
-extern "C" Q_DECL_EXPORT
-struct QRegion::QRegionData *ritual_get_7QRegion1d(QRegion *self) {
-  return self->d;
-}
 
-//  writes the data member struct QRegionData * QRegion::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QRegion1d(
-    QRegion *self,
-    struct QRegion::QRegionData *value) {
-  self->d = value;
-}
 
 //  Written by hand on 2026-12-06, for QRegion.rects: the rectangle at
 //  'index' of Qt's 'QSpan<const QRect> QRegion::rects() const', as a new

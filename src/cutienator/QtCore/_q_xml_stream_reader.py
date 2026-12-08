@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -20,15 +19,13 @@ from . import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QIODevice, QXmlStreamAttributes
-  from . import QXmlStreamEntityDeclaration, QXmlStreamEntityResolver
-  from . import QXmlStreamNamespaceDeclaration, QXmlStreamNotationDeclaration
-  from . import QXmlStreamReaderPrivate
+  from . import QIODevice, QXmlStreamAttributes, QXmlStreamEntityDeclaration
+  from . import QXmlStreamEntityResolver, QXmlStreamNamespaceDeclaration
+  from . import QXmlStreamNotationDeclaration
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QXmlStreamEntityResolver = WAIT['QXmlStreamEntityResolver']
   QXmlStreamNamespaceDeclaration = WAIT['QXmlStreamNamespaceDeclaration']
@@ -47,7 +44,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamReader that has a ritual and that Python
-  can call so far, 58 names in all: 'setDevice', 'device', 'addData',
+  can call so far, 56 names in all: 'setDevice', 'device', 'addData',
   'clear', 'atEnd', 'readNext', 'readNextStartElement', 'skipCurrentElement',
   'readRawInnerData', 'tokenType', 'tokenString', 'setNamespaceProcessing',
   'namespaceProcessing', 'isStartDocument', 'isEndDocument',
@@ -62,23 +59,19 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   'addExtraNamespaceDeclarations', 'notationDeclarations',
   'entityDeclarations', 'dtdName', 'dtdPublicId', 'dtdSystemId',
   'entityExpansionLimit', 'setEntityExpansionLimit', 'raiseError',
-  'errorString', 'error', 'hasError', 'setEntityResolver', 'entityResolver',
-  'addDataImpl', 'd_func'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  'errorString', 'error', 'hasError', 'setEntityResolver', 'entityResolver'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlStreamReader::~QXmlStreamReader()': the destructor: Python
     never removes a C++ QXmlStreamReader.
-  - Qt's 'const QXmlStreamReaderPrivate *QXmlStreamReader::d_func() const':
-    takes in Python what 'QXmlStreamReaderPrivate
-    *QXmlStreamReader::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 68 functions Qt declares: 2 a template; 2 forbidden.
+  8 of the 68 functions Qt declares: 4 not a gap; 2 a template; 2 forbidden.
 
   What to expect
   --------------
@@ -135,176 +128,6 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     DTD = Kee[int](8)
     EntityReference = Kee[int](9)
     ProcessingInstruction = Kee[int](10)
-
-  #  The classes Qt writes inside QXmlStreamReader, each a class in here as
-  #  in C++.
-
-  class PrivateConstructorTag(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QXmlStreamReader::PrivateConstructorTag: a plain
-    Python object standing in front of one C++
-    QXmlStreamReader::PrivateConstructorTag.
-
-    C++ hands a QXmlStreamReader::PrivateConstructorTag around as a copy, so
-    every C++ QXmlStreamReader::PrivateConstructorTag behind a cute one is
-    Python's own: it is removed, by the ritual named in '__delete_ritual__',
-    when the cute object goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QXmlStreamReader::PrivateConstructorTag yet. It can
-    be made from Python, in 2 ways; see '__init__'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's
-      'QXmlStreamReader::PrivateConstructorTag::~PrivateConstructorTag()':
-      the destructor: Python removes its C++
-      QXmlStreamReader::PrivateConstructorTag by it, and has no other use for
-      it.
-
-    What to expect
-    --------------
-
-    - The C++ QXmlStreamReader::PrivateConstructorTag is created at the first
-      use, not by 'QXmlStreamReader::PrivateConstructorTag(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QXmlStreamReader::PrivateConstructorTag back gives
-      a copy the ritual made for Python, in a new cute
-      QXmlStreamReader::PrivateConstructorTag.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QXmlStreamReader::PrivateConstructorTag'
-
-    #  Qt's '~QXmlStreamReader::PrivateConstructorTag()'. Naming it makes
-    #  this a value class: Python owns every C++
-    #  QXmlStreamReader::PrivateConstructorTag behind a cute one, and removes
-    #  it by this ritual.
-    __delete_ritual__ = (
-        'ritual_ZN16QXmlStreamReader21PrivateConstructorTagD1Ev')
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> PrivateConstructorTag:
-      """
-      Gives a new QXmlStreamReader::PrivateConstructorTag made by Qt's copy
-      constructor: a C++ QXmlStreamReader::PrivateConstructorTag of its own,
-      which Python owns, holding what this one holds.
-      """
-      return QXmlStreamReader.PrivateConstructorTag(self)
-
-    def __deepcopy__(self, memo: dict) -> PrivateConstructorTag:
-      """As '__copy__': C++ copies a QXmlStreamReader::PrivateConstructorTag whole."""
-      return QXmlStreamReader.PrivateConstructorTag(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QXmlStreamReader::PrivateConstructorTag::PrivateConstructorTag()',
-      which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qxmlstreamreader-privateconstructortag.html
-      """
-      #  QXmlStreamReader::PrivateConstructorTag::PrivateConstructorTag()
-      self._noteCreation(
-          QXmlStreamReader.PrivateConstructorTag, lambda: Rituals.callFrom(
-              'QtCore',
-              'ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev',
-          ))
-
-    @overload(THIS)
-    def __init__(
-        self,
-        other: QXmlStreamReader.PrivateConstructorTag,
-    ) -> None:
-      """
-      Notes what was given, for Qt's
-      'QXmlStreamReader::PrivateConstructorTag::PrivateConstructorTag(const
-      QXmlStreamReader::PrivateConstructorTag &other)', which is called at
-      the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qxmlstreamreader-privateconstructortag.html
-
-      Parameters
-      ----------
-
-      other : QXmlStreamReader.PrivateConstructorTag
-        Passed on as a value: Qt reads the C++
-        QXmlStreamReader::PrivateConstructorTag, which stays Python's own.
-      """
-      #  QXmlStreamReader::PrivateConstructorTag::PrivateConstructorTag(const
-      #      QXmlStreamReader::PrivateConstructorTag &other)
-      self._noteCreation(
-          QXmlStreamReader.PrivateConstructorTag, lambda: Rituals.callFrom(
-              'QtCore',
-              'ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1ERKS0_',
-              self._valueOf(other),
-          ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1091,36 +914,6 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN16QXmlStreamReaderC1E14QAnyStringView', data,
     ))
 
-  @overload(QByteArray, PrivateConstructorTag)
-  def __init__(self, data: QByteArray, a1: PrivateConstructorTag) -> None:
-    """
-    Notes what was given, for Qt's 'QXmlStreamReader::QXmlStreamReader(const
-    QByteArray &data, PrivateConstructorTag a1)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qxmlstreamreader.html#QXmlStreamReader
-
-    Parameters
-    ----------
-
-    data : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    a1 : PrivateConstructorTag
-      Passed on as a value: Qt reads the C++
-      QXmlStreamReader::PrivateConstructorTag, which stays Python's own.
-    """
-    #  QXmlStreamReader::QXmlStreamReader(const QByteArray &data,
-    #      PrivateConstructorTag a1)
-    self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QXmlStreamReaderC1ERK10QByteArrayNS_21PrivateConstructo'
-        'rTagE',
-        self._valueOf(data), self._valueOf(a1),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1335,41 +1128,3 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QXmlStreamReader10raiseErrorERK7QString', message,
     )
-
-  @overload(QByteArray)
-  def addDataImpl(self, data: QByteArray) -> None:
-    """
-    Calls Qt's 'void QXmlStreamReader::addDataImpl(const QByteArray &data)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamreader.html#addDataImpl
-
-    Parameters
-    ----------
-
-    data : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-    """
-    #  void QXmlStreamReader::addDataImpl(const QByteArray &data)
-    self.uglySide.call(
-        'ritual_ZN16QXmlStreamReader11addDataImplERK10QByteArray',
-        self._valueOf(data),
-    )
-
-  def d_func(self) -> Optional[QXmlStreamReaderPrivate]:
-    """
-    Calls Qt's 'QXmlStreamReaderPrivate *QXmlStreamReader::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamreader.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXmlStreamReaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXmlStreamReaderPrivate *QXmlStreamReader::d_func()
-    address = self.uglySide.call('ritual_ZN16QXmlStreamReader6d_funcEv')
-    from . import QXmlStreamReaderPrivate
-    return QXmlStreamReaderPrivate._cuteAt(address)

@@ -358,8 +358,7 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
       raise TypeException('styleObject', value, QObject, NoneType)
     #  writes the data member QObject * QStyleOption::styleObject
     self.uglySide.call(
-        'ritual_set_12QStyleOption11styleObject',
-        self._addressOf(value, 'QObject'),
+        'ritual_set_12QStyleOption11styleObject', self._addressOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

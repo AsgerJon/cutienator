@@ -17,12 +17,6 @@
     "ritual_ZN29QWaylandQuickShellSurfaceItem2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN29QWaylandQuickShellSurfaceItem6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK29QWaylandQuickShellSurfaceItem6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN29QWaylandQuickShellSurfaceItemC1EP10QQuickItem": [
       "address", "address"
     ],
@@ -71,9 +65,6 @@
     ],
     "ritual_ZN29QWaylandQuickShellSurfaceItem20staysOnBottomChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN29QWaylandQuickShellSurfaceItemC1ER36QWaylandQuickShellSurfaceItemPrivateP10QQuickItem": [
-      "address", "address", "address"
     ],
     "ritual_take_QWaylandQuickShellSurfaceItem": [
       "bool", "address", "chars", "address"

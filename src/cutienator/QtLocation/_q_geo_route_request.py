@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -43,14 +43,13 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRouteRequest that has a ritual and that Python
-  can call so far, 23 names in all: 'swap', '__eq__', '__ne__',
+  can call so far, 22 names in all: 'swap', '__eq__', '__ne__',
   'setWaypoints', 'waypoints', 'setExcludeAreas', 'excludeAreas',
   'setNumberAlternativeRoutes', 'numberAlternativeRoutes', 'setTravelModes',
   'travelModes', 'setFeatureWeight', 'featureWeight', 'featureTypes',
   'setRouteOptimization', 'routeOptimization', 'setSegmentDetail',
   'segmentDetail', 'setManeuverDetail', 'maneuverDetail', 'setDepartureTime',
-  'departureTime', 'isEqual'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'departureTime'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +63,11 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoRouteRequest &QGeoRouteRequest::operator=(QGeoRouteRequest
     &&other)': assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 30 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -403,26 +407,6 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QGeoRouteRequest) -> bool:
-    """
-    Calls Qt's 'bool QGeoRouteRequest::isEqual(const QGeoRouteRequest &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeorouterequest.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QGeoRouteRequest
-      Passed on as a value: Qt reads the C++ QGeoRouteRequest, which stays
-      Python's own.
-    """
-    #  bool QGeoRouteRequest::isEqual(const QGeoRouteRequest &other) const
-    return self.uglySide.call(
-        'ritual_ZNK16QGeoRouteRequest7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -851,22 +835,3 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QGeoRouteRequest4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QMap<QGeoRouteRequest::FeatureType,
-#  QGeoRouteRequest::FeatureWeight>', which
-#  'QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QMap.createSpecialization(
-    QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight, 'enum',
-    keyCrossing='enum',
-    make='ritual_map_make_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    put='ritual_map_put_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    size='ritual_map_size_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    key='ritual_map_key_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    value='ritual_map_value_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    has='ritual_map_has_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    get='ritual_map_get_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-    drop='ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
-)

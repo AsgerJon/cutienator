@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerSettingsInterface that Python can take functions over in. Every QDesignerSettingsInterface
 //  Python makes is one. Each function below asks the Python
@@ -50,42 +51,42 @@ public:
   //  void QDesignerSettingsInterface::beginGroup(const QString &prefix)
   void beginGroup(const QString &prefix) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall0 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall0>(taken[0]);
-      call(this, &prefix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall0>(taken[0]);
+      cuteCall(this, &prefix, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerSettingsInterface::endGroup()
   void endGroup() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall1 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerSettingsInterface::contains(const QString &key) const
   bool contains(const QString &key) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall2 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall2>(taken[2]);
-      bool given = call(this, &key, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &key, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerSettingsInterface::setValue(const QString &key, const
   //      QVariant &value)
   void setValue(const QString &key, const QVariant &value) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall3 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall3>(taken[3]);
-      call(this, &key, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall3>(taken[3]);
+      cuteCall(this, &key, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -95,21 +96,21 @@ public:
       const QString &key,
       const QVariant &defaultValue) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall4 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall4>(taken[4]);
-      const QVariant * given = call(this, &key, &defaultValue, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall4>(taken[4]);
+      const QVariant * cuteGiven = cuteCall(this, &key, &defaultValue, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 
   //  void QDesignerSettingsInterface::remove(const QString &key)
   void remove(const QString &key) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerSettingsInterfaceCall5 call = reinterpret_cast<CuteQDesignerSettingsInterfaceCall5>(taken[5]);
-      call(this, &key, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerSettingsInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerSettingsInterfaceCall5>(taken[5]);
+      cuteCall(this, &key, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -187,12 +188,6 @@ bool ritual_take_QDesignerSettingsInterface(
     void *call) {
   return static_cast<CuteQDesignerSettingsInterface *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerSettingsInterface, as QMetaType::fromType gives
 //      it

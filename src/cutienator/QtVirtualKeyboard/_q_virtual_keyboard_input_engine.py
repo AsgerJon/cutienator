@@ -31,7 +31,6 @@ else:
   QTimerEvent = WAIT['QTimerEvent']
   QVariant = WAIT['QVariant']
   QVirtualKeyboardAbstractInputMethod = WAIT['QVirtualKeyboardAbstractInputMethod']
-  QVirtualKeyboardInputContext = WAIT['QVirtualKeyboardInputContext']
   QVirtualKeyboardTrace = WAIT['QVirtualKeyboardTrace']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,8 +50,8 @@ class QVirtualKeyboardInputEngine(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputEngine that has a ritual and
-  that Python can call so far, 39 names in all: 'metaObject', 'tr', 'd_func',
-  'init', 'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
+  that Python can call so far, 32 names in all: 'metaObject', 'tr',
+  'virtualKeyPress', 'virtualKeyCancel', 'virtualKeyRelease',
   'virtualKeyClick', 'inputContext', 'activeKey', 'previousKey',
   'inputMethod', 'setInputMethod', 'inputModes', 'inputMode', 'setInputMode',
   'wordCandidateListModel', 'wordCandidateListVisibleHint',
@@ -61,9 +60,8 @@ class QVirtualKeyboardInputEngine(QObject):
   'inputMethodChanged', 'inputMethodReset', 'inputMethodUpdate',
   'inputModesChanged', 'inputModeChanged', 'patternRecognitionModesChanged',
   'wordCandidateListModelChanged', 'wordCandidateListVisibleHintChanged',
-  'reset', 'update', 'shiftChanged', 'updateSelectionListModels',
-  'updateInputModes', 'timerEvent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'timerEvent'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +70,6 @@ class QVirtualKeyboardInputEngine(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QVirtualKeyboardInputEngine::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardInputEnginePrivate
-    *QVirtualKeyboardInputEngine::d_func() const': takes in Python what
-    'QVirtualKeyboardInputEnginePrivate
-    *QVirtualKeyboardInputEngine::d_func()' takes.
-  - Qt's 'void QVirtualKeyboardInputEngine::qt_qmlMarker_uncreatable()': one
-    of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputEngine::~QVirtualKeyboardInputEngine()': the
     destructor: Python never removes a C++ QVirtualKeyboardInputEngine.
   - Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
@@ -88,7 +80,7 @@ class QVirtualKeyboardInputEngine(QObject):
   What has no ritual
   ------------------
 
-  4 of the 50 functions Qt declares: 2 not a gap; 2 forbidden.
+  14 of the 50 functions Qt declares: 12 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -153,15 +145,6 @@ class QVirtualKeyboardInputEngine(QObject):
     PatternRecognitionDisabled = Kee[int](0)
     Handwriting = Kee[int](1)
     HandwritingRecoginition = Kee[int](1)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QVirtualKeyboardInputEngine::QmlIsUncreatable' of Qt, with the
-    1 names Qt gives in it. C++ keeps these names inside the enum, so the
-    class that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class ReselectFlag(CuteFlags, scoped=True):
     """
@@ -568,37 +551,6 @@ class QVirtualKeyboardInputEngine(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QVirtualKeyboardInputContext)
-  @overload(NoneType)
-  def __init__(
-      self,
-      parent: Optional[QVirtualKeyboardInputContext] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QVirtualKeyboardInputEngine::QVirtualKeyboardInputEngine(
-    QVirtualKeyboardInputContext *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QVirtualKeyboardInputContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QVirtualKeyboardInputEngine::QVirtualKeyboardInputEngine(
-    #      QVirtualKeyboardInputContext *parent)
-    self._noteCreation(QVirtualKeyboardInputEngine, lambda: Rituals.callFrom(
-        'QtVirtualKeyboard',
-        'ritual_ZN27QVirtualKeyboardInputEngineC1EP28QVirtualKeyboardInputC'
-        'ontext',
-        self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -618,37 +570,6 @@ class QVirtualKeyboardInputEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QVirtualKeyboardInputEnginePrivate
-    *QVirtualKeyboardInputEngine::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QVirtualKeyboardInputEnginePrivate *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QVirtualKeyboardInputEnginePrivate
-    #      *QVirtualKeyboardInputEngine::d_func()
-    return self.uglySide.call(
-        'ritual_ZN27QVirtualKeyboardInputEngine6d_funcEv',
-    )
-
-  def init(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardInputEngine::init()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#init
-    """
-    #  void QVirtualKeyboardInputEngine::init()
-    self.uglySide.call('ritual_ZN27QVirtualKeyboardInputEngine4initEv')
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers, bool)
   def virtualKeyPress(
@@ -1056,64 +977,6 @@ class QVirtualKeyboardInputEngine(QObject):
     self.uglySide.call(
         'ritual_ZN27QVirtualKeyboardInputEngine35wordCandidateListVisibleHi'
         'ntChangedEv',
-    )
-
-  def reset(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardInputEngine::reset()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#reset
-    """
-    #  void QVirtualKeyboardInputEngine::reset()
-    self.uglySide.call('ritual_ZN27QVirtualKeyboardInputEngine5resetEv')
-
-  def update(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardInputEngine::update()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#update
-    """
-    #  void QVirtualKeyboardInputEngine::update()
-    self.uglySide.call('ritual_ZN27QVirtualKeyboardInputEngine6updateEv')
-
-  def shiftChanged(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardInputEngine::shiftChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#shiftChanged
-    """
-    #  void QVirtualKeyboardInputEngine::shiftChanged()
-    self.uglySide.call(
-        'ritual_ZN27QVirtualKeyboardInputEngine12shiftChangedEv',
-    )
-
-  def updateSelectionListModels(self) -> None:
-    """
-    Calls Qt's 'void
-    QVirtualKeyboardInputEngine::updateSelectionListModels()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html
-    """
-    #  void QVirtualKeyboardInputEngine::updateSelectionListModels()
-    self.uglySide.call(
-        'ritual_ZN27QVirtualKeyboardInputEngine25updateSelectionListModelsE'
-        'v',
-    )
-
-  def updateInputModes(self) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardInputEngine::updateInputModes()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputengine.html#updateInputModes
-    """
-    #  void QVirtualKeyboardInputEngine::updateInputModes()
-    self.uglySide.call(
-        'ritual_ZN27QVirtualKeyboardInputEngine16updateInputModesEv',
     )
 
   @overload(QTimerEvent)

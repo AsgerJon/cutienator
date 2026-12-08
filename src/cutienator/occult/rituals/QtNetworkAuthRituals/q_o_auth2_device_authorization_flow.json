@@ -73,12 +73,6 @@
     "ritual_ZN30QOAuth2DeviceAuthorizationFlow27refreshTokensImplementationEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QOAuth2DeviceAuthorizationFlow6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK30QOAuth2DeviceAuthorizationFlow6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QOAuth2DeviceAuthorizationFlow": [
       "bool", "address", "chars", "address"
     ],

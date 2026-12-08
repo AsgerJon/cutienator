@@ -8,8 +8,8 @@
   ],
   "sigils": {
     "ritual_ZN25QGraphsThemeDirtyBitFieldC1Ev": ["address"],
-    "ritual_ZN25QGraphsThemeDirtyBitFieldD1Ev": ["nothing", "address"],
     "ritual_ZN25QGraphsThemeDirtyBitFieldC1ERKS_": ["address", "address"],
+    "ritual_ZN25QGraphsThemeDirtyBitFieldD1Ev": ["nothing", "address"],
     "ritual_get_25QGraphsThemeDirtyBitField28plotAreaBackgroundColorDirty": [
       "bool", "address"
     ],
@@ -86,15 +86,21 @@
     "ritual_set_25QGraphsThemeDirtyBitField19labelTextColorDirty": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_25QGraphsThemeDirtyBitField10axisXDirty": ["bool", "address"],
+    "ritual_get_25QGraphsThemeDirtyBitField10axisXDirty": [
+      "bool", "address"
+    ],
     "ritual_set_25QGraphsThemeDirtyBitField10axisXDirty": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_25QGraphsThemeDirtyBitField10axisYDirty": ["bool", "address"],
+    "ritual_get_25QGraphsThemeDirtyBitField10axisYDirty": [
+      "bool", "address"
+    ],
     "ritual_set_25QGraphsThemeDirtyBitField10axisYDirty": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_25QGraphsThemeDirtyBitField10axisZDirty": ["bool", "address"],
+    "ritual_get_25QGraphsThemeDirtyBitField10axisZDirty": [
+      "bool", "address"
+    ],
     "ritual_set_25QGraphsThemeDirtyBitField10axisZDirty": [
       "nothing", "address", "bool"
     ],
@@ -128,7 +134,9 @@
     "ritual_set_25QGraphsThemeDirtyBitField28singleHighlightGradientDirty": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_25QGraphsThemeDirtyBitField10themeDirty": ["bool", "address"],
+    "ritual_get_25QGraphsThemeDirtyBitField10themeDirty": [
+      "bool", "address"
+    ],
     "ritual_set_25QGraphsThemeDirtyBitField10themeDirty": [
       "nothing", "address", "bool"
     ],

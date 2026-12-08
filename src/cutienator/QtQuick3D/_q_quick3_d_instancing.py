@@ -13,10 +13,9 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
-from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQuick3DObject
 
@@ -25,15 +24,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QColor, QQuaternion, QVector3D, QVector4D
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DInstancingPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QQuaternion = WAIT['QQuaternion']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QVector3D = WAIT['QVector3D']
   QVector4D = WAIT['QVector4D']
 
@@ -54,19 +50,18 @@ class QQuick3DInstancing(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DInstancing that has a ritual and that Python
-  can call so far, 32 names in all: 'metaObject', 'tr', 'd_func',
-  'instanceBuffer', 'instanceCountOverride', 'hasTransparency',
-  'depthSortingEnabled', 'shadowBoundsMinimum', 'shadowBoundsMaximum',
-  'instancePosition', 'instanceScale', 'instanceRotation', 'instanceColor',
-  'instanceCustomData', 'setInstanceCountOverride', 'setHasTransparency',
-  'setDepthSortingEnabled', 'setShadowBoundsMinimum',
-  'setShadowBoundsMaximum', 'instanceTableChanged', 'instanceNodeDirty',
-  'instanceCountOverrideChanged', 'hasTransparencyChanged',
-  'depthSortingEnabledChanged', 'shadowBoundsMinimumChanged',
-  'shadowBoundsMaximumChanged', 'getInstanceBuffer', 'markDirty',
-  'calculateTableEntry', 'calculateTableEntryFromQuaternion',
-  'updateSpatialNode', 'getInstanceEntry'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 29 names in all: 'metaObject', 'tr', 'instanceBuffer',
+  'instanceCountOverride', 'hasTransparency', 'depthSortingEnabled',
+  'shadowBoundsMinimum', 'shadowBoundsMaximum', 'instancePosition',
+  'instanceScale', 'instanceRotation', 'instanceColor', 'instanceCustomData',
+  'setInstanceCountOverride', 'setHasTransparency', 'setDepthSortingEnabled',
+  'setShadowBoundsMinimum', 'setShadowBoundsMaximum', 'instanceTableChanged',
+  'instanceNodeDirty', 'instanceCountOverrideChanged',
+  'hasTransparencyChanged', 'depthSortingEnabledChanged',
+  'shadowBoundsMinimumChanged', 'shadowBoundsMaximumChanged',
+  'getInstanceBuffer', 'markDirty', 'calculateTableEntry',
+  'calculateTableEntryFromQuaternion'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,18 +70,17 @@ class QQuick3DInstancing(QQuick3DObject):
     own inner workings.
   - Qt's 'int QQuick3DInstancing::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuick3DInstancingPrivate *QQuick3DInstancing::d_func()
-    const': takes in Python what 'QQuick3DInstancingPrivate
-    *QQuick3DInstancing::d_func()' takes.
-  - Qt's 'void QQuick3DInstancing::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QQuick3DInstancing::~QQuick3DInstancing()': the destructor: Python
     never removes a C++ QQuick3DInstancing.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DInstancing::updateSpatialNode(QSSGRenderGraphObject *node)': not
+    a gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public
+    API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 40 functions Qt declares: 2 not a gap.
+  7 of the 40 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -109,18 +103,6 @@ class QQuick3DInstancing(QQuick3DObject):
     as a memoryview for the call alone; a number Qt takes back through its
     address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
-
-  #  The enums Qt writes inside QQuick3DInstancing, each a class in here as
-  #  in C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DInstancing::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   #  The classes Qt writes inside QQuick3DInstancing, each a class in here as
   #  in C++.
@@ -1061,24 +1043,6 @@ class QQuick3DInstancing(QQuick3DObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QQuick3DInstancingPrivate]:
-    """
-    Calls Qt's 'QQuick3DInstancingPrivate *QQuick3DInstancing::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquick3dinstancing.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuick3DInstancingPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuick3DInstancingPrivate *QQuick3DInstancing::d_func()
-    address = self.uglySide.call('ritual_ZN18QQuick3DInstancing6d_funcEv')
-    from . import QQuick3DInstancingPrivate
-    return QQuick3DInstancingPrivate._cuteAt(address)
-
   def instanceBuffer(self) -> Tuple[QByteArray, int]:
     """
     Calls Qt's 'QByteArray QQuick3DInstancing::instanceBuffer(int
@@ -1348,73 +1312,3 @@ class QQuick3DInstancing(QQuick3DObject):
     """
     #  void QQuick3DInstancing::markDirty()
     self.uglySide.call('ritual_ZN18QQuick3DInstancing9markDirtyEv')
-
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DInstancing::updateSpatialNode(QSSGRenderGraphObject *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dinstancing.html#updateSpatialNode
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DInstancing::updateSpatialNode(QSSGRenderGraphObject
-    #      *node)
-    ritual = (
-        'ritual_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGrap'
-        'hObject')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRend'
-          'erGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)
-
-  @overload(int)
-  def getInstanceEntry(self, index: int) -> Optional[InstanceTableEntry]:
-    """
-    Calls Qt's 'const InstanceTableEntry
-    *QQuick3DInstancing::getInstanceEntry(int index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dinstancing.html#getInstanceEntry
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    Optional[InstanceTableEntry]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const InstanceTableEntry *QQuick3DInstancing::getInstanceEntry(int
-    #      index)
-    address = self.uglySide.call(
-        'ritual_ZN18QQuick3DInstancing16getInstanceEntryEi', index,
-    )
-    return QQuick3DInstancing.InstanceTableEntry._cuteAt(address)

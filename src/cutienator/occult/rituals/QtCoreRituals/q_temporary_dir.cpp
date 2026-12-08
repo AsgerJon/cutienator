@@ -4,6 +4,7 @@
 #if QT_CONFIG(temporaryfile)
 #include <QtCore/qtemporarydir.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QTemporaryDir::QTemporaryDir()
 extern "C" Q_DECL_EXPORT
@@ -90,38 +91,6 @@ QString *ritual_ZNK13QTemporaryDir8filePathERK7QString(
     const QString *fileName) {
   return new QString(self->filePath(*fileName));
 }
-
-#endif  // QT_CONFIG(temporaryfile)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(temporaryfile)
-
-//  reads the data member QTemporaryDirPrivate * QTemporaryDir::d_ptr
-extern "C" Q_DECL_EXPORT
-QTemporaryDirPrivate *ritual_get_13QTemporaryDir5d_ptr(QTemporaryDir *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QTemporaryDirPrivate * QTemporaryDir::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTemporaryDir5d_ptr(
-    QTemporaryDir *self,
-    QTemporaryDirPrivate *value) {
-  self->d_ptr = value;
-}
-
-#endif  // QT_CONFIG(temporaryfile)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(temporaryfile)
 
 //  the QMetaType of QTemporaryDir, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

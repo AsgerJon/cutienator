@@ -93,13 +93,6 @@ void ritual_ZN10QPlaceUser7setNameERK7QString(
   self->setName(*name);
 }
 
-//  bool QPlaceUser::isEqual(const QPlaceUser &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK10QPlaceUser7isEqualERKS_(
-    const QPlaceUser *self,
-    const QPlaceUser *other) {
-  return self->isEqual(*other);
-}
 
 //  Added by hand on 2026-11-30: the rituals of QMap<QString, QPlaceUser>,
 //  which the cute class calls; written as the generator writes those of

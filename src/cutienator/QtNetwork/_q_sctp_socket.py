@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QNetworkDatagram, QSctpSocketPrivate
+  from . import QNetworkDatagram
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,11 +45,10 @@ class QSctpSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QSctpSocket that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'close',
+  call so far, 11 names in all: 'metaObject', 'tr', 'close',
   'disconnectFromHost', 'setMaximumChannelCount', 'maximumChannelCount',
   'isInDatagramMode', 'readDatagram', 'writeDatagram', 'readData',
-  'readLineData', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'readLineData'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +59,11 @@ class QSctpSocket(QTcpSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSctpSocket::~QSctpSocket()': the destructor: Python never removes
     a C++ QSctpSocket.
-  - Qt's 'const QSctpSocketPrivate *QSctpSocket::d_func() const': takes in
-    Python what 'QSctpSocketPrivate *QSctpSocket::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 21 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -250,7 +247,7 @@ class QSctpSocket(QTcpSocket):
     #  QSctpSocket::QSctpSocket(QObject *parent)
     self._noteCreation(QSctpSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN11QSctpSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,21 +387,3 @@ class QSctpSocket(QTcpSocket):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSctpSocket12readLineDataEPcx'
     return self.uglySide.call(ritual, data[0], maxlen)
-
-  def d_func(self) -> Optional[QSctpSocketPrivate]:
-    """
-    Calls Qt's 'QSctpSocketPrivate *QSctpSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsctpsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSctpSocketPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSctpSocketPrivate *QSctpSocket::d_func()
-    address = self.uglySide.call('ritual_ZN11QSctpSocket6d_funcEv')
-    from . import QSctpSocketPrivate
-    return QSctpSocketPrivate._cuteAt(address)

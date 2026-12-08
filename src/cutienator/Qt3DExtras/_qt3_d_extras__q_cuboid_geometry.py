@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -44,7 +43,7 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   -----------
 
   Every function of Qt's Qt3DExtras::QCuboidGeometry that has a ritual and
-  that Python can call so far, 28 names in all: 'metaObject', 'tr',
+  that Python can call so far, 27 names in all: 'metaObject', 'tr',
   'updateIndices', 'updateVertices', 'xExtent', 'yExtent', 'zExtent',
   'yzMeshResolution', 'xyMeshResolution', 'xzMeshResolution',
   'positionAttribute', 'normalAttribute', 'texCoordAttribute',
@@ -52,8 +51,8 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   'setZExtent', 'setYZMeshResolution', 'setXZMeshResolution',
   'setXYMeshResolution', 'xExtentChanged', 'yExtentChanged',
   'zExtentChanged', 'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
-  'xyMeshResolutionChanged', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'xyMeshResolutionChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +63,11 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QCuboidGeometry::~QCuboidGeometry()': the destructor:
     Python never removes a C++ Qt3DExtras::QCuboidGeometry.
-  - Qt's 'const QCuboidGeometryPrivate *Qt3DExtras::QCuboidGeometry::d_func()
-    const': takes in Python what 'QCuboidGeometryPrivate
-    *Qt3DExtras::QCuboidGeometry::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 36 functions Qt declares: 2 not a gap.
+  5 of the 36 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -151,13 +147,6 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
       'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
       'xyMeshResolutionChanged',
   )
-
-  #  What C++ makes a Qt3DExtras::QCuboidGeometry of, unasked, where a
-  #  Qt3DExtras::QCuboidGeometry is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DExtras::QCuboidGeometry is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DExtras.QCuboidGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QCuboidGeometry Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -572,42 +561,6 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'])
-  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QCuboidGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QCuboidGeometryPrivate &dd,
-    QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometry.html#QCuboidGeometry
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QCuboidGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QCuboidGeometryPrivate
-    #      &dd, QNode *parent)
-    self._noteCreation(QCuboidGeometry, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras15QCuboidGeometryC1ERNS_22QCuboidGeometryPriv'
-        'ateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -783,24 +736,3 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
         '5QSize',
         self._valueOf(xyMeshResolution),
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QCuboidGeometryPrivate]:
-    """
-    Calls Qt's 'QCuboidGeometryPrivate
-    *Qt3DExtras::QCuboidGeometry::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QCuboidGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCuboidGeometryPrivate *Qt3DExtras::QCuboidGeometry::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras15QCuboidGeometry6d_funcEv',
-    )
-    return Qt3DExtras.QCuboidGeometryPrivate._cuteAt(address)

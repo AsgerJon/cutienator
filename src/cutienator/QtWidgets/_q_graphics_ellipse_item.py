@@ -50,25 +50,22 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsEllipseItem that has a ritual and that
-  Python can call so far, 17 names in all: 'rect', 'setRect', 'startAngle',
+  Python can call so far, 16 names in all: 'rect', 'setRect', 'startAngle',
   'setStartAngle', 'spanAngle', 'setSpanAngle', 'boundingRect', 'shape',
   'contains', 'paint', 'isObscuredBy', 'opaqueArea', 'type',
-  'supportsExtension', 'setExtension', 'extension', 'd_func'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'supportsExtension', 'setExtension', 'extension'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsEllipseItem::~QGraphicsEllipseItem()': the destructor:
     Python never removes a C++ QGraphicsEllipseItem.
-  - Qt's 'const QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()
-    const': takes in Python what 'QGraphicsEllipseItemPrivate
-    *QGraphicsEllipseItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 forbidden.
+  4 of the 25 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -211,7 +208,7 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK20QGraphicsEllipseItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QGraphicsEllipseItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -645,19 +642,3 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsellipseitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsEllipseItemPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsEllipseItemPrivate *QGraphicsEllipseItem::d_func()
-    return self.uglySide.call('ritual_ZN20QGraphicsEllipseItem6d_funcEv')

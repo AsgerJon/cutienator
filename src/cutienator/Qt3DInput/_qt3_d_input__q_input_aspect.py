@@ -40,10 +40,9 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
   -----------
 
   Every function of Qt's Qt3DInput::QInputAspect that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'createPhysicalDevice', 'availablePhysicalDevices', 'onRegistered',
-  'onUnregistered', 'onEngineStartup', 'jobsDone', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'createPhysicalDevice', 'availablePhysicalDevices'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,17 +53,11 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QInputAspect::~QInputAspect()': the destructor: Python
     never removes a C++ Qt3DInput::QInputAspect.
-  - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
-    Qt3DInput::QInputAspect::jobsToExecute(qint64 time)': gives a type Python
-    has no way to take yet.
-  - Qt's 'const QInputAspectPrivate *Qt3DInput::QInputAspect::d_func()
-    const': takes in Python what 'QInputAspectPrivate
-    *Qt3DInput::QInputAspect::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 2 not a gap.
+  10 of the 18 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -235,42 +228,7 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DInput::QInputAspect::QInputAspect(QObject *parent)
     self._noteCreation(QInputAspect, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput12QInputAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(WAIT['Qt3DInput.QInputAspectPrivate'], QObject)
-  @overload(WAIT['Qt3DInput.QInputAspectPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DInput.QInputAspectPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#QInputAspect
-
-    Parameters
-    ----------
-
-    dd : Qt3DInput.QInputAspectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QInputAspect, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput12QInputAspectC1ERNS_19QInputAspectPrivateEP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,74 +284,3 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
         name,
     )
     return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
-
-  def onRegistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DInput::QInputAspect::onRegistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#onRegistered
-    """
-    #  void Qt3DInput::QInputAspect::onRegistered()
-    ritual = 'ritual_ZN9Qt3DInput12QInputAspect12onRegisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DInput12QInputAspect12onRegisteredEv'
-    self.uglySide.call(ritual)
-
-  def onUnregistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DInput::QInputAspect::onUnregistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#onUnregistered
-    """
-    #  void Qt3DInput::QInputAspect::onUnregistered()
-    ritual = 'ritual_ZN9Qt3DInput12QInputAspect14onUnregisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DInput12QInputAspect14onUnregisteredEv'
-    self.uglySide.call(ritual)
-
-  def onEngineStartup(self) -> None:
-    """
-    Calls Qt's 'void Qt3DInput::QInputAspect::onEngineStartup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#onEngineStartup
-    """
-    #  void Qt3DInput::QInputAspect::onEngineStartup()
-    ritual = 'ritual_ZN9Qt3DInput12QInputAspect15onEngineStartupEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DInput12QInputAspect15onEngineStartupEv'
-    self.uglySide.call(ritual)
-
-  def jobsDone(self) -> None:
-    """
-    Calls Qt's 'void Qt3DInput::QInputAspect::jobsDone()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#jobsDone
-    """
-    #  void Qt3DInput::QInputAspect::jobsDone()
-    ritual = 'ritual_ZN9Qt3DInput12QInputAspect8jobsDoneEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DInput12QInputAspect8jobsDoneEv'
-    self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[Qt3DInput.QInputAspectPrivate]:
-    """
-    Calls Qt's 'QInputAspectPrivate *Qt3DInput::QInputAspect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QInputAspectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputAspectPrivate *Qt3DInput::QInputAspect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput12QInputAspect6d_funcEv',
-    )
-    return Qt3DInput.QInputAspectPrivate._cuteAt(address)

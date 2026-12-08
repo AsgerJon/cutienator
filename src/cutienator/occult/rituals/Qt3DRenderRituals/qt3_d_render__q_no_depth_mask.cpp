@@ -247,19 +247,7 @@ QString *ritual_ZN10Qt3DRender12QNoDepthMask2trEPKcS2_i(
   return new QString(Qt3DRender::QNoDepthMask::tr(s, c, n));
 }
 
-//  Qt3DRender::QNoDepthMaskPrivate *Qt3DRender::QNoDepthMask::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QNoDepthMaskPrivate *ritual_ZN10Qt3DRender12QNoDepthMask6d_funcEv(
-    Qt3DRender::QNoDepthMask *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QNoDepthMaskPrivate *Qt3DRender::QNoDepthMask::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QNoDepthMaskPrivate *ritual_ZNK10Qt3DRender12QNoDepthMask6d_funcEv(
-    const Qt3DRender::QNoDepthMask *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QNoDepthMask, for the
 //      function named by the key

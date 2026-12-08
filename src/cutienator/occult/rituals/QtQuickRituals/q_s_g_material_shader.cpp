@@ -3,11 +3,8 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgmaterialshader.h>
 #include <QtCore/qstring.h>
-#include <QtGui/QtGui>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/rhi/qshader.h>
 #include <cstring>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qmetatype.h>
 
 //  A QSGMaterialShader that Python can take functions over in. Every QSGMaterialShader
 //  Python makes is one. Each function below asks the Python
@@ -177,27 +174,6 @@ int ritual_ZNK17QSGMaterialShader25combinedImageSamplerCountEi(
   return self->combinedImageSamplerCount(binding);
 }
 
-//  QSGMaterialShaderPrivate *QSGMaterialShader::d_func()
-extern "C" Q_DECL_EXPORT
-QSGMaterialShaderPrivate *ritual_ZN17QSGMaterialShader6d_funcEv(
-    QSGMaterialShader *self) {
-  return self->d_func();
-}
-
-//  const QSGMaterialShaderPrivate *QSGMaterialShader::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSGMaterialShaderPrivate *ritual_ZNK17QSGMaterialShader6d_funcEv(
-    const QSGMaterialShader *self) {
-  return self->d_func();
-}
-
-//  QSGMaterialShader::QSGMaterialShader(QSGMaterialShaderPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSGMaterialShader *ritual_ZN17QSGMaterialShaderC1ER24QSGMaterialShaderPrivate(
-    QSGMaterialShaderPrivate *dd) {
-  return new CuteQSGMaterialShader(*dd);
-}
-
 //  void QSGMaterialShader::setShaderFileName(Stage stage, const QString
 //      &filename)
 extern "C" Q_DECL_EXPORT
@@ -219,20 +195,21 @@ void ritual_ZN17QSGMaterialShader17setShaderFileNameENS_5StageERK7QStringi(
   self->setShaderFileName(stage, *filename, viewCount);
 }
 
-//  void QSGMaterialShader::setShader(Stage stage, const QShader &shader)
+//  a Python function taken by a CuteQSGMaterialShader, for the function
+//      named by the key
 extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSGMaterialShader9setShaderENS_5StageERK7QShader(
+bool ritual_take_QSGMaterialShader(
     QSGMaterialShader *self,
-    QSGMaterialShader::Stage stage,
-    const QShader *shader) {
-  self->setShader(stage, *shader);
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSGMaterialShader *>(self)->take(key, call);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  the QMetaType of QSGMaterialShader, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGMaterialShader() {
+  return new QMetaType(QMetaType::fromType<QSGMaterialShader>());
+}
 
 //  bool QSGMaterialShader::updateUniformData(RenderState &state, QSGMaterial
 //      *newMaterial, QSGMaterial *oldMaterial)
@@ -282,20 +259,4 @@ bool ritual_own_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11RenderS
       ps,
       newMaterial,
       oldMaterial);
-}
-
-//  a Python function taken by a CuteQSGMaterialShader, for the function
-//      named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QSGMaterialShader(
-    QSGMaterialShader *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQSGMaterialShader *>(self)->take(key, call);
-}
-
-//  the QMetaType of QSGMaterialShader, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSGMaterialShader() {
-  return new QMetaType(QMetaType::fromType<QSGMaterialShader>());
 }

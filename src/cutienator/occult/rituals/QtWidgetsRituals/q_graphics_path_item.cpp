@@ -9,6 +9,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QGraphicsPathItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -349,10 +350,10 @@ public:
   //  QRectF QGraphicsPathItem::boundingRect() const
   QRectF boundingRect() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall0 call = reinterpret_cast<CuteQGraphicsPathItemCall0>(taken[0]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall0 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall0>(taken[0]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsPathItem::boundingRect();
   }
@@ -362,10 +363,10 @@ public:
   //  QPainterPath QGraphicsPathItem::shape() const
   QPainterPath shape() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall1 call = reinterpret_cast<CuteQGraphicsPathItemCall1>(taken[1]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall1 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall1>(taken[1]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsPathItem::shape();
   }
@@ -375,10 +376,10 @@ public:
   //  bool QGraphicsPathItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall2 call = reinterpret_cast<CuteQGraphicsPathItemCall2>(taken[2]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall2 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsPathItem::contains(point);
   }
@@ -392,10 +393,10 @@ public:
       const QStyleOptionGraphicsItem *option,
       QWidget *widget) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall3 call = reinterpret_cast<CuteQGraphicsPathItemCall3>(taken[3]);
-      call(this, painter, option, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall3 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall3>(taken[3]);
+      cuteCall(this, painter, option, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsPathItem::paint(painter, option, widget);
   }
@@ -405,10 +406,10 @@ public:
   //  bool QGraphicsPathItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall4 call = reinterpret_cast<CuteQGraphicsPathItemCall4>(taken[4]);
-      bool given = call(this, item, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall4 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsPathItem::isObscuredBy(item);
   }
@@ -418,10 +419,10 @@ public:
   //  QPainterPath QGraphicsPathItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall5 call = reinterpret_cast<CuteQGraphicsPathItemCall5>(taken[5]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall5 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall5>(taken[5]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsPathItem::opaqueArea();
   }
@@ -431,10 +432,10 @@ public:
   //  int QGraphicsPathItem::type() const
   int type() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall6 call = reinterpret_cast<CuteQGraphicsPathItemCall6>(taken[6]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall6 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsPathItem::type();
   }
@@ -444,10 +445,10 @@ public:
   //  bool QGraphicsPathItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall7 call = reinterpret_cast<CuteQGraphicsPathItemCall7>(taken[7]);
-      bool given = call(this, static_cast<int>(extension), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall7 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsPathItem::supportsExtension(extension);
   }
@@ -460,10 +461,10 @@ public:
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall8 call = reinterpret_cast<CuteQGraphicsPathItemCall8>(taken[8]);
-      call(this, static_cast<int>(extension), &variant, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall8 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall8>(taken[8]);
+      cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsPathItem::setExtension(extension, variant);
   }
@@ -473,10 +474,10 @@ public:
   //  QVariant QGraphicsPathItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall9 call = reinterpret_cast<CuteQGraphicsPathItemCall9>(taken[9]);
-      const QVariant * given = call(this, &variant, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall9 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall9>(taken[9]);
+      const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsPathItem::extension(variant);
   }
@@ -486,10 +487,10 @@ public:
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall10 call = reinterpret_cast<CuteQGraphicsPathItemCall10>(taken[10]);
-      call(this, phase, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall10 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall10>(taken[10]);
+      cuteCall(this, phase, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::advance(phase);
   }
@@ -502,10 +503,10 @@ public:
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall11 call = reinterpret_cast<CuteQGraphicsPathItemCall11>(taken[11]);
-      bool given = call(this, other, static_cast<int>(mode), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall11 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithItem(other, mode);
   }
@@ -518,10 +519,10 @@ public:
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall12 call = reinterpret_cast<CuteQGraphicsPathItemCall12>(taken[12]);
-      bool given = call(this, &path, static_cast<int>(mode), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall12 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithPath(path, mode);
   }
@@ -532,10 +533,10 @@ public:
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall13 call = reinterpret_cast<CuteQGraphicsPathItemCall13>(taken[13]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall13 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEventFilter(watched, event);
   }
@@ -545,10 +546,10 @@ public:
   //  bool QGraphicsItem::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall14 call = reinterpret_cast<CuteQGraphicsPathItemCall14>(taken[14]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall14 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEvent(event);
   }
@@ -559,10 +560,10 @@ public:
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall15 call = reinterpret_cast<CuteQGraphicsPathItemCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall15 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::contextMenuEvent(event);
   }
@@ -573,10 +574,10 @@ public:
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall16 call = reinterpret_cast<CuteQGraphicsPathItemCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall16 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragEnterEvent(event);
   }
@@ -587,10 +588,10 @@ public:
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall17 call = reinterpret_cast<CuteQGraphicsPathItemCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall17 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragLeaveEvent(event);
   }
@@ -600,10 +601,10 @@ public:
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall18 call = reinterpret_cast<CuteQGraphicsPathItemCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall18 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragMoveEvent(event);
   }
@@ -613,10 +614,10 @@ public:
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall19 call = reinterpret_cast<CuteQGraphicsPathItemCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall19 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dropEvent(event);
   }
@@ -626,10 +627,10 @@ public:
   //  void QGraphicsItem::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall20 call = reinterpret_cast<CuteQGraphicsPathItemCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall20 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::focusInEvent(event);
   }
@@ -639,10 +640,10 @@ public:
   //  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall21 call = reinterpret_cast<CuteQGraphicsPathItemCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall21 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::focusOutEvent(event);
   }
@@ -652,10 +653,10 @@ public:
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall22 call = reinterpret_cast<CuteQGraphicsPathItemCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall22 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverEnterEvent(event);
   }
@@ -665,10 +666,10 @@ public:
   //  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall23 call = reinterpret_cast<CuteQGraphicsPathItemCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall23 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverMoveEvent(event);
   }
@@ -678,10 +679,10 @@ public:
   //  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall24 call = reinterpret_cast<CuteQGraphicsPathItemCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall24 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverLeaveEvent(event);
   }
@@ -691,10 +692,10 @@ public:
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall25 call = reinterpret_cast<CuteQGraphicsPathItemCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall25 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyPressEvent(event);
   }
@@ -704,10 +705,10 @@ public:
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall26 call = reinterpret_cast<CuteQGraphicsPathItemCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall26 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyReleaseEvent(event);
   }
@@ -717,10 +718,10 @@ public:
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall27 call = reinterpret_cast<CuteQGraphicsPathItemCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall27 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mousePressEvent(event);
   }
@@ -730,10 +731,10 @@ public:
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall28 call = reinterpret_cast<CuteQGraphicsPathItemCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall28 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseMoveEvent(event);
   }
@@ -744,10 +745,10 @@ public:
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall29 call = reinterpret_cast<CuteQGraphicsPathItemCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall29 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseReleaseEvent(event);
   }
@@ -758,10 +759,10 @@ public:
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall30 call = reinterpret_cast<CuteQGraphicsPathItemCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall30 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseDoubleClickEvent(event);
   }
@@ -771,10 +772,10 @@ public:
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall31 call = reinterpret_cast<CuteQGraphicsPathItemCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall31 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::wheelEvent(event);
   }
@@ -784,10 +785,10 @@ public:
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall32 call = reinterpret_cast<CuteQGraphicsPathItemCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall32 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::inputMethodEvent(event);
   }
@@ -798,10 +799,10 @@ public:
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall33 call = reinterpret_cast<CuteQGraphicsPathItemCall33>(taken[33]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall33 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall33>(taken[33]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::inputMethodQuery(query);
   }
@@ -814,10 +815,10 @@ public:
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQGraphicsPathItemCall34 call = reinterpret_cast<CuteQGraphicsPathItemCall34>(taken[34]);
-      const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsPathItemCall34 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall34>(taken[34]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::itemChange(change, value);
   }
@@ -941,20 +942,6 @@ QVariant *ritual_ZNK17QGraphicsPathItem9extensionERK8QVariant(
   return new QVariant(self->extension(*variant));
 }
 
-//  QGraphicsPathItemPrivate *QGraphicsPathItem::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsPathItemPrivate *ritual_ZN17QGraphicsPathItem6d_funcEv(
-    QGraphicsPathItem *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsPathItemPrivate *QGraphicsPathItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsPathItemPrivate *ritual_ZNK17QGraphicsPathItem6d_funcEv(
-    const QGraphicsPathItem *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsPathItem, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -963,6 +950,12 @@ bool ritual_take_QGraphicsPathItem(
     const char *key,
     void *call) {
   return static_cast<CuteQGraphicsPathItem *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsPathItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsPathItem() {
+  return new QMetaType(QMetaType::fromType<QGraphicsPathItem>());
 }
 
 //  QRectF QGraphicsPathItem::boundingRect() const
@@ -1019,25 +1012,6 @@ int ritual_own_ZNK17QGraphicsPathItem4typeEv(const QGraphicsPathItem *self) {
   return self->QGraphicsPathItem::type();
 }
 
-//  QVariant QGraphicsPathItem::extension(const QVariant &variant) const
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_own_ZNK17QGraphicsPathItem9extensionERK8QVariant(
-    const QGraphicsPathItem *self,
-    const QVariant *variant) {
-  return new QVariant(
-      static_cast<const OwnQGraphicsPathItem *>(self)->OwnQGraphicsPathItem::extension(
-          *variant));
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
 //  bool QGraphicsPathItem::supportsExtension(Extension extension) const
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK17QGraphicsPathItem17supportsExtensionEN13QGraphicsItem9ExtensionE(
@@ -1059,22 +1033,14 @@ void ritual_own_ZN17QGraphicsPathItem12setExtensionEN13QGraphicsItem9ExtensionER
       *variant);
 }
 
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  the QMetaType of QGraphicsPathItem, as QMetaType::fromType gives it
+//  QVariant QGraphicsPathItem::extension(const QVariant &variant) const
 extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGraphicsPathItem() {
-  return new QMetaType(QMetaType::fromType<QGraphicsPathItem>());
+QVariant *ritual_own_ZNK17QGraphicsPathItem9extensionERK8QVariant(
+    const QGraphicsPathItem *self,
+    const QVariant *variant) {
+  return new QVariant(
+      static_cast<const OwnQGraphicsPathItem *>(self)->OwnQGraphicsPathItem::extension(
+          *variant));
 }
 
 #endif  // QT_CONFIG(graphicsview)

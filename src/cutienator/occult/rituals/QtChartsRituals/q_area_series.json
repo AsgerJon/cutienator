@@ -103,8 +103,6 @@
     "ritual_ZN11QAreaSeries26pointLabelsClippingChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN11QAreaSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QAreaSeries6d_funcEv": ["address", "address"],
     "ritual_take_QAreaSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAreaSeries": ["address"],
     "ritual_own_ZNK11QAreaSeries4typeEv": ["int", "address"]

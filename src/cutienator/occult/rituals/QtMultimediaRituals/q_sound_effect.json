@@ -50,11 +50,7 @@
     "ritual_ZN12QSoundEffect18audioDeviceChangedEv": ["nothing", "address"],
     "ritual_ZN12QSoundEffect4playEv": ["nothing", "address"],
     "ritual_ZN12QSoundEffect4stopEv": ["nothing", "address"],
-    "ritual_ZN12QSoundEffect6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QSoundEffect6d_funcEv": ["address", "address"],
     "ritual_take_QSoundEffect": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QSoundEffect": ["address"],
-    "ritual_get_12QSoundEffect6unused": ["address", "address"],
-    "ritual_set_12QSoundEffect6unused": ["nothing", "address", "address"]
+    "ritual_method_list_QSoundEffect": ["address"]
   }
 }

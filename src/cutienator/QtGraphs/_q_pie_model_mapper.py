@@ -19,13 +19,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QPieModelMapperPrivate, QPieSeries
+  from . import QPieSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
-  QPieModelMapperPrivate = WAIT['QtGraphs:QPieModelMapperPrivate']
   QPieSeries = WAIT['QtGraphs:QPieSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,13 +44,13 @@ class QPieModelMapper(QObject):
   -----------
 
   Every function of Qt's QPieModelMapper that has a ritual and that Python
-  can call so far, 26 names in all: 'metaObject', 'tr', 'd_func', 'series',
+  can call so far, 25 names in all: 'metaObject', 'tr', 'series',
   'setSeries', 'first', 'setFirst', 'count', 'setCount', 'valuesSection',
   'setValuesSection', 'labelsSection', 'setLabelsSection', 'orientation',
   'setOrientation', 'model', 'setModel', 'seriesChanged', 'modelChanged',
   'valuesSectionChanged', 'labelsSectionChanged', 'firstChanged',
   'countChanged', 'orientationChanged', 'onSliceLabelChanged',
-  'onSliceValueChanged'. It can be made from Python, in 2 ways; see
+  'onSliceValueChanged'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,16 +60,13 @@ class QPieModelMapper(QObject):
     own inner workings.
   - Qt's 'int QPieModelMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPieModelMapperPrivate *QPieModelMapper::d_func() const':
-    takes in Python what 'QPieModelMapperPrivate *QPieModelMapper::d_func()'
-    takes.
   - Qt's 'QPieModelMapper::~QPieModelMapper()': the destructor: Python never
     removes a C++ QPieModelMapper.
 
   What has no ritual
   ------------------
 
-  6 of the 38 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 38 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -151,12 +147,6 @@ class QPieModelMapper(QObject):
       'labelsSectionChanged', 'firstChanged', 'countChanged',
       'orientationChanged',
   )
-
-  #  What C++ makes a QPieModelMapper of, unasked, where a QPieModelMapper is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QPieModelMapper is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QPieModelMapperPrivate',)
 
   #  A C++ QPieModelMapper Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -456,42 +446,7 @@ class QPieModelMapper(QObject):
     #  QPieModelMapper::QPieModelMapper(QObject *parent)
     self._noteCreation(QPieModelMapper, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QPieModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QPieModelMapperPrivate)
-  @overload(QPieModelMapperPrivate, QObject)
-  @overload(QPieModelMapperPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QPieModelMapperPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPieModelMapper::QPieModelMapper(QPieModelMapperPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpiemodelmapper.html#QPieModelMapper
-
-    Parameters
-    ----------
-
-    dd : QPieModelMapperPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QPieModelMapper::QPieModelMapper(QPieModelMapperPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QPieModelMapper, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN15QPieModelMapperC1ER22QPieModelMapperPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,24 +468,6 @@ class QPieModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPieModelMapperPrivate]:
-    """
-    Calls Qt's 'QPieModelMapperPrivate *QPieModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpiemodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPieModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPieModelMapperPrivate *QPieModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN15QPieModelMapper6d_funcEv')
-    from . import QPieModelMapperPrivate
-    return QPieModelMapperPrivate._cuteAt(address)
 
   def seriesChanged(self) -> None:
     """

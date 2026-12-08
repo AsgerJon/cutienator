@@ -62,8 +62,6 @@
     "ritual_ZN8QToolBox11changeEventEP6QEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8QToolBox6d_funcEv": ["address", "address"],
-    "ritual_ZNK8QToolBox6d_funcEv": ["address", "address"],
     "ritual_take_QToolBox": ["bool", "address", "chars", "address"],
     "ritual_method_list_QToolBox": ["address"],
     "ritual_own_ZN8QToolBox5eventEP6QEvent": ["bool", "address", "address"],

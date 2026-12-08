@@ -11,6 +11,12 @@
       "bool", "address", "address"
     ],
     "ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1Ev": ["address"],
+    "ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateD1Ev": [
+      "nothing", "address"
+    ],
     "ritual_get_24QStringTokenizerBaseBase15tokenizer_state5start": [
       "long long", "address"
     ],
@@ -28,9 +34,6 @@
     ],
     "ritual_set_24QStringTokenizerBaseBase15tokenizer_state5extra": [
       "nothing", "address", "long long"
-    ],
-    "ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateD1Ev": [
-      "nothing", "address"
     ],
     "ritual_meta_type_QStringTokenizerBaseBase_tokenizer_state": ["address"]
   }

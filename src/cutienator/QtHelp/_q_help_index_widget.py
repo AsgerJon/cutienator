@@ -19,14 +19,13 @@ from ..QtWidgets import QListView
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QUrl
+  from ..QtCore import QMetaObject, QUrl
   from . import QHelpLink
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHelpLink = WAIT['QHelpLink']
-  QModelIndex = WAIT['QModelIndex']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,10 +45,10 @@ class QHelpIndexWidget(QListView):
   -----------
 
   Every function of Qt's QHelpIndexWidget that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'linkActivated',
+  can call so far, 8 names in all: 'metaObject', 'tr', 'linkActivated',
   'linksActivated', 'documentActivated', 'documentsActivated',
-  'filterIndices', 'activateCurrentItem', 'showLink'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'filterIndices', 'activateCurrentItem'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +61,7 @@ class QHelpIndexWidget(QListView):
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  4 of the 14 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -188,20 +187,6 @@ class QHelpIndexWidget(QListView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QHelpIndexWidget::QHelpIndexWidget()',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpindexwidget.html#QHelpIndexWidget
-    """
-    #  QHelpIndexWidget::QHelpIndexWidget()
-    self._noteCreation(QHelpIndexWidget, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN16QHelpIndexWidgetC1Ev',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,23 +360,3 @@ class QHelpIndexWidget(QListView):
     """
     #  void QHelpIndexWidget::activateCurrentItem()
     self.uglySide.call('ritual_ZN16QHelpIndexWidget19activateCurrentItemEv')
-
-  @overload(QModelIndex)
-  def showLink(self, index: QModelIndex) -> None:
-    """
-    Calls Qt's 'void QHelpIndexWidget::showLink(const QModelIndex &index)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhelpindexwidget.html#showLink
-
-    Parameters
-    ----------
-
-    index : QModelIndex
-      Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own.
-    """
-    #  void QHelpIndexWidget::showLink(const QModelIndex &index)
-    self.uglySide.call(
-        'ritual_ZN16QHelpIndexWidget8showLinkERK11QModelIndex',
-        self._valueOf(index),
-    )

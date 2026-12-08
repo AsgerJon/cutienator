@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QObject, QStringList
 
@@ -24,7 +23,6 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QMetaObject = WAIT['QMetaObject']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,10 +42,10 @@ class QQmlPropertyMap(QObject):
   -----------
 
   Every function of Qt's QQmlPropertyMap that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'create', 'value',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'create', 'value',
   'insert', 'clear', 'freeze', 'keys', 'count', 'size', 'isEmpty',
-  'contains', '__getitem__', 'valueChanged', 'updateValue', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'contains', '__getitem__', 'valueChanged', 'updateValue'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,21 +54,16 @@ class QQmlPropertyMap(QObject):
     own inner workings.
   - Qt's 'int QQmlPropertyMap::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQmlPropertyMap::qt_qmlMarker_anonymous()': one of Qt's own
-    inner workings.
   - Qt's 'QQmlPropertyMap::~QQmlPropertyMap()': the destructor: Python never
     removes a C++ QQmlPropertyMap.
   - Qt's 'QVariant QQmlPropertyMap::operator[](const QString &key) const':
     takes in Python what 'QVariant &QQmlPropertyMap::operator[](const QString
     &key)' takes.
-  - Qt's 'const QQmlPropertyMapPrivate *QQmlPropertyMap::d_func() const':
-    takes in Python what 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  5 of the 30 functions Qt declares: 2 not a gap; 2 forbidden; 1 a template.
+  9 of the 30 functions Qt declares: 6 not a gap; 2 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -87,18 +80,6 @@ class QQmlPropertyMap(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QQmlPropertyMap, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsAnonymous(CuteNum, scoped=True):
-    """
-    The enum 'QQmlPropertyMap::QmlIsAnonymous' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,7 +155,7 @@ class QQmlPropertyMap(QObject):
     #  QQmlPropertyMap *QQmlPropertyMap::create(QObject *parent)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMap6createEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QQmlPropertyMap._cuteAt(address)
 
@@ -390,43 +371,7 @@ class QQmlPropertyMap(QObject):
     #  QQmlPropertyMap::QQmlPropertyMap(QObject *parent)
     self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMapC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QMetaObject, QObject)
-  @overload(QMetaObject, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      staticMetaObject: Optional[QMetaObject],
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlPropertyMap::QQmlPropertyMap(const
-    QMetaObject *staticMetaObject, QObject *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlpropertymap.html#QQmlPropertyMap
-
-    Parameters
-    ----------
-
-    staticMetaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQmlPropertyMap::QQmlPropertyMap(const QMetaObject *staticMetaObject,
-    #      QObject *parent)
-    self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlPropertyMapC1EPK11QMetaObjectP7QObject',
-        self._addressOf(staticMetaObject, 'QMetaObject'),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,19 +524,3 @@ class QQmlPropertyMap(QObject):
     address = self.uglySide.call(ritual, key, self._valueOf(input))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertymap.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QQmlPropertyMapPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()
-    return self.uglySide.call('ritual_ZN15QQmlPropertyMap6d_funcEv')

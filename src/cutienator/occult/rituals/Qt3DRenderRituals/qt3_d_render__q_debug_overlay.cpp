@@ -45,17 +45,3 @@ Qt3DRender::QDebugOverlay *ritual_ZN10Qt3DRender13QDebugOverlayC1EPN8Qt3DCore5QN
     Qt3DCore::QNode *parent) {
   return new Qt3DRender::QDebugOverlay(parent);
 }
-
-//  QDebugOverlayPrivate *Qt3DRender::QDebugOverlay::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QDebugOverlayPrivate *ritual_ZN10Qt3DRender13QDebugOverlay6d_funcEv(
-    Qt3DRender::QDebugOverlay *self) {
-  return self->d_func();
-}
-
-//  const QDebugOverlayPrivate *Qt3DRender::QDebugOverlay::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QDebugOverlayPrivate *ritual_ZNK10Qt3DRender13QDebugOverlay6d_funcEv(
-    const Qt3DRender::QDebugOverlay *self) {
-  return self->d_func();
-}

@@ -77,27 +77,8 @@ void ritual_ZN10Qt3DRender19QRenderCaptureReply9completedEv(
   self->completed();
 }
 
-//  QRenderCaptureReplyPrivate *Qt3DRender::QRenderCaptureReply::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderCaptureReplyPrivate *ritual_ZN10Qt3DRender19QRenderCaptureReply6d_funcEv(
-    Qt3DRender::QRenderCaptureReply *self) {
-  return self->d_func();
-}
 
-//  const QRenderCaptureReplyPrivate
-//      *Qt3DRender::QRenderCaptureReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderCaptureReplyPrivate *ritual_ZNK10Qt3DRender19QRenderCaptureReply6d_funcEv(
-    const Qt3DRender::QRenderCaptureReply *self) {
-  return self->d_func();
-}
 
-//  Qt3DRender::QRenderCaptureReply::QRenderCaptureReply(QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderCaptureReply *ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject(
-    QObject *parent) {
-  return new Qt3DRender::QRenderCaptureReply(parent);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists

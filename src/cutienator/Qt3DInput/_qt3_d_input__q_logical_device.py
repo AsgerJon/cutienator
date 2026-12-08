@@ -40,9 +40,9 @@ class QLogicalDevice(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DInput::QLogicalDevice that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'addAction',
-  'removeAction', 'actions', 'addAxis', 'removeAxis', 'axes', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'addAction',
+  'removeAction', 'actions', 'addAxis', 'removeAxis', 'axes'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QLogicalDevice(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QLogicalDevice::~QLogicalDevice()': the destructor:
     Python never removes a C++ Qt3DInput::QLogicalDevice.
-  - Qt's 'const QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func()
-    const': takes in Python what 'QLogicalDevicePrivate
-    *Qt3DInput::QLogicalDevice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -360,23 +357,3 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice10removeAxisEPNS_5QAxisE',
         self._addressOf(axis),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QLogicalDevicePrivate]:
-    """
-    Calls Qt's 'QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qlogicaldevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QLogicalDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput14QLogicalDevice6d_funcEv',
-    )
-    return Qt3DInput.QLogicalDevicePrivate._cuteAt(address)

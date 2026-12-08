@@ -4,6 +4,7 @@
 #include <Qt3DAnimation/qanimationcallback.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A Qt3DAnimation::QAnimationCallback that Python can take functions over in. Every Qt3DAnimation::QAnimationCallback
 //  Python makes is one. Each function below asks the Python
@@ -26,10 +27,10 @@ public:
   //      &value)
   void valueChanged(const QVariant &value) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DAnimation_QAnimationCallbackCall0 call = reinterpret_cast<CuteQt3DAnimation_QAnimationCallbackCall0>(taken[0]);
-      call(this, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DAnimation_QAnimationCallbackCall0 cuteCall = reinterpret_cast<CuteQt3DAnimation_QAnimationCallbackCall0>(taken[0]);
+      cuteCall(this, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -50,6 +51,12 @@ void ritual_ZN13Qt3DAnimation18QAnimationCallback12valueChangedERK8QVariant(
   self->valueChanged(*value);
 }
 
+//  Qt3DAnimation::QAnimationCallback::QAnimationCallback()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationCallback *ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev() {
+  return new CuteQt3DAnimation_QAnimationCallback();
+}
+
 //  a Python function taken by a CuteQt3DAnimation_QAnimationCallback, for
 //      the function named by the key
 extern "C" Q_DECL_EXPORT
@@ -59,22 +66,6 @@ bool ritual_take_Qt3DAnimation_QAnimationCallback(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAnimationCallback *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  Qt3DAnimation::QAnimationCallback::QAnimationCallback()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAnimationCallback *ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev() {
-  return new CuteQt3DAnimation_QAnimationCallback();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DAnimation::QAnimationCallback, as
 //      QMetaType::fromType gives it

@@ -10,10 +10,10 @@
     "ritual_ZN10Qt3DRender23PropertyReaderInterface12readPropertyERK8QVariant": [
       "address", "address", "address"
     ],
+    "ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev": ["address"],
     "ritual_take_Qt3DRender_PropertyReaderInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev": ["address"],
     "ritual_meta_type_Qt3DRender_PropertyReaderInterface": ["address"]
   }
 }

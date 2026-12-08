@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,9 +43,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QUtiMimeConverter that has a ritual and that Python
   can call so far, 7 names in all: 'scope', 'canConvert', 'convertFromMime',
   'utiForMime', 'mimeForUti', 'convertToMime', 'count'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QUtiMimeConverter that Python can read are attributes, 1 in all: 'm_scope';
-  see the section 'NAMESPACE'.
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +54,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 forbidden.
+  3 of the 12 functions Qt declares: 2 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -162,29 +159,12 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QUtiMimeConverter, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_scope = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_scope.GET
-  def _getM_scope(self) -> HandlerScope:
-    """
-    Reads Qt's data member 'QUtiMimeConverter::HandlerScope
-    QUtiMimeConverter::m_scope'.
-    """
-    #  reads the data member const HandlerScope QUtiMimeConverter::m_scope
-    return QUtiMimeConverter.HandlerScope(self.uglySide.call(
-        'ritual_get_17QUtiMimeConverter7m_scope',
-    ))
 
   def scope(self) -> HandlerScope:
     """
@@ -401,29 +381,6 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     #  QUtiMimeConverter::QUtiMimeConverter()
     self._noteCreation(QUtiMimeConverter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QUtiMimeConverterC1Ev',
-    ))
-
-  @overload(HandlerScope)
-  def __init__(self, scope: HandlerScope) -> None:
-    """
-    Notes what was given, for Qt's
-    'QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qutimimeconverter.html#QUtiMimeConverter
-
-    Parameters
-    ----------
-
-    scope : HandlerScope
-      Passed on as its number.
-    """
-    #  QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)
-    self._noteCreation(QUtiMimeConverter, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagEE',
-        scope.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

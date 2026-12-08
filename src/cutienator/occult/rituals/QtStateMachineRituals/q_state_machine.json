@@ -102,8 +102,6 @@
     "ritual_ZN13QStateMachineC1ER20QStateMachinePrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_ZN13QStateMachine6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QStateMachine6d_funcEv": ["address", "address"],
     "ritual_take_QStateMachine": ["bool", "address", "chars", "address"],
     "ritual_method_list_QStateMachine": ["address"],
     "ritual_own_ZN13QStateMachine11eventFilterEP7QObjectP6QEvent": [

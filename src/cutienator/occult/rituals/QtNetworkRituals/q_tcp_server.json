@@ -52,9 +52,6 @@
     "ritual_ZN10QTcpServer20addPendingConnectionEP10QTcpSocket": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QTcpServerC1EN15QAbstractSocket10SocketTypeER17QTcpServerPrivateP7QObject": [
-      "address", "int", "address", "address"
-    ],
     "ritual_ZN10QTcpServer13newConnectionEv": ["nothing", "address"],
     "ritual_ZN10QTcpServer26pendingConnectionAvailableENS_14QPrivateSignalE": [
       "nothing", "address"
@@ -62,8 +59,6 @@
     "ritual_ZN10QTcpServer11acceptErrorEN15QAbstractSocket11SocketErrorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10QTcpServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QTcpServer6d_funcEv": ["address", "address"],
     "ritual_take_QTcpServer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTcpServer": ["address"],
     "ritual_own_ZNK10QTcpServer21hasPendingConnectionsEv": [

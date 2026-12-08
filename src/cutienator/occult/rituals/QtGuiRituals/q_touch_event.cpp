@@ -4,6 +4,7 @@
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTouchEvent that Python can take functions over in. Every QTouchEvent
 //  Python makes is one. Each function below asks the Python
@@ -51,10 +52,10 @@ public:
   //  QTouchEvent *QTouchEvent::clone() const
   QTouchEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTouchEventCall0 call = reinterpret_cast<CuteQTouchEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QTouchEvent *>(given);
+      int cuteHandled = 0;
+      CuteQTouchEventCall0 cuteCall = reinterpret_cast<CuteQTouchEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QTouchEvent *>(cuteGiven);
     }
     return QTouchEvent::clone();
   }
@@ -62,10 +63,10 @@ public:
   //  bool QTouchEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTouchEventCall1 call = reinterpret_cast<CuteQTouchEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTouchEventCall1 cuteCall = reinterpret_cast<CuteQTouchEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTouchEvent::isBeginEvent();
   }
@@ -73,10 +74,10 @@ public:
   //  bool QTouchEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTouchEventCall2 call = reinterpret_cast<CuteQTouchEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTouchEventCall2 cuteCall = reinterpret_cast<CuteQTouchEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTouchEvent::isUpdateEvent();
   }
@@ -84,10 +85,10 @@ public:
   //  bool QTouchEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTouchEventCall3 call = reinterpret_cast<CuteQTouchEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTouchEventCall3 cuteCall = reinterpret_cast<CuteQTouchEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTouchEvent::isEndEvent();
   }
@@ -95,10 +96,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTouchEventCall4 call = reinterpret_cast<CuteQTouchEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTouchEventCall4 cuteCall = reinterpret_cast<CuteQTouchEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -106,10 +107,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTouchEventCall5 call = reinterpret_cast<CuteQTouchEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTouchEventCall5 cuteCall = reinterpret_cast<CuteQTouchEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -216,44 +217,6 @@ bool ritual_ZNK11QTouchEvent10isEndEventEv(const QTouchEvent *self) {
   return self->isEndEvent();
 }
 
-//  a Python function taken by a CuteQTouchEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QTouchEvent(
-    QTouchEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQTouchEvent *>(self)->take(key, call);
-}
-
-//  QTouchEvent *QTouchEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QTouchEvent *ritual_own_ZNK11QTouchEvent5cloneEv(const QTouchEvent *self) {
-  return self->QTouchEvent::clone();
-}
-
-//  bool QTouchEvent::isBeginEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QTouchEvent12isBeginEventEv(const QTouchEvent *self) {
-  return self->QTouchEvent::isBeginEvent();
-}
-
-//  bool QTouchEvent::isUpdateEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QTouchEvent13isUpdateEventEv(const QTouchEvent *self) {
-  return self->QTouchEvent::isUpdateEvent();
-}
-
-//  bool QTouchEvent::isEndEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QTouchEvent10isEndEventEv(const QTouchEvent *self) {
-  return self->QTouchEvent::isEndEvent();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QObject * QTouchEvent::m_target
 extern "C" Q_DECL_EXPORT
 QObject *ritual_get_11QTouchEvent8m_target(QTouchEvent *self) {
@@ -293,14 +256,42 @@ void ritual_set_11QTouchEvent10m_reserved(QTouchEvent *self, quint32 value) {
   self->m_reserved = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQTouchEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QTouchEvent(
+    QTouchEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQTouchEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QTouchEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTouchEvent() {
   return new QMetaType(QMetaType::fromType<QTouchEvent>());
+}
+
+//  QTouchEvent *QTouchEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QTouchEvent *ritual_own_ZNK11QTouchEvent5cloneEv(const QTouchEvent *self) {
+  return self->QTouchEvent::clone();
+}
+
+//  bool QTouchEvent::isBeginEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QTouchEvent12isBeginEventEv(const QTouchEvent *self) {
+  return self->QTouchEvent::isBeginEvent();
+}
+
+//  bool QTouchEvent::isUpdateEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QTouchEvent13isUpdateEventEv(const QTouchEvent *self) {
+  return self->QTouchEvent::isUpdateEvent();
+}
+
+//  bool QTouchEvent::isEndEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QTouchEvent10isEndEventEv(const QTouchEvent *self) {
+  return self->QTouchEvent::isEndEvent();
 }

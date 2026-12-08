@@ -11,10 +11,6 @@
       "nothing", "address"
     ],
     "ritual_take_QQmlParserStatus": ["bool", "address", "chars", "address"],
-    "ritual_get_16QQmlParserStatus1d": ["unsigned long long", "address"],
-    "ritual_set_16QQmlParserStatus1d": [
-      "nothing", "address", "unsigned long long"
-    ],
     "ritual_meta_type_QQmlParserStatus": ["address"]
   }
 }

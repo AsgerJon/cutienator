@@ -277,17 +277,7 @@ QString *ritual_ZN7QObject2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QObject::tr(s, c, n));
 }
 
-//  QObjectPrivate *QObject::d_func()
-extern "C" Q_DECL_EXPORT
-QObjectPrivate *ritual_ZN7QObject6d_funcEv(QObject *self) {
-  return self->d_func();
-}
 
-//  const QObjectPrivate *QObject::d_func() const
-extern "C" Q_DECL_EXPORT
-const QObjectPrivate *ritual_ZNK7QObject6d_funcEv(const QObject *self) {
-  return self->d_func();
-}
 
 //  QObject::QObject(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -726,75 +716,10 @@ void ritual_ZN7QObject16disconnectNotifyERK11QMetaMethod(
   self->disconnectNotify(*signal);
 }
 
-//  QObject::QObject(QObjectPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QObject *ritual_ZN7QObjectC1ER14QObjectPrivatePS_(
-    QObjectPrivate *dd,
-    QObject *parent) {
-  return new CuteQObject(*dd, parent);
-}
 
-//  void QObject::doSetObjectName(const QString &name)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QObject15doSetObjectNameERK7QString(
-    QObject *self,
-    const QString *name) {
-  self->doSetObjectName(*name);
-}
 
-//  bool QObject::doSetProperty(const char *name, const QVariant &value,
-//      QVariant *rvalue)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN7QObject13doSetPropertyEPKcRK8QVariantPS2_(
-    QObject *self,
-    const char *name,
-    const QVariant *value,
-    QVariant *rvalue) {
-  return self->doSetProperty(name, *value, rvalue);
-}
 
-//  QMetaObject::Connection QObject::connectImpl(const QObject *sender, void
-//      **signal, const QObject *receiver, void **slotPtr,
-//      QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
-//      *types, const QMetaObject *senderMetaObject)
-extern "C" Q_DECL_EXPORT
-QMetaObject::Connection *ritual_ZN7QObject11connectImplEPKS_PPvS1_S3_PN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPKiPK11QMetaObject(
-    const QObject *sender,
-    void **signal,
-    const QObject *receiver,
-    void **slotPtr,
-    QtPrivate::QSlotObjectBase *slot,
-    Qt::ConnectionType type,
-    const int *types,
-    const QMetaObject *senderMetaObject) {
-  return new QMetaObject::Connection(
-      QObject::connectImpl(
-          sender,
-          signal,
-          receiver,
-          slotPtr,
-          slot,
-          type,
-          types,
-          senderMetaObject));
-}
 
-//  bool QObject::disconnectImpl(const QObject *sender, void **signal, const
-//      QObject *receiver, void **slot, const QMetaObject *senderMetaObject)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN7QObject14disconnectImplEPKS_PPvS1_S3_PK11QMetaObject(
-    const QObject *sender,
-    void **signal,
-    const QObject *receiver,
-    void **slot,
-    const QMetaObject *senderMetaObject) {
-  return QObject::disconnectImpl(
-      sender,
-      signal,
-      receiver,
-      slot,
-      senderMetaObject);
-}
 
 //  a Python function taken by a CuteQObject, for the function named by the
 //      key

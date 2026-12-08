@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qimage.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1009,19 +1010,6 @@ QString *ritual_ZN10QRhiWidget2trEPKcS1_i(
   return new QString(QRhiWidget::tr(s, c, n));
 }
 
-//  QRhiWidgetPrivate *QRhiWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QRhiWidgetPrivate *ritual_ZN10QRhiWidget6d_funcEv(QRhiWidget *self) {
-  return self->d_func();
-}
-
-//  const QRhiWidgetPrivate *QRhiWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRhiWidgetPrivate *ritual_ZNK10QRhiWidget6d_funcEv(
-    const QRhiWidget *self) {
-  return self->d_func();
-}
-
 //  QRhiWidget::QRhiWidget(QWidget *parent, Qt::WindowFlags f)
 extern "C" Q_DECL_EXPORT
 QRhiWidget *ritual_ZN10QRhiWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
@@ -1136,16 +1124,6 @@ QImage *ritual_ZNK10QRhiWidget15grabFramebufferEv(const QRhiWidget *self) {
   return new QImage(self->grabFramebuffer());
 }
 
-//  QRhiWidget::QRhiWidget(QRhiWidgetPrivate &dd, QWidget *parent,
-//      Qt::WindowFlags f)
-extern "C" Q_DECL_EXPORT
-QRhiWidget *ritual_ZN10QRhiWidgetC1ER17QRhiWidgetPrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QRhiWidgetPrivate *dd,
-    QWidget *parent,
-    int f) {
-  return new CuteQRhiWidget(*dd, parent, QFlags<Qt::WindowType>::fromInt(f));
-}
-
 //  bool QRhiWidget::isAutoRenderTargetEnabled() const
 extern "C" Q_DECL_EXPORT
 bool ritual_ZNK10QRhiWidget25isAutoRenderTargetEnabledEv(
@@ -1161,66 +1139,10 @@ void ritual_ZN10QRhiWidget19setAutoRenderTargetEb(
   self->setAutoRenderTarget(enabled);
 }
 
-//  void QRhiWidget::initialize(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer(
-    QRhiWidget *self,
-    QRhiCommandBuffer *cb) {
-  self->initialize(cb);
-}
-
-//  void QRhiWidget::render(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QRhiWidget6renderEP17QRhiCommandBuffer(
-    QRhiWidget *self,
-    QRhiCommandBuffer *cb) {
-  self->render(cb);
-}
-
 //  void QRhiWidget::releaseResources()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QRhiWidget16releaseResourcesEv(QRhiWidget *self) {
   self->releaseResources();
-}
-
-//  QRhi *QRhiWidget::rhi() const
-extern "C" Q_DECL_EXPORT
-QRhi *ritual_ZNK10QRhiWidget3rhiEv(const QRhiWidget *self) {
-  return self->rhi();
-}
-
-//  QRhiTexture *QRhiWidget::colorTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK10QRhiWidget12colorTextureEv(const QRhiWidget *self) {
-  return self->colorTexture();
-}
-
-//  QRhiRenderBuffer *QRhiWidget::msaaColorBuffer() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderBuffer *ritual_ZNK10QRhiWidget15msaaColorBufferEv(
-    const QRhiWidget *self) {
-  return self->msaaColorBuffer();
-}
-
-//  QRhiTexture *QRhiWidget::resolveTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK10QRhiWidget14resolveTextureEv(
-    const QRhiWidget *self) {
-  return self->resolveTexture();
-}
-
-//  QRhiRenderBuffer *QRhiWidget::depthStencilBuffer() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderBuffer *ritual_ZNK10QRhiWidget18depthStencilBufferEv(
-    const QRhiWidget *self) {
-  return self->depthStencilBuffer();
-}
-
-//  QRhiRenderTarget *QRhiWidget::renderTarget() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderTarget *ritual_ZNK10QRhiWidget12renderTargetEv(
-    const QRhiWidget *self) {
-  return self->renderTarget();
 }
 
 //  void QRhiWidget::resizeEvent(QResizeEvent *e)

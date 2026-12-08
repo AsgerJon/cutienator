@@ -124,10 +124,10 @@ public:
   //      const
   QRectF boundingRectFor(const QRectF &rect) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall0 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall0>(taken[0]);
-      const QRectF * given = call(this, &rect, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall0 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall0>(taken[0]);
+      const QRectF * cuteGiven = cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsDropShadowEffect::boundingRectFor(rect);
   }
@@ -137,10 +137,10 @@ public:
   //  void QGraphicsDropShadowEffect::draw(QPainter *painter)
   void draw(QPainter *painter) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall1 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall1>(taken[1]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall1 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall1>(taken[1]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsDropShadowEffect::draw(painter);
   }
@@ -150,10 +150,10 @@ public:
   //  void QGraphicsEffect::sourceChanged(ChangeFlags flags)
   void sourceChanged(QGraphicsEffect::ChangeFlags flags) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall2 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall2>(taken[2]);
-      call(this, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall2 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsEffect::sourceChanged(flags);
   }
@@ -163,10 +163,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall3 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall3 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -176,10 +176,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall4 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall4 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -189,10 +189,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall5 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall5 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -202,10 +202,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall6 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall6 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -215,10 +215,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall7 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall7 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -228,10 +228,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall8 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall8 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -241,10 +241,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGraphicsDropShadowEffectCall9 call = reinterpret_cast<CuteQGraphicsDropShadowEffectCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsDropShadowEffectCall9 cuteCall = reinterpret_cast<CuteQGraphicsDropShadowEffectCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -480,21 +480,6 @@ void ritual_ZN25QGraphicsDropShadowEffect4drawEP8QPainter(
     QGraphicsDropShadowEffect *self,
     QPainter *painter) {
   self->draw(painter);
-}
-
-//  QGraphicsDropShadowEffectPrivate *QGraphicsDropShadowEffect::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsDropShadowEffectPrivate *ritual_ZN25QGraphicsDropShadowEffect6d_funcEv(
-    QGraphicsDropShadowEffect *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsDropShadowEffectPrivate
-//      *QGraphicsDropShadowEffect::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsDropShadowEffectPrivate *ritual_ZNK25QGraphicsDropShadowEffect6d_funcEv(
-    const QGraphicsDropShadowEffect *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsDropShadowEffect, for the

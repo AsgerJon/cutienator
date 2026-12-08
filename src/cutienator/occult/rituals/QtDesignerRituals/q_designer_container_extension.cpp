@@ -2,6 +2,7 @@
 //  QtDesigner/container.h, Qt 6.12.0. Changes made here are lost.
 #include <QtDesigner/container.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerContainerExtension that Python can take functions over in. Every QDesignerContainerExtension
 //  Python makes is one. Each function below asks the Python
@@ -63,64 +64,64 @@ public:
   //  int QDesignerContainerExtension::count() const
   int count() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall0 call = reinterpret_cast<CuteQDesignerContainerExtensionCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall0 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QWidget *QDesignerContainerExtension::widget(int index) const
   QWidget *widget(int index) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall1 call = reinterpret_cast<CuteQDesignerContainerExtensionCall1>(taken[1]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall1 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  int QDesignerContainerExtension::currentIndex() const
   int currentIndex() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall2 call = reinterpret_cast<CuteQDesignerContainerExtensionCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall2 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  void QDesignerContainerExtension::setCurrentIndex(int index)
   void setCurrentIndex(int index) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall3 call = reinterpret_cast<CuteQDesignerContainerExtensionCall3>(taken[3]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall3 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall3>(taken[3]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerContainerExtension::canAddWidget() const
   bool canAddWidget() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall4 call = reinterpret_cast<CuteQDesignerContainerExtensionCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall4 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerContainerExtension::addWidget(QWidget *widget)
   void addWidget(QWidget *widget) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall5 call = reinterpret_cast<CuteQDesignerContainerExtensionCall5>(taken[5]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall5 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall5>(taken[5]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -128,31 +129,31 @@ public:
   //      *widget)
   void insertWidget(int index, QWidget *widget) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall6 call = reinterpret_cast<CuteQDesignerContainerExtensionCall6>(taken[6]);
-      call(this, index, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall6 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall6>(taken[6]);
+      cuteCall(this, index, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerContainerExtension::canRemove(int index) const
   bool canRemove(int index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall7 call = reinterpret_cast<CuteQDesignerContainerExtensionCall7>(taken[7]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall7 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerContainerExtension::remove(int index)
   void remove(int index) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerContainerExtensionCall8 call = reinterpret_cast<CuteQDesignerContainerExtensionCall8>(taken[8]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerContainerExtensionCall8 cuteCall = reinterpret_cast<CuteQDesignerContainerExtensionCall8>(taken[8]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -250,12 +251,6 @@ bool ritual_take_QDesignerContainerExtension(
     void *call) {
   return static_cast<CuteQDesignerContainerExtension *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerContainerExtension, as QMetaType::fromType
 //      gives it

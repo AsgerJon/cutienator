@@ -17,8 +17,6 @@ from ..QtCore import QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,24 +39,20 @@ class QGraphicsSceneHelpEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneHelpEvent that has a ritual and that
-  Python can call so far, 5 names in all: 'scenePos', 'setScenePos',
-  'screenPos', 'setScreenPos', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 4 names in all: 'scenePos', 'setScenePos',
+  'screenPos', 'setScreenPos'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSceneHelpEvent::~QGraphicsSceneHelpEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneHelpEvent.
-  - Qt's 'const QGraphicsSceneHelpEventPrivate
-    *QGraphicsSceneHelpEvent::d_func() const': takes in Python what
-    'QGraphicsSceneHelpEventPrivate *QGraphicsSceneHelpEvent::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 forbidden.
+  4 of the 10 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -165,7 +159,7 @@ class QGraphicsSceneHelpEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneHelpEvent::setScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN23QGraphicsSceneHelpEvent11setScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -245,21 +239,3 @@ class QGraphicsSceneHelpEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneHelpEventPrivate
-    *QGraphicsSceneHelpEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsscenehelpevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneHelpEventPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneHelpEventPrivate *QGraphicsSceneHelpEvent::d_func()
-    return self.uglySide.call('ritual_ZN23QGraphicsSceneHelpEvent6d_funcEv')

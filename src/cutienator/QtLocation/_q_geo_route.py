@@ -18,8 +18,6 @@ from ..QtCore import QList, QMap
 from . import QGeoRouteRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from ..QtPositioning import QGeoCoordinate, QGeoRectangle
   from . import QGeoRouteSegment
@@ -46,14 +44,14 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRoute that has a ritual and that Python can call
-  so far, 30 names in all: 'swap', '__eq__', '__ne__', 'setRouteId',
+  so far, 29 names in all: 'swap', '__eq__', '__ne__', 'setRouteId',
   'routeId', 'setRequest', 'request', 'setBounds', 'bounds',
   'setFirstRouteSegment', 'firstRouteSegment', 'segmentsCount', 'segments',
   'setTravelTime', 'travelTime', 'setDistance', 'distance', 'setTravelMode',
   'travelMode', 'setPath', 'path', 'setRouteLegs', 'routeLegs',
   'setExtendedAttributes', 'extendedAttributes', 'setLegIndex', 'legIndex',
-  'setOverallRoute', 'overallRoute', 'isEqual'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'setOverallRoute', 'overallRoute'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,18 +64,11 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoRoute &QGeoRoute::operator=(QGeoRoute &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QExplicitlySharedDataPointer<QGeoRoutePrivate> &QGeoRoute::d()':
-    gives 'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has no cute
-    class yet.
-  - Qt's 'const QExplicitlySharedDataPointer<QGeoRoutePrivate>
-    &QGeoRoute::const_d() const': gives
-    'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
 
-  3 of the 41 functions Qt declares: 3 not a gap.
+  6 of the 41 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -90,9 +81,6 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoRoute back gives a copy the ritual made for
     Python, in a new cute QGeoRoute.
-  - Each name of Qt's QGeoRoute that has no cute function yet, 'const_d',
-    'd', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,25 +317,6 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     #  QGeoRoute QGeoRoute::overallRoute() const
     address = self.uglySide.call('ritual_ZNK9QGeoRoute12overallRouteEv')
     return QGeoRoute._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QGeoRoute) -> bool:
-    """
-    Calls Qt's 'bool QGeoRoute::isEqual(const QGeoRoute &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoroute.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QGeoRoute
-      Passed on as a value: Qt reads the C++ QGeoRoute, which stays Python's
-      own.
-    """
-    #  bool QGeoRoute::isEqual(const QGeoRoute &other) const
-    return self.uglySide.call(
-        'ritual_ZNK9QGeoRoute7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,34 +711,6 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QGeoRoute4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def const_d(*__, **_) -> Never:
-    """
-    Qt's 'const QExplicitlySharedDataPointer<QGeoRoutePrivate>
-    &QGeoRoute::const_d() const': gives
-    'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRoute.const_d' has no cute function yet. Qt's 'const "
-        "QExplicitlySharedDataPointer<QGeoRoutePrivate> "
-        "&QGeoRoute::const_d() const': gives "
-        "'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def d(*__, **_) -> Never:
-    """
-    Qt's 'QExplicitlySharedDataPointer<QGeoRoutePrivate> &QGeoRoute::d()':
-    gives 'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRoute.d' has no cute function yet. Qt's "
-        "'QExplicitlySharedDataPointer<QGeoRoutePrivate> &QGeoRoute::d()': "
-        "gives 'QExplicitlySharedDataPointer<QGeoRoutePrivate>', which has "
-        "no cute class yet.")
 
 
 #  Qt's 'QList<QGeoRoute>': the list of QGeoRoute, which 'QList[QGeoRoute]'

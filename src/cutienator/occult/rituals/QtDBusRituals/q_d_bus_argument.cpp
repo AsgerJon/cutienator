@@ -461,43 +461,6 @@ QVariant *ritual_ZNK13QDBusArgument9asVariantEv(const QDBusArgument *self) {
   return new QVariant(self->asVariant());
 }
 
-//  QDBusArgument::QDBusArgument(QDBusArgumentPrivate *d)
-extern "C" Q_DECL_EXPORT
-QDBusArgument *ritual_ZN13QDBusArgumentC1EP20QDBusArgumentPrivate(
-    QDBusArgumentPrivate *d) {
-  return new QDBusArgument(d);
-}
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_DBUS)
-
-//  reads the data member QDBusArgumentPrivate * QDBusArgument::d
-extern "C" Q_DECL_EXPORT
-QDBusArgumentPrivate *ritual_get_13QDBusArgument1d(QDBusArgument *self) {
-  return self->d;
-}
-
-//  writes the data member QDBusArgumentPrivate * QDBusArgument::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QDBusArgument1d(
-    QDBusArgument *self,
-    QDBusArgumentPrivate *value) {
-  self->d = value;
-}
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if !defined(QT_NO_DBUS)
-
 //  the QMetaType of QDBusArgument, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDBusArgument() {

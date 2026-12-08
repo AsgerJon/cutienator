@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -171,7 +171,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface14appendFunctionEP16QQmlListPropertyI'
         '7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -360,6 +360,16 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   )
 
   #  The functions Qt calls itself that QWaylandXdgSurface is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'initialize': (
+          'void QWaylandXdgSurface::initialize()',
+      ),
+  }
+
+  #  The functions Qt calls itself that QWaylandXdgSurface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -379,11 +389,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
                 'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
            )),
       ),
-      'initialize': (
-          ('_ZN18QWaylandXdgSurface10initializeEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
   }
 
   #  Fallback Variables
@@ -391,33 +396,12 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandXdgSurface, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *> QWaylandXdgSurface::m_children'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QWaylandXdgSurface. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QList<QObject *> QWaylandXdgSurface::m_children
-    address = self.uglySide.call(
-        'ritual_get_18QWaylandXdgSurface10m_children',
-    )
-    from ..QtCore import QObject
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -555,23 +539,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *>
-    QWaylandXdgSurface::m_children'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from ..QtCore import QObject
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *> QWaylandXdgSurface::m_children
-    self.uglySide.call(
-        'ritual_set_18QWaylandXdgSurface10m_children', self._valueOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,22 +630,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandXdgSurfacePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
-    return self.uglySide.call('ritual_ZN18QWaylandXdgSurface6d_funcEv')
-
   @overload(QWaylandXdgShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandXdgShell, NoneType, QWaylandResource)
   @overload(NoneType, QWaylandSurface, QWaylandResource)
@@ -718,19 +669,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         self._addressOf(xdgShell), self._addressOf(surface),
         self._valueOf(resource),
     )
-
-  @overload()
-  def initialize(self) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgSurface::initialize()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#initialize
-    """
-    #  void QWaylandXdgSurface::initialize()
-    ritual = 'ritual_ZN18QWaylandXdgSurface10initializeEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN18QWaylandXdgSurface10initializeEv'
-    self.uglySide.call(ritual)
 
   @overload(QWaylandQuickShellSurfaceItem)
   @overload(NoneType)
@@ -823,30 +761,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     #  void QWaylandXdgSurface::windowGeometryChanged()
     self.uglySide.call(
         'ritual_ZN18QWaylandXdgSurface21windowGeometryChangedEv',
-    )
-
-  def handleSurfaceSizeChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgSurface::handleSurfaceSizeChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#handleSurfaceSizeChanged
-    """
-    #  void QWaylandXdgSurface::handleSurfaceSizeChanged()
-    self.uglySide.call(
-        'ritual_ZN18QWaylandXdgSurface24handleSurfaceSizeChangedEv',
-    )
-
-  def handleBufferScaleChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgSurface::handleBufferScaleChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandxdgsurface.html#handleBufferScaleChanged
-    """
-    #  void QWaylandXdgSurface::handleBufferScaleChanged()
-    self.uglySide.call(
-        'ritual_ZN18QWaylandXdgSurface24handleBufferScaleChangedEv',
     )
 
   def data(self) -> QQmlListProperty:

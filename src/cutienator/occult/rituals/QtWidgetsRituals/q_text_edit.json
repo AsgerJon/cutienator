@@ -10,8 +10,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN9QTextEdit2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN9QTextEdit6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QTextEdit6d_funcEv": ["address", "address"],
     "ritual_ZN9QTextEditC1EP7QWidget": ["address", "address"],
     "ritual_ZN9QTextEditC1ERK7QStringP7QWidget": [
       "address", "text", "address"
@@ -270,9 +268,6 @@
     ],
     "ritual_ZN9QTextEdit16inputMethodEventEP17QInputMethodEvent": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN9QTextEditC1ER16QTextEditPrivateP7QWidget": [
-      "address", "address", "address"
     ],
     "ritual_ZN9QTextEdit16scrollContentsByEii": [
       "nothing", "address", "int", "int"

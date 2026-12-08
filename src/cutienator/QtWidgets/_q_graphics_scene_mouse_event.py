@@ -17,8 +17,6 @@ from ..QtCore import Qt, QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,29 +39,25 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneMouseEvent that has a ritual and that
-  Python can call so far, 29 names in all: 'pos', 'setPos', 'scenePos',
+  Python can call so far, 28 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'buttonDownPos',
   'setButtonDownPos', 'buttonDownScenePos', 'setButtonDownScenePos',
   'buttonDownScreenPos', 'setButtonDownScreenPos', 'lastPos', 'setLastPos',
   'lastScenePos', 'setLastScenePos', 'lastScreenPos', 'setLastScreenPos',
   'buttons', 'setButtons', 'button', 'setButton', 'modifiers',
-  'setModifiers', 'source', 'setSource', 'flags', 'setFlags', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'setModifiers', 'source', 'setSource', 'flags', 'setFlags'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSceneMouseEvent::~QGraphicsSceneMouseEvent()': the
     destructor: Python never removes a C++ QGraphicsSceneMouseEvent.
-  - Qt's 'const QGraphicsSceneMouseEventPrivate
-    *QGraphicsSceneMouseEvent::d_func() const': takes in Python what
-    'QGraphicsSceneMouseEventPrivate *QGraphicsSceneMouseEvent::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 34 functions Qt declares: 2 forbidden.
+  4 of the 34 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -439,7 +433,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneMouseEvent::setPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent6setPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -461,7 +455,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneMouseEvent::setScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent11setScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -511,7 +505,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent16setButtonDownPosEN2Qt11MouseB'
         'uttonERK7QPointF',
-        button.value, self._valueOf(pos, 'QPointF'),
+        button.value, self._valueOf(pos),
     )
 
   @overload(Qt.MouseButton, QPointF)
@@ -543,7 +537,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent21setButtonDownScenePosEN2Qt11M'
         'ouseButtonERK7QPointF',
-        button.value, self._valueOf(pos, 'QPointF'),
+        button.value, self._valueOf(pos),
     )
 
   @overload(Qt.MouseButton, QPoint)
@@ -597,7 +591,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneMouseEvent::setLastPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent10setLastPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -619,7 +613,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneMouseEvent::setLastScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent15setLastScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -809,21 +803,3 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneMouseEventPrivate
-    *QGraphicsSceneMouseEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsscenemouseevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneMouseEventPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneMouseEventPrivate *QGraphicsSceneMouseEvent::d_func()
-    return self.uglySide.call('ritual_ZN24QGraphicsSceneMouseEvent6d_funcEv')

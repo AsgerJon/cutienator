@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QMap
 
 
 class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
@@ -30,9 +29,9 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceAttribute that has a ritual and that Python
-  can call so far, 9 names in all: 'swap', '__eq__', '__ne__', 'label',
-  'setLabel', 'text', 'setText', 'isEmpty', 'isEqual'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 8 names in all: 'swap', '__eq__', '__ne__', 'label',
+  'setLabel', 'text', 'setText', 'isEmpty'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +48,7 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 18 functions Qt declares: 3 not a gap.
+  4 of the 18 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -132,26 +131,6 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlaceAttribute::isEmpty() const
     return self.uglySide.call('ritual_ZNK15QPlaceAttribute7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceAttribute) -> bool:
-    """
-    Calls Qt's 'bool QPlaceAttribute::isEqual(const QPlaceAttribute &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaceattribute.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceAttribute
-      Passed on as a value: Qt reads the C++ QPlaceAttribute, which stays
-      Python's own.
-    """
-    #  bool QPlaceAttribute::isEqual(const QPlaceAttribute &other) const
-    return self.uglySide.call(
-        'ritual_ZNK15QPlaceAttribute7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,19 +330,3 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QPlaceAttribute4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QMap<QString, QPlaceAttribute>', which 'QMap[str, QPlaceAttribute]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QMap.createSpecialization(
-    str, QPlaceAttribute, 'value',
-    make='ritual_map_make_QMap_QString_QPlaceAttribute',
-    put='ritual_map_put_QMap_QString_QPlaceAttribute',
-    size='ritual_map_size_QMap_QString_QPlaceAttribute',
-    key='ritual_map_key_QMap_QString_QPlaceAttribute',
-    value='ritual_map_value_QMap_QString_QPlaceAttribute',
-    has='ritual_map_has_QMap_QString_QPlaceAttribute',
-    get='ritual_map_get_QMap_QString_QPlaceAttribute',
-    drop='ritual_map_drop_QMap_QString_QPlaceAttribute',
-)

@@ -5,21 +5,21 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN9ModelInfoD1Ev": ["nothing", "address"],
     "ritual_ZN9ModelInfoC1Ev": ["address"],
     "ritual_ZN9ModelInfoC1ERKS_": ["address", "address"],
+    "ritual_ZN9ModelInfoD1Ev": ["nothing", "address"],
     "ritual_get_9ModelInfo3ptr": ["address", "address"],
     "ritual_set_9ModelInfo3ptr": ["nothing", "address", "address"],
     "ritual_get_9ModelInfo4name": ["text", "address"],
     "ritual_set_9ModelInfo4name": ["nothing", "address", "text"],
     "ritual_get_9ModelInfo5roles": ["address", "address"],
     "ritual_set_9ModelInfo5roles": ["nothing", "address", "address"],
+    "ritual_meta_type_ModelInfo": ["address"],
     "ritual_list_make_ModelInfo": ["address"],
     "ritual_list_add_ModelInfo": ["nothing", "address", "address"],
     "ritual_list_size_ModelInfo": ["long long", "address"],
     "ritual_list_at_ModelInfo": ["address", "address", "long long"],
     "ritual_list_drop_ModelInfo": ["nothing", "address"],
-    "ritual_meta_type_ModelInfo": ["address"],
     "ritual_list_meta_type_ModelInfo": ["address"],
     "ritual_list_meta_sequence_ModelInfo": ["address"]
   }

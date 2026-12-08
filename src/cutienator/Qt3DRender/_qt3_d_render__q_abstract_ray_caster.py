@@ -41,11 +41,10 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractRayCaster that has a ritual and
-  that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'runMode', 'filterMode', 'hits', 'addLayer', 'removeLayer', 'layers',
   'setRunMode', 'setFilterMode', 'runModeChanged', 'hitsChanged',
-  'filterModeChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'filterModeChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +55,11 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractRayCaster::~QAbstractRayCaster()': the
     destructor: Python never removes a C++ Qt3DRender::QAbstractRayCaster.
-  - Qt's 'const QAbstractRayCasterPrivate
-    *Qt3DRender::QAbstractRayCaster::d_func() const': takes in Python what
-    'QAbstractRayCasterPrivate *Qt3DRender::QAbstractRayCaster::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  5 of the 22 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -371,43 +366,6 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QAbstractRayCasterPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(
-    QAbstractRayCasterPrivate &dd, QNode *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstractraycaster.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QAbstractRayCasterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(
-    #      QAbstractRayCasterPrivate &dd, QNode *parent)
-    self._noteCreation(QAbstractRayCaster, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender18QAbstractRayCasterC1ERNS_25QAbstractRayCast'
-        'erPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,24 +505,3 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
         '0FilterModeE',
         filterMode.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QAbstractRayCasterPrivate]:
-    """
-    Calls Qt's 'QAbstractRayCasterPrivate
-    *Qt3DRender::QAbstractRayCaster::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstractraycaster.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QAbstractRayCasterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractRayCasterPrivate *Qt3DRender::QAbstractRayCaster::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender18QAbstractRayCaster6d_funcEv',
-    )
-    return Qt3DRender.QAbstractRayCasterPrivate._cuteAt(address)

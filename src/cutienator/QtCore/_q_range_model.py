@@ -20,11 +20,11 @@ from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QByteArray, QCollator, QEvent, QMetaObject, QMimeData
-  from . import QModelIndex, QModelRoleDataSpan, QRangeModelImplBase, QSize
-  from . import QVariant
+  from . import QModelIndex, QModelRoleDataSpan, QSize, QVariant
+  from . import QRangeModelImplBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -1295,38 +1295,16 @@ class QRangeModel(QAbstractItemModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QRangeModelImplBase, QObject)
-  @overload(QRangeModelImplBase, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      impl: Optional[QRangeModelImplBase],
-      parent: Optional[QObject],
-  ) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QRangeModel::QRangeModel(QRangeModelImplBase *impl, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#QRangeModel
-
-    Parameters
-    ----------
-
-    impl : Optional[QRangeModelImplBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Qt's 'QRangeModel::QRangeModel': a template: a pattern and no single
+    function.
     """
-    #  QRangeModel::QRangeModel(QRangeModelImplBase *impl, QObject *parent)
-    self._noteCreation(QRangeModel, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QRangeModelC1EP19QRangeModelImplBaseP7QObject',
-        self._addressOf(impl), self._addressOf(parent, 'QObject'),
-    ))
+    raise NotImplementedError(
+        "'QRangeModel.__init__' has no cute function yet. Qt's "
+        "'QRangeModel::QRangeModel': a template: a pattern and no single "
+        "function.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1991,21 +1969,5 @@ class QRangeModel(QAbstractItemModel):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRangeModelPrivate *QRangeModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRangeModelPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QRangeModelPrivate *QRangeModel::d_func()
-    return self.uglySide.call('ritual_ZN11QRangeModel6d_funcEv')

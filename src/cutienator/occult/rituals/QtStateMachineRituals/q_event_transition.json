@@ -54,8 +54,6 @@
     "ritual_ZN16QEventTransition17bindableEventTypeEv": [
       "address", "address"
     ],
-    "ritual_ZN16QEventTransition6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QEventTransition6d_funcEv": ["address", "address"],
     "ritual_drop_QEventTransition__QBindable_QObject": ["nothing", "address"],
     "ritual_drop_QEventTransition__QBindable_QEvent_Type": [
       "nothing", "address"

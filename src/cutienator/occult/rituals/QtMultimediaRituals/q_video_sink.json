@@ -14,8 +14,6 @@
     "ritual_ZN10QVideoSink2trEPKcS1_i": ["text", "chars", "chars", "int"],
     "ritual_ZN10QVideoSinkC1EP7QObject": ["address", "address"],
     "ritual_ZN10QVideoSinkD1Ev": ["nothing", "address"],
-    "ritual_ZNK10QVideoSink3rhiEv": ["address", "address"],
-    "ritual_ZN10QVideoSink6setRhiEP4QRhi": ["nothing", "address", "address"],
     "ritual_ZNK10QVideoSink9videoSizeEv": ["address", "address"],
     "ritual_ZNK10QVideoSink12subtitleTextEv": ["text", "address"],
     "ritual_ZN10QVideoSink15setSubtitleTextERK7QString": [
@@ -25,7 +23,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK10QVideoSink10videoFrameEv": ["address", "address"],
-    "ritual_ZNK10QVideoSink17platformVideoSinkEv": ["address", "address"],
     "ritual_ZNK10QVideoSink17videoFrameChangedERK11QVideoFrame": [
       "nothing", "address", "address"
     ],
@@ -33,12 +30,7 @@
       "nothing", "address", "text"
     ],
     "ritual_ZN10QVideoSink16videoSizeChangedEv": ["nothing", "address"],
-    "ritual_ZN10QVideoSink9setSourceEP7QObject": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_QVideoSink": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QVideoSink": ["address"],
-    "ritual_get_10QVideoSink1d": ["address", "address"],
-    "ritual_set_10QVideoSink1d": ["nothing", "address", "address"]
+    "ritual_method_list_QVideoSink": ["address"]
   }
 }

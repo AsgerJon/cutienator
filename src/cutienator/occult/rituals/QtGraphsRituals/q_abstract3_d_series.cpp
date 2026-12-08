@@ -263,35 +263,9 @@ QString *ritual_ZN17QAbstract3DSeries2trEPKcS1_i(
   return new QString(QAbstract3DSeries::tr(s, c, n));
 }
 
-//  QAbstract3DSeriesPrivate *QAbstract3DSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstract3DSeriesPrivate *ritual_ZN17QAbstract3DSeries6d_funcEv(
-    QAbstract3DSeries *self) {
-  return self->d_func();
-}
 
-//  const QAbstract3DSeriesPrivate *QAbstract3DSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstract3DSeriesPrivate *ritual_ZNK17QAbstract3DSeries6d_funcEv(
-    const QAbstract3DSeries *self) {
-  return self->d_func();
-}
 
-//  void QAbstract3DSeries::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QAbstract3DSeries24qt_qmlMarker_uncreatableEv(
-    QAbstract3DSeries *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
-//  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstract3DSeries *ritual_ZN17QAbstract3DSeriesC1ER24QAbstract3DSeriesPrivateP7QObject(
-    QAbstract3DSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQAbstract3DSeries(*d, parent);
-}
 
 //  QAbstract3DSeries::~QAbstract3DSeries()
 extern "C" Q_DECL_EXPORT

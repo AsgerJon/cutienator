@@ -14,11 +14,6 @@
     "ritual_ZN14QQuick3DObject2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QQuick3DObject6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QQuick3DObject6d_funcEv": ["address", "address"],
-    "ritual_ZN14QQuick3DObject24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN14QQuick3DObjectC1EPS_": ["address", "address"],
     "ritual_ZN14QQuick3DObjectD1Ev": ["nothing", "address"],
     "ritual_ZNK14QQuick3DObject5stateEv": ["text", "address"],
@@ -34,15 +29,9 @@
     "ritual_ZN14QQuick3DObject13parentChangedEv": ["nothing", "address"],
     "ritual_ZN14QQuick3DObject15childrenChangedEv": ["nothing", "address"],
     "ritual_ZN14QQuick3DObject12stateChangedEv": ["nothing", "address"],
-    "ritual_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGraphObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN14QQuick3DObject12markAllDirtyEv": ["nothing", "address"],
     "ritual_ZN14QQuick3DObject10itemChangeENS_10ItemChangeERKNS_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
-    ],
-    "ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_": [
-      "address", "address", "address"
     ],
     "ritual_ZN14QQuick3DObject10classBeginEv": ["nothing", "address"],
     "ritual_ZN14QQuick3DObject17componentCompleteEv": ["nothing", "address"],

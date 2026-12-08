@@ -1385,17 +1385,7 @@ uchar *ritual_ZN6QImage8scanLineEi(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QImageData * QImage::d
-extern "C" Q_DECL_EXPORT
-QImageData *ritual_get_6QImage1d(QImage *self) {
-  return self->d;
-}
 
-//  writes the data member QImageData * QImage::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QImage1d(QImage *self, QImageData *value) {
-  self->d = value;
-}
 
 //  Added by hand on 2026-11-30: the rituals of QHash<int, QImage>, which the
 //  cute class calls; written as the generator writes those of other maps.

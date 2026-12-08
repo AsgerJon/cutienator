@@ -4,6 +4,7 @@
 #include <QtOpcUa/qopcuaauthenticationinformation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaAuthenticationInformation::QOpcUaAuthenticationInformation()
 extern "C" Q_DECL_EXPORT
@@ -94,12 +95,6 @@ QOpcUaUserTokenPolicy::TokenType ritual_ZNK31QOpcUaAuthenticationInformation18au
     const QOpcUaAuthenticationInformation *self) {
   return self->authenticationType();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QOpcUaAuthenticationInformation, as QMetaType::fromType
 //      gives it

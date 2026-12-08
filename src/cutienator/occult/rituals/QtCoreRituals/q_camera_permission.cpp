@@ -4,6 +4,7 @@
 #if QT_CONFIG(permissions)
 #if QT_CONFIG(permissions)
 #include <QtCore/qpermissions.h>
+#include <QtCore/qmetatype.h>
 
 //  QCameraPermission::QCameraPermission()
 extern "C" Q_DECL_EXPORT
@@ -56,18 +57,6 @@ void ritual_ZN17QCameraPermission4swapERS_(
     QCameraPermission *other) {
   self->swap(*other);
 }
-
-#endif  // QT_CONFIG(permissions)
-#endif  // QT_CONFIG(permissions)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(permissions)
-#if QT_CONFIG(permissions)
 
 //  the QMetaType of QCameraPermission, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

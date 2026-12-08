@@ -4,6 +4,7 @@
 #if QT_CONFIG(action)
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QActionEvent that Python can take functions over in. Every QActionEvent
 //  Python makes is one. Each function below asks the Python
@@ -36,10 +37,10 @@ public:
   //  QActionEvent *QActionEvent::clone() const
   QActionEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQActionEventCall0 call = reinterpret_cast<CuteQActionEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QActionEvent *>(given);
+      int cuteHandled = 0;
+      CuteQActionEventCall0 cuteCall = reinterpret_cast<CuteQActionEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QActionEvent *>(cuteGiven);
     }
     return QActionEvent::clone();
   }
@@ -48,10 +49,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQActionEventCall1 call = reinterpret_cast<CuteQActionEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQActionEventCall1 cuteCall = reinterpret_cast<CuteQActionEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -114,59 +115,17 @@ bool ritual_take_QActionEvent(
   return static_cast<CuteQActionEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QActionEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QActionEvent() {
+  return new QMetaType(QMetaType::fromType<QActionEvent>());
+}
+
 //  QActionEvent *QActionEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QActionEvent *ritual_own_ZNK12QActionEvent5cloneEv(
     const QActionEvent *self) {
   return self->QActionEvent::clone();
-}
-
-#endif  // QT_CONFIG(action)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(action)
-
-//  reads the data member QAction * QActionEvent::m_action
-extern "C" Q_DECL_EXPORT
-QAction *ritual_get_12QActionEvent8m_action(QActionEvent *self) {
-  return self->m_action;
-}
-
-//  writes the data member QAction * QActionEvent::m_action
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QActionEvent8m_action(QActionEvent *self, QAction *value) {
-  self->m_action = value;
-}
-
-//  reads the data member QAction * QActionEvent::m_before
-extern "C" Q_DECL_EXPORT
-QAction *ritual_get_12QActionEvent8m_before(QActionEvent *self) {
-  return self->m_before;
-}
-
-//  writes the data member QAction * QActionEvent::m_before
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QActionEvent8m_before(QActionEvent *self, QAction *value) {
-  self->m_before = value;
-}
-
-#endif  // QT_CONFIG(action)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(action)
-
-//  the QMetaType of QActionEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QActionEvent() {
-  return new QMetaType(QMetaType::fromType<QActionEvent>());
 }
 
 #endif  // QT_CONFIG(action)

@@ -20,13 +20,16 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QSize, QVariant
   from ..QtGui import QBrush, QFont, QIcon
-  from . import QTableModel, QTableWidget
+  from . import QTableWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,10 +40,6 @@ else:
   QIcon = WAIT['QIcon']
   QSize = WAIT['QSize']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
@@ -180,73 +179,12 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTableWidgetItem, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  rtti = Field()
-  values = Field()
-  view = Field()
-  d = Field()
-  itemFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rtti.GET
-  def _getRtti(self) -> int:
-    """
-    Reads Qt's data member 'int QTableWidgetItem::rtti'.
-    """
-    #  reads the data member int QTableWidgetItem::rtti
-    return self.uglySide.call('ritual_get_16QTableWidgetItem4rtti')
-
-  @values.GET
-  def _getValues(self) -> QList[QWidgetItemData]:
-    """
-    Reads Qt's data member 'QList<QWidgetItemData> QTableWidgetItem::values'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QTableWidgetItem. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QList<QWidgetItemData> QTableWidgetItem::values
-    address = self.uglySide.call('ritual_get_16QTableWidgetItem6values')
-    from . import QWidgetItemData
-    return QList[QWidgetItemData]._cuteInside(address, self)
-
-  @view.GET
-  def _getView(self) -> Optional[QTableWidget]:
-    """
-    Reads Qt's data member 'QTableWidget * QTableWidgetItem::view'.
-    """
-    #  reads the data member QTableWidget * QTableWidgetItem::view
-    address = self.uglySide.call('ritual_get_16QTableWidgetItem4view')
-    from . import QTableWidget
-    return QTableWidget._cuteAt(address)
-
-  @d.GET
-  def _getD(self) -> Optional[QTableWidgetItemPrivate]:
-    """
-    Reads Qt's data member 'QTableWidgetItemPrivate * QTableWidgetItem::d'.
-    """
-    #  reads the data member QTableWidgetItemPrivate * QTableWidgetItem::d
-    address = self.uglySide.call('ritual_get_16QTableWidgetItem1d')
-    from . import QTableWidgetItemPrivate
-    return QTableWidgetItemPrivate._cuteAt(address)
-
-  @itemFlags.GET
-  def _getItemFlags(self) -> Qt.ItemFlags:
-    """
-    Reads Qt's data member 'Qt::ItemFlags QTableWidgetItem::itemFlags'.
-    """
-    #  reads the data member Qt::ItemFlags QTableWidgetItem::itemFlags
-    return Qt.ItemFlags(self.uglySide.call(
-        'ritual_get_16QTableWidgetItem9itemFlags',
-    ))
 
   def clone(self) -> Optional[QTableWidgetItem]:
     """
@@ -588,98 +526,9 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     #  int QTableWidgetItem::type() const
     return self.uglySide.call('ritual_ZNK16QTableWidgetItem4typeEv')
 
-  def tableModel(self) -> Optional[QTableModel]:
-    """
-    Calls Qt's 'QTableModel *QTableWidgetItem::tableModel() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#tableModel
-
-    Returns
-    -------
-
-    Optional[QTableModel]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTableModel *QTableWidgetItem::tableModel() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QTableWidgetItem10tableModelEv',
-    )
-    from . import QTableModel
-    return QTableModel._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rtti.SET
-  def _setRtti(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTableWidgetItem::rtti'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('rtti', value, int)
-    #  writes the data member int QTableWidgetItem::rtti
-    self.uglySide.call('ritual_set_16QTableWidgetItem4rtti', value)
-
-  @values.SET
-  def _setValues(self, value: QList[QWidgetItemData]) -> None:
-    """
-    Writes Qt's data member 'QList<QWidgetItemData>
-    QTableWidgetItem::values'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QWidgetItemData
-    if isinstance(value, (list, tuple)):
-      value = QList[QWidgetItemData](value)
-    if not isinstance(value, QList[QWidgetItemData]):
-      raise TypeException('values', value, QList[QWidgetItemData])
-    #  writes the data member QList<QWidgetItemData> QTableWidgetItem::values
-    self.uglySide.call(
-        'ritual_set_16QTableWidgetItem6values', self._valueOf(value),
-    )
-
-  @view.SET
-  def _setView(self, value: QTableWidget) -> None:
-    """
-    Writes Qt's data member 'QTableWidget * QTableWidgetItem::view'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTableWidget
-    if not isinstance(value, (QTableWidget, NoneType)):
-      raise TypeException('view', value, QTableWidget, NoneType)
-    #  writes the data member QTableWidget * QTableWidgetItem::view
-    self.uglySide.call(
-        'ritual_set_16QTableWidgetItem4view', self._addressOf(value),
-    )
-
-  @d.SET
-  def _setD(self, value: QTableWidgetItemPrivate) -> None:
-    """
-    Writes Qt's data member 'QTableWidgetItemPrivate * QTableWidgetItem::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTableWidgetItemPrivate
-    if not isinstance(value, (QTableWidgetItemPrivate, NoneType)):
-      raise TypeException('d', value, QTableWidgetItemPrivate, NoneType)
-    #  writes the data member QTableWidgetItemPrivate * QTableWidgetItem::d
-    self.uglySide.call(
-        'ritual_set_16QTableWidgetItem1d', self._addressOf(value),
-    )
-
-  @itemFlags.SET
-  def _setItemFlags(self, value: Qt.ItemFlags) -> None:
-    """
-    Writes Qt's data member 'Qt::ItemFlags QTableWidgetItem::itemFlags'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.ItemFlags):
-      raise TypeException('itemFlags', value, Qt.ItemFlags)
-    #  writes the data member Qt::ItemFlags QTableWidgetItem::itemFlags
-    self.uglySide.call(
-        'ritual_set_16QTableWidgetItem9itemFlags', value.value,
-    )
 
   @overload(bool)
   def setSelected(self, select: bool) -> None:

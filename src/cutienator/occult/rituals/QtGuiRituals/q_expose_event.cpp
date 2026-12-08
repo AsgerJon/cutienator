@@ -3,6 +3,7 @@
 #include <QtGui/qevent.h>
 #include <QtGui/qregion.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QExposeEvent that Python can take functions over in. Every QExposeEvent
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  QExposeEvent *QExposeEvent::clone() const
   QExposeEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQExposeEventCall0 call = reinterpret_cast<CuteQExposeEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QExposeEvent *>(given);
+      int cuteHandled = 0;
+      CuteQExposeEventCall0 cuteCall = reinterpret_cast<CuteQExposeEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QExposeEvent *>(cuteGiven);
     }
     return QExposeEvent::clone();
   }
@@ -41,10 +42,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQExposeEventCall1 call = reinterpret_cast<CuteQExposeEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExposeEventCall1 cuteCall = reinterpret_cast<CuteQExposeEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -90,27 +91,6 @@ QRegion *ritual_ZNK12QExposeEvent6regionEv(const QExposeEvent *self) {
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0)
 
-//  a Python function taken by a CuteQExposeEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QExposeEvent(
-    QExposeEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQExposeEvent *>(self)->take(key, call);
-}
-
-//  QExposeEvent *QExposeEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QExposeEvent *ritual_own_ZNK12QExposeEvent5cloneEv(
-    const QExposeEvent *self) {
-  return self->QExposeEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QRegion QExposeEvent::m_region
 extern "C" Q_DECL_EXPORT
 QRegion *ritual_get_12QExposeEvent8m_region(QExposeEvent *self) {
@@ -125,14 +105,25 @@ void ritual_set_12QExposeEvent8m_region(
   self->m_region = *value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQExposeEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QExposeEvent(
+    QExposeEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQExposeEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QExposeEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QExposeEvent() {
   return new QMetaType(QMetaType::fromType<QExposeEvent>());
+}
+
+//  QExposeEvent *QExposeEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QExposeEvent *ritual_own_ZNK12QExposeEvent5cloneEv(
+    const QExposeEvent *self) {
+  return self->QExposeEvent::clone();
 }

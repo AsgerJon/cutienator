@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,12 +39,11 @@ class QComputeCommand(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QComputeCommand that has a ritual and
-  that Python can call so far, 16 names in all: 'metaObject', 'tr',
+  that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'workGroupX', 'workGroupY', 'workGroupZ', 'runType', 'setWorkGroupX',
   'setWorkGroupY', 'setWorkGroupZ', 'setRunType', 'trigger',
   'workGroupXChanged', 'workGroupYChanged', 'workGroupZChanged',
-  'runTypeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'runTypeChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,14 +54,11 @@ class QComputeCommand(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QComputeCommand::~QComputeCommand()': the destructor:
     Python never removes a C++ Qt3DRender::QComputeCommand.
-  - Qt's 'const QComputeCommandPrivate *Qt3DRender::QComputeCommand::d_func()
-    const': takes in Python what 'QComputeCommandPrivate
-    *Qt3DRender::QComputeCommand::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -501,24 +496,3 @@ class QComputeCommand(Qt3DCore.QComponent):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender15QComputeCommand14runTypeChangedEv',
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QComputeCommandPrivate]:
-    """
-    Calls Qt's 'QComputeCommandPrivate
-    *Qt3DRender::QComputeCommand::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qcomputecommand.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QComputeCommandPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QComputeCommandPrivate *Qt3DRender::QComputeCommand::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender15QComputeCommand6d_funcEv',
-    )
-    return Qt3DRender.QComputeCommandPrivate._cuteAt(address)

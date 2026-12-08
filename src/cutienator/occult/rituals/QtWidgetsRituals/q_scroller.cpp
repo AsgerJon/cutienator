@@ -6,11 +6,10 @@
 #include <QtWidgets/qscroller.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(scroller)
 #include <QtWidgets/qscrollerproperties.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  const QMetaObject *QScroller::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -255,31 +254,6 @@ void ritual_ZN9QScroller25scrollerPropertiesChangedERK19QScrollerProperties(
   self->scrollerPropertiesChanged(*a0);
 }
 
-//  QScroller::QScroller(QObject *target)
-extern "C" Q_DECL_EXPORT
-QScroller *ritual_ZN9QScrollerC1EP7QObject(QObject *target) {
-  return new QScroller(target);
-}
-
-//  QScroller::~QScroller()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QScrollerD1Ev(QScroller *self) {
-  delete self;
-}
-
-//  QScrollerPrivate *QScroller::d_func()
-extern "C" Q_DECL_EXPORT
-QScrollerPrivate *ritual_ZN9QScroller6d_funcEv(QScroller *self) {
-  return self->d_func();
-}
-
-//  const QScrollerPrivate *QScroller::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScrollerPrivate *ritual_ZNK9QScroller6d_funcEv(
-    const QScroller *self) {
-  return self->d_func();
-}
-
 //  QList<QScroller *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QScroller *> *ritual_list_make_QScroller_ptr() {
@@ -313,40 +287,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScroller_ptr(QList<QScroller *> *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(scroller)
-#endif  // QT_CONFIG(scroller)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(scroller)
-#if QT_CONFIG(scroller)
-
-//  reads the data member QScrollerPrivate * QScroller::d_ptr
-extern "C" Q_DECL_EXPORT
-QScrollerPrivate *ritual_get_9QScroller5d_ptr(QScroller *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QScrollerPrivate * QScroller::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QScroller5d_ptr(QScroller *self, QScrollerPrivate *value) {
-  self->d_ptr = value;
-}
-
-#endif  // QT_CONFIG(scroller)
-#endif  // QT_CONFIG(scroller)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(scroller)
-#if QT_CONFIG(scroller)
 
 //  the QMetaType of QList<QScroller *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

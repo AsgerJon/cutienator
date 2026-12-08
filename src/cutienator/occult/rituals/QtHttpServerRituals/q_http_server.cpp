@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtHttpServer/qhttpserver.h, Qt 6.12.0. Changes made here are lost.
+//  QtHttpServer/qhttpserver.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_http_server_set_missing_handler,
+//  ritual_cute_http_server_add_after_request_handler, written by hand on
+//  2026-12-08 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtHttpServer/qhttpserver.h>
 #include <QtCore/qstring.h>
@@ -39,18 +42,7 @@ QString *ritual_ZN11QHttpServer2trEPKcS1_i(
   return new QString(QHttpServer::tr(s, c, n));
 }
 
-//  QHttpServerPrivate *QHttpServer::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpServerPrivate *ritual_ZN11QHttpServer6d_funcEv(QHttpServer *self) {
-  return self->d_func();
-}
 
-//  const QHttpServerPrivate *QHttpServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpServerPrivate *ritual_ZNK11QHttpServer6d_funcEv(
-    const QHttpServer *self) {
-  return self->d_func();
-}
 
 //  QHttpServer::QHttpServer(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -83,25 +75,7 @@ void ritual_ZN11QHttpServer19clearMissingHandlerEv(QHttpServer *self) {
   self->clearMissingHandler();
 }
 
-//  void QHttpServer::setMissingHandlerImpl(const QObject *context,
-//      QtPrivate::QSlotObjectBase *handler)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QHttpServer21setMissingHandlerImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QHttpServer *self,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *handler) {
-  self->setMissingHandlerImpl(context, handler);
-}
 
-//  void QHttpServer::addAfterRequestHandlerImpl(const QObject *context,
-//      QtPrivate::QSlotObjectBase *handler)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QHttpServer26addAfterRequestHandlerImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QHttpServer *self,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *handler) {
-  self->addAfterRequestHandlerImpl(context, handler);
-}
 
 //  bool QHttpServer::handleRequest(const QHttpServerRequest &request,
 //      QHttpServerResponder &responder)
@@ -123,26 +97,57 @@ void ritual_ZN11QHttpServer14missingHandlerERK18QHttpServerRequestR20QHttpServer
   self->missingHandler(*request, *responder);
 }
 
-//  void QHttpServer::sendResponse(QHttpServerResponse &&response, const
-//      QHttpServerRequest &request, QHttpServerResponder &&responder)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QHttpServer12sendResponseEO19QHttpServerResponseRK18QHttpServerRequestO20QHttpServerResponder(
-    QHttpServer *self,
-    QHttpServerResponse *response,
-    const QHttpServerRequest *request,
-    QHttpServerResponder *responder) {
-  self->sendResponse(std::move(*response), *request, std::move(*responder));
-}
 
 #if QT_CONFIG(future)
-//  void QHttpServer::sendResponse(QFuture<QHttpServerResponse> &&response,
-//      const QHttpServerRequest &request, QHttpServerResponder &&responder)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QHttpServer12sendResponseEO7QFutureI19QHttpServerResponseERK18QHttpServerRequestO20QHttpServerResponder(
-    QHttpServer *self,
-    QFuture<QHttpServerResponse> *response,
-    const QHttpServerRequest *request,
-    QHttpServerResponder *responder) {
-  self->sendResponse(std::move(*response), *request, std::move(*responder));
-}
 #endif  // QT_CONFIG(future)
+
+//  Written by hand on 2026-12-08, for QHttpServer.setMissingHandler and
+//  QHttpServer.addAfterRequestHandler with a handler of Python: Qt's
+//  public templates with a functor of C++ that calls 'call' with 'key'
+//  and what Qt hands it, laid out as Qt lays out the arguments of a slot:
+//  'args[0]' no place of a return value, 'args[i]' the address of
+//  argument i. Qt makes its own slot object of the functor and calls it
+//  while 'context' lives. 'drop' is called with 'key' when the last copy
+//  of the functor goes, as the shared pointer counts the copies, so
+//  Python holds its handler exactly as long as Qt keeps it.
+#include <QtHttpServer/qhttpserverresponder.h>
+#include <QtHttpServer/qhttpserverresponse.h>
+#include <memory>
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_http_server_set_missing_handler(
+    QHttpServer *self,
+    const QObject *context,
+    void (*call)(void *, void **),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->setMissingHandler(
+      context,
+      [call, held](const QHttpServerRequest &request,
+                   QHttpServerResponder &responder) {
+        void *args[] = {
+            nullptr, const_cast<QHttpServerRequest *>(&request),
+            &responder};
+        call(held.get(), args);
+      });
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_http_server_add_after_request_handler(
+    QHttpServer *self,
+    const QObject *context,
+    void (*call)(void *, void **),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->addAfterRequestHandler(
+      context,
+      [call, held](const QHttpServerRequest &request,
+                   QHttpServerResponse &response) {
+        void *args[] = {
+            nullptr, const_cast<QHttpServerRequest *>(&request),
+            &response};
+        call(held.get(), args);
+      });
+}

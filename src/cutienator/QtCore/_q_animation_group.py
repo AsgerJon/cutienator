@@ -18,12 +18,11 @@ from . import QAbstractAnimation, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QAnimationGroupPrivate, QEvent, QMetaObject
+  from . import QEvent, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAnimationGroupPrivate = WAIT['QAnimationGroupPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -43,10 +42,10 @@ class QAnimationGroup(QAbstractAnimation):
   -----------
 
   Every function of Qt's QAnimationGroup that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'animationAt',
+  can call so far, 11 names in all: 'metaObject', 'tr', 'animationAt',
   'animationCount', 'indexOfAnimation', 'addAnimation', 'insertAnimation',
-  'removeAnimation', 'takeAnimation', 'clear', 'event', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'removeAnimation', 'takeAnimation', 'clear', 'event'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +56,11 @@ class QAnimationGroup(QAbstractAnimation):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAnimationGroup::~QAnimationGroup()': the destructor: Python never
     removes a C++ QAnimationGroup.
-  - Qt's 'const QAnimationGroupPrivate *QAnimationGroup::d_func() const':
-    takes in Python what 'QAnimationGroupPrivate *QAnimationGroup::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 22 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -279,41 +275,7 @@ class QAnimationGroup(QAbstractAnimation):
     #  QAnimationGroup::QAnimationGroup(QObject *parent)
     self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAnimationGroupPrivate, QObject)
-  @overload(QAnimationGroupPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAnimationGroupPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qanimationgroup.html#QAnimationGroup
-
-    Parameters
-    ----------
-
-    dd : QAnimationGroupPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN15QAnimationGroupC1ER22QAnimationGroupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,21 +430,3 @@ class QAnimationGroup(QAbstractAnimation):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAnimationGroup5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QAnimationGroupPrivate]:
-    """
-    Calls Qt's 'QAnimationGroupPrivate *QAnimationGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qanimationgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAnimationGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAnimationGroupPrivate *QAnimationGroup::d_func()
-    address = self.uglySide.call('ritual_ZN15QAnimationGroup6d_funcEv')
-    from . import QAnimationGroupPrivate
-    return QAnimationGroupPrivate._cuteAt(address)

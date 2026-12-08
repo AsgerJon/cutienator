@@ -21,12 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QScatter3DSeriesPrivate, QScatterDataProxy
+  from . import QScatterDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QScatter3DSeriesPrivate = WAIT['QtDataVisualization:QScatter3DSeriesPrivate']
   QScatterDataProxy = WAIT['QtDataVisualization:QScatterDataProxy']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,11 +45,10 @@ class QScatter3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QScatter3DSeries that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'setDataProxy',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'setDataProxy',
   'dataProxy', 'setSelectedItem', 'selectedItem', 'invalidSelectionIndex',
   'setItemSize', 'itemSize', 'dataProxyChanged', 'selectedItemChanged',
-  'itemSizeChanged', 'dptr', 'dptrc'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'itemSizeChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +63,7 @@ class QScatter3DSeries(QAbstract3DSeries):
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 24 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -232,25 +230,6 @@ class QScatter3DSeries(QAbstract3DSeries):
     #  float QScatter3DSeries::itemSize() const
     return self.uglySide.call('ritual_ZNK16QScatter3DSeries8itemSizeEv')
 
-  def dptrc(self) -> Optional[QScatter3DSeriesPrivate]:
-    """
-    Calls Qt's 'const QScatter3DSeriesPrivate *QScatter3DSeries::dptrc()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatter3dseries.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QScatter3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QScatter3DSeriesPrivate *QScatter3DSeries::dptrc() const
-    address = self.uglySide.call('ritual_ZNK16QScatter3DSeries5dptrcEv')
-    from . import QScatter3DSeriesPrivate
-    return QScatter3DSeriesPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,42 +337,7 @@ class QScatter3DSeries(QAbstract3DSeries):
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QScatter3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QScatter3DSeriesPrivate)
-  @overload(QScatter3DSeriesPrivate, QObject)
-  @overload(QScatter3DSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: Optional[QScatter3DSeriesPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate *d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscatter3dseries.html#QScatter3DSeries
-
-    Parameters
-    ----------
-
-    d : Optional[QScatter3DSeriesPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate *d, QObject
-    #      *parent)
-    self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN16QScatter3DSeriesC1EP23QScatter3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -418,7 +362,7 @@ class QScatter3DSeries(QAbstract3DSeries):
     #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QScatter3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,24 +445,6 @@ class QScatter3DSeries(QAbstract3DSeries):
     self.uglySide.call(
         'ritual_ZN16QScatter3DSeries15itemSizeChangedEf', size,
     )
-
-  def dptr(self) -> Optional[QScatter3DSeriesPrivate]:
-    """
-    Calls Qt's 'QScatter3DSeriesPrivate *QScatter3DSeries::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatter3dseries.html#dptr
-
-    Returns
-    -------
-
-    Optional[QScatter3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatter3DSeriesPrivate *QScatter3DSeries::dptr()
-    address = self.uglySide.call('ritual_ZN16QScatter3DSeries4dptrEv')
-    from . import QScatter3DSeriesPrivate
-    return QScatter3DSeriesPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QScatter3DSeries *>': the list of QScatter3DSeries, which

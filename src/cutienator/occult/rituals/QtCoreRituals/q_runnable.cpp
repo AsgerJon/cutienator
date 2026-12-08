@@ -64,11 +64,6 @@ void ritual_ZN9QRunnable13setAutoDeleteEb(QRunnable *self, bool autoDelete) {
   self->setAutoDelete(autoDelete);
 }
 
-//  QRunnable *QRunnable::warnNullCallable()
-extern "C" Q_DECL_EXPORT
-QRunnable *ritual_ZN9QRunnable16warnNullCallableEv() {
-  return QRunnable::warnNullCallable();
-}
 
 //  a Python function taken by a CuteQRunnable, for the function named by the
 //      key
@@ -83,17 +78,7 @@ bool ritual_take_QRunnable(QRunnable *self, const char *key, void *call) {
 
 #include <QtCore/qlist.h>
 
-//  reads the data member bool QRunnable::m_autoDelete
-extern "C" Q_DECL_EXPORT
-bool ritual_get_9QRunnable12m_autoDelete(QRunnable *self) {
-  return self->m_autoDelete;
-}
 
-//  writes the data member bool QRunnable::m_autoDelete
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QRunnable12m_autoDelete(QRunnable *self, bool value) {
-  self->m_autoDelete = value;
-}
 
 //  QList<QRunnable *>::QList()
 extern "C" Q_DECL_EXPORT

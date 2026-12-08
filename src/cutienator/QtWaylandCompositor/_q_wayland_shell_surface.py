@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QWaylandCompositorExtension, QWaylandObject
@@ -23,13 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QWaylandQuickShellIntegration, QWaylandQuickShellSurfaceItem
-  from . import QWaylandShellSurfacePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
-  QWaylandShellSurfacePrivate = WAIT['QWaylandShellSurfacePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +46,9 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   -----------
 
   Every function of Qt's QWaylandShellSurface that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
   'createIntegration', 'windowType', 'isModal', 'setModal',
-  'windowTypeChanged', 'modalChanged'. It can be made from Python, in 3 ways;
+  'windowTypeChanged', 'modalChanged'. It can be made from Python, in 1 way;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,16 +58,11 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     Qt's own inner workings.
   - Qt's 'int QWaylandShellSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandShellSurfacePrivate *QWaylandShellSurface::d_func()
-    const': takes in Python what 'QWaylandShellSurfacePrivate
-    *QWaylandShellSurface::d_func()' takes.
-  - Qt's 'void QWaylandShellSurface::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
 
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 2 not a gap.
+  7 of the 18 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -87,18 +79,6 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QWaylandShellSurface, each a class in here as
-  #  in C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandShellSurface::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,7 +142,7 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   #  QWaylandShellSurface is taken: the one argument of each constructor Qt
   #  does not declare 'explicit'. A call given one of these where a
   #  QWaylandShellSurface is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWaylandObject', 'QWaylandShellSurfacePrivate',)
+  __implicit_from__ = ('QWaylandObject',)
 
   #  A C++ QWaylandShellSurface Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -314,66 +294,6 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
         self._addressOf(waylandObject),
     ))
 
-  @overload(QWaylandShellSurfacePrivate)
-  def __init__(self, dd: QWaylandShellSurfacePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandshellsurface.html#QWaylandShellSurface
-
-    Parameters
-    ----------
-
-    dd : QWaylandShellSurfacePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
-    #      &dd)
-    self._noteCreation(QWaylandShellSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN20QWaylandShellSurfaceC1ER27QWaylandShellSurfacePrivate',
-        self._addressOf(dd),
-    ))
-
-  @overload(QWaylandObject, QWaylandShellSurfacePrivate)
-  @overload(NoneType, QWaylandShellSurfacePrivate)
-  def __init__(
-      self,
-      container: Optional[QWaylandObject],
-      dd: QWaylandShellSurfacePrivate,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandShellSurface::QWaylandShellSurface(QWaylandObject *container,
-    QWaylandShellSurfacePrivate &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandshellsurface.html#QWaylandShellSurface
-
-    Parameters
-    ----------
-
-    container : Optional[QWaylandObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    dd : QWaylandShellSurfacePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandShellSurface::QWaylandShellSurface(QWaylandObject *container,
-    #      QWaylandShellSurfacePrivate &dd)
-    self._noteCreation(QWaylandShellSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObjectR27QWaylandShel'
-        'lSurfacePrivate',
-        self._addressOf(container), self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,24 +313,6 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandShellSurfacePrivate]:
-    """
-    Calls Qt's 'QWaylandShellSurfacePrivate *QWaylandShellSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandshellsurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandShellSurfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandShellSurfacePrivate *QWaylandShellSurface::d_func()
-    address = self.uglySide.call('ritual_ZN20QWaylandShellSurface6d_funcEv')
-    from . import QWaylandShellSurfacePrivate
-    return QWaylandShellSurfacePrivate._cuteAt(address)
 
   @overload(QWaylandQuickShellSurfaceItem)
   @overload(NoneType)

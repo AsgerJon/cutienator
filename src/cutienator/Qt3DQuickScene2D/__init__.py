@@ -41,39 +41,6 @@ else:
       ('_qt3_d_render__quick__q_scene2_d',
        'QScene2D'):
           'Qt3DRender.Quick.QScene2D',
-      ('_qt3_d_render__quick__q_scene2_d_data',
-       'QScene2DData'):
-          'Qt3DRender.Quick.QScene2DData',
-      ('_qt3_d_render__quick__q_scene2_d_private',
-       'QScene2DPrivate'):
-          'Qt3DRender.Quick.QScene2DPrivate',
-      ('_qt3_d_render__quick__q_scene2d_foreign',
-       'QScene2dForeign'):
-          'Qt3DRender.Quick.QScene2dForeign',
-      ('_qt3_d_render__quick__scene2_d_event',
-       'Scene2DEvent'):
-          'Qt3DRender.Quick.Scene2DEvent',
-      ('_qt3_d_render__quick__scene2_d_manager',
-       'Scene2DManager'):
-          'Qt3DRender.Quick.Scene2DManager',
-      ('_qt3_d_render__quick__scene2_d_shared_object',
-       'Scene2DSharedObject'):
-          'Qt3DRender.Quick.Scene2DSharedObject',
-      ('_qt3_d_render__quick_scene2_d_node_factory',
-       'QuickScene2DNodeFactory'):
-          'Qt3DRender.QuickScene2DNodeFactory',
-      ('_qt3_d_render__quick_scene2_d_node_factory',
-       'QuickScene2DNodeFactory.Type'):
-          'Qt3DRender.QuickScene2DNodeFactory.Type',
-      ('_qt3_d_render__render__quick__q_quick3_d_scene2_d',
-       'QQuick3DScene2D'):
-          'Qt3DRender.Render.Quick.QQuick3DScene2D',
-      ('_qt3_d_render__render__quick__render_qml_event_handler',
-       'RenderQmlEventHandler'):
-          'Qt3DRender.Render.Quick.RenderQmlEventHandler',
-      ('_qt3_d_render__render__quick__scene2_d',
-       'Scene2D'):
-          'Qt3DRender.Render.Quick.Scene2D',
   }
 
 

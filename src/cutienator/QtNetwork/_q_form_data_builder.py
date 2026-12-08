@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -31,10 +30,8 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormDataBuilder that has a ritual and that Python
-  can call so far, 4 names in all: 'swap', 'part', 'buildMultiPart',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QFormDataBuilder that Python can read are attributes, 1 in
-  all: 'd_ptr'; see the section 'NAMESPACE'.
+  can call so far, 3 names in all: 'swap', 'part', 'buildMultiPart'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,17 +42,11 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QFormDataBuilder::~QFormDataBuilder()': the destructor: Python
     never removes a C++ QFormDataBuilder.
-  - Qt's 'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const':
-    takes in Python what 'QFormDataBuilderPrivate
-    *QFormDataBuilder::d_func()' takes.
-  - Qt's 'writes the data member QFormDataBuilderPrivate *
-    QFormDataBuilder::d_ptr': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 forbidden.
+  4 of the 11 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -106,28 +97,12 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QFormDataBuilder, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QFormDataBuilderPrivate *
-    QFormDataBuilder::d_ptr'.
-    """
-    #  reads the data member QFormDataBuilderPrivate *
-    #      QFormDataBuilder::d_ptr
-    return self.uglySide.call('ritual_get_16QFormDataBuilder5d_ptr')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,19 +236,3 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     )
     from . import QHttpMultiPart
     return QHttpMultiPart._cuteTaken(address)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QFormDataBuilderPrivate *QFormDataBuilder::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qformdatabuilder.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QFormDataBuilderPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QFormDataBuilderPrivate *QFormDataBuilder::d_func()
-    return self.uglySide.call('ritual_ZN16QFormDataBuilder6d_funcEv')

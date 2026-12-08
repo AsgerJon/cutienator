@@ -105,45 +105,12 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLatin1StringMatcher, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_pattern = Field()
-  m_cs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_pattern.GET
-  def _getM_pattern(self) -> QLatin1String:
-    """
-    Reads Qt's data member 'QLatin1StringView
-    QLatin1StringMatcher::m_pattern' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QLatin1StringMatcher. It keeps this object alive while it is held.
-    """
-    #  reads the data member QLatin1StringView
-    #      QLatin1StringMatcher::m_pattern
-    address = self.uglySide.call(
-        'ritual_get_20QLatin1StringMatcher9m_pattern',
-    )
-    from . import QLatin1String
-    return QLatin1String._cuteInside(address, self)
-
-  @m_cs.GET
-  def _getM_cs(self) -> Qt.CaseSensitivity:
-    """
-    Reads Qt's data member 'Qt::CaseSensitivity QLatin1StringMatcher::m_cs'.
-    """
-    #  reads the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
-    return Qt.CaseSensitivity(self.uglySide.call(
-        'ritual_get_20QLatin1StringMatcher4m_cs',
-    ))
 
   def pattern(self) -> QLatin1String:
     """
@@ -240,33 +207,6 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_pattern.SET
-  def _setM_pattern(self, value: QLatin1String) -> None:
-    """
-    Writes Qt's data member 'QLatin1StringView
-    QLatin1StringMatcher::m_pattern'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QLatin1String
-    if not isinstance(value, QLatin1String):
-      raise TypeException('m_pattern', value, QLatin1String)
-    #  writes the data member QLatin1StringView
-    #      QLatin1StringMatcher::m_pattern
-    self.uglySide.call(
-        'ritual_set_20QLatin1StringMatcher9m_pattern', self._valueOf(value),
-    )
-
-  @m_cs.SET
-  def _setM_cs(self, value: Qt.CaseSensitivity) -> None:
-    """
-    Writes Qt's data member 'Qt::CaseSensitivity QLatin1StringMatcher::m_cs'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.CaseSensitivity):
-      raise TypeException('m_cs', value, Qt.CaseSensitivity)
-    #  writes the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
-    self.uglySide.call('ritual_set_20QLatin1StringMatcher4m_cs', value.value)
-
   @overload(QLatin1String)
   def setPattern(self, pattern: QLatin1String) -> None:
     """
@@ -310,16 +250,6 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         'itivityE',
         cs.value,
     )
-
-  def setSearcher(self) -> None:
-    """
-    Calls Qt's 'void QLatin1StringMatcher::setSearcher()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlatin1stringmatcher.html#setSearcher
-    """
-    #  void QLatin1StringMatcher::setSearcher()
-    self.uglySide.call('ritual_ZN20QLatin1StringMatcher11setSearcherEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,16 +368,6 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def freeSearcher(self) -> None:
-    """
-    Calls Qt's 'void QLatin1StringMatcher::freeSearcher()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlatin1stringmatcher.html#freeSearcher
-    """
-    #  void QLatin1StringMatcher::freeSearcher()
-    self.uglySide.call('ritual_ZN20QLatin1StringMatcher12freeSearcherEv')
 
   @overload(object, int)
   def indexIn_helper(self, haystack: object, from_: int) -> int:

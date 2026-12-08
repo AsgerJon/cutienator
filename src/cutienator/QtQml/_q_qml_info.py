@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,9 +52,8 @@ class QQmlInfo(QDebug):
   -----------
 
   Every function of Qt's QQmlInfo that has a ritual and that Python can call
-  so far, 1 name in all: '__lshift__'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QQmlInfo that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  so far, 1 name in all: '__lshift__'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +82,11 @@ class QQmlInfo(QDebug):
     what 'QQmlInfo &QQmlInfo::operator<<(char t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)': takes in
     Python what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
-  - Qt's 'writes the data member QQmlInfoPrivate * QQmlInfo::d': a data
-    member of a type Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 25 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -121,26 +122,12 @@ class QQmlInfo(QDebug):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQmlInfo, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QQmlInfoPrivate * QQmlInfo::d'.
-    """
-    #  reads the data member QQmlInfoPrivate * QQmlInfo::d
-    return self.uglySide.call('ritual_get_8QQmlInfo1d')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,27 +469,6 @@ class QQmlInfo(QDebug):
     #  QQmlInfo::QQmlInfo(const QQmlInfo &a0)
     self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0),
-    ))
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#QQmlInfo
-
-    Parameters
-    ----------
-
-    a0 : Optional[int]
-      The address of a 'QQmlInfoPrivate', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
-    """
-    #  QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)
-    self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

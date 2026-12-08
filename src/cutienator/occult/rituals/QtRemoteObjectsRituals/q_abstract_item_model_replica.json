@@ -72,9 +72,6 @@
     "ritual_ZN25QAbstractItemModelReplica11initializedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QAbstractItemModelReplicaC1EP39QAbstractItemModelReplicaImplementationN15QtRemoteObjects13InitialActionERK5QListIiE": [
-      "address", "address", "int", "address"
-    ],
     "ritual_take_QAbstractItemModelReplica": [
       "bool", "address", "chars", "address"
     ],

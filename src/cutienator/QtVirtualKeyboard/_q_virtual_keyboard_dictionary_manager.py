@@ -40,13 +40,14 @@ class QVirtualKeyboardDictionaryManager(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardDictionaryManager that has a ritual
-  and that Python can call so far, 16 names in all: 'metaObject', 'tr',
-  'd_func', 'instance', 'availableDictionaries', 'baseDictionaries',
+  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
+  'instance', 'availableDictionaries', 'baseDictionaries',
   'setBaseDictionaries', 'extraDictionaries', 'setExtraDictionaries',
   'activeDictionaries', 'createDictionary', 'dictionary',
   'availableDictionariesChanged', 'baseDictionariesChanged',
-  'extraDictionariesChanged', 'activeDictionariesChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'extraDictionariesChanged', 'activeDictionariesChanged'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +57,11 @@ class QVirtualKeyboardDictionaryManager(QObject):
   - Qt's 'int
     QVirtualKeyboardDictionaryManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardDictionaryManagerPrivate
-    *QVirtualKeyboardDictionaryManager::d_func() const': takes in Python what
-    'QVirtualKeyboardDictionaryManagerPrivate
-    *QVirtualKeyboardDictionaryManager::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 24 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -398,34 +395,6 @@ class QVirtualKeyboardDictionaryManager(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'QVirtualKeyboardDictionaryManager::QVirtualKeyboardDictionaryManager(
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboarddictionarymanager.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QVirtualKeyboardDictionaryManager::
-    #      QVirtualKeyboardDictionaryManager(QObject *parent)
-    self._noteCreation(
-        QVirtualKeyboardDictionaryManager, lambda: Rituals.callFrom(
-            'QtVirtualKeyboard',
-            'ritual_ZN33QVirtualKeyboardDictionaryManagerC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,27 +414,6 @@ class QVirtualKeyboardDictionaryManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QVirtualKeyboardDictionaryManagerPrivate
-    *QVirtualKeyboardDictionaryManager::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboarddictionarymanager.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QVirtualKeyboardDictionaryManagerPrivate
-      *', as a number; None when Qt gave back no address.
-    """
-    #  QVirtualKeyboardDictionaryManagerPrivate
-    #      *QVirtualKeyboardDictionaryManager::d_func()
-    return self.uglySide.call(
-        'ritual_ZN33QVirtualKeyboardDictionaryManager6d_funcEv',
-    )
 
   @overload(str)
   def createDictionary(

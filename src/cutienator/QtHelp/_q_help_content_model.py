@@ -24,10 +24,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QModelIndex, QVariant, Qt
   from . import QHelpContentItem, QHelpEngineCore
 else:
+  QHelpEngineCore = WAIT['QHelpEngineCore']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QHelpEngineCore = WAIT['QHelpEngineCore']
   QModelIndex = WAIT['QModelIndex']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -166,26 +166,12 @@ class QHelpContentModel(QAbstractItemModel):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpContentModel, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpContentModelPrivate * QHelpContentModel::d'.
-    """
-    #  reads the data member QHelpContentModelPrivate * QHelpContentModel::d
-    return self.uglySide.call('ritual_get_17QHelpContentModel1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -475,30 +461,6 @@ class QHelpContentModel(QAbstractItemModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QHelpEngineCore)
-  @overload(NoneType)
-  def __init__(self, helpEngine: Optional[QHelpEngineCore]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHelpContentModel::QHelpContentModel(QHelpEngineCore *helpEngine)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpcontentmodel.html#QHelpContentModel
-
-    Parameters
-    ----------
-
-    helpEngine : Optional[QHelpEngineCore]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QHelpContentModel::QHelpContentModel(QHelpEngineCore *helpEngine)
-    self._noteCreation(QHelpContentModel, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN17QHelpContentModelC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,13 +536,3 @@ class QHelpContentModel(QAbstractItemModel):
     """
     #  void QHelpContentModel::contentsCreated()
     self.uglySide.call('ritual_ZN17QHelpContentModel15contentsCreatedEv')
-
-  def insertContents(self) -> None:
-    """
-    Calls Qt's 'void QHelpContentModel::insertContents()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpcontentmodel.html#insertContents
-    """
-    #  void QHelpContentModel::insertContents()
-    self.uglySide.call('ritual_ZN17QHelpContentModel14insertContentsEv')

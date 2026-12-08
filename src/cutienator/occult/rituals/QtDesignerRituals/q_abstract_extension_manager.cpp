@@ -3,6 +3,7 @@
 #include <QtDesigner/extension.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAbstractExtensionManager that Python can take functions over in. Every QAbstractExtensionManager
 //  Python makes is one. Each function below asks the Python
@@ -37,10 +38,10 @@ public:
       QAbstractExtensionFactory *factory,
       const QString &iid) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractExtensionManagerCall0 call = reinterpret_cast<CuteQAbstractExtensionManagerCall0>(taken[0]);
-      call(this, factory, &iid, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractExtensionManagerCall0 cuteCall = reinterpret_cast<CuteQAbstractExtensionManagerCall0>(taken[0]);
+      cuteCall(this, factory, &iid, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -50,10 +51,10 @@ public:
       QAbstractExtensionFactory *factory,
       const QString &iid) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractExtensionManagerCall1 call = reinterpret_cast<CuteQAbstractExtensionManagerCall1>(taken[1]);
-      call(this, factory, &iid, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractExtensionManagerCall1 cuteCall = reinterpret_cast<CuteQAbstractExtensionManagerCall1>(taken[1]);
+      cuteCall(this, factory, &iid, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -61,12 +62,12 @@ public:
   //      QString &iid) const
   QObject *extension(QObject *object, const QString &iid) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractExtensionManagerCall2 call = reinterpret_cast<CuteQAbstractExtensionManagerCall2>(taken[2]);
-      void * given = call(this, object, &iid, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQAbstractExtensionManagerCall2 cuteCall = reinterpret_cast<CuteQAbstractExtensionManagerCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, object, &iid, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 };
 
@@ -109,6 +110,12 @@ QObject *ritual_ZNK25QAbstractExtensionManager9extensionEP7QObjectRK7QString(
   return self->extension(object, *iid);
 }
 
+//  QAbstractExtensionManager::QAbstractExtensionManager()
+extern "C" Q_DECL_EXPORT
+QAbstractExtensionManager *ritual_ZN25QAbstractExtensionManagerC1Ev() {
+  return new CuteQAbstractExtensionManager();
+}
+
 //  a Python function taken by a CuteQAbstractExtensionManager, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -118,22 +125,6 @@ bool ritual_take_QAbstractExtensionManager(
     void *call) {
   return static_cast<CuteQAbstractExtensionManager *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QAbstractExtensionManager::QAbstractExtensionManager()
-extern "C" Q_DECL_EXPORT
-QAbstractExtensionManager *ritual_ZN25QAbstractExtensionManagerC1Ev() {
-  return new CuteQAbstractExtensionManager();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QAbstractExtensionManager, as QMetaType::fromType gives
 //      it

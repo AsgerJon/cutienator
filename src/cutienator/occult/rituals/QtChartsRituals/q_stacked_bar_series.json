@@ -18,8 +18,6 @@
     "ritual_ZN17QStackedBarSeriesC1EP7QObject": ["address", "address"],
     "ritual_ZN17QStackedBarSeriesD1Ev": ["nothing", "address"],
     "ritual_ZNK17QStackedBarSeries4typeEv": ["int", "address"],
-    "ritual_ZN17QStackedBarSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QStackedBarSeries6d_funcEv": ["address", "address"],
     "ritual_take_QStackedBarSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QStackedBarSeries": ["address"],
     "ritual_own_ZNK17QStackedBarSeries4typeEv": ["int", "address"]

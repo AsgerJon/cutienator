@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,12 +39,12 @@ class QPointLight(Qt3DRender.QAbstractLight):
   -----------
 
   Every function of Qt's Qt3DRender::QPointLight that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr',
   'constantAttenuation', 'linearAttenuation', 'quadraticAttenuation',
   'setConstantAttenuation', 'setLinearAttenuation',
   'setQuadraticAttenuation', 'constantAttenuationChanged',
-  'linearAttenuationChanged', 'quadraticAttenuationChanged', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'linearAttenuationChanged', 'quadraticAttenuationChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QPointLight(Qt3DRender.QAbstractLight):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPointLight::~QPointLight()': the destructor: Python
     never removes a C++ Qt3DRender::QPointLight.
-  - Qt's 'const QPointLightPrivate *Qt3DRender::QPointLight::d_func() const':
-    takes in Python what 'QPointLightPrivate
-    *Qt3DRender::QPointLight::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -321,41 +318,6 @@ class QPointLight(Qt3DRender.QAbstractLight):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QPointLightPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QPointLightPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QPointLightPrivate,
-      parent: Optional[Qt3DCore.QNode],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qpointlight.html#QPointLight
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QPointLightPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QPointLight, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender11QPointLightC1ERNS_18QPointLightPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,22 +405,3 @@ class QPointLight(Qt3DRender.QAbstractLight):
         'ritual_ZN10Qt3DRender11QPointLight27quadraticAttenuationChangedEf',
         quadraticAttenuation,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QPointLightPrivate]:
-    """
-    Calls Qt's 'QPointLightPrivate *Qt3DRender::QPointLight::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qpointlight.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPointLightPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPointLightPrivate *Qt3DRender::QPointLight::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender11QPointLight6d_funcEv',
-    )
-    return Qt3DRender.QPointLightPrivate._cuteAt(address)

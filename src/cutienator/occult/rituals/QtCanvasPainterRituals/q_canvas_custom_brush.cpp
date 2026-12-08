@@ -153,13 +153,6 @@ void ritual_ZN18QCanvasCustomBrush17setFragmentShaderERK7QString(
   self->setFragmentShader(*fragmentShader);
 }
 
-//  void QCanvasCustomBrush::setFragmentShader(const QShader &fragmentShader)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QCanvasCustomBrush17setFragmentShaderERK7QShader(
-    QCanvasCustomBrush *self,
-    const QShader *fragmentShader) {
-  self->setFragmentShader(*fragmentShader);
-}
 
 //  void QCanvasCustomBrush::setVertexShader(const QString &vertexShader)
 extern "C" Q_DECL_EXPORT
@@ -169,13 +162,6 @@ void ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QString(
   self->setVertexShader(*vertexShader);
 }
 
-//  void QCanvasCustomBrush::setVertexShader(const QShader &vertexShader)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QShader(
-    QCanvasCustomBrush *self,
-    const QShader *vertexShader) {
-  self->setVertexShader(*vertexShader);
-}
 
 //  bool QCanvasCustomBrush::isAnimationRunning() const
 extern "C" Q_DECL_EXPORT
@@ -250,12 +236,6 @@ bool ritual_ZneRK18QCanvasCustomBrushS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QCanvasCustomBrush::QCanvasCustomBrush(QCanvasCustomBrushPrivate *p)
-extern "C" Q_DECL_EXPORT
-QCanvasCustomBrush *ritual_ZN18QCanvasCustomBrushC1EP25QCanvasCustomBrushPrivate(
-    QCanvasCustomBrushPrivate *p) {
-  return new QCanvasCustomBrush(p);
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QCanvasCustomBrush &a1)

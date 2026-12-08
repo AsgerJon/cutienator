@@ -31,27 +31,7 @@
     "ritual_take_QScrollPrepareEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QScrollPrepareEvent5cloneEv": ["address", "address"],
-    "ritual_get_19QScrollPrepareEvent17m_contentPosRange": [
-      "address", "address"
-    ],
-    "ritual_set_19QScrollPrepareEvent17m_contentPosRange": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QScrollPrepareEvent14m_viewportSize": [
-      "address", "address"
-    ],
-    "ritual_set_19QScrollPrepareEvent14m_viewportSize": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QScrollPrepareEvent10m_startPos": ["address", "address"],
-    "ritual_set_19QScrollPrepareEvent10m_startPos": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QScrollPrepareEvent12m_contentPos": ["address", "address"],
-    "ritual_set_19QScrollPrepareEvent12m_contentPos": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QScrollPrepareEvent": ["address"]
+    "ritual_meta_type_QScrollPrepareEvent": ["address"],
+    "ritual_own_ZNK19QScrollPrepareEvent5cloneEv": ["address", "address"]
   }
 }

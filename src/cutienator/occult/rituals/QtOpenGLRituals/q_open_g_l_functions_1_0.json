@@ -931,26 +931,12 @@
     "ritual_ZN20QOpenGLFunctions_1_09glNewListEjj": [
       "nothing", "address", "unsigned int", "unsigned int"
     ],
-    "ritual_ZN20QOpenGLFunctions_1_019isContextCompatibleEP14QOpenGLContext": [
-      "bool", "address"
-    ],
-    "ritual_ZN20QOpenGLFunctions_1_014versionProfileEv": ["address"],
     "ritual_take_QOpenGLFunctions_1_0": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QOpenGLFunctions_1_0": ["address"],
     "ritual_own_ZN20QOpenGLFunctions_1_025initializeOpenGLFunctionsEv": [
       "bool", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_010d_1_0_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_010d_1_0_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_016d_1_0_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_016d_1_0_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QOpenGLFunctions_1_0": ["address"]
+    ]
   }
 }

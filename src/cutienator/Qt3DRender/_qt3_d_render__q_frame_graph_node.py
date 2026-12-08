@@ -11,11 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList, QObject
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,9 +38,9 @@ class QFrameGraphNode(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QFrameGraphNode that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'parentFrameGraphNode', 'onParentChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'parentFrameGraphNode'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +51,11 @@ class QFrameGraphNode(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QFrameGraphNode::~QFrameGraphNode()': the destructor:
     Python never removes a C++ Qt3DRender::QFrameGraphNode.
-  - Qt's 'const QFrameGraphNodePrivate *Qt3DRender::QFrameGraphNode::d_func()
-    const': takes in Python what 'QFrameGraphNodePrivate
-    *Qt3DRender::QFrameGraphNode::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  6 of the 13 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -237,42 +232,6 @@ class QFrameGraphNode(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'])
-  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QFrameGraphNodePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qframegraphnode.html#QFrameGraphNode
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QFrameGraphNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QFrameGraphNode, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender15QFrameGraphNodeC1ERNS_22QFrameGraphNodePriv'
-        'ateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,61 +251,3 @@ class QFrameGraphNode(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QObject)
-  @overload(NoneType)
-  def onParentChanged(self, a0: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void Qt3DRender::QFrameGraphNode::onParentChanged(QObject
-    *a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qframegraphnode.html#onParentChanged
-
-    Parameters
-    ----------
-
-    a0 : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DRender::QFrameGraphNode::onParentChanged(QObject *a0)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DRender15QFrameGraphNode15onParentChangedEP7QObject',
-        self._addressOf(a0, 'QObject'),
-    )
-
-  def d_func(self) -> Optional[Qt3DRender.QFrameGraphNodePrivate]:
-    """
-    Calls Qt's 'QFrameGraphNodePrivate
-    *Qt3DRender::QFrameGraphNode::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qframegraphnode.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QFrameGraphNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFrameGraphNodePrivate *Qt3DRender::QFrameGraphNode::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender15QFrameGraphNode6d_funcEv',
-    )
-    return Qt3DRender.QFrameGraphNodePrivate._cuteAt(address)
-
-
-#  Qt's 'QList<Qt3DRender::QFrameGraphNode *>': the list of
-#  Qt3DRender::QFrameGraphNode, which 'QList[QFrameGraphNode]' gives. It is
-#  made here, so that there is one as soon as there can be a
-#  Qt3DRender::QFrameGraphNode.
-QList.createSpecialization(
-    QFrameGraphNode, 'address',
-    make='ritual_list_make_Qt3DRender__QFrameGraphNode_ptr',
-    add='ritual_list_add_Qt3DRender__QFrameGraphNode_ptr',
-    size='ritual_list_size_Qt3DRender__QFrameGraphNode_ptr',
-    at='ritual_list_at_Qt3DRender__QFrameGraphNode_ptr',
-    drop='ritual_list_drop_Qt3DRender__QFrameGraphNode_ptr',
-)

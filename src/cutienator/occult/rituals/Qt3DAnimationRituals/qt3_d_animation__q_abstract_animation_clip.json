@@ -26,15 +26,6 @@
     "ritual_ZN13Qt3DAnimation22QAbstractAnimationClip15durationChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN13Qt3DAnimation22QAbstractAnimationClipC1ERNS_29QAbstractAnimationClipPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation22QAbstractAnimationClip6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation22QAbstractAnimationClip6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAbstractAnimationClip": [
       "bool", "address", "chars", "address"
     ],

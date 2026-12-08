@@ -120,30 +120,12 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCanvasGradient, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_brush = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_brush.GET
-  def _getM_brush(self) -> QCanvasBrush:
-    """
-    Reads Qt's data member 'QCanvasBrush QCanvasGradient::m_brush' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QCanvasGradient. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QCanvasBrush QCanvasGradient::m_brush
-    address = self.uglySide.call('ritual_get_15QCanvasGradient7m_brush')
-    return QCanvasBrush._cuteInside(address, self)
 
   def type(self) -> QCanvasBrush.BrushType:
     """
@@ -218,19 +200,6 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_brush.SET
-  def _setM_brush(self, value: QCanvasBrush) -> None:
-    """
-    Writes Qt's data member 'QCanvasBrush QCanvasGradient::m_brush'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QCanvasBrush):
-      raise TypeException('m_brush', value, QCanvasBrush)
-    #  writes the data member QCanvasBrush QCanvasGradient::m_brush
-    self.uglySide.call(
-        'ritual_set_15QCanvasGradient7m_brush', self._valueOf(value),
-    )
 
   @overload(QColor)
   def setStartColor(self, color: QColor) -> None:

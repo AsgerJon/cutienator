@@ -5,14 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN14QAnyStringView7toQCharEc": ["address", "char"],
-    "ritual_ZN14QAnyStringView7toQCharE5QChar": ["address", "address"],
-    "ritual_ZN14QAnyStringView7toQCharE11QLatin1Char": [
-      "address", "address"
-    ],
-    "ritual_ZN14QAnyStringViewC1EPKvxm": [
-      "address", "address", "long long", "size_t"
-    ],
     "ritual_ZN14QAnyStringViewC1Ev": ["address"],
     "ritual_ZN14QAnyStringViewC1EDn": ["address"],
     "ritual_ZN14QAnyStringViewC1ERK10QByteArray": ["address", "address"],
@@ -61,28 +53,6 @@
     "ritual_ZleRK14QAnyStringViewS1_": ["bool", "text", "text"],
     "ritual_ZgeRK14QAnyStringViewS1_": ["bool", "text", "text"],
     "ritual_Zls6QDebug14QAnyStringView": ["address", "address", "text"],
-    "ritual_ZNK14QAnyStringView3tagEv": ["size_t", "address"],
-    "ritual_ZNK14QAnyStringView7isUtf16Ev": ["bool", "address"],
-    "ritual_ZNK14QAnyStringView6isUtf8Ev": ["bool", "address"],
-    "ritual_ZNK14QAnyStringView8isLatin1Ev": ["bool", "address"],
-    "ritual_ZNK14QAnyStringView12asStringViewEv": ["text", "address"],
-    "ritual_ZNK14QAnyStringView16asUtf8StringViewEv": ["address", "address"],
-    "ritual_ZNK14QAnyStringView18asLatin1StringViewEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK14QAnyStringView8charSizeEv": ["size_t", "address"],
-    "ritual_ZN14QAnyStringView7setSizeEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZN14QAnyStringView12decreaseSizeEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZN14QAnyStringView11advanceDataEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZNK14QAnyStringView6verifyExx": [
-      "nothing", "address", "long long", "long long"
-    ],
     "ritual_ZN14QAnyStringViewD1Ev": ["nothing", "address"],
     "ritual_drop_QAnyStringView__q_no_char8_t_QUtf8StringView": [
       "nothing", "address"
@@ -99,8 +69,6 @@
       "address", "address"
     ],
     "ritual_ZN14QAnyStringViewC1ERKS_": ["address", "text"],
-    "ritual_get_14QAnyStringView6m_size": ["size_t", "address"],
-    "ritual_set_14QAnyStringView6m_size": ["nothing", "address", "size_t"],
     "ritual_cute_any_string_view_arg": [
       "text", "address", "address", "long long"
     ],

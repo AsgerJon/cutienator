@@ -18,7 +18,7 @@ from . import QObject, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QFileSystemWatcherPrivate, QMetaObject
+  from . import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,7 +37,7 @@ class QFileSystemWatcher(QObject):
   -----------
 
   Every function of Qt's QFileSystemWatcher that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'd_func', 'addPath',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'addPath',
   'addPaths', 'removePath', 'removePaths', 'files', 'directories',
   'fileChanged', 'directoryChanged'. It can be made from Python, in 2 ways;
   see '__init__'.
@@ -49,16 +49,13 @@ class QFileSystemWatcher(QObject):
     own inner workings.
   - Qt's 'int QFileSystemWatcher::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QFileSystemWatcherPrivate *QFileSystemWatcher::d_func()
-    const': takes in Python what 'QFileSystemWatcherPrivate
-    *QFileSystemWatcher::d_func()' takes.
   - Qt's 'QFileSystemWatcher::~QFileSystemWatcher()': the destructor: Python
     never removes a C++ QFileSystemWatcher.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -250,7 +247,7 @@ class QFileSystemWatcher(QObject):
     #  QFileSystemWatcher::QFileSystemWatcher(QObject *parent)
     self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QFileSystemWatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QStringList)
@@ -286,7 +283,7 @@ class QFileSystemWatcher(QObject):
     self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QFileSystemWatcherC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(paths), self._addressOf(parent, 'QObject'),
+        self._valueOf(paths), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,24 +305,6 @@ class QFileSystemWatcher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QFileSystemWatcherPrivate]:
-    """
-    Calls Qt's 'QFileSystemWatcherPrivate *QFileSystemWatcher::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfilesystemwatcher.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFileSystemWatcherPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFileSystemWatcherPrivate *QFileSystemWatcher::d_func()
-    address = self.uglySide.call('ritual_ZN18QFileSystemWatcher6d_funcEv')
-    from . import QFileSystemWatcherPrivate
-    return QFileSystemWatcherPrivate._cuteAt(address)
 
   @overload(str)
   def addPath(self, file: str) -> bool:

@@ -23,15 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QOpcUaHistoryData, QOpcUaHistoryEvent
-  from . import QOpcUaHistoryReadResponseImpl
-  from . import QOpcUaHistoryReadResponsePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QOpcUaHistoryData = WAIT['QOpcUaHistoryData']
   QOpcUaHistoryEvent = WAIT['QOpcUaHistoryEvent']
-  QOpcUaHistoryReadResponseImpl = WAIT['QOpcUaHistoryReadResponseImpl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,11 +47,11 @@ class QOpcUaHistoryReadResponse(QObject):
   -----------
 
   Every function of Qt's QOpcUaHistoryReadResponse that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
-  'hasMoreData', 'readMoreData', 'state', 'releaseContinuationPoints',
-  'data', 'events', 'serviceResult', 'readHistoryDataFinished',
-  'readHistoryEventsFinished', 'stateChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'hasMoreData',
+  'readMoreData', 'state', 'releaseContinuationPoints', 'data', 'events',
+  'serviceResult', 'readHistoryDataFinished', 'readHistoryEventsFinished',
+  'stateChanged'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,17 +60,13 @@ class QOpcUaHistoryReadResponse(QObject):
     of Qt's own inner workings.
   - Qt's 'int QOpcUaHistoryReadResponse::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpcUaHistoryReadResponsePrivate
-    *QOpcUaHistoryReadResponse::d_func() const': takes in Python what
-    'QOpcUaHistoryReadResponsePrivate *QOpcUaHistoryReadResponse::d_func()'
-    takes.
   - Qt's 'QOpcUaHistoryReadResponse::~QOpcUaHistoryReadResponse()': the
     destructor: Python never removes a C++ QOpcUaHistoryReadResponse.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -318,33 +311,6 @@ class QOpcUaHistoryReadResponse(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QOpcUaHistoryReadResponseImpl)
-  @overload(NoneType)
-  def __init__(self, impl: Optional[QOpcUaHistoryReadResponseImpl]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QOpcUaHistoryReadResponse::QOpcUaHistoryReadResponse(
-    QOpcUaHistoryReadResponseImpl *impl)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuahistoryreadresponse.html
-
-    Parameters
-    ----------
-
-    impl : Optional[QOpcUaHistoryReadResponseImpl]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QOpcUaHistoryReadResponse::QOpcUaHistoryReadResponse(
-    #      QOpcUaHistoryReadResponseImpl *impl)
-    self._noteCreation(QOpcUaHistoryReadResponse, lambda: Rituals.callFrom(
-        'QtOpcUa',
-        'ritual_ZN25QOpcUaHistoryReadResponseC1EP29QOpcUaHistoryReadRespons'
-        'eImpl',
-        self._addressOf(impl),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,28 +330,6 @@ class QOpcUaHistoryReadResponse(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpcUaHistoryReadResponsePrivate]:
-    """
-    Calls Qt's 'QOpcUaHistoryReadResponsePrivate
-    *QOpcUaHistoryReadResponse::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuahistoryreadresponse.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpcUaHistoryReadResponsePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpcUaHistoryReadResponsePrivate *QOpcUaHistoryReadResponse::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN25QOpcUaHistoryReadResponse6d_funcEv',
-    )
-    from . import QOpcUaHistoryReadResponsePrivate
-    return QOpcUaHistoryReadResponsePrivate._cuteAt(address)
 
   def readMoreData(self) -> bool:
     """

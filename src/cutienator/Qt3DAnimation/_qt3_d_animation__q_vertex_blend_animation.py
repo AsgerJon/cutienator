@@ -41,13 +41,12 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
   -----------
 
   Every function of Qt's Qt3DAnimation::QVertexBlendAnimation that has a
-  ritual and that Python can call so far, 19 names in all: 'metaObject',
+  ritual and that Python can call so far, 17 names in all: 'metaObject',
   'tr', 'targetPositions', 'interpolator', 'target', 'targetName',
   'setMorphTargets', 'addMorphTarget', 'removeMorphTarget',
   'morphTargetList', 'setTargetPositions', 'setTarget', 'setTargetName',
   'targetPositionsChanged', 'interpolatorChanged', 'targetChanged',
-  'targetNameChanged', 'updateAnimation', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'targetNameChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +56,11 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
   - Qt's 'int
     Qt3DAnimation::QVertexBlendAnimation::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVertexBlendAnimationPrivate
-    *Qt3DAnimation::QVertexBlendAnimation::d_func() const': takes in Python
-    what 'QVertexBlendAnimationPrivate
-    *Qt3DAnimation::QVertexBlendAnimation::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  5 of the 25 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -406,7 +401,7 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
     self._noteCreation(QVertexBlendAnimation, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation21QVertexBlendAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,47 +606,3 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
         'ERK7QString',
         name,
     )
-
-  @overload(float)
-  def updateAnimation(self, position: float) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DAnimation::QVertexBlendAnimation::updateAnimation(float position)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html
-
-    Parameters
-    ----------
-
-    position : float
-      Passed on as it is.
-    """
-    #  void Qt3DAnimation::QVertexBlendAnimation::updateAnimation(float
-    #      position)
-    self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15updateAnimationEf',
-        position,
-    )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QVertexBlendAnimationPrivate]:
-    """
-    Calls Qt's 'QVertexBlendAnimationPrivate
-    *Qt3DAnimation::QVertexBlendAnimation::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QVertexBlendAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVertexBlendAnimationPrivate
-    #      *Qt3DAnimation::QVertexBlendAnimation::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation6d_funcEv',
-    )
-    return Qt3DAnimation.QVertexBlendAnimationPrivate._cuteAt(address)

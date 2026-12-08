@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -784,20 +785,6 @@ bool ritual_ZN10Qt3DExtras10Qt3DWindow5eventEP6QEvent(
     Qt3DExtras::Qt3DWindow *self,
     QEvent *e) {
   return self->event(e);
-}
-
-//  Qt3DWindowPrivate *Qt3DExtras::Qt3DWindow::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::Qt3DWindowPrivate *ritual_ZN10Qt3DExtras10Qt3DWindow6d_funcEv(
-    Qt3DExtras::Qt3DWindow *self) {
-  return self->d_func();
-}
-
-//  const Qt3DWindowPrivate *Qt3DExtras::Qt3DWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::Qt3DWindowPrivate *ritual_ZNK10Qt3DExtras10Qt3DWindow6d_funcEv(
-    const Qt3DExtras::Qt3DWindow *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DExtras_Qt3DWindow, for the function

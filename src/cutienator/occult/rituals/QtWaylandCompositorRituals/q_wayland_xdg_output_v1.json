@@ -15,8 +15,6 @@
     "ritual_ZN19QWaylandXdgOutputV12trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QWaylandXdgOutputV16d_funcEv": ["address", "address"],
-    "ritual_ZNK19QWaylandXdgOutputV16d_funcEv": ["address", "address"],
     "ritual_ZN19QWaylandXdgOutputV14dataEv": ["address", "address"],
     "ritual_ZN19QWaylandXdgOutputV114appendFunctionEP16QQmlListPropertyI7QObjectEPS1_": [
       "nothing", "address", "address"
@@ -83,10 +81,6 @@
     "ritual_method_list_QWaylandXdgOutputV1": ["address"],
     "ritual_drop_QWaylandXdgOutputV1__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_get_19QWaylandXdgOutputV110m_children": ["address", "address"],
-    "ritual_set_19QWaylandXdgOutputV110m_children": [
-      "nothing", "address", "address"
     ]
   }
 }

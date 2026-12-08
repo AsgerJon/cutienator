@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -21,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QIODevice, QMetaObject, QUrl
-  from . import QAudioBuffer, QAudioDecoderPrivate, QAudioFormat
+  from . import QAudioBuffer, QAudioFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,15 +46,13 @@ class QAudioDecoder(QObject):
   -----------
 
   Every function of Qt's QAudioDecoder that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'isSupported',
+  call so far, 26 names in all: 'metaObject', 'tr', 'isSupported',
   'isDecoding', 'source', 'setSource', 'sourceDevice', 'setSourceDevice',
   'audioFormat', 'setAudioFormat', 'error', 'errorString', 'read',
   'bufferAvailable', 'position', 'duration', 'start', 'stop',
   'bufferAvailableChanged', 'bufferReady', 'finished', 'isDecodingChanged',
-  'formatChanged', 'sourceChanged', 'positionChanged', 'durationChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QAudioDecoder that Python can read are attributes, 1 in
-  all: 'unused'; see the section 'NAMESPACE'.
+  'formatChanged', 'sourceChanged', 'positionChanged', 'durationChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +63,11 @@ class QAudioDecoder(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioDecoder::~QAudioDecoder()': the destructor: Python never
     removes a C++ QAudioDecoder.
-  - Qt's 'const QAudioDecoderPrivate *QAudioDecoder::d_func() const': takes
-    in Python what 'QAudioDecoderPrivate *QAudioDecoder::d_func()' takes.
-  - Qt's 'writes the data member void * QAudioDecoder::unused': a data member
-    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 37 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 37 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -178,26 +171,12 @@ class QAudioDecoder(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioDecoder, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QAudioDecoder::unused'.
-    """
-    #  reads the data member void * QAudioDecoder::unused
-    return self.uglySide.call('ritual_get_13QAudioDecoder6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -480,7 +459,7 @@ class QAudioDecoder(QObject):
     #  QAudioDecoder::QAudioDecoder(QObject *parent)
     self._noteCreation(QAudioDecoder, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QAudioDecoderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,21 +619,3 @@ class QAudioDecoder(QObject):
     self.uglySide.call(
         'ritual_ZN13QAudioDecoder15durationChangedEx', duration,
     )
-
-  def d_func(self) -> Optional[QAudioDecoderPrivate]:
-    """
-    Calls Qt's 'QAudioDecoderPrivate *QAudioDecoder::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiodecoder.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAudioDecoderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAudioDecoderPrivate *QAudioDecoder::d_func()
-    address = self.uglySide.call('ritual_ZN13QAudioDecoder6d_funcEv')
-    from . import QAudioDecoderPrivate
-    return QAudioDecoderPrivate._cuteAt(address)

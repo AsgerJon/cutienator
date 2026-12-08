@@ -8,15 +8,12 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2859,25 +2856,6 @@ void ritual_ZN11QListWidget8setModelEP18QAbstractItemModel(
   self->setModel(model);
 }
 
-//  Qt::SortOrder QListWidget::sortOrder() const
-extern "C" Q_DECL_EXPORT
-Qt::SortOrder ritual_ZNK11QListWidget9sortOrderEv(const QListWidget *self) {
-  return self->sortOrder();
-}
-
-//  QListWidgetPrivate *QListWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QListWidgetPrivate *ritual_ZN11QListWidget6d_funcEv(QListWidget *self) {
-  return self->d_func();
-}
-
-//  const QListWidgetPrivate *QListWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QListWidgetPrivate *ritual_ZNK11QListWidget6d_funcEv(
-    const QListWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQListWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -2921,6 +2899,24 @@ bool ritual_own_ZN11QListWidget5eventEP6QEvent(
   return static_cast<OwnQListWidget *>(self)->OwnQListWidget::event(e);
 }
 
+//  QStringList QListWidget::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK11QListWidget9mimeTypesEv(
+    const QListWidget *self) {
+  return new QList<QString>(
+      static_cast<const OwnQListWidget *>(self)->OwnQListWidget::mimeTypes());
+}
+
+//  QMimeData *QListWidget::mimeData(const QList<QListWidgetItem *> &items)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE(
+    const QListWidget *self,
+    const QList<QListWidgetItem *> *items) {
+  return static_cast<const OwnQListWidget *>(self)->OwnQListWidget::mimeData(
+      *items);
+}
+
 #if QT_CONFIG(draganddrop)
 //  bool QListWidget::dropMimeData(int index, const QMimeData *data,
 //      Qt::DropAction action)
@@ -2953,34 +2949,6 @@ void ritual_own_ZN11QListWidget8setModelEP18QAbstractItemModel(
     QListWidget *self,
     QAbstractItemModel *model) {
   self->QListWidget::setModel(model);
-}
-
-#endif  // QT_CONFIG(listwidget)
-#endif  // QT_CONFIG(listwidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(listwidget)
-#if QT_CONFIG(listwidget)
-
-//  QStringList QListWidget::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK11QListWidget9mimeTypesEv(
-    const QListWidget *self) {
-  return new QList<QString>(
-      static_cast<const OwnQListWidget *>(self)->OwnQListWidget::mimeTypes());
-}
-
-//  QMimeData *QListWidget::mimeData(const QList<QListWidgetItem *> &items)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE(
-    const QListWidget *self,
-    const QList<QListWidgetItem *> *items) {
-  return static_cast<const OwnQListWidget *>(self)->OwnQListWidget::mimeData(
-      *items);
 }
 
 #endif  // QT_CONFIG(listwidget)

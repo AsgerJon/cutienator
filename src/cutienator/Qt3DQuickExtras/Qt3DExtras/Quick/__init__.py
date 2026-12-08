@@ -18,20 +18,17 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'Qt3DQuickWindow',
-    'Qt3DQuickWindowPrivate',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ..._qt3_d_extras__quick__qt3_d_quick_window import Qt3DQuickWindow
-  from ..._qt3_d_extras__quick__qt3_d_quick_window_private import Qt3DQuickWindowPrivate
 else:
   #  Where each class is: the file in the folder of the part
   #  that is brought in the first time the class is asked for.
   __class_files__ = {
       'Qt3DQuickWindow': '_qt3_d_extras__quick__qt3_d_quick_window',
-      'Qt3DQuickWindowPrivate': '_qt3_d_extras__quick__qt3_d_quick_window_private',
   }
   #  The namespaces right inside this one, each a package.
   __space_packages__ = ()

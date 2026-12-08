@@ -32,11 +32,6 @@
     "ritual_ZNK22QWebEngineNotification5clickEv": ["nothing", "address"],
     "ritual_ZNK22QWebEngineNotification5closeEv": ["nothing", "address"],
     "ritual_ZN22QWebEngineNotification6closedEv": ["nothing", "address"],
-    "ritual_ZN22QWebEngineNotification6d_funcEv": ["address", "address"],
-    "ritual_ZNK22QWebEngineNotification6d_funcEv": ["address", "address"],
-    "ritual_ZN22QWebEngineNotificationC1ERK14QSharedPointerIN15QtWebEngineCore26UserNotificationControllerEE": [
-      "address", "address"
-    ],
     "ritual_take_QWebEngineNotification": [
       "bool", "address", "chars", "address"
     ],

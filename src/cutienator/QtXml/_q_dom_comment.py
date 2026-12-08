@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomCharacterData, QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomCommentPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomCommentPrivate = WAIT['QDomCommentPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomComment(QDomCharacterData):
@@ -47,7 +32,7 @@ class QDomComment(QDomCharacterData):
   -----------
 
   Every function of Qt's QDomComment that has a ritual and that Python can
-  call so far, 1 name in all: 'nodeType'. It can be made from Python, in 3
+  call so far, 1 name in all: 'nodeType'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,6 +42,11 @@ class QDomComment(QDomCharacterData):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDomComment::~QDomComment()': the destructor: Python removes its
     C++ QDomComment by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -83,12 +73,6 @@ class QDomComment(QDomCharacterData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomComment'
-
-  #  What C++ makes a QDomComment of, unasked, where a QDomComment is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QDomComment is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QDomCommentPrivate',)
 
   #  Qt's '~QDomComment()'. Naming it makes this a value class: Python owns
   #  every C++ QDomComment behind a cute one, and removes it by this ritual.
@@ -183,29 +167,6 @@ class QDomComment(QDomCharacterData):
     #  QDomComment::QDomComment(const QDomComment &comment)
     self._noteCreation(QDomComment, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN11QDomCommentC1ERKS_', self._valueOf(comment),
-    ))
-
-  @overload(QDomCommentPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomCommentPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomComment::QDomComment(QDomCommentPrivate *a0)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomcomment.html#QDomComment
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomCommentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomComment::QDomComment(QDomCommentPrivate *a0)
-    self._noteCreation(QDomComment, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN11QDomCommentC1EP18QDomCommentPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

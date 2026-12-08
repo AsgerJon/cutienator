@@ -646,22 +646,7 @@ QList<qreal> *ritual_cute_graphics_item_animation_number_steps(
 #if QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 
-//  reads the data member QGraphicsItemAnimationPrivate *
-//      QGraphicsItemAnimation::d
-extern "C" Q_DECL_EXPORT
-QGraphicsItemAnimationPrivate *ritual_get_22QGraphicsItemAnimation1d(
-    QGraphicsItemAnimation *self) {
-  return self->d;
-}
 
-//  writes the data member QGraphicsItemAnimationPrivate *
-//      QGraphicsItemAnimation::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_22QGraphicsItemAnimation1d(
-    QGraphicsItemAnimation *self,
-    QGraphicsItemAnimationPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)

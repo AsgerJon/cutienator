@@ -35,29 +35,11 @@
     "ritual_ZNK27QDesignerWidgetBoxInterface8Category6isNullEv": [
       "bool", "address"
     ],
-    "ritual_ZN27QDesignerWidgetBoxInterface8CategoryD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN27QDesignerWidgetBoxInterface8CategoryC1ERKS0_": [
       "address", "address"
     ],
-    "ritual_get_27QDesignerWidgetBoxInterface8Category6m_name": [
-      "text", "address"
-    ],
-    "ritual_set_27QDesignerWidgetBoxInterface8Category6m_name": [
-      "nothing", "address", "text"
-    ],
-    "ritual_get_27QDesignerWidgetBoxInterface8Category6m_type": [
-      "int", "address"
-    ],
-    "ritual_set_27QDesignerWidgetBoxInterface8Category6m_type": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_27QDesignerWidgetBoxInterface8Category13m_widget_list": [
-      "address", "address"
-    ],
-    "ritual_set_27QDesignerWidgetBoxInterface8Category13m_widget_list": [
-      "nothing", "address", "address"
+    "ritual_ZN27QDesignerWidgetBoxInterface8CategoryD1Ev": [
+      "nothing", "address"
     ],
     "ritual_meta_type_QDesignerWidgetBoxInterface_Category": ["address"]
   }

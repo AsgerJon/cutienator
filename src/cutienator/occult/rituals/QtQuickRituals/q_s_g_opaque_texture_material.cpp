@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgtexturematerial.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGOpaqueTextureMaterial that Python can take functions over in. Every QSGOpaqueTextureMaterial
 //  Python makes is one. Each function below asks the Python
@@ -34,10 +35,10 @@ public:
   //  QSGMaterialType *QSGOpaqueTextureMaterial::type() const
   QSGMaterialType *type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGOpaqueTextureMaterialCall0 call = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGMaterialType *>(given);
+      int cuteHandled = 0;
+      CuteQSGOpaqueTextureMaterialCall0 cuteCall = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGMaterialType *>(cuteGiven);
     }
     return QSGOpaqueTextureMaterial::type();
   }
@@ -47,10 +48,10 @@ public:
   QSGMaterialShader *createShader(
       QSGRendererInterface::RenderMode renderMode) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGOpaqueTextureMaterialCall1 call = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall1>(taken[1]);
-      void * given = call(this, static_cast<int>(renderMode), &handled);
-      if (handled) return static_cast<QSGMaterialShader *>(given);
+      int cuteHandled = 0;
+      CuteQSGOpaqueTextureMaterialCall1 cuteCall = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(renderMode), &cuteHandled);
+      if (cuteHandled) return static_cast<QSGMaterialShader *>(cuteGiven);
     }
     return QSGOpaqueTextureMaterial::createShader(renderMode);
   }
@@ -58,10 +59,10 @@ public:
   //  int QSGOpaqueTextureMaterial::compare(const QSGMaterial *other) const
   int compare(const QSGMaterial *other) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGOpaqueTextureMaterialCall2 call = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall2>(taken[2]);
-      int given = call(this, other, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGOpaqueTextureMaterialCall2 cuteCall = reinterpret_cast<CuteQSGOpaqueTextureMaterialCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGOpaqueTextureMaterial::compare(other);
   }
@@ -195,45 +196,6 @@ QSGTexture::AnisotropyLevel ritual_ZNK24QSGOpaqueTextureMaterial15anisotropyLeve
   return self->anisotropyLevel();
 }
 
-//  a Python function taken by a CuteQSGOpaqueTextureMaterial, for the
-//      function named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QSGOpaqueTextureMaterial(
-    QSGOpaqueTextureMaterial *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQSGOpaqueTextureMaterial *>(self)->take(key, call);
-}
-
-//  QSGMaterialType *QSGOpaqueTextureMaterial::type() const
-extern "C" Q_DECL_EXPORT
-QSGMaterialType *ritual_own_ZNK24QSGOpaqueTextureMaterial4typeEv(
-    const QSGOpaqueTextureMaterial *self) {
-  return self->QSGOpaqueTextureMaterial::type();
-}
-
-//  QSGMaterialShader
-//      *QSGOpaqueTextureMaterial::createShader(QSGRendererInterface::RenderM
-//      ode renderMode) const
-extern "C" Q_DECL_EXPORT
-QSGMaterialShader *ritual_own_ZNK24QSGOpaqueTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE(
-    const QSGOpaqueTextureMaterial *self,
-    QSGRendererInterface::RenderMode renderMode) {
-  return self->QSGOpaqueTextureMaterial::createShader(renderMode);
-}
-
-//  int QSGOpaqueTextureMaterial::compare(const QSGMaterial *other) const
-extern "C" Q_DECL_EXPORT
-int ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial(
-    const QSGOpaqueTextureMaterial *self,
-    const QSGMaterial *other) {
-  return self->QSGOpaqueTextureMaterial::compare(other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QSGTexture * QSGOpaqueTextureMaterial::m_texture
 extern "C" Q_DECL_EXPORT
 QSGTexture *ritual_get_24QSGOpaqueTextureMaterial9m_texture(
@@ -339,15 +301,44 @@ void ritual_set_24QSGOpaqueTextureMaterial10m_reserved(
   self->m_reserved = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQSGOpaqueTextureMaterial, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSGOpaqueTextureMaterial(
+    QSGOpaqueTextureMaterial *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSGOpaqueTextureMaterial *>(self)->take(key, call);
+}
 
 //  the QMetaType of QSGOpaqueTextureMaterial, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QSGOpaqueTextureMaterial() {
   return new QMetaType(QMetaType::fromType<QSGOpaqueTextureMaterial>());
+}
+
+//  QSGMaterialType *QSGOpaqueTextureMaterial::type() const
+extern "C" Q_DECL_EXPORT
+QSGMaterialType *ritual_own_ZNK24QSGOpaqueTextureMaterial4typeEv(
+    const QSGOpaqueTextureMaterial *self) {
+  return self->QSGOpaqueTextureMaterial::type();
+}
+
+//  QSGMaterialShader
+//      *QSGOpaqueTextureMaterial::createShader(QSGRendererInterface::RenderM
+//      ode renderMode) const
+extern "C" Q_DECL_EXPORT
+QSGMaterialShader *ritual_own_ZNK24QSGOpaqueTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE(
+    const QSGOpaqueTextureMaterial *self,
+    QSGRendererInterface::RenderMode renderMode) {
+  return self->QSGOpaqueTextureMaterial::createShader(renderMode);
+}
+
+//  int QSGOpaqueTextureMaterial::compare(const QSGMaterial *other) const
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial(
+    const QSGOpaqueTextureMaterial *self,
+    const QSGMaterial *other) {
+  return self->QSGOpaqueTextureMaterial::compare(other);
 }

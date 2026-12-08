@@ -13,20 +13,19 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QTextDocument, QTextFormat, QTextObjectPrivate
+  from . import QTextDocument, QTextFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextDocument = WAIT['QTextDocument']
   QTextFormat = WAIT['QTextFormat']
-  QTextObjectPrivate = WAIT['QTextObjectPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,9 +44,9 @@ class QTextObject(QObject):
   -----------
 
   Every function of Qt's QTextObject that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'setFormat', 'format',
-  'formatIndex', 'document', 'objectIndex', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 7 names in all: 'metaObject', 'tr', 'setFormat', 'format',
+  'formatIndex', 'document', 'objectIndex'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,13 +57,11 @@ class QTextObject(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextObject::~QTextObject()': the destructor: Python never removes
     a C++ QTextObject.
-  - Qt's 'const QTextObjectPrivate *QTextObject::d_func() const': takes in
-    Python what 'QTextObjectPrivate *QTextObject::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 18 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -283,38 +280,6 @@ class QTextObject(QObject):
         self._addressOf(doc),
     ))
 
-  @overload(QTextObjectPrivate, QTextDocument)
-  @overload(QTextObjectPrivate, NoneType)
-  def __init__(
-      self,
-      p: QTextObjectPrivate,
-      doc: Optional[QTextDocument],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextobject.html#QTextObject
-
-    Parameters
-    ----------
-
-    p : QTextObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)
-    self._noteCreation(QTextObject, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN11QTextObjectC1ER18QTextObjectPrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(doc),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,36 +299,3 @@ class QTextObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QTextObjectPrivate]:
-    """
-    Calls Qt's 'QTextObjectPrivate *QTextObject::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextobject.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextObjectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextObjectPrivate *QTextObject::d_func()
-    address = self.uglySide.call('ritual_ZN11QTextObject6d_funcEv')
-    from . import QTextObjectPrivate
-    return QTextObjectPrivate._cuteAt(address)
-
-
-#  Qt's 'QMap<int, QTextObject *>', which 'QMap[int, QTextObject]' gives. It
-#  is completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QTextObject, 'address',
-    make='ritual_map_make_QMap_int_QTextObject_ptr',
-    put='ritual_map_put_QMap_int_QTextObject_ptr',
-    size='ritual_map_size_QMap_int_QTextObject_ptr',
-    key='ritual_map_key_QMap_int_QTextObject_ptr',
-    value='ritual_map_value_QMap_int_QTextObject_ptr',
-    has='ritual_map_has_QMap_int_QTextObject_ptr',
-    get='ritual_map_get_QMap_int_QTextObject_ptr',
-    drop='ritual_map_drop_QMap_int_QTextObject_ptr',
-)

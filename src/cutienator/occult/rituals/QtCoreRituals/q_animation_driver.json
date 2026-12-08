@@ -15,8 +15,6 @@
     "ritual_ZN16QAnimationDriver2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QAnimationDriver6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QAnimationDriver6d_funcEv": ["address", "address"],
     "ritual_ZN16QAnimationDriverC1EP7QObject": ["address", "address"],
     "ritual_ZN16QAnimationDriverD1Ev": ["nothing", "address"],
     "ritual_ZN16QAnimationDriver7advanceEv": ["nothing", "address"],
@@ -31,9 +29,6 @@
     ],
     "ritual_ZN16QAnimationDriver5startEv": ["nothing", "address"],
     "ritual_ZN16QAnimationDriver4stopEv": ["nothing", "address"],
-    "ritual_ZN16QAnimationDriverC1ER23QAnimationDriverPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QAnimationDriver": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAnimationDriver": ["address"],
     "ritual_own_ZN16QAnimationDriver7advanceEv": ["nothing", "address"],

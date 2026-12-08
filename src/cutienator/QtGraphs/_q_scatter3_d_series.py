@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QAbstract3DSeries
@@ -22,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
-  from . import QScatter3DSeriesPrivate, QScatterDataItem, QScatterDataProxy
-  from . import QValue3DAxis
+  from . import QScatterDataItem, QScatterDataProxy, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QScatter3DSeriesPrivate = WAIT['QtGraphs:QScatter3DSeriesPrivate']
   QScatterDataItem = WAIT['QtGraphs:QScatterDataItem']
   QScatterDataProxy = WAIT['QtGraphs:QScatterDataProxy']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
@@ -51,15 +48,14 @@ class QScatter3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QScatter3DSeries that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'd_func',
-  'setDataProxy', 'dataProxy', 'setSelectedItem', 'selectedItem',
-  'invalidSelectionIndex', 'setItemSize', 'itemSize', 'setDataArray',
-  'clearArray', 'dataArray', 'setScaleArray', 'clearScaleArray',
-  'scaleArray', 'setAxisX', 'setAxisY', 'setAxisZ', 'axisX', 'axisY',
-  'axisZ', 'resetAxisX', 'resetAxisY', 'resetAxisZ', 'dataProxyChanged',
-  'selectedItemChanged', 'itemSizeChanged', 'dataArrayChanged',
-  'scaleArrayChanged', 'axisXChanged', 'axisYChanged', 'axisZChanged'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  can call so far, 32 names in all: 'metaObject', 'tr', 'setDataProxy',
+  'dataProxy', 'setSelectedItem', 'selectedItem', 'invalidSelectionIndex',
+  'setItemSize', 'itemSize', 'setDataArray', 'clearArray', 'dataArray',
+  'setScaleArray', 'clearScaleArray', 'scaleArray', 'setAxisX', 'setAxisY',
+  'setAxisZ', 'axisX', 'axisY', 'axisZ', 'resetAxisX', 'resetAxisY',
+  'resetAxisZ', 'dataProxyChanged', 'selectedItemChanged', 'itemSizeChanged',
+  'dataArrayChanged', 'scaleArrayChanged', 'axisXChanged', 'axisYChanged',
+  'axisZChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,18 +64,13 @@ class QScatter3DSeries(QAbstract3DSeries):
     own inner workings.
   - Qt's 'int QScatter3DSeries::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScatter3DSeriesPrivate *QScatter3DSeries::d_func() const':
-    takes in Python what 'QScatter3DSeriesPrivate
-    *QScatter3DSeries::d_func()' takes.
-  - Qt's 'void QScatter3DSeries::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QScatter3DSeries::~QScatter3DSeries()': the destructor: Python
     never removes a C++ QScatter3DSeries.
 
   What has no ritual
   ------------------
 
-  6 of the 47 functions Qt declares: 4 not a gap; 2 forbidden.
+  10 of the 47 functions Qt declares: 8 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -96,18 +87,6 @@ class QScatter3DSeries(QAbstract3DSeries):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QScatter3DSeries, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QScatter3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +548,7 @@ class QScatter3DSeries(QAbstract3DSeries):
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QScatter3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -594,42 +573,7 @@ class QScatter3DSeries(QAbstract3DSeries):
     #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QScatter3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QScatter3DSeriesPrivate)
-  @overload(QScatter3DSeriesPrivate, QObject)
-  @overload(QScatter3DSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QScatter3DSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate &d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscatter3dseries.html#QScatter3DSeries
-
-    Parameters
-    ----------
-
-    d : QScatter3DSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate &d, QObject
-    #      *parent)
-    self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN16QScatter3DSeriesC1ER23QScatter3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -651,24 +595,6 @@ class QScatter3DSeries(QAbstract3DSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScatter3DSeriesPrivate]:
-    """
-    Calls Qt's 'QScatter3DSeriesPrivate *QScatter3DSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatter3dseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScatter3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatter3DSeriesPrivate *QScatter3DSeries::d_func()
-    address = self.uglySide.call('ritual_ZN16QScatter3DSeries6d_funcEv')
-    from . import QScatter3DSeriesPrivate
-    return QScatter3DSeriesPrivate._cuteAt(address)
 
   def clearArray(self) -> None:
     """

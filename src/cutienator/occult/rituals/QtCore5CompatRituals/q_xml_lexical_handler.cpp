@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlLexicalHandler that Python can take functions over in. Every QXmlLexicalHandler
 //  Python makes is one. Each function below asks the Python
@@ -63,93 +64,93 @@ public:
       const QString &publicId,
       const QString &systemId) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall0 call = reinterpret_cast<CuteQXmlLexicalHandlerCall0>(taken[0]);
-      bool given = call(this, &name, &publicId, &systemId, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall0 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &name, &publicId, &systemId, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::endDTD()
   bool endDTD() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall1 call = reinterpret_cast<CuteQXmlLexicalHandlerCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall1 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::startEntity(const QString &name)
   bool startEntity(const QString &name) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall2 call = reinterpret_cast<CuteQXmlLexicalHandlerCall2>(taken[2]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall2 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::endEntity(const QString &name)
   bool endEntity(const QString &name) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall3 call = reinterpret_cast<CuteQXmlLexicalHandlerCall3>(taken[3]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall3 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::startCDATA()
   bool startCDATA() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall4 call = reinterpret_cast<CuteQXmlLexicalHandlerCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall4 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::endCDATA()
   bool endCDATA() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall5 call = reinterpret_cast<CuteQXmlLexicalHandlerCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall5 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlLexicalHandler::comment(const QString &ch)
   bool comment(const QString &ch) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall6 call = reinterpret_cast<CuteQXmlLexicalHandlerCall6>(taken[6]);
-      bool given = call(this, &ch, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall6 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &ch, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QXmlLexicalHandler::errorString() const
   QString errorString() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQXmlLexicalHandlerCall7 call = reinterpret_cast<CuteQXmlLexicalHandlerCall7>(taken[7]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlLexicalHandlerCall7 cuteCall = reinterpret_cast<CuteQXmlLexicalHandlerCall7>(taken[7]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -219,6 +220,12 @@ QString *ritual_ZNK18QXmlLexicalHandler11errorStringEv(
   return new QString(self->errorString());
 }
 
+//  QXmlLexicalHandler::QXmlLexicalHandler()
+extern "C" Q_DECL_EXPORT
+QXmlLexicalHandler *ritual_ZN18QXmlLexicalHandlerC1Ev() {
+  return new CuteQXmlLexicalHandler();
+}
+
 //  a Python function taken by a CuteQXmlLexicalHandler, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -228,22 +235,6 @@ bool ritual_take_QXmlLexicalHandler(
     void *call) {
   return static_cast<CuteQXmlLexicalHandler *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QXmlLexicalHandler::QXmlLexicalHandler()
-extern "C" Q_DECL_EXPORT
-QXmlLexicalHandler *ritual_ZN18QXmlLexicalHandlerC1Ev() {
-  return new CuteQXmlLexicalHandler();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlLexicalHandler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

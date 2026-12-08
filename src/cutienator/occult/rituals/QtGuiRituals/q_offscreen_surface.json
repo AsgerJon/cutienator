@@ -15,8 +15,6 @@
     "ritual_ZN17QOffscreenSurface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN17QOffscreenSurface6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QOffscreenSurface6d_funcEv": ["address", "address"],
     "ritual_ZN17QOffscreenSurfaceC1EP7QScreenP7QObject": [
       "address", "address", "address"
     ],
@@ -37,17 +35,12 @@
     "ritual_ZN17QOffscreenSurface9setScreenEP7QScreen": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK17QOffscreenSurface6handleEv": ["address", "address"],
     "ritual_ZNK17QOffscreenSurface16resolveInterfaceEPKci": [
       "address", "address", "chars", "int"
     ],
     "ritual_ZN17QOffscreenSurface13screenChangedEP7QScreen": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QOffscreenSurface15screenDestroyedEP7QObject": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK17QOffscreenSurface13surfaceHandleEv": ["address", "address"],
     "ritual_cast_QOffscreenSurface_QSurface": ["address", "address"],
     "ritual_take_QOffscreenSurface": ["bool", "address", "chars", "address"],
     "ritual_method_list_QOffscreenSurface": ["address"],

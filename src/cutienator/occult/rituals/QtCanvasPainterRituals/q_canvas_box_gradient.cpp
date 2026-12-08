@@ -132,12 +132,6 @@ void ritual_ZN18QCanvasBoxGradient9setRadiusEd(
   self->setRadius(radius);
 }
 
-//  QCanvasBoxGradient::QCanvasBoxGradient(const QCanvasBrush &brush)
-extern "C" Q_DECL_EXPORT
-QCanvasBoxGradient *ritual_ZN18QCanvasBoxGradientC1ERK12QCanvasBrush(
-    const QCanvasBrush *brush) {
-  return new QCanvasBoxGradient(*brush);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

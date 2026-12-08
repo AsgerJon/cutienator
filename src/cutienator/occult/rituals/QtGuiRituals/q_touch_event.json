@@ -20,11 +20,6 @@
     "ritual_ZNK11QTouchEvent12isBeginEventEv": ["bool", "address"],
     "ritual_ZNK11QTouchEvent13isUpdateEventEv": ["bool", "address"],
     "ritual_ZNK11QTouchEvent10isEndEventEv": ["bool", "address"],
-    "ritual_take_QTouchEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QTouchEvent5cloneEv": ["address", "address"],
-    "ritual_own_ZNK11QTouchEvent12isBeginEventEv": ["bool", "address"],
-    "ritual_own_ZNK11QTouchEvent13isUpdateEventEv": ["bool", "address"],
-    "ritual_own_ZNK11QTouchEvent10isEndEventEv": ["bool", "address"],
     "ritual_get_11QTouchEvent8m_target": ["address", "address"],
     "ritual_set_11QTouchEvent8m_target": ["nothing", "address", "address"],
     "ritual_get_11QTouchEvent18m_touchPointStates": ["int", "address"],
@@ -35,6 +30,11 @@
     "ritual_set_11QTouchEvent10m_reserved": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_meta_type_QTouchEvent": ["address"]
+    "ritual_take_QTouchEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTouchEvent": ["address"],
+    "ritual_own_ZNK11QTouchEvent5cloneEv": ["address", "address"],
+    "ritual_own_ZNK11QTouchEvent12isBeginEventEv": ["bool", "address"],
+    "ritual_own_ZNK11QTouchEvent13isUpdateEventEv": ["bool", "address"],
+    "ritual_own_ZNK11QTouchEvent10isEndEventEv": ["bool", "address"]
   }
 }

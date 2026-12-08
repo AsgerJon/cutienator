@@ -5,9 +5,7 @@
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -150,10 +148,10 @@ public:
       const QModelIndex &index,
       QItemSelectionModel::SelectionFlags command) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall0 call = reinterpret_cast<CuteQItemSelectionModelCall0>(taken[0]);
-      call(this, &index, static_cast<int>(command.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall0 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall0>(taken[0]);
+      cuteCall(this, &index, static_cast<int>(command.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::setCurrentIndex(index, command);
   }
@@ -166,10 +164,10 @@ public:
       const QModelIndex &index,
       QItemSelectionModel::SelectionFlags command) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall1 call = reinterpret_cast<CuteQItemSelectionModelCall1>(taken[1]);
-      call(this, &index, static_cast<int>(command.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall1 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall1>(taken[1]);
+      cuteCall(this, &index, static_cast<int>(command.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::select(index, command);
   }
@@ -182,10 +180,10 @@ public:
       const QItemSelection &selection,
       QItemSelectionModel::SelectionFlags command) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall2 call = reinterpret_cast<CuteQItemSelectionModelCall2>(taken[2]);
-      call(this, &selection, static_cast<int>(command.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall2 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall2>(taken[2]);
+      cuteCall(this, &selection, static_cast<int>(command.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::select(selection, command);
   }
@@ -195,10 +193,10 @@ public:
   //  void QItemSelectionModel::clear()
   void clear() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall3 call = reinterpret_cast<CuteQItemSelectionModelCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall3 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::clear();
   }
@@ -208,10 +206,10 @@ public:
   //  void QItemSelectionModel::reset()
   void reset() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall4 call = reinterpret_cast<CuteQItemSelectionModelCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall4 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::reset();
   }
@@ -221,10 +219,10 @@ public:
   //  void QItemSelectionModel::clearCurrentIndex()
   void clearCurrentIndex() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall5 call = reinterpret_cast<CuteQItemSelectionModelCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall5 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QItemSelectionModel::clearCurrentIndex();
   }
@@ -234,10 +232,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall6 call = reinterpret_cast<CuteQItemSelectionModelCall6>(taken[6]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall6 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -247,10 +245,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall7 call = reinterpret_cast<CuteQItemSelectionModelCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall7 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -260,10 +258,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall8 call = reinterpret_cast<CuteQItemSelectionModelCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall8 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -273,10 +271,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall9 call = reinterpret_cast<CuteQItemSelectionModelCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall9 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -286,10 +284,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall10 call = reinterpret_cast<CuteQItemSelectionModelCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall10 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -299,10 +297,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall11 call = reinterpret_cast<CuteQItemSelectionModelCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall11 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -312,10 +310,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQItemSelectionModelCall12 call = reinterpret_cast<CuteQItemSelectionModelCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemSelectionModelCall12 cuteCall = reinterpret_cast<CuteQItemSelectionModelCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -403,20 +401,6 @@ QString *ritual_ZN19QItemSelectionModel2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QItemSelectionModel::tr(s, c, n));
-}
-
-//  QItemSelectionModelPrivate *QItemSelectionModel::d_func()
-extern "C" Q_DECL_EXPORT
-QItemSelectionModelPrivate *ritual_ZN19QItemSelectionModel6d_funcEv(
-    QItemSelectionModel *self) {
-  return self->d_func();
-}
-
-//  const QItemSelectionModelPrivate *QItemSelectionModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QItemSelectionModelPrivate *ritual_ZNK19QItemSelectionModel6d_funcEv(
-    const QItemSelectionModel *self) {
-  return self->d_func();
 }
 
 //  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model)
@@ -670,15 +654,6 @@ void ritual_ZN19QItemSelectionModel12modelChangedEP18QAbstractItemModel(
     QItemSelectionModel *self,
     QAbstractItemModel *model) {
   self->modelChanged(model);
-}
-
-//  QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate &dd,
-//      QAbstractItemModel *model)
-extern "C" Q_DECL_EXPORT
-QItemSelectionModel *ritual_ZN19QItemSelectionModelC1ER26QItemSelectionModelPrivateP18QAbstractItemModel(
-    QItemSelectionModelPrivate *dd,
-    QAbstractItemModel *model) {
-  return new CuteQItemSelectionModel(*dd, model);
 }
 
 //  void QItemSelectionModel::emitSelectionChanged(const QItemSelection

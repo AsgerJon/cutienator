@@ -30,15 +30,6 @@
     "ritual_ZN13Qt3DAnimation13QClipAnimator11clipChangedEPNS_22QAbstractAnimationClipE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation13QClipAnimatorC1ERNS_20QClipAnimatorPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation13QClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation13QClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QClipAnimator": [
       "bool", "address", "chars", "address"
     ],

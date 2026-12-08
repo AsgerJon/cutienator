@@ -18,20 +18,14 @@
     "ritual_ZrsR11QDataStreamR11QTextLength": [
       "address", "address", "address"
     ],
+    "ritual_ZN11QTextLengthC1ERKS_": ["address", "address"],
     "ritual_ZN11QTextLengthD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QTextLength": ["address"],
     "ritual_list_make_QTextLength": ["address"],
     "ritual_list_add_QTextLength": ["nothing", "address", "address"],
     "ritual_list_size_QTextLength": ["long long", "address"],
     "ritual_list_at_QTextLength": ["address", "address", "long long"],
     "ritual_list_drop_QTextLength": ["nothing", "address"],
-    "ritual_ZN11QTextLengthC1ERKS_": ["address", "address"],
-    "ritual_get_11QTextLength10lengthType": ["int", "address"],
-    "ritual_set_11QTextLength10lengthType": ["nothing", "address", "int"],
-    "ritual_get_11QTextLength22fixedValueOrPercentage": ["double", "address"],
-    "ritual_set_11QTextLength22fixedValueOrPercentage": [
-      "nothing", "address", "double"
-    ],
-    "ritual_meta_type_QTextLength": ["address"],
     "ritual_list_meta_type_QTextLength": ["address"],
     "ritual_list_meta_sequence_QTextLength": ["address"]
   }

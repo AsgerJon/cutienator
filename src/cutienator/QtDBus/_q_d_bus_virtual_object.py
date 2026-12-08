@@ -255,7 +255,7 @@ class QDBusVirtualObject(QObject):
     #  QDBusVirtualObject::QDBusVirtualObject(QObject *parent)
     self._noteCreation(QDBusVirtualObject, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN18QDBusVirtualObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

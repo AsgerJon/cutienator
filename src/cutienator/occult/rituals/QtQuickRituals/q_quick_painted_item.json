@@ -15,9 +15,6 @@
     "ritual_ZN17QQuickPaintedItem2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN17QQuickPaintedItem24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN17QQuickPaintedItemC1EP10QQuickItem": ["address", "address"],
     "ritual_ZN17QQuickPaintedItemD1Ev": ["nothing", "address"],
     "ritual_ZN17QQuickPaintedItem6updateERK5QRect": [
@@ -92,9 +89,6 @@
     "ritual_ZN17QQuickPaintedItem18textureSizeChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QQuickPaintedItemC1ER24QQuickPaintedItemPrivateP10QQuickItem": [
-      "address", "address", "address"
-    ],
     "ritual_ZN17QQuickPaintedItem15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
       "address", "address", "address", "address"
     ],
@@ -104,11 +98,6 @@
     "ritual_ZN17QQuickPaintedItem10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_ZN17QQuickPaintedItem20invalidateSceneGraphEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN17QQuickPaintedItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QQuickPaintedItem6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPaintedItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickPaintedItem": ["address"],
     "ritual_own_ZNK17QQuickPaintedItem17isTextureProviderEv": [

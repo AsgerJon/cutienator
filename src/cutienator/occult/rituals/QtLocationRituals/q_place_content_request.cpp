@@ -1,36 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplacecontentrequest.h, Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplacecontentrequest.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/private/qplacecontentrequest_p.h>
-#include <QtLocation/qplacecontentrequest.h>
-#include <QtPositioning/qgeocoordinate.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtlocation/src/location/places/qplacecontentrequest.cpp, line 192, as _ZN20QPlaceContentRequest6d_funcEv
-inline QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()
-{
-    return static_cast<QPlaceContentRequestPrivate *>(d_ptr.data());
-}
-
-//  from ../qtlocation/src/location/places/qplacecontentrequest.cpp, line 197, as _ZNK20QPlaceContentRequest6d_funcEv
-inline const QPlaceContentRequestPrivate *QPlaceContentRequest::d_func() const
-{
-    return static_cast<const QPlaceContentRequestPrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QPlaceContentRequest::QPlaceContentRequest()
 extern "C" Q_DECL_EXPORT
@@ -168,35 +141,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPlaceContentRequest5clearEv(QPlaceContentRequest *self) {
   self->clear();
 }
-
-//  bool QPlaceContentRequest::isEqual(const QPlaceContentRequest &other)
-//      const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK20QPlaceContentRequest7isEqualERKS_(
-    const QPlaceContentRequest *self,
-    const QPlaceContentRequest *other) {
-  return self->isEqual(*other);
-}
-
-//  QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()
-extern "C" Q_DECL_EXPORT
-QPlaceContentRequestPrivate *ritual_ZN20QPlaceContentRequest6d_funcEv(
-    QPlaceContentRequest *self) {
-  return self->d_func();
-}
-
-//  const QPlaceContentRequestPrivate *QPlaceContentRequest::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceContentRequestPrivate *ritual_ZNK20QPlaceContentRequest6d_funcEv(
-    const QPlaceContentRequest *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPlaceContentRequest, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

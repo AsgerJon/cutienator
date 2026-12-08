@@ -11,8 +11,8 @@
       "address", "address"
     ],
     "ritual_ZNK10QtTaskTree7ForevercvNS_5GroupEEv": ["address", "address"],
-    "ritual_ZN10QtTaskTree7ForeverD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree7ForeverC1ERKS0_": ["address", "address"],
+    "ritual_ZN10QtTaskTree7ForeverD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtTaskTree_Forever": ["address"]
   }
 }

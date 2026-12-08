@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleHyperlinkInterface that Python can take functions over in. Every QAccessibleHyperlinkInterface
 //  Python makes is one. Each function below asks the Python
@@ -67,16 +68,16 @@ public:
   //  QString QAccessibleHyperlinkInterface::anchor() const
   QString anchor() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleHyperlinkInterfaceCall0 call = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQAccessibleHyperlinkInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -84,16 +85,16 @@ public:
   //  QString QAccessibleHyperlinkInterface::anchorTarget() const
   QString anchorTarget() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleHyperlinkInterfaceCall1 call = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall1>(taken[1]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQAccessibleHyperlinkInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall1>(taken[1]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -101,12 +102,12 @@ public:
   //  int QAccessibleHyperlinkInterface::startIndex() const
   int startIndex() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleHyperlinkInterfaceCall2 call = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleHyperlinkInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -114,12 +115,12 @@ public:
   //  int QAccessibleHyperlinkInterface::endIndex() const
   int endIndex() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleHyperlinkInterfaceCall3 call = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleHyperlinkInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -127,12 +128,12 @@ public:
   //  bool QAccessibleHyperlinkInterface::isValid() const
   bool isValid() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleHyperlinkInterfaceCall4 call = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleHyperlinkInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleHyperlinkInterfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -194,16 +195,6 @@ bool ritual_take_QAccessibleHyperlinkInterface(
     void *call) {
   return static_cast<CuteQAccessibleHyperlinkInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleHyperlinkInterface, as QMetaType::fromType
 //      gives it

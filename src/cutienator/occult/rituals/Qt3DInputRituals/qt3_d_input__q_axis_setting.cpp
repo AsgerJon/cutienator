@@ -338,19 +338,7 @@ void ritual_ZN9Qt3DInput12QAxisSetting13smoothChangedEb(
   self->smoothChanged(smooth);
 }
 
-//  QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QAxisSettingPrivate *ritual_ZN9Qt3DInput12QAxisSetting6d_funcEv(
-    Qt3DInput::QAxisSetting *self) {
-  return self->d_func();
-}
 
-//  const QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QAxisSettingPrivate *ritual_ZNK9Qt3DInput12QAxisSetting6d_funcEv(
-    const Qt3DInput::QAxisSetting *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QAxisSetting, for the function
 //      named by the key

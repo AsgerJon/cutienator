@@ -7,6 +7,7 @@
 #include <QtWidgets/qscrollarea.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1270,14 +1271,6 @@ void ritual_ZN11QScrollArea19ensureWidgetVisibleEP7QWidgetii(
   self->ensureWidgetVisible(childWidget, xmargin, ymargin);
 }
 
-//  QScrollArea::QScrollArea(QScrollAreaPrivate &dd, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QScrollArea *ritual_ZN11QScrollAreaC1ER18QScrollAreaPrivateP7QWidget(
-    QScrollAreaPrivate *dd,
-    QWidget *parent) {
-  return new CuteQScrollArea(*dd, parent);
-}
-
 //  bool QScrollArea::event(QEvent *a0)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN11QScrollArea5eventEP6QEvent(QScrollArea *self, QEvent *a0) {
@@ -1314,19 +1307,6 @@ void ritual_ZN11QScrollArea16scrollContentsByEii(
 extern "C" Q_DECL_EXPORT
 QSize *ritual_ZNK11QScrollArea16viewportSizeHintEv(const QScrollArea *self) {
   return new QSize(self->viewportSizeHint());
-}
-
-//  QScrollAreaPrivate *QScrollArea::d_func()
-extern "C" Q_DECL_EXPORT
-QScrollAreaPrivate *ritual_ZN11QScrollArea6d_funcEv(QScrollArea *self) {
-  return self->d_func();
-}
-
-//  const QScrollAreaPrivate *QScrollArea::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScrollAreaPrivate *ritual_ZNK11QScrollArea6d_funcEv(
-    const QScrollArea *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQScrollArea, for the function named by

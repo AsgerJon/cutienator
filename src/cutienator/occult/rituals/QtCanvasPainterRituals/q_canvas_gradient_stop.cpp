@@ -2,7 +2,9 @@
 //  QtCanvasPainter/qcanvasgradient.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCanvasPainter/qcanvasgradient.h>
 #include <QtCore/qdebug.h>
+#include <QtGui/qcolor.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  bool operator==(const QCanvasGradientStop &lhs, const QCanvasGradientStop
 //      &rhs)
@@ -52,10 +54,58 @@ QDataStream *ritual_ZrsR11QDataStreamR19QCanvasGradientStop(
 }
 #endif  // !defined(QT_NO_DATASTREAM)
 
+//  QCanvasGradientStop::QCanvasGradientStop()
+extern "C" Q_DECL_EXPORT
+QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1Ev() {
+  return new QCanvasGradientStop();
+}
+
+//  QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1ERKS_(
+    const QCanvasGradientStop *other) {
+  return new QCanvasGradientStop(*other);
+}
+
 //  QCanvasGradientStop::~QCanvasGradientStop()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QCanvasGradientStopD1Ev(QCanvasGradientStop *self) {
   delete self;
+}
+
+//  reads the data member qreal QCanvasGradientStop::position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QCanvasGradientStop8position(QCanvasGradientStop *self) {
+  return self->position;
+}
+
+//  writes the data member qreal QCanvasGradientStop::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasGradientStop8position(
+    QCanvasGradientStop *self,
+    qreal value) {
+  self->position = value;
+}
+
+//  reads the data member QColor QCanvasGradientStop::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QCanvasGradientStop5color(QCanvasGradientStop *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QCanvasGradientStop::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasGradientStop5color(
+    QCanvasGradientStop *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  the QMetaType of QCanvasGradientStop, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCanvasGradientStop() {
+  return new QMetaType(QMetaType::fromType<QCanvasGradientStop>());
 }
 
 //  QList<QCanvasGradientStop>::QList()
@@ -92,66 +142,6 @@ QCanvasGradientStop *ritual_list_at_QCanvasGradientStop(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCanvasGradientStop(QList<QCanvasGradientStop> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtGui/qcolor.h>
-
-//  QCanvasGradientStop::QCanvasGradientStop()
-extern "C" Q_DECL_EXPORT
-QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1Ev() {
-  return new QCanvasGradientStop();
-}
-
-//  QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
-//      &other)
-extern "C" Q_DECL_EXPORT
-QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1ERKS_(
-    const QCanvasGradientStop *other) {
-  return new QCanvasGradientStop(*other);
-}
-
-//  reads the data member qreal QCanvasGradientStop::position
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_19QCanvasGradientStop8position(QCanvasGradientStop *self) {
-  return self->position;
-}
-
-//  writes the data member qreal QCanvasGradientStop::position
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QCanvasGradientStop8position(
-    QCanvasGradientStop *self,
-    qreal value) {
-  self->position = value;
-}
-
-//  reads the data member QColor QCanvasGradientStop::color
-extern "C" Q_DECL_EXPORT
-QColor *ritual_get_19QCanvasGradientStop5color(QCanvasGradientStop *self) {
-  return &self->color;
-}
-
-//  writes the data member QColor QCanvasGradientStop::color
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QCanvasGradientStop5color(
-    QCanvasGradientStop *self,
-    const QColor *value) {
-  self->color = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QCanvasGradientStop, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCanvasGradientStop() {
-  return new QMetaType(QMetaType::fromType<QCanvasGradientStop>());
 }
 
 //  the QMetaType of QList<QCanvasGradientStop>, as QMetaType::fromType gives

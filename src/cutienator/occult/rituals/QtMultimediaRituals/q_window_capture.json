@@ -46,14 +46,6 @@
     "ritual_ZN14QWindowCapture23maximumFrameRateChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN14QWindowCapture17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK14QWindowCapture21platformWindowCaptureEv": [
-      "address", "address"
-    ],
-    "ritual_ZN14QWindowCapture6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWindowCapture6d_funcEv": ["address", "address"],
     "ritual_take_QWindowCapture": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWindowCapture": ["address"],
     "ritual_drop_QWindowCapture__std_optional_qreal": ["nothing", "address"]

@@ -5,12 +5,12 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsC1Ev": ["address"],
     "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_3_2_CoreBackend9FunctionsD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_32QOpenGLFunctions_3_2_CoreBackend9Functions11SampleMaski": [
       "address", "address"

@@ -39,9 +39,9 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderTargetSelector that has a ritual
-  and that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'target', 'setTarget', 'targetChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'target', 'setTarget', 'targetChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +53,11 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderTargetSelector::~QRenderTargetSelector()': the
     destructor: Python never removes a C++ Qt3DRender::QRenderTargetSelector.
-  - Qt's 'const QRenderTargetSelectorPrivate
-    *Qt3DRender::QRenderTargetSelector::d_func() const': takes in Python what
-    'QRenderTargetSelectorPrivate
-    *Qt3DRender::QRenderTargetSelector::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -269,43 +265,6 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QRenderTargetSelectorPrivate'])
-  @overload(WAIT['Qt3DRender.QRenderTargetSelectorPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderTargetSelectorPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderTargetSelectorPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderTargetSelector::QRenderTargetSelector(
-    QRenderTargetSelectorPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendertargetselector.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderTargetSelectorPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderTargetSelector::QRenderTargetSelector(
-    #      QRenderTargetSelectorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderTargetSelector, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender21QRenderTargetSelectorC1ERNS_28QRenderTarget'
-        'SelectorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,25 +312,3 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
         'QRenderTargetE',
         self._addressOf(target),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderTargetSelectorPrivate]:
-    """
-    Calls Qt's 'QRenderTargetSelectorPrivate
-    *Qt3DRender::QRenderTargetSelector::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendertargetselector.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderTargetSelectorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderTargetSelectorPrivate
-    #      *Qt3DRender::QRenderTargetSelector::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender21QRenderTargetSelector6d_funcEv',
-    )
-    return Qt3DRender.QRenderTargetSelectorPrivate._cuteAt(address)

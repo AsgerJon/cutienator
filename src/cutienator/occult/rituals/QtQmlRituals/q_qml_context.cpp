@@ -10,6 +10,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlContext that Python can take functions over in. Every QQmlContext
 //  Python makes is one. Each function below asks the Python
@@ -90,10 +91,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlContextCall0 call = reinterpret_cast<CuteQQmlContextCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlContextCall0 cuteCall = reinterpret_cast<CuteQQmlContextCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -103,10 +104,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlContextCall1 call = reinterpret_cast<CuteQQmlContextCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlContextCall1 cuteCall = reinterpret_cast<CuteQQmlContextCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -116,10 +117,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlContextCall2 call = reinterpret_cast<CuteQQmlContextCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlContextCall2 cuteCall = reinterpret_cast<CuteQQmlContextCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -129,10 +130,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlContextCall3 call = reinterpret_cast<CuteQQmlContextCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlContextCall3 cuteCall = reinterpret_cast<CuteQQmlContextCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -142,10 +143,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlContextCall4 call = reinterpret_cast<CuteQQmlContextCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlContextCall4 cuteCall = reinterpret_cast<CuteQQmlContextCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -155,10 +156,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlContextCall5 call = reinterpret_cast<CuteQQmlContextCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlContextCall5 cuteCall = reinterpret_cast<CuteQQmlContextCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -168,10 +169,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlContextCall6 call = reinterpret_cast<CuteQQmlContextCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlContextCall6 cuteCall = reinterpret_cast<CuteQQmlContextCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -258,19 +259,6 @@ QString *ritual_ZN11QQmlContext2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QQmlContext::tr(s, c, n));
-}
-
-//  QQmlContextPrivate *QQmlContext::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlContextPrivate *ritual_ZN11QQmlContext6d_funcEv(QQmlContext *self) {
-  return self->d_func();
-}
-
-//  const QQmlContextPrivate *QQmlContext::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlContextPrivate *ritual_ZNK11QQmlContext6d_funcEv(
-    const QQmlContext *self) {
-  return self->d_func();
 }
 
 //  QQmlContext::QQmlContext(QQmlEngine *parent, QObject *objParent)
@@ -434,22 +422,6 @@ QJSValue *ritual_ZNK11QQmlContext14importedScriptERK7QString(
   return new QJSValue(self->importedScript(*name));
 }
 
-//  QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQmlContext *ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject(
-    QQmlContextPrivate *dd,
-    QObject *parent) {
-  return new CuteQQmlContext(*dd, parent);
-}
-
-//  QQmlContext::QQmlContext(QQmlEngine *a0, bool a1)
-extern "C" Q_DECL_EXPORT
-QQmlContext *ritual_ZN11QQmlContextC1EP10QQmlEngineb(
-    QQmlEngine *a0,
-    bool a1) {
-  return new CuteQQmlContext(a0, a1);
-}
-
 //  a Python function taken by a CuteQQmlContext, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -501,12 +473,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlContext_ptr(QList<QQmlContext *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QQmlContext *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

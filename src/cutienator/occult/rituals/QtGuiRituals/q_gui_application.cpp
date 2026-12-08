@@ -592,11 +592,6 @@ QInputMethod *ritual_ZN15QGuiApplication11inputMethodEv() {
   return QGuiApplication::inputMethod();
 }
 
-//  QPlatformNativeInterface *QGuiApplication::platformNativeInterface()
-extern "C" Q_DECL_EXPORT
-QPlatformNativeInterface *ritual_ZN15QGuiApplication23platformNativeInterfaceEv() {
-  return QGuiApplication::platformNativeInterface();
-}
 
 //  QFunctionPointer QGuiApplication::platformFunction(const QByteArray
 //      &function)
@@ -834,38 +829,10 @@ bool ritual_ZN15QGuiApplication5eventEP6QEvent(
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  bool QGuiApplication::compressEvent(QEvent *a0, QObject *receiver,
-//      QPostEventList *a2)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP14QPostEventList(
-    QGuiApplication *self,
-    QEvent *a0,
-    QObject *receiver,
-    QPostEventList *a2) {
-  return self->compressEvent(a0, receiver, a2);
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
-//  QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)
-extern "C" Q_DECL_EXPORT
-QGuiApplication *ritual_ZN15QGuiApplicationC1ER22QGuiApplicationPrivate(
-    QGuiApplicationPrivate *p) {
-  return new CuteQGuiApplication(*p);
-}
 
-//  QGuiApplicationPrivate *QGuiApplication::d_func()
-extern "C" Q_DECL_EXPORT
-QGuiApplicationPrivate *ritual_ZN15QGuiApplication6d_funcEv(
-    QGuiApplication *self) {
-  return self->d_func();
-}
 
-//  const QGuiApplicationPrivate *QGuiApplication::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGuiApplicationPrivate *ritual_ZNK15QGuiApplication6d_funcEv(
-    const QGuiApplication *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQGuiApplication, for the function named
 //      by the key

@@ -410,28 +410,8 @@ void ritual_ZN10Qt3DRender14QLevelOfDetail21volumeOverrideChangedERKNS_28QLevelO
   self->volumeOverrideChanged(*volumeOverride);
 }
 
-//  Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QLevelOfDetail *ritual_ZN10Qt3DRender14QLevelOfDetailC1ERNS_21QLevelOfDetailPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QLevelOfDetailPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QLevelOfDetail(*dd, parent);
-}
 
-//  QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QLevelOfDetailPrivate *ritual_ZN10Qt3DRender14QLevelOfDetail6d_funcEv(
-    Qt3DRender::QLevelOfDetail *self) {
-  return self->d_func();
-}
 
-//  const QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QLevelOfDetailPrivate *ritual_ZNK10Qt3DRender14QLevelOfDetail6d_funcEv(
-    const Qt3DRender::QLevelOfDetail *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QLevelOfDetail, for the
 //      function named by the key

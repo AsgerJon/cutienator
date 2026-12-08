@@ -6,6 +6,7 @@
 #include <QtGui/qsurfaceformat.h>
 #include <QtGui/qimage.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1012,20 +1013,6 @@ QString *ritual_ZN13QOpenGLWidget2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QOpenGLWidget::tr(s, c, n));
-}
-
-//  QOpenGLWidgetPrivate *QOpenGLWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLWidgetPrivate *ritual_ZN13QOpenGLWidget6d_funcEv(
-    QOpenGLWidget *self) {
-  return self->d_func();
-}
-
-//  const QOpenGLWidgetPrivate *QOpenGLWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLWidgetPrivate *ritual_ZNK13QOpenGLWidget6d_funcEv(
-    const QOpenGLWidget *self) {
-  return self->d_func();
 }
 
 //  QOpenGLWidget::QOpenGLWidget(QWidget *parent, Qt::WindowFlags f)

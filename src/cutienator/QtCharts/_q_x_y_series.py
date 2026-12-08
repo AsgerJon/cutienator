@@ -26,7 +26,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPointF, QVariant
   from ..QtGui import QBrush, QColor, QFont, QImage, QLinearGradient, QPen
-  from . import QXYSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,7 +38,6 @@ else:
   QPen = WAIT['QPen']
   QPointF = WAIT['QPointF']
   QVariant = WAIT['QVariant']
-  QXYSeriesPrivate = WAIT['QXYSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -1060,7 +1058,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  QXYSeries &QXYSeries::operator<<(const QPointF &point)
     address = self.uglySide.call(
-        'ritual_ZN9QXYSerieslsERK7QPointF', self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSerieslsERK7QPointF', self._valueOf(point),
     )
     return QXYSeries._cuteAt(address)
 
@@ -1105,37 +1103,6 @@ class QXYSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QXYSeriesPrivate)
-  @overload(QXYSeriesPrivate, QObject)
-  @overload(QXYSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QXYSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QXYSeries::QXYSeries(QXYSeriesPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#QXYSeries
-
-    Parameters
-    ----------
-
-    d : QXYSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QXYSeries::QXYSeries(QXYSeriesPrivate &d, QObject *parent)
-    self._noteCreation(QXYSeries, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1192,8 +1159,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::append(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries6appendERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries6appendERK7QPointF', self._valueOf(point),
     )
 
   @overload(QList[QPointF])
@@ -1275,8 +1241,7 @@ class QXYSeries(QAbstractSeries):
     #      &newPoint)
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceERK7QPointFS2_',
-        self._valueOf(oldPoint, 'QPointF'), self._valueOf(newPoint,
-        'QPointF'),
+        self._valueOf(oldPoint), self._valueOf(newPoint),
     )
 
   @overload(int, float, float)
@@ -1321,7 +1286,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::replace(int index, const QPointF &newPoint)
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceEiRK7QPointF',
-        index, self._valueOf(newPoint, 'QPointF'),
+        index, self._valueOf(newPoint),
     )
 
   @overload(QList[QPointF])
@@ -1380,8 +1345,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::remove(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries6removeERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries6removeERK7QPointF', self._valueOf(point),
     )
 
   @overload(int)
@@ -1439,7 +1403,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::insert(int index, const QPointF &point)
     self.uglySide.call(
         'ritual_ZN9QXYSeries6insertEiRK7QPointF',
-        index, self._valueOf(point, 'QPointF'),
+        index, self._valueOf(point),
     )
 
   def clear(self) -> None:
@@ -1697,8 +1661,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::clicked(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries7clickedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries7clickedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF, bool)
@@ -1721,7 +1684,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::hovered(const QPointF &point, bool state)
     self.uglySide.call(
         'ritual_ZN9QXYSeries7hoveredERK7QPointFb',
-        self._valueOf(point, 'QPointF'), state,
+        self._valueOf(point), state,
     )
 
   @overload(QPointF)
@@ -1740,8 +1703,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::pressed(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries7pressedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries7pressedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF)
@@ -1760,8 +1722,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::released(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries8releasedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries8releasedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF)
@@ -1781,7 +1742,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::doubleClicked(const QPointF &point)
     self.uglySide.call(
         'ritual_ZN9QXYSeries13doubleClickedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   @overload(int)
@@ -2148,24 +2109,6 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::markerSizeChanged(qreal size)
     self.uglySide.call('ritual_ZN9QXYSeries17markerSizeChangedEd', size)
-
-  def d_func(self) -> Optional[QXYSeriesPrivate]:
-    """
-    Calls Qt's 'QXYSeriesPrivate *QXYSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXYSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXYSeriesPrivate *QXYSeries::d_func()
-    address = self.uglySide.call('ritual_ZN9QXYSeries6d_funcEv')
-    from . import QXYSeriesPrivate
-    return QXYSeriesPrivate._cuteAt(address)
 
   def bestFitLineEquation(self) -> tuple:
     """

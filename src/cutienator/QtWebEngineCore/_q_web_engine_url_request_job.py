@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -49,10 +48,8 @@ class QWebEngineUrlRequestJob(QObject):
   Every function of Qt's QWebEngineUrlRequestJob that has a ritual and that
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'requestUrl',
   'requestMethod', 'initiator', 'requestHeaders', 'requestBody', 'reply',
-  'fail', 'redirect', 'setAdditionalResponseHeaders'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QWebEngineUrlRequestJob that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  'fail', 'redirect', 'setAdditionalResponseHeaders'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +60,11 @@ class QWebEngineUrlRequestJob(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineUrlRequestJob::~QWebEngineUrlRequestJob()': the
     destructor: Python never removes a C++ QWebEngineUrlRequestJob.
-  - Qt's 'writes the data member QtWebEngineCore::URLRequestCustomJobDelegate
-    * QWebEngineUrlRequestJob::d_ptr': a data member of a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  3 of the 17 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -170,28 +164,12 @@ class QWebEngineUrlRequestJob(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWebEngineUrlRequestJob, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QtWebEngineCore::URLRequestCustomJobDelegate *
-    QWebEngineUrlRequestJob::d_ptr'.
-    """
-    #  reads the data member QtWebEngineCore::URLRequestCustomJobDelegate *
-    #      QWebEngineUrlRequestJob::d_ptr
-    return self.uglySide.call('ritual_get_23QWebEngineUrlRequestJob5d_ptr')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -363,34 +341,6 @@ class QWebEngineUrlRequestJob(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, p: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::
-    URLRequestCustomJobDelegate *a0)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlrequestjob.html
-
-    Parameters
-    ----------
-
-    p : Optional[int]
-      The address of a 'QtWebEngineCore::URLRequestCustomJobDelegate', which
-      no cute class stands for, as a number: an int, passed on as it is. None
-      is passed on as no address.
-    """
-    #  QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(
-    #      QtWebEngineCore::URLRequestCustomJobDelegate *a0)
-    self._noteCreation(QWebEngineUrlRequestJob, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN23QWebEngineUrlRequestJobC1EPN15QtWebEngineCore27URLReque'
-        'stCustomJobDelegateE',
-        p,
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,9 +10,9 @@
     ],
     "ritual_ZeqRK20QHttpHeaderRangeSpecS1_": ["bool", "address", "address"],
     "ritual_ZneRK20QHttpHeaderRangeSpecS1_": ["bool", "address", "address"],
-    "ritual_ZN20QHttpHeaderRangeSpecD1Ev": ["nothing", "address"],
     "ritual_ZN20QHttpHeaderRangeSpecC1Ev": ["address"],
     "ritual_ZN20QHttpHeaderRangeSpecC1ERKS_": ["address", "address"],
+    "ritual_ZN20QHttpHeaderRangeSpecD1Ev": ["nothing", "address"],
     "ritual_get_20QHttpHeaderRangeSpec5start": ["address", "address"],
     "ritual_set_20QHttpHeaderRangeSpec5start": [
       "nothing", "address", "address"

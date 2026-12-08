@@ -182,17 +182,9 @@
     "ritual_ZN15QAbstractOAuth229authorizationCallbackReceivedERK4QMapI7QString8QVariantE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN15QAbstractOAuth215setResponseTypeERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN15QAbstractOAuth229setNetworkRequestModifierImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN15QAbstractOAuth26d_funcEv": ["address", "address"],
-    "ritual_ZNK15QAbstractOAuth26d_funcEv": ["address", "address"],
     "ritual_take_QAbstractOAuth2": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAbstractOAuth2": ["address"],
     "ritual_own_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray": [
@@ -228,6 +220,9 @@
     ],
     "ritual_own_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7QString8QVariantE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_cute_o_auth2_set_network_request_modifier": [
+      "nothing", "address", "address", "address", "address", "address"
     ]
   }
 }

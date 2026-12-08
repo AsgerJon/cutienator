@@ -16,26 +16,22 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDataStream, QDebug
-  from ..QtGui import QShader, QVector4D
-  from . import QCanvasCustomBrushPrivate
+  from ..QtGui import QVector4D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasCustomBrushPrivate = WAIT['QCanvasCustomBrushPrivate']
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
-  QShader = WAIT['QShader']
   QVector4D = WAIT['QVector4D']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
@@ -166,29 +162,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         fragmentShader,
     )
 
-  @overload(QShader)
-  def setFragmentShader(self, fragmentShader: QShader) -> None:
-    """
-    Calls Qt's 'void QCanvasCustomBrush::setFragmentShader(const QShader
-    &fragmentShader)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvascustombrush.html#setFragmentShader
-
-    Parameters
-    ----------
-
-    fragmentShader : QShader
-      Passed on as a value: Qt reads the C++ QShader, which stays Python's
-      own.
-    """
-    #  void QCanvasCustomBrush::setFragmentShader(const QShader
-    #      &fragmentShader)
-    self.uglySide.call(
-        'ritual_ZN18QCanvasCustomBrush17setFragmentShaderERK7QShader',
-        self._valueOf(fragmentShader),
-    )
-
   @overload(str)
   def setVertexShader(self, vertexShader: str) -> None:
     """
@@ -208,28 +181,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QString',
         vertexShader,
-    )
-
-  @overload(QShader)
-  def setVertexShader(self, vertexShader: QShader) -> None:
-    """
-    Calls Qt's 'void QCanvasCustomBrush::setVertexShader(const QShader
-    &vertexShader)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvascustombrush.html#setVertexShader
-
-    Parameters
-    ----------
-
-    vertexShader : QShader
-      Passed on as a value: Qt reads the C++ QShader, which stays Python's
-      own.
-    """
-    #  void QCanvasCustomBrush::setVertexShader(const QShader &vertexShader)
-    self.uglySide.call(
-        'ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QShader',
-        self._valueOf(vertexShader),
     )
 
   @overload(bool)
@@ -520,31 +471,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasCustomBrush, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasCustomBrushC1ERKS_',
         self._valueOf(p),
-    ))
-
-  @overload(QCanvasCustomBrushPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCanvasCustomBrushPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasCustomBrush::QCanvasCustomBrush(QCanvasCustomBrushPrivate *p)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvascustombrush.html#QCanvasCustomBrush
-
-    Parameters
-    ----------
-
-    p : Optional[QCanvasCustomBrushPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCanvasCustomBrush::QCanvasCustomBrush(QCanvasCustomBrushPrivate *p)
-    self._noteCreation(QCanvasCustomBrush, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN18QCanvasCustomBrushC1EP25QCanvasCustomBrushPrivate',
-        self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

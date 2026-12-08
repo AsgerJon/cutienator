@@ -1,12 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtStateMachine/qabstractstate.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/qset.h>
-#include <iterator>
 #include <QtStateMachine/qabstractstate.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qset.h>
+#include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QBindable>
 
 //  Only a class built on QAbstractState may call these functions of it.
@@ -103,20 +104,20 @@ public:
   //  void QAbstractState::onEntry(QEvent *event)
   void onEntry(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractStateCall0 call = reinterpret_cast<CuteQAbstractStateCall0>(taken[0]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall0 cuteCall = reinterpret_cast<CuteQAbstractStateCall0>(taken[0]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QAbstractState::onExit(QEvent *event)
   void onExit(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractStateCall1 call = reinterpret_cast<CuteQAbstractStateCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall1 cuteCall = reinterpret_cast<CuteQAbstractStateCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -124,10 +125,10 @@ public:
   //  bool QAbstractState::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractStateCall2 call = reinterpret_cast<CuteQAbstractStateCall2>(taken[2]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall2 cuteCall = reinterpret_cast<CuteQAbstractStateCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractState::event(e);
   }
@@ -137,10 +138,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractStateCall3 call = reinterpret_cast<CuteQAbstractStateCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall3 cuteCall = reinterpret_cast<CuteQAbstractStateCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -150,10 +151,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractStateCall4 call = reinterpret_cast<CuteQAbstractStateCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall4 cuteCall = reinterpret_cast<CuteQAbstractStateCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -163,10 +164,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractStateCall5 call = reinterpret_cast<CuteQAbstractStateCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall5 cuteCall = reinterpret_cast<CuteQAbstractStateCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -176,10 +177,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractStateCall6 call = reinterpret_cast<CuteQAbstractStateCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall6 cuteCall = reinterpret_cast<CuteQAbstractStateCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -189,10 +190,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractStateCall7 call = reinterpret_cast<CuteQAbstractStateCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall7 cuteCall = reinterpret_cast<CuteQAbstractStateCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -202,10 +203,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAbstractStateCall8 call = reinterpret_cast<CuteQAbstractStateCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractStateCall8 cuteCall = reinterpret_cast<CuteQAbstractStateCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -387,20 +388,6 @@ QAbstractState *ritual_ZN14QAbstractStateC1ER21QAbstractStatePrivateP6QState(
   return new CuteQAbstractState(*dd, parent);
 }
 
-//  QAbstractStatePrivate *QAbstractState::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractStatePrivate *ritual_ZN14QAbstractState6d_funcEv(
-    QAbstractState *self) {
-  return self->d_func();
-}
-
-//  const QAbstractStatePrivate *QAbstractState::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractStatePrivate *ritual_ZNK14QAbstractState6d_funcEv(
-    const QAbstractState *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractState, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -461,15 +448,18 @@ void ritual_list_drop_QAbstractState_ptr(QList<QAbstractState *> *self) {
   delete self;
 }
 
-//  a QBindable<bool> a ritual of QAbstractState gave
+//  the QMetaType of QList<QAbstractState *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_drop_QAbstractState__QBindable_bool(QBindable<bool> *self) {
-  delete self;
+QMetaType *ritual_list_meta_type_QAbstractState_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractState *>>());
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
+//  the QMetaSequence of QList<QAbstractState *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractState_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractState *>>());
+}
 
 //  QSet<QAbstractState *>::QSet()
 extern "C" Q_DECL_EXPORT
@@ -507,25 +497,6 @@ void ritual_qset_drop_QAbstractState_ptr(QSet<QAbstractState *> *self) {
   delete self;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QList<QAbstractState *>, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_list_meta_type_QAbstractState_ptr() {
-  return new QMetaType(QMetaType::fromType<QList<QAbstractState *>>());
-}
-
-//  the QMetaSequence of QList<QAbstractState *>, as
-//      QMetaSequence::fromContainer gives it
-extern "C" Q_DECL_EXPORT
-QMetaSequence *ritual_list_meta_sequence_QAbstractState_ptr() {
-  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractState *>>());
-}
-
 //  the QMetaType of QSet<QAbstractState *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_qset_meta_type_QAbstractState_ptr() {
@@ -537,4 +508,10 @@ QMetaType *ritual_qset_meta_type_QAbstractState_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_qset_meta_sequence_QAbstractState_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QSet<QAbstractState *>>());
+}
+
+//  a QBindable<bool> a ritual of QAbstractState gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAbstractState__QBindable_bool(QBindable<bool> *self) {
+  delete self;
 }

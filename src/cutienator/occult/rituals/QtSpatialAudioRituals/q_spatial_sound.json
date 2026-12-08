@@ -95,11 +95,7 @@
     "ritual_ZN13QSpatialSound4playEv": ["nothing", "address"],
     "ritual_ZN13QSpatialSound5pauseEv": ["nothing", "address"],
     "ritual_ZN13QSpatialSound4stopEv": ["nothing", "address"],
-    "ritual_ZN13QSpatialSound6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QSpatialSound6d_funcEv": ["address", "address"],
     "ritual_take_QSpatialSound": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QSpatialSound": ["address"],
-    "ritual_get_13QSpatialSound6unused": ["address", "address"],
-    "ritual_set_13QSpatialSound6unused": ["nothing", "address", "address"]
+    "ritual_method_list_QSpatialSound": ["address"]
   }
 }

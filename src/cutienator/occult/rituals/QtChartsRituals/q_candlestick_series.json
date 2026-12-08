@@ -137,8 +137,6 @@
     ],
     "ritual_ZN18QCandlestickSeries12brushChangedEv": ["nothing", "address"],
     "ritual_ZN18QCandlestickSeries10penChangedEv": ["nothing", "address"],
-    "ritual_ZN18QCandlestickSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QCandlestickSeries6d_funcEv": ["address", "address"],
     "ritual_take_QCandlestickSeries": [
       "bool", "address", "chars", "address"
     ],

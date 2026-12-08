@@ -41,10 +41,7 @@ class QInputMethodEvent(QEvent):
   Every function of Qt's QInputMethodEvent that has a ritual and that Python
   can call so far, 7 names in all: 'clone', 'setCommitString', 'attributes',
   'preeditString', 'commitString', 'replacementStart', 'replacementLength'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QInputMethodEvent that Python can read are attributes, 5 in all:
-  'm_preedit', 'm_commit', 'm_attributes', 'm_replacementStart',
-  'm_replacementLength'; see the section 'NAMESPACE'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -375,72 +372,12 @@ class QInputMethodEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QInputMethodEvent, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_preedit = Field()
-  m_commit = Field()
-  m_attributes = Field()
-  m_replacementStart = Field()
-  m_replacementLength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_preedit.GET
-  def _getM_preedit(self) -> str:
-    """
-    Reads Qt's data member 'QString QInputMethodEvent::m_preedit'.
-    """
-    #  reads the data member QString QInputMethodEvent::m_preedit
-    return self.uglySide.call('ritual_get_17QInputMethodEvent9m_preedit')
-
-  @m_commit.GET
-  def _getM_commit(self) -> str:
-    """
-    Reads Qt's data member 'QString QInputMethodEvent::m_commit'.
-    """
-    #  reads the data member QString QInputMethodEvent::m_commit
-    return self.uglySide.call('ritual_get_17QInputMethodEvent8m_commit')
-
-  @m_attributes.GET
-  def _getM_attributes(self) -> QList[Attribute]:
-    """
-    Reads Qt's data member 'QList<QInputMethodEvent::Attribute>
-    QInputMethodEvent::m_attributes' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QInputMethodEvent. It keeps this object alive while it is held.
-    """
-    #  reads the data member QList<Attribute> QInputMethodEvent::m_attributes
-    address = self.uglySide.call(
-        'ritual_get_17QInputMethodEvent12m_attributes',
-    )
-    return QList[QInputMethodEvent.Attribute]._cuteInside(address, self)
-
-  @m_replacementStart.GET
-  def _getM_replacementStart(self) -> int:
-    """
-    Reads Qt's data member 'int QInputMethodEvent::m_replacementStart'.
-    """
-    #  reads the data member int QInputMethodEvent::m_replacementStart
-    return self.uglySide.call(
-        'ritual_get_17QInputMethodEvent18m_replacementStart',
-    )
-
-  @m_replacementLength.GET
-  def _getM_replacementLength(self) -> int:
-    """
-    Reads Qt's data member 'int QInputMethodEvent::m_replacementLength'.
-    """
-    #  reads the data member int QInputMethodEvent::m_replacementLength
-    return self.uglySide.call(
-        'ritual_get_17QInputMethodEvent19m_replacementLength',
-    )
 
   def clone(self) -> Optional[QInputMethodEvent]:
     """
@@ -544,72 +481,6 @@ class QInputMethodEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_preedit.SET
-  def _setM_preedit(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QInputMethodEvent::m_preedit'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_preedit', value, str)
-    #  writes the data member QString QInputMethodEvent::m_preedit
-    self.uglySide.call('ritual_set_17QInputMethodEvent9m_preedit', value)
-
-  @m_commit.SET
-  def _setM_commit(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QInputMethodEvent::m_commit'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_commit', value, str)
-    #  writes the data member QString QInputMethodEvent::m_commit
-    self.uglySide.call('ritual_set_17QInputMethodEvent8m_commit', value)
-
-  @m_attributes.SET
-  def _setM_attributes(self, value: QList[Attribute]) -> None:
-    """
-    Writes Qt's data member 'QList<QInputMethodEvent::Attribute>
-    QInputMethodEvent::m_attributes'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QInputMethodEvent.Attribute](value)
-    if not isinstance(value, QList[QInputMethodEvent.Attribute]):
-      raise TypeException(
-          'm_attributes', value, QList[QInputMethodEvent.Attribute])
-    #  writes the data member QList<Attribute>
-    #      QInputMethodEvent::m_attributes
-    self.uglySide.call(
-        'ritual_set_17QInputMethodEvent12m_attributes', self._valueOf(value),
-    )
-
-  @m_replacementStart.SET
-  def _setM_replacementStart(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QInputMethodEvent::m_replacementStart'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_replacementStart', value, int)
-    #  writes the data member int QInputMethodEvent::m_replacementStart
-    self.uglySide.call(
-        'ritual_set_17QInputMethodEvent18m_replacementStart', value,
-    )
-
-  @m_replacementLength.SET
-  def _setM_replacementLength(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QInputMethodEvent::m_replacementLength'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_replacementLength', value, int)
-    #  writes the data member int QInputMethodEvent::m_replacementLength
-    self.uglySide.call(
-        'ritual_set_17QInputMethodEvent19m_replacementLength', value,
-    )
 
   @overload(str)
   @overload(str, int)

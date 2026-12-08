@@ -7,6 +7,7 @@
 #include <QtWidgets/qstatusbar.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1125,19 +1126,6 @@ void ritual_ZN10QStatusBar10hideOrShowEv(QStatusBar *self) {
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QStatusBar5eventEP6QEvent(QStatusBar *self, QEvent *a0) {
   return self->event(a0);
-}
-
-//  QStatusBarPrivate *QStatusBar::d_func()
-extern "C" Q_DECL_EXPORT
-QStatusBarPrivate *ritual_ZN10QStatusBar6d_funcEv(QStatusBar *self) {
-  return self->d_func();
-}
-
-//  const QStatusBarPrivate *QStatusBar::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStatusBarPrivate *ritual_ZNK10QStatusBar6d_funcEv(
-    const QStatusBar *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQStatusBar, for the function named by

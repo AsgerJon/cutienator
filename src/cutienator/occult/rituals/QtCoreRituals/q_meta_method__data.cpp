@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qmetatype.h>
 
 //  uint QMetaMethod::Data::name() const
 extern "C" Q_DECL_EXPORT
@@ -54,6 +55,19 @@ QMetaMethod::Data *ritual_ZN11QMetaMethod4DataC1Ev() {
   return new QMetaMethod::Data();
 }
 
+//  QMetaMethod::Data::Data(const QMetaMethod::Data &other)
+extern "C" Q_DECL_EXPORT
+QMetaMethod::Data *ritual_ZN11QMetaMethod4DataC1ERKS0_(
+    const QMetaMethod::Data *other) {
+  return new QMetaMethod::Data(*other);
+}
+
+//  QMetaMethod::Data::~Data()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QMetaMethod4DataD1Ev(QMetaMethod::Data *self) {
+  delete self;
+}
+
 //  reads the data member const uint * QMetaMethod::Data::d
 extern "C" Q_DECL_EXPORT
 const uint *ritual_get_11QMetaMethod4Data1d(QMetaMethod::Data *self) {
@@ -67,22 +81,6 @@ void ritual_set_11QMetaMethod4Data1d(
     const uint *value) {
   self->d = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QMetaMethod::Data::~Data()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QMetaMethod4DataD1Ev(QMetaMethod::Data *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QMetaMethod::Data, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

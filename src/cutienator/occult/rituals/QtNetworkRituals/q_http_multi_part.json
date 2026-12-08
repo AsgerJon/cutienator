@@ -29,8 +29,6 @@
     "ritual_ZN14QHttpMultiPart11setBoundaryERK10QByteArray": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QHttpMultiPart6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QHttpMultiPart6d_funcEv": ["address", "address"],
     "ritual_take_QHttpMultiPart": ["bool", "address", "chars", "address"],
     "ritual_method_list_QHttpMultiPart": ["address"]
   }

@@ -35,12 +35,6 @@
     "ritual_ZN27QRegularExpressionValidator24regularExpressionChangedERK18QRegularExpression": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN27QRegularExpressionValidator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QRegularExpressionValidator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QRegularExpressionValidator": [
       "bool", "address", "chars", "address"
     ],

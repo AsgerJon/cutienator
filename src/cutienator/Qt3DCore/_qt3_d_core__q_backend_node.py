@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -35,25 +33,20 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QBackendNode that has a ritual and that
-  Python can call so far, 7 names in all: 'peerId', 'setEnabled',
-  'isEnabled', 'mode', 'syncFromFrontEnd', 'd_func', 'setPeerId'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DCore::QBackendNode that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  Python can call so far, 5 names in all: 'peerId', 'setEnabled',
+  'isEnabled', 'mode', 'syncFromFrontEnd'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QBackendNode::~QBackendNode()': the destructor: Python
     never removes a C++ Qt3DCore::QBackendNode.
-  - Qt's 'const QBackendNodePrivate *Qt3DCore::QBackendNode::d_func() const':
-    takes in Python what 'QBackendNodePrivate
-    *Qt3DCore::QBackendNode::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 forbidden.
+  6 of the 13 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -117,29 +110,12 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's Qt3DCore::QBackendNode, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[Qt3DCore.QBackendNodePrivate]:
-    """
-    Reads Qt's data member 'Qt3DCore::QBackendNodePrivate *
-    Qt3DCore::QBackendNode::d_ptr'.
-    """
-    #  reads the data member QBackendNodePrivate *
-    #      Qt3DCore::QBackendNode::d_ptr
-    address = self.uglySide.call('ritual_get_8Qt3DCore12QBackendNode5d_ptr')
-    return Qt3DCore.QBackendNodePrivate._cuteAt(address)
 
   def peerId(self) -> Qt3DCore.QNodeId:
     """
@@ -194,22 +170,6 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: Qt3DCore.QBackendNodePrivate) -> None:
-    """
-    Writes Qt's data member 'Qt3DCore::QBackendNodePrivate *
-    Qt3DCore::QBackendNode::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, (Qt3DCore.QBackendNodePrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, Qt3DCore.QBackendNodePrivate, NoneType)
-    #  writes the data member QBackendNodePrivate *
-    #      Qt3DCore::QBackendNode::d_ptr
-    self.uglySide.call(
-        'ritual_set_8Qt3DCore12QBackendNode5d_ptr', self._addressOf(value),
-    )
-
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
     """
@@ -227,27 +187,6 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
     #  void Qt3DCore::QBackendNode::setEnabled(bool enabled)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore12QBackendNode10setEnabledEb', enabled,
-    )
-
-  @overload(WAIT['Qt3DCore.QNodeId'])
-  def setPeerId(self, id: Qt3DCore.QNodeId) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QBackendNode::setPeerId(QNodeId id)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qbackendnode.html#setPeerId
-
-    Parameters
-    ----------
-
-    id : Qt3DCore.QNodeId
-      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
-      Python's own.
-    """
-    #  void Qt3DCore::QBackendNode::setPeerId(QNodeId id)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore12QBackendNode9setPeerIdENS_7QNodeIdE',
-        self._valueOf(id),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,30 +222,6 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBackendNode, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore12QBackendNodeC1ENS0_4ModeE',
         mode.value,
-    ))
-
-  @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
-  def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qbackendnode.html#QBackendNode
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QBackendNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)
-    self._noteCreation(QBackendNode, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore12QBackendNodeC1ERNS_19QBackendNodePrivateE',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,20 +277,3 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNo'
           'deEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  def d_func(self) -> Optional[Qt3DCore.QBackendNodePrivate]:
-    """
-    Calls Qt's 'QBackendNodePrivate *Qt3DCore::QBackendNode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qbackendnode.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QBackendNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBackendNodePrivate *Qt3DCore::QBackendNode::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore12QBackendNode6d_funcEv')
-    return Qt3DCore.QBackendNodePrivate._cuteAt(address)

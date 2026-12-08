@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QTimerEvent
   from ..QtGui import QDragMoveEvent, QKeyEvent, QMouseEvent, QPaintEvent
   from ..QtGui import QPainter, QRegion
-  from . import QHeaderView, QStyleOptionViewItem, QTreeViewPrivate
+  from . import QHeaderView, QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,7 +44,6 @@ else:
   QRegion = WAIT['QRegion']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
   QTimerEvent = WAIT['QTimerEvent']
-  QTreeViewPrivate = WAIT['QTreeViewPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -63,7 +62,7 @@ class QTreeView(QAbstractItemView):
   -----------
 
   Every function of Qt's QTreeView that has a ritual and that Python can call
-  so far, 106 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
+  so far, 104 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
   'setSelectionModel', 'header', 'setHeader', 'autoExpandDelay',
   'setAutoExpandDelay', 'indentation', 'setIndentation', 'resetIndentation',
   'rootIsDecorated', 'setRootIsDecorated', 'uniformRowHeights',
@@ -90,8 +89,7 @@ class QTreeView(QAbstractItemView):
   'keyPressEvent', 'dragMoveEvent', 'viewportEvent', 'updateGeometries',
   'viewportSizeHint', 'sizeHintForColumn', 'indexRowSizeHint', 'rowHeight',
   'horizontalScrollbarAction', 'isIndexHidden', 'selectionChanged',
-  'currentChanged', 'visualIndex', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'currentChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,13 +100,11 @@ class QTreeView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTreeView::~QTreeView()': the destructor: Python never removes a
     C++ QTreeView.
-  - Qt's 'const QTreeViewPrivate *QTreeView::d_func() const': takes in Python
-    what 'QTreeViewPrivate *QTreeView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 116 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 116 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -181,12 +177,6 @@ class QTreeView(QAbstractItemView):
   #  The signals Qt declares in QTreeView, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('expanded', 'collapsed')
-
-  #  What C++ makes a QTreeView of, unasked, where a QTreeView is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QTreeView is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QTreeViewPrivate',)
 
   #  A C++ QTreeView Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -837,26 +827,6 @@ class QTreeView(QAbstractItemView):
       ritual = 'ritual_own_ZNK9QTreeView13isIndexHiddenERK11QModelIndex'
     return self.uglySide.call(ritual, self._valueOf(index))
 
-  @overload(QModelIndex)
-  def visualIndex(self, index: QModelIndex) -> int:
-    """
-    Calls Qt's 'int QTreeView::visualIndex(const QModelIndex &index) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreeview.html#visualIndex
-
-    Parameters
-    ----------
-
-    index : QModelIndex
-      Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own.
-    """
-    #  int QTreeView::visualIndex(const QModelIndex &index) const
-    return self.uglySide.call(
-        'ritual_ZNK9QTreeView11visualIndexERK11QModelIndex',
-        self._valueOf(index),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1346,37 +1316,6 @@ class QTreeView(QAbstractItemView):
     self._noteCreation(QTreeView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QTreeViewC1EP7QWidget',
         self._addressOf(parent),
-    ))
-
-  @overload(QTreeViewPrivate)
-  @overload(QTreeViewPrivate, QWidget)
-  @overload(QTreeViewPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QTreeViewPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QTreeView::QTreeView(QTreeViewPrivate
-    &dd, QWidget *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreeview.html#QTreeView
-
-    Parameters
-    ----------
-
-    dd : QTreeViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QTreeView::QTreeView(QTreeViewPrivate &dd, QWidget *parent)
-    self._noteCreation(QTreeView, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QTreeViewC1ER16QTreeViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2413,21 +2352,3 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(
         ritual, self._valueOf(current), self._valueOf(previous),
     )
-
-  def d_func(self) -> Optional[QTreeViewPrivate]:
-    """
-    Calls Qt's 'QTreeViewPrivate *QTreeView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreeview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTreeViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTreeViewPrivate *QTreeView::d_func()
-    address = self.uglySide.call('ritual_ZN9QTreeView6d_funcEv')
-    from . import QTreeViewPrivate
-    return QTreeViewPrivate._cuteAt(address)

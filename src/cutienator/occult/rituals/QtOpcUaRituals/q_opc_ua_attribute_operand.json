@@ -42,7 +42,9 @@
     "ritual_ZeqRK22QOpcUaAttributeOperandS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZneRK22QOpcUaAttributeOperandS1_": ["bool", "address", "address"],
+    "ritual_ZneRK22QOpcUaAttributeOperandS1_": [
+      "bool", "address", "address"
+    ],
     "ritual_meta_type_QOpcUaAttributeOperand": ["address"]
   }
 }

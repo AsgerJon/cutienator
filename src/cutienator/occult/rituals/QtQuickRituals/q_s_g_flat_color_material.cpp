@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgflatcolormaterial.h>
 #include <QtGui/qcolor.h>
+#include <QtCore/qmetatype.h>
 
 //  QSGFlatColorMaterial::QSGFlatColorMaterial()
 extern "C" Q_DECL_EXPORT
@@ -50,6 +51,12 @@ int ritual_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial(
   return self->compare(other);
 }
 
+//  the QMetaType of QSGFlatColorMaterial, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGFlatColorMaterial() {
+  return new QMetaType(QMetaType::fromType<QSGFlatColorMaterial>());
+}
+
 //  QSGMaterialType *QSGFlatColorMaterial::type() const
 extern "C" Q_DECL_EXPORT
 QSGMaterialType *ritual_own_ZNK20QSGFlatColorMaterial4typeEv(
@@ -73,35 +80,4 @@ int ritual_own_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial(
     const QSGFlatColorMaterial *self,
     const QSGMaterial *other) {
   return self->QSGFlatColorMaterial::compare(other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QColor QSGFlatColorMaterial::m_color
-extern "C" Q_DECL_EXPORT
-QColor *ritual_get_20QSGFlatColorMaterial7m_color(
-    QSGFlatColorMaterial *self) {
-  return &self->m_color;
-}
-
-//  writes the data member QColor QSGFlatColorMaterial::m_color
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGFlatColorMaterial7m_color(
-    QSGFlatColorMaterial *self,
-    const QColor *value) {
-  self->m_color = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSGFlatColorMaterial, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSGFlatColorMaterial() {
-  return new QMetaType(QMetaType::fromType<QSGFlatColorMaterial>());
 }

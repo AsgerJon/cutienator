@@ -4,8 +4,6 @@
     "QtGui/qfontvariableaxis.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QFontVariableAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QFontVariableAxis6d_funcEv": ["address", "address"],
     "ritual_ZN17QFontVariableAxisC1Ev": ["address"],
     "ritual_ZN17QFontVariableAxisC1EOS_": ["address", "address"],
     "ritual_ZN17QFontVariableAxisC1ERKS_": ["address", "address"],
@@ -35,18 +33,16 @@
     "ritual_ZN17QFontVariableAxis15setDefaultValueEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZNK17QFontVariableAxis9tagStringEv": ["address", "address"],
-    "ritual_ZN17QFontVariableAxis6detachEv": ["nothing", "address"],
     "ritual_Zls6QDebugRK17QFontVariableAxis": [
       "address", "address", "address"
     ],
+    "ritual_meta_type_QFontVariableAxis": ["address"],
+    "ritual_method_list_QFontVariableAxis": ["address"],
     "ritual_list_make_QFontVariableAxis": ["address"],
     "ritual_list_add_QFontVariableAxis": ["nothing", "address", "address"],
     "ritual_list_size_QFontVariableAxis": ["long long", "address"],
     "ritual_list_at_QFontVariableAxis": ["address", "address", "long long"],
     "ritual_list_drop_QFontVariableAxis": ["nothing", "address"],
-    "ritual_meta_type_QFontVariableAxis": ["address"],
-    "ritual_method_list_QFontVariableAxis": ["address"],
     "ritual_list_meta_type_QFontVariableAxis": ["address"],
     "ritual_list_meta_sequence_QFontVariableAxis": ["address"]
   }

@@ -125,12 +125,6 @@ void ritual_ZN21QCanvasLinearGradient14setEndPositionE7QPointF(
   self->setEndPosition(*end);
 }
 
-//  QCanvasLinearGradient::QCanvasLinearGradient(const QCanvasBrush &brush)
-extern "C" Q_DECL_EXPORT
-QCanvasLinearGradient *ritual_ZN21QCanvasLinearGradientC1ERK12QCanvasBrush(
-    const QCanvasBrush *brush) {
-  return new QCanvasLinearGradient(*brush);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

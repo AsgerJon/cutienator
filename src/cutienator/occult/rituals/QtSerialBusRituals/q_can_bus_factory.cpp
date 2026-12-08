@@ -5,6 +5,7 @@
 #include <QtSerialBus/qcanbusdeviceinfo.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QCanBusFactory that Python can take functions over in. Every QCanBusFactory
 //  Python makes is one. Each function below asks the Python
@@ -81,6 +82,12 @@ void ritual_ZN14QCanBusFactoryD1Ev(QCanBusFactory *self) {
   delete self;
 }
 
+//  QCanBusFactory::QCanBusFactory()
+extern "C" Q_DECL_EXPORT
+QCanBusFactory *ritual_ZN14QCanBusFactoryC1Ev() {
+  return new CuteQCanBusFactory();
+}
+
 //  a Python function taken by a CuteQCanBusFactory, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -90,22 +97,6 @@ bool ritual_take_QCanBusFactory(
     void *call) {
   return static_cast<CuteQCanBusFactory *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QCanBusFactory::QCanBusFactory()
-extern "C" Q_DECL_EXPORT
-QCanBusFactory *ritual_ZN14QCanBusFactoryC1Ev() {
-  return new CuteQCanBusFactory();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCanBusFactory, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

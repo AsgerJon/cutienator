@@ -50,15 +50,6 @@
     "ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice12axisSettingsEv": [
       "address", "address"
     ],
-    "ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1ERNS_30QAbstractPhysicalDevicePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN9Qt3DInput23QAbstractPhysicalDevice6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DInput_QAbstractPhysicalDevice": [
       "bool", "address", "chars", "address"
     ],

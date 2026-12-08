@@ -112,41 +112,12 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModelRoleDataSpan, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_modelRoleData = Field()
-  m_len = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_modelRoleData.GET
-  def _getM_modelRoleData(self) -> Optional[QModelRoleData]:
-    """
-    Reads Qt's data member 'QModelRoleData *
-    QModelRoleDataSpan::m_modelRoleData'.
-    """
-    #  reads the data member QModelRoleData *
-    #      QModelRoleDataSpan::m_modelRoleData
-    address = self.uglySide.call(
-        'ritual_get_18QModelRoleDataSpan15m_modelRoleData',
-    )
-    from . import QModelRoleData
-    return QModelRoleData._cuteAt(address)
-
-  @m_len.GET
-  def _getM_len(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QModelRoleDataSpan::m_len'.
-    """
-    #  reads the data member qsizetype QModelRoleDataSpan::m_len
-    return self.uglySide.call('ritual_get_18QModelRoleDataSpan5m_len')
 
   def size(self) -> int:
     """
@@ -311,34 +282,6 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_modelRoleData.SET
-  def _setM_modelRoleData(self, value: QModelRoleData) -> None:
-    """
-    Writes Qt's data member 'QModelRoleData *
-    QModelRoleDataSpan::m_modelRoleData'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from . import QModelRoleData
-    if not isinstance(value, (QModelRoleData, NoneType)):
-      raise TypeException('m_modelRoleData', value, QModelRoleData, NoneType)
-    #  writes the data member QModelRoleData *
-    #      QModelRoleDataSpan::m_modelRoleData
-    self.uglySide.call(
-        'ritual_set_18QModelRoleDataSpan15m_modelRoleData',
-        self._addressOf(value),
-    )
-
-  @m_len.SET
-  def _setM_len(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QModelRoleDataSpan::m_len'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_len', value, int)
-    #  writes the data member qsizetype QModelRoleDataSpan::m_len
-    self.uglySide.call('ritual_set_18QModelRoleDataSpan5m_len', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

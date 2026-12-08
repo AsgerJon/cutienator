@@ -15,11 +15,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QBar3DSeries2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QBar3DSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QBar3DSeries6d_funcEv": ["address", "address"],
-    "ritual_ZN12QBar3DSeries24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN12QBar3DSeriesC1EP7QObject": ["address", "address"],
     "ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject": [
       "address", "address", "address"
@@ -120,10 +115,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN12QBar3DSeries17columnAxisChangedEP15QCategory3DAxis": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QBar3DSeries14connectSignalsEv": ["nothing", "address"],
-    "ritual_ZN12QBar3DSeries25handleMeshRotationChangedERK11QQuaternion": [
       "nothing", "address", "address"
     ],
     "ritual_take_QBar3DSeries": ["bool", "address", "chars", "address"],

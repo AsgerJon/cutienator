@@ -13,6 +13,7 @@
 #include <QtGui/qimage.h>
 #include <QtGui/qcolor.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
@@ -1210,39 +1211,6 @@ void ritual_ZN12QQuickWidget15sceneGraphErrorEN12QQuickWindow15SceneGraphErrorER
   self->sceneGraphError(error, *message);
 }
 
-//  void QQuickWidget::continueExecute()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWidget15continueExecuteEv(QQuickWidget *self) {
-  self->continueExecute();
-}
-
-//  void QQuickWidget::createFramebufferObject()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWidget23createFramebufferObjectEv(QQuickWidget *self) {
-  self->createFramebufferObject();
-}
-
-//  void QQuickWidget::destroyFramebufferObject()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWidget24destroyFramebufferObjectEv(
-    QQuickWidget *self) {
-  self->destroyFramebufferObject();
-}
-
-//  void QQuickWidget::triggerUpdate()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWidget13triggerUpdateEv(QQuickWidget *self) {
-  self->triggerUpdate();
-}
-
-//  void QQuickWidget::propagateFocusObjectChanged(QObject *focusObject)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWidget27propagateFocusObjectChangedEP7QObject(
-    QQuickWidget *self,
-    QObject *focusObject) {
-  self->propagateFocusObjectChanged(focusObject);
-}
-
 //  void QQuickWidget::resizeEvent(QResizeEvent *a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QQuickWidget11resizeEventEP12QResizeEvent(
@@ -1409,19 +1377,6 @@ bool ritual_ZN12QQuickWidget18focusNextPrevChildEb(
     QQuickWidget *self,
     bool next) {
   return self->focusNextPrevChild(next);
-}
-
-//  QQuickWidgetPrivate *QQuickWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickWidgetPrivate *ritual_ZN12QQuickWidget6d_funcEv(QQuickWidget *self) {
-  return self->d_func();
-}
-
-//  const QQuickWidgetPrivate *QQuickWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickWidgetPrivate *ritual_ZNK12QQuickWidget6d_funcEv(
-    const QQuickWidget *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQQuickWidget, for the function named by

@@ -58,16 +58,11 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     'QWebEngineFileSystemAccessRequest::~QWebEngineFileSystemAccessRequest(
     )': the destructor: Python removes its C++
     QWebEngineFileSystemAccessRequest by it, and has no other use for it.
-  - Qt's
-    'QWebEngineFileSystemAccessRequest::QWebEngineFileSystemAccessRequest(
-    std::shared_ptr<QtWebEngineCore::
-    FileSystemAccessPermissionRequestController> a0)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 3 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

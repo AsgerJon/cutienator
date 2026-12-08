@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1269,19 +1270,6 @@ void ritual_ZNK9QCheckBox15initStyleOptionEP18QStyleOptionButton(
     const QCheckBox *self,
     QStyleOptionButton *option) {
   self->initStyleOption(option);
-}
-
-//  QCheckBoxPrivate *QCheckBox::d_func()
-extern "C" Q_DECL_EXPORT
-QCheckBoxPrivate *ritual_ZN9QCheckBox6d_funcEv(QCheckBox *self) {
-  return self->d_func();
-}
-
-//  const QCheckBoxPrivate *QCheckBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCheckBoxPrivate *ritual_ZNK9QCheckBox6d_funcEv(
-    const QCheckBox *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQCheckBox, for the function named by the

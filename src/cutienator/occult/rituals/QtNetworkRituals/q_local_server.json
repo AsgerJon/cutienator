@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QLocalServer2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QLocalServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QLocalServer6d_funcEv": ["address", "address"],
     "ritual_ZN12QLocalServer13newConnectionEv": ["nothing", "address"],
     "ritual_ZN12QLocalServerC1EP7QObject": ["address", "address"],
     "ritual_ZN12QLocalServerD1Ev": ["nothing", "address"],
@@ -71,10 +69,10 @@
     "ritual_list_size_QLocalServer_ptr": ["long long", "address"],
     "ritual_list_at_QLocalServer_ptr": ["address", "address", "long long"],
     "ritual_list_drop_QLocalServer_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QLocalServer_ptr": ["address"],
+    "ritual_list_meta_sequence_QLocalServer_ptr": ["address"],
     "ritual_drop_QLocalServer__QBindable_QLocalServer_SocketOptions": [
       "nothing", "address"
-    ],
-    "ritual_list_meta_type_QLocalServer_ptr": ["address"],
-    "ritual_list_meta_sequence_QLocalServer_ptr": ["address"]
+    ]
   }
 }

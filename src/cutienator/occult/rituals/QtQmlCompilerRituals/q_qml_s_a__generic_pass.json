@@ -3,8 +3,6 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN6QQmlSA11GenericPass6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QQmlSA11GenericPass6d_funcEv": ["address", "address"],
     "ritual_ZN6QQmlSA11GenericPassD1Ev": ["nothing", "address"],
     "ritual_ZN6QQmlSA11GenericPassC1EPNS_11PassManagerE": [
       "address", "address"

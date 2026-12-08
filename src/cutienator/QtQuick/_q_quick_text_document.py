@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtGui import QTextDocument
-  from . import QQuickItem, QQuickTextDocumentPrivate
+  from . import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,12 +47,11 @@ class QQuickTextDocument(QObject):
   -----------
 
   Every function of Qt's QQuickTextDocument that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'source',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'source',
   'setSource', 'isModified', 'setModified', 'textDocument',
   'setTextDocument', 'save', 'saveAs', 'status', 'errorString',
   'textDocumentChanged', 'sourceChanged', 'modifiedChanged', 'statusChanged',
-  'errorStringChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'errorStringChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,16 +60,11 @@ class QQuickTextDocument(QObject):
     own inner workings.
   - Qt's 'int QQuickTextDocument::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickTextDocument::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
-  - Qt's 'const QQuickTextDocumentPrivate *QQuickTextDocument::d_func()
-    const': takes in Python what 'QQuickTextDocumentPrivate
-    *QQuickTextDocument::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 27 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -90,15 +84,6 @@ class QQuickTextDocument(QObject):
 
   #  The enums Qt writes inside QQuickTextDocument, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuickTextDocument::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class Status(CuteNum, scoped=True):
     """
@@ -497,21 +482,3 @@ class QQuickTextDocument(QObject):
     """
     #  void QQuickTextDocument::errorStringChanged()
     self.uglySide.call('ritual_ZN18QQuickTextDocument18errorStringChangedEv')
-
-  def d_func(self) -> Optional[QQuickTextDocumentPrivate]:
-    """
-    Calls Qt's 'QQuickTextDocumentPrivate *QQuickTextDocument::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquicktextdocument.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickTextDocumentPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickTextDocumentPrivate *QQuickTextDocument::d_func()
-    address = self.uglySide.call('ritual_ZN18QQuickTextDocument6d_funcEv')
-    from . import QQuickTextDocumentPrivate
-    return QQuickTextDocumentPrivate._cuteAt(address)

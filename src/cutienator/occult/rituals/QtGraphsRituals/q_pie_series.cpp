@@ -641,13 +641,6 @@ void ritual_ZN10QPieSeries17handleSliceChangeEv(QPieSeries *self) {
   self->handleSliceChange();
 }
 
-//  QPieSeries::QPieSeries(QPieSeriesPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QPieSeries *ritual_ZN10QPieSeriesC1ER17QPieSeriesPrivateP7QObject(
-    QPieSeriesPrivate *dd,
-    QObject *parent) {
-  return new CuteQPieSeries(*dd, parent);
-}
 
 //  void QPieSeries::componentComplete()
 extern "C" Q_DECL_EXPORT
@@ -792,18 +785,7 @@ void ritual_ZN10QPieSeries18sliceLabelsChangedERK5QListI7QStringE(
   self->sliceLabelsChanged(*sliceLabels);
 }
 
-//  QPieSeriesPrivate *QPieSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QPieSeriesPrivate *ritual_ZN10QPieSeries6d_funcEv(QPieSeries *self) {
-  return self->d_func();
-}
 
-//  const QPieSeriesPrivate *QPieSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPieSeriesPrivate *ritual_ZNK10QPieSeries6d_funcEv(
-    const QPieSeries *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQPieSeries, for the function named by
 //      the key

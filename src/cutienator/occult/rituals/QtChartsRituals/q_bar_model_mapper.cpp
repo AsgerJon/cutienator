@@ -86,10 +86,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQBarModelMapperCall0 call = reinterpret_cast<CuteQBarModelMapperCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall0 cuteCall = reinterpret_cast<CuteQBarModelMapperCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -99,10 +99,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQBarModelMapperCall1 call = reinterpret_cast<CuteQBarModelMapperCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall1 cuteCall = reinterpret_cast<CuteQBarModelMapperCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -112,10 +112,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQBarModelMapperCall2 call = reinterpret_cast<CuteQBarModelMapperCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall2 cuteCall = reinterpret_cast<CuteQBarModelMapperCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -125,10 +125,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQBarModelMapperCall3 call = reinterpret_cast<CuteQBarModelMapperCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall3 cuteCall = reinterpret_cast<CuteQBarModelMapperCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -138,10 +138,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQBarModelMapperCall4 call = reinterpret_cast<CuteQBarModelMapperCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall4 cuteCall = reinterpret_cast<CuteQBarModelMapperCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -151,10 +151,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQBarModelMapperCall5 call = reinterpret_cast<CuteQBarModelMapperCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall5 cuteCall = reinterpret_cast<CuteQBarModelMapperCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -164,10 +164,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQBarModelMapperCall6 call = reinterpret_cast<CuteQBarModelMapperCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBarModelMapperCall6 cuteCall = reinterpret_cast<CuteQBarModelMapperCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -365,20 +365,6 @@ void ritual_ZN15QBarModelMapper14setOrientationEN2Qt11OrientationE(
   self->setOrientation(orientation);
 }
 
-//  QBarModelMapperPrivate *QBarModelMapper::d_func()
-extern "C" Q_DECL_EXPORT
-QBarModelMapperPrivate *ritual_ZN15QBarModelMapper6d_funcEv(
-    QBarModelMapper *self) {
-  return self->d_func();
-}
-
-//  const QBarModelMapperPrivate *QBarModelMapper::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBarModelMapperPrivate *ritual_ZNK15QBarModelMapper6d_funcEv(
-    const QBarModelMapper *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQBarModelMapper, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -394,22 +380,6 @@ bool ritual_take_QBarModelMapper(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QBarModelMapper() {
   return &QBarModelMapper::staticMetaObject;
-}
-
-#endif  // QT_CONFIG(charts_bar_chart)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(charts_bar_chart)
-
-//  reads the data member QBarModelMapperPrivate *const
-//      QBarModelMapper::d_ptr
-extern "C" Q_DECL_EXPORT
-QBarModelMapperPrivate *ritual_get_15QBarModelMapper5d_ptr(
-    QBarModelMapper *self) {
-  return self->d_ptr;
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)

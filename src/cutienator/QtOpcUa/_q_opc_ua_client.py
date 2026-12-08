@@ -24,8 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QString, QUrl
   from . import QOpcUaAddNodeItem, QOpcUaAddReferenceItem
   from . import QOpcUaApplicationDescription, QOpcUaApplicationIdentity
-  from . import QOpcUaAuthenticationInformation, QOpcUaClientImpl
-  from . import QOpcUaClientPrivate, QOpcUaConnectionSettings
+  from . import QOpcUaAuthenticationInformation, QOpcUaConnectionSettings
   from . import QOpcUaDeleteReferenceItem, QOpcUaEndpointDescription
   from . import QOpcUaErrorState, QOpcUaExpandedNodeId
   from . import QOpcUaHistoryReadEventRequest, QOpcUaHistoryReadRawRequest
@@ -41,7 +40,6 @@ else:
   QOpcUaApplicationDescription = WAIT['QOpcUaApplicationDescription']
   QOpcUaApplicationIdentity = WAIT['QOpcUaApplicationIdentity']
   QOpcUaAuthenticationInformation = WAIT['QOpcUaAuthenticationInformation']
-  QOpcUaClientImpl = WAIT['QOpcUaClientImpl']
   QOpcUaConnectionSettings = WAIT['QOpcUaConnectionSettings']
   QOpcUaDeleteReferenceItem = WAIT['QOpcUaDeleteReferenceItem']
   QOpcUaEndpointDescription = WAIT['QOpcUaEndpointDescription']
@@ -74,9 +72,9 @@ class QOpcUaClient(QObject):
   -----------
 
   Every function of Qt's QOpcUaClient that has a ritual and that Python can
-  call so far, 58 names in all: 'metaObject', 'tr', 'd_func',
-  'setApplicationIdentity', 'applicationIdentity', 'setPkiConfiguration',
-  'pkiConfiguration', 'connectToEndpoint', 'disconnectFromEndpoint', 'node',
+  call so far, 57 names in all: 'metaObject', 'tr', 'setApplicationIdentity',
+  'applicationIdentity', 'setPkiConfiguration', 'pkiConfiguration',
+  'connectToEndpoint', 'disconnectFromEndpoint', 'node',
   'updateNamespaceArray', 'namespaceArray', 'resolveExpandedNodeId',
   'qualifiedNameFromNamespaceUri', 'requestEndpoints', 'findServers',
   'readNodeAttributes', 'writeNodeAttributes', 'addNode', 'deleteNode',
@@ -92,8 +90,8 @@ class QOpcUaClient(QObject):
   'readNodeAttributesFinished', 'writeNodeAttributesFinished',
   'addNodeFinished', 'deleteNodeFinished', 'addReferenceFinished',
   'deleteReferenceFinished', 'passwordForPrivateKeyRequired',
-  'registerNodesFinished', 'unregisterNodesFinished'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'registerNodesFinished', 'unregisterNodesFinished'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,15 +100,13 @@ class QOpcUaClient(QObject):
     inner workings.
   - Qt's 'int QOpcUaClient::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpcUaClientPrivate *QOpcUaClient::d_func() const': takes in
-    Python what 'QOpcUaClientPrivate *QOpcUaClient::d_func()' takes.
   - Qt's 'QOpcUaClient::~QOpcUaClient()': the destructor: Python never
     removes a C++ QOpcUaClient.
 
   What has no ritual
   ------------------
 
-  4 of the 68 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 68 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -743,41 +739,6 @@ class QOpcUaClient(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QOpcUaClientImpl)
-  @overload(NoneType)
-  @overload(QOpcUaClientImpl, QObject)
-  @overload(QOpcUaClientImpl, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      impl: Optional[QOpcUaClientImpl],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QOpcUaClient::QOpcUaClient(QOpcUaClientImpl *impl, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuaclient.html#QOpcUaClient
-
-    Parameters
-    ----------
-
-    impl : Optional[QOpcUaClientImpl]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QOpcUaClient::QOpcUaClient(QOpcUaClientImpl *impl, QObject *parent)
-    self._noteCreation(QOpcUaClient, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN12QOpcUaClientC1EP16QOpcUaClientImplP7QObject',
-        self._addressOf(impl), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,24 +758,6 @@ class QOpcUaClient(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpcUaClientPrivate]:
-    """
-    Calls Qt's 'QOpcUaClientPrivate *QOpcUaClient::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuaclient.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpcUaClientPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpcUaClientPrivate *QOpcUaClient::d_func()
-    address = self.uglySide.call('ritual_ZN12QOpcUaClient6d_funcEv')
-    from . import QOpcUaClientPrivate
-    return QOpcUaClientPrivate._cuteAt(address)
 
   @overload(QOpcUaEndpointDescription)
   def connectToEndpoint(self, endpoint: QOpcUaEndpointDescription) -> None:

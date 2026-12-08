@@ -126,9 +126,6 @@
     "ritual_ZN10QTableView18columnCountChangedEii": [
       "nothing", "address", "int", "int"
     ],
-    "ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10QTableView16scrollContentsByEii": [
       "nothing", "address", "int", "int"
     ],
@@ -175,11 +172,6 @@
     "ritual_ZN10QTableView14currentChangedERK11QModelIndexS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZNK10QTableView11visualIndexERK11QModelIndex": [
-      "int", "address", "address"
-    ],
-    "ritual_ZN10QTableView6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QTableView6d_funcEv": ["address", "address"],
     "ritual_take_QTableView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTableView": ["address"],
     "ritual_own_ZN10QTableView8setModelEP18QAbstractItemModel": [
@@ -218,12 +210,16 @@
     ],
     "ritual_own_ZNK10QTableView16horizontalOffsetEv": ["int", "address"],
     "ritual_own_ZNK10QTableView14verticalOffsetEv": ["int", "address"],
+    "ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "address", "address", "int", "int"
+    ],
     "ritual_own_ZN10QTableView12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE": [
       "nothing", "address", "address", "int"
     ],
     "ritual_own_ZNK10QTableView24visualRegionForSelectionERK14QItemSelection": [
       "address", "address", "address"
     ],
+    "ritual_own_ZNK10QTableView15selectedIndexesEv": ["address", "address"],
     "ritual_own_ZN10QTableView16updateGeometriesEv": ["nothing", "address"],
     "ritual_own_ZNK10QTableView16viewportSizeHintEv": ["address", "address"],
     "ritual_own_ZNK10QTableView14sizeHintForRowEi": [
@@ -246,10 +242,6 @@
     ],
     "ritual_own_ZN10QTableView14currentChangedERK11QModelIndexS2_": [
       "nothing", "address", "address", "address"
-    ],
-    "ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
-      "address", "address", "int", "int"
-    ],
-    "ritual_own_ZNK10QTableView15selectedIndexesEv": ["address", "address"]
+    ]
   }
 }

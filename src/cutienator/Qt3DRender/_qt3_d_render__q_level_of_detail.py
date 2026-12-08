@@ -47,13 +47,13 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QLevelOfDetail that has a ritual and
-  that Python can call so far, 19 names in all: 'metaObject', 'tr', 'camera',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr', 'camera',
   'currentIndex', 'thresholdType', 'thresholds', 'volumeOverride',
   'createBoundingSphere', 'setCamera', 'setCurrentIndex', 'setThresholdType',
   'setThresholds', 'setVolumeOverride', 'cameraChanged',
   'currentIndexChanged', 'thresholdTypeChanged', 'thresholdsChanged',
-  'volumeOverrideChanged', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'volumeOverrideChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +64,11 @@ class QLevelOfDetail(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLevelOfDetail::~QLevelOfDetail()': the destructor:
     Python never removes a C++ Qt3DRender::QLevelOfDetail.
-  - Qt's 'const QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()
-    const': takes in Python what 'QLevelOfDetailPrivate
-    *Qt3DRender::QLevelOfDetail::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 not a gap.
+  5 of the 27 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -457,42 +454,6 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'])
-  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QLevelOfDetailPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#QLevelOfDetail
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QLevelOfDetailPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QLevelOfDetail, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender14QLevelOfDetailC1ERNS_21QLevelOfDetailPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -673,23 +634,3 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         '28QLevelOfDetailBoundingSphereE',
         self._valueOf(volumeOverride),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QLevelOfDetailPrivate]:
-    """
-    Calls Qt's 'QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QLevelOfDetailPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QLevelOfDetail6d_funcEv',
-    )
-    return Qt3DRender.QLevelOfDetailPrivate._cuteAt(address)

@@ -11,25 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QAbstractProtobufSerializer
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from ..QtCore import QByteArray, QByteArrayView
-  from . import QProtobufMessage
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QByteArrayView = WAIT['QByteArrayView']
-  QProtobufMessage = WAIT['QProtobufMessage']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QProtobufSerializer(QAbstractProtobufSerializer):
@@ -45,9 +28,9 @@ class QProtobufSerializer(QAbstractProtobufSerializer):
   -----------
 
   Every function of Qt's QProtobufSerializer that has a ritual and that
-  Python can call so far, 5 names in all: 'lastError', 'lastErrorString',
-  'shouldPreserveUnknownFields', 'serializeMessage', 'deserializeMessage'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'lastError', 'lastErrorString',
+  'shouldPreserveUnknownFields'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +41,7 @@ class QProtobufSerializer(QAbstractProtobufSerializer):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 4 forbidden.
+  6 of the 11 functions Qt declares: 4 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -132,75 +115,6 @@ class QProtobufSerializer(QAbstractProtobufSerializer):
     #  QString QProtobufSerializer::lastErrorString() const
     return self.uglySide.call(
         'ritual_ZNK19QProtobufSerializer15lastErrorStringEv',
-    )
-
-  @overload(QProtobufMessage)
-  @overload(NoneType)
-  def serializeMessage(
-      self,
-      message: Optional[QProtobufMessage],
-  ) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QProtobufSerializer::serializeMessage(const
-    QProtobufMessage *message) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprotobufserializer.html#serializeMessage
-
-    Parameters
-    ----------
-
-    message : Optional[QProtobufMessage]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QProtobufSerializer::serializeMessage(const
-    #      QProtobufMessage *message) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QProtobufSerializer16serializeMessageEPK16QProtobufMes'
-        'sage',
-        self._addressOf(message),
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
-
-  @overload(QProtobufMessage, QByteArrayView)
-  @overload(NoneType, QByteArrayView)
-  def deserializeMessage(
-      self,
-      message: Optional[QProtobufMessage],
-      data: QByteArrayView,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QProtobufSerializer::deserializeMessage(QProtobufMessage
-    *message, QByteArrayView data) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprotobufserializer.html#deserializeMessage
-
-    Parameters
-    ----------
-
-    message : Optional[QProtobufMessage]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    data : QByteArrayView
-      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
-      Python's own.
-    """
-    #  bool QProtobufSerializer::deserializeMessage(QProtobufMessage
-    #      *message, QByteArrayView data) const
-    return self.uglySide.call(
-        'ritual_ZNK19QProtobufSerializer18deserializeMessageEP16QProtobufMe'
-        'ssage14QByteArrayView',
-        self._addressOf(message), self._valueOf(data),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

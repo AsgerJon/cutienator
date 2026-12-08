@@ -446,19 +446,7 @@ QBindable<QEvent::Type> *ritual_ZN16QEventTransition17bindableEventTypeEv(
   return new QBindable<QEvent::Type>(self->bindableEventType());
 }
 
-//  QEventTransitionPrivate *QEventTransition::d_func()
-extern "C" Q_DECL_EXPORT
-QEventTransitionPrivate *ritual_ZN16QEventTransition6d_funcEv(
-    QEventTransition *self) {
-  return self->d_func();
-}
 
-//  const QEventTransitionPrivate *QEventTransition::d_func() const
-extern "C" Q_DECL_EXPORT
-const QEventTransitionPrivate *ritual_ZNK16QEventTransition6d_funcEv(
-    const QEventTransition *self) {
-  return self->d_func();
-}
 
 //  a QBindable<QObject *> a ritual of QEventTransition gave
 extern "C" Q_DECL_EXPORT

@@ -405,7 +405,7 @@ class QVPieModelMapper(QPieModelMapper):
     #  QVPieModelMapper::QVPieModelMapper(QObject *parent)
     self._noteCreation(QVPieModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QVPieModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

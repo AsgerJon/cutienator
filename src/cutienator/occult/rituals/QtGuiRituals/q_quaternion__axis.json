@@ -8,9 +8,9 @@
       "address", "address"
     ],
     "ritual_ZNK11QQuaternion4Axis10toVector3DEv": ["address", "address"],
-    "ritual_ZN11QQuaternion4AxisD1Ev": ["nothing", "address"],
     "ritual_ZN11QQuaternion4AxisC1Ev": ["address"],
     "ritual_ZN11QQuaternion4AxisC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QQuaternion4AxisD1Ev": ["nothing", "address"],
     "ritual_get_11QQuaternion4Axis1x": ["float", "address"],
     "ritual_set_11QQuaternion4Axis1x": ["nothing", "address", "float"],
     "ritual_get_11QQuaternion4Axis1y": ["float", "address"],

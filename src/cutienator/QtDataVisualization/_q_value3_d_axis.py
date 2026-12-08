@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QValue3DAxisFormatter, QValue3DAxisPrivate
+  from . import QValue3DAxisFormatter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,12 +44,12 @@ class QValue3DAxis(QAbstract3DAxis):
   -----------
 
   Every function of Qt's QValue3DAxis that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'setSegmentCount',
+  call so far, 17 names in all: 'metaObject', 'tr', 'setSegmentCount',
   'segmentCount', 'setSubSegmentCount', 'subSegmentCount', 'setLabelFormat',
   'labelFormat', 'setFormatter', 'formatter', 'setReversed', 'reversed',
   'segmentCountChanged', 'subSegmentCountChanged', 'labelFormatChanged',
-  'formatterChanged', 'reversedChanged', 'dptr', 'dptrc'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'formatterChanged', 'reversedChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QValue3DAxis(QAbstract3DAxis):
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 27 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -240,24 +240,6 @@ class QValue3DAxis(QAbstract3DAxis):
     #  bool QValue3DAxis::reversed() const
     return self.uglySide.call('ritual_ZNK12QValue3DAxis8reversedEv')
 
-  def dptrc(self) -> Optional[QValue3DAxisPrivate]:
-    """
-    Calls Qt's 'const QValue3DAxisPrivate *QValue3DAxis::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalue3daxis.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QValue3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QValue3DAxisPrivate *QValue3DAxis::dptrc() const
-    address = self.uglySide.call('ritual_ZNK12QValue3DAxis5dptrcEv')
-    from . import QValue3DAxisPrivate
-    return QValue3DAxisPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,7 +367,7 @@ class QValue3DAxis(QAbstract3DAxis):
     #  QValue3DAxis::QValue3DAxis(QObject *parent)
     self._noteCreation(QValue3DAxis, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12QValue3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,24 +488,6 @@ class QValue3DAxis(QAbstract3DAxis):
     """
     #  void QValue3DAxis::reversedChanged(bool enable)
     self.uglySide.call('ritual_ZN12QValue3DAxis15reversedChangedEb', enable)
-
-  def dptr(self) -> Optional[QValue3DAxisPrivate]:
-    """
-    Calls Qt's 'QValue3DAxisPrivate *QValue3DAxis::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalue3daxis.html#dptr
-
-    Returns
-    -------
-
-    Optional[QValue3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QValue3DAxisPrivate *QValue3DAxis::dptr()
-    address = self.uglySide.call('ritual_ZN12QValue3DAxis4dptrEv')
-    from . import QValue3DAxisPrivate
-    return QValue3DAxisPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QValue3DAxis *>': the list of QValue3DAxis, which

@@ -18,20 +18,6 @@
     ],
     "ritual_ZN9Qt3DLogic12QLogicAspectC1EP7QObject": ["address", "address"],
     "ritual_ZN9Qt3DLogic12QLogicAspectD1Ev": ["nothing", "address"],
-    "ritual_ZN9Qt3DLogic12QLogicAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN9Qt3DLogic12QLogicAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN9Qt3DLogic12QLogicAspect6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DLogic12QLogicAspect6d_funcEv": ["address", "address"],
-    "ritual_ZN9Qt3DLogic12QLogicAspectC1ERNS_19QLogicAspectPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DLogic_QLogicAspect": [
       "bool", "address", "chars", "address"
     ],

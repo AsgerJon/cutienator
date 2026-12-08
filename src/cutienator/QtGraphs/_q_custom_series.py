@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject, QSet
+from ..QtCore import QMap, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QVariant
   from ..QtQml import QQmlComponent
   from ..QtQuick import QQuickItem
-  from . import QCustomSeriesCanvasRenderer, QCustomSeriesData
+  from . import QCustomSeriesCanvasRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,11 +50,11 @@ class QCustomSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QCustomSeries that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'dataItems',
-  'delegate', 'setDelegate', 'setCustomSeriesPainter', 'mapX', 'mapY',
-  'append', 'insert', 'remove', 'clear', 'delegateChanged',
-  'componentComplete', 'updateDelegate', 'event', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 16 names in all: 'metaObject', 'tr', 'type', 'delegate',
+  'setDelegate', 'setCustomSeriesPainter', 'mapX', 'mapY', 'append',
+  'insert', 'remove', 'clear', 'delegateChanged', 'componentComplete',
+  'updateDelegate', 'event'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +67,11 @@ class QCustomSeries(QAbstractSeries):
     removes a C++ QCustomSeries.
   - Qt's 'QCustomSeries::QCustomSeries(QCustomSeriesPrivate &dd, QObject
     *parent)': names 'QCustomSeriesPrivate', which has no cute class yet.
-  - Qt's 'const QCustomSeriesPrivate *QCustomSeries::d_func() const': takes
-    in Python what 'QCustomSeriesPrivate *QCustomSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 32 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 32 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -219,23 +217,6 @@ class QCustomSeries(QAbstractSeries):
       ritual = 'ritual_own_ZNK13QCustomSeries4typeEv'
     return QAbstractSeries.SeriesType(self.uglySide.call(ritual))
 
-  def dataItems(self) -> QList[QCustomSeriesData]:
-    """
-    Calls Qt's 'QList<QCustomSeriesData *> QCustomSeries::dataItems() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustomseries.html#dataItems
-
-    Returns
-    -------
-
-    QList[QCustomSeriesData]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  QList<QCustomSeriesData *> QCustomSeries::dataItems() const
-    address = self.uglySide.call('ritual_ZNK13QCustomSeries9dataItemsEv')
-    from . import QCustomSeriesData
-    return QList[QCustomSeriesData]._cuteOwning(address)
-
   def delegate(self) -> Optional[QQmlComponent]:
     """
     Calls Qt's 'QQmlComponent *QCustomSeries::delegate() const'.
@@ -340,7 +321,7 @@ class QCustomSeries(QAbstractSeries):
     #  QCustomSeries::QCustomSeries(QObject *parent)
     self._noteCreation(QCustomSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QCustomSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,32 +540,3 @@ class QCustomSeries(QAbstractSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QCustomSeries5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QCustomSeriesPrivate *QCustomSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustomseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QCustomSeriesPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QCustomSeriesPrivate *QCustomSeries::d_func()
-    return self.uglySide.call('ritual_ZN13QCustomSeries6d_funcEv')
-
-
-#  Qt's 'QSet<QCustomSeries *>': the set of QCustomSeries, which
-#  'QSet[QCustomSeries]' gives. It is made here, so that there is one as soon
-#  as there can be a QCustomSeries.
-QSet.createSpecialization(
-    QCustomSeries, 'address',
-    make='ritual_qset_make_QCustomSeries_ptr',
-    add='ritual_qset_add_QCustomSeries_ptr',
-    size='ritual_qset_size_QCustomSeries_ptr',
-    at='ritual_qset_at_QCustomSeries_ptr',
-    drop='ritual_qset_drop_QCustomSeries_ptr',
-)

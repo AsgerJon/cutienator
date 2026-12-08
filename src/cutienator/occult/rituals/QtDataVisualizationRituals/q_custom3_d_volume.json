@@ -170,8 +170,6 @@
     "ritual_ZN15QCustom3DVolume28sliceFrameThicknessesChangedERK9QVector3D": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QCustom3DVolume4dptrEv": ["address", "address"],
-    "ritual_ZNK15QCustom3DVolume5dptrcEv": ["address", "address"],
     "ritual_take_QCustom3DVolume": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCustom3DVolume": ["address"],
     "ritual_drop_QCustom3DVolume__QList_QRgb": ["nothing", "address"]

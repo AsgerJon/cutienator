@@ -5,8 +5,8 @@ QAbstractOAuth2 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetworkAuth/qabstractoauth2.h, Qt 6.12.0. Changes made here are lost,
-#  save 'setNetworkRequestModifier', written by hand on 2026-12-06 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  save 'setNetworkRequestModifier', written by hand on 2026-12-06 and on
+#  2026-12-08 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject, QSet, QtPrivate
+from ..QtCore import QMap, QObject, QSet
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -25,12 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QDateTime, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QHttpMultiPart, QNetworkAccessManager
   from ..QtNetwork import QNetworkReply, QNetworkRequest, QSslConfiguration
-  from . import QAbstractOAuth2Private
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractOAuth2Private = WAIT['QAbstractOAuth2Private']
   QByteArray = WAIT['QByteArray']
   QDateTime = WAIT['QDateTime']
   QHttpMultiPart = WAIT['QHttpMultiPart']
@@ -826,42 +824,6 @@ class QAbstractOAuth2(QAbstractOAuth):
         responseType,
     )
 
-  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(QObject, NoneType)
-  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(NoneType, NoneType)
-  def setNetworkRequestModifierImpl(
-      self,
-      context: Optional[QObject],
-      slot: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QAbstractOAuth2::setNetworkRequestModifierImpl(const
-    QObject *context, QtPrivate::QSlotObjectBase *slot)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractoauth2.html#setNetworkRequestModifierImpl
-
-    Parameters
-    ----------
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slot : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
-    #      *context, QtPrivate::QSlotObjectBase *slot)
-    self.uglySide.call(
-        'ritual_ZN15QAbstractOAuth229setNetworkRequestModifierImplEPK7QObje'
-        'ctPN9QtPrivate15QSlotObjectBaseE',
-        self._addressOf(context, 'QObject'), self._addressOf(slot,
-        'QtPrivate::QSlotObjectBase'),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -908,7 +870,7 @@ class QAbstractOAuth2(QAbstractOAuth):
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN15QAbstractOAuth2C1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject'),
+        self._addressOf(manager), self._addressOf(parent),
     ))
 
   @overload()
@@ -932,42 +894,7 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  QAbstractOAuth2::QAbstractOAuth2(QObject *parent)
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN15QAbstractOAuth2C1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractOAuth2Private)
-  @overload(QAbstractOAuth2Private, QObject)
-  @overload(QAbstractOAuth2Private, NoneType)
-  def __init__(
-      self,
-      a0: QAbstractOAuth2Private,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractoauth2.html#QAbstractOAuth2
-
-    Parameters
-    ----------
-
-    a0 : QAbstractOAuth2Private
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
-    #      *parent)
-    self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
-        'QtNetworkAuth',
-        'ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1965,24 +1892,6 @@ class QAbstractOAuth2(QAbstractOAuth):
         self._valueOf(data),
     )
 
-  def d_func(self) -> Optional[QAbstractOAuth2Private]:
-    """
-    Calls Qt's 'QAbstractOAuth2Private *QAbstractOAuth2::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractoauth2.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractOAuth2Private]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractOAuth2Private *QAbstractOAuth2::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstractOAuth26d_funcEv')
-    from . import QAbstractOAuth2Private
-    return QAbstractOAuth2Private._cuteAt(address)
-
   @overload(QObject, object)
   def setNetworkRequestModifier(
       self,
@@ -1994,12 +1903,11 @@ class QAbstractOAuth2(QAbstractOAuth):
     server, as Qt's template 'void
     QAbstractOAuth2::setNetworkRequestModifier(const
     ContextTypeForFunctor<Functor> *context, Functor &&callback)' does.
-    Written by hand, as Qt's: 'setNetworkRequestModifierImpl' with a slot
-    object that calls the function, as Qt's
-    'QtPrivate::makeCallableObject' makes one of a functor of C++. It
-    stands on no ritual of its own: the slot object is a QSlotObjectBase
-    of Qt around one function of C, which 'ctypes' makes of a function of
-    Python, once for all of them.
+    Written by hand on 2026-12-06, and on 2026-12-08 on Qt's public
+    template (his decision of the day: Qt's public API alone): the hand
+    ritual 'ritual_cute_o_auth2_set_network_request_modifier' hands it a
+    functor of C++ around two functions of C, which 'ctypes' makes of
+    functions of Python once for all of them.
 
     Qt calls the function with the QNetworkRequest it has prepared and the
     QAbstractOAuth.Stage the request is of:
@@ -2055,6 +1963,7 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  and not a line at the top of the file bringing in for it.
     import ctypes
     import inspect
+    import itertools
     from collections.abc import Callable
     from worktoy.waitaminute import TypeException
     from ..cute import Signal
@@ -2089,13 +1998,6 @@ class QAbstractOAuth2(QAbstractOAuth):
         or with the first of them, and %r cannot be called so: %s."""
         info = infoSpec % (callback, typeError)
         raise TypeError(' '.join(info.split())) from typeError
-    here = self.thread().uglySide.getAddress()
-    if context.thread().uglySide.getAddress() != here:
-      #  Qt takes no function with a context of another thread, and says
-      #  so in a warning. It would never let go of a slot object handed
-      #  over with it, so none is made.
-      self.setNetworkRequestModifierImpl(context, None)
-      return
     kept = callback if member is None else None
     if member is not None:
       contextClass = type(context)
@@ -2103,9 +2005,9 @@ class QAbstractOAuth2(QAbstractOAuth):
     del callback
 
     def call(args: int) -> None:
-      """Hands the function what Qt hands the slot object: 'args' is
-      where the addresses of the request and of the stage stand, after
-      the place of a return value."""
+      """Hands the function what Qt hands the functor: 'args' is where
+      the addresses of the request and of the stage stand, after the
+      place of a return value."""
       size = ctypes.sizeof(ctypes.c_void_p)
       request = ctypes.c_void_p.from_address(args + size).value
       stage = ctypes.c_void_p.from_address(args + 2 * size).value
@@ -2123,47 +2025,45 @@ class QAbstractOAuth2(QAbstractOAuth):
     state = globals().get('__request_modifiers__', None)
     if state is None:
       #  Made once and kept by the module, as C++ holds only addresses:
-      #  what each slot object calls, by the address of the slot object,
-      #  and the one function of C all of them have.
+      #  what each functor calls, by its key, the two functions of C all
+      #  of them have, and the counter the keys come from.
       held = dict()
 
-      def run(which: int, this: int, receiver: int, args: int,
-              ret: int) -> None:
-        """Qt's 'ImplFn' of every slot object made here: called with 0
-        to remove the slot object at 'this', with 1 to call it, and with
-        2 to compare it."""
+      def callForQt(key: int, args: int) -> None:
+        """Calls the function of the functor of 'key' with what Qt hands
+        the functor at 'args'; not while an exception is kept."""
         try:
-          if which == 1:
-            if not Rituals.hasKeptException():
-              held[this](args)
-          elif which == 0:
-            held.pop(this, None)
-            Rituals.callFrom(
-                'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev', this)
-          elif which == 2 and ret:
-            #  Qt compares slot objects to end a connection by a function
-            #  of C++, which none of these is.
-            ctypes.c_bool.from_address(ret).value = False
+          if not Rituals.hasKeptException():
+            run = held.get(key, None)
+            if run is not None:
+              run(args)
         except BaseException as exception:
           Rituals.keepException(exception)
 
-      implShape = ctypes.CFUNCTYPE(
-          None, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,
-          ctypes.c_void_p, ctypes.c_void_p)
+      def dropForQt(key: int) -> None:
+        """Lets go of the function of the functor of 'key', when its last
+        copy goes."""
+        held.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
       #  Of two threads asking at once, the second takes what the first
-      #  made.
-      state = globals().setdefault(
-          '__request_modifiers__', (held, implShape(run)))
-    held, run = state
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE',
-        ctypes.cast(run, ctypes.c_void_p).value)
-    held[address] = call
-    slot = QtPrivate.QSlotObjectBase._cuteAt(address)
+      #  made: no function of C goes while Qt may hold its address.
+      state = globals().setdefault('__request_modifiers__', (
+          held, callShape(callForQt), dropShape(dropForQt),
+          itertools.count(1)))
+    held, callForQt, dropForQt, keys = state
+    key = next(keys)
+    held[key] = call
     try:
-      self.setNetworkRequestModifierImpl(context, slot)
+      #  Qt takes no function with a context of another thread, and says
+      #  so in a warning; it lets go of the functor at once then.
+      self.uglySide.call(
+          'ritual_cute_o_auth2_set_network_request_modifier',
+          CuteMixin._addressOf(context, 'QObject'),
+          ctypes.cast(callForQt, ctypes.c_void_p).value,
+          ctypes.cast(dropForQt, ctypes.c_void_p).value, key)
     except NotImplementedError:
       #  No ritual here: Qt took nothing, and never lets go of it.
-      slot.destroyIfLastRef()
+      held.pop(key, None)
       raise

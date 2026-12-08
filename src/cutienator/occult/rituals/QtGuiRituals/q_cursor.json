@@ -43,8 +43,6 @@
     ],
     "ritual_ZeqRK7QCursorS1_": ["bool", "address", "address"],
     "ritual_ZneRK7QCursorS1_": ["bool", "address", "address"],
-    "ritual_get_7QCursor1d": ["address", "address"],
-    "ritual_set_7QCursor1d": ["nothing", "address", "address"],
     "ritual_list_make_QCursor": ["address"],
     "ritual_list_add_QCursor": ["nothing", "address", "address"],
     "ritual_list_size_QCursor": ["long long", "address"],

@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject, QRegularExpression
-  from . import QItemModelScatterDataProxyPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,7 +46,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
   -----------
 
   Every function of Qt's QItemModelScatterDataProxy that has a ritual and
-  that Python can call so far, 44 names in all: 'metaObject', 'tr',
+  that Python can call so far, 42 names in all: 'metaObject', 'tr',
   'setItemModel', 'itemModel', 'setXPosRole', 'xPosRole', 'setYPosRole',
   'yPosRole', 'setZPosRole', 'zPosRole', 'setRotationRole', 'rotationRole',
   'remap', 'setXPosRolePattern', 'xPosRolePattern', 'setYPosRolePattern',
@@ -60,8 +59,8 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
   'xPosRolePatternChanged', 'yPosRolePatternChanged',
   'zPosRolePatternChanged', 'rotationRolePatternChanged',
   'rotationRoleReplaceChanged', 'xPosRoleReplaceChanged',
-  'yPosRoleReplaceChanged', 'zPosRoleReplaceChanged', 'dptr', 'dptrc'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  'yPosRoleReplaceChanged', 'zPosRoleReplaceChanged'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +75,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
   What has no ritual
   ------------------
 
-  4 of the 55 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 55 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -458,29 +457,6 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
         'ritual_ZNK26QItemModelScatterDataProxy19rotationRoleReplaceEv',
     )
 
-  def dptrc(self) -> Optional[QItemModelScatterDataProxyPrivate]:
-    """
-    Calls Qt's 'const QItemModelScatterDataProxyPrivate
-    *QItemModelScatterDataProxy::dptrc() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qitemmodelscatterdataproxy.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QItemModelScatterDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QItemModelScatterDataProxyPrivate
-    #      *QItemModelScatterDataProxy::dptrc() const
-    address = self.uglySide.call(
-        'ritual_ZNK26QItemModelScatterDataProxy5dptrcEv',
-    )
-    from . import QItemModelScatterDataProxyPrivate
-    return QItemModelScatterDataProxyPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -830,7 +806,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelP7QOb'
         'ject',
-        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
+        self._addressOf(itemModel), self._addressOf(parent),
     ))
 
   @overload()
@@ -857,7 +833,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     self._noteCreation(QItemModelScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str)
@@ -912,7 +888,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringS4_S4_P7QObject',
         self._addressOf(itemModel), xPosRole, yPosRole, zPosRole,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, str)
@@ -972,7 +948,7 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelRK7QS'
         'tringS4_S4_S4_P7QObject',
         self._addressOf(itemModel), xPosRole, yPosRole, zPosRole,
-        rotationRole, self._addressOf(parent, 'QObject'),
+        rotationRole, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1337,25 +1313,3 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
         'String',
         replace,
     )
-
-  def dptr(self) -> Optional[QItemModelScatterDataProxyPrivate]:
-    """
-    Calls Qt's 'QItemModelScatterDataProxyPrivate
-    *QItemModelScatterDataProxy::dptr()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qitemmodelscatterdataproxy.html#dptr
-
-    Returns
-    -------
-
-    Optional[QItemModelScatterDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QItemModelScatterDataProxyPrivate *QItemModelScatterDataProxy::dptr()
-    address = self.uglySide.call(
-        'ritual_ZN26QItemModelScatterDataProxy4dptrEv',
-    )
-    from . import QItemModelScatterDataProxyPrivate
-    return QItemModelScatterDataProxyPrivate._cuteAt(address)

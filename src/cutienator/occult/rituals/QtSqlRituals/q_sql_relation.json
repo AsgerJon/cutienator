@@ -14,14 +14,8 @@
     "ritual_ZNK12QSqlRelation11indexColumnEv": ["text", "address"],
     "ritual_ZNK12QSqlRelation13displayColumnEv": ["text", "address"],
     "ritual_ZNK12QSqlRelation7isValidEv": ["bool", "address"],
-    "ritual_ZN12QSqlRelationD1Ev": ["nothing", "address"],
     "ritual_ZN12QSqlRelationC1ERKS_": ["address", "address"],
-    "ritual_get_12QSqlRelation5tName": ["text", "address"],
-    "ritual_set_12QSqlRelation5tName": ["nothing", "address", "text"],
-    "ritual_get_12QSqlRelation7iColumn": ["text", "address"],
-    "ritual_set_12QSqlRelation7iColumn": ["nothing", "address", "text"],
-    "ritual_get_12QSqlRelation7dColumn": ["text", "address"],
-    "ritual_set_12QSqlRelation7dColumn": ["nothing", "address", "text"],
+    "ritual_ZN12QSqlRelationD1Ev": ["nothing", "address"],
     "ritual_meta_type_QSqlRelation": ["address"]
   }
 }

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from . import QAbstractSeries, QXYSeries
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from ..QtCharts import QLineSeriesPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QLineSeriesPrivate = WAIT['QLineSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,14 +39,13 @@ class QLineSeries(QXYSeries):
   -----------
 
   Every function of Qt's QLineSeries that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'type', 'width',
+  call so far, 26 names in all: 'metaObject', 'tr', 'type', 'width',
   'setWidth', 'capStyle', 'setCapStyle', 'joinStyle', 'setJoinStyle',
   'lineStyle', 'setLineStyle', 'strokeStyle', 'setStrokeStyle', 'dashOffset',
   'setDashOffset', 'dashPattern', 'setDashPattern', 'dataPointCoordinatesAt',
   'widthChanged', 'capStyleChanged', 'joinStyleChanged', 'lineStyleChanged',
   'strokeStyleChanged', 'dashOffsetChanged', 'dashPatternChanged',
-  'componentComplete', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'componentComplete'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +56,11 @@ class QLineSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLineSeries::~QLineSeries()': the destructor: Python never removes
     a C++ QLineSeries.
-  - Qt's 'const QLineSeriesPrivate *QLineSeries::d_func() const': takes in
-    Python what 'QLineSeriesPrivate *QLineSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 37 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 37 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -175,12 +166,6 @@ class QLineSeries(QXYSeries):
       'lineStyleChanged', 'strokeStyleChanged', 'dashOffsetChanged',
       'dashPatternChanged',
   )
-
-  #  What C++ makes a QLineSeries of, unasked, where a QLineSeries is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QLineSeries is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QLineSeriesPrivate',)
 
   #  A C++ QLineSeries Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -498,39 +483,6 @@ class QLineSeries(QXYSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QLineSeriesPrivate)
-  @overload(QLineSeriesPrivate, QObject)
-  @overload(QLineSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QLineSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlineseries.html#QLineSeries
-
-    Parameters
-    ----------
-
-    dd : QLineSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -551,7 +503,7 @@ class QLineSeries(QXYSeries):
     #  QLineSeries::QLineSeries(QObject *parent)
     self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN11QLineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -739,21 +691,3 @@ class QLineSeries(QXYSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QLineSeries17componentCompleteEv'
     self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[QLineSeriesPrivate]:
-    """
-    Calls Qt's 'QLineSeriesPrivate *QLineSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlineseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLineSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLineSeriesPrivate *QLineSeries::d_func()
-    address = self.uglySide.call('ritual_ZN11QLineSeries6d_funcEv')
-    from ..QtCharts import QLineSeriesPrivate
-    return QLineSeriesPrivate._cuteAt(address)

@@ -44,13 +44,12 @@ class QBoundingVolume(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DCore::QBoundingVolume that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr', 'view',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'view',
   'implicitMinPoint', 'implicitMaxPoint', 'areImplicitPointsValid',
   'minPoint', 'maxPoint', 'setView', 'setMinPoint', 'setMaxPoint',
   'updateImplicitBounds', 'viewChanged', 'implicitMinPointChanged',
   'implicitMaxPointChanged', 'implicitPointsValidChanged', 'minPointChanged',
-  'maxPointChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'maxPointChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +60,11 @@ class QBoundingVolume(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QBoundingVolume::~QBoundingVolume()': the destructor:
     Python never removes a C++ Qt3DCore::QBoundingVolume.
-  - Qt's 'const QBoundingVolumePrivate *Qt3DCore::QBoundingVolume::d_func()
-    const': takes in Python what 'QBoundingVolumePrivate
-    *Qt3DCore::QBoundingVolume::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 not a gap.
+  5 of the 27 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -147,12 +143,6 @@ class QBoundingVolume(Qt3DCore.QComponent):
       'viewChanged', 'implicitMinPointChanged', 'implicitMaxPointChanged',
       'implicitPointsValidChanged', 'minPointChanged', 'maxPointChanged',
   )
-
-  #  What C++ makes a Qt3DCore::QBoundingVolume of, unasked, where a
-  #  Qt3DCore::QBoundingVolume is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  Qt3DCore::QBoundingVolume is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DCore.QBoundingVolumePrivate',)
 
   #  A C++ Qt3DCore::QBoundingVolume Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -415,42 +405,6 @@ class QBoundingVolume(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'])
-  @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QBoundingVolumePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QBoundingVolume::QBoundingVolume(QBoundingVolumePrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qboundingvolume.html#QBoundingVolume
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QBoundingVolumePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QBoundingVolume::QBoundingVolume(QBoundingVolumePrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore15QBoundingVolumeC1ERNS_22QBoundingVolumePrivate'
-        'EPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -621,23 +575,3 @@ class QBoundingVolume(Qt3DCore.QComponent):
         'ritual_ZN8Qt3DCore15QBoundingVolume15maxPointChangedE9QVector3D',
         self._valueOf(maxPoint),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QBoundingVolumePrivate]:
-    """
-    Calls Qt's 'QBoundingVolumePrivate *Qt3DCore::QBoundingVolume::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qboundingvolume.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QBoundingVolumePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBoundingVolumePrivate *Qt3DCore::QBoundingVolume::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QBoundingVolume6d_funcEv',
-    )
-    return Qt3DCore.QBoundingVolumePrivate._cuteAt(address)

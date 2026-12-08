@@ -6,6 +6,7 @@
 #include <QtCore/qurl.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlAbstractUrlInterceptor that Python can take functions over in. Every QQmlAbstractUrlInterceptor
 //  Python makes is one. Each function below asks the Python
@@ -30,12 +31,12 @@ public:
       const QUrl &path,
       QQmlAbstractUrlInterceptor::DataType type) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlAbstractUrlInterceptorCall0 call = reinterpret_cast<CuteQQmlAbstractUrlInterceptorCall0>(taken[0]);
-      const QUrl * given = call(this, &path, static_cast<int>(type), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQmlAbstractUrlInterceptorCall0 cuteCall = reinterpret_cast<CuteQQmlAbstractUrlInterceptorCall0>(taken[0]);
+      const QUrl * cuteGiven = cuteCall(this, &path, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QUrl();
   }
 };
 
@@ -70,6 +71,13 @@ bool ritual_take_QQmlAbstractUrlInterceptor(
     const char *key,
     void *call) {
   return static_cast<CuteQQmlAbstractUrlInterceptor *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQmlAbstractUrlInterceptor, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlAbstractUrlInterceptor() {
+  return new QMetaType(QMetaType::fromType<QQmlAbstractUrlInterceptor>());
 }
 
 //  QList<QQmlAbstractUrlInterceptor *>::QList()
@@ -108,19 +116,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlAbstractUrlInterceptor_ptr(
     QList<QQmlAbstractUrlInterceptor *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlAbstractUrlInterceptor, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlAbstractUrlInterceptor() {
-  return new QMetaType(QMetaType::fromType<QQmlAbstractUrlInterceptor>());
 }
 
 //  the QMetaType of QList<QQmlAbstractUrlInterceptor *>, as

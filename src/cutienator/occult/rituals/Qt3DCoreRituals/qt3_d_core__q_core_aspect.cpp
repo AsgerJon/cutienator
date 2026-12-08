@@ -408,64 +408,13 @@ Qt3DCore::QAspectJobPtr *ritual_ZNK8Qt3DCore11QCoreAspect26calculateBoundingVolu
   return new Qt3DCore::QAspectJobPtr(self->calculateBoundingVolumeJob());
 }
 
-//  QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QCoreAspectPrivate *ritual_ZN8Qt3DCore11QCoreAspect6d_funcEv(
-    Qt3DCore::QCoreAspect *self) {
-  return self->d_func();
-}
 
-//  const QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QCoreAspectPrivate *ritual_ZNK8Qt3DCore11QCoreAspect6d_funcEv(
-    const Qt3DCore::QCoreAspect *self) {
-  return self->d_func();
-}
 
-//  std::vector<Qt3DCore::QAspectJobPtr>
-//      Qt3DCore::QCoreAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN8Qt3DCore11QCoreAspect13jobsToExecuteEx(
-    Qt3DCore::QCoreAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  QVariant Qt3DCore::QCoreAspect::executeCommand(const QStringList &args)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE(
-    Qt3DCore::QCoreAspect *self,
-    const QList<QString> *args) {
-  return new QVariant(self->executeCommand(*args));
-}
 
-//  void Qt3DCore::QCoreAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore11QCoreAspect12onRegisteredEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->onRegistered();
-}
 
-//  void Qt3DCore::QCoreAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore11QCoreAspect14onUnregisteredEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->onUnregistered();
-}
 
-//  void Qt3DCore::QCoreAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore11QCoreAspect15onEngineStartupEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->onEngineStartup();
-}
 
-//  void Qt3DCore::QCoreAspect::frameDone()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore11QCoreAspect9frameDoneEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->frameDone();
-}
 
 //  a Python function taken by a CuteQt3DCore_QCoreAspect, for the function
 //      named by the key

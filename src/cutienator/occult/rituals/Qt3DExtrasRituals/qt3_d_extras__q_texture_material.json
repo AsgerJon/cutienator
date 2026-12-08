@@ -57,12 +57,6 @@
     "ritual_ZN10Qt3DExtras16QTextureMaterial27alphaBlendingEnabledChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DExtras16QTextureMaterial6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras16QTextureMaterial6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QTextureMaterial": [
       "bool", "address", "chars", "address"
     ],

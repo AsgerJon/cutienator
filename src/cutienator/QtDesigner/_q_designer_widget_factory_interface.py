@@ -440,7 +440,7 @@ class QDesignerWidgetFactoryInterface(QObject):
         QDesignerWidgetFactoryInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN31QDesignerWidgetFactoryInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

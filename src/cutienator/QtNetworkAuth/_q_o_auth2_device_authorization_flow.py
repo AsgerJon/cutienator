@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QDateTime, QEvent, QMetaObject, QUrl
   from ..QtNetwork import QNetworkAccessManager
-  from . import QOAuth2DeviceAuthorizationFlowPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,13 +49,13 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
   -----------
 
   Every function of Qt's QOAuth2DeviceAuthorizationFlow that has a ritual and
-  that Python can call so far, 19 names in all: 'metaObject', 'tr',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr',
   'userCode', 'verificationUrl', 'completeVerificationUrl', 'isPolling',
   'userCodeExpirationAt', 'grant', 'startTokenPolling', 'stopTokenPolling',
   'authorizeWithUserCode', 'userCodeChanged', 'verificationUrlChanged',
   'completeVerificationUrlChanged', 'pollingChanged',
-  'userCodeExpirationAtChanged', 'event', 'refreshTokensImplementation',
-  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  'userCodeExpirationAtChanged', 'event', 'refreshTokensImplementation'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +67,11 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
   - Qt's 'QOAuth2DeviceAuthorizationFlow::~QOAuth2DeviceAuthorizationFlow()':
     the destructor: Python never removes a C++
     QOAuth2DeviceAuthorizationFlow.
-  - Qt's 'const QOAuth2DeviceAuthorizationFlowPrivate
-    *QOAuth2DeviceAuthorizationFlow::d_func() const': takes in Python what
-    'QOAuth2DeviceAuthorizationFlowPrivate
-    *QOAuth2DeviceAuthorizationFlow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 32 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 32 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -361,7 +356,7 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
             'QtNetworkAuth',
             'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP21QNetworkAccessM'
             'anagerP7QObject',
-            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+            self._addressOf(manager), self._addressOf(parent),
         ))
 
   @overload(QObject)
@@ -388,7 +383,7 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
         QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,26 +636,3 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
         'ritual_ZN30QOAuth2DeviceAuthorizationFlow27refreshTokensImplementa'
         'tionEv',
     )
-
-  def d_func(self) -> Optional[QOAuth2DeviceAuthorizationFlowPrivate]:
-    """
-    Calls Qt's 'QOAuth2DeviceAuthorizationFlowPrivate
-    *QOAuth2DeviceAuthorizationFlow::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoauth2deviceauthorizationflow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOAuth2DeviceAuthorizationFlowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOAuth2DeviceAuthorizationFlowPrivate
-    #      *QOAuth2DeviceAuthorizationFlow::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN30QOAuth2DeviceAuthorizationFlow6d_funcEv',
-    )
-    from . import QOAuth2DeviceAuthorizationFlowPrivate
-    return QOAuth2DeviceAuthorizationFlowPrivate._cuteAt(address)

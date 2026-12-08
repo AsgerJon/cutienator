@@ -11,13 +11,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -57,8 +55,7 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   'prototype', 'setPrototype', 'property', 'setProperty', 'hasProperty',
   'hasOwnProperty', 'deleteProperty', 'isCallable', 'call',
   'callWithInstance', 'callAsConstructor', 'errorType'. It can be made from
-  Python, in 8 ways; see '__init__'. The data members of Qt's QJSValue that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,26 +157,12 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QJSValue, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> int:
-    """
-    Reads Qt's data member 'quint64 QJSValue::d'.
-    """
-    #  reads the data member quint64 QJSValue::d
-    return self.uglySide.call('ritual_get_8QJSValue1d')
 
   def isBool(self) -> bool:
     """
@@ -755,17 +738,6 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint64 QJSValue::d'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('d', value, int)
-    #  writes the data member quint64 QJSValue::d
-    self.uglySide.call('ritual_set_8QJSValue1d', value)
-
   @overload(THIS)
   def setPrototype(self, prototype: QJSValue) -> None:
     """
@@ -1066,19 +1038,4 @@ QJSValueList = QList.createSpecialization(
     size='ritual_list_size_QJSValue',
     at='ritual_list_at_QJSValue',
     drop='ritual_list_drop_QJSValue',
-)
-
-
-#  Qt's 'QHash<QString, QJSValue>', which 'QHash[str, QJSValue]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    str, QJSValue, 'value',
-    make='ritual_map_make_QHash_QString_QJSValue',
-    put='ritual_map_put_QHash_QString_QJSValue',
-    size='ritual_map_size_QHash_QString_QJSValue',
-    key='ritual_map_key_QHash_QString_QJSValue',
-    value='ritual_map_value_QHash_QString_QJSValue',
-    has='ritual_map_has_QHash_QString_QJSValue',
-    get='ritual_map_get_QHash_QString_QJSValue',
-    drop='ritual_map_drop_QHash_QString_QJSValue',
 )

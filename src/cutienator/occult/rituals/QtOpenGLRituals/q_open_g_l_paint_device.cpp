@@ -5,6 +5,7 @@
 #include <QtOpenGL/qopenglpaintdevice.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QOpenGLPaintDevice may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -79,10 +80,10 @@ public:
   //  int QOpenGLPaintDevice::devType() const
   int devType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall0 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall0 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOpenGLPaintDevice::devType();
   }
@@ -92,10 +93,10 @@ public:
   //  QPaintEngine *QOpenGLPaintDevice::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall1 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall1 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QOpenGLPaintDevice::paintEngine();
   }
@@ -105,10 +106,10 @@ public:
   //  void QOpenGLPaintDevice::ensureActiveTarget()
   void ensureActiveTarget() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall2 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall2 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QOpenGLPaintDevice::ensureActiveTarget();
   }
@@ -119,10 +120,10 @@ public:
   //      metric) const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall3 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall3>(taken[3]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall3 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOpenGLPaintDevice::metric(metric);
   }
@@ -131,10 +132,10 @@ public:
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall4 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall4>(taken[4]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall4 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall4>(taken[4]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
@@ -142,10 +143,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall5 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall5>(taken[5]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall5 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -153,28 +154,14 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQOpenGLPaintDeviceCall6 call = reinterpret_cast<CuteQOpenGLPaintDeviceCall6>(taken[6]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQOpenGLPaintDeviceCall6 cuteCall = reinterpret_cast<CuteQOpenGLPaintDeviceCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
 };
-
-//  QOpenGLPaintDevicePrivate *QOpenGLPaintDevice::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLPaintDevicePrivate *ritual_ZN18QOpenGLPaintDevice6d_funcEv(
-    QOpenGLPaintDevice *self) {
-  return self->d_func();
-}
-
-//  const QOpenGLPaintDevicePrivate *QOpenGLPaintDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLPaintDevicePrivate *ritual_ZNK18QOpenGLPaintDevice6d_funcEv(
-    const QOpenGLPaintDevice *self) {
-  return self->d_func();
-}
 
 //  QOpenGLPaintDevice::QOpenGLPaintDevice()
 extern "C" Q_DECL_EXPORT
@@ -299,13 +286,6 @@ void ritual_ZN18QOpenGLPaintDevice18ensureActiveTargetEv(
   self->ensureActiveTarget();
 }
 
-//  QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QOpenGLPaintDevice *ritual_ZN18QOpenGLPaintDeviceC1ER25QOpenGLPaintDevicePrivate(
-    QOpenGLPaintDevicePrivate *dd) {
-  return new CuteQOpenGLPaintDevice(*dd);
-}
-
 //  int QOpenGLPaintDevice::metric(QPaintDevice::PaintDeviceMetric metric)
 //      const
 extern "C" Q_DECL_EXPORT
@@ -323,6 +303,12 @@ bool ritual_take_QOpenGLPaintDevice(
     const char *key,
     void *call) {
   return static_cast<CuteQOpenGLPaintDevice *>(self)->take(key, call);
+}
+
+//  the QMetaType of QOpenGLPaintDevice, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLPaintDevice() {
+  return new QMetaType(QMetaType::fromType<QOpenGLPaintDevice>());
 }
 
 //  int QOpenGLPaintDevice::devType() const
@@ -354,22 +340,6 @@ int ritual_own_ZNK18QOpenGLPaintDevice6metricEN12QPaintDevice17PaintDeviceMetric
     QPaintDevice::PaintDeviceMetric metric) {
   return static_cast<const OwnQOpenGLPaintDevice *>(self)->OwnQOpenGLPaintDevice::metric(
       metric);
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
-
-//  the QMetaType of QOpenGLPaintDevice, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpenGLPaintDevice() {
-  return new QMetaType(QMetaType::fromType<QOpenGLPaintDevice>());
 }
 
 #endif  // !defined(QT_NO_OPENGL)

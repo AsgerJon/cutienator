@@ -84,10 +84,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall0 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -97,10 +97,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall1 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall1 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -110,10 +110,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall2 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall2 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -123,10 +123,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall3 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall3 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -136,10 +136,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall4 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall4 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -149,10 +149,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall5 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall5 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -162,10 +162,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_QEnvironmentLightCall6 call = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QEnvironmentLightCall6 cuteCall = reinterpret_cast<CuteQt3DRender_QEnvironmentLightCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -306,15 +306,6 @@ void ritual_ZN10Qt3DRender17QEnvironmentLight11setSpecularEPNS_16QAbstractTextur
   self->setSpecular(specular);
 }
 
-//  Qt3DRender::QEnvironmentLight::QEnvironmentLight(QEnvironmentLightPrivate
-//      &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QEnvironmentLight *ritual_ZN10Qt3DRender17QEnvironmentLightC1ERNS_24QEnvironmentLightPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QEnvironmentLightPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QEnvironmentLight(*dd, parent);
-}
-
 //  void Qt3DRender::QEnvironmentLight::irradianceChanged(Qt3DRender::QAbstra
 //      ctTexture *environmentIrradiance)
 extern "C" Q_DECL_EXPORT
@@ -331,21 +322,6 @@ void ritual_ZN10Qt3DRender17QEnvironmentLight15specularChangedEPNS_16QAbstractTe
     Qt3DRender::QEnvironmentLight *self,
     Qt3DRender::QAbstractTexture *environmentSpecular) {
   self->specularChanged(environmentSpecular);
-}
-
-//  QEnvironmentLightPrivate *Qt3DRender::QEnvironmentLight::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QEnvironmentLightPrivate *ritual_ZN10Qt3DRender17QEnvironmentLight6d_funcEv(
-    Qt3DRender::QEnvironmentLight *self) {
-  return self->d_func();
-}
-
-//  const QEnvironmentLightPrivate *Qt3DRender::QEnvironmentLight::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QEnvironmentLightPrivate *ritual_ZNK10Qt3DRender17QEnvironmentLight6d_funcEv(
-    const Qt3DRender::QEnvironmentLight *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DRender_QEnvironmentLight, for the

@@ -321,14 +321,6 @@ void ritual_ZN10Qt3DRender16QScreenRayCaster15positionChangedERK6QPoint(
   self->positionChanged(*position);
 }
 
-//  Qt3DRender::QScreenRayCaster::QScreenRayCaster(QAbstractRayCasterPrivate
-//      &dd, QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QScreenRayCaster *ritual_ZN10Qt3DRender16QScreenRayCasterC1ERNS_25QAbstractRayCasterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QAbstractRayCasterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QScreenRayCaster(*dd, parent);
-}
 
 //  a Python function taken by a CuteQt3DRender_QScreenRayCaster, for the
 //      function named by the key

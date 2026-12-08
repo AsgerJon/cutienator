@@ -222,7 +222,7 @@ class QIconEnginePlugin(QObject):
     #  QIconEnginePlugin::QIconEnginePlugin(QObject *parent)
     self._noteCreation(QIconEnginePlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QIconEnginePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

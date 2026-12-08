@@ -8,10 +8,6 @@
     "ritual_ZNK20QVariantConstPointerdeEv": ["address", "address"],
     "ritual_ZNK20QVariantConstPointerptEv": ["address", "address"],
     "ritual_ZN20QVariantConstPointerD1Ev": ["nothing", "address"],
-    "ritual_get_20QVariantConstPointer9m_variant": ["address", "address"],
-    "ritual_set_20QVariantConstPointer9m_variant": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QVariantConstPointer": ["address"]
   }
 }

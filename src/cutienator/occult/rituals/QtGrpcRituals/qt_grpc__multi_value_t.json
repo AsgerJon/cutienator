@@ -5,8 +5,8 @@
   ],
   "sigils": {
     "ritual_ZN6QtGrpc12MultiValue_tC1Ev": ["address"],
-    "ritual_ZN6QtGrpc12MultiValue_tD1Ev": ["nothing", "address"],
     "ritual_ZN6QtGrpc12MultiValue_tC1ERKS0_": ["address", "address"],
+    "ritual_ZN6QtGrpc12MultiValue_tD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtGrpc_MultiValue_t": ["address"]
   }
 }

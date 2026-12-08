@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QMimeData, QPoint
-  from . import QDragPrivate, QPixmap
+  from . import QPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,11 +45,11 @@ class QDrag(QObject):
   -----------
 
   Every function of Qt's QDrag that has a ritual and that Python can call so
-  far, 19 names in all: 'metaObject', 'tr', 'd_func', 'setMimeData',
-  'mimeData', 'setPixmap', 'pixmap', 'setHotSpot', 'hotSpot', 'source',
-  'target', 'exec', 'setDragCursor', 'dragCursor', 'supportedActions',
-  'defaultAction', 'cancel', 'actionChanged', 'targetChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  far, 18 names in all: 'metaObject', 'tr', 'setMimeData', 'mimeData',
+  'setPixmap', 'pixmap', 'setHotSpot', 'hotSpot', 'source', 'target', 'exec',
+  'setDragCursor', 'dragCursor', 'supportedActions', 'defaultAction',
+  'cancel', 'actionChanged', 'targetChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +58,12 @@ class QDrag(QObject):
     workings.
   - Qt's 'int QDrag::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QDragPrivate *QDrag::d_func() const': takes in Python what
-    'QDragPrivate *QDrag::d_func()' takes.
   - Qt's 'QDrag::~QDrag()': the destructor: Python never removes a C++ QDrag.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -448,8 +446,7 @@ class QDrag(QObject):
     """
     #  QDrag::QDrag(QObject *dragSource)
     self._noteCreation(QDrag, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QDragC1EP7QObject',
-        self._addressOf(dragSource, 'QObject'),
+        'QtGui', 'ritual_ZN5QDragC1EP7QObject', self._addressOf(dragSource),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,24 +468,6 @@ class QDrag(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QDragPrivate]:
-    """
-    Calls Qt's 'QDragPrivate *QDrag::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdrag.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDragPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDragPrivate *QDrag::d_func()
-    address = self.uglySide.call('ritual_ZN5QDrag6d_funcEv')
-    from . import QDragPrivate
-    return QDragPrivate._cuteAt(address)
 
   @overload()
   @overload(Qt.DropActions)
@@ -595,5 +574,5 @@ class QDrag(QObject):
     #  void QDrag::targetChanged(QObject *newTarget)
     self.uglySide.call(
         'ritual_ZN5QDrag13targetChangedEP7QObject',
-        self._addressOf(newTarget, 'QObject'),
+        self._addressOf(newTarget),
     )

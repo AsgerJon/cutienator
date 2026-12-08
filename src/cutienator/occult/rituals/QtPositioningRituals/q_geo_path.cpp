@@ -1,46 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qgeopath.h, Qt 6.12.0. Changes made here are lost.
-#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/qgeopath.h>
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtPositioning/qgeoshape.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/qgeopath.h>
-#include <QtPositioning/qgeopolygon.h>
-#include <QtPositioning/private/qgeopath_p.h>
-#include <QtPositioning/qgeocoordinate.h>
-#include <QtCore/qnumeric.h>
-#include <QtPositioning/private/qlocationutils_p.h>
-#include <QtPositioning/private/qwebmercator_p.h>
-#include <QtPositioning/private/qdoublevector2d_p.h>
-#include <QtCore/qmutex.h>
-#include <mutex>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtpositioning/src/positioning/qgeopath.cpp, line 65, as _ZN8QGeoPath6d_funcEv
-inline QGeoPathPrivate *QGeoPath::d_func()
-{
-    return static_cast<QGeoPathPrivate *>(d_ptr.data());
-}
-
-//  from ../qtpositioning/src/positioning/qgeopath.cpp, line 70, as _ZNK8QGeoPath6d_funcEv
-inline const QGeoPathPrivate *QGeoPath::d_func() const
-{
-    return static_cast<const QGeoPathPrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QGeoPath::QGeoPath()
 extern "C" Q_DECL_EXPORT
@@ -226,18 +192,6 @@ QString *ritual_ZNK8QGeoPath8toStringEv(const QGeoPath *self) {
   return new QString(self->toString());
 }
 
-//  QGeoPathPrivate *QGeoPath::d_func()
-extern "C" Q_DECL_EXPORT
-QGeoPathPrivate *ritual_ZN8QGeoPath6d_funcEv(QGeoPath *self) {
-  return self->d_func();
-}
-
-//  const QGeoPathPrivate *QGeoPath::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGeoPathPrivate *ritual_ZNK8QGeoPath6d_funcEv(const QGeoPath *self) {
-  return self->d_func();
-}
-
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &stream, const QGeoPath &path)
 extern "C" Q_DECL_EXPORT
@@ -257,12 +211,6 @@ QDataStream *ritual_ZrsR11QDataStreamR8QGeoPath(
   return &(operator>>(*stream, *path));
 }
 #endif  // !defined(QT_NO_DATASTREAM)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QGeoPath, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

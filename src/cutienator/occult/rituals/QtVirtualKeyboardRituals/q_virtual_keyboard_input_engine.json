@@ -17,19 +17,6 @@
     "ritual_ZN27QVirtualKeyboardInputEngine2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN27QVirtualKeyboardInputEngine6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QVirtualKeyboardInputEngine6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngineC1EP28QVirtualKeyboardInputContext": [
-      "address", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine4initEv": ["nothing", "address"],
     "ritual_ZN27QVirtualKeyboardInputEngineD1Ev": ["nothing", "address"],
     "ritual_ZN27QVirtualKeyboardInputEngine15virtualKeyPressEN2Qt3KeyERK7QString6QFlagsINS0_16KeyboardModifierEEb": [
       "bool", "address", "int", "text", "int", "bool"
@@ -119,19 +106,6 @@
       "nothing", "address"
     ],
     "ritual_ZN27QVirtualKeyboardInputEngine35wordCandidateListVisibleHintChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine5resetEv": ["nothing", "address"],
-    "ritual_ZN27QVirtualKeyboardInputEngine6updateEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine12shiftChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine25updateSelectionListModelsEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN27QVirtualKeyboardInputEngine16updateInputModesEv": [
       "nothing", "address"
     ],
     "ritual_ZN27QVirtualKeyboardInputEngine10timerEventEP11QTimerEvent": [

@@ -43,9 +43,9 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   -----------
 
   Every function of Qt's QAbstractGraphicsShapeItem that has a ritual and
-  that Python can call so far, 7 names in all: 'pen', 'setPen', 'brush',
-  'setBrush', 'isObscuredBy', 'opaqueArea', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  that Python can call so far, 6 names in all: 'pen', 'setPen', 'brush',
+  'setBrush', 'isObscuredBy', 'opaqueArea'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,15 +55,11 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   - Qt's 'QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem(
     QAbstractGraphicsShapeItemPrivate &dd, QGraphicsItem *parent)': names
     'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.
-  - Qt's 'const QAbstractGraphicsShapeItemPrivate
-    *QAbstractGraphicsShapeItem::d_func() const': takes in Python what
-    'QAbstractGraphicsShapeItemPrivate *QAbstractGraphicsShapeItem::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 forbidden.
+  4 of the 13 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -121,8 +117,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
       A new cute QPen around the copy Qt gave back. Python owns it.
     """
     #  QPen QAbstractGraphicsShapeItem::pen() const
-    address = self._callAs(
-        'QAbstractGraphicsShapeItem',
+    address = self.uglySide.call(
         'ritual_ZNK26QAbstractGraphicsShapeItem3penEv',
     )
     from ..QtGui import QPen
@@ -142,8 +137,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
       A new cute QBrush around the copy Qt gave back. Python owns it.
     """
     #  QBrush QAbstractGraphicsShapeItem::brush() const
-    address = self._callAs(
-        'QAbstractGraphicsShapeItem',
+    address = self.uglySide.call(
         'ritual_ZNK26QAbstractGraphicsShapeItem5brushEv',
     )
     from ..QtGui import QBrush
@@ -175,10 +169,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
       ritual = (
           'ritual_own_ZNK26QAbstractGraphicsShapeItem12isObscuredByEPK13QGr'
           'aphicsItem')
-    return self._callAs(
-        'QAbstractGraphicsShapeItem', ritual,
-        self._addressOf(item, 'QGraphicsItem'),
-    )
+    return self.uglySide.call(ritual, self._addressOf(item, 'QGraphicsItem'))
 
   def opaqueArea(self) -> QPainterPath:
     """
@@ -197,7 +188,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
     ritual = 'ritual_ZNK26QAbstractGraphicsShapeItem10opaqueAreaEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK26QAbstractGraphicsShapeItem10opaqueAreaEv'
-    address = self._callAs('QAbstractGraphicsShapeItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QPainterPath
     return QPainterPath._cuteOwning(address)
 
@@ -220,8 +211,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
     """
     #  void QAbstractGraphicsShapeItem::setPen(const QPen &pen)
-    self._callAs(
-        'QAbstractGraphicsShapeItem',
+    self.uglySide.call(
         'ritual_ZN26QAbstractGraphicsShapeItem6setPenERK4QPen',
         self._valueOf(pen),
     )
@@ -243,8 +233,7 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
       own.
     """
     #  void QAbstractGraphicsShapeItem::setBrush(const QBrush &brush)
-    self._callAs(
-        'QAbstractGraphicsShapeItem',
+    self.uglySide.call(
         'ritual_ZN26QAbstractGraphicsShapeItem8setBrushERK6QBrush',
         self._valueOf(brush),
     )
@@ -307,25 +296,3 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAbstractGraphicsShapeItemPrivate
-    *QAbstractGraphicsShapeItem::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractgraphicsshapeitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAbstractGraphicsShapeItemPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QAbstractGraphicsShapeItemPrivate
-    #      *QAbstractGraphicsShapeItem::d_func()
-    return self._callAs(
-        'QAbstractGraphicsShapeItem',
-        'ritual_ZN26QAbstractGraphicsShapeItem6d_funcEv',
-    )

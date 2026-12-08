@@ -33,9 +33,6 @@
     "ritual_ZNK23QWebEngineExtensionInfo11isInstalledEv": [
       "bool", "address"
     ],
-    "ritual_ZN23QWebEngineExtensionInfoC1EP30QWebEngineExtensionInfoPrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QWebEngineExtensionInfo": ["address"],
     "ritual_list_add_QWebEngineExtensionInfo": [
       "nothing", "address", "address"

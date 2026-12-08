@@ -4,7 +4,6 @@
     "Qt3DCore/qnodeid.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8Qt3DCore7QNodeIdC1Ey": ["address", "unsigned long long"],
     "ritual_ZN8Qt3DCore7QNodeIdC1Ev": ["address"],
     "ritual_ZN8Qt3DCore7QNodeId8createIdEv": ["address"],
     "ritual_ZNK8Qt3DCore7QNodeId6isNullEv": ["bool", "address"],
@@ -16,10 +15,6 @@
     "ritual_ZNK8Qt3DCore7QNodeIdcvbEv": ["bool", "address"],
     "ritual_ZN8Qt3DCore7QNodeIdD1Ev": ["nothing", "address"],
     "ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_": ["address", "address"],
-    "ritual_get_8Qt3DCore7QNodeId4m_id": ["unsigned long long", "address"],
-    "ritual_set_8Qt3DCore7QNodeId4m_id": [
-      "nothing", "address", "unsigned long long"
-    ],
     "ritual_list_make_Qt3DCore__QNodeId": ["address"],
     "ritual_list_add_Qt3DCore__QNodeId": ["nothing", "address", "address"],
     "ritual_list_size_Qt3DCore__QNodeId": ["long long", "address"],

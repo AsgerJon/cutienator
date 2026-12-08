@@ -6,6 +6,7 @@
 #include <QtCore5Compat/qtextcodec.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextDecoder::QTextDecoder(const QTextCodec *codec)
 extern "C" Q_DECL_EXPORT
@@ -69,42 +70,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK12QTextDecoder13needsMoreDataEv(const QTextDecoder *self) {
   return self->needsMoreData();
 }
-
-#endif  // QT_CONFIG(textcodec)
-#endif  // QT_CONFIG(textcodec)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(textcodec)
-#if QT_CONFIG(textcodec)
-
-//  reads the data member const QTextCodec * QTextDecoder::c
-extern "C" Q_DECL_EXPORT
-const QTextCodec *ritual_get_12QTextDecoder1c(QTextDecoder *self) {
-  return self->c;
-}
-
-//  writes the data member const QTextCodec * QTextDecoder::c
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QTextDecoder1c(
-    QTextDecoder *self,
-    const QTextCodec *value) {
-  self->c = value;
-}
-
-#endif  // QT_CONFIG(textcodec)
-#endif  // QT_CONFIG(textcodec)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(textcodec)
-#if QT_CONFIG(textcodec)
 
 //  the QMetaType of QTextDecoder, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

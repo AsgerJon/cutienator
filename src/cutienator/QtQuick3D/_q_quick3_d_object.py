@@ -17,21 +17,13 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject, QSet
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DObjectPrivate, QQuick3DSceneManager
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,12 +44,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuick3DObject that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'd_func', 'state',
-  'setState', 'childItems', 'parentItem', 'update', 'setParentItem',
-  'parentChanged', 'childrenChanged', 'stateChanged', 'updateSpatialNode',
-  'markAllDirty', 'itemChange', 'classBegin', 'componentComplete',
-  'isComponentComplete', 'preSync'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 17 names in all: 'metaObject', 'tr', 'state', 'setState',
+  'childItems', 'parentItem', 'update', 'setParentItem', 'parentChanged',
+  'childrenChanged', 'stateChanged', 'markAllDirty', 'itemChange',
+  'classBegin', 'componentComplete', 'isComponentComplete', 'preSync'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,17 +57,17 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'int QQuick3DObject::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuick3DObjectPrivate *QQuick3DObject::d_func() const': takes
-    in Python what 'QQuick3DObjectPrivate *QQuick3DObject::d_func()' takes.
-  - Qt's 'void QQuick3DObject::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QQuick3DObject::~QQuick3DObject()': the destructor: Python never
     removes a C++ QQuick3DObject.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)': not a
+    gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public API,
+    and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  4 of the 30 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 30 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -115,15 +106,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     ItemDevicePixelRatioHasChanged = Kee[int](9)
     ItemEnabledHasChanged = Kee[int](10)
 
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DObject::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
-
   #  The classes Qt writes inside QQuick3DObject, each a class in here as in
   #  C++.
 
@@ -141,10 +123,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     -----------
 
     No function of Qt's QQuick3DObject::ItemChangeData yet. It can be made
-    from Python, in 5 ways; see '__init__'. The data members of Qt's
-    QQuick3DObject::ItemChangeData that Python can read are attributes, 4 in
-    all: 'item', 'sceneManager', 'realValue', 'boolValue'; see the section
-    'NAMESPACE'.
+    from Python, in 4 ways; see '__init__'. The data members of Qt's
+    QQuick3DObject::ItemChangeData that Python can read are attributes, 3 in
+    all: 'item', 'realValue', 'boolValue'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -152,6 +133,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     - Qt's 'QQuick3DObject::ItemChangeData::~ItemChangeData()': the
       destructor: Python removes its C++ QQuick3DObject::ItemChangeData by
       it, and has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 6 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -173,7 +159,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  top of the file instead.
     if not TYPE_CHECKING:
       QQuick3DObject = WAIT['QQuick3DObject']
-      QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,9 +177,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  constructor Qt does not declare 'explicit'. A call given one of these
     #  where a QQuick3DObject::ItemChangeData is taken makes one of it; see
     #  'CuteSpace'.
-    __implicit_from__ = (
-        'QQuick3DObject', 'QQuick3DSceneManager', 'float', 'bool',
-    )
+    __implicit_from__ = ('QQuick3DObject', 'float', 'bool',)
 
     #  Qt's '~QQuick3DObject::ItemChangeData()'. Naming it makes this a value
     #  class: Python owns every C++ QQuick3DObject::ItemChangeData behind a
@@ -213,7 +196,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     item = Field()
-    sceneManager = Field()
     realValue = Field()
     boolValue = Field()
 
@@ -235,20 +217,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
           'ritual_get_14QQuick3DObject14ItemChangeData4item',
       )
       return QQuick3DObject._cuteAt(address)
-
-    @sceneManager.GET
-    def _getSceneManager(self) -> Optional[QQuick3DSceneManager]:
-      """
-      Reads Qt's data member 'QQuick3DSceneManager *
-      QQuick3DObject::ItemChangeData::sceneManager'.
-      """
-      #  reads the data member QQuick3DSceneManager *
-      #      QQuick3DObject::ItemChangeData::sceneManager
-      address = self.uglySide.call(
-          'ritual_get_14QQuick3DObject14ItemChangeData12sceneManager',
-      )
-      from . import QQuick3DSceneManager
-      return QQuick3DSceneManager._cuteAt(address)
 
     @realValue.GET
     def _getRealValue(self) -> float:
@@ -290,24 +258,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       #      QQuick3DObject::ItemChangeData::item
       self.uglySide.call(
           'ritual_set_14QQuick3DObject14ItemChangeData4item',
-          self._addressOf(value),
-      )
-
-    @sceneManager.SET
-    def _setSceneManager(self, value: QQuick3DSceneManager) -> None:
-      """
-      Writes Qt's data member 'QQuick3DSceneManager *
-      QQuick3DObject::ItemChangeData::sceneManager'. Anything but what the
-      member holds is refused with 'TypeException'.
-      """
-      from . import QQuick3DSceneManager
-      if not isinstance(value, (QQuick3DSceneManager, NoneType)):
-        raise TypeException(
-            'sceneManager', value, QQuick3DSceneManager, NoneType)
-      #  writes the data member QQuick3DSceneManager *
-      #      QQuick3DObject::ItemChangeData::sceneManager
-      self.uglySide.call(
-          'ritual_set_14QQuick3DObject14ItemChangeData12sceneManager',
           self._addressOf(value),
       )
 
@@ -387,33 +337,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
-              self._addressOf(v),
-          ))
-
-    @overload(QQuick3DSceneManager)
-    def __init__(self, v: Optional[QQuick3DSceneManager]) -> None:
-      """
-      Notes what was given, for Qt's
-      'QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DSceneManager
-      *v)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qquick3dobject-itemchangedata.html
-
-      Parameters
-      ----------
-
-      v : Optional[QQuick3DSceneManager]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-      """
-      #  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DSceneManager
-      #      *v)
-      self._noteCreation(
-          QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
-              'QtQuick3D',
-              'ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DScene'
-              'Manager',
               self._addressOf(v),
           ))
 
@@ -582,19 +505,21 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   __take_ritual__ = 'ritual_take_QQuick3DObject'
 
   #  The functions Qt calls itself that QQuick3DObject is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'updateSpatialNode': (
+          'QSSGRenderGraphObject '
+          '*QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *)',
+      ),
+  }
+
+  #  The functions Qt calls itself that QQuick3DObject is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
-      'updateSpatialNode': (
-          ('_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGraphObject',
-           ('address', 'address',
-            'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
-           (
-               ('address', 'address',
-                'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
-           )),
-      ),
       'markAllDirty': (
           ('_ZN14QQuick3DObject12markAllDirtyEv',
            ('nothing', 'nothing', ''),
@@ -787,40 +712,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
         self._addressOf(parent),
     ))
 
-  @overload(QQuick3DObjectPrivate)
-  @overload(QQuick3DObjectPrivate, THIS)
-  @overload(QQuick3DObjectPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuick3DObjectPrivate,
-      parent: Optional[QQuick3DObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd, QQuick3DObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquick3dobject.html#QQuick3DObject
-
-    Parameters
-    ----------
-
-    dd : QQuick3DObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuick3DObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd,
-    #      QQuick3DObject *parent)
-    self._noteCreation(QQuick3DObject, lambda: Rituals.callFrom(
-        'QtQuick3D',
-        'ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -840,24 +731,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQuick3DObjectPrivate]:
-    """
-    Calls Qt's 'QQuick3DObjectPrivate *QQuick3DObject::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquick3dobject.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuick3DObjectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuick3DObjectPrivate *QQuick3DObject::d_func()
-    address = self.uglySide.call('ritual_ZN14QQuick3DObject6d_funcEv')
-    from . import QQuick3DObjectPrivate
-    return QQuick3DObjectPrivate._cuteAt(address)
 
   def update(self) -> None:
     """
@@ -895,46 +768,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     """
     #  void QQuick3DObject::stateChanged()
     self.uglySide.call('ritual_ZN14QQuick3DObject12stateChangedEv')
-
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dobject.html#updateSpatialNode
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)
-    ritual = (
-        'ritual_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGraphObj'
-        'ect')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGr'
-          'aphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)
 
   def markAllDirty(self) -> None:
     """
@@ -1025,35 +858,4 @@ QList.createSpecialization(
     size='ritual_list_size_QQuick3DObject_ptr',
     at='ritual_list_at_QQuick3DObject_ptr',
     drop='ritual_list_drop_QQuick3DObject_ptr',
-)
-
-
-#  Qt's 'QSet<QQuick3DObject *>': the set of QQuick3DObject, which
-#  'QSet[QQuick3DObject]' gives. It is made here, so that there is one as
-#  soon as there can be a QQuick3DObject.
-QSet.createSpecialization(
-    QQuick3DObject, 'address',
-    make='ritual_qset_make_QQuick3DObject_ptr',
-    add='ritual_qset_add_QQuick3DObject_ptr',
-    size='ritual_qset_size_QQuick3DObject_ptr',
-    at='ritual_qset_at_QQuick3DObject_ptr',
-    drop='ritual_qset_drop_QQuick3DObject_ptr',
-)
-
-
-#  Qt's 'QHash<QSSGRenderGraphObject *, QQuick3DObject *>', which
-#  'QHash[QSSGRenderGraphObject, QQuick3DObject]' gives. It is completed
-#  here, in the file of the class whose rituals it has.
-from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-QHash.createSpecialization(
-    QSSGRenderGraphObject, QQuick3DObject, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    put='ritual_map_put_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    size='ritual_map_size_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    key='ritual_map_key_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    value='ritual_map_value_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    has='ritual_map_has_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    get='ritual_map_get_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
-    drop='ritual_map_drop_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
 )

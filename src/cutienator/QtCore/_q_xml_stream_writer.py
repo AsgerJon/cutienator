@@ -45,7 +45,7 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamWriter that has a ritual and that Python
-  can call so far, 30 names in all: 'setDevice', 'device',
+  can call so far, 29 names in all: 'setDevice', 'device',
   'setAutoFormatting', 'autoFormatting', 'setAutoFormattingIndent',
   'autoFormattingIndent', 'setStopWritingOnError', 'stopWritingOnError',
   'writeAttribute', 'writeAttributes', 'writeCDATA', 'writeCharacters',
@@ -53,22 +53,19 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   'writeEndDocument', 'writeEndElement', 'writeEntityReference',
   'writeNamespace', 'writeDefaultNamespace', 'writeProcessingInstruction',
   'writeStartDocument', 'writeStartElement', 'writeCurrentToken',
-  'raiseError', 'errorString', 'error', 'hasError', 'd_func'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  'raiseError', 'errorString', 'error', 'hasError'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlStreamWriter::~QXmlStreamWriter()': the destructor: Python
     never removes a C++ QXmlStreamWriter.
-  - Qt's 'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const':
-    takes in Python what 'QXmlStreamWriterPrivate
-    *QXmlStreamWriter::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 45 functions Qt declares: 2 forbidden.
+  4 of the 45 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -963,19 +960,3 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QXmlStreamWriter10raiseErrorE14QAnyStringView', message,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamwriter.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QXmlStreamWriterPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()
-    return self.uglySide.call('ritual_ZN16QXmlStreamWriter6d_funcEv')

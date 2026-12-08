@@ -88,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall0 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall1 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall2 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall3 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall4 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall5 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerFormEditorInterfaceCall6 call = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerFormEditorInterfaceCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -369,30 +369,6 @@ QDesignerIntegrationInterface *ritual_ZNK28QDesignerFormEditorInterface11integra
   return self->integration();
 }
 
-//  QDesignerPluginManager *QDesignerFormEditorInterface::pluginManager()
-//      const
-extern "C" Q_DECL_EXPORT
-QDesignerPluginManager *ritual_ZNK28QDesignerFormEditorInterface13pluginManagerEv(
-    const QDesignerFormEditorInterface *self) {
-  return self->pluginManager();
-}
-
-//  QDesignerIntrospectionInterface
-//      *QDesignerFormEditorInterface::introspection() const
-extern "C" Q_DECL_EXPORT
-QDesignerIntrospectionInterface *ritual_ZNK28QDesignerFormEditorInterface13introspectionEv(
-    const QDesignerFormEditorInterface *self) {
-  return self->introspection();
-}
-
-//  QDesignerDialogGuiInterface *QDesignerFormEditorInterface::dialogGui()
-//      const
-extern "C" Q_DECL_EXPORT
-QDesignerDialogGuiInterface *ritual_ZNK28QDesignerFormEditorInterface9dialogGuiEv(
-    const QDesignerFormEditorInterface *self) {
-  return self->dialogGui();
-}
-
 //  QDesignerSettingsInterface
 //      *QDesignerFormEditorInterface::settingsManager() const
 extern "C" Q_DECL_EXPORT
@@ -406,13 +382,6 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK28QDesignerFormEditorInterface16resourceLocationEv(
     const QDesignerFormEditorInterface *self) {
   return new QString(self->resourceLocation());
-}
-
-//  QtResourceModel *QDesignerFormEditorInterface::resourceModel() const
-extern "C" Q_DECL_EXPORT
-QtResourceModel *ritual_ZNK28QDesignerFormEditorInterface13resourceModelEv(
-    const QDesignerFormEditorInterface *self) {
-  return self->resourceModel();
 }
 
 //  QtGradientManager *QDesignerFormEditorInterface::gradientManager() const
@@ -466,16 +435,6 @@ void ritual_ZN28QDesignerFormEditorInterface18setObjectInspectorEP33QDesignerObj
   self->setObjectInspector(objectInspector);
 }
 
-//  void
-//      QDesignerFormEditorInterface::setPluginManager(QDesignerPluginManager
-//      *pluginManager)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QDesignerFormEditorInterface16setPluginManagerEP22QDesignerPluginManager(
-    QDesignerFormEditorInterface *self,
-    QDesignerPluginManager *pluginManager) {
-  self->setPluginManager(pluginManager);
-}
-
 //  void QDesignerFormEditorInterface::setActionEditor(QDesignerActionEditorI
 //      nterface *actionEditor)
 extern "C" Q_DECL_EXPORT
@@ -494,25 +453,6 @@ void ritual_ZN28QDesignerFormEditorInterface14setIntegrationEP29QDesignerIntegra
   self->setIntegration(integration);
 }
 
-//  void QDesignerFormEditorInterface::setIntrospection(QDesignerIntrospectio
-//      nInterface *introspection)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QDesignerFormEditorInterface16setIntrospectionEP31QDesignerIntrospectionInterface(
-    QDesignerFormEditorInterface *self,
-    QDesignerIntrospectionInterface *introspection) {
-  self->setIntrospection(introspection);
-}
-
-//  void
-//      QDesignerFormEditorInterface::setDialogGui(QDesignerDialogGuiInterfac
-//      e *dialogGui)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QDesignerFormEditorInterface12setDialogGuiEP27QDesignerDialogGuiInterface(
-    QDesignerFormEditorInterface *self,
-    QDesignerDialogGuiInterface *dialogGui) {
-  self->setDialogGui(dialogGui);
-}
-
 //  void QDesignerFormEditorInterface::setSettingsManager(QDesignerSettingsIn
 //      terface *settingsManager)
 extern "C" Q_DECL_EXPORT
@@ -520,15 +460,6 @@ void ritual_ZN28QDesignerFormEditorInterface18setSettingsManagerEP26QDesignerSet
     QDesignerFormEditorInterface *self,
     QDesignerSettingsInterface *settingsManager) {
   self->setSettingsManager(settingsManager);
-}
-
-//  void QDesignerFormEditorInterface::setResourceModel(QtResourceModel
-//      *model)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QDesignerFormEditorInterface16setResourceModelEP15QtResourceModel(
-    QDesignerFormEditorInterface *self,
-    QtResourceModel *model) {
-  self->setResourceModel(model);
 }
 
 //  void QDesignerFormEditorInterface::setGradientManager(QtGradientManager

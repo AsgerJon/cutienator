@@ -78,9 +78,6 @@
     "ritual_ZN9QListView12indexesMovedERK5QListI11QModelIndexE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9QListViewC1ER16QListViewPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
     "ritual_ZN9QListView5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_ZN9QListView16scrollContentsByEii": [
       "nothing", "address", "int", "int"
@@ -160,11 +157,6 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZNK9QListView16viewportSizeHintEv": ["address", "address"],
-    "ritual_ZNK9QListView11visualIndexERK11QModelIndex": [
-      "int", "address", "address"
-    ],
-    "ritual_ZN9QListView6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QListView6d_funcEv": ["address", "address"],
     "ritual_take_QListView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QListView": ["address"],
     "ritual_own_ZNK9QListView10visualRectERK11QModelIndex": [
@@ -184,6 +176,9 @@
     "ritual_own_ZN9QListView5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZN9QListView16scrollContentsByEii": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
     ],
     "ritual_own_ZN9QListView12rowsInsertedERK11QModelIndexii": [
       "nothing", "address", "address", "int", "int"
@@ -226,12 +221,16 @@
     ],
     "ritual_own_ZNK9QListView16horizontalOffsetEv": ["int", "address"],
     "ritual_own_ZNK9QListView14verticalOffsetEv": ["int", "address"],
+    "ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "address", "address", "int", "int"
+    ],
     "ritual_own_ZN9QListView12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE": [
       "nothing", "address", "address", "int"
     ],
     "ritual_own_ZNK9QListView24visualRegionForSelectionERK14QItemSelection": [
       "address", "address", "address"
     ],
+    "ritual_own_ZNK9QListView15selectedIndexesEv": ["address", "address"],
     "ritual_own_ZN9QListView16updateGeometriesEv": ["nothing", "address"],
     "ritual_own_ZNK9QListView13isIndexHiddenERK11QModelIndex": [
       "bool", "address", "address"
@@ -242,13 +241,6 @@
     "ritual_own_ZN9QListView14currentChangedERK11QModelIndexS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_own_ZNK9QListView16viewportSizeHintEv": ["address", "address"],
-    "ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
-      "address", "address", "int", "int"
-    ],
-    "ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
-      "nothing", "address", "address", "address", "address"
-    ],
-    "ritual_own_ZNK9QListView15selectedIndexesEv": ["address", "address"]
+    "ritual_own_ZNK9QListView16viewportSizeHintEv": ["address", "address"]
   }
 }

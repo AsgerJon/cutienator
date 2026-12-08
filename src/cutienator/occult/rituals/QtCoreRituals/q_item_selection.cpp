@@ -4,10 +4,9 @@
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QItemSelection::QItemSelection(const QModelIndex &topLeft, const
 //      QModelIndex &bottomRight)
@@ -65,22 +64,6 @@ void ritual_ZN14QItemSelection5splitERK19QItemSelectionRangeS2_PS_(
   QItemSelection::split(*range, *other, result);
 }
 
-//  QItemSelection::~QItemSelection()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QItemSelectionD1Ev(QItemSelection *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-
 //  QItemSelection::QItemSelection(const QItemSelection &other)
 extern "C" Q_DECL_EXPORT
 QItemSelection *ritual_ZN14QItemSelectionC1ERKS_(
@@ -88,17 +71,11 @@ QItemSelection *ritual_ZN14QItemSelectionC1ERKS_(
   return new QItemSelection(*other);
 }
 
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
+//  QItemSelection::~QItemSelection()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QItemSelectionD1Ev(QItemSelection *self) {
+  delete self;
+}
 
 //  the QMetaType of QItemSelection, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

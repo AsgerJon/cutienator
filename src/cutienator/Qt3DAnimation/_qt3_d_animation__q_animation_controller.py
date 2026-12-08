@@ -41,15 +41,15 @@ class QAnimationController(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationController that has a
-  ritual and that Python can call so far, 27 names in all: 'metaObject',
+  ritual and that Python can call so far, 26 names in all: 'metaObject',
   'tr', 'animationGroupList', 'activeAnimationGroup', 'position',
   'positionScale', 'positionOffset', 'entity', 'recursive',
   'setAnimationGroups', 'addAnimationGroup', 'removeAnimationGroup',
   'getAnimationIndex', 'getGroup', 'setActiveAnimationGroup', 'setPosition',
   'setPositionScale', 'setPositionOffset', 'setEntity', 'setRecursive',
   'activeAnimationGroupChanged', 'positionChanged', 'positionScaleChanged',
-  'positionOffsetChanged', 'entityChanged', 'recursiveChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'positionOffsetChanged', 'entityChanged', 'recursiveChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +59,11 @@ class QAnimationController(QObject):
   - Qt's 'int
     Qt3DAnimation::QAnimationController::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAnimationControllerPrivate
-    *Qt3DAnimation::QAnimationController::d_func() const': takes in Python
-    what 'QAnimationControllerPrivate
-    *Qt3DAnimation::QAnimationController::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 33 functions Qt declares: 2 not a gap.
+  4 of the 33 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -535,7 +531,7 @@ class QAnimationController(QObject):
     self._noteCreation(QAnimationController, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QAnimationControllerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -778,25 +774,3 @@ class QAnimationController(QObject):
         'ritual_ZN13Qt3DAnimation20QAnimationController16recursiveChangedEb',
         recursive,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAnimationControllerPrivate]:
-    """
-    Calls Qt's 'QAnimationControllerPrivate
-    *Qt3DAnimation::QAnimationController::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qanimationcontroller.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAnimationControllerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAnimationControllerPrivate
-    #      *Qt3DAnimation::QAnimationController::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation20QAnimationController6d_funcEv',
-    )
-    return Qt3DAnimation.QAnimationControllerPrivate._cuteAt(address)

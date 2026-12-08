@@ -279,7 +279,7 @@ class Q3DObject(QObject):
     #  Q3DObject::Q3DObject(QObject *parent)
     self._noteCreation(Q3DObject, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN9Q3DObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

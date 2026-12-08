@@ -85,10 +85,10 @@ public:
   //  bool QEventLoop::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQEventLoopCall0 call = reinterpret_cast<CuteQEventLoopCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQEventLoopCall0 cuteCall = reinterpret_cast<CuteQEventLoopCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QEventLoop::event(event);
   }
@@ -98,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQEventLoopCall1 call = reinterpret_cast<CuteQEventLoopCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQEventLoopCall1 cuteCall = reinterpret_cast<CuteQEventLoopCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -111,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQEventLoopCall2 call = reinterpret_cast<CuteQEventLoopCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEventLoopCall2 cuteCall = reinterpret_cast<CuteQEventLoopCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -124,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQEventLoopCall3 call = reinterpret_cast<CuteQEventLoopCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEventLoopCall3 cuteCall = reinterpret_cast<CuteQEventLoopCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -137,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQEventLoopCall4 call = reinterpret_cast<CuteQEventLoopCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEventLoopCall4 cuteCall = reinterpret_cast<CuteQEventLoopCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQEventLoopCall5 call = reinterpret_cast<CuteQEventLoopCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEventLoopCall5 cuteCall = reinterpret_cast<CuteQEventLoopCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQEventLoopCall6 call = reinterpret_cast<CuteQEventLoopCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQEventLoopCall6 cuteCall = reinterpret_cast<CuteQEventLoopCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -253,19 +253,6 @@ QString *ritual_ZN10QEventLoop2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QEventLoop::tr(s, c, n));
-}
-
-//  QEventLoopPrivate *QEventLoop::d_func()
-extern "C" Q_DECL_EXPORT
-QEventLoopPrivate *ritual_ZN10QEventLoop6d_funcEv(QEventLoop *self) {
-  return self->d_func();
-}
-
-//  const QEventLoopPrivate *QEventLoop::d_func() const
-extern "C" Q_DECL_EXPORT
-const QEventLoopPrivate *ritual_ZNK10QEventLoop6d_funcEv(
-    const QEventLoop *self) {
-  return self->d_func();
 }
 
 //  QEventLoop::QEventLoop(QObject *parent)

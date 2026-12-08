@@ -24,7 +24,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRect, QSize
   from ..QtGui import QImage
   from . import QOpenGLFramebufferObjectFormat
-  from . import QOpenGLFramebufferObjectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,27 +46,23 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLFramebufferObject that has a ritual and that
-  Python can call so far, 22 names in all: 'd_func', 'addColorAttachment',
-  'format', 'isValid', 'isBound', 'bind', 'release', 'width', 'height',
-  'texture', 'textures', 'takeTexture', 'size', 'sizes', 'toImage',
-  'attachment', 'setAttachment', 'handle', 'bindDefault',
-  'hasOpenGLFramebufferObjects', 'hasOpenGLFramebufferBlit',
-  'blitFramebuffer'. It can be made from Python, in 6 ways; see '__init__'.
+  Python can call so far, 21 names in all: 'addColorAttachment', 'format',
+  'isValid', 'isBound', 'bind', 'release', 'width', 'height', 'texture',
+  'textures', 'takeTexture', 'size', 'sizes', 'toImage', 'attachment',
+  'setAttachment', 'handle', 'bindDefault', 'hasOpenGLFramebufferObjects',
+  'hasOpenGLFramebufferBlit', 'blitFramebuffer'. It can be made from Python,
+  in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QOpenGLFramebufferObjectPrivate
-    *QOpenGLFramebufferObject::d_func() const': takes in Python what
-    'QOpenGLFramebufferObjectPrivate *QOpenGLFramebufferObject::d_func()'
-    takes.
   - Qt's 'QOpenGLFramebufferObject::~QOpenGLFramebufferObject()': the
     destructor: Python never removes a C++ QOpenGLFramebufferObject.
 
   What has no ritual
   ------------------
 
-  2 of the 38 functions Qt declares: 2 forbidden.
+  4 of the 38 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -958,28 +953,6 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpenGLFramebufferObjectPrivate]:
-    """
-    Calls Qt's 'QOpenGLFramebufferObjectPrivate
-    *QOpenGLFramebufferObject::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglframebufferobject.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpenGLFramebufferObjectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLFramebufferObjectPrivate *QOpenGLFramebufferObject::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN24QOpenGLFramebufferObject6d_funcEv',
-    )
-    from . import QOpenGLFramebufferObjectPrivate
-    return QOpenGLFramebufferObjectPrivate._cuteAt(address)
 
   @overload(QSize)
   @overload(QSize, int)

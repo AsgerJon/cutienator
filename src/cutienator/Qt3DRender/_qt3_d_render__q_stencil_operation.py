@@ -39,8 +39,8 @@ class QStencilOperation(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QStencilOperation that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr', 'front',
-  'back', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 4 names in all: 'metaObject', 'tr', 'front',
+  'back'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,15 +51,11 @@ class QStencilOperation(Qt3DRender.QRenderState):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QStencilOperation::~QStencilOperation()': the
     destructor: Python never removes a C++ Qt3DRender::QStencilOperation.
-  - Qt's 'const QStencilOperationPrivate
-    *Qt3DRender::QStencilOperation::d_func() const': takes in Python what
-    'QStencilOperationPrivate *Qt3DRender::QStencilOperation::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  4 of the 12 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -279,24 +275,3 @@ class QStencilOperation(Qt3DRender.QRenderState):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DRender.QStencilOperationPrivate]:
-    """
-    Calls Qt's 'QStencilOperationPrivate
-    *Qt3DRender::QStencilOperation::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstenciloperation.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QStencilOperationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStencilOperationPrivate *Qt3DRender::QStencilOperation::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender17QStencilOperation6d_funcEv',
-    )
-    return Qt3DRender.QStencilOperationPrivate._cuteAt(address)

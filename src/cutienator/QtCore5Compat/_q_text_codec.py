@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QStringConverterBase
+from ..QtCore import QList, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -824,10 +824,9 @@ class QTextCodec(QStringConverterBase):
       The text Qt gave back.
     """
 
-  @overload(QChar, int, int)
-  @overload(QChar, int, NoneType)
-  @overload(NoneType, int, int)
-  @overload(NoneType, int, NoneType)
+  @overload(object, int, int)
+  @overload(object, int, NoneType)
+  @abstract
   def convertFromUnicode(
       self,
       in_: Optional[QChar],
@@ -835,22 +834,12 @@ class QTextCodec(QStringConverterBase):
       state: Optional[int],
   ) -> QByteArray:
     """
-    Calls Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in,
-    int length, ConverterState *state) const'.
+    Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
+    length, ConverterState *state) const', an abstract method: a class built
+    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertFromUnicode
-
-    In Qt it is an abstract method: a class built on QTextCodec writes it,
-    and Qt calls what it wrote, in the shape of this function. It is no
-    worktoy '@abstract': 'QBig5Codec', 'QBig5hkscsCodec', 'QCP949Codec',
-    'QEucJpCodec', 'QEucKrCodec', 'QGb18030Codec', 'QIconvCodec',
-    'QIcuCodec', 'QIsciiCodec', 'QJisCodec', 'QLatin15Codec', 'QLatin1Codec',
-    'QSimpleTextCodec', 'QSjisCodec', 'QTsciiCodec', 'QUtf16Codec',
-    'QUtf32Codec', 'QUtf8Codec', 'QWindowsLocalCodec', 'QGb2312Codec' and
-    'QGbkCodec', built on QTextCodec, write it anew taking other signatures,
-    or none, which that would leave abstract. So a class of a program leaving
-    it unwritten is made, and its C++ object answers Qt with what the type of
-    the answer is made of from nothing.
 
     Parameters
     ----------
@@ -863,38 +852,15 @@ class QTextCodec(QStringConverterBase):
       Passed on as it is.
 
     state : Optional[int]
-      The address of a 'QTextCodec::ConverterState', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     Returns
     -------
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
-
-    Raises
-    ------
-
-    NotImplementedError
-      Called on an object of a class of a program built on QTextCodec, as
-      'super().convertFromUnicode(in_, length, state)': Qt has no
-      'convertFromUnicode' of its own to run.
     """
-    #  QByteArray QTextCodec::convertFromUnicode(const QChar *in, int length,
-    #      ConverterState *state) const
-    if self.uglySide.isOurs():
-      infoSpec = """Qt's QTextCodec has no 'convertFromUnicode' of its
-      own: it is an abstract method, which '%s' writes itself."""
-      info = infoSpec % type(self).__name__
-      raise NotImplementedError(' '.join(info.split()))
-    address = self.uglySide.call(
-        'ritual_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
-        'verterBase5StateE',
-        self._addressOf(in_), length, state,
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -944,35 +910,3 @@ class QTextCodec(QStringConverterBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<QTextCodec *>': the list of QTextCodec, which
-#  'QList[QTextCodec]' gives. It is made here, so that there is one as soon
-#  as there can be a QTextCodec.
-QList.createSpecialization(
-    QTextCodec, 'address',
-    make='ritual_list_make_QTextCodec_ptr',
-    add='ritual_list_add_QTextCodec_ptr',
-    size='ritual_list_size_QTextCodec_ptr',
-    at='ritual_list_at_QTextCodec_ptr',
-    drop='ritual_list_drop_QTextCodec_ptr',
-)
-
-
-#  Qt's 'QHash<QByteArray, QTextCodec *>', which 'QHash[QByteArray,
-#  QTextCodec]' gives. It is completed here, in the file of the class whose
-#  rituals it has. Qt has a name of its own for it.
-from ..QtCore import QByteArray
-QTextCodecCache = QHash.createSpecialization(
-    QByteArray, QTextCodec, 'address',
-    keyCrossing='value',
-    name='QTextCodecCache',
-    make='ritual_map_make_QHash_QByteArray_QTextCodec_ptr',
-    put='ritual_map_put_QHash_QByteArray_QTextCodec_ptr',
-    size='ritual_map_size_QHash_QByteArray_QTextCodec_ptr',
-    key='ritual_map_key_QHash_QByteArray_QTextCodec_ptr',
-    value='ritual_map_value_QHash_QByteArray_QTextCodec_ptr',
-    has='ritual_map_has_QHash_QByteArray_QTextCodec_ptr',
-    get='ritual_map_get_QHash_QByteArray_QTextCodec_ptr',
-    drop='ritual_map_drop_QHash_QByteArray_QTextCodec_ptr',
-)

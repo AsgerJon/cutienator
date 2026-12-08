@@ -115,12 +115,6 @@ QDirListing::sentinel *ritual_ZNK11QDirListing8constEndEv(
   return new QDirListing::sentinel(self->constEnd());
 }
 
-//  DirEntry QDirListing::next(DirEntry a0)
-extern "C" Q_DECL_EXPORT
-QDirListing::DirEntry *ritual_ZN11QDirListing4nextENS_8DirEntryE(
-    const QDirListing::DirEntry *a0) {
-  return new QDirListing::DirEntry(QDirListing::next(*a0));
-}
 
 //  a QDirListing::const_iterator a ritual of QDirListing gave
 extern "C" Q_DECL_EXPORT
@@ -133,19 +127,7 @@ void ritual_drop_QDirListing__QDirListing_const_iterator(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QDirListingPrivate * QDirListing::d
-extern "C" Q_DECL_EXPORT
-QDirListingPrivate *ritual_get_11QDirListing1d(QDirListing *self) {
-  return self->d;
-}
 
-//  writes the data member QDirListingPrivate * QDirListing::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDirListing1d(
-    QDirListing *self,
-    QDirListingPrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

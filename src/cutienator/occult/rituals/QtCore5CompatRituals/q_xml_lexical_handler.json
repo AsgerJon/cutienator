@@ -21,8 +21,10 @@
       "bool", "address", "text"
     ],
     "ritual_ZNK18QXmlLexicalHandler11errorStringEv": ["text", "address"],
-    "ritual_take_QXmlLexicalHandler": ["bool", "address", "chars", "address"],
     "ritual_ZN18QXmlLexicalHandlerC1Ev": ["address"],
+    "ritual_take_QXmlLexicalHandler": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_meta_type_QXmlLexicalHandler": ["address"]
   }
 }

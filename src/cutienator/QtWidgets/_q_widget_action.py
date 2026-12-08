@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from . import QWidget, QWidgetActionPrivate
+  from . import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,10 +45,10 @@ class QWidgetAction(QAction):
   -----------
 
   Every function of Qt's QWidgetAction that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
-  'setDefaultWidget', 'defaultWidget', 'requestWidget', 'releaseWidget',
-  'event', 'eventFilter', 'createWidget', 'deleteWidget', 'createdWidgets'.
-  It can be made from Python, in 1 way; see '__init__'.
+  call so far, 11 names in all: 'metaObject', 'tr', 'setDefaultWidget',
+  'defaultWidget', 'requestWidget', 'releaseWidget', 'event', 'eventFilter',
+  'createWidget', 'deleteWidget', 'createdWidgets'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +57,13 @@ class QWidgetAction(QAction):
     inner workings.
   - Qt's 'int QWidgetAction::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWidgetActionPrivate *QWidgetAction::d_func() const': takes
-    in Python what 'QWidgetActionPrivate *QWidgetAction::d_func()' takes.
   - Qt's 'QWidgetAction::~QWidgetAction()': the destructor: Python never
     removes a C++ QWidgetAction.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 21 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -290,7 +288,7 @@ class QWidgetAction(QAction):
     #  QWidgetAction::QWidgetAction(QObject *parent)
     self._noteCreation(QWidgetAction, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QWidgetActionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,24 +310,6 @@ class QWidgetAction(QAction):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWidgetActionPrivate]:
-    """
-    Calls Qt's 'QWidgetActionPrivate *QWidgetAction::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwidgetaction.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWidgetActionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWidgetActionPrivate *QWidgetAction::d_func()
-    address = self.uglySide.call('ritual_ZN13QWidgetAction6d_funcEv')
-    from . import QWidgetActionPrivate
-    return QWidgetActionPrivate._cuteAt(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -433,7 +413,7 @@ class QWidgetAction(QAction):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QWidgetAction11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(obj, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(obj), self._addressOf(event),
     )
 
   @overload(QWidget)

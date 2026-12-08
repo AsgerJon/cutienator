@@ -99,41 +99,12 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPermission, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_status = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_status.GET
-  def _getM_status(self) -> Qt.PermissionStatus:
-    """
-    Reads Qt's data member 'Qt::PermissionStatus QPermission::m_status'.
-    """
-    #  reads the data member Qt::PermissionStatus QPermission::m_status
-    return Qt.PermissionStatus(self.uglySide.call(
-        'ritual_get_11QPermission8m_status',
-    ))
-
-  @m_data.GET
-  def _getM_data(self) -> QVariant:
-    """
-    Reads Qt's data member 'QVariant QPermission::m_data' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QPermission. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVariant QPermission::m_data
-    address = self.uglySide.call('ritual_get_11QPermission6m_data')
-    from . import QVariant
-    return QVariant._cuteInside(address, self)
 
   def status(self) -> Qt.PermissionStatus:
     """
@@ -171,60 +142,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     from . import QMetaType
     return QMetaType._cuteOwning(address)
 
-  @overload(QMetaType)
-  def data(self, id: QMetaType) -> Optional[int]:
-    """
-    Calls Qt's 'const void *QPermission::data(QMetaType id) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpermission.html#data
-
-    Parameters
-    ----------
-
-    id : QMetaType
-      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'const void *', as a number; None when Qt
-      gave back no address.
-    """
-    #  const void *QPermission::data(QMetaType id) const
-    return self.uglySide.call(
-        'ritual_ZNK11QPermission4dataE9QMetaType', self._valueOf(id),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_status.SET
-  def _setM_status(self, value: Qt.PermissionStatus) -> None:
-    """
-    Writes Qt's data member 'Qt::PermissionStatus QPermission::m_status'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.PermissionStatus):
-      raise TypeException('m_status', value, Qt.PermissionStatus)
-    #  writes the data member Qt::PermissionStatus QPermission::m_status
-    self.uglySide.call('ritual_set_11QPermission8m_status', value.value)
-
-  @m_data.SET
-  def _setM_data(self, value: QVariant) -> None:
-    """
-    Writes Qt's data member 'QVariant QPermission::m_data'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QVariant
-    if not isinstance(value, QVariant):
-      raise TypeException('m_data', value, QVariant)
-    #  writes the data member QVariant QPermission::m_data
-    self.uglySide.call(
-        'ritual_set_11QPermission6m_data', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,15 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN16QUntypedBindableC1EP20QUntypedPropertyDataPKN9QtPrivate18QBindableInterfaceE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QUntypedBindableC1EP7QObjectRK13QMetaPropertyPKN9QtPrivate18QBindableInterfaceE": [
-      "address", "address", "address", "address"
-    ],
-    "ritual_ZN16QUntypedBindableC1EP7QObjectPKcPKN9QtPrivate18QBindableInterfaceE": [
-      "address", "address", "chars", "address"
-    ],
     "ritual_ZN16QUntypedBindableC1Ev": ["address"],
     "ritual_ZNK16QUntypedBindable7isValidEv": ["bool", "address"],
     "ritual_ZNK16QUntypedBindable10isBindableEv": ["bool", "address"],
@@ -45,10 +36,6 @@
       "address", "address"
     ],
     "ritual_ZN16QUntypedBindableC1ERKS_": ["address", "address"],
-    "ritual_get_16QUntypedBindable4data": ["address", "address"],
-    "ritual_set_16QUntypedBindable4data": ["nothing", "address", "address"],
-    "ritual_get_16QUntypedBindable5iface": ["address", "address"],
-    "ritual_set_16QUntypedBindable5iface": ["nothing", "address", "address"],
     "ritual_meta_type_QUntypedBindable": ["address"]
   }
 }

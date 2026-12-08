@@ -62,65 +62,15 @@
     "ritual_ZrsR11QDataStreamR12QCanBusFrame": [
       "address", "address", "address"
     ],
+    "ritual_ZN12QCanBusFrameC1ERKS_": ["address", "address"],
     "ritual_ZN12QCanBusFrameD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QCanBusFrame": ["address"],
+    "ritual_method_list_QCanBusFrame": ["address"],
     "ritual_list_make_QCanBusFrame": ["address"],
     "ritual_list_add_QCanBusFrame": ["nothing", "address", "address"],
     "ritual_list_size_QCanBusFrame": ["long long", "address"],
     "ritual_list_at_QCanBusFrame": ["address", "address", "long long"],
     "ritual_list_drop_QCanBusFrame": ["nothing", "address"],
-    "ritual_ZN12QCanBusFrameC1ERKS_": ["address", "address"],
-    "ritual_get_12QCanBusFrame5canId": ["unsigned int", "address"],
-    "ritual_set_12QCanBusFrame5canId": ["nothing", "address", "unsigned int"],
-    "ritual_get_12QCanBusFrame6format": ["unsigned char", "address"],
-    "ritual_set_12QCanBusFrame6format": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame15isExtendedFrame": [
-      "unsigned char", "address"
-    ],
-    "ritual_set_12QCanBusFrame15isExtendedFrame": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame7version": ["unsigned char", "address"],
-    "ritual_set_12QCanBusFrame7version": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame14isValidFrameId": ["unsigned char", "address"],
-    "ritual_set_12QCanBusFrame14isValidFrameId": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame18isFlexibleDataRate": [
-      "unsigned char", "address"
-    ],
-    "ritual_set_12QCanBusFrame18isFlexibleDataRate": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame15isBitrateSwitch": [
-      "unsigned char", "address"
-    ],
-    "ritual_set_12QCanBusFrame15isBitrateSwitch": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame21isErrorStateIndicator": [
-      "unsigned char", "address"
-    ],
-    "ritual_set_12QCanBusFrame21isErrorStateIndicator": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame11isLocalEcho": ["unsigned char", "address"],
-    "ritual_set_12QCanBusFrame11isLocalEcho": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame9reserved0": ["unsigned char", "address"],
-    "ritual_set_12QCanBusFrame9reserved0": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_get_12QCanBusFrame4load": ["address", "address"],
-    "ritual_set_12QCanBusFrame4load": ["nothing", "address", "address"],
-    "ritual_get_12QCanBusFrame5stamp": ["address", "address"],
-    "ritual_set_12QCanBusFrame5stamp": ["nothing", "address", "address"],
-    "ritual_meta_type_QCanBusFrame": ["address"],
-    "ritual_method_list_QCanBusFrame": ["address"],
     "ritual_list_meta_type_QCanBusFrame": ["address"],
     "ritual_list_meta_sequence_QCanBusFrame": ["address"]
   }

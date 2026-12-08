@@ -32,11 +32,6 @@
     "ritual_ZN10Qt3DRender9QMaterial13effectChangedEPNS_7QEffectE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender9QMaterialC1ERNS_16QMaterialPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender9QMaterial6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender9QMaterial6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QMaterial": [
       "bool", "address", "chars", "address"
     ],

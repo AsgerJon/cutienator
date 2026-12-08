@@ -253,7 +253,7 @@ class QEventTransition(QAbstractTransition):
     #  void QEventTransition::setEventSource(QObject *object)
     self.uglySide.call(
         'ritual_ZN16QEventTransition14setEventSourceEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(QEvent.Type)
@@ -350,8 +350,7 @@ class QEventTransition(QAbstractTransition):
     self._noteCreation(QEventTransition, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN16QEventTransitionC1EP7QObjectN6QEvent4TypeEP6QState',
-        self._addressOf(object, 'QObject'), type.value,
-        self._addressOf(sourceState),
+        self._addressOf(object), type.value, self._addressOf(sourceState),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,22 +435,6 @@ class QEventTransition(QAbstractTransition):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QEventTransition5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QEventTransitionPrivate *QEventTransition::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qeventtransition.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QEventTransitionPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QEventTransitionPrivate *QEventTransition::d_func()
-    return self.uglySide.call('ritual_ZN16QEventTransition6d_funcEv')
 
   def bindableEventSource(self) -> QBindable:
     """

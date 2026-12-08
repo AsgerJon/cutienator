@@ -104,65 +104,13 @@ QHash<QByteArray, QByteArray> *ritual_ZNK24QWebEngineUrlRequestInfo11httpHeaders
   return new QHash<QByteArray, QByteArray>(self->httpHeaders());
 }
 
-//  QWebEngineUrlRequestInfoPrivate *QWebEngineUrlRequestInfo::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestInfoPrivate *ritual_ZN24QWebEngineUrlRequestInfo6d_funcEv(
-    QWebEngineUrlRequestInfo *self) {
-  return self->d_func();
-}
 
-//  const QWebEngineUrlRequestInfoPrivate *QWebEngineUrlRequestInfo::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QWebEngineUrlRequestInfoPrivate *ritual_ZNK24QWebEngineUrlRequestInfo6d_funcEv(
-    const QWebEngineUrlRequestInfo *self) {
-  return self->d_func();
-}
 
-//  void QWebEngineUrlRequestInfo::resetChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QWebEngineUrlRequestInfo12resetChangedEv(
-    QWebEngineUrlRequestInfo *self) {
-  self->resetChanged();
-}
 
-//  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo()
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestInfo *ritual_ZN24QWebEngineUrlRequestInfoC1Ev() {
-  return new QWebEngineUrlRequestInfo();
-}
 
-//  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(QWebEngineUrlRequestIn
-//      foPrivate *p)
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestInfo *ritual_ZN24QWebEngineUrlRequestInfoC1EP31QWebEngineUrlRequestInfoPrivate(
-    QWebEngineUrlRequestInfoPrivate *p) {
-  return new QWebEngineUrlRequestInfo(p);
-}
 
-//  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(QWebEngineUrlRequestIn
-//      fo &&p)
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestInfo *ritual_ZN24QWebEngineUrlRequestInfoC1EOS_(
-    QWebEngineUrlRequestInfo *p) {
-  return new QWebEngineUrlRequestInfo(std::move(*p));
-}
 
-//  QWebEngineUrlRequestInfo
-//      &QWebEngineUrlRequestInfo::operator=(QWebEngineUrlRequestInfo &&p)
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlRequestInfo *ritual_ZN24QWebEngineUrlRequestInfoaSEOS_(
-    QWebEngineUrlRequestInfo *self,
-    QWebEngineUrlRequestInfo *p) {
-  return &(self->operator=(std::move(*p)));
-}
 
-//  QWebEngineUrlRequestInfo::~QWebEngineUrlRequestInfo()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QWebEngineUrlRequestInfoD1Ev(
-    QWebEngineUrlRequestInfo *self) {
-  delete self;
-}
 
 //  a QHash<QByteArray, QByteArray> a ritual of QWebEngineUrlRequestInfo gave
 extern "C" Q_DECL_EXPORT

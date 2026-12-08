@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,9 +39,9 @@ class QInputSettings(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DInput::QInputSettings that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'eventSource',
-  'setEventSource', 'eventSourceChanged', 'd_func', 'eventSourceDestroyed'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'eventSource',
+  'setEventSource', 'eventSourceChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +52,11 @@ class QInputSettings(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QInputSettings::~QInputSettings()': the destructor:
     Python never removes a C++ Qt3DInput::QInputSettings.
-  - Qt's 'const QInputSettingsPrivate *Qt3DInput::QInputSettings::d_func()
-    const': takes in Python what 'QInputSettingsPrivate
-    *Qt3DInput::QInputSettings::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -220,7 +216,7 @@ class QInputSettings(Qt3DCore.QComponent):
     #  void Qt3DInput::QInputSettings::setEventSource(QObject *eventSource)
     self.uglySide.call(
         'ritual_ZN9Qt3DInput14QInputSettings14setEventSourceEP7QObject',
-        self._addressOf(eventSource, 'QObject'),
+        self._addressOf(eventSource),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,37 +297,5 @@ class QInputSettings(Qt3DCore.QComponent):
     #  void Qt3DInput::QInputSettings::eventSourceChanged(QObject *a0)
     self.uglySide.call(
         'ritual_ZN9Qt3DInput14QInputSettings18eventSourceChangedEP7QObject',
-        self._addressOf(a0, 'QObject'),
-    )
-
-  def d_func(self) -> Optional[Qt3DInput.QInputSettingsPrivate]:
-    """
-    Calls Qt's 'QInputSettingsPrivate *Qt3DInput::QInputSettings::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputsettings.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QInputSettingsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputSettingsPrivate *Qt3DInput::QInputSettings::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput14QInputSettings6d_funcEv',
-    )
-    return Qt3DInput.QInputSettingsPrivate._cuteAt(address)
-
-  def eventSourceDestroyed(self) -> None:
-    """
-    Calls Qt's 'void Qt3DInput::QInputSettings::eventSourceDestroyed()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qinputsettings.html#eventSourceDestroyed
-    """
-    #  void Qt3DInput::QInputSettings::eventSourceDestroyed()
-    self.uglySide.call(
-        'ritual_ZN9Qt3DInput14QInputSettings20eventSourceDestroyedEv',
+        self._addressOf(a0),
     )

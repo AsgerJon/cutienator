@@ -4,10 +4,9 @@
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QItemSelectionRange::QItemSelectionRange()
 extern "C" Q_DECL_EXPORT
@@ -183,22 +182,6 @@ bool ritual_ZneRK19QItemSelectionRangeS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QItemSelectionRange::~QItemSelectionRange()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QItemSelectionRangeD1Ev(QItemSelectionRange *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-
 //  QItemSelectionRange::QItemSelectionRange(const QItemSelectionRange
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -207,47 +190,11 @@ QItemSelectionRange *ritual_ZN19QItemSelectionRangeC1ERKS_(
   return new QItemSelectionRange(*other);
 }
 
-//  reads the data member QPersistentModelIndex QItemSelectionRange::tl
+//  QItemSelectionRange::~QItemSelectionRange()
 extern "C" Q_DECL_EXPORT
-QPersistentModelIndex *ritual_get_19QItemSelectionRange2tl(
-    QItemSelectionRange *self) {
-  return &self->tl;
+void ritual_ZN19QItemSelectionRangeD1Ev(QItemSelectionRange *self) {
+  delete self;
 }
-
-//  writes the data member QPersistentModelIndex QItemSelectionRange::tl
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QItemSelectionRange2tl(
-    QItemSelectionRange *self,
-    const QPersistentModelIndex *value) {
-  self->tl = *value;
-}
-
-//  reads the data member QPersistentModelIndex QItemSelectionRange::br
-extern "C" Q_DECL_EXPORT
-QPersistentModelIndex *ritual_get_19QItemSelectionRange2br(
-    QItemSelectionRange *self) {
-  return &self->br;
-}
-
-//  writes the data member QPersistentModelIndex QItemSelectionRange::br
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QItemSelectionRange2br(
-    QItemSelectionRange *self,
-    const QPersistentModelIndex *value) {
-  self->br = *value;
-}
-
-#endif  // QT_CONFIG(itemmodel)
-#endif  // QT_CONFIG(itemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
 
 //  the QMetaType of QItemSelectionRange, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

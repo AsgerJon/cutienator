@@ -3,6 +3,7 @@
 #include <QtHelp/qcompressedhelpinfo.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qversionnumber.h>
+#include <QtCore/qmetatype.h>
 
 //  QCompressedHelpInfo::QCompressedHelpInfo()
 extern "C" Q_DECL_EXPORT
@@ -94,12 +95,6 @@ QCompressedHelpInfo *ritual_ZN19QCompressedHelpInfo22fromCompressedHelpFileERK7Q
       QCompressedHelpInfo::fromCompressedHelpFile(
           *documentationFileName));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCompressedHelpInfo, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

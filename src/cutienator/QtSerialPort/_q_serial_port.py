@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QBindable, QMetaObject
-  from . import QSerialPortInfo, QSerialPortPrivate
+  from . import QSerialPortInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -818,7 +818,7 @@ class QSerialPort(QIODevice):
     #  QSerialPort::QSerialPort(QObject *parent)
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN11QSerialPortC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str)
@@ -844,7 +844,7 @@ class QSerialPort(QIODevice):
     #  QSerialPort::QSerialPort(const QString &name, QObject *parent)
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN11QSerialPortC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
+        name, self._addressOf(parent),
     ))
 
   @overload(QSerialPortInfo)
@@ -877,7 +877,7 @@ class QSerialPort(QIODevice):
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
         'QtSerialPort',
         'ritual_ZN11QSerialPortC1ERK15QSerialPortInfoP7QObject',
-        self._valueOf(info), self._addressOf(parent, 'QObject'),
+        self._valueOf(info), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,24 +899,6 @@ class QSerialPort(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSerialPortPrivate]:
-    """
-    Calls Qt's 'QSerialPortPrivate *QSerialPort::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qserialport.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSerialPortPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSerialPortPrivate *QSerialPort::d_func()
-    address = self.uglySide.call('ritual_ZN11QSerialPort6d_funcEv')
-    from . import QSerialPortPrivate
-    return QSerialPortPrivate._cuteAt(address)
 
   @overload(QIODeviceBase.OpenMode)
   def open(self, mode: QIODeviceBase.OpenMode) -> bool:

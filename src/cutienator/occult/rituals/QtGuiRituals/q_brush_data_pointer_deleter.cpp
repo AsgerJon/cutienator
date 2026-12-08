@@ -2,6 +2,7 @@
 //  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/qbrush.h>
+#include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qbrush.h>
 #include <QtGui/qpixmap.h>
@@ -142,17 +143,6 @@ void ritual_ZNK24QBrushDataPointerDeleterclEP10QBrushData(
   self->operator()(d);
 }
 
-//  QBrushDataPointerDeleter::~QBrushDataPointerDeleter()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QBrushDataPointerDeleterD1Ev(
-    QBrushDataPointerDeleter *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QBrushDataPointerDeleter::QBrushDataPointerDeleter()
 extern "C" Q_DECL_EXPORT
 QBrushDataPointerDeleter *ritual_ZN24QBrushDataPointerDeleterC1Ev() {
@@ -167,11 +157,12 @@ QBrushDataPointerDeleter *ritual_ZN24QBrushDataPointerDeleterC1ERKS_(
   return new QBrushDataPointerDeleter(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QBrushDataPointerDeleter::~QBrushDataPointerDeleter()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QBrushDataPointerDeleterD1Ev(
+    QBrushDataPointerDeleter *self) {
+  delete self;
+}
 
 //  the QMetaType of QBrushDataPointerDeleter, as QMetaType::fromType gives
 //      it

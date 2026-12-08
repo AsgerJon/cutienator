@@ -3,6 +3,7 @@
 #include <QtLocation/qplacecontactdetail.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QPlaceContactDetail::QPlaceContactDetail()
 extern "C" Q_DECL_EXPORT
@@ -111,12 +112,17 @@ void ritual_ZN19QPlaceContactDetail5clearEv(QPlaceContactDetail *self) {
   self->clear();
 }
 
-//  bool QPlaceContactDetail::isEqual(const QPlaceContactDetail &other) const
+//  the QMetaType of QPlaceContactDetail, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZNK19QPlaceContactDetail7isEqualERKS_(
-    const QPlaceContactDetail *self,
-    const QPlaceContactDetail *other) {
-  return self->isEqual(*other);
+QMetaType *ritual_meta_type_QPlaceContactDetail() {
+  return new QMetaType(QMetaType::fromType<QPlaceContactDetail>());
+}
+
+//  the meta-object moc wrote for QPlaceContactDetail, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlaceContactDetail() {
+  return &QPlaceContactDetail::staticMetaObject;
 }
 
 //  QList<QPlaceContactDetail>::QList()
@@ -153,25 +159,6 @@ QPlaceContactDetail *ritual_list_at_QPlaceContactDetail(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlaceContactDetail(QList<QPlaceContactDetail> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPlaceContactDetail, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPlaceContactDetail() {
-  return new QMetaType(QMetaType::fromType<QPlaceContactDetail>());
-}
-
-//  the meta-object moc wrote for QPlaceContactDetail, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QPlaceContactDetail() {
-  return &QPlaceContactDetail::staticMetaObject;
 }
 
 //  the QMetaType of QList<QPlaceContactDetail>, as QMetaType::fromType gives

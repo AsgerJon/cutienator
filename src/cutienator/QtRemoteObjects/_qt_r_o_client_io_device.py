@@ -15,14 +15,13 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QSet
+from ..QtCore import QObject
 from . import QRemoteObjectNode, QtROIoDeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QtROClientIoDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +45,10 @@ class QtROClientIoDevice(QtROIoDeviceBase):
   -----------
 
   Every function of Qt's QtROClientIoDevice that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr',
+  can call so far, 10 names in all: 'metaObject', 'tr',
   'disconnectFromServer', 'connectToServer', 'url', 'shouldReconnect',
-  'setError', 'doDisconnectFromServer', 'deviceType', 'setUrl', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'setError', 'doDisconnectFromServer', 'deviceType', 'setUrl'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QtROClientIoDevice(QtROIoDeviceBase):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QtROClientIoDevice::~QtROClientIoDevice()': the destructor: Python
     never removes a C++ QtROClientIoDevice.
-  - Qt's 'const QtROClientIoDevicePrivate *QtROClientIoDevice::d_func()
-    const': takes in Python what 'QtROClientIoDevicePrivate
-    *QtROClientIoDevice::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 20 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -309,7 +305,7 @@ class QtROClientIoDevice(QtROIoDeviceBase):
     #  QtROClientIoDevice::QtROClientIoDevice(QObject *parent)
     self._noteCreation(QtROClientIoDevice, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROClientIoDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,34 +386,3 @@ class QtROClientIoDevice(QtROIoDeviceBase):
     Qt's own words:
     https://doc.qt.io/qt-6/qtroclientiodevice.html#doDisconnectFromServer
     """
-
-  def d_func(self) -> Optional[QtROClientIoDevicePrivate]:
-    """
-    Calls Qt's 'QtROClientIoDevicePrivate *QtROClientIoDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtroclientiodevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QtROClientIoDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QtROClientIoDevicePrivate *QtROClientIoDevice::d_func()
-    address = self.uglySide.call('ritual_ZN18QtROClientIoDevice6d_funcEv')
-    from . import QtROClientIoDevicePrivate
-    return QtROClientIoDevicePrivate._cuteAt(address)
-
-
-#  Qt's 'QSet<QtROClientIoDevice *>': the set of QtROClientIoDevice, which
-#  'QSet[QtROClientIoDevice]' gives. It is made here, so that there is one as
-#  soon as there can be a QtROClientIoDevice.
-QSet.createSpecialization(
-    QtROClientIoDevice, 'address',
-    make='ritual_qset_make_QtROClientIoDevice_ptr',
-    add='ritual_qset_add_QtROClientIoDevice_ptr',
-    size='ritual_qset_size_QtROClientIoDevice_ptr',
-    at='ritual_qset_at_QtROClientIoDevice_ptr',
-    drop='ritual_qset_drop_QtROClientIoDevice_ptr',
-)

@@ -23,8 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QPoint, QRect, QSize, QTimerEvent
   from ..QtGui import QAction, QActionEvent, QEnterEvent, QHideEvent, QIcon
   from ..QtGui import QKeyEvent, QKeySequence, QMouseEvent, QPaintEvent
-  from ..QtGui import QPlatformMenu, QWheelEvent
-  from . import QMenuPrivate, QStyleOptionMenuItem
+  from ..QtGui import QWheelEvent
+  from . import QStyleOptionMenuItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,10 +37,8 @@ else:
   QIcon = WAIT['QIcon']
   QKeyEvent = WAIT['QKeyEvent']
   QKeySequence = WAIT['QKeySequence']
-  QMenuPrivate = WAIT['QMenuPrivate']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
-  QPlatformMenu = WAIT['QPlatformMenu']
   QPoint = WAIT['QPoint']
   QStyleOptionMenuItem = WAIT['QStyleOptionMenuItem']
   QTimerEvent = WAIT['QTimerEvent']
@@ -63,21 +61,20 @@ class QMenu(QWidget):
   -----------
 
   Every function of Qt's QMenu that has a ritual and that Python can call so
-  far, 60 names in all: 'metaObject', 'tr', 'd_func', 'addAction', 'addMenu',
+  far, 56 names in all: 'metaObject', 'tr', 'addAction', 'addMenu',
   'addSeparator', 'addSection', 'insertMenu', 'insertSeparator',
   'insertSection', 'isEmpty', 'clear', 'setTearOffEnabled',
   'isTearOffEnabled', 'isTearOffMenuVisible', 'showTearOffMenu',
   'hideTearOffMenu', 'setDefaultAction', 'defaultAction', 'setActiveAction',
   'activeAction', 'popup', 'exec', 'sizeHint', 'actionGeometry', 'actionAt',
   'menuAction', 'menuInAction', 'title', 'setTitle', 'icon', 'setIcon',
-  'setNoReplayFor', 'platformMenu', 'setPlatformMenu',
-  'separatorsCollapsible', 'setSeparatorsCollapsible', 'toolTipsVisible',
-  'setToolTipsVisible', 'aboutToShow', 'aboutToHide', 'triggered', 'hovered',
-  'columnCount', 'changeEvent', 'keyPressEvent', 'mouseReleaseEvent',
-  'mousePressEvent', 'mouseMoveEvent', 'wheelEvent', 'enterEvent',
-  'leaveEvent', 'hideEvent', 'paintEvent', 'actionEvent', 'timerEvent',
-  'event', 'focusNextPrevChild', 'initStyleOption', 'internalDelayedPopup'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  'setNoReplayFor', 'separatorsCollapsible', 'setSeparatorsCollapsible',
+  'toolTipsVisible', 'setToolTipsVisible', 'aboutToShow', 'aboutToHide',
+  'triggered', 'hovered', 'columnCount', 'changeEvent', 'keyPressEvent',
+  'mouseReleaseEvent', 'mousePressEvent', 'mouseMoveEvent', 'wheelEvent',
+  'enterEvent', 'leaveEvent', 'hideEvent', 'paintEvent', 'actionEvent',
+  'timerEvent', 'event', 'focusNextPrevChild', 'initStyleOption'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,14 +83,12 @@ class QMenu(QWidget):
     workings.
   - Qt's 'int QMenu::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QMenuPrivate *QMenu::d_func() const': takes in Python what
-    'QMenuPrivate *QMenu::d_func()' takes.
   - Qt's 'QMenu::~QMenu()': the destructor: Python never removes a C++ QMenu.
 
   What has no ritual
   ------------------
 
-  8 of the 83 functions Qt declares: 4 a template; 2 not a gap; 2 forbidden.
+  14 of the 83 functions Qt declares: 8 not a gap; 4 a template; 2 forbidden.
 
   What to expect
   --------------
@@ -199,12 +194,6 @@ class QMenu(QWidget):
   #  The signals Qt declares in QMenu, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('aboutToShow', 'aboutToHide', 'triggered', 'hovered')
-
-  #  What C++ makes a QMenu of, unasked, where a QMenu is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QMenu is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QMenuPrivate',)
 
   #  A C++ QMenu Python makes is of a Cute++ class, in which Python can take
   #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
@@ -585,27 +574,6 @@ class QMenu(QWidget):
         'ritual_ZN5QMenu14setNoReplayForEP7QWidget', self._addressOf(widget),
     )
 
-  @overload(QPlatformMenu)
-  @overload(NoneType)
-  def setPlatformMenu(self, platformMenu: Optional[QPlatformMenu]) -> None:
-    """
-    Calls Qt's 'void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#setPlatformMenu
-
-    Parameters
-    ----------
-
-    platformMenu : Optional[QPlatformMenu]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QMenu::setPlatformMenu(QPlatformMenu *platformMenu)
-    self.uglySide.call(
-        'ritual_ZN5QMenu15setPlatformMenuEP13QPlatformMenu',
-        self._addressOf(platformMenu),
-    )
-
   @overload(bool)
   def setSeparatorsCollapsible(self, collapse: bool) -> None:
     """
@@ -701,37 +669,6 @@ class QMenu(QWidget):
         title, self._addressOf(parent),
     ))
 
-  @overload(QMenuPrivate)
-  @overload(QMenuPrivate, QWidget)
-  @overload(QMenuPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QMenuPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QMenu::QMenu(QMenuPrivate &dd, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#QMenu
-
-    Parameters
-    ----------
-
-    dd : QMenuPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QMenu::QMenu(QMenuPrivate &dd, QWidget *parent)
-    self._noteCreation(QMenu, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN5QMenuC1ER12QMenuPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,24 +688,6 @@ class QMenu(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QMenuPrivate]:
-    """
-    Calls Qt's 'QMenuPrivate *QMenu::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMenuPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMenuPrivate *QMenu::d_func()
-    address = self.uglySide.call('ritual_ZN5QMenu6d_funcEv')
-    from . import QMenuPrivate
-    return QMenuPrivate._cuteAt(address)
 
   @overload(str, QObject, str, QKeySequence)
   @overload(str, QObject, NoneType, QKeySequence)
@@ -815,7 +734,7 @@ class QMenu(QWidget):
     #      *receiver, const char *member, const QKeySequence &shortcut)
     address = self.uglySide.call(
         'ritual_ZN5QMenu9addActionERK7QStringPK7QObjectPKcRK12QKeySequence',
-        text, self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        text, self._addressOf(receiver), self._bytesOf(member),
         self._valueOf(shortcut),
     )
     from ..QtGui import QAction
@@ -873,7 +792,7 @@ class QMenu(QWidget):
     address = self.uglySide.call(
         'ritual_ZN5QMenu9addActionERK5QIconRK7QStringPK7QObjectPKcRK12QKeyS'
         'equence',
-        self._valueOf(icon), text, self._addressOf(receiver, 'QObject'),
+        self._valueOf(icon), text, self._addressOf(receiver),
         self._bytesOf(member), self._valueOf(shortcut),
     )
     from ..QtGui import QAction
@@ -1396,24 +1315,6 @@ class QMenu(QWidget):
     """
     return QMenu.exec(*args, **kwargs)
 
-  def platformMenu(self) -> Optional[QPlatformMenu]:
-    """
-    Calls Qt's 'QPlatformMenu *QMenu::platformMenu()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#platformMenu
-
-    Returns
-    -------
-
-    Optional[QPlatformMenu]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformMenu *QMenu::platformMenu()
-    address = self.uglySide.call('ritual_ZN5QMenu12platformMenuEv')
-    from ..QtGui import QPlatformMenu
-    return QPlatformMenu._cuteAt(address)
-
   def aboutToShow(self) -> None:
     """
     Calls Qt's 'void QMenu::aboutToShow()'.
@@ -1802,12 +1703,3 @@ class QMenu(QWidget):
     self.uglySide.call(
         ritual, self._addressOf(option), self._addressOf(action),
     )
-
-  def internalDelayedPopup(self) -> None:
-    """
-    Calls Qt's 'void QMenu::internalDelayedPopup()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#internalDelayedPopup
-    """
-    #  void QMenu::internalDelayedPopup()
-    self.uglySide.call('ritual_ZN5QMenu20internalDelayedPopupEv')

@@ -47,7 +47,7 @@ class QTransform(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DCore::QTransform that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr', 'scale',
+  Python can call so far, 34 names in all: 'metaObject', 'tr', 'scale',
   'scale3D', 'rotation', 'translation', 'fromAxisAndAngle',
   'fromAxesAndAngles', 'fromAxes', 'fromEulerAngles', 'rotateAround',
   'rotateFromAxes', 'matrix', 'worldMatrix', 'rotationX', 'rotationY',
@@ -55,8 +55,8 @@ class QTransform(Qt3DCore.QComponent):
   'setMatrix', 'setRotationX', 'setRotationY', 'setRotationZ',
   'scaleChanged', 'scale3DChanged', 'rotationChanged', 'translationChanged',
   'matrixChanged', 'rotationXChanged', 'rotationYChanged',
-  'rotationZChanged', 'worldMatrixChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'rotationZChanged', 'worldMatrixChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,14 +67,11 @@ class QTransform(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QTransform::~QTransform()': the destructor: Python never
     removes a C++ Qt3DCore::QTransform.
-  - Qt's 'const QTransformPrivate *Qt3DCore::QTransform::d_func() const':
-    takes in Python what 'QTransformPrivate *Qt3DCore::QTransform::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 46 functions Qt declares: 2 not a gap.
+  5 of the 46 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -918,41 +915,6 @@ class QTransform(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QTransformPrivate'])
-  @overload(WAIT['Qt3DCore.QTransformPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QTransformPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QTransformPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QTransform::QTransform(QTransformPrivate &dd, QNode *parent)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qtransform.html#QTransform
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QTransformPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QTransform::QTransform(QTransformPrivate &dd, QNode *parent)
-    self._noteCreation(QTransform, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore10QTransformC1ERNS_17QTransformPrivateEPNS_5QNod'
-        'eE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1152,23 +1114,6 @@ class QTransform(Qt3DCore.QComponent):
         'ritual_ZN8Qt3DCore10QTransform18worldMatrixChangedERK10QMatrix4x4',
         self._valueOf(worldMatrix),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QTransformPrivate]:
-    """
-    Calls Qt's 'QTransformPrivate *Qt3DCore::QTransform::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qtransform.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QTransformPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTransformPrivate *Qt3DCore::QTransform::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore10QTransform6d_funcEv')
-    return Qt3DCore.QTransformPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DCore::QTransform *>': the list of Qt3DCore::QTransform,

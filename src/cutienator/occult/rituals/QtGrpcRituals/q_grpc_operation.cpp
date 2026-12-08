@@ -382,19 +382,7 @@ void ritual_ZN14QGrpcOperation10writesDoneEv(QGrpcOperation *self) {
   self->writesDone();
 }
 
-//  QGrpcOperationPrivate *QGrpcOperation::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcOperationPrivate *ritual_ZN14QGrpcOperation6d_funcEv(
-    QGrpcOperation *self) {
-  return self->d_func();
-}
 
-//  const QGrpcOperationPrivate *QGrpcOperation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGrpcOperationPrivate *ritual_ZNK14QGrpcOperation6d_funcEv(
-    const QGrpcOperation *self) {
-  return self->d_func();
-}
 
 //  bool QGrpcOperation::event(QEvent *event)
 extern "C" Q_DECL_EXPORT

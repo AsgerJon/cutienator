@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleTableCellInterface that Python can take functions over in. Every QAccessibleTableCellInterface
 //  Python makes is one. Each function below asks the Python
@@ -197,6 +198,12 @@ public:
 #endif  // QT_CONFIG(accessibility)
 };
 
+//  QAccessibleTableCellInterface::QAccessibleTableCellInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleTableCellInterface *ritual_ZN29QAccessibleTableCellInterfaceC1Ev() {
+  return new CuteQAccessibleTableCellInterface();
+}
+
 //  QAccessibleTableCellInterface::~QAccessibleTableCellInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN29QAccessibleTableCellInterfaceD1Ev(
@@ -271,30 +278,6 @@ bool ritual_take_QAccessibleTableCellInterface(
     void *call) {
   return static_cast<CuteQAccessibleTableCellInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(accessibility)
-
-//  QAccessibleTableCellInterface::QAccessibleTableCellInterface()
-extern "C" Q_DECL_EXPORT
-QAccessibleTableCellInterface *ritual_ZN29QAccessibleTableCellInterfaceC1Ev() {
-  return new CuteQAccessibleTableCellInterface();
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleTableCellInterface, as QMetaType::fromType
 //      gives it

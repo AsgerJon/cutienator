@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from . import QWaylandCompositorExtension, QWaylandObject
 
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QWaylandShellPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWaylandShellPrivate = WAIT['QWaylandShellPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,8 +40,8 @@ class QWaylandShell(QWaylandCompositorExtension):
   -----------
 
   Every function of Qt's QWaylandShell that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'focusPolicy',
-  'setFocusPolicy', 'focusPolicyChanged'. It can be made from Python, in 4
+  call so far, 5 names in all: 'metaObject', 'tr', 'focusPolicy',
+  'setFocusPolicy', 'focusPolicyChanged'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,15 +51,11 @@ class QWaylandShell(QWaylandCompositorExtension):
     inner workings.
   - Qt's 'int QWaylandShell::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandShellPrivate *QWaylandShell::d_func() const': takes
-    in Python what 'QWaylandShellPrivate *QWaylandShell::d_func()' takes.
-  - Qt's 'void QWaylandShell::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  7 of the 16 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -94,15 +84,6 @@ class QWaylandShell(QWaylandCompositorExtension):
 
     AutomaticFocus = Kee[int](0)
     ManualFocus = Kee[int](1)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandShell::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,63 +275,6 @@ class QWaylandShell(QWaylandCompositorExtension):
         self._addressOf(waylandObject),
     ))
 
-  @overload(QWaylandShellPrivate)
-  def __init__(self, dd: QWaylandShellPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#QWaylandShell
-
-    Parameters
-    ----------
-
-    dd : QWaylandShellPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)
-    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN13QWaylandShellC1ER20QWaylandShellPrivate',
-        self._addressOf(dd),
-    ))
-
-  @overload(QWaylandObject, QWaylandShellPrivate)
-  @overload(NoneType, QWaylandShellPrivate)
-  def __init__(
-      self,
-      container: Optional[QWaylandObject],
-      dd: QWaylandShellPrivate,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandShell::QWaylandShell(QWaylandObject *container,
-    QWaylandShellPrivate &dd)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#QWaylandShell
-
-    Parameters
-    ----------
-
-    container : Optional[QWaylandObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    dd : QWaylandShellPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandShell::QWaylandShell(QWaylandObject *container,
-    #      QWaylandShellPrivate &dd)
-    self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivat'
-        'e',
-        self._addressOf(container), self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,24 +294,6 @@ class QWaylandShell(QWaylandCompositorExtension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandShellPrivate]:
-    """
-    Calls Qt's 'QWaylandShellPrivate *QWaylandShell::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandShellPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandShellPrivate *QWaylandShell::d_func()
-    address = self.uglySide.call('ritual_ZN13QWaylandShell6d_funcEv')
-    from . import QWaylandShellPrivate
-    return QWaylandShellPrivate._cuteAt(address)
 
   def focusPolicyChanged(self) -> None:
     """

@@ -26,13 +26,13 @@
     "ritual_ZN15QLinearGradient12setFinalStopEdd": [
       "nothing", "address", "double", "double"
     ],
+    "ritual_ZN15QLinearGradientC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QLinearGradient": ["address"],
     "ritual_list_make_QLinearGradient": ["address"],
     "ritual_list_add_QLinearGradient": ["nothing", "address", "address"],
     "ritual_list_size_QLinearGradient": ["long long", "address"],
     "ritual_list_at_QLinearGradient": ["address", "address", "long long"],
     "ritual_list_drop_QLinearGradient": ["nothing", "address"],
-    "ritual_ZN15QLinearGradientC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QLinearGradient": ["address"],
     "ritual_list_meta_type_QLinearGradient": ["address"],
     "ritual_list_meta_sequence_QLinearGradient": ["address"]
   }

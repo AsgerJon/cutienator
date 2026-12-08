@@ -35,12 +35,6 @@ QDomNode::NodeType ritual_ZNK19QDomEntityReference8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomEntityReference::QDomEntityReference(QDomEntityReferencePrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomEntityReference *ritual_ZN19QDomEntityReferenceC1EP26QDomEntityReferencePrivate(
-    QDomEntityReferencePrivate *a0) {
-  return new QDomEntityReference(a0);
-}
 
 //  QDomEntityReference::~QDomEntityReference()
 extern "C" Q_DECL_EXPORT

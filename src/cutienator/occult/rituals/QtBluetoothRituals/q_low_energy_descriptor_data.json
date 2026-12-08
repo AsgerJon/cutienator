@@ -50,9 +50,7 @@
     "ritual_ZN24QLowEnergyDescriptorData4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN24QLowEnergyDescriptorData6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
+    "ritual_meta_type_QLowEnergyDescriptorData": ["address"],
     "ritual_list_make_QLowEnergyDescriptorData": ["address"],
     "ritual_list_add_QLowEnergyDescriptorData": [
       "nothing", "address", "address"
@@ -62,7 +60,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QLowEnergyDescriptorData": ["nothing", "address"],
-    "ritual_meta_type_QLowEnergyDescriptorData": ["address"],
     "ritual_list_meta_type_QLowEnergyDescriptorData": ["address"],
     "ritual_list_meta_sequence_QLowEnergyDescriptorData": ["address"]
   }

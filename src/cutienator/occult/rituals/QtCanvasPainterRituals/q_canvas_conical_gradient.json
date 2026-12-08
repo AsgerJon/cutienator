@@ -39,9 +39,6 @@
     "ritual_ZN22QCanvasConicalGradient13setStartAngleEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN22QCanvasConicalGradientC1ERK12QCanvasBrush": [
-      "address", "address"
-    ],
     "ritual_meta_type_QCanvasConicalGradient": ["address"]
   }
 }

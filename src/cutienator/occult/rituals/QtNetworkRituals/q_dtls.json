@@ -69,14 +69,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN5QDtls16handshakeTimeoutEv": ["nothing", "address"],
-    "ritual_ZN5QDtls14startHandshakeEP10QUdpSocketRK10QByteArray": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_ZN5QDtls17continueHandshakeEP10QUdpSocketRK10QByteArray": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_ZN5QDtls6d_funcEv": ["address", "address"],
-    "ritual_ZNK5QDtls6d_funcEv": ["address", "address"],
     "ritual_take_QDtls": ["bool", "address", "chars", "address"],
     "ritual_method_list_QDtls": ["address"]
   }

@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QAbstractBarSeries, QBarModelMapperPrivate
+  from . import QAbstractBarSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,13 +44,11 @@ class QBarModelMapper(QObject):
   -----------
 
   Every function of Qt's QBarModelMapper that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'model', 'setModel',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'model', 'setModel',
   'series', 'setSeries', 'first', 'setFirst', 'count', 'setCount',
   'firstBarSetSection', 'setFirstBarSetSection', 'lastBarSetSection',
-  'setLastBarSetSection', 'orientation', 'setOrientation', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QBarModelMapper that Python can read are attributes, 1 in all: 'd_ptr'; see
-  the section 'NAMESPACE'.
+  'setLastBarSetSection', 'orientation', 'setOrientation'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +57,11 @@ class QBarModelMapper(QObject):
     own inner workings.
   - Qt's 'int QBarModelMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBarModelMapperPrivate *QBarModelMapper::d_func() const':
-    takes in Python what 'QBarModelMapperPrivate *QBarModelMapper::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  4 of the 23 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -152,29 +146,12 @@ class QBarModelMapper(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBarModelMapper, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBarModelMapperPrivate]:
-    """
-    Reads Qt's data member 'QBarModelMapperPrivate * QBarModelMapper::d_ptr'.
-    """
-    #  reads the data member QBarModelMapperPrivate *const
-    #      QBarModelMapper::d_ptr
-    address = self.uglySide.call('ritual_get_15QBarModelMapper5d_ptr')
-    from . import QBarModelMapperPrivate
-    return QBarModelMapperPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -465,7 +442,7 @@ class QBarModelMapper(QObject):
     #  QBarModelMapper::QBarModelMapper(QObject *parent)
     self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,21 +464,3 @@ class QBarModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBarModelMapperPrivate]:
-    """
-    Calls Qt's 'QBarModelMapperPrivate *QBarModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarmodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBarModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarModelMapperPrivate *QBarModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN15QBarModelMapper6d_funcEv')
-    from . import QBarModelMapperPrivate
-    return QBarModelMapperPrivate._cuteAt(address)

@@ -20,8 +20,6 @@
     ],
     "ritual_ZNK12QTextDecoder10hasFailureEv": ["bool", "address"],
     "ritual_ZNK12QTextDecoder13needsMoreDataEv": ["bool", "address"],
-    "ritual_get_12QTextDecoder1c": ["address", "address"],
-    "ritual_set_12QTextDecoder1c": ["nothing", "address", "address"],
     "ritual_meta_type_QTextDecoder": ["address"]
   }
 }

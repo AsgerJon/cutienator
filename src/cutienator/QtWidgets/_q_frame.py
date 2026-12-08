@@ -22,13 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QRect, QSize
   from ..QtGui import QPaintEvent, QPainter
-  from . import QFramePrivate, QStyleOptionFrame
+  from . import QStyleOptionFrame
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QFramePrivate = WAIT['QFramePrivate']
   QPaintEvent = WAIT['QPaintEvent']
   QPainter = WAIT['QPainter']
   QRect = WAIT['QRect']
@@ -51,12 +50,12 @@ class QFrame(QWidget):
   -----------
 
   Every function of Qt's QFrame that has a ritual and that Python can call so
-  far, 22 names in all: 'metaObject', 'tr', 'frameStyle', 'setFrameStyle',
+  far, 21 names in all: 'metaObject', 'tr', 'frameStyle', 'setFrameStyle',
   'frameWidth', 'sizeHint', 'frameShape', 'setFrameShape', 'frameShadow',
   'setFrameShadow', 'lineWidth', 'setLineWidth', 'midLineWidth',
   'setMidLineWidth', 'frameRect', 'setFrameRect', 'event', 'paintEvent',
-  'changeEvent', 'drawFrame', 'initStyleOption', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'changeEvent', 'drawFrame', 'initStyleOption'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +66,11 @@ class QFrame(QWidget):
     one of Qt's own inner workings.
   - Qt's 'QFrame::~QFrame()': the destructor: Python never removes a C++
     QFrame.
-  - Qt's 'const QFramePrivate *QFrame::d_func() const': takes in Python what
-    'QFramePrivate *QFrame::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 32 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 32 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -172,12 +169,6 @@ class QFrame(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFrame'
-
-  #  What C++ makes a QFrame of, unasked, where a QFrame is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QFrame is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QFramePrivate',)
 
   #  A C++ QFrame Python makes is of a Cute++ class, in which Python can take
   #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
@@ -486,46 +477,6 @@ class QFrame(QWidget):
         self._addressOf(parent), f.value,
     ))
 
-  @overload(QFramePrivate)
-  @overload(QFramePrivate, QWidget)
-  @overload(QFramePrivate, NoneType)
-  @overload(QFramePrivate, QWidget, Qt.WindowFlags)
-  @overload(QFramePrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      dd: QFramePrivate,
-      parent: Optional[QWidget] = None,
-      f: Qt.WindowFlags = Qt.WindowFlags(),
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QFrame::QFrame(QFramePrivate &dd, QWidget
-    *parent, Qt::WindowFlags f)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qframe.html#QFrame
-
-    Parameters
-    ----------
-
-    dd : QFramePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-
-    f : Qt.WindowFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.WindowFlags().
-    """
-    #  QFrame::QFrame(QFramePrivate &dd, QWidget *parent, Qt::WindowFlags f)
-    self._noteCreation(QFrame, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN6QFrameC1ER13QFramePrivateP7QWidget6QFlagsIN2Qt10WindowTy'
-        'peEE',
-        self._addressOf(dd), self._addressOf(parent), f.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,21 +601,3 @@ class QFrame(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame'
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QFramePrivate]:
-    """
-    Calls Qt's 'QFramePrivate *QFrame::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qframe.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFramePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFramePrivate *QFrame::d_func()
-    address = self.uglySide.call('ritual_ZN6QFrame6d_funcEv')
-    from . import QFramePrivate
-    return QFramePrivate._cuteAt(address)

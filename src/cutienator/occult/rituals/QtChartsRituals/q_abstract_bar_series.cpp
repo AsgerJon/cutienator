@@ -4,9 +4,7 @@
 #if QT_CONFIG(charts_bar_chart)
 #include <QtCharts/qabstractbarseries.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(charts_bar_chart)
 #include <QtCharts/qbarset.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -94,22 +92,22 @@ public:
   //  SeriesType QAbstractSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall0 call = reinterpret_cast<CuteQAbstractBarSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall0 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
-    return {};
+    return QAbstractSeries::SeriesType();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall1 call = reinterpret_cast<CuteQAbstractBarSeriesCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall1 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -119,10 +117,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall2 call = reinterpret_cast<CuteQAbstractBarSeriesCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall2 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -132,10 +130,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall3 call = reinterpret_cast<CuteQAbstractBarSeriesCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall3 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -145,10 +143,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall4 call = reinterpret_cast<CuteQAbstractBarSeriesCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall4 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -158,10 +156,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall5 call = reinterpret_cast<CuteQAbstractBarSeriesCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall5 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -171,10 +169,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall6 call = reinterpret_cast<CuteQAbstractBarSeriesCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall6 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -184,10 +182,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractBarSeriesCall7 call = reinterpret_cast<CuteQAbstractBarSeriesCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractBarSeriesCall7 cuteCall = reinterpret_cast<CuteQAbstractBarSeriesCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -436,15 +434,6 @@ int ritual_ZNK18QAbstractBarSeries15labelsPrecisionEv(
   return self->labelsPrecision();
 }
 
-//  QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate &d,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractBarSeries *ritual_ZN18QAbstractBarSeriesC1ER25QAbstractBarSeriesPrivateP7QObject(
-    QAbstractBarSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQAbstractBarSeries(*d, parent);
-}
-
 //  void QAbstractBarSeries::clicked(int index, QBarSet *barset)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN18QAbstractBarSeries7clickedEiP7QBarSet(
@@ -552,20 +541,6 @@ void ritual_ZN18QAbstractBarSeries14barsetsRemovedERK5QListIP7QBarSetE(
     QAbstractBarSeries *self,
     const QList<QBarSet *> *sets) {
   self->barsetsRemoved(*sets);
-}
-
-//  QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractBarSeriesPrivate *ritual_ZN18QAbstractBarSeries6d_funcEv(
-    QAbstractBarSeries *self) {
-  return self->d_func();
-}
-
-//  const QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractBarSeriesPrivate *ritual_ZNK18QAbstractBarSeries6d_funcEv(
-    const QAbstractBarSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQAbstractBarSeries, for the function

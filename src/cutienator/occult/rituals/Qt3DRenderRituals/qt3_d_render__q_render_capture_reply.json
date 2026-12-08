@@ -32,15 +32,6 @@
     "ritual_ZN10Qt3DRender19QRenderCaptureReply9completedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10Qt3DRender19QRenderCaptureReply6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender19QRenderCaptureReply6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject": [
-      "address", "address"
-    ],
     "ritual_list_make_Qt3DRender__QRenderCaptureReply_ptr": ["address"],
     "ritual_list_add_Qt3DRender__QRenderCaptureReply_ptr": [
       "nothing", "address", "address"

@@ -28,10 +28,6 @@ else:
   #  see 'WAIT'.
   QVector3D = WAIT['QVector3D']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   """
@@ -46,10 +42,10 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QRayCasterHit that has a ritual and that
-  Python can call so far, 12 names in all: 'type', 'entityId', 'entity',
+  Python can call so far, 11 names in all: 'type', 'entityId', 'entity',
   'distance', 'localIntersection', 'worldIntersection', 'primitiveIndex',
-  'vertex1Index', 'vertex2Index', 'vertex3Index', 'toString', 'setEntity'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'vertex1Index', 'vertex2Index', 'vertex3Index', 'toString'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +60,7 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 3 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -289,31 +285,6 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(WAIT['Qt3DCore.QEntity'])
-  @overload(NoneType)
-  def setEntity(self, entity: Optional[Qt3DCore.QEntity]) -> None:
-    """
-    Calls Qt's 'void Qt3DRender::QRayCasterHit::setEntity(Qt3DCore::QEntity
-    *entity) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qraycasterhit.html#setEntity
-
-    Parameters
-    ----------
-
-    entity : Optional[Qt3DCore.QEntity]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DRender::QRayCasterHit::setEntity(Qt3DCore::QEntity *entity)
-    #      const
-    self.uglySide.call(
-        'ritual_ZNK10Qt3DRender13QRayCasterHit9setEntityEPN8Qt3DCore7QEntit'
-        'yE',
-        self._addressOf(entity),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

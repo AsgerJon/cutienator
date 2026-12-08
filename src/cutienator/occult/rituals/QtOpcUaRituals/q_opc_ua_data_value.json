@@ -40,12 +40,12 @@
     "ritual_ZNK15QOpcUaDataValuecv8QVariantEv": ["address", "address"],
     "ritual_ZeqRK15QOpcUaDataValueS1_": ["bool", "address", "address"],
     "ritual_ZneRK15QOpcUaDataValueS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpcUaDataValue": ["address"],
     "ritual_list_make_QOpcUaDataValue": ["address"],
     "ritual_list_add_QOpcUaDataValue": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaDataValue": ["long long", "address"],
     "ritual_list_at_QOpcUaDataValue": ["address", "address", "long long"],
     "ritual_list_drop_QOpcUaDataValue": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaDataValue": ["address"],
     "ritual_list_meta_type_QOpcUaDataValue": ["address"],
     "ritual_list_meta_sequence_QOpcUaDataValue": ["address"]
   }

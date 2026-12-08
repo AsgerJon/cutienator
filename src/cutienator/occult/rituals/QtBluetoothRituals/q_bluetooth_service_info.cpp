@@ -291,14 +291,6 @@ QDebug *ritual_Zls6QDebugRK21QBluetoothServiceInfo(
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QBluetoothServiceInfo::streamingOperator(QDebug a0, const
-//      QBluetoothServiceInfo &a1)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN21QBluetoothServiceInfo17streamingOperatorE6QDebugRKS_(
-    const QDebug *a0,
-    const QBluetoothServiceInfo *a1) {
-  return new QDebug(QBluetoothServiceInfo::streamingOperator(*a0, *a1));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 //  QList<QBluetoothServiceInfo>::QList()
@@ -352,22 +344,7 @@ void ritual_drop_QBluetoothServiceInfo__QList_quint16(QList<quint16> *self) {
 #include <QtBluetooth/QtBluetooth>
 #include <QtBluetooth/private/qbluetoothserviceinfo_p.h>
 
-//  reads the data member QSharedPointer<QBluetoothServiceInfoPrivate>
-//      QBluetoothServiceInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QBluetoothServiceInfoPrivate> *ritual_get_21QBluetoothServiceInfo5d_ptr(
-    QBluetoothServiceInfo *self) {
-  return new QSharedPointer<QBluetoothServiceInfoPrivate>(self->d_ptr);
-}
 
-//  writes the data member QSharedPointer<QBluetoothServiceInfoPrivate>
-//      QBluetoothServiceInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_21QBluetoothServiceInfo5d_ptr(
-    QBluetoothServiceInfo *self,
-    const QSharedPointer<QBluetoothServiceInfoPrivate> *value) {
-  self->d_ptr = value ? *value : QSharedPointer<QBluetoothServiceInfoPrivate>();
-}
 
 //  a QSharedPointer<QBluetoothServiceInfoPrivate> Python holds (get)
 extern "C" Q_DECL_EXPORT

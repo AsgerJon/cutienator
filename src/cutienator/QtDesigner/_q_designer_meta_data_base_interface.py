@@ -324,7 +324,7 @@ class QDesignerMetaDataBaseInterface(QObject):
         QDesignerMetaDataBaseInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

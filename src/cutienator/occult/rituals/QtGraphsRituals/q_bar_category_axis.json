@@ -20,9 +20,6 @@
     ],
     "ritual_ZN16QBarCategoryAxisC1EP7QObject": ["address", "address"],
     "ritual_ZN16QBarCategoryAxisD1Ev": ["nothing", "address"],
-    "ritual_ZN16QBarCategoryAxisC1ER23QBarCategoryAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK16QBarCategoryAxis4typeEv": ["int", "address"],
     "ritual_ZN16QBarCategoryAxis6appendERK5QListI7QStringE": [
       "nothing", "address", "address"
@@ -80,8 +77,6 @@
     "ritual_ZN16QBarCategoryAxis20labelPositionChangedENS_13LabelPositionE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN16QBarCategoryAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QBarCategoryAxis6d_funcEv": ["address", "address"],
     "ritual_take_QBarCategoryAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBarCategoryAxis": ["address"],
     "ritual_own_ZNK16QBarCategoryAxis4typeEv": ["int", "address"]

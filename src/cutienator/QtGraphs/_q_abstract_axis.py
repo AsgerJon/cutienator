@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
@@ -22,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QColor, QFont
   from ..QtQml import QQmlComponent
-  from . import QAbstractAxisPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractAxisPrivate = WAIT['QtGraphs:QAbstractAxisPrivate']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QQmlComponent = WAIT['QQmlComponent']
@@ -50,21 +47,21 @@ class QAbstractAxis(QObject):
   -----------
 
   Every function of Qt's QAbstractAxis that has a ritual and that Python can
-  call so far, 56 names in all: 'metaObject', 'tr', 'd_func', 'type',
-  'isVisible', 'setVisible', 'show', 'hide', 'isLineVisible',
-  'setLineVisible', 'isGridVisible', 'setGridVisible', 'isSubGridVisible',
-  'setSubGridVisible', 'labelsVisible', 'setLabelsVisible', 'setLabelsAngle',
-  'labelsAngle', 'labelDelegate', 'setLabelDelegate', 'isTitleVisible',
-  'setTitleVisible', 'setTitleColor', 'titleColor', 'setTitleFont',
-  'titleFont', 'setTitleText', 'titleText', 'alignment', 'setAlignment',
-  'textElideMode', 'setTextElideMode', 'setSubColor', 'subColor', 'setColor',
-  'color', 'setMin', 'setMax', 'setRange', 'visibleChanged',
-  'lineVisibleChanged', 'labelsVisibleChanged', 'labelsAngleChanged',
-  'labelDelegateChanged', 'gridVisibleChanged', 'subGridVisibleChanged',
-  'titleTextChanged', 'titleColorChanged', 'titleVisibleChanged',
-  'titleFontChanged', 'alignmentChanged', 'textElideModeChanged',
-  'subColorChanged', 'colorChanged', 'update', 'rangeChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 55 names in all: 'metaObject', 'tr', 'type', 'isVisible',
+  'setVisible', 'show', 'hide', 'isLineVisible', 'setLineVisible',
+  'isGridVisible', 'setGridVisible', 'isSubGridVisible', 'setSubGridVisible',
+  'labelsVisible', 'setLabelsVisible', 'setLabelsAngle', 'labelsAngle',
+  'labelDelegate', 'setLabelDelegate', 'isTitleVisible', 'setTitleVisible',
+  'setTitleColor', 'titleColor', 'setTitleFont', 'titleFont', 'setTitleText',
+  'titleText', 'alignment', 'setAlignment', 'textElideMode',
+  'setTextElideMode', 'setSubColor', 'subColor', 'setColor', 'color',
+  'setMin', 'setMax', 'setRange', 'visibleChanged', 'lineVisibleChanged',
+  'labelsVisibleChanged', 'labelsAngleChanged', 'labelDelegateChanged',
+  'gridVisibleChanged', 'subGridVisibleChanged', 'titleTextChanged',
+  'titleColorChanged', 'titleVisibleChanged', 'titleFontChanged',
+  'alignmentChanged', 'textElideModeChanged', 'subColorChanged',
+  'colorChanged', 'update', 'rangeChanged'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,19 +70,13 @@ class QAbstractAxis(QObject):
     inner workings.
   - Qt's 'int QAbstractAxis::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QAbstractAxis::qt_qmlMarker_foreign()': one of Qt's own inner
-    workings.
-  - Qt's 'void QAbstractAxis::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
-  - Qt's 'const QAbstractAxisPrivate *QAbstractAxis::d_func() const': takes
-    in Python what 'QAbstractAxisPrivate *QAbstractAxis::d_func()' takes.
   - Qt's 'QAbstractAxis::~QAbstractAxis()': the destructor: Python never
     removes a C++ QAbstractAxis.
 
   What has no ritual
   ------------------
 
-  4 of the 67 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 67 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -120,15 +111,6 @@ class QAbstractAxis(QObject):
     LogValue = 0x3
 
   AxisTypes = AxisType
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QAbstractAxis::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -834,40 +816,6 @@ class QAbstractAxis(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractAxisPrivate)
-  @overload(QAbstractAxisPrivate, QObject)
-  @overload(QAbstractAxisPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#QAbstractAxis
-
-    Parameters
-    ----------
-
-    dd : QAbstractAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QAbstractAxis, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -887,24 +835,6 @@ class QAbstractAxis(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractAxisPrivate]:
-    """
-    Calls Qt's 'QAbstractAxisPrivate *QAbstractAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractAxisPrivate *QAbstractAxis::d_func()
-    address = self.uglySide.call('ritual_ZN13QAbstractAxis6d_funcEv')
-    from . import QAbstractAxisPrivate
-    return QAbstractAxisPrivate._cuteAt(address)
 
   def show(self) -> None:
     """

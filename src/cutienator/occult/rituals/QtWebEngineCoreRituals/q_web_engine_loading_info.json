@@ -25,10 +25,6 @@
       "address", "address"
     ],
     "ritual_ZNK21QWebEngineLoadingInfo10isDownloadEv": ["bool", "address"],
-    "ritual_ZN21QWebEngineLoadingInfoC1ERK4QUrlNS_10LoadStatusEbRK7QStringiNS_11ErrorDomainERK9QMultiMapI10QByteArrayS9_Eb": [
-      "address", "address", "int", "bool", "text", "int", "int", "address",
-      "bool"
-    ],
     "ritual_drop_QWebEngineLoadingInfo__QMultiMap_QByteArray_QByteArray": [
       "nothing", "address"
     ],

@@ -92,28 +92,7 @@ bool ritual_ZN5QTest25QTouchEventWidgetSequence6commitEb(
   return self->commit(processEvents);
 }
 
-//  QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(QWidget
-//      *widget, QPointingDevice *aDevice, bool autoCommit)
-extern "C" Q_DECL_EXPORT
-QTest::QTouchEventWidgetSequence *ritual_ZN5QTest25QTouchEventWidgetSequenceC1EP7QWidgetP15QPointingDeviceb(
-    QWidget *widget,
-    QPointingDevice *aDevice,
-    bool autoCommit) {
-  return new CuteQTest_QTouchEventWidgetSequence(
-      widget,
-      aDevice,
-      autoCommit);
-}
 
-//  QPointF QTest::QTouchEventWidgetSequence::mapToScreen(QWidget *widget,
-//      const QPoint &pt)
-extern "C" Q_DECL_EXPORT
-QPointF *ritual_ZN5QTest25QTouchEventWidgetSequence11mapToScreenEP7QWidgetRK6QPoint(
-    QTest::QTouchEventWidgetSequence *self,
-    QWidget *widget,
-    const QPoint *pt) {
-  return new QPointF(self->mapToScreen(widget, *pt));
-}
 
 //  a Python function taken by a CuteQTest_QTouchEventWidgetSequence, for the
 //      function named by the key
@@ -145,22 +124,7 @@ QTest::QTouchEventWidgetSequence *ritual_ZN5QTest25QTouchEventWidgetSequenceC1ER
   return new CuteQTest_QTouchEventWidgetSequence(*other);
 }
 
-//  reads the data member QWidget *
-//      QTest::QTouchEventWidgetSequence::targetWidget
-extern "C" Q_DECL_EXPORT
-QWidget *ritual_get_5QTest25QTouchEventWidgetSequence12targetWidget(
-    QTest::QTouchEventWidgetSequence *self) {
-  return self->targetWidget;
-}
 
-//  writes the data member QWidget *
-//      QTest::QTouchEventWidgetSequence::targetWidget
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget(
-    QTest::QTouchEventWidgetSequence *self,
-    QWidget *value) {
-  self->targetWidget = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

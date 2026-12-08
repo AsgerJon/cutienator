@@ -11,19 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
@@ -42,9 +33,7 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'swap', 'isValid', 'type',
   'string', 'toStart', 'toEnd', 'position', 'setPosition', 'toNextBoundary',
   'toPreviousBoundary', 'isAtBoundary', 'boundaryReasons'. It can be made
-  from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QTextBoundaryFinder that Python can read are attributes, 6 in all: 't',
-  's', 'sv', 'pos', 'freeBuffer', 'attributes'; see the section 'NAMESPACE'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,80 +123,12 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextBoundaryFinder, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  t = Field()
-  s = Field()
-  sv = Field()
-  pos = Field()
-  freeBuffer = Field()
-  attributes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @t.GET
-  def _getT(self) -> BoundaryType:
-    """
-    Reads Qt's data member 'QTextBoundaryFinder::BoundaryType
-    QTextBoundaryFinder::t'.
-    """
-    #  reads the data member BoundaryType QTextBoundaryFinder::t
-    return QTextBoundaryFinder.BoundaryType(self.uglySide.call(
-        'ritual_get_19QTextBoundaryFinder1t',
-    ))
-
-  @s.GET
-  def _getS(self) -> str:
-    """
-    Reads Qt's data member 'QString QTextBoundaryFinder::s'.
-    """
-    #  reads the data member QString QTextBoundaryFinder::s
-    return self.uglySide.call('ritual_get_19QTextBoundaryFinder1s')
-
-  @sv.GET
-  def _getSv(self) -> str:
-    """
-    Reads Qt's data member 'QStringView QTextBoundaryFinder::sv'.
-    """
-    #  reads the data member QStringView QTextBoundaryFinder::sv
-    return self.uglySide.call('ritual_get_19QTextBoundaryFinder2sv')
-
-  @pos.GET
-  def _getPos(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QTextBoundaryFinder::pos'.
-    """
-    #  reads the data member qsizetype QTextBoundaryFinder::pos
-    return self.uglySide.call('ritual_get_19QTextBoundaryFinder3pos')
-
-  @freeBuffer.GET
-  def _getFreeBuffer(self) -> int:
-    """
-    Reads Qt's data member 'uint QTextBoundaryFinder::freeBuffer'.
-    """
-    #  reads the data member uint QTextBoundaryFinder::freeBuffer
-    return self.uglySide.call('ritual_get_19QTextBoundaryFinder10freeBuffer')
-
-  @attributes.GET
-  def _getAttributes(self) -> Optional[QCharAttributes]:
-    """
-    Reads Qt's data member 'QCharAttributes *
-    QTextBoundaryFinder::attributes'.
-    """
-    #  reads the data member QCharAttributes *
-    #      QTextBoundaryFinder::attributes
-    address = self.uglySide.call(
-        'ritual_get_19QTextBoundaryFinder10attributes',
-    )
-    from . import QCharAttributes
-    return QCharAttributes._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -295,79 +216,6 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @t.SET
-  def _setT(self, value: BoundaryType) -> None:
-    """
-    Writes Qt's data member 'QTextBoundaryFinder::BoundaryType
-    QTextBoundaryFinder::t'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, QTextBoundaryFinder.BoundaryType):
-      raise TypeException('t', value, QTextBoundaryFinder.BoundaryType)
-    #  writes the data member BoundaryType QTextBoundaryFinder::t
-    self.uglySide.call('ritual_set_19QTextBoundaryFinder1t', value.value)
-
-  @s.SET
-  def _setS(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QTextBoundaryFinder::s'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('s', value, str)
-    #  writes the data member QString QTextBoundaryFinder::s
-    self.uglySide.call('ritual_set_19QTextBoundaryFinder1s', value)
-
-  @sv.SET
-  def _setSv(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QStringView QTextBoundaryFinder::sv'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('sv', value, str)
-    #  writes the data member QStringView QTextBoundaryFinder::sv
-    self.uglySide.call('ritual_set_19QTextBoundaryFinder2sv', value)
-
-  @pos.SET
-  def _setPos(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QTextBoundaryFinder::pos'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('pos', value, int)
-    #  writes the data member qsizetype QTextBoundaryFinder::pos
-    self.uglySide.call('ritual_set_19QTextBoundaryFinder3pos', value)
-
-  @freeBuffer.SET
-  def _setFreeBuffer(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QTextBoundaryFinder::freeBuffer'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('freeBuffer', value, int)
-    #  writes the data member uint QTextBoundaryFinder::freeBuffer
-    self.uglySide.call('ritual_set_19QTextBoundaryFinder10freeBuffer', value)
-
-  @attributes.SET
-  def _setAttributes(self, value: QCharAttributes) -> None:
-    """
-    Writes Qt's data member 'QCharAttributes *
-    QTextBoundaryFinder::attributes'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QCharAttributes
-    if not isinstance(value, (QCharAttributes, NoneType)):
-      raise TypeException('attributes', value, QCharAttributes, NoneType)
-    #  writes the data member QCharAttributes *
-    #      QTextBoundaryFinder::attributes
-    self.uglySide.call(
-        'ritual_set_19QTextBoundaryFinder10attributes',
-        self._addressOf(value),
-    )
 
   @overload(int)
   def setPosition(self, position: int) -> None:

@@ -6,23 +6,7 @@
 #if !defined(QT_NO_OPENGL)
 #if !QT_CONFIG(opengles2)
 #include <QtOpenGL/qopenglversionfunctions.h>
-
-//  QOpenGLFunctions_4_3_CoreBackend::Functions::~Functions()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN32QOpenGLFunctions_4_3_CoreBackend9FunctionsD1Ev(
-    QOpenGLFunctions_4_3_CoreBackend::Functions *self) {
-  delete self;
-}
-
-#endif  // !QT_CONFIG(opengles2)
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
-#if !QT_CONFIG(opengles2)
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLFunctions_4_3_CoreBackend::Functions::Functions()
 extern "C" Q_DECL_EXPORT
@@ -36,6 +20,13 @@ extern "C" Q_DECL_EXPORT
 QOpenGLFunctions_4_3_CoreBackend::Functions *ritual_ZN32QOpenGLFunctions_4_3_CoreBackend9FunctionsC1ERKS0_(
     const QOpenGLFunctions_4_3_CoreBackend::Functions *other) {
   return new QOpenGLFunctions_4_3_CoreBackend::Functions(*other);
+}
+
+//  QOpenGLFunctions_4_3_CoreBackend::Functions::~Functions()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN32QOpenGLFunctions_4_3_CoreBackend9FunctionsD1Ev(
+    QOpenGLFunctions_4_3_CoreBackend::Functions *self) {
+  delete self;
 }
 
 //  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei,
@@ -805,18 +796,6 @@ void ritual_set_32QOpenGLFunctions_4_3_CoreBackend9Functions19DebugMessageContro
     void *value) {
   self->DebugMessageControl = reinterpret_cast<void (*)(GLenum, GLenum, GLenum, GLsizei, const GLuint *, GLboolean)>(value);
 }
-
-#endif  // !QT_CONFIG(opengles2)
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
-#if !QT_CONFIG(opengles2)
 
 //  the QMetaType of QOpenGLFunctions_4_3_CoreBackend::Functions, as
 //      QMetaType::fromType gives it

@@ -222,7 +222,7 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     self._noteCreation(QWaylandQuickCompositor, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN23QWaylandQuickCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

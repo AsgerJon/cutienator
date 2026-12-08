@@ -22,12 +22,6 @@
     ],
     "ritual_ZN27QHorizontalStackedBarSeriesD1Ev": ["nothing", "address"],
     "ritual_ZNK27QHorizontalStackedBarSeries4typeEv": ["int", "address"],
-    "ritual_ZN27QHorizontalStackedBarSeries6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QHorizontalStackedBarSeries6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QHorizontalStackedBarSeries": [
       "bool", "address", "chars", "address"
     ],

@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QSet
+from ..QtCore import Qt
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
   from ..QtGui import QColor, QHideEvent, QIcon, QKeyEvent, QMouseEvent
   from ..QtGui import QPaintEvent, QResizeEvent, QShowEvent, QWheelEvent
-  from . import QStyleOptionTab, QTabBarPrivate
+  from . import QStyleOptionTab
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -62,7 +62,7 @@ class QTabBar(QWidget):
   -----------
 
   Every function of Qt's QTabBar that has a ritual and that Python can call
-  so far, 82 names in all: 'metaObject', 'tr', 'shape', 'setShape', 'addTab',
+  so far, 81 names in all: 'metaObject', 'tr', 'shape', 'setShape', 'addTab',
   'insertTab', 'removeTab', 'moveTab', 'isTabEnabled', 'setTabEnabled',
   'isTabVisible', 'setTabVisible', 'tabText', 'setTabText', 'tabTextColor',
   'setTabTextColor', 'tabIcon', 'setTabIcon', 'elideMode', 'setElideMode',
@@ -81,8 +81,8 @@ class QTabBar(QWidget):
   'event', 'resizeEvent', 'showEvent', 'hideEvent', 'paintEvent',
   'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'wheelEvent', 'keyPressEvent', 'changeEvent',
-  'timerEvent', 'initStyleOption', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'timerEvent', 'initStyleOption'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,13 +93,11 @@ class QTabBar(QWidget):
     one of Qt's own inner workings.
   - Qt's 'QTabBar::~QTabBar()': the destructor: Python never removes a C++
     QTabBar.
-  - Qt's 'const QTabBarPrivate *QTabBar::d_func() const': takes in Python
-    what 'QTabBarPrivate *QTabBar::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 93 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 93 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1888,33 +1886,3 @@ class QTabBar(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QTabBar15initStyleOptionEP15QStyleOptionTabi'
     self.uglySide.call(ritual, self._addressOf(option), tabIndex)
-
-  def d_func(self) -> Optional[QTabBarPrivate]:
-    """
-    Calls Qt's 'QTabBarPrivate *QTabBar::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtabbar.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTabBarPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTabBarPrivate *QTabBar::d_func()
-    address = self.uglySide.call('ritual_ZN7QTabBar6d_funcEv')
-    from . import QTabBarPrivate
-    return QTabBarPrivate._cuteAt(address)
-
-
-#  Qt's 'QSet<QTabBar *>': the set of QTabBar, which 'QSet[QTabBar]' gives.
-#  It is made here, so that there is one as soon as there can be a QTabBar.
-QSet.createSpecialization(
-    QTabBar, 'address',
-    make='ritual_qset_make_QTabBar_ptr',
-    add='ritual_qset_add_QTabBar_ptr',
-    size='ritual_qset_size_QTabBar_ptr',
-    at='ritual_qset_at_QTabBar_ptr',
-    drop='ritual_qset_drop_QTabBar_ptr',
-)

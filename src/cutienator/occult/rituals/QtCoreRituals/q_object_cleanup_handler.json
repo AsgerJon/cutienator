@@ -27,18 +27,9 @@
     ],
     "ritual_ZNK21QObjectCleanupHandler7isEmptyEv": ["bool", "address"],
     "ritual_ZN21QObjectCleanupHandler5clearEv": ["nothing", "address"],
-    "ritual_ZN21QObjectCleanupHandler15objectDestroyedEP7QObject": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_QObjectCleanupHandler": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QObjectCleanupHandler": ["address"],
-    "ritual_get_21QObjectCleanupHandler14cleanupObjects": [
-      "address", "address"
-    ],
-    "ritual_set_21QObjectCleanupHandler14cleanupObjects": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QObjectCleanupHandler": ["address"]
   }
 }

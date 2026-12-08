@@ -30,13 +30,6 @@
     "ritual_ZN10Qt3DRender14QMemoryBarrier21waitOperationsChangedE6QFlagsINS0_9OperationEE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender14QMemoryBarrierC1ERNS_21QMemoryBarrierPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender14QMemoryBarrier6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QMemoryBarrier6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QMemoryBarrier": [
       "bool", "address", "chars", "address"
     ],

@@ -5,9 +5,9 @@
   ],
   "sigils": {
     "ritual_ZNK15QJsonParseError11errorStringEv": ["text", "address"],
-    "ritual_ZN15QJsonParseErrorD1Ev": ["nothing", "address"],
     "ritual_ZN15QJsonParseErrorC1Ev": ["address"],
     "ritual_ZN15QJsonParseErrorC1ERKS_": ["address", "address"],
+    "ritual_ZN15QJsonParseErrorD1Ev": ["nothing", "address"],
     "ritual_get_15QJsonParseError6offset": ["int", "address"],
     "ritual_set_15QJsonParseError6offset": ["nothing", "address", "int"],
     "ritual_get_15QJsonParseError5error": ["int", "address"],

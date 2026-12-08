@@ -5,9 +5,7 @@
 #if QT_CONFIG(stringlistmodel)
 #include <QtCore/qstringlistmodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
@@ -306,6 +304,25 @@ bool ritual_own_ZN16QStringListModel8moveRowsERK11QModelIndexiiS2_i(
       destinationChild);
 }
 
+//  QMap<int, QVariant> QStringListModel::itemData(const QModelIndex &index)
+//      const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK16QStringListModel8itemDataERK11QModelIndex(
+    const QStringListModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QStringListModel::itemData(*index));
+}
+
+//  bool QStringListModel::setItemData(const QModelIndex &index, const
+//      QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN16QStringListModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QStringListModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QStringListModel::setItemData(*index, *roles);
+}
+
 //  void QStringListModel::sort(int column, Qt::SortOrder order)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QStringListModel4sortEiN2Qt9SortOrderE(
@@ -321,30 +338,6 @@ int ritual_own_ZNK16QStringListModel20supportedDropActionsEv(
     const QStringListModel *self) {
   return static_cast<int>(
       self->QStringListModel::supportedDropActions().toInt());
-}
-
-#endif  // QT_CONFIG(stringlistmodel)
-#endif  // QT_CONFIG(stringlistmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(stringlistmodel)
-#if QT_CONFIG(stringlistmodel)
-
-//  reads the data member QStringList QStringListModel::lst
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_get_16QStringListModel3lst(QStringListModel *self) {
-  return &self->lst;
-}
-
-//  writes the data member QStringList QStringListModel::lst
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QStringListModel3lst(
-    QStringListModel *self,
-    const QList<QString> *value) {
-  self->lst = *value;
 }
 
 #endif  // QT_CONFIG(stringlistmodel)

@@ -18,18 +18,12 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
@@ -45,10 +39,10 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineUrlScheme that has a ritual and that
-  Python can call so far, 13 names in all: '__eq__', '__ne__', 'name',
+  Python can call so far, 12 names in all: '__eq__', '__ne__', 'name',
   'setName', 'syntax', 'setSyntax', 'defaultPort', 'setDefaultPort', 'flags',
-  'setFlags', 'registerScheme', 'schemeByName', 'lockSchemes'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  'setFlags', 'registerScheme', 'schemeByName'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +62,7 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 3 not a gap.
+  5 of the 24 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -187,19 +181,6 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(name),
     )
     return QWebEngineUrlScheme._cuteOwning(address)
-
-  @staticmethod
-  def lockSchemes() -> None:
-    """
-    Calls Qt's 'void QWebEngineUrlScheme::lockSchemes()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlscheme.html#lockSchemes
-    """
-    #  void QWebEngineUrlScheme::lockSchemes()
-    Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlScheme11lockSchemesEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,33 +499,6 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1ERKS_',
         self._valueOf(that),
-    ))
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, d: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineUrlScheme::QWebEngineUrlScheme(QWebEngineUrlSchemePrivate
-    *d)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlscheme.html#QWebEngineUrlScheme
-
-    Parameters
-    ----------
-
-    d : Optional[int]
-      The address of a 'QWebEngineUrlSchemePrivate', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-    """
-    #  QWebEngineUrlScheme::QWebEngineUrlScheme(QWebEngineUrlSchemePrivate
-    #      *d)
-    self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN19QWebEngineUrlSchemeC1EP26QWebEngineUrlSchemePrivate',
-        d,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

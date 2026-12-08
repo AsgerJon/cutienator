@@ -45,8 +45,11 @@ class FieldExpert(RitualExpert):
   assigns it to the member. A member C++ does not let be changed has
   none: one the class declares 'const', and one that is a reference.
 
-  Every data member is taken, whatever C++ says of who may use it: the
-  rituals are compiled with '-fno-access-control'. A member the
+  Every data member Qt declares 'public' or 'protected' is taken, the
+  rituals being compiled with '-fno-access-control'; one it declares
+  'private' is not, nor one of a type naming a class Qt keeps out of
+  its public API (his decision of 2026-12-08; see 'getClosedMembers').
+  A member the
   compiler leaves without a name, as an anonymous union, and one whose
   type no expert can pass, gets no ritual, and the reason says why.
   """
@@ -111,14 +114,58 @@ class FieldExpert(RitualExpert):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def getFieldMembers(self) -> List[Record]:
+    """Gives the record of each data member of the class that is of Qt's
+    public API, in the order the class declares them; see
+    'getClosedMembers' for the others."""
+    return [
+        member for member, reason in self._readFieldMembers()
+        if reason is None]
+
+  def getClosedMembers(self) -> List[Tuple[Record, str]]:
+    """
+    Gives the record of each data member of the class that is out of
+    Qt's public API, which cutienator covers alone (his decision of
+    2026-12-08), with the reason in words: one Qt declares 'private',
+    and one of a type naming a class or enum Qt keeps out of its public
+    API (see 'DependencyTree.isPublicClass'), as
+    'QFutureInterfaceBasePrivate *d'. Neither is a gap. A ritual file
+    kept by hand may hold their rituals from before; 'planFields' notes
+    them as closed, so that 'RetakeExpert' takes them out.
+    """
+    return [
+        (member, reason) for member, reason in self._readFieldMembers()
+        if reason is not None]
+
+  def _readFieldMembers(self) -> List[Tuple[Record, Optional[str]]]:
     """Gives the record of each data member of the class, in the order
-    the class declares them."""
+    the class declares them, with the reason it is out of Qt's public
+    API, or None for one that is of it."""
     generator = self.getGenerator()
     record = generator._readRecord(generator.getClassName())
-    return [
-        member for member in record.get('inner', ())
-        if isinstance(member, dict) and member.get('kind') == 'FieldDecl'
-    ]
+    access = 'private' if record.get('tagUsed') == 'class' else 'public'
+    found = []  # type: List[Tuple[Record, Optional[str]]]
+    for member in record.get('inner', ()):
+      if not isinstance(member, dict):
+        continue
+      if member.get('kind') == 'AccessSpecDecl':
+        access = member['access']
+        continue
+      if member.get('kind') != 'FieldDecl':
+        continue
+      if access == 'private':
+        infoSpec = """not a gap: Qt declares it private, and cutienator
+        covers Qt's public API alone"""
+        found.append((member, ' '.join(infoSpec.split())))
+        continue
+      cppType = member.get('type', dict()).get('qualType', '')
+      closed = generator._findClosedClass((cppType,))
+      if closed is not None:
+        infoSpec = """not a gap: it is of '%s', which Qt keeps out of its
+        public API, and cutienator covers that alone"""
+        found.append((member, ' '.join((infoSpec % closed).split())))
+        continue
+      found.append((member, None))
+    return found
 
   def getRitualName(self, role: str, memberName: str) -> str:
     """Gives the name of the ritual of one role, 'get' or 'set', of a
@@ -142,6 +189,16 @@ class FieldExpert(RitualExpert):
       as C++ writes it and the reason, in words.
     """
     plans, reasons = [], []  # type: List[Record], List[Reason]
+    generator = self.getGenerator()
+    for member, reason in self.getClosedMembers():
+      memberName = member.get('name', '')
+      cppType = member.get('type', dict()).get('qualType', '')
+      reasons.append(('the data member %s %s::%s' % (
+          cppType, generator.getClassName(), memberName), reason))
+      if memberName:
+        for role in ('get', 'set'):
+          generator._noteClosed(
+              dict(ritualName=self.getRitualName(role, memberName)))
     for member in self.getFieldMembers():
       found = self._planMember(member)
       if isinstance(found, tuple):

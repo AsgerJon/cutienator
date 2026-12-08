@@ -72,15 +72,6 @@
     "ritual_ZN10Qt3DExtras15QSphereGeometry23generateTangentsChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DExtras15QSphereGeometryC1ERNS_22QSphereGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras15QSphereGeometry6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras15QSphereGeometry6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QSphereGeometry": [
       "bool", "address", "chars", "address"
     ],

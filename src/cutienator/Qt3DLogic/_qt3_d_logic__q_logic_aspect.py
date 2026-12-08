@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DLogic
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,9 +39,8 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
   -----------
 
   Every function of Qt's Qt3DLogic::QLogicAspect that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'onRegistered',
-  'onEngineStartup', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 2 names in all: 'metaObject', 'tr'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,17 +51,11 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DLogic::QLogicAspect::~QLogicAspect()': the destructor: Python
     never removes a C++ Qt3DLogic::QLogicAspect.
-  - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
-    Qt3DLogic::QLogicAspect::jobsToExecute(qint64 time)': gives a type Python
-    has no way to take yet.
-  - Qt's 'const QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func()
-    const': takes in Python what 'QLogicAspectPrivate
-    *Qt3DLogic::QLogicAspect::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  8 of the 14 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -214,42 +206,7 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DLogic::QLogicAspect::QLogicAspect(QObject *parent)
     self._noteCreation(QLogicAspect, lambda: Rituals.callFrom(
         'Qt3DLogic', 'ritual_ZN9Qt3DLogic12QLogicAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(WAIT['Qt3DLogic.QLogicAspectPrivate'], QObject)
-  @overload(WAIT['Qt3DLogic.QLogicAspectPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DLogic.QLogicAspectPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dlogic-qlogicaspect.html#QLogicAspect
-
-    Parameters
-    ----------
-
-    dd : Qt3DLogic.QLogicAspectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QLogicAspect, lambda: Rituals.callFrom(
-        'Qt3DLogic',
-        'ritual_ZN9Qt3DLogic12QLogicAspectC1ERNS_19QLogicAspectPrivateEP7QO'
-        'bject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,48 +228,3 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def onRegistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DLogic::QLogicAspect::onRegistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dlogic-qlogicaspect.html#onRegistered
-    """
-    #  void Qt3DLogic::QLogicAspect::onRegistered()
-    ritual = 'ritual_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv'
-    self.uglySide.call(ritual)
-
-  def onEngineStartup(self) -> None:
-    """
-    Calls Qt's 'void Qt3DLogic::QLogicAspect::onEngineStartup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dlogic-qlogicaspect.html#onEngineStartup
-    """
-    #  void Qt3DLogic::QLogicAspect::onEngineStartup()
-    ritual = 'ritual_ZN9Qt3DLogic12QLogicAspect15onEngineStartupEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9Qt3DLogic12QLogicAspect15onEngineStartupEv'
-    self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[Qt3DLogic.QLogicAspectPrivate]:
-    """
-    Calls Qt's 'QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dlogic-qlogicaspect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DLogic.QLogicAspectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DLogic12QLogicAspect6d_funcEv',
-    )
-    return Qt3DLogic.QLogicAspectPrivate._cuteAt(address)

@@ -79,21 +79,11 @@
     "ritual_ZN13QImageCapture10imageSavedEiRK7QString": [
       "nothing", "address", "int", "text"
     ],
-    "ritual_ZN13QImageCapture20platformImageCaptureEv": [
-      "address", "address"
-    ],
-    "ritual_ZN13QImageCapture17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN13QImageCapture6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QImageCapture6d_funcEv": ["address", "address"],
     "ritual_take_QImageCapture": ["bool", "address", "chars", "address"],
     "ritual_method_list_QImageCapture": ["address"],
     "ritual_drop_QImageCapture__QList_QImageCapture_FileFormat": [
       "nothing", "address"
     ],
-    "ritual_get_13QImageCapture5d_ptr": ["address", "address"],
-    "ritual_set_13QImageCapture5d_ptr": ["nothing", "address", "address"],
     "ritual_list_make_QImageCapture__FileFormat": ["address"],
     "ritual_list_add_QImageCapture__FileFormat": [
       "nothing", "address", "int"

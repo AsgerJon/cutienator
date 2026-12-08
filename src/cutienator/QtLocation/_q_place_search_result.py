@@ -18,19 +18,12 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QPlaceIcon, QPlaceSearchResultPrivate
+  from . import QPlaceIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPlaceIcon = WAIT['QPlaceIcon']
-  QPlaceSearchResultPrivate = WAIT['QPlaceSearchResultPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
@@ -46,9 +39,9 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceSearchResult that has a ritual and that Python
-  can call so far, 8 names in all: '__eq__', '__ne__', 'type', 'title',
-  'setTitle', 'icon', 'setIcon', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  can call so far, 7 names in all: '__eq__', '__ne__', 'type', 'title',
+  'setTitle', 'icon', 'setIcon'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +55,7 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 leans on
-  'QSharedDataPointer<QPlaceSearchResultPrivate>.
+  3 of the 14 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -171,25 +163,6 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK18QPlaceSearchResult4iconEv')
     from . import QPlaceIcon
     return QPlaceIcon._cuteOwning(address)
-
-  def d_func(self) -> Optional[QPlaceSearchResultPrivate]:
-    """
-    Calls Qt's 'const QPlaceSearchResultPrivate *QPlaceSearchResult::d_func()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacesearchresult.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceSearchResultPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QPlaceSearchResultPrivate *QPlaceSearchResult::d_func() const
-    address = self.uglySide.call('ritual_ZNK18QPlaceSearchResult6d_funcEv')
-    from . import QPlaceSearchResultPrivate
-    return QPlaceSearchResultPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,31 +327,6 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QPlaceSearchResultC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QPlaceSearchResultPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QPlaceSearchResultPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPlaceSearchResult::QPlaceSearchResult(QPlaceSearchResultPrivate *d)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplacesearchresult.html#QPlaceSearchResult
-
-    Parameters
-    ----------
-
-    d : Optional[QPlaceSearchResultPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPlaceSearchResult::QPlaceSearchResult(QPlaceSearchResultPrivate *d)
-    self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
-        'QtLocation',
-        'ritual_ZN18QPlaceSearchResultC1EP25QPlaceSearchResultPrivate',
-        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

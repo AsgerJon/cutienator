@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QPainter
-  from . import QGraphicsOpacityEffectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +45,10 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
   -----------
 
   Every function of Qt's QGraphicsOpacityEffect that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'opacity',
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'opacity',
   'opacityMask', 'setOpacity', 'setOpacityMask', 'opacityChanged',
-  'opacityMaskChanged', 'draw', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'opacityMaskChanged', 'draw'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsOpacityEffect::~QGraphicsOpacityEffect()': the destructor:
     Python never removes a C++ QGraphicsOpacityEffect.
-  - Qt's 'const QGraphicsOpacityEffectPrivate
-    *QGraphicsOpacityEffect::d_func() const': takes in Python what
-    'QGraphicsOpacityEffectPrivate *QGraphicsOpacityEffect::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 19 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -298,7 +294,7 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     #  QGraphicsOpacityEffect::QGraphicsOpacityEffect(QObject *parent)
     self._noteCreation(QGraphicsOpacityEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsOpacityEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,24 +378,3 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QGraphicsOpacityEffect4drawEP8QPainter'
     self.uglySide.call(ritual, self._addressOf(painter))
-
-  def d_func(self) -> Optional[QGraphicsOpacityEffectPrivate]:
-    """
-    Calls Qt's 'QGraphicsOpacityEffectPrivate
-    *QGraphicsOpacityEffect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsopacityeffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsOpacityEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsOpacityEffectPrivate *QGraphicsOpacityEffect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QGraphicsOpacityEffect6d_funcEv',
-    )
-    from . import QGraphicsOpacityEffectPrivate
-    return QGraphicsOpacityEffectPrivate._cuteAt(address)

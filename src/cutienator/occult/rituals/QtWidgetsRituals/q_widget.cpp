@@ -1002,17 +1002,7 @@ QString *ritual_ZN7QWidget2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QWidget::tr(s, c, n));
 }
 
-//  QWidgetPrivate *QWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QWidgetPrivate *ritual_ZN7QWidget6d_funcEv(QWidget *self) {
-  return self->d_func();
-}
 
-//  const QWidgetPrivate *QWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWidgetPrivate *ritual_ZNK7QWidget6d_funcEv(const QWidget *self) {
-  return self->d_func();
-}
 
 //  QWidget::QWidget(QWidget *parent, Qt::WindowFlags f)
 extern "C" Q_DECL_EXPORT
@@ -3323,36 +3313,9 @@ bool ritual_ZN7QWidget18focusPreviousChildEv(QWidget *self) {
   return self->focusPreviousChild();
 }
 
-//  QWidget::QWidget(QWidgetPrivate &d, QWidget *parent, Qt::WindowFlags f)
-extern "C" Q_DECL_EXPORT
-QWidget *ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE(
-    QWidgetPrivate *d,
-    QWidget *parent,
-    int f) {
-  return new CuteQWidget(*d, parent, QFlags<Qt::WindowType>::fromInt(f));
-}
 
-//  void QWidget::setBackingStore(QBackingStore *store)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QWidget15setBackingStoreEP13QBackingStore(
-    QWidget *self,
-    QBackingStore *store) {
-  self->setBackingStore(store);
-}
 
-//  bool QWidget::testAttribute_helper(Qt::WidgetAttribute a0) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK7QWidget20testAttribute_helperEN2Qt15WidgetAttributeE(
-    const QWidget *self,
-    Qt::WidgetAttribute a0) {
-  return self->testAttribute_helper(a0);
-}
 
-//  QLayout *QWidget::takeLayout()
-extern "C" Q_DECL_EXPORT
-QLayout *ritual_ZN7QWidget10takeLayoutEv(QWidget *self) {
-  return self->takeLayout();
-}
 
 //  QWidget as the QPaintDevice it is built on
 extern "C" Q_DECL_EXPORT
@@ -3726,17 +3689,7 @@ void ritual_list_drop_QWidget_ptr(QList<QWidget *> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QWidgetData * QWidget::data
-extern "C" Q_DECL_EXPORT
-QWidgetData *ritual_get_7QWidget4data(QWidget *self) {
-  return self->data;
-}
 
-//  writes the data member QWidgetData * QWidget::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QWidget4data(QWidget *self, QWidgetData *value) {
-  self->data = value;
-}
 
 //  Added by hand on 2026-11-30: the rituals of QMap<int, QWidget *>, which
 //  the cute class calls; written as the generator writes those of other

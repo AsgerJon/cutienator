@@ -17,20 +17,22 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QCborSimpleType, QCborValue, QCborValueConstRef
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QCborArray, QCborContainerPrivate, QCborMap
-  from . import QCborStreamWriter, QDateTime, QJsonValue, QLatin1String
-  from . import QRegularExpression, QUrl, QUuid, QVariant
+  from . import QByteArray, QCborArray, QCborMap, QCborStreamWriter
+  from . import QDateTime, QJsonValue, QLatin1String, QRegularExpression
+  from . import QUrl, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QCborArray = WAIT['QCborArray']
-  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborMap = WAIT['QCborMap']
   QCborStreamWriter = WAIT['QCborStreamWriter']
   QDateTime = WAIT['QDateTime']
@@ -38,10 +40,6 @@ else:
   QRegularExpression = WAIT['QRegularExpression']
   QUrl = WAIT['QUrl']
   QUuid = WAIT['QUuid']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCborValueRef(QCborValueConstRef):
@@ -119,175 +117,6 @@ class QCborValueRef(QCborValueConstRef):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS)
-  def concrete(that: QCborValueRef) -> QCborValue:
-    """
-    Calls Qt's 'QCborValue QCborValueRef::concrete(QCborValueRef that)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#concrete
-
-    Parameters
-    ----------
-
-    that : QCborValueRef
-      Passed on as a value: Qt reads the C++ QCborValueRef, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QCborValue
-      A new cute QCborValue around the copy Qt gave back. Python owns it.
-    """
-    #  QCborValue QCborValueRef::concrete(QCborValueRef that)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRef8concreteES_',
-        CuteMixin._valueOf(that),
-    )
-    return QCborValue._cuteOwning(address)
-
-  @overload()
-  def concrete(self) -> QCborValue:
-    """
-    Calls Qt's 'QCborValue QCborValueRef::concrete() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#concrete
-
-    Returns
-    -------
-
-    QCborValue
-      A new cute QCborValue around the copy Qt gave back. Python owns it.
-    """
-    #  QCborValue QCborValueRef::concrete() const
-    address = self.uglySide.call('ritual_ZNK13QCborValueRef8concreteEv')
-    return QCborValue._cuteOwning(address)
-
-  @overload(THIS)
-  def concrete(self, *args: object, **kwargs: object) -> QCborValue:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QCborValueRef.concrete(...)', which
-    calls Qt's 'static QCborValue QCborValueRef::concrete(QCborValueRef
-    that)'.
-    """
-    return QCborValueRef.concrete(*args, **kwargs)
-
-  @staticmethod
-  @overload(THIS)
-  def concreteType(self_: QCborValueRef) -> QCborValue.Type:
-    """
-    Calls Qt's 'QCborValue::Type QCborValueRef::concreteType(QCborValueRef
-    self_)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#concreteType
-
-    Parameters
-    ----------
-
-    self_ : QCborValueRef
-      Passed on as a value: Qt reads the C++ QCborValueRef, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QCborValue.Type
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'QCborValue.Type(number)'
-      gives.
-    """
-    #  QCborValue::Type QCborValueRef::concreteType(QCborValueRef self_)
-    return QCborValue.Type(Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRef12concreteTypeES_',
-        CuteMixin._valueOf(self_),
-    ))
-
-  @overload()
-  def concreteType(self) -> QCborValue.Type:
-    """
-    Calls Qt's 'QCborValue::Type QCborValueRef::concreteType() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#concreteType
-
-    Returns
-    -------
-
-    QCborValue.Type
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'QCborValue.Type(number)'
-      gives.
-    """
-    #  QCborValue::Type QCborValueRef::concreteType() const
-    return QCborValue.Type(self.uglySide.call(
-        'ritual_ZNK13QCborValueRef12concreteTypeEv',
-    ))
-
-  @overload(THIS)
-  def concreteType(self, *args: object, **kwargs: object) -> QCborValue.Type:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QCborValueRef.concreteType(...)',
-    which calls Qt's 'static QCborValue::Type
-    QCborValueRef::concreteType(QCborValueRef self_)'.
-    """
-    return QCborValueRef.concreteType(*args, **kwargs)
-
-  @staticmethod
-  @overload(THIS, QCborValue)
-  def assign(that: QCborValueRef, other: QCborValue) -> None:
-    """
-    Calls Qt's 'void QCborValueRef::assign(QCborValueRef that, const
-    QCborValue &other)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#assign
-
-    Parameters
-    ----------
-
-    that : QCborValueRef
-      Passed on as a value: Qt reads the C++ QCborValueRef, which stays
-      Python's own.
-
-    other : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-    """
-    #  void QCborValueRef::assign(QCborValueRef that, const QCborValue
-    #      &other)
-    Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRef6assignES_RK10QCborValue',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(other),
-    )
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def assign(that: QCborValueRef, other: QCborValueRef) -> None:
-    """
-    Calls Qt's 'void QCborValueRef::assign(QCborValueRef that, const
-    QCborValueRef other)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#assign
-
-    Parameters
-    ----------
-
-    that : QCborValueRef
-      Passed on as a value: Qt reads the C++ QCborValueRef, which stays
-      Python's own.
-
-    other : QCborValueRef
-      Passed on as a value: Qt reads the C++ QCborValueRef, which stays
-      Python's own.
-    """
-    #  void QCborValueRef::assign(QCborValueRef that, const QCborValueRef
-    #      other)
-    Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRef6assignES_S_',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1165,45 +994,6 @@ class QCborValueRef(QCborValueConstRef):
     #  QCborValueRef::QCborValueRef(const QCborValueRef &a0)
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRefC1ERKS_', self._valueOf(a0),
-    ))
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QCborValueRef::QCborValueRef()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#QCborValueRef
-    """
-    #  QCborValueRef::QCborValueRef()
-    self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRefC1Ev',
-    ))
-
-  @overload(QCborContainerPrivate, int)
-  @overload(NoneType, int)
-  def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCborValueRef::QCborValueRef(QCborContainerPrivate *dd, qsizetype ii)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#QCborValueRef
-
-    Parameters
-    ----------
-
-    dd : Optional[QCborContainerPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    ii : int
-      Passed on as it is.
-    """
-    #  QCborValueRef::QCborValueRef(QCborContainerPrivate *dd, qsizetype ii)
-    self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRefC1EP21QCborContainerPrivatex',
-        self._addressOf(dd), ii,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

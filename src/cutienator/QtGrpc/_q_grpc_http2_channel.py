@@ -49,24 +49,12 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
 
   - Qt's 'QGrpcHttp2Channel::~QGrpcHttp2Channel()': the destructor: Python
     never removes a C++ QGrpcHttp2Channel.
-  - Qt's 'void QGrpcHttp2Channel::call(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QGrpcHttp2Channel::serverStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QGrpcHttp2Channel::clientStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QGrpcHttp2Channel::bidiStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 15 functions Qt declares: 4 forbidden; 2 the compiler refuses its
-  ritual as it would be written here.
+  10 of the 15 functions Qt declares: 4 not a gap; 4 forbidden; 2 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------

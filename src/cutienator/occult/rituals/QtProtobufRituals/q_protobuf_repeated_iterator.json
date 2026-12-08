@@ -22,10 +22,6 @@
     "ritual_cute_repeated_iterator_from_hash": [
       "address", "address", "int", "int"
     ],
-    "ritual_get_25QProtobufRepeatedIterator6m_impl": ["address", "address"],
-    "ritual_set_25QProtobufRepeatedIterator6m_impl": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QProtobufRepeatedIterator": ["address"]
   }
 }

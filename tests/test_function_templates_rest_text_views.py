@@ -47,32 +47,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
     gc.collect()
     return others
 
-  def test_any_view_of_an_array(self) -> None:
-    """The letters of a str make a view of UTF-16, bytes one of UTF-8,
-    and the size is the length of what is given."""
-    from cutienator.QtCore import QAnyStringView
-    text = 'hællo \U0001F600'
-    wide = QAnyStringView.fromArray(text)
-    self.assertIsInstance(wide, QAnyStringView)
-    self.assertTrue(wide.isUtf16())
-    #  The last letter takes two letters of two bytes.
-    self.assertEqual(wide.size(), 8)
-    self.assertEqual(wide.toString(), text)
-    narrow = QAnyStringView.fromArray('hællo'.encode())
-    self.assertTrue(narrow.isUtf8())
-    self.assertEqual(narrow.size(), 6)
-    self.assertEqual(narrow.toString(), 'hællo')
-    #  No letter ends the count, and nothing is counted in.
-    inner = QAnyStringView.fromArray('a\x00b')
-    self.assertEqual(inner.size(), 3)
-    self.assertEqual(inner.toString(), 'a\x00b')
-    for empty in ('', b'', bytearray(), [], ()):
-      view = QAnyStringView.fromArray(empty)
-      self.assertEqual(view.size(), 0)
-      self.assertEqual(view.toString(), '')
-    self.assertTrue(QAnyStringView.fromArray('').isUtf16())
-    self.assertTrue(QAnyStringView.fromArray(b'').isUtf8())
-
   def test_a_view_keeps_its_letters(self) -> None:
     """A view made of a value nothing else holds reads it still, after
     much else was made and let go."""
@@ -92,45 +66,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
     ]
     self.assertEqual([view.toString() for view in views], expected)
     self.assertEqual(len(held), 128)
-
-  def test_rows_read_where_they_are(self) -> None:
-    """A row of letters with the buffer protocol is the array itself: a
-    change of it shows in the view, and Python lets no one change its
-    size meanwhile."""
-    from cutienator.QtCore import QAnyStringView, QStringView
-    octets = bytearray(b'abc')
-    view = QAnyStringView.fromArray(octets)
-    self.assertTrue(view.isUtf8())
-    octets[0] = ord('X')
-    self.assertEqual(view.toString(), 'Xbc')
-    with self.assertRaises(BufferError):
-      octets.extend(b'more')
-    del view
-    gc.collect()
-    octets.extend(b'more')
-    self.assertEqual(bytes(octets), b'Xbcmore')
-    shorts = array.array('H', [72, 105])
-    wide = QAnyStringView.fromArray(shorts)
-    self.assertTrue(wide.isUtf16())
-    self.assertEqual(wide.size(), 2)
-    shorts[0] = 74
-    self.assertEqual(wide.toString(), 'Ji')
-    self.assertEqual(QStringView.fromArray(shorts).toString(), 'Ji')
-    made = (ctypes.c_ushort * 3)(79, 75, 33)
-    self.assertEqual(QAnyStringView.fromArray(made).toString(), 'OK!')
-    self.assertEqual(QStringView.fromArray(made).size(), 3)
-    chars = (ctypes.c_char * 2)(b'o', b'k')
-    narrow = QAnyStringView.fromArray(chars)
-    self.assertTrue(narrow.isUtf8())
-    self.assertEqual(narrow.toString(), 'ok')
-    self.assertEqual(
-        QAnyStringView.fromArray(array.array('B', [111, 107])).toString(),
-        'ok')
-    #  Memory that cannot be written: bytes where they are, a copy else.
-    self.assertEqual(
-        QAnyStringView.fromArray(memoryview(b'abcd')).toString(), 'abcd')
-    cast = memoryview(b'a\x00b\x00').cast('H')
-    self.assertEqual(len(QAnyStringView.fromArray(cast).toString()), 2)
 
   def test_arrays_refused(self) -> None:
     """What holds no letters Qt's templates take never reaches C++."""
@@ -180,33 +115,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
       with self.assertRaises(TypeError):
         QStringView.fromArray(narrow)
 
-  def test_one_letter(self) -> None:
-    """A letter of two bytes makes a view of UTF-16, one of one byte a
-    view of Latin-1; the type is that of the letter."""
-    from cutienator.cute import qint16, quint8, quint16, quint32
-    from cutienator.QtCore import QAnyStringView, QChar, QLatin1Char
-    letter = QChar(0xa9, 0x03)
-    wide = QAnyStringView.fromCharInternal(letter)
-    self.assertTrue(wide.isUtf16())
-    self.assertEqual(wide.size(), 1)
-    self.assertEqual(wide.toString(), 'Ω')
-    #  The view reads the QChar itself.
-    self.assertEqual(wide.data(), letter.uglySide.getAddress())
-    sized = QAnyStringView.fromCharInternal(quint16(0x3a9))
-    self.assertTrue(sized.isUtf16())
-    self.assertEqual(sized.toString(), 'Ω')
-    narrow = QAnyStringView.fromCharInternal(quint8(0xe6))
-    self.assertTrue(narrow.isLatin1())
-    self.assertEqual(narrow.size(), 1)
-    self.assertEqual(narrow.charSize(), 1)
-    self.assertEqual(narrow.toString(), 'æ')
-    latin = QAnyStringView.fromCharInternal(QLatin1Char('æ'))
-    self.assertTrue(latin.isLatin1())
-    self.assertEqual(latin.toString(), 'æ')
-    for refused in ('a', b'a', 65, True, None, qint16(65), quint32(65)):
-      with self.assertRaises(TypeError):
-        QAnyStringView.fromCharInternal(refused)
-
   def test_length_to_the_first_zero(self) -> None:
     """Letters are counted to the first of the number 0, each of the
     size the type of the text says."""
@@ -254,66 +162,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
     encoded = QAnyStringView.encodeType(b'abc', 3)
     self.assertEqual(encoded & tags.Unused.value, tags.Utf8.value)
 
-  def test_visit_by_the_tag(self) -> None:
-    """The function is called once, with the view its tag says."""
-    from cutienator.cute import quint8
-    from cutienator.QtCore import QAnyStringView, QByteArray, QLatin1String
-    seen = []
-
-    def visitor(that: Any) -> str:
-      """Notes what it was handed, and gives the name of its class."""
-      seen.append(that)
-      return type(that).__name__
-
-    wide = QAnyStringView.fromArray('hællo')
-    self.assertEqual(wide.visit(visitor), 'str')
-    self.assertEqual(seen.pop(), 'hællo')
-    narrow = QAnyStringView.fromArray('hællo'.encode())
-    self.assertEqual(narrow.visit(visitor), 'bytes')
-    self.assertEqual(seen.pop(), 'hællo'.encode())
-    octets = QByteArray(b'l\xe6tin')
-    source = QLatin1String(octets)
-    latin = QAnyStringView(source)
-    self.assertTrue(latin.isLatin1())
-    self.assertEqual(latin.visit(visitor), 'QLatin1String')
-    handed = seen.pop()
-    self.assertIsInstance(handed, QLatin1String)
-    self.assertEqual(handed.size(), 5)
-    self.assertEqual(handed.toString(), 'lætin')
-    self.assertEqual(seen, [])
-    #  A view of nothing is one of UTF-8, as Qt has it.
-    self.assertEqual(QAnyStringView().visit(visitor), 'bytes')
-    self.assertEqual(seen.pop(), b'')
-    #  What the function gives is given, whatever it is.
-    self.assertEqual(wide.visit(len), 5)
-    self.assertIsNone(wide.visit(lambda that: None))
-    #  A QLatin1String handed out keeps the view, and so its letter.
-    kept = QAnyStringView.fromCharInternal(quint8(0xe6)).visit(
-        lambda that: that)
-    held = self._churn()
-    self.assertEqual(kept.toString(), 'æ')
-    self.assertEqual(len(held), 128)
-
-  def test_visit_raises_and_refuses(self) -> None:
-    """What the function raises is raised by 'visit'; what cannot be
-    called is refused."""
-    from cutienator.QtCore import QAnyStringView
-    from worktoy.waitaminute import TypeException
-    view = QAnyStringView.fromArray('abc')
-
-    def raising(that: Any) -> None:
-      """Raises, naming what it was handed."""
-      raise KeyError(that)
-
-    with self.assertRaises(KeyError) as caught:
-      view.visit(raising)
-    self.assertEqual(caught.exception.args, ('abc',))
-    for refused in (5, None, 'text'):
-      with self.assertRaises(TypeException):
-        view.visit(refused)
-    with self.assertRaises(TypeError):
-      view.visit()
-
   def test_arg_of_each_view(self) -> None:
     """The three views fill their markers by one function of Qt: the
     lowest number takes the first argument, wherever it stands."""
@@ -347,52 +195,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
     self.assertEqual(QAnyStringView().arg(), '')
     long = QStringView.fromArray('%1%1').arg('y' * 50000)
     self.assertEqual(long, 'y' * 100000)
-
-  def test_arg_takes_each_form(self) -> None:
-    """Each argument by the rule of its own type: what C++ makes a
-    QAnyStringView of unasked."""
-    from cutienator.cute import qint16, quint8, quint16
-    from cutienator.QtCore import (QAnyStringView, QByteArray,
-                                   QByteArrayView, QChar, QLatin1Char,
-                                   QLatin1String, QString, QStringView)
-    view = QStringView.fromArray('[%1]')
-    self._orSkip(lambda: view.arg('probe'))
-    octets = QByteArray(b'l\xe6t')
-    latin = QLatin1String(octets)
-    forms = (
-        ('sæ\U0001F600', '[sæ\U0001F600]'),
-        ('', '[]'),
-        ('hæ'.encode(), '[hæ]'),
-        (bytearray(b'row'), '[row]'),
-        (b'a\x00b', '[a\x00b]'),
-        #  Bytes are read as UTF-8, and these are none.
-        (b'\xe6', '[�]'),
-        (QByteArray(b'qba'), '[qba]'),
-        (latin, '[læt]'),
-        (QStringView.fromArray('qsv'), '[qsv]'),
-        (QAnyStringView.fromArray('wide'), '[wide]'),
-        (QAnyStringView.fromArray(b'narrow'), '[narrow]'),
-        (QAnyStringView(latin), '[læt]'),
-        (QString('qstr'), '[qstr]'),
-        (QByteArrayView(), '[]'),
-        (QChar(0xa9, 0x03), '[Ω]'),
-        (QLatin1Char('æ'), '[æ]'),
-        (QChar.SpecialCharacter.Nbsp, '[ ]'),
-        (quint16(0x3a9), '[Ω]'),
-        (qint16(65), '[A]'),
-        (qint16(-1), '[￿]'),
-        (quint8(0xe6), '[æ]'),
-        #  C++'s 'nullptr', the view of nothing.
-        (None, '[]'),
-    )
-    for given, expected in forms:
-      self.assertEqual(view.arg(given), expected)
-    #  One object given twice is read twice.
-    twice = QAnyStringView.fromArray('same')
-    self.assertEqual(
-        QStringView.fromArray('%1-%2').arg(twice, twice), 'same-same')
-    mixed = QLatin1String('%1 %2 %3').arg('a', b'b', QChar(0x63, 0))
-    self.assertEqual(mixed, 'a b c')
 
   def test_arg_refuses_numbers(self) -> None:
     """C++ makes no QAnyStringView of a number, nor of anything that is

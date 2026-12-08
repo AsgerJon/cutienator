@@ -15,9 +15,6 @@
     "ritual_ZN16QAbstract3DGraph2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QAbstract3DGraphC1EP23QAbstract3DGraphPrivatePK14QSurfaceFormatP7QWindow": [
-      "address", "address", "address", "address"
-    ],
     "ritual_ZN16QAbstract3DGraphD1Ev": ["nothing", "address"],
     "ritual_ZN16QAbstract3DGraph15addInputHandlerEP23QAbstract3DInputHandler": [
       "nothing", "address", "address"

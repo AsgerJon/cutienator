@@ -105,10 +105,10 @@ public:
   //      const
   QValidator::State validate(QString &a0, int &a1) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall0 call = reinterpret_cast<CuteQDoubleValidatorCall0>(taken[0]);
-      int given = call(this, &a0, &a1, &handled);
-      if (handled) return static_cast<QValidator::State>(given);
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall0 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled) return static_cast<QValidator::State>(cuteGiven);
     }
     return QDoubleValidator::validate(a0, a1);
   }
@@ -118,10 +118,10 @@ public:
   //  void QDoubleValidator::fixup(QString &input) const
   void fixup(QString &input) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall1 call = reinterpret_cast<CuteQDoubleValidatorCall1>(taken[1]);
-      call(this, &input, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall1 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall1>(taken[1]);
+      cuteCall(this, &input, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDoubleValidator::fixup(input);
   }
@@ -131,10 +131,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall2 call = reinterpret_cast<CuteQDoubleValidatorCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall2 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -144,10 +144,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall3 call = reinterpret_cast<CuteQDoubleValidatorCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall3 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -157,10 +157,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall4 call = reinterpret_cast<CuteQDoubleValidatorCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall4 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -170,10 +170,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall5 call = reinterpret_cast<CuteQDoubleValidatorCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall5 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -183,10 +183,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall6 call = reinterpret_cast<CuteQDoubleValidatorCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall6 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -196,10 +196,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall7 call = reinterpret_cast<CuteQDoubleValidatorCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall7 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -209,10 +209,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDoubleValidatorCall8 call = reinterpret_cast<CuteQDoubleValidatorCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDoubleValidatorCall8 cuteCall = reinterpret_cast<CuteQDoubleValidatorCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -451,20 +451,6 @@ void ritual_ZN16QDoubleValidator15notationChangedENS_8NotationE(
   self->notationChanged(notation);
 }
 
-//  QDoubleValidatorPrivate *QDoubleValidator::d_func()
-extern "C" Q_DECL_EXPORT
-QDoubleValidatorPrivate *ritual_ZN16QDoubleValidator6d_funcEv(
-    QDoubleValidator *self) {
-  return self->d_func();
-}
-
-//  const QDoubleValidatorPrivate *QDoubleValidator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDoubleValidatorPrivate *ritual_ZNK16QDoubleValidator6d_funcEv(
-    const QDoubleValidator *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQDoubleValidator, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -481,58 +467,6 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QDoubleValidator() {
   return &QDoubleValidator::staticMetaObject;
 }
-
-#endif  // !defined(QT_NO_VALIDATOR)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_VALIDATOR)
-
-//  reads the data member double QDoubleValidator::b
-extern "C" Q_DECL_EXPORT
-double ritual_get_16QDoubleValidator1b(QDoubleValidator *self) {
-  return self->b;
-}
-
-//  writes the data member double QDoubleValidator::b
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QDoubleValidator1b(QDoubleValidator *self, double value) {
-  self->b = value;
-}
-
-//  reads the data member double QDoubleValidator::t
-extern "C" Q_DECL_EXPORT
-double ritual_get_16QDoubleValidator1t(QDoubleValidator *self) {
-  return self->t;
-}
-
-//  writes the data member double QDoubleValidator::t
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QDoubleValidator1t(QDoubleValidator *self, double value) {
-  self->t = value;
-}
-
-//  reads the data member int QDoubleValidator::dec
-extern "C" Q_DECL_EXPORT
-int ritual_get_16QDoubleValidator3dec(QDoubleValidator *self) {
-  return self->dec;
-}
-
-//  writes the data member int QDoubleValidator::dec
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QDoubleValidator3dec(QDoubleValidator *self, int value) {
-  self->dec = value;
-}
-
-#endif  // !defined(QT_NO_VALIDATOR)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if !defined(QT_NO_VALIDATOR)
 
 //  QValidator::State QDoubleValidator::validate(QString &a0, int &a1) const
 extern "C" Q_DECL_EXPORT

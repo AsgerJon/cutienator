@@ -21,10 +21,6 @@
       "address", "address"
     ],
     "ritual_ZN10Qt3DRender14QBufferCaptureD1Ev": ["nothing", "address"],
-    "ritual_ZN10Qt3DRender14QBufferCapture6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QBufferCapture6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QBufferCapture": [
       "bool", "address", "chars", "address"
     ],

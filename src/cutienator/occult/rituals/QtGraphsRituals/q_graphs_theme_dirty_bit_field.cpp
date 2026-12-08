@@ -2,6 +2,7 @@
 //  QtGraphs/qgraphstheme.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qgraphstheme.h>
+#include <QtCore/qmetatype.h>
 
 //  QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField()
 extern "C" Q_DECL_EXPORT
@@ -9,23 +10,19 @@ QGraphsThemeDirtyBitField *ritual_ZN25QGraphsThemeDirtyBitFieldC1Ev() {
   return new QGraphsThemeDirtyBitField();
 }
 
-//  QGraphsThemeDirtyBitField::~QGraphsThemeDirtyBitField()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QGraphsThemeDirtyBitFieldD1Ev(
-    QGraphsThemeDirtyBitField *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QGraphsThemeDirtyBitField::QGraphsThemeDirtyBitField(const
 //      QGraphsThemeDirtyBitField &other)
 extern "C" Q_DECL_EXPORT
 QGraphsThemeDirtyBitField *ritual_ZN25QGraphsThemeDirtyBitFieldC1ERKS_(
     const QGraphsThemeDirtyBitField *other) {
   return new QGraphsThemeDirtyBitField(*other);
+}
+
+//  QGraphsThemeDirtyBitField::~QGraphsThemeDirtyBitField()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QGraphsThemeDirtyBitFieldD1Ev(
+    QGraphsThemeDirtyBitField *self) {
+  delete self;
 }
 
 //  reads the data member bool
@@ -414,12 +411,6 @@ void ritual_set_25QGraphsThemeDirtyBitField25backgroundVisibilityDirty(
     bool value) {
   self->backgroundVisibilityDirty = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QGraphsThemeDirtyBitField, as QMetaType::fromType gives
 //      it

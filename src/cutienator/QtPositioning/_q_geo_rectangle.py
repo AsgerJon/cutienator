@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream
-  from . import QGeoCoordinate, QGeoRectanglePrivate
+  from . import QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,12 +46,12 @@ class QGeoRectangle(QGeoShape):
   -----------
 
   Every function of Qt's QGeoRectangle that has a ritual and that Python can
-  call so far, 25 names in all: 'setTopLeft', 'topLeft', 'setTopRight',
+  call so far, 24 names in all: 'setTopLeft', 'topLeft', 'setTopRight',
   'topRight', 'setBottomLeft', 'bottomLeft', 'setBottomRight', 'bottomRight',
   'setCenter', 'center', 'setWidth', 'width', 'setHeight', 'height',
   'contains', 'intersects', 'translate', 'translated', 'extendRectangle',
-  'united', '__or__', '__ior__', 'toString', 'd_func', '__rlshift__'. It can
-  be made from Python, in 6 ways; see '__init__'.
+  'united', '__or__', '__ior__', 'toString', '__rlshift__'. It can be made
+  from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +60,13 @@ class QGeoRectangle(QGeoShape):
     its C++ QGeoRectangle by it, and has no other use for it.
   - Qt's 'QGeoRectangle &QGeoRectangle::operator=(const QGeoRectangle
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QGeoRectanglePrivate *QGeoRectangle::d_func() const': takes
-    in Python what 'QGeoRectanglePrivate *QGeoRectangle::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoRectangle
     &rectangle)': an operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  3 of the 38 functions Qt declares: 3 not a gap.
+  5 of the 38 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -823,24 +821,6 @@ class QGeoRectangle(QGeoShape):
         'ritual_ZN13QGeoRectangle15extendRectangleERK14QGeoCoordinate',
         self._valueOf(coordinate),
     )
-
-  def d_func(self) -> Optional[QGeoRectanglePrivate]:
-    """
-    Calls Qt's 'QGeoRectanglePrivate *QGeoRectangle::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeorectangle.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoRectanglePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoRectanglePrivate *QGeoRectangle::d_func()
-    address = self.uglySide.call('ritual_ZN13QGeoRectangle6d_funcEv')
-    from . import QGeoRectanglePrivate
-    return QGeoRectanglePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QGeoRectangle>': the list of QGeoRectangle, which

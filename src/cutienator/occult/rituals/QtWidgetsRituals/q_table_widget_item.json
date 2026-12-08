@@ -86,12 +86,18 @@
     ],
     "ritual_ZN16QTableWidgetItemaSERKS_": ["address", "address", "address"],
     "ritual_ZNK16QTableWidgetItem4typeEv": ["int", "address"],
-    "ritual_ZNK16QTableWidgetItem10tableModelEv": ["address", "address"],
     "ritual_take_QTableWidgetItem": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTableWidgetItem": ["address"],
     "ritual_own_ZNK16QTableWidgetItem5cloneEv": ["address", "address"],
     "ritual_own_ZNK16QTableWidgetItem4dataEi": ["address", "address", "int"],
     "ritual_own_ZN16QTableWidgetItem7setDataEiRK8QVariant": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN16QTableWidgetItem4readER11QDataStream": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK16QTableWidgetItem5writeER11QDataStream": [
+      "nothing", "address", "address"
     ],
     "ritual_list_make_QTableWidgetItem_ptr": ["address"],
     "ritual_list_add_QTableWidgetItem_ptr": [
@@ -102,23 +108,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QTableWidgetItem_ptr": ["nothing", "address"],
-    "ritual_get_16QTableWidgetItem4rtti": ["int", "address"],
-    "ritual_set_16QTableWidgetItem4rtti": ["nothing", "address", "int"],
-    "ritual_get_16QTableWidgetItem6values": ["address", "address"],
-    "ritual_set_16QTableWidgetItem6values": ["nothing", "address", "address"],
-    "ritual_get_16QTableWidgetItem4view": ["address", "address"],
-    "ritual_set_16QTableWidgetItem4view": ["nothing", "address", "address"],
-    "ritual_get_16QTableWidgetItem1d": ["address", "address"],
-    "ritual_set_16QTableWidgetItem1d": ["nothing", "address", "address"],
-    "ritual_get_16QTableWidgetItem9itemFlags": ["int", "address"],
-    "ritual_set_16QTableWidgetItem9itemFlags": ["nothing", "address", "int"],
-    "ritual_own_ZN16QTableWidgetItem4readER11QDataStream": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK16QTableWidgetItem5writeER11QDataStream": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QTableWidgetItem": ["address"],
     "ritual_list_meta_type_QTableWidgetItem_ptr": ["address"],
     "ritual_list_meta_sequence_QTableWidgetItem_ptr": ["address"]
   }

@@ -39,9 +39,6 @@
     "ritual_ZN10Qt3DRender16QScreenRayCaster15positionChangedERK6QPoint": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender16QScreenRayCasterC1ERNS_25QAbstractRayCasterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DRender_QScreenRayCaster": [
       "bool", "address", "chars", "address"
     ],

@@ -26,9 +26,6 @@
     "ritual_ZNK36QWebEngineClientCertificateSelection12certificatesEv": [
       "address", "address"
     ],
-    "ritual_ZN36QWebEngineClientCertificateSelectionC1E14QSharedPointerIN15QtWebEngineCore26ClientCertSelectControllerEE": [
-      "address", "address"
-    ],
     "ritual_meta_type_QWebEngineClientCertificateSelection": ["address"]
   }
 }

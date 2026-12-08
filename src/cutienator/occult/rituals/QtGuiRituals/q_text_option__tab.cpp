@@ -2,6 +2,8 @@
 //  QtGui/qtextoption.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtextoption.h>
 #include <QtCore/qchar.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextOption::Tab::Tab()
 extern "C" Q_DECL_EXPORT
@@ -34,23 +36,17 @@ bool ritual_ZNK11QTextOption3TabneERKS0_(
   return self->operator!=(*other);
 }
 
-//  QTextOption::Tab::~Tab()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QTextOption3TabD1Ev(QTextOption::Tab *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QTextOption::Tab::Tab(const QTextOption::Tab &other)
 extern "C" Q_DECL_EXPORT
 QTextOption::Tab *ritual_ZN11QTextOption3TabC1ERKS0_(
     const QTextOption::Tab *other) {
   return new QTextOption::Tab(*other);
+}
+
+//  QTextOption::Tab::~Tab()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QTextOption3TabD1Ev(QTextOption::Tab *self) {
+  delete self;
 }
 
 //  reads the data member qreal QTextOption::Tab::position
@@ -96,6 +92,12 @@ void ritual_set_11QTextOption3Tab9delimiter(
   self->delimiter = *value;
 }
 
+//  the QMetaType of QTextOption::Tab, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextOption_Tab() {
+  return new QMetaType(QMetaType::fromType<QTextOption::Tab>());
+}
+
 //  QList<QTextOption::Tab>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QTextOption::Tab> *ritual_list_make_QTextOption__Tab() {
@@ -129,18 +131,6 @@ QTextOption::Tab *ritual_list_at_QTextOption__Tab(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextOption__Tab(QList<QTextOption::Tab> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QTextOption::Tab, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTextOption_Tab() {
-  return new QMetaType(QMetaType::fromType<QTextOption::Tab>());
 }
 
 //  the QMetaType of QList<QTextOption::Tab>, as QMetaType::fromType gives it

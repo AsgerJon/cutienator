@@ -7,6 +7,7 @@
     "ritual_ZN26QAccessibleActionInterface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN26QAccessibleActionInterfaceC1Ev": ["address"],
     "ritual_ZN26QAccessibleActionInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZNK26QAccessibleActionInterface11actionNamesEv": [
       "address", "address"
@@ -39,13 +40,12 @@
     "ritual_take_QAccessibleActionInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QAccessibleActionInterface": ["address"],
     "ritual_own_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString": [
       "text", "address", "text"
     ],
     "ritual_own_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString": [
       "text", "address", "text"
-    ],
-    "ritual_ZN26QAccessibleActionInterfaceC1Ev": ["address"],
-    "ritual_meta_type_QAccessibleActionInterface": ["address"]
+    ]
   }
 }

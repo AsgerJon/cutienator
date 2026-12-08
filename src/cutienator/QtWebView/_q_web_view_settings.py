@@ -9,13 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QWebViewSettings(CuteMixin, metaclass=MetaCute):
@@ -27,22 +24,14 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebViewSettings that has a ritual and that Python
-  can call so far, 4 names in all: 'testAttribute', 'setAttribute',
-  'doSetAttribute', 'doTestAttribute'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QWebViewSettings::~QWebViewSettings()': the destructor: Python
-    never removes a C++ QWebViewSettings.
+  can call so far, 2 names in all: 'testAttribute', 'setAttribute'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
 
-  8 of the 13 functions Qt declares: 4 forbidden; 3 not a gap; 1 the class is
-  abstract, so C++ cannot make one, and the Cute++ class does not fill in
-  every function it leaves open.
+  11 of the 13 functions Qt declares: 7 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -55,9 +44,6 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebViewSettings.
-  - Each name of Qt's QWebViewSettings that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QWebViewSettings, each a class in here as in
@@ -88,24 +74,15 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   __qt_class__ = 'QWebViewSettings'
 
   #  The functions Qt calls itself that QWebViewSettings is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
       'doSetAttribute': (
-          ('_ZN16QWebViewSettings14doSetAttributeENS_12WebAttributeEb',
-           ('nothing', 'nothing', ''),
-           (
-               ('int', 'enum', 'QtWebView:QWebViewSettings.WebAttribute'),
-               ('bool', 'number', ''),
-           )),
+          'void QWebViewSettings::doSetAttribute(WebAttribute, bool)',
       ),
       'doTestAttribute': (
-          ('_ZNK16QWebViewSettings15doTestAttributeENS_12WebAttributeE',
-           ('bool', 'number', ''),
-           (
-               ('int', 'enum', 'QtWebView:QWebViewSettings.WebAttribute'),
-           )),
+          'bool QWebViewSettings::doTestAttribute(WebAttribute) const',
       ),
   }
 
@@ -141,25 +118,6 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QWebViewSettings13testAttributeENS_12WebAttributeE',
         attribute.value,
     )
-
-  @overload(WebAttribute)
-  @abstract
-  def doTestAttribute(self, a: WebAttribute) -> bool:
-    """
-    Qt's 'bool QWebViewSettings::doTestAttribute(WebAttribute a) const', an
-    abstract method: a class built on QWebViewSettings writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebviewsettings.html#doTestAttribute
-
-    Parameters
-    ----------
-
-    a : WebAttribute
-      Passed on as its number.
-    """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,19 +159,6 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
-    """
-    Qt's 'QWebViewSettings::QWebViewSettings()': the class is abstract, so
-    C++ cannot make one, and the Cute++ class does not fill in every function
-    it leaves open.
-    """
-    raise NotImplementedError(
-        "'QWebViewSettings.__init__' has no cute function yet. Qt's "
-        "'QWebViewSettings::QWebViewSettings()': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,25 +178,3 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(WebAttribute, bool)
-  @abstract
-  def doSetAttribute(self, a: WebAttribute, v: bool) -> None:
-    """
-    Qt's 'void QWebViewSettings::doSetAttribute(WebAttribute a, bool v)', an
-    abstract method: a class built on QWebViewSettings writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebviewsettings.html#doSetAttribute
-
-    Parameters
-    ----------
-
-    a : WebAttribute
-      Passed on as its number.
-
-    v : bool
-      Passed on as it is.
-    """

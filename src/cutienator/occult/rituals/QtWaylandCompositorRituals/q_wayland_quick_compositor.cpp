@@ -157,10 +157,10 @@ public:
   //  void QWaylandQuickCompositor::create()
   void create() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall0 call = reinterpret_cast<CuteQWaylandQuickCompositorCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall0 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQuickCompositor::create();
   }
@@ -173,10 +173,10 @@ public:
       QWaylandSurfaceGrabber *grabber,
       const QWaylandBufferRef &buffer) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall1 call = reinterpret_cast<CuteQWaylandQuickCompositorCall1>(taken[1]);
-      call(this, grabber, &buffer, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall1 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall1>(taken[1]);
+      cuteCall(this, grabber, &buffer, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQuickCompositor::grabSurface(grabber, buffer);
   }
@@ -186,10 +186,10 @@ public:
   //  void QWaylandQuickCompositor::classBegin()
   void classBegin() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall2 call = reinterpret_cast<CuteQWaylandQuickCompositorCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall2 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQuickCompositor::classBegin();
   }
@@ -199,10 +199,10 @@ public:
   //  void QWaylandQuickCompositor::componentComplete()
   void componentComplete() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall3 call = reinterpret_cast<CuteQWaylandQuickCompositorCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall3 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandQuickCompositor::componentComplete();
   }
@@ -212,10 +212,10 @@ public:
   //      *mimeData)
   void retainedSelectionReceived(QMimeData *mimeData) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall4 call = reinterpret_cast<CuteQWaylandQuickCompositorCall4>(taken[4]);
-      call(this, mimeData, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall4 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall4>(taken[4]);
+      cuteCall(this, mimeData, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandCompositor::retainedSelectionReceived(mimeData);
   }
@@ -223,10 +223,10 @@ public:
   //  QWaylandSeat *QWaylandCompositor::createSeat()
   QWaylandSeat *createSeat() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall5 call = reinterpret_cast<CuteQWaylandQuickCompositorCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWaylandSeat *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall5 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandSeat *>(cuteGiven);
     }
     return QWaylandCompositor::createSeat();
   }
@@ -235,10 +235,10 @@ public:
   //      *seat)
   QWaylandPointer *createPointerDevice(QWaylandSeat *seat) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall6 call = reinterpret_cast<CuteQWaylandQuickCompositorCall6>(taken[6]);
-      void * given = call(this, seat, &handled);
-      if (handled) return static_cast<QWaylandPointer *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall6 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, seat, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandPointer *>(cuteGiven);
     }
     return QWaylandCompositor::createPointerDevice(seat);
   }
@@ -247,10 +247,10 @@ public:
   //      *QWaylandCompositor::createKeyboardDevice(QWaylandSeat *seat)
   QWaylandKeyboard *createKeyboardDevice(QWaylandSeat *seat) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall7 call = reinterpret_cast<CuteQWaylandQuickCompositorCall7>(taken[7]);
-      void * given = call(this, seat, &handled);
-      if (handled) return static_cast<QWaylandKeyboard *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall7 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, seat, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandKeyboard *>(cuteGiven);
     }
     return QWaylandCompositor::createKeyboardDevice(seat);
   }
@@ -259,10 +259,10 @@ public:
   //      *seat)
   QWaylandTouch *createTouchDevice(QWaylandSeat *seat) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall8 call = reinterpret_cast<CuteQWaylandQuickCompositorCall8>(taken[8]);
-      void * given = call(this, seat, &handled);
-      if (handled) return static_cast<QWaylandTouch *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall8 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, seat, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandTouch *>(cuteGiven);
     }
     return QWaylandCompositor::createTouchDevice(seat);
   }
@@ -271,10 +271,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall9 call = reinterpret_cast<CuteQWaylandQuickCompositorCall9>(taken[9]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall9 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -284,10 +284,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall10 call = reinterpret_cast<CuteQWaylandQuickCompositorCall10>(taken[10]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall10 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -297,10 +297,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall11 call = reinterpret_cast<CuteQWaylandQuickCompositorCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall11 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -310,10 +310,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall12 call = reinterpret_cast<CuteQWaylandQuickCompositorCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall12 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -323,10 +323,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall13 call = reinterpret_cast<CuteQWaylandQuickCompositorCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall13 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -336,10 +336,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall14 call = reinterpret_cast<CuteQWaylandQuickCompositorCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall14 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -349,10 +349,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQWaylandQuickCompositorCall15 call = reinterpret_cast<CuteQWaylandQuickCompositorCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandQuickCompositorCall15 cuteCall = reinterpret_cast<CuteQWaylandQuickCompositorCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

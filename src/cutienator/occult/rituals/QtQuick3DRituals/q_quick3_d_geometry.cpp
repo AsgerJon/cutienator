@@ -366,26 +366,8 @@ QString *ritual_ZN16QQuick3DGeometry2trEPKcS1_i(
   return new QString(QQuick3DGeometry::tr(s, c, n));
 }
 
-//  QQuick3DGeometryPrivate *QQuick3DGeometry::d_func()
-extern "C" Q_DECL_EXPORT
-QQuick3DGeometryPrivate *ritual_ZN16QQuick3DGeometry6d_funcEv(
-    QQuick3DGeometry *self) {
-  return self->d_func();
-}
 
-//  const QQuick3DGeometryPrivate *QQuick3DGeometry::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuick3DGeometryPrivate *ritual_ZNK16QQuick3DGeometry6d_funcEv(
-    const QQuick3DGeometry *self) {
-  return self->d_func();
-}
 
-//  void QQuick3DGeometry::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QQuick3DGeometry24qt_qmlMarker_uncreatableEv(
-    QQuick3DGeometry *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QQuick3DGeometry::QQuick3DGeometry(QQuick3DObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -673,14 +655,6 @@ void ritual_ZN16QQuick3DGeometry15geometryChangedEv(QQuick3DGeometry *self) {
   self->geometryChanged();
 }
 
-//  QSSGRenderGraphObject
-//      *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)
-extern "C" Q_DECL_EXPORT
-QSSGRenderGraphObject *ritual_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRenderGraphObject(
-    QQuick3DGeometry *self,
-    QSSGRenderGraphObject *node) {
-  return self->updateSpatialNode(node);
-}
 
 //  void QQuick3DGeometry::markAllDirty()
 extern "C" Q_DECL_EXPORT

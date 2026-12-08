@@ -124,14 +124,6 @@ bool ritual_ZneRK33QWebEngineFileSystemAccessRequestS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QWebEngineFileSystemAccessRequest::QWebEngineFileSystemAccessRequest(std:
-//      :shared_ptr<QtWebEngineCore::FileSystemAccessPermissionRequestControl
-//      ler> a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineFileSystemAccessRequest *ritual_ZN33QWebEngineFileSystemAccessRequestC1ESt10shared_ptrIN15QtWebEngineCore43FileSystemAccessPermissionRequestControllerEE(
-    const std::shared_ptr<QtWebEngineCore::FileSystemAccessPermissionRequestController> *a0) {
-  return new QWebEngineFileSystemAccessRequest(*a0);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -57,30 +57,6 @@
     "ritual_ZNK28QWebEngineContextMenuRequest9editFlagsEv": [
       "int", "address"
     ],
-    "ritual_ZNK28QWebEngineContextMenuRequest15filteredLinkUrlEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest7altTextEv": [
-      "text", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest9titleTextEv": [
-      "text", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest11referrerUrlEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest14referrerPolicyEv": [
-      "int", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest15hasImageContentEv": [
-      "bool", "address"
-    ],
-    "ritual_ZNK28QWebEngineContextMenuRequest17suggestedFileNameEv": [
-      "text", "address"
-    ],
-    "ritual_ZN28QWebEngineContextMenuRequestC1EP35QWebEngineContextMenuRequestPrivate": [
-      "address", "address"
-    ],
     "ritual_take_QWebEngineContextMenuRequest": [
       "bool", "address", "chars", "address"
     ],

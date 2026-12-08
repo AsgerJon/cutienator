@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPointF, QRectF
   from . import QFont, QGlyphRun, QPaintDevice, QPainter, QRawFont
-  from . import QTextBlock, QTextEngine, QTextLine, QTextOption
+  from . import QTextBlock, QTextLine, QTextOption
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +36,6 @@ else:
   QRawFont = WAIT['QRawFont']
   QRectF = WAIT['QRectF']
   QTextBlock = WAIT['QTextBlock']
-  QTextEngine = WAIT['QTextEngine']
   QTextOption = WAIT['QTextOption']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +52,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextLayout that has a ritual and that Python can
-  call so far, 39 names in all: 'setFont', 'font', 'setRawFont', 'setText',
+  call so far, 38 names in all: 'setFont', 'font', 'setRawFont', 'setText',
   'text', 'setTextOption', 'textOption', 'setPreeditArea',
   'preeditAreaPosition', 'preeditAreaText', 'setFormats', 'formats',
   'clearFormats', 'setCacheEnabled', 'cacheEnabled', 'setCursorMoveStyle',
@@ -61,10 +60,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   'lineCount', 'lineAt', 'lineForTextPosition', 'isValidCursorPosition',
   'nextCursorPosition', 'previousCursorPosition', 'leftCursorPosition',
   'rightCursorPosition', 'draw', 'drawCursor', 'position', 'setPosition',
-  'boundingRect', 'minimumWidth', 'maximumWidth', 'glyphRuns', 'engine',
-  'setFlags'. It can be made from Python, in 5 ways; see '__init__'. The data
-  members of Qt's QTextLayout that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  'boundingRect', 'minimumWidth', 'maximumWidth', 'glyphRuns', 'setFlags'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +72,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 49 functions Qt declares: 2 forbidden.
+  4 of the 49 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -456,35 +453,19 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QTextLayout is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('str', 'QTextBlock', 'QTextEngine',)
+  __implicit_from__ = ('str', 'QTextBlock',)
 
   #  Fallback Variables
 
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextLayout, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QTextEngine]:
-    """
-    Reads Qt's data member 'QTextEngine * QTextLayout::d'.
-    """
-    #  reads the data member QTextEngine * QTextLayout::d
-    address = self.uglySide.call('ritual_get_11QTextLayout1d')
-    from . import QTextEngine
-    return QTextEngine._cuteAt(address)
 
   def font(self) -> QFont:
     """
@@ -909,39 +890,9 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     from . import QGlyphRun
     return QList[QGlyphRun]._cuteOwning(address)
 
-  def engine(self) -> Optional[QTextEngine]:
-    """
-    Calls Qt's 'QTextEngine *QTextLayout::engine() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#engine
-
-    Returns
-    -------
-
-    Optional[QTextEngine]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextEngine *QTextLayout::engine() const
-    address = self.uglySide.call('ritual_ZNK11QTextLayout6engineEv')
-    from . import QTextEngine
-    return QTextEngine._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QTextEngine) -> None:
-    """
-    Writes Qt's data member 'QTextEngine * QTextLayout::d'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QTextEngine
-    if not isinstance(value, (QTextEngine, NoneType)):
-      raise TypeException('d', value, QTextEngine, NoneType)
-    #  writes the data member QTextEngine * QTextLayout::d
-    self.uglySide.call('ritual_set_11QTextLayout1d', self._addressOf(value))
 
   @overload(QFont)
   def setFont(self, f: QFont) -> None:
@@ -1114,8 +1065,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextLayout::setPosition(const QPointF &p)
     self.uglySide.call(
-        'ritual_ZN11QTextLayout11setPositionERK7QPointF',
-        self._valueOf(p, 'QPointF'),
+        'ritual_ZN11QTextLayout11setPositionERK7QPointF', self._valueOf(p),
     )
 
   @overload(int)
@@ -1234,28 +1184,6 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  QTextLayout::QTextLayout(const QTextBlock &b)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),
-    ))
-
-  @overload(QTextEngine)
-  @overload(NoneType)
-  def __init__(self, e: Optional[QTextEngine]) -> None:
-    """
-    Notes what was given, for Qt's 'QTextLayout::QTextLayout(QTextEngine
-    *e)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextlayout.html#QTextLayout
-
-    Parameters
-    ----------
-
-    e : Optional[QTextEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextLayout::QTextLayout(QTextEngine *e)
-    self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLayoutC1EP11QTextEngine',
-        self._addressOf(e),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1381,8 +1309,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZNK11QTextLayout4drawEP8QPainterRK7QPointFRK5QListINS_11For'
         'matRangeEERK6QRectF',
-        self._addressOf(p), self._valueOf(pos, 'QPointF'),
-        self._valueOf(selections), self._valueOf(clip),
+        self._addressOf(p), self._valueOf(pos), self._valueOf(selections),
+        self._valueOf(clip),
     )
 
   @overload(QPainter, QPointF, int)
@@ -1417,7 +1345,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #      cursorPosition) const
     self.uglySide.call(
         'ritual_ZNK11QTextLayout10drawCursorEP8QPainterRK7QPointFi',
-        self._addressOf(p), self._valueOf(pos, 'QPointF'), cursorPosition,
+        self._addressOf(p), self._valueOf(pos), cursorPosition,
     )
 
   @overload(QPainter, QPointF, int, int)
@@ -1456,6 +1384,5 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #      cursorPosition, int width) const
     self.uglySide.call(
         'ritual_ZNK11QTextLayout10drawCursorEP8QPainterRK7QPointFii',
-        self._addressOf(p), self._valueOf(pos, 'QPointF'), cursorPosition,
-        width,
+        self._addressOf(p), self._valueOf(pos), cursorPosition, width,
     )

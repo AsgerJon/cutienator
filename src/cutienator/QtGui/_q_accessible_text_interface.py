@@ -329,8 +329,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11Q'
           'Accessible16TextBoundaryTypeEPiS2_')
-    given = self._callAs(
-        'QAccessibleTextInterface', ritual,
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -378,8 +378,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QA'
           'ccessible16TextBoundaryTypeEPiS2_')
-    given = self._callAs(
-        'QAccessibleTextInterface', ritual,
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -427,8 +427,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAcce'
           'ssible16TextBoundaryTypeEPiS2_')
-    given = self._callAs(
-        'QAccessibleTextInterface', ritual,
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )

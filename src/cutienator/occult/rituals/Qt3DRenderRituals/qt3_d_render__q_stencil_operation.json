@@ -27,12 +27,6 @@
     "ritual_ZNK10Qt3DRender17QStencilOperation4backEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender17QStencilOperation6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender17QStencilOperation6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QStencilOperation": [
       "bool", "address", "chars", "address"
     ],

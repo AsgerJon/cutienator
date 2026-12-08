@@ -80,19 +80,6 @@ QUrl *ritual_ZNK27QWebEngineFullScreenRequest6originEv(
   return new QUrl(self->origin());
 }
 
-//  QWebEngineFullScreenRequest::QWebEngineFullScreenRequest(const QUrl
-//      &origin, bool toggleOn, const std::function<void (bool)>
-//      &setFullScreenCallback)
-extern "C" Q_DECL_EXPORT
-QWebEngineFullScreenRequest *ritual_ZN27QWebEngineFullScreenRequestC1ERK4QUrlbRKSt8functionIFvbEE(
-    const QUrl *origin,
-    bool toggleOn,
-    const std::function<void (bool)> *setFullScreenCallback) {
-  return new QWebEngineFullScreenRequest(
-      *origin,
-      toggleOn,
-      *setFullScreenCallback);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

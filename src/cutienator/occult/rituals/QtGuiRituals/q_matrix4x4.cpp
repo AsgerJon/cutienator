@@ -694,22 +694,7 @@ int ritual_ZNK10QMatrix4x45flagsEv(const QMatrix4x4 *self) {
   return static_cast<int>(self->flags().toInt());
 }
 
-//  QMatrix4x4 QMatrix4x4::orthonormalInverse() const
-extern "C" Q_DECL_EXPORT
-QMatrix4x4 *ritual_ZNK10QMatrix4x418orthonormalInverseEv(
-    const QMatrix4x4 *self) {
-  return new QMatrix4x4(self->orthonormalInverse());
-}
 
-//  void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK10QMatrix4x420toGenericMatrix_implEPfii(
-    const QMatrix4x4 *self,
-    float *dst,
-    int n,
-    int m) {
-  self->toGenericMatrix_impl(dst, n, m);
-}
 
 //  QMatrix4x4::~QMatrix4x4()
 extern "C" Q_DECL_EXPORT
@@ -859,17 +844,7 @@ QMatrix4x4 *ritual_ZN10QMatrix4x4C1ERKS_(const QMatrix4x4 *other) {
   return new QMatrix4x4(*other);
 }
 
-//  reads the data member Flags QMatrix4x4::flagBits
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QMatrix4x48flagBits(QMatrix4x4 *self) {
-  return static_cast<int>(self->flagBits.toInt());
-}
 
-//  writes the data member Flags QMatrix4x4::flagBits
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QMatrix4x48flagBits(QMatrix4x4 *self, int value) {
-  self->flagBits = QFlags<QMatrix4x4::Flag>::fromInt(value);
-}
 
 #endif  // !defined(QT_NO_MATRIX4X4)
 

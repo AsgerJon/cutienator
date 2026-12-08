@@ -5,6 +5,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QStatusTipEvent that Python can take functions over in. Every QStatusTipEvent
 //  Python makes is one. Each function below asks the Python
@@ -37,10 +38,10 @@ public:
   //  QStatusTipEvent *QStatusTipEvent::clone() const
   QStatusTipEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQStatusTipEventCall0 call = reinterpret_cast<CuteQStatusTipEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QStatusTipEvent *>(given);
+      int cuteHandled = 0;
+      CuteQStatusTipEventCall0 cuteCall = reinterpret_cast<CuteQStatusTipEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QStatusTipEvent *>(cuteGiven);
     }
     return QStatusTipEvent::clone();
   }
@@ -49,10 +50,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQStatusTipEventCall1 call = reinterpret_cast<CuteQStatusTipEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStatusTipEventCall1 cuteCall = reinterpret_cast<CuteQStatusTipEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -109,49 +110,17 @@ bool ritual_take_QStatusTipEvent(
   return static_cast<CuteQStatusTipEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QStatusTipEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStatusTipEvent() {
+  return new QMetaType(QMetaType::fromType<QStatusTipEvent>());
+}
+
 //  QStatusTipEvent *QStatusTipEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QStatusTipEvent *ritual_own_ZNK15QStatusTipEvent5cloneEv(
     const QStatusTipEvent *self) {
   return self->QStatusTipEvent::clone();
-}
-
-#endif  // !defined(QT_NO_STATUSTIP)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_STATUSTIP)
-
-//  reads the data member QString QStatusTipEvent::m_tip
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_15QStatusTipEvent5m_tip(QStatusTipEvent *self) {
-  return new QString(self->m_tip);
-}
-
-//  writes the data member QString QStatusTipEvent::m_tip
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QStatusTipEvent5m_tip(
-    QStatusTipEvent *self,
-    const QString *value) {
-  self->m_tip = *value;
-}
-
-#endif  // !defined(QT_NO_STATUSTIP)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_STATUSTIP)
-
-//  the QMetaType of QStatusTipEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QStatusTipEvent() {
-  return new QMetaType(QMetaType::fromType<QStatusTipEvent>());
 }
 
 #endif  // !defined(QT_NO_STATUSTIP)

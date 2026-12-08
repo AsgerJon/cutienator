@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -19,15 +17,12 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiRenderBuffer
-  from ..QtGui import QRhiRenderTarget, QRhiTexture
   from . import QQuickRhiItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQuickRhiItem = WAIT['QQuickRhiItem']
-  QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,12 +38,8 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRhiItemRenderer that has a ritual and that
-  Python can call so far, 10 names in all: 'initialize', 'synchronize',
-  'render', 'update', 'rhi', 'colorTexture', 'msaaColorBuffer',
-  'resolveTexture', 'depthStencilBuffer', 'renderTarget'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickRhiItemRenderer that Python can read are attributes, 1 in all:
-  'node'; see the section 'NAMESPACE'.
+  Python can call so far, 2 names in all: 'synchronize', 'update'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +50,7 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 4 forbidden.
+  12 of the 16 functions Qt declares: 8 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -92,29 +83,28 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QQuickRhiItemRenderer'
 
   #  The functions Qt calls itself that QQuickRhiItemRenderer is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'initialize': (
+          'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *)',
+      ),
+      'render': (
+          'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *)',
+      ),
+  }
+
+  #  The functions Qt calls itself that QQuickRhiItemRenderer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
-      'initialize': (
-          ('_ZN21QQuickRhiItemRenderer10initializeEP17QRhiCommandBuffer',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
-           )),
-      ),
       'synchronize': (
           ('_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem',
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtQuick:QQuickRhiItem'),
-           )),
-      ),
-      'render': (
-          ('_ZN21QQuickRhiItemRenderer6renderEP17QRhiCommandBuffer',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
            )),
       ),
   }
@@ -124,12 +114,6 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQuickRhiItemRenderer, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  node = Field()
 
   #  Virtual Variables
 
@@ -137,160 +121,9 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @node.GET
-  def _getNode(self) -> Optional[QQuickRhiItemNode]:
-    """
-    Reads Qt's data member 'QQuickRhiItemNode * QQuickRhiItemRenderer::node'.
-    """
-    #  reads the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
-    address = self.uglySide.call('ritual_get_21QQuickRhiItemRenderer4node')
-    from . import QQuickRhiItemNode
-    return QQuickRhiItemNode._cuteAt(address)
-
-  def rhi(self) -> Optional[QRhi]:
-    """
-    Calls Qt's 'QRhi *QQuickRhiItemRenderer::rhi() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#rhi
-
-    Returns
-    -------
-
-    Optional[QRhi]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhi *QQuickRhiItemRenderer::rhi() const
-    address = self.uglySide.call('ritual_ZNK21QQuickRhiItemRenderer3rhiEv')
-    from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
-
-  def colorTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QQuickRhiItemRenderer::colorTexture() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#colorTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QQuickRhiItemRenderer::colorTexture() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QQuickRhiItemRenderer12colorTextureEv',
-    )
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
-
-  def msaaColorBuffer(self) -> Optional[QRhiRenderBuffer]:
-    """
-    Calls Qt's 'QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#msaaColorBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiRenderBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QQuickRhiItemRenderer15msaaColorBufferEv',
-    )
-    from ..QtGui import QRhiRenderBuffer
-    return QRhiRenderBuffer._cuteAt(address)
-
-  def resolveTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QQuickRhiItemRenderer::resolveTexture() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#resolveTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QQuickRhiItemRenderer::resolveTexture() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QQuickRhiItemRenderer14resolveTextureEv',
-    )
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
-
-  def depthStencilBuffer(self) -> Optional[QRhiRenderBuffer]:
-    """
-    Calls Qt's 'QRhiRenderBuffer *QQuickRhiItemRenderer::depthStencilBuffer()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#depthStencilBuffer
-
-    Returns
-    -------
-
-    Optional[QRhiRenderBuffer]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderBuffer *QQuickRhiItemRenderer::depthStencilBuffer() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QQuickRhiItemRenderer18depthStencilBufferEv',
-    )
-    from ..QtGui import QRhiRenderBuffer
-    return QRhiRenderBuffer._cuteAt(address)
-
-  def renderTarget(self) -> Optional[QRhiRenderTarget]:
-    """
-    Calls Qt's 'QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#renderTarget
-
-    Returns
-    -------
-
-    Optional[QRhiRenderTarget]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QQuickRhiItemRenderer12renderTargetEv',
-    )
-    from ..QtGui import QRhiRenderTarget
-    return QRhiRenderTarget._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @node.SET
-  def _setNode(self, value: QQuickRhiItemNode) -> None:
-    """
-    Writes Qt's data member 'QQuickRhiItemNode *
-    QQuickRhiItemRenderer::node'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QQuickRhiItemNode
-    if not isinstance(value, (QQuickRhiItemNode, NoneType)):
-      raise TypeException('node', value, QQuickRhiItemNode, NoneType)
-    #  writes the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
-    self.uglySide.call(
-        'ritual_set_21QQuickRhiItemRenderer4node', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,27 +172,6 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  @abstract
-  def initialize(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Qt's 'void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)', an
-    abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#initialize
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-
   @overload(QQuickRhiItem)
   @overload(NoneType)
   @abstract
@@ -377,26 +189,6 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
     ----------
 
     item : Optional[QQuickRhiItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  @abstract
-  def render(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Qt's 'void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)', an
-    abstract method: a class built on QQuickRhiItemRenderer writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitemrenderer.html#render
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """

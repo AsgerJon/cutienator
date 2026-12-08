@@ -2536,14 +2536,6 @@ QVariant *ritual_ZNK13QGraphicsItem9extensionERK8QVariant(
   return new QVariant(self->extension(*variant));
 }
 
-//  QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QGraphicsItem *ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_(
-    QGraphicsItemPrivate *dd,
-    QGraphicsItem *parent) {
-  return new CuteQGraphicsItem(*dd, parent);
-}
 
 //  void QGraphicsItem::addToIndex()
 extern "C" Q_DECL_EXPORT
@@ -2563,19 +2555,7 @@ void ritual_ZN13QGraphicsItem21prepareGeometryChangeEv(QGraphicsItem *self) {
   self->prepareGeometryChange();
 }
 
-//  QGraphicsItemPrivate *QGraphicsItem::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsItemPrivate *ritual_ZN13QGraphicsItem6d_funcEv(
-    QGraphicsItem *self) {
-  return self->d_func();
-}
 
-//  const QGraphicsItemPrivate *QGraphicsItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsItemPrivate *ritual_ZNK13QGraphicsItem6d_funcEv(
-    const QGraphicsItem *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQGraphicsItem, for the function named by
 //      the key

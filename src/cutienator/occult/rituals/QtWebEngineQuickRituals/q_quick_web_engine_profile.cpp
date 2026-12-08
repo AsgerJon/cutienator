@@ -90,10 +90,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall0 call = reinterpret_cast<CuteQQuickWebEngineProfileCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall0 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -103,10 +103,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall1 call = reinterpret_cast<CuteQQuickWebEngineProfileCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall1 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -116,10 +116,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall2 call = reinterpret_cast<CuteQQuickWebEngineProfileCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall2 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -129,10 +129,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall3 call = reinterpret_cast<CuteQQuickWebEngineProfileCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall3 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -142,10 +142,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall4 call = reinterpret_cast<CuteQQuickWebEngineProfileCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall4 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall5 call = reinterpret_cast<CuteQQuickWebEngineProfileCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall5 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickWebEngineProfileCall6 call = reinterpret_cast<CuteQQuickWebEngineProfileCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWebEngineProfileCall6 cuteCall = reinterpret_cast<CuteQQuickWebEngineProfileCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -538,14 +538,6 @@ bool ritual_ZNK22QQuickWebEngineProfile19isSpellCheckEnabledEv(
   return self->isSpellCheckEnabled();
 }
 
-//  QQuickWebEngineScriptCollection *QQuickWebEngineProfile::userScripts()
-//      const
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineScriptCollection *ritual_ZNK22QQuickWebEngineProfile11userScriptsEv(
-    const QQuickWebEngineProfile *self) {
-  return self->userScripts();
-}
-
 //  QString QQuickWebEngineProfile::downloadPath() const
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK22QQuickWebEngineProfile12downloadPathEv(
@@ -782,37 +774,6 @@ void ritual_ZN22QQuickWebEngineProfile19presentNotificationEP22QWebEngineNotific
     QQuickWebEngineProfile *self,
     QWebEngineNotification *notification) {
   self->presentNotification(notification);
-}
-
-//  QQuickWebEngineProfilePrivate *QQuickWebEngineProfile::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineProfilePrivate *ritual_ZN22QQuickWebEngineProfile6d_funcEv(
-    QQuickWebEngineProfile *self) {
-  return self->d_func();
-}
-
-//  const QQuickWebEngineProfilePrivate *QQuickWebEngineProfile::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QQuickWebEngineProfilePrivate *ritual_ZNK22QQuickWebEngineProfile6d_funcEv(
-    const QQuickWebEngineProfile *self) {
-  return self->d_func();
-}
-
-//  QQuickWebEngineProfile::QQuickWebEngineProfile(QQuickWebEngineProfilePriv
-//      ate *a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineProfile *ritual_ZN22QQuickWebEngineProfileC1EP29QQuickWebEngineProfilePrivateP7QObject(
-    QQuickWebEngineProfilePrivate *a0,
-    QObject *parent) {
-  return new CuteQQuickWebEngineProfile(a0, parent);
-}
-
-//  QQuickWebEngineSettings *QQuickWebEngineProfile::settings() const
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineSettings *ritual_ZNK22QQuickWebEngineProfile8settingsEv(
-    const QQuickWebEngineProfile *self) {
-  return self->settings();
 }
 
 //  a Python function taken by a CuteQQuickWebEngineProfile, for the function

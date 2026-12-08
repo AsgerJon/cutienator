@@ -7,6 +7,7 @@
 #include <QtDataVisualization/qvalue3daxis.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -831,19 +832,6 @@ void ritual_ZN10Q3DScatter21selectedSeriesChangedEP16QScatter3DSeries(
     Q3DScatter *self,
     QScatter3DSeries *series) {
   self->selectedSeriesChanged(series);
-}
-
-//  Q3DScatterPrivate *Q3DScatter::dptr()
-extern "C" Q_DECL_EXPORT
-Q3DScatterPrivate *ritual_ZN10Q3DScatter4dptrEv(Q3DScatter *self) {
-  return self->dptr();
-}
-
-//  const Q3DScatterPrivate *Q3DScatter::dptrc() const
-extern "C" Q_DECL_EXPORT
-const Q3DScatterPrivate *ritual_ZNK10Q3DScatter5dptrcEv(
-    const Q3DScatter *self) {
-  return self->dptrc();
 }
 
 //  a Python function taken by a CuteQ3DScatter, for the function named by

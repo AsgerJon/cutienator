@@ -15,9 +15,6 @@
     "ritual_ZN18QQuickTextDocument2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QQuickTextDocument24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN18QQuickTextDocumentC1EP10QQuickItem": ["address", "address"],
     "ritual_ZNK18QQuickTextDocument6sourceEv": ["address", "address"],
     "ritual_ZN18QQuickTextDocument9setSourceERK4QUrl": [
@@ -47,8 +44,6 @@
     "ritual_ZN18QQuickTextDocument13statusChangedEv": ["nothing", "address"],
     "ritual_ZN18QQuickTextDocument18errorStringChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN18QQuickTextDocument6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QQuickTextDocument6d_funcEv": ["address", "address"]
+    ]
   }
 }

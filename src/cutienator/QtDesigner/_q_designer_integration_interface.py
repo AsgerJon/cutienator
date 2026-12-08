@@ -718,7 +718,7 @@ class QDesignerIntegrationInterface(QObject):
             'QtDesigner',
             'ritual_ZN29QDesignerIntegrationInterfaceC1EP28QDesignerFormEdi'
             'torInterfaceP7QObject',
-            self._addressOf(core), self._addressOf(parent, 'QObject'),
+            self._addressOf(core), self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,8 +815,8 @@ class QDesignerIntegrationInterface(QObject):
     self.uglySide.call(
         'ritual_ZN29QDesignerIntegrationInterface21emitObjectNameChangedEP2'
         '8QDesignerFormWindowInterfaceP7QObjectRK7QStringS6_',
-        self._addressOf(formWindow), self._addressOf(object, 'QObject'),
-        newName, oldName,
+        self._addressOf(formWindow), self._addressOf(object), newName,
+        oldName,
     )
 
   @overload(str, str, QStringList)
@@ -987,8 +987,8 @@ class QDesignerIntegrationInterface(QObject):
     self.uglySide.call(
         'ritual_ZN29QDesignerIntegrationInterface17objectNameChangedEP28QDe'
         'signerFormWindowInterfaceP7QObjectRK7QStringS6_',
-        self._addressOf(formWindow), self._addressOf(object, 'QObject'),
-        newName, oldName,
+        self._addressOf(formWindow), self._addressOf(object), newName,
+        oldName,
     )
 
   @overload(str, str)

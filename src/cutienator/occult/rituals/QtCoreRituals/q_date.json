@@ -4,7 +4,6 @@
     "QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN5QDateC1Ex": ["address", "long long"],
     "ritual_ZN5QDateC1Ev": ["address"],
     "ritual_ZN5QDateC1Eiii": ["address", "int", "int", "int"],
     "ritual_ZN5QDateC1Eiii9QCalendar": [
@@ -109,10 +108,6 @@
     "ritual_ZN5QDate10isLeapYearEi": ["bool", "int"],
     "ritual_ZN5QDate13fromJulianDayEx": ["address", "long long"],
     "ritual_ZNK5QDate11toJulianDayEv": ["long long", "address"],
-    "ritual_ZN5QDate6nullJdEv": ["long long"],
-    "ritual_ZN5QDate5minJdEv": ["long long"],
-    "ritual_ZN5QDate5maxJdEv": ["long long"],
-    "ritual_ZN5QDate11unixEpochJdEv": ["long long"],
     "ritual_ZeqRK5QDateS1_": ["bool", "address", "address"],
     "ritual_ZneRK5QDateS1_": ["bool", "address", "address"],
     "ritual_ZltRK5QDateS1_": ["bool", "address", "address"],
@@ -127,8 +122,6 @@
     "ritual_ZrsR11QDataStreamR5QDate": ["address", "address", "address"],
     "ritual_ZN5QDateD1Ev": ["nothing", "address"],
     "ritual_ZN5QDateC1ERKS_": ["address", "address"],
-    "ritual_get_5QDate2jd": ["long long", "address"],
-    "ritual_set_5QDate2jd": ["nothing", "address", "long long"],
     "ritual_meta_type_QDate": ["address"]
   }
 }

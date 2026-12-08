@@ -49,8 +49,6 @@
     "ritual_ZN15QSplitterHandle20closestLegalPositionEi": [
       "int", "address", "int"
     ],
-    "ritual_ZN15QSplitterHandle6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QSplitterHandle6d_funcEv": ["address", "address"],
     "ritual_take_QSplitterHandle": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSplitterHandle": ["address"],
     "ritual_own_ZNK15QSplitterHandle8sizeHintEv": ["address", "address"],

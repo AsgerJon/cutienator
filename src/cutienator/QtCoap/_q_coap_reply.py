@@ -15,21 +15,20 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QIODevice, QObject
+from ..QtCore import QIODevice
 from . import QtCoap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
-  from . import QCoapMessage, QCoapReplyPrivate, QCoapRequest
+  from . import QCoapMessage, QCoapRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QCoapMessage = WAIT['QCoapMessage']
-  QCoapReplyPrivate = WAIT['QCoapReplyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,11 +47,12 @@ class QCoapReply(QIODevice):
   -----------
 
   Every function of Qt's QCoapReply that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'responseCode',
+  call so far, 19 names in all: 'metaObject', 'tr', 'responseCode',
   'message', 'request', 'url', 'method', 'errorReceived', 'isRunning',
   'isFinished', 'isAborted', 'isSuccessful', 'abortRequest', 'finished',
-  'notified', 'error', 'aborted', 'readData', 'writeData', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'notified', 'error', 'aborted', 'readData', 'writeData'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +63,11 @@ class QCoapReply(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCoapReply::~QCoapReply()': the destructor: Python never removes a
     C++ QCoapReply.
-  - Qt's 'const QCoapReplyPrivate *QCoapReply::d_func() const': takes in
-    Python what 'QCoapReplyPrivate *QCoapReply::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 2 not a gap.
+  5 of the 27 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -338,37 +336,6 @@ class QCoapReply(QIODevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QCoapReplyPrivate)
-  @overload(QCoapReplyPrivate, QObject)
-  @overload(QCoapReplyPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QCoapReplyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QCoapReply::QCoapReply(QCoapReplyPrivate
-    &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapreply.html#QCoapReply
-
-    Parameters
-    ----------
-
-    dd : QCoapReplyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)
-    self._noteCreation(QCoapReply, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,21 +507,3 @@ class QCoapReply(QIODevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QCoapReply9writeDataEPKcx'
     return self.uglySide.call(ritual, data, len(data))
-
-  def d_func(self) -> Optional[QCoapReplyPrivate]:
-    """
-    Calls Qt's 'QCoapReplyPrivate *QCoapReply::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapreply.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapReplyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapReplyPrivate *QCoapReply::d_func()
-    address = self.uglySide.call('ritual_ZN10QCoapReply6d_funcEv')
-    from . import QCoapReplyPrivate
-    return QCoapReplyPrivate._cuteAt(address)

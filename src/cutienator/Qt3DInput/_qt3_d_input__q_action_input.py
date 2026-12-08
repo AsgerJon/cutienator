@@ -40,10 +40,9 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::QActionInput that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'sourceDevice',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'sourceDevice',
   'buttons', 'setSourceDevice', 'setButtons', 'sourceDeviceChanged',
-  'buttonsChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'buttonsChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QActionInput::~QActionInput()': the destructor: Python
     never removes a C++ Qt3DInput::QActionInput.
-  - Qt's 'const QActionInputPrivate *Qt3DInput::QActionInput::d_func()
-    const': takes in Python what 'QActionInputPrivate
-    *Qt3DInput::QActionInput::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -383,22 +379,3 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
         'ritual_ZN9Qt3DInput12QActionInput14buttonsChangedERK5QListIiE',
         self._valueOf(buttons),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QActionInputPrivate]:
-    """
-    Calls Qt's 'QActionInputPrivate *Qt3DInput::QActionInput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qactioninput.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QActionInputPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QActionInputPrivate *Qt3DInput::QActionInput::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput12QActionInput6d_funcEv',
-    )
-    return Qt3DInput.QActionInputPrivate._cuteAt(address)

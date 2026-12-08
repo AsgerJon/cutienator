@@ -4,7 +4,6 @@
 #include <QtCoap/qcoapresourcediscoveryreply.h>
 #include <QtCore/qstring.h>
 #include <QtCoap/qcoapresource.h>
-#include <QtCoap/qcoaprequest.h>
 #include <QtCore/qlist.h>
 
 //  const QMetaObject *QCoapResourceDiscoveryReply::metaObject() const
@@ -58,28 +57,4 @@ void ritual_ZN27QCoapResourceDiscoveryReply10discoveredEPS_5QListI13QCoapResourc
     QCoapResourceDiscoveryReply *reply,
     const QList<QCoapResource> *resources) {
   self->discovered(reply, *resources);
-}
-
-//  QCoapResourceDiscoveryReply::QCoapResourceDiscoveryReply(const
-//      QCoapRequest &request, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QCoapResourceDiscoveryReply *ritual_ZN27QCoapResourceDiscoveryReplyC1ERK12QCoapRequestP7QObject(
-    const QCoapRequest *request,
-    QObject *parent) {
-  return new QCoapResourceDiscoveryReply(*request, parent);
-}
-
-//  QCoapResourceDiscoveryReplyPrivate *QCoapResourceDiscoveryReply::d_func()
-extern "C" Q_DECL_EXPORT
-QCoapResourceDiscoveryReplyPrivate *ritual_ZN27QCoapResourceDiscoveryReply6d_funcEv(
-    QCoapResourceDiscoveryReply *self) {
-  return self->d_func();
-}
-
-//  const QCoapResourceDiscoveryReplyPrivate
-//      *QCoapResourceDiscoveryReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCoapResourceDiscoveryReplyPrivate *ritual_ZNK27QCoapResourceDiscoveryReply6d_funcEv(
-    const QCoapResourceDiscoveryReply *self) {
-  return self->d_func();
 }

@@ -13,12 +13,12 @@
     "ritual_ZNK14QDnsTextRecord4nameEv": ["text", "address"],
     "ritual_ZNK14QDnsTextRecord10timeToLiveEv": ["unsigned int", "address"],
     "ritual_ZNK14QDnsTextRecord6valuesEv": ["address", "address"],
+    "ritual_meta_type_QDnsTextRecord": ["address"],
     "ritual_list_make_QDnsTextRecord": ["address"],
     "ritual_list_add_QDnsTextRecord": ["nothing", "address", "address"],
     "ritual_list_size_QDnsTextRecord": ["long long", "address"],
     "ritual_list_at_QDnsTextRecord": ["address", "address", "long long"],
     "ritual_list_drop_QDnsTextRecord": ["nothing", "address"],
-    "ritual_meta_type_QDnsTextRecord": ["address"],
     "ritual_list_meta_type_QDnsTextRecord": ["address"],
     "ritual_list_meta_sequence_QDnsTextRecord": ["address"]
   }

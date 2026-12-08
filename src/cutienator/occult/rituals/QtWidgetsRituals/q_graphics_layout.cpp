@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsLayout that Python can take functions over in. Every QGraphicsLayout
 //  Python makes is one. Each function below asks the Python
@@ -353,35 +354,12 @@ bool ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv() {
   return QGraphicsLayout::instantInvalidatePropagation();
 }
 
-//  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
-//      QGraphicsLayoutItem *a1)
-extern "C" Q_DECL_EXPORT
-QGraphicsLayout *ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphicsLayoutItem(
-    QGraphicsLayoutPrivate *a0,
-    QGraphicsLayoutItem *a1) {
-  return new CuteQGraphicsLayout(*a0, a1);
-}
-
 //  void QGraphicsLayout::addChildLayoutItem(QGraphicsLayoutItem *layoutItem)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QGraphicsLayout18addChildLayoutItemEP19QGraphicsLayoutItem(
     QGraphicsLayout *self,
     QGraphicsLayoutItem *layoutItem) {
   self->addChildLayoutItem(layoutItem);
-}
-
-//  QGraphicsLayoutPrivate *QGraphicsLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsLayoutPrivate *ritual_ZN15QGraphicsLayout6d_funcEv(
-    QGraphicsLayout *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsLayoutPrivate *QGraphicsLayout::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsLayoutPrivate *ritual_ZNK15QGraphicsLayout6d_funcEv(
-    const QGraphicsLayout *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsLayout, for the function named
@@ -392,6 +370,24 @@ bool ritual_take_QGraphicsLayout(
     const char *key,
     void *call) {
   return static_cast<CuteQGraphicsLayout *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsLayout() {
+  return new QMetaType(QMetaType::fromType<QGraphicsLayout>());
+}
+
+//  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top, qreal
+//      *right, qreal *bottom) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_(
+    const QGraphicsLayout *self,
+    qreal *left,
+    qreal *top,
+    qreal *right,
+    qreal *bottom) {
+  self->QGraphicsLayout::getContentsMargins(left, top, right, bottom);
 }
 
 //  void QGraphicsLayout::invalidate()
@@ -413,36 +409,6 @@ void ritual_own_ZN15QGraphicsLayout11widgetEventEP6QEvent(
     QGraphicsLayout *self,
     QEvent *e) {
   self->QGraphicsLayout::widgetEvent(e);
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top, qreal
-//      *right, qreal *bottom) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_(
-    const QGraphicsLayout *self,
-    qreal *left,
-    qreal *top,
-    qreal *right,
-    qreal *bottom) {
-  self->QGraphicsLayout::getContentsMargins(left, top, right, bottom);
-}
-
-//  the QMetaType of QGraphicsLayout, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGraphicsLayout() {
-  return new QMetaType(QMetaType::fromType<QGraphicsLayout>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

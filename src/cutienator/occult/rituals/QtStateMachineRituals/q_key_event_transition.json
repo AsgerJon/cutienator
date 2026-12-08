@@ -46,8 +46,6 @@
     "ritual_ZN19QKeyEventTransition20bindableModifierMaskEv": [
       "address", "address"
     ],
-    "ritual_ZN19QKeyEventTransition6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QKeyEventTransition6d_funcEv": ["address", "address"],
     "ritual_drop_QKeyEventTransition__QBindable_int": ["nothing", "address"],
     "ritual_drop_QKeyEventTransition__QBindable_Qt_KeyboardModifiers": [
       "nothing", "address"

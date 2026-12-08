@@ -7,6 +7,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleImageInterface that Python can take functions over in. Every QAccessibleImageInterface
 //  Python makes is one. Each function below asks the Python
@@ -51,16 +52,16 @@ public:
   //  QString QAccessibleImageInterface::imageDescription() const
   QString imageDescription() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleImageInterfaceCall0 call = reinterpret_cast<CuteQAccessibleImageInterfaceCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQAccessibleImageInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleImageInterfaceCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -68,12 +69,12 @@ public:
   //  QSize QAccessibleImageInterface::imageSize() const
   QSize imageSize() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleImageInterfaceCall1 call = reinterpret_cast<CuteQAccessibleImageInterfaceCall1>(taken[1]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleImageInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleImageInterfaceCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSize();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -81,12 +82,12 @@ public:
   //  QPoint QAccessibleImageInterface::imagePosition() const
   QPoint imagePosition() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleImageInterfaceCall2 call = reinterpret_cast<CuteQAccessibleImageInterfaceCall2>(taken[2]);
-      const QPoint * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleImageInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleImageInterfaceCall2>(taken[2]);
+      const QPoint * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QPoint();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -134,16 +135,6 @@ bool ritual_take_QAccessibleImageInterface(
     void *call) {
   return static_cast<CuteQAccessibleImageInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleImageInterface, as QMetaType::fromType gives
 //      it

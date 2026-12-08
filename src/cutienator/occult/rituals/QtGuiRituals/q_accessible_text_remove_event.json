@@ -17,16 +17,18 @@
     "ritual_ZNK26QAccessibleTextRemoveEvent14changePositionEv": [
       "int", "address"
     ],
-    "ritual_take_QAccessibleTextRemoveEvent": [
-      "bool", "address", "chars", "address"
+    "ritual_get_26QAccessibleTextRemoveEvent10m_position": [
+      "int", "address"
     ],
-    "ritual_get_26QAccessibleTextRemoveEvent10m_position": ["int", "address"],
     "ritual_set_26QAccessibleTextRemoveEvent10m_position": [
       "nothing", "address", "int"
     ],
     "ritual_get_26QAccessibleTextRemoveEvent6m_text": ["text", "address"],
     "ritual_set_26QAccessibleTextRemoveEvent6m_text": [
       "nothing", "address", "text"
+    ],
+    "ritual_take_QAccessibleTextRemoveEvent": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QAccessibleTextRemoveEvent": ["address"]
   }

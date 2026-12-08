@@ -53,12 +53,6 @@
     "ritual_ZNK10Qt3DRender21QAbstractTextureImage13dataGeneratorEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender21QAbstractTextureImage6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender21QAbstractTextureImage6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QAbstractTextureImage": [
       "bool", "address", "chars", "address"
     ],

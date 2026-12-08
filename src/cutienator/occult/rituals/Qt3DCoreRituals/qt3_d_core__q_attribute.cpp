@@ -3,7 +3,9 @@
 #include <Qt3DCore/qattribute.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A Qt3DCore::QAttribute that Python can take functions over in. Every Qt3DCore::QAttribute
 //  Python makes is one. Each function below asks the Python
@@ -84,10 +86,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall0 call = reinterpret_cast<CuteQt3DCore_QAttributeCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -97,10 +99,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall1 call = reinterpret_cast<CuteQt3DCore_QAttributeCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -110,10 +112,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall2 call = reinterpret_cast<CuteQt3DCore_QAttributeCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -123,10 +125,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall3 call = reinterpret_cast<CuteQt3DCore_QAttributeCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -136,10 +138,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall4 call = reinterpret_cast<CuteQt3DCore_QAttributeCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -149,10 +151,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall5 call = reinterpret_cast<CuteQt3DCore_QAttributeCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall5 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -162,10 +164,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DCore_QAttributeCall6 call = reinterpret_cast<CuteQt3DCore_QAttributeCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAttributeCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QAttributeCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -598,20 +600,6 @@ void ritual_ZN8Qt3DCore10QAttribute20attributeTypeChangedENS0_13AttributeTypeE(
   self->attributeTypeChanged(attributeType);
 }
 
-//  QAttributePrivate *Qt3DCore::QAttribute::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAttributePrivate *ritual_ZN8Qt3DCore10QAttribute6d_funcEv(
-    Qt3DCore::QAttribute *self) {
-  return self->d_func();
-}
-
-//  const QAttributePrivate *Qt3DCore::QAttribute::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QAttributePrivate *ritual_ZNK8Qt3DCore10QAttribute6d_funcEv(
-    const Qt3DCore::QAttribute *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQt3DCore_QAttribute, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -628,12 +616,6 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_Qt3DCore_QAttribute() {
   return &Qt3DCore::QAttribute::staticMetaObject;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
 
 //  QList<Qt3DCore::QAttribute *>::QList()
 extern "C" Q_DECL_EXPORT
@@ -672,12 +654,6 @@ void ritual_list_drop_Qt3DCore__QAttribute_ptr(
     QList<Qt3DCore::QAttribute *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<Qt3DCore::QAttribute *>, as QMetaType::fromType
 //      gives it

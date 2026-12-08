@@ -14,8 +14,6 @@
     "ritual_ZN14QSqlQueryModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QSqlQueryModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QSqlQueryModel6d_funcEv": ["address", "address"],
     "ritual_ZN14QSqlQueryModelC1EP7QObject": ["address", "address"],
     "ritual_ZN14QSqlQueryModelD1Ev": ["nothing", "address"],
     "ritual_ZNK14QSqlQueryModel8rowCountERK11QModelIndex": [
@@ -88,9 +86,6 @@
     "ritual_ZN14QSqlQueryModel12setLastErrorERK9QSqlError": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSqlQueryModelC1ER21QSqlQueryModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QSqlQueryModel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSqlQueryModel": ["address"],
     "ritual_own_ZNK14QSqlQueryModel8rowCountERK11QModelIndex": [
@@ -121,10 +116,10 @@
     "ritual_own_ZNK14QSqlQueryModel12canFetchMoreERK11QModelIndex": [
       "bool", "address", "address"
     ],
+    "ritual_own_ZNK14QSqlQueryModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZN14QSqlQueryModel11queryChangeEv": ["nothing", "address"],
     "ritual_own_ZNK14QSqlQueryModel12indexInQueryERK11QModelIndex": [
       "address", "address", "address"
-    ],
-    "ritual_own_ZNK14QSqlQueryModel9roleNamesEv": ["address", "address"]
+    ]
   }
 }

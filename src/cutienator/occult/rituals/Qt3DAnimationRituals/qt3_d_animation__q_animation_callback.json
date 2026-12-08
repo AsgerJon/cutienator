@@ -11,10 +11,10 @@
     "ritual_ZN13Qt3DAnimation18QAnimationCallback12valueChangedERK8QVariant": [
       "nothing", "address", "address"
     ],
+    "ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev": ["address"],
     "ritual_take_Qt3DAnimation_QAnimationCallback": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev": ["address"],
     "ritual_meta_type_Qt3DAnimation_QAnimationCallback": ["address"]
   }
 }

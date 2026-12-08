@@ -88,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall0 call = reinterpret_cast<CuteQNearFieldTargetCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall0 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall1 call = reinterpret_cast<CuteQNearFieldTargetCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall1 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall2 call = reinterpret_cast<CuteQNearFieldTargetCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall2 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall3 call = reinterpret_cast<CuteQNearFieldTargetCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall3 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall4 call = reinterpret_cast<CuteQNearFieldTargetCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall4 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall5 call = reinterpret_cast<CuteQNearFieldTargetCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall5 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQNearFieldTargetCall6 call = reinterpret_cast<CuteQNearFieldTargetCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetCall6 cuteCall = reinterpret_cast<CuteQNearFieldTargetCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -257,20 +257,6 @@ QString *ritual_ZN16QNearFieldTarget2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QNearFieldTarget::tr(s, c, n));
-}
-
-//  QNearFieldTargetPrivate *QNearFieldTarget::d_func()
-extern "C" Q_DECL_EXPORT
-QNearFieldTargetPrivate *ritual_ZN16QNearFieldTarget6d_funcEv(
-    QNearFieldTarget *self) {
-  return self->d_func();
-}
-
-//  const QNearFieldTargetPrivate *QNearFieldTarget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNearFieldTargetPrivate *ritual_ZNK16QNearFieldTarget6d_funcEv(
-    const QNearFieldTarget *self) {
-  return self->d_func();
 }
 
 //  QNearFieldTarget::QNearFieldTarget(QObject *parent)
@@ -400,15 +386,6 @@ void ritual_ZN16QNearFieldTarget5errorENS_5ErrorERKNS_9RequestIdE(
   self->error(error, *id);
 }
 
-//  QNearFieldTarget::QNearFieldTarget(QNearFieldTargetPrivate *backend,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QNearFieldTarget *ritual_ZN16QNearFieldTargetC1EP23QNearFieldTargetPrivateP7QObject(
-    QNearFieldTargetPrivate *backend,
-    QObject *parent) {
-  return new CuteQNearFieldTarget(backend, parent);
-}
-
 //  a Python function taken by a CuteQNearFieldTarget, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -424,23 +401,4 @@ bool ritual_take_QNearFieldTarget(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QNearFieldTarget() {
   return &QNearFieldTarget::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QNearFieldTargetPrivate * QNearFieldTarget::d_ptr
-extern "C" Q_DECL_EXPORT
-QNearFieldTargetPrivate *ritual_get_16QNearFieldTarget5d_ptr(
-    QNearFieldTarget *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QNearFieldTargetPrivate * QNearFieldTarget::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QNearFieldTarget5d_ptr(
-    QNearFieldTarget *self,
-    QNearFieldTargetPrivate *value) {
-  self->d_ptr = value;
 }

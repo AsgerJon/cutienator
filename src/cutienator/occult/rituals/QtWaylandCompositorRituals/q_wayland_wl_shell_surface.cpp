@@ -116,20 +116,7 @@ QString *ritual_ZN22QWaylandWlShellSurface2trEPKcS1_i(
   return new QString(QWaylandWlShellSurface::tr(s, c, n));
 }
 
-//  QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandWlShellSurfacePrivate *ritual_ZN22QWaylandWlShellSurface6d_funcEv(
-    QWaylandWlShellSurface *self) {
-  return self->d_func();
-}
 
-//  const QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QWaylandWlShellSurfacePrivate *ritual_ZNK22QWaylandWlShellSurface6d_funcEv(
-    const QWaylandWlShellSurface *self) {
-  return self->d_func();
-}
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QQmlListProperty<QObject> QWaylandWlShellSurface::data()
@@ -422,12 +409,6 @@ void ritual_ZN22QWaylandWlShellSurface12setMaximizedEP14QWaylandOutput(
   self->setMaximized(output);
 }
 
-//  void QWaylandWlShellSurface::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN22QWaylandWlShellSurface10initializeEv(
-    QWaylandWlShellSurface *self) {
-  self->initialize();
-}
 
 //  a Python function taken by a CuteQWaylandWlShellSurface, for the function
 //      named by the key
@@ -517,23 +498,9 @@ void ritual_drop_QWaylandWlShellSurface__QQmlListProperty_QObject(
 #include <QtCore/qobject.h>
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  reads the data member QList<QObject *> QWaylandWlShellSurface::m_children
-extern "C" Q_DECL_EXPORT
-QList<QObject *> *ritual_get_22QWaylandWlShellSurface10m_children(
-    QWaylandWlShellSurface *self) {
-  return &self->m_children;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  writes the data member QList<QObject *>
-//      QWaylandWlShellSurface::m_children
-extern "C" Q_DECL_EXPORT
-void ritual_set_22QWaylandWlShellSurface10m_children(
-    QWaylandWlShellSurface *self,
-    const QList<QObject *> *value) {
-  self->m_children = *value;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

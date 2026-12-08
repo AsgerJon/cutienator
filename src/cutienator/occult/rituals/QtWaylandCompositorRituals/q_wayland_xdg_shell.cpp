@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandxdgshell.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  const QMetaObject *QWaylandXdgShell::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -38,20 +39,6 @@ QString *ritual_ZN16QWaylandXdgShell2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandXdgShell::tr(s, c, n));
-}
-
-//  QWaylandXdgShellPrivate *QWaylandXdgShell::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgShellPrivate *ritual_ZN16QWaylandXdgShell6d_funcEv(
-    QWaylandXdgShell *self) {
-  return self->d_func();
-}
-
-//  const QWaylandXdgShellPrivate *QWaylandXdgShell::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgShellPrivate *ritual_ZNK16QWaylandXdgShell6d_funcEv(
-    const QWaylandXdgShell *self) {
-  return self->d_func();
 }
 
 //  QWaylandXdgShell::QWaylandXdgShell()
@@ -129,38 +116,6 @@ void ritual_ZN16QWaylandXdgShell4pongEj(
   self->pong(serial);
 }
 
-//  void QWaylandXdgShell::handleSeatChanged(QWaylandSeat *newSeat,
-//      QWaylandSeat *oldSeat)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QWaylandXdgShell17handleSeatChangedEP12QWaylandSeatS1_(
-    QWaylandXdgShell *self,
-    QWaylandSeat *newSeat,
-    QWaylandSeat *oldSeat) {
-  self->handleSeatChanged(newSeat, oldSeat);
-}
-
-//  void QWaylandXdgShell::handleFocusChanged(QWaylandSurface *newSurface,
-//      QWaylandSurface *oldSurface)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QWaylandXdgShell18handleFocusChangedEP15QWaylandSurfaceS1_(
-    QWaylandXdgShell *self,
-    QWaylandSurface *newSurface,
-    QWaylandSurface *oldSurface) {
-  self->handleFocusChanged(newSurface, oldSurface);
-}
-
-//  void QWaylandXdgShell::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN16QWaylandXdgShell10initializeEv(QWaylandXdgShell *self) {
-  self->QWaylandXdgShell::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandXdgShell, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QWaylandXdgShell() {
@@ -171,4 +126,10 @@ QMetaType *ritual_meta_type_QWaylandXdgShell() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandXdgShell() {
   return &QWaylandXdgShell::staticMetaObject;
+}
+
+//  void QWaylandXdgShell::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN16QWaylandXdgShell10initializeEv(QWaylandXdgShell *self) {
+  self->QWaylandXdgShell::initialize();
 }

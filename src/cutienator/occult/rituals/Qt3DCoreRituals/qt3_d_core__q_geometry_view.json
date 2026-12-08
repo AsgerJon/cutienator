@@ -111,11 +111,6 @@
     "ritual_ZN8Qt3DCore13QGeometryView20primitiveTypeChangedENS0_13PrimitiveTypeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN8Qt3DCore13QGeometryViewC1ERNS_20QGeometryViewPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore13QGeometryView6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore13QGeometryView6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QGeometryView": [
       "bool", "address", "chars", "address"
     ],

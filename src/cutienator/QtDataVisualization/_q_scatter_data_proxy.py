@@ -21,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QScatter3DSeries, QScatterDataItem, QScatterDataProxyPrivate
+  from . import QScatter3DSeries, QScatterDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QScatter3DSeries = WAIT['QtDataVisualization:QScatter3DSeries']
   QScatterDataItem = WAIT['QtDataVisualization:QScatterDataItem']
-  QScatterDataProxyPrivate = WAIT['QtDataVisualization:QScatterDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,12 +46,12 @@ class QScatterDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QScatterDataProxy that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'series',
+  can call so far, 21 names in all: 'metaObject', 'tr', 'series',
   'itemCount', 'array', 'itemAt', 'resetArray', 'setItem', 'setItems',
   'addItem', 'addItems', 'insertItem', 'insertItems', 'removeItems',
   'arrayReset', 'itemsAdded', 'itemsChanged', 'itemsRemoved',
-  'itemsInserted', 'itemCountChanged', 'seriesChanged', 'dptr', 'dptrc'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'itemsInserted', 'itemCountChanged', 'seriesChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +66,7 @@ class QScatterDataProxy(QAbstractDataProxy):
   What has no ritual
   ------------------
 
-  4 of the 32 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 32 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -256,25 +255,6 @@ class QScatterDataProxy(QAbstractDataProxy):
     from . import QScatterDataItem
     return QScatterDataItem._cuteAt(address)
 
-  def dptrc(self) -> Optional[QScatterDataProxyPrivate]:
-    """
-    Calls Qt's 'const QScatterDataProxyPrivate *QScatterDataProxy::dptrc()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QScatterDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QScatterDataProxyPrivate *QScatterDataProxy::dptrc() const
-    address = self.uglySide.call('ritual_ZNK17QScatterDataProxy5dptrcEv')
-    from . import QScatterDataProxyPrivate
-    return QScatterDataProxyPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,44 +323,6 @@ class QScatterDataProxy(QAbstractDataProxy):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QScatterDataProxyPrivate)
-  @overload(QScatterDataProxyPrivate, QObject)
-  @overload(QScatterDataProxyPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QScatterDataProxyPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate *d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscatterdataproxy.html#QScatterDataProxy
-
-    Parameters
-    ----------
-
-    d : Optional[QScatterDataProxyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate *d,
-    #      QObject *parent)
-    self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN17QScatterDataProxyC1EP24QScatterDataProxyPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -403,7 +345,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  QScatterDataProxy::QScatterDataProxy(QObject *parent)
     self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17QScatterDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -708,21 +650,3 @@ class QScatterDataProxy(QAbstractDataProxy):
         'ritual_ZN17QScatterDataProxy13seriesChangedEP16QScatter3DSeries',
         self._addressOf(series),
     )
-
-  def dptr(self) -> Optional[QScatterDataProxyPrivate]:
-    """
-    Calls Qt's 'QScatterDataProxyPrivate *QScatterDataProxy::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#dptr
-
-    Returns
-    -------
-
-    Optional[QScatterDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatterDataProxyPrivate *QScatterDataProxy::dptr()
-    address = self.uglySide.call('ritual_ZN17QScatterDataProxy4dptrEv')
-    from . import QScatterDataProxyPrivate
-    return QScatterDataProxyPrivate._cuteAt(address)

@@ -15,11 +15,6 @@
     "ritual_ZN20QWaylandShellSurface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN20QWaylandShellSurface6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QWaylandShellSurface6d_funcEv": ["address", "address"],
-    "ritual_ZN20QWaylandShellSurface24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN20QWaylandShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
       "address", "address", "address"
     ],
@@ -28,12 +23,6 @@
     ],
     "ritual_ZNK20QWaylandShellSurface10windowTypeEv": ["int", "address"],
     "ritual_ZNK20QWaylandShellSurface7isModalEv": ["bool", "address"],
-    "ritual_ZN20QWaylandShellSurfaceC1ER27QWaylandShellSurfacePrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObjectR27QWaylandShellSurfacePrivate": [
-      "address", "address", "address"
-    ],
     "ritual_ZN20QWaylandShellSurface8setModalEb": [
       "nothing", "address", "bool"
     ],

@@ -31,8 +31,6 @@
     "ritual_ZN11QSctpSocket12readLineDataEPcx": [
       "long long", "address", "address", "long long"
     ],
-    "ritual_ZN11QSctpSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QSctpSocket6d_funcEv": ["address", "address"],
     "ritual_take_QSctpSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSctpSocket": ["address"],
     "ritual_own_ZN11QSctpSocket5closeEv": ["nothing", "address"],

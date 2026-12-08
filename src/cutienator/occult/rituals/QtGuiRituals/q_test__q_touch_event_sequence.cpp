@@ -3,7 +3,12 @@
 #include <QtGui/QtGui>
 #include <QtGui/qtestsupport_gui.h>
 #include <QtCore/qpoint.h>
+#include <QtGui/qeventpoint.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTest::QTouchEventSequence that Python can take functions over in. Every QTest::QTouchEventSequence
 //  Python makes is one. Each function below asks the Python
@@ -26,10 +31,10 @@ public:
   //  bool QTest::QTouchEventSequence::commit(bool processEvents)
   bool commit(bool processEvents) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTest_QTouchEventSequenceCall0 call = reinterpret_cast<CuteQTest_QTouchEventSequenceCall0>(taken[0]);
-      bool given = call(this, processEvents, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTest_QTouchEventSequenceCall0 cuteCall = reinterpret_cast<CuteQTest_QTouchEventSequenceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, processEvents, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTest::QTouchEventSequence::commit(processEvents);
   }
@@ -136,33 +141,6 @@ QEventPoint *ritual_ZN5QTest19QTouchEventSequence20pointOrPreviousPointEi(
   return &(self->pointOrPreviousPoint(touchId));
 }
 
-//  a Python function taken by a CuteQTest_QTouchEventSequence, for the
-//      function named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QTest_QTouchEventSequence(
-    QTest::QTouchEventSequence *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQTest_QTouchEventSequence *>(self)->take(key, call);
-}
-
-//  bool QTest::QTouchEventSequence::commit(bool processEvents)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN5QTest19QTouchEventSequence6commitEb(
-    QTest::QTouchEventSequence *self,
-    bool processEvents) {
-  return self->QTest::QTouchEventSequence::commit(processEvents);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtGui/qeventpoint.h>
-#include <QtCore/qmap.h>
-#include <QtCore/qhash.h>
-#include <iterator>
-
 //  QTest::QTouchEventSequence::QTouchEventSequence(const
 //      QTest::QTouchEventSequence &other)
 extern "C" Q_DECL_EXPORT
@@ -254,15 +232,27 @@ void ritual_set_5QTest19QTouchEventSequence19commitWhenDestroyed(
   self->commitWhenDestroyed = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQTest_QTouchEventSequence, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QTest_QTouchEventSequence(
+    QTest::QTouchEventSequence *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQTest_QTouchEventSequence *>(self)->take(key, call);
+}
 
 //  the QMetaType of QTest::QTouchEventSequence, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTest_QTouchEventSequence() {
   return new QMetaType(QMetaType::fromType<QTest::QTouchEventSequence>());
+}
+
+//  bool QTest::QTouchEventSequence::commit(bool processEvents)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN5QTest19QTouchEventSequence6commitEb(
+    QTest::QTouchEventSequence *self,
+    bool processEvents) {
+  return self->QTest::QTouchEventSequence::commit(processEvents);
 }

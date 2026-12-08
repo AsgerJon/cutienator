@@ -167,9 +167,6 @@
     "ritual_ZN10Qt3DRender16QAbstractTextureC1ENS0_6TargetEPN8Qt3DCore5QNodeE": [
       "address", "int", "address"
     ],
-    "ritual_ZN10Qt3DRender16QAbstractTextureC1ERNS_23QAbstractTexturePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10Qt3DRender16QAbstractTexture9setStatusENS0_6StatusE": [
       "nothing", "address", "int"
     ],
@@ -178,12 +175,6 @@
     ],
     "ritual_ZN10Qt3DRender16QAbstractTexture13setHandleTypeENS0_10HandleTypeE": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN10Qt3DRender16QAbstractTexture6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender16QAbstractTexture6d_funcEv": [
-      "address", "address"
     ],
     "ritual_take_Qt3DRender_QAbstractTexture": [
       "bool", "address", "chars", "address"

@@ -44,9 +44,9 @@ class QParameter(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QParameter that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'name',
-  'value', 'setName', 'setValue', 'valueChanged', 'nameChanged', 'd_func'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'name',
+  'value', 'setName', 'setValue', 'valueChanged', 'nameChanged'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +57,11 @@ class QParameter(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QParameter::~QParameter()': the destructor: Python
     never removes a C++ Qt3DRender::QParameter.
-  - Qt's 'const QParameterPrivate *Qt3DRender::QParameter::d_func() const':
-    takes in Python what 'QParameterPrivate
-    *Qt3DRender::QParameter::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -140,12 +137,6 @@ class QParameter(Qt3DCore.QNode):
   #  The signals Qt declares in Qt3DRender::QParameter, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('valueChanged', 'nameChanged')
-
-  #  What C++ makes a Qt3DRender::QParameter of, unasked, where a
-  #  Qt3DRender::QParameter is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  Qt3DRender::QParameter is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DRender.QParameterPrivate',)
 
   #  A C++ Qt3DRender::QParameter Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -384,42 +375,6 @@ class QParameter(Qt3DCore.QNode):
         name, self._addressOf(texture), self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QParameterPrivate'])
-  @overload(WAIT['Qt3DRender.QParameterPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QParameterPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QParameterPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QParameter::QParameter(QParameterPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qparameter.html#QParameter
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QParameterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QParameter::QParameter(QParameterPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QParameter, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender10QParameterC1ERNS_17QParameterPrivateEPN8Qt3'
-        'DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,25 +436,6 @@ class QParameter(Qt3DCore.QNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QParameter11nameChangedERK7QString', name,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QParameterPrivate]:
-    """
-    Calls Qt's 'QParameterPrivate *Qt3DRender::QParameter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qparameter.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QParameterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QParameterPrivate *Qt3DRender::QParameter::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QParameter6d_funcEv',
-    )
-    return Qt3DRender.QParameterPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QParameter *>': the list of

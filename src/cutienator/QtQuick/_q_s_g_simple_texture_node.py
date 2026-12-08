@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
@@ -44,22 +42,22 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   -----------
 
   Every function of Qt's QSGSimpleTextureNode that has a ritual and that
-  Python can call so far, 13 names in all: 'setRect', 'rect',
+  Python can call so far, 12 names in all: 'setRect', 'rect',
   'setSourceRect', 'sourceRect', 'setTexture', 'texture', 'setFiltering',
   'filtering', 'setTextureCoordinatesTransform',
-  'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QSGSimpleTextureNode that Python can read are attributes, 1 in all:
-  'm_rect'; see the section 'NAMESPACE'.
+  'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGSimpleTextureNode::~QSGSimpleTextureNode()': the destructor:
     Python never removes a C++ QSGSimpleTextureNode.
-  - Qt's 'const QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
-    const': takes in Python what 'QSGSimpleTextureNodePrivate
-    *QSGSimpleTextureNode::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 18 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -112,33 +110,12 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGSimpleTextureNode, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_rect.GET
-  def _getM_rect(self) -> QRectF:
-    """
-    Reads Qt's data member 'QRectF QSGSimpleTextureNode::m_rect' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QSGSimpleTextureNode. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QRectF QSGSimpleTextureNode::m_rect
-    address = self._callAs(
-        'QSGSimpleTextureNode', 'ritual_get_20QSGSimpleTextureNode6m_rect',
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteInside(address, self)
 
   def rect(self) -> QRectF:
     """
@@ -153,9 +130,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QSGSimpleTextureNode::rect() const
-    address = self._callAs(
-        'QSGSimpleTextureNode', 'ritual_ZNK20QSGSimpleTextureNode4rectEv',
-    )
+    address = self.uglySide.call('ritual_ZNK20QSGSimpleTextureNode4rectEv')
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -173,8 +148,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
     #  QRectF QSGSimpleTextureNode::sourceRect() const
-    address = self._callAs(
-        'QSGSimpleTextureNode',
+    address = self.uglySide.call(
         'ritual_ZNK20QSGSimpleTextureNode10sourceRectEv',
     )
     from ..QtCore import QRectF
@@ -194,8 +168,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       no object.
     """
     #  QSGTexture *QSGSimpleTextureNode::texture() const
-    address = self._callAs(
-        'QSGSimpleTextureNode', 'ritual_ZNK20QSGSimpleTextureNode7textureEv',
+    address = self.uglySide.call(
+        'ritual_ZNK20QSGSimpleTextureNode7textureEv',
     )
     return QSGTexture._cuteAt(address)
 
@@ -216,8 +190,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       'QSGTexture.Filtering(number)' gives.
     """
     #  QSGTexture::Filtering QSGSimpleTextureNode::filtering() const
-    return QSGTexture.Filtering(self._callAs(
-        'QSGSimpleTextureNode',
+    return QSGTexture.Filtering(self.uglySide.call(
         'ritual_ZNK20QSGSimpleTextureNode9filteringEv',
     ))
 
@@ -237,10 +210,11 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     """
     #  TextureCoordinatesTransformMode
     #      QSGSimpleTextureNode::textureCoordinatesTransform() const
-    return QSGSimpleTextureNode.TextureCoordinatesTransformMode(self._callAs(
-        'QSGSimpleTextureNode',
-        'ritual_ZNK20QSGSimpleTextureNode27textureCoordinatesTransformEv',
-    ))
+    return QSGSimpleTextureNode.TextureCoordinatesTransformMode(
+        self.uglySide.call(
+            'ritual_ZNK20QSGSimpleTextureNode27textureCoordinatesTransformE'
+            'v',
+        ))
 
   def ownsTexture(self) -> bool:
     """
@@ -250,29 +224,13 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     https://doc.qt.io/qt-6/qsgsimpletexturenode.html#ownsTexture
     """
     #  bool QSGSimpleTextureNode::ownsTexture() const
-    return self._callAs(
-        'QSGSimpleTextureNode',
+    return self.uglySide.call(
         'ritual_ZNK20QSGSimpleTextureNode11ownsTextureEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_rect.SET
-  def _setM_rect(self, value: QRectF) -> None:
-    """
-    Writes Qt's data member 'QRectF QSGSimpleTextureNode::m_rect'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QRectF
-    if not isinstance(value, QRectF):
-      raise TypeException('m_rect', value, QRectF)
-    #  writes the data member QRectF QSGSimpleTextureNode::m_rect
-    self._callAs(
-        'QSGSimpleTextureNode', 'ritual_set_20QSGSimpleTextureNode6m_rect',
-        self._valueOf(value),
-    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:
@@ -289,8 +247,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       own.
     """
     #  void QSGSimpleTextureNode::setRect(const QRectF &rect)
-    self._callAs(
-        'QSGSimpleTextureNode',
+    self.uglySide.call(
         'ritual_ZN20QSGSimpleTextureNode7setRectERK6QRectF',
         self._valueOf(rect),
     )
@@ -319,10 +276,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       Passed on as it is.
     """
     #  void QSGSimpleTextureNode::setRect(qreal x, qreal y, qreal w, qreal h)
-    self._callAs(
-        'QSGSimpleTextureNode',
-        'ritual_ZN20QSGSimpleTextureNode7setRectEdddd',
-        x, y, w, h,
+    self.uglySide.call(
+        'ritual_ZN20QSGSimpleTextureNode7setRectEdddd', x, y, w, h,
     )
 
   @overload(QRectF)
@@ -341,8 +296,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       own.
     """
     #  void QSGSimpleTextureNode::setSourceRect(const QRectF &r)
-    self._callAs(
-        'QSGSimpleTextureNode',
+    self.uglySide.call(
         'ritual_ZN20QSGSimpleTextureNode13setSourceRectERK6QRectF',
         self._valueOf(r),
     )
@@ -373,10 +327,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     """
     #  void QSGSimpleTextureNode::setSourceRect(qreal x, qreal y, qreal w,
     #      qreal h)
-    self._callAs(
-        'QSGSimpleTextureNode',
-        'ritual_ZN20QSGSimpleTextureNode13setSourceRectEdddd',
-        x, y, w, h,
+    self.uglySide.call(
+        'ritual_ZN20QSGSimpleTextureNode13setSourceRectEdddd', x, y, w, h,
     )
 
   @overload(QSGTexture)
@@ -396,8 +348,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       object.
     """
     #  void QSGSimpleTextureNode::setTexture(QSGTexture *texture)
-    self._callAs(
-        'QSGSimpleTextureNode',
+    self.uglySide.call(
         'ritual_ZN20QSGSimpleTextureNode10setTextureEP10QSGTexture',
         self._addressOf(texture),
     )
@@ -419,8 +370,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     """
     #  void QSGSimpleTextureNode::setFiltering(QSGTexture::Filtering
     #      filtering)
-    self._callAs(
-        'QSGSimpleTextureNode',
+    self.uglySide.call(
         'ritual_ZN20QSGSimpleTextureNode12setFilteringEN10QSGTexture9Filter'
         'ingE',
         filtering.value,
@@ -446,8 +396,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     """
     #  void QSGSimpleTextureNode::setTextureCoordinatesTransform(
     #      TextureCoordinatesTransformMode mode)
-    self._callAs(
-        'QSGSimpleTextureNode',
+    self.uglySide.call(
         'ritual_ZN20QSGSimpleTextureNode30setTextureCoordinatesTransformE6Q'
         'FlagsINS_31TextureCoordinatesTransformFlagEE',
         mode.value,
@@ -468,10 +417,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
       Passed on as it is.
     """
     #  void QSGSimpleTextureNode::setOwnsTexture(bool owns)
-    self._callAs(
-        'QSGSimpleTextureNode',
-        'ritual_ZN20QSGSimpleTextureNode14setOwnsTextureEb',
-        owns,
+    self.uglySide.call(
+        'ritual_ZN20QSGSimpleTextureNode14setOwnsTextureEb', owns,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,21 +467,3 @@ class QSGSimpleTextureNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgsimpletexturenode.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSGSimpleTextureNodePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
-    return self._callAs(
-        'QSGSimpleTextureNode', 'ritual_ZN20QSGSimpleTextureNode6d_funcEv',
-    )

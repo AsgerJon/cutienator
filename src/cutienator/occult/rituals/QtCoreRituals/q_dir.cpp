@@ -544,11 +544,6 @@ void ritual_ZNK4QDir7refreshEv(const QDir *self) {
   self->refresh();
 }
 
-//  QDir::QDir(QDirPrivate &d)
-extern "C" Q_DECL_EXPORT
-QDir *ritual_ZN4QDirC1ER11QDirPrivate(QDirPrivate *d) {
-  return new QDir(*d);
-}
 
 //  bool operator==(const QDir &lhs, const QDir &rhs)
 extern "C" Q_DECL_EXPORT
@@ -562,17 +557,7 @@ bool ritual_ZneRK4QDirS1_(const QDir *lhs, const QDir *rhs) {
   return operator!=(*lhs, *rhs);
 }
 
-//  QDirPrivate *QDir::d_func()
-extern "C" Q_DECL_EXPORT
-QDirPrivate *ritual_ZN4QDir6d_funcEv(QDir *self) {
-  return self->d_func();
-}
 
-//  const QDirPrivate *QDir::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDirPrivate *ritual_ZNK4QDir6d_funcEv(const QDir *self) {
-  return self->d_func();
-}
 
 //  a std::filesystem::path a ritual of QDir gave
 extern "C" Q_DECL_EXPORT

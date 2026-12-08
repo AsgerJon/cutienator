@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -893,29 +894,6 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
         'QtTaskTree',
         'ritual_ZN10QtTaskTree9GroupItemC1ERKNS0_11TaskHandlerE',
         self._valueOf(handler),
-    ))
-
-  @overload(WAIT['QtTaskTree.StorageBase'])
-  def __init__(self, storage: QtTaskTree.StorageBase) -> None:
-    """
-    Notes what was given, for Qt's 'QtTaskTree::GroupItem::GroupItem(const
-    StorageBase &storage)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-groupitem.html#GroupItem
-
-    Parameters
-    ----------
-
-    storage : QtTaskTree.StorageBase
-      Passed on as a value: Qt reads the C++ QtTaskTree::StorageBase, which
-      stays Python's own.
-    """
-    #  QtTaskTree::GroupItem::GroupItem(const StorageBase &storage)
-    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
-        'QtTaskTree',
-        'ritual_ZN10QtTaskTree9GroupItemC1ERKNS_11StorageBaseE',
-        self._valueOf(storage),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,10 +108,10 @@ public:
   //  QObject *QQmlComponent::create(QQmlContext *context)
   QObject *create(QQmlContext *context) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlComponentCall0 call = reinterpret_cast<CuteQQmlComponentCall0>(taken[0]);
-      void * given = call(this, context, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlComponentCall0 cuteCall = reinterpret_cast<CuteQQmlComponentCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, context, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QQmlComponent::create(context);
   }
@@ -119,10 +119,10 @@ public:
   //  QObject *QQmlComponent::beginCreate(QQmlContext *a0)
   QObject *beginCreate(QQmlContext *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlComponentCall1 call = reinterpret_cast<CuteQQmlComponentCall1>(taken[1]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlComponentCall1 cuteCall = reinterpret_cast<CuteQQmlComponentCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QQmlComponent::beginCreate(a0);
   }
@@ -130,10 +130,10 @@ public:
   //  void QQmlComponent::completeCreate()
   void completeCreate() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlComponentCall2 call = reinterpret_cast<CuteQQmlComponentCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall2 cuteCall = reinterpret_cast<CuteQQmlComponentCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlComponent::completeCreate();
   }
@@ -142,10 +142,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlComponentCall3 call = reinterpret_cast<CuteQQmlComponentCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall3 cuteCall = reinterpret_cast<CuteQQmlComponentCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -155,10 +155,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlComponentCall4 call = reinterpret_cast<CuteQQmlComponentCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall4 cuteCall = reinterpret_cast<CuteQQmlComponentCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlComponentCall5 call = reinterpret_cast<CuteQQmlComponentCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall5 cuteCall = reinterpret_cast<CuteQQmlComponentCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlComponentCall6 call = reinterpret_cast<CuteQQmlComponentCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall6 cuteCall = reinterpret_cast<CuteQQmlComponentCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -194,10 +194,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQmlComponentCall7 call = reinterpret_cast<CuteQQmlComponentCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall7 cuteCall = reinterpret_cast<CuteQQmlComponentCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -207,10 +207,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQmlComponentCall8 call = reinterpret_cast<CuteQQmlComponentCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall8 cuteCall = reinterpret_cast<CuteQQmlComponentCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -220,10 +220,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQmlComponentCall9 call = reinterpret_cast<CuteQQmlComponentCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlComponentCall9 cuteCall = reinterpret_cast<CuteQQmlComponentCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -310,20 +310,6 @@ QString *ritual_ZN13QQmlComponent2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QQmlComponent::tr(s, c, n));
-}
-
-//  QQmlComponentPrivate *QQmlComponent::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlComponentPrivate *ritual_ZN13QQmlComponent6d_funcEv(
-    QQmlComponent *self) {
-  return self->d_func();
-}
-
-//  const QQmlComponentPrivate *QQmlComponent::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlComponentPrivate *ritual_ZNK13QQmlComponent6d_funcEv(
-    const QQmlComponent *self) {
-  return self->d_func();
 }
 
 //  QQmlComponent::QQmlComponent(QObject *parent)
@@ -549,13 +535,6 @@ QQmlEngine *ritual_ZNK13QQmlComponent6engineEv(const QQmlComponent *self) {
   return self->engine();
 }
 
-//  QQmlComponentAttached *QQmlComponent::qmlAttachedProperties(QObject *a0)
-extern "C" Q_DECL_EXPORT
-QQmlComponentAttached *ritual_ZN13QQmlComponent21qmlAttachedPropertiesEP7QObject(
-    QObject *a0) {
-  return QQmlComponent::qmlAttachedProperties(a0);
-}
-
 //  void QQmlComponent::loadUrl(const QUrl &url)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13QQmlComponent7loadUrlERK4QUrl(
@@ -612,14 +591,6 @@ void ritual_ZN13QQmlComponent15progressChangedEd(
   self->progressChanged(a0);
 }
 
-//  QQmlComponent::QQmlComponent(QQmlComponentPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQmlComponent *ritual_ZN13QQmlComponentC1ER20QQmlComponentPrivateP7QObject(
-    QQmlComponentPrivate *dd,
-    QObject *parent) {
-  return new CuteQQmlComponent(*dd, parent);
-}
-
 #if QT_DEPRECATED_SINCE(6, 3)
 //  void QQmlComponent::createObject(QQmlV4FunctionPtr a0)
 extern "C" Q_DECL_EXPORT
@@ -646,18 +617,6 @@ void ritual_ZN13QQmlComponent14incubateObjectEP14QQmlV4Function(
     QQmlComponent *self,
     QQmlV4FunctionPtr a0) {
   self->incubateObject(a0);
-}
-
-//  QQmlComponent::QQmlComponent(QQmlEngine *a0,
-//      QV4::ExecutableCompilationUnit *compilationUnit, int a2, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QQmlComponent *ritual_ZN13QQmlComponentC1EP10QQmlEnginePN3QV425ExecutableCompilationUnitEiP7QObject(
-    QQmlEngine *a0,
-    QV4::ExecutableCompilationUnit *compilationUnit,
-    int a2,
-    QObject *parent) {
-  return new CuteQQmlComponent(a0, compilationUnit, a2, parent);
 }
 
 //  a Python function taken by a CuteQQmlComponent, for the function named by

@@ -20,13 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QEvent
-  from . import QGraphicsLayoutPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QGraphicsLayoutPrivate = WAIT['QGraphicsLayoutPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,26 +43,22 @@ class QGraphicsLayout(QGraphicsLayoutItem):
   -----------
 
   Every function of Qt's QGraphicsLayout that has a ritual and that Python
-  can call so far, 14 names in all: 'setContentsMargins',
+  can call so far, 13 names in all: 'setContentsMargins',
   'getContentsMargins', 'activate', 'isActivated', 'invalidate',
   'updateGeometry', 'widgetEvent', 'count', 'itemAt', 'removeAt',
   'setInstantInvalidatePropagation', 'instantInvalidatePropagation',
-  'addChildLayoutItem', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'addChildLayoutItem'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLayout::~QGraphicsLayout()': the destructor: Python never
     removes a C++ QGraphicsLayout.
-  - Qt's 'const QGraphicsLayoutPrivate *QGraphicsLayout::d_func() const':
-    takes in Python what 'QGraphicsLayoutPrivate *QGraphicsLayout::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 forbidden.
+  5 of the 20 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -311,41 +305,6 @@ class QGraphicsLayout(QGraphicsLayoutItem):
         self._addressOf(parent, 'QGraphicsLayoutItem'),
     ))
 
-  @overload(QGraphicsLayoutPrivate, QGraphicsLayoutItem)
-  @overload(QGraphicsLayoutPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QGraphicsLayoutPrivate,
-      parent: Optional[QGraphicsLayoutItem],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
-    QGraphicsLayoutItem *a1)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicslayout.html#QGraphicsLayout
-
-    Parameters
-    ----------
-
-    dd : QGraphicsLayoutPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QGraphicsLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
-    #      QGraphicsLayoutItem *a1)
-    self._noteCreation(QGraphicsLayout, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphics'
-        'LayoutItem',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsLayoutItem'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,21 +456,3 @@ class QGraphicsLayout(QGraphicsLayoutItem):
         'tem',
         self._addressOf(layoutItem, 'QGraphicsLayoutItem'),
     )
-
-  def d_func(self) -> Optional[QGraphicsLayoutPrivate]:
-    """
-    Calls Qt's 'QGraphicsLayoutPrivate *QGraphicsLayout::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicslayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsLayoutPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsLayoutPrivate *QGraphicsLayout::d_func()
-    address = self.uglySide.call('ritual_ZN15QGraphicsLayout6d_funcEv')
-    from . import QGraphicsLayoutPrivate
-    return QGraphicsLayoutPrivate._cuteAt(address)

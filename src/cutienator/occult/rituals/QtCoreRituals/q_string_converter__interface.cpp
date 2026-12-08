@@ -1,11 +1,27 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qstringconverter.h>
+#include <QtCore/qmetatype.h>
 
 //  QStringConverter::Interface::Interface()
 extern "C" Q_DECL_EXPORT
 QStringConverter::Interface *ritual_ZN16QStringConverter9InterfaceC1Ev() {
   return new QStringConverter::Interface();
+}
+
+//  QStringConverter::Interface::Interface(const QStringConverter::Interface
+//      &other)
+extern "C" Q_DECL_EXPORT
+QStringConverter::Interface *ritual_ZN16QStringConverter9InterfaceC1ERKS0_(
+    const QStringConverter::Interface *other) {
+  return new QStringConverter::Interface(*other);
+}
+
+//  QStringConverter::Interface::~Interface()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QStringConverter9InterfaceD1Ev(
+    QStringConverter::Interface *self) {
+  delete self;
 }
 
 //  reads the data member const char * QStringConverter::Interface::name
@@ -82,23 +98,6 @@ void ritual_set_16QStringConverter9Interface12fromUtf16Len(
     void *value) {
   self->fromUtf16Len = reinterpret_cast<QStringConverter::Interface::LengthFn>(value);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QStringConverter::Interface::~Interface()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QStringConverter9InterfaceD1Ev(
-    QStringConverter::Interface *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QStringConverter::Interface, as QMetaType::fromType
 //      gives it

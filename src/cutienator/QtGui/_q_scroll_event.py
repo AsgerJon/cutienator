@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -47,9 +45,7 @@ class QScrollEvent(QEvent):
 
   Every function of Qt's QScrollEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'contentPos', 'overshootDistance',
-  'scrollState'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QScrollEvent that Python can read are attributes, 3 in
-  all: 'm_contentPos', 'm_overshoot', 'm_state'; see the section 'NAMESPACE'.
+  'scrollState'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,54 +113,12 @@ class QScrollEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QScrollEvent, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_contentPos = Field()
-  m_overshoot = Field()
-  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_contentPos.GET
-  def _getM_contentPos(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QScrollEvent::m_contentPos' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QScrollEvent. It keeps this object alive while it is held.
-    """
-    #  reads the data member QPointF QScrollEvent::m_contentPos
-    address = self.uglySide.call('ritual_get_12QScrollEvent12m_contentPos')
-    from ..QtCore import QPointF
-    return QPointF._cuteInside(address, self)
-
-  @m_overshoot.GET
-  def _getM_overshoot(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QScrollEvent::m_overshoot' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this QScrollEvent. It keeps this object alive while it is held.
-    """
-    #  reads the data member QPointF QScrollEvent::m_overshoot
-    address = self.uglySide.call('ritual_get_12QScrollEvent11m_overshoot')
-    from ..QtCore import QPointF
-    return QPointF._cuteInside(address, self)
-
-  @m_state.GET
-  def _getM_state(self) -> ScrollState:
-    """
-    Reads Qt's data member 'QScrollEvent::ScrollState QScrollEvent::m_state'.
-    """
-    #  reads the data member QScrollEvent::ScrollState QScrollEvent::m_state
-    return QScrollEvent.ScrollState(self.uglySide.call(
-        'ritual_get_12QScrollEvent7m_state',
-    ))
 
   def clone(self) -> Optional[QScrollEvent]:
     """
@@ -246,48 +200,6 @@ class QScrollEvent(QEvent):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_contentPos.SET
-  def _setM_contentPos(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QScrollEvent::m_contentPos'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('m_contentPos', value, QPointF)
-    #  writes the data member QPointF QScrollEvent::m_contentPos
-    self.uglySide.call(
-        'ritual_set_12QScrollEvent12m_contentPos',
-        self._valueOf(value, 'QPointF'),
-    )
-
-  @m_overshoot.SET
-  def _setM_overshoot(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QScrollEvent::m_overshoot'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('m_overshoot', value, QPointF)
-    #  writes the data member QPointF QScrollEvent::m_overshoot
-    self.uglySide.call(
-        'ritual_set_12QScrollEvent11m_overshoot',
-        self._valueOf(value, 'QPointF'),
-    )
-
-  @m_state.SET
-  def _setM_state(self, value: ScrollState) -> None:
-    """
-    Writes Qt's data member 'QScrollEvent::ScrollState
-    QScrollEvent::m_state'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, QScrollEvent.ScrollState):
-      raise TypeException('m_state', value, QScrollEvent.ScrollState)
-    #  writes the data member QScrollEvent::ScrollState QScrollEvent::m_state
-    self.uglySide.call('ritual_set_12QScrollEvent7m_state', value.value)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,8 +275,8 @@ class QScrollEvent(QEvent):
     #      &overshoot, ScrollState scrollState)
     self._noteCreation(QScrollEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QScrollEventC1ERK7QPointFS2_NS_11ScrollStateE',
-        self._valueOf(contentPos, 'QPointF'), self._valueOf(overshoot,
-        'QPointF'), scrollState.value,
+        self._valueOf(contentPos), self._valueOf(overshoot),
+        scrollState.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

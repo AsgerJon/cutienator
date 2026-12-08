@@ -663,27 +663,6 @@ qint64 ritual_ZN10QCoapReply9writeDataEPKcx(
   return self->writeData(data, maxSize);
 }
 
-//  QCoapReplyPrivate *QCoapReply::d_func()
-extern "C" Q_DECL_EXPORT
-QCoapReplyPrivate *ritual_ZN10QCoapReply6d_funcEv(QCoapReply *self) {
-  return self->d_func();
-}
-
-//  const QCoapReplyPrivate *QCoapReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCoapReplyPrivate *ritual_ZNK10QCoapReply6d_funcEv(
-    const QCoapReply *self) {
-  return self->d_func();
-}
-
-//  QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QCoapReply *ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject(
-    QCoapReplyPrivate *dd,
-    QObject *parent) {
-  return new CuteQCoapReply(*dd, parent);
-}
-
 //  a Python function taken by a CuteQCoapReply, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -708,10 +687,6 @@ qint64 ritual_own_ZN10QCoapReply8readDataEPcx(
       data,
       maxSize);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  qint64 QCoapReply::writeData(const char *data, qint64 maxSize)
 extern "C" Q_DECL_EXPORT

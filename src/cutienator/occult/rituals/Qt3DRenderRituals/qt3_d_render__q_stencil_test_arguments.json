@@ -53,15 +53,6 @@
     "ritual_ZN10Qt3DRender21QStencilTestArguments15faceModeChangedENS0_15StencilFaceModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender21QStencilTestArgumentsC1ENS0_15StencilFaceModeEP7QObject": [
-      "address", "int", "address"
-    ],
-    "ritual_ZN10Qt3DRender21QStencilTestArguments6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender21QStencilTestArguments6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QStencilTestArguments": [
       "bool", "address", "chars", "address"
     ],

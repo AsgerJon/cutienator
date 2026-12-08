@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QNetworkInformationBackend
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QNetworkInformationBackend = WAIT['QNetworkInformationBackend']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,13 +38,13 @@ class QNetworkInformation(QObject):
   -----------
 
   Every function of Qt's QNetworkInformation that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 19 names in all: 'metaObject', 'tr',
   'reachability', 'isBehindCaptivePortal', 'transportMedium', 'isMetered',
   'backendName', 'supports', 'supportedFeatures', 'loadDefaultBackend',
   'loadBackendByName', 'loadBackendByFeatures', 'load', 'availableBackends',
   'instance', 'reachabilityChanged', 'isBehindCaptivePortalChanged',
-  'transportMediumChanged', 'isMeteredChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'transportMediumChanged', 'isMeteredChanged'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,16 +53,11 @@ class QNetworkInformation(QObject):
     Qt's own inner workings.
   - Qt's 'int QNetworkInformation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QNetworkInformationPrivate *QNetworkInformation::d_func()
-    const': takes in Python what 'QNetworkInformationPrivate
-    *QNetworkInformation::d_func()' takes.
-  - Qt's 'QNetworkInformation::~QNetworkInformation()': the destructor:
-    Python never removes a C++ QNetworkInformation.
 
   What has no ritual
   ------------------
 
-  6 of the 32 functions Qt declares: 4 forbidden; 2 not a gap.
+  10 of the 32 functions Qt declares: 6 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -332,12 +321,6 @@ class QNetworkInformation(QObject):
       'transportMediumChanged', 'isMeteredChanged',
   )
 
-  #  What C++ makes a QNetworkInformation of, unasked, where a
-  #  QNetworkInformation is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QNetworkInformation is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QNetworkInformationBackend',)
-
   #  Fallback Variables
 
   #  Private Variables
@@ -504,32 +487,6 @@ class QNetworkInformation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QNetworkInformationBackend)
-  @overload(NoneType)
-  def __init__(self, backend: Optional[QNetworkInformationBackend]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QNetworkInformation::QNetworkInformation(QNetworkInformationBackend
-    *backend)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnetworkinformation.html#QNetworkInformation
-
-    Parameters
-    ----------
-
-    backend : Optional[QNetworkInformationBackend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QNetworkInformation::QNetworkInformation(QNetworkInformationBackend
-    #      *backend)
-    self._noteCreation(QNetworkInformation, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN19QNetworkInformationC1EP26QNetworkInformationBackend',
-        self._addressOf(backend),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,22 +506,6 @@ class QNetworkInformation(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QNetworkInformationPrivate *QNetworkInformation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnetworkinformation.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QNetworkInformationPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QNetworkInformationPrivate *QNetworkInformation::d_func()
-    return self.uglySide.call('ritual_ZN19QNetworkInformation6d_funcEv')
 
   @overload(Reachability)
   def reachabilityChanged(self, newReachability: Reachability) -> None:

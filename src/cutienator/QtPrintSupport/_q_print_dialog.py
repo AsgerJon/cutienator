@@ -45,10 +45,9 @@ class QPrintDialog(QAbstractPrintDialog):
   -----------
 
   Every function of Qt's QPrintDialog that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'exec',
-  'accept', 'done', 'setOption', 'testOption', 'setOptions', 'options',
-  'setVisible', 'open', 'accepted'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 12 names in all: 'metaObject', 'tr', 'exec', 'accept', 'done',
+  'setOption', 'testOption', 'setOptions', 'options', 'setVisible', 'open',
+  'accepted'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +56,13 @@ class QPrintDialog(QAbstractPrintDialog):
     inner workings.
   - Qt's 'int QPrintDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPrintDialogPrivate *QPrintDialog::d_func() const': takes in
-    Python what 'QPrintDialogPrivate *QPrintDialog::d_func()' takes.
   - Qt's 'QPrintDialog::~QPrintDialog()': the destructor: Python never
     removes a C++ QPrintDialog.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -380,22 +377,6 @@ class QPrintDialog(QAbstractPrintDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPrintDialogPrivate *QPrintDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprintdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPrintDialogPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QPrintDialogPrivate *QPrintDialog::d_func()
-    return self.uglySide.call('ritual_ZN12QPrintDialog6d_funcEv')
-
   def exec(self) -> int:
     """
     Calls Qt's 'int QPrintDialog::exec()'.
@@ -463,7 +444,7 @@ class QPrintDialog(QAbstractPrintDialog):
     #  void QPrintDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN12QPrintDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(QPrinter)

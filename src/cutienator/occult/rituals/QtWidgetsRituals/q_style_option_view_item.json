@@ -11,7 +11,9 @@
     ],
     "ritual_ZN20QStyleOptionViewItemC1Ei": ["address", "int"],
     "ritual_ZN20QStyleOptionViewItemD1Ev": ["nothing", "address"],
-    "ritual_get_20QStyleOptionViewItem16displayAlignment": ["int", "address"],
+    "ritual_get_20QStyleOptionViewItem16displayAlignment": [
+      "int", "address"
+    ],
     "ritual_set_20QStyleOptionViewItem16displayAlignment": [
       "nothing", "address", "int"
     ],
@@ -73,7 +75,9 @@
     ],
     "ritual_get_20QStyleOptionViewItem4text": ["text", "address"],
     "ritual_set_20QStyleOptionViewItem4text": ["nothing", "address", "text"],
-    "ritual_get_20QStyleOptionViewItem16viewItemPosition": ["int", "address"],
+    "ritual_get_20QStyleOptionViewItem16viewItemPosition": [
+      "int", "address"
+    ],
     "ritual_set_20QStyleOptionViewItem16viewItemPosition": [
       "nothing", "address", "int"
     ],

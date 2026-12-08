@@ -21,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
-  from . import QWebEngineHistoryModelPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
-  QWebEngineHistoryModelPrivate = WAIT['QWebEngineHistoryModelPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,9 +45,9 @@ class QWebEngineHistoryModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QWebEngineHistoryModel that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'rowCount',
-  'data', 'roleNames', 'reset', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'rowCount',
+  'data', 'roleNames', 'reset'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,16 +56,11 @@ class QWebEngineHistoryModel(QAbstractListModel):
     Qt's own inner workings.
   - Qt's 'int QWebEngineHistoryModel::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QWebEngineHistoryModel::~QWebEngineHistoryModel()': the destructor:
-    Python never removes a C++ QWebEngineHistoryModel.
-  - Qt's 'const QWebEngineHistoryModelPrivate
-    *QWebEngineHistoryModel::d_func() const': takes in Python what
-    'QWebEngineHistoryModelPrivate *QWebEngineHistoryModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 16 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -154,12 +147,6 @@ class QWebEngineHistoryModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistoryModel'
-
-  #  What C++ makes a QWebEngineHistoryModel of, unasked, where a
-  #  QWebEngineHistoryModel is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QWebEngineHistoryModel is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWebEngineHistoryModelPrivate',)
 
   #  Fallback Variables
 
@@ -295,33 +282,6 @@ class QWebEngineHistoryModel(QAbstractListModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QWebEngineHistoryModelPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QWebEngineHistoryModelPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineHistoryModel::QWebEngineHistoryModel(
-    QWebEngineHistoryModelPrivate *a0)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginehistorymodel.html#QWebEngineHistoryModel
-
-    Parameters
-    ----------
-
-    d : Optional[QWebEngineHistoryModelPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineHistoryModel::QWebEngineHistoryModel(
-    #      QWebEngineHistoryModelPrivate *a0)
-    self._noteCreation(QWebEngineHistoryModel, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN22QWebEngineHistoryModelC1EP29QWebEngineHistoryModelPriva'
-        'te',
-        self._addressOf(d),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,24 +310,3 @@ class QWebEngineHistoryModel(QAbstractListModel):
     """
     #  void QWebEngineHistoryModel::reset()
     self.uglySide.call('ritual_ZN22QWebEngineHistoryModel5resetEv')
-
-  def d_func(self) -> Optional[QWebEngineHistoryModelPrivate]:
-    """
-    Calls Qt's 'QWebEngineHistoryModelPrivate
-    *QWebEngineHistoryModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginehistorymodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineHistoryModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineHistoryModelPrivate *QWebEngineHistoryModel::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QWebEngineHistoryModel6d_funcEv',
-    )
-    from . import QWebEngineHistoryModelPrivate
-    return QWebEngineHistoryModelPrivate._cuteAt(address)

@@ -18,20 +18,12 @@ from ..QtCore import QList
 from . import QVideoFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QDebug, QSize
-  from . import QCameraFormatPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCameraFormatPrivate = WAIT['QCameraFormatPrivate']
   QDebug = WAIT['QDebug']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCameraFormat(CuteMixin, metaclass=MetaCute):
@@ -49,7 +41,7 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCameraFormat that has a ritual and that Python can
   call so far, 8 names in all: 'pixelFormat', 'resolution', 'minFrameRate',
   'maxFrameRate', 'isNull', '__eq__', '__ne__', '__rlshift__'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +54,7 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 16 functions Qt declares: 3 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -89,12 +81,6 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCameraFormat'
-
-  #  What C++ makes a QCameraFormat of, unasked, where a QCameraFormat is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QCameraFormat is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QCameraFormatPrivate',)
 
   #  Qt's '~QCameraFormat()'. Naming it makes this a value class: Python owns
   #  every C++ QCameraFormat behind a cute one, and removes it by this
@@ -331,29 +317,6 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraFormatC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QCameraFormatPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCameraFormatPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCameraFormat::QCameraFormat(QCameraFormatPrivate *p)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcameraformat.html#QCameraFormat
-
-    Parameters
-    ----------
-
-    p : Optional[QCameraFormatPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCameraFormat::QCameraFormat(QCameraFormatPrivate *p)
-    self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QCameraFormatC1EP20QCameraFormatPrivate',
-        self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

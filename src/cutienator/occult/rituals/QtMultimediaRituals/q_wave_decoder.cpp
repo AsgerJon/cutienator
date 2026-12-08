@@ -679,11 +679,6 @@ qint64 ritual_ZNK12QWaveDecoder14bytesAvailableEv(const QWaveDecoder *self) {
   return self->bytesAvailable();
 }
 
-//  void QWaveDecoder::handleData()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QWaveDecoder10handleDataEv(QWaveDecoder *self) {
-  self->handleData();
-}
 
 //  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
 extern "C" Q_DECL_EXPORT
@@ -703,23 +698,8 @@ qint64 ritual_ZN12QWaveDecoder9writeDataEPKcx(
   return self->writeData(data, len);
 }
 
-//  bool QWaveDecoder::writeHeader()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QWaveDecoder11writeHeaderEv(QWaveDecoder *self) {
-  return self->writeHeader();
-}
 
-//  bool QWaveDecoder::writeDataLength()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QWaveDecoder15writeDataLengthEv(QWaveDecoder *self) {
-  return self->writeDataLength();
-}
 
-//  void QWaveDecoder::parsingFailed()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QWaveDecoder13parsingFailedEv(QWaveDecoder *self) {
-  self->parsingFailed();
-}
 
 //  a Python function taken by a CuteQWaveDecoder, for the function named by
 //      the key
@@ -801,79 +781,17 @@ qint64 ritual_own_ZN12QWaveDecoder8readDataEPcx(
 
 #if QT_DEPRECATED_SINCE(6, 11)
 
-//  reads the data member bool QWaveDecoder::haveFormat
-extern "C" Q_DECL_EXPORT
-bool ritual_get_12QWaveDecoder10haveFormat(QWaveDecoder *self) {
-  return self->haveFormat;
-}
 
-//  writes the data member bool QWaveDecoder::haveFormat
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder10haveFormat(QWaveDecoder *self, bool value) {
-  self->haveFormat = value;
-}
 
-//  reads the data member bool QWaveDecoder::haveHeader
-extern "C" Q_DECL_EXPORT
-bool ritual_get_12QWaveDecoder10haveHeader(QWaveDecoder *self) {
-  return self->haveHeader;
-}
 
-//  writes the data member bool QWaveDecoder::haveHeader
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder10haveHeader(QWaveDecoder *self, bool value) {
-  self->haveHeader = value;
-}
 
-//  reads the data member qint64 QWaveDecoder::dataSize
-extern "C" Q_DECL_EXPORT
-qint64 ritual_get_12QWaveDecoder8dataSize(QWaveDecoder *self) {
-  return self->dataSize;
-}
 
-//  writes the data member qint64 QWaveDecoder::dataSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder8dataSize(QWaveDecoder *self, qint64 value) {
-  self->dataSize = value;
-}
 
-//  reads the data member QIODevice * QWaveDecoder::device
-extern "C" Q_DECL_EXPORT
-QIODevice *ritual_get_12QWaveDecoder6device(QWaveDecoder *self) {
-  return self->device;
-}
 
-//  writes the data member QIODevice * QWaveDecoder::device
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder6device(QWaveDecoder *self, QIODevice *value) {
-  self->device = value;
-}
 
-//  reads the data member QAudioFormat QWaveDecoder::format
-extern "C" Q_DECL_EXPORT
-QAudioFormat *ritual_get_12QWaveDecoder6format(QWaveDecoder *self) {
-  return &self->format;
-}
 
-//  writes the data member QAudioFormat QWaveDecoder::format
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder6format(
-    QWaveDecoder *self,
-    const QAudioFormat *value) {
-  self->format = *value;
-}
 
-//  reads the data member bool QWaveDecoder::m_byteSwap
-extern "C" Q_DECL_EXPORT
-bool ritual_get_12QWaveDecoder10m_byteSwap(QWaveDecoder *self) {
-  return self->m_byteSwap;
-}
 
-//  writes the data member bool QWaveDecoder::m_byteSwap
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QWaveDecoder10m_byteSwap(QWaveDecoder *self, bool value) {
-  self->m_byteSwap = value;
-}
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
 

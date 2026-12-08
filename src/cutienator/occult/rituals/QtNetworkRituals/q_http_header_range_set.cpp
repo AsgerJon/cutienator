@@ -9,19 +9,7 @@
 #include <QtCore/QSpan>
 #include <QtNetwork/QHttpHeaderRangeSpec>
 
-//  QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpHeaderRangeSetPrivate *ritual_ZN19QHttpHeaderRangeSet6d_funcEv(
-    QHttpHeaderRangeSet *self) {
-  return self->d_func();
-}
 
-//  const QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpHeaderRangeSetPrivate *ritual_ZNK19QHttpHeaderRangeSet6d_funcEv(
-    const QHttpHeaderRangeSet *self) {
-  return self->d_func();
-}
 
 //  QHttpHeaderRangeSet::QHttpHeaderRangeSet()
 extern "C" Q_DECL_EXPORT

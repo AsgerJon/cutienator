@@ -41,19 +41,6 @@ QString *ritual_ZN12QInputMethod2trEPKcS1_i(
   return new QString(QInputMethod::tr(s, c, n));
 }
 
-//  QInputMethodPrivate *QInputMethod::d_func()
-extern "C" Q_DECL_EXPORT
-QInputMethodPrivate *ritual_ZN12QInputMethod6d_funcEv(QInputMethod *self) {
-  return self->d_func();
-}
-
-//  const QInputMethodPrivate *QInputMethod::d_func() const
-extern "C" Q_DECL_EXPORT
-const QInputMethodPrivate *ritual_ZNK12QInputMethod6d_funcEv(
-    const QInputMethod *self) {
-  return self->d_func();
-}
-
 //  QTransform QInputMethod::inputItemTransform() const
 extern "C" Q_DECL_EXPORT
 QTransform *ritual_ZNK12QInputMethod18inputItemTransformEv(
@@ -246,16 +233,4 @@ void ritual_ZN12QInputMethod21inputDirectionChangedEN2Qt15LayoutDirectionE(
     QInputMethod *self,
     Qt::LayoutDirection newDirection) {
   self->inputDirectionChanged(newDirection);
-}
-
-//  QInputMethod::QInputMethod()
-extern "C" Q_DECL_EXPORT
-QInputMethod *ritual_ZN12QInputMethodC1Ev() {
-  return new QInputMethod();
-}
-
-//  QInputMethod::~QInputMethod()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QInputMethodD1Ev(QInputMethod *self) {
-  delete self;
 }

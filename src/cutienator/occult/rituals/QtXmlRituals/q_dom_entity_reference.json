@@ -10,9 +10,6 @@
       "address", "address", "address"
     ],
     "ritual_ZNK19QDomEntityReference8nodeTypeEv": ["int", "address"],
-    "ritual_ZN19QDomEntityReferenceC1EP26QDomEntityReferencePrivate": [
-      "address", "address"
-    ],
     "ritual_ZN19QDomEntityReferenceD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDomEntityReference": ["address"]
   }

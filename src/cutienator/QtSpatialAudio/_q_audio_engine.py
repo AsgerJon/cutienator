@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -22,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtMultimedia import QAudioDevice
-  from . import QAudioEnginePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,15 +44,14 @@ class QAudioEngine(QObject):
   -----------
 
   Every function of Qt's QAudioEngine that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'setOutputMode',
+  call so far, 24 names in all: 'metaObject', 'tr', 'setOutputMode',
   'outputMode', 'sampleRate', 'setOutputDevice', 'outputDevice',
   'setMasterVolume', 'masterVolume', 'setPaused', 'paused',
   'setRoomEffectsEnabled', 'roomEffectsEnabled', 'setDistanceScale',
   'distanceScale', 'outputModeChanged', 'outputDeviceChanged',
   'masterVolumeChanged', 'pausedChanged', 'distanceScaleChanged', 'start',
-  'stop', 'pause', 'resume', 'd_func'. It can be made from Python, in 3 ways;
-  see '__init__'. The data members of Qt's QAudioEngine that Python can read
-  are attributes, 1 in all: 'unused'; see the section 'NAMESPACE'.
+  'stop', 'pause', 'resume'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,15 +62,11 @@ class QAudioEngine(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioEngine::~QAudioEngine()': the destructor: Python never
     removes a C++ QAudioEngine.
-  - Qt's 'const QAudioEnginePrivate *QAudioEngine::d_func() const': takes in
-    Python what 'QAudioEnginePrivate *QAudioEngine::d_func()' takes.
-  - Qt's 'writes the data member void * QAudioEngine::unused': a data member
-    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 34 functions Qt declares: 2 not a gap.
+  4 of the 34 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -175,26 +168,12 @@ class QAudioEngine(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioEngine, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QAudioEngine::unused'.
-    """
-    #  reads the data member void * QAudioEngine::unused
-    return self.uglySide.call('ritual_get_12QAudioEngine6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -453,7 +432,7 @@ class QAudioEngine(QObject):
     #  QAudioEngine::QAudioEngine(QObject *parent)
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(int)
@@ -483,7 +462,7 @@ class QAudioEngine(QObject):
     #  QAudioEngine::QAudioEngine(int sampleRate, QObject *parent)
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject',
-        sampleRate, self._addressOf(parent, 'QObject'),
+        sampleRate, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,21 +569,3 @@ class QAudioEngine(QObject):
     """
     #  void QAudioEngine::resume()
     self.uglySide.call('ritual_ZN12QAudioEngine6resumeEv')
-
-  def d_func(self) -> Optional[QAudioEnginePrivate]:
-    """
-    Calls Qt's 'QAudioEnginePrivate *QAudioEngine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudioengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAudioEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAudioEnginePrivate *QAudioEngine::d_func()
-    address = self.uglySide.call('ritual_ZN12QAudioEngine6d_funcEv')
-    from . import QAudioEnginePrivate
-    return QAudioEnginePrivate._cuteAt(address)

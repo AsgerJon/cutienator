@@ -53,10 +53,10 @@ class QRubberBand(QWidget):
   -----------
 
   Every function of Qt's QRubberBand that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'shape', 'setGeometry',
+  call so far, 13 names in all: 'metaObject', 'tr', 'shape', 'setGeometry',
   'move', 'resize', 'event', 'paintEvent', 'changeEvent', 'showEvent',
-  'resizeEvent', 'moveEvent', 'initStyleOption', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'resizeEvent', 'moveEvent', 'initStyleOption'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,13 +67,11 @@ class QRubberBand(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRubberBand::~QRubberBand()': the destructor: Python never removes
     a C++ QRubberBand.
-  - Qt's 'const QRubberBandPrivate *QRubberBand::d_func() const': takes in
-    Python what 'QRubberBandPrivate *QRubberBand::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 24 functions Qt declares: 2 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -560,19 +558,3 @@ class QRubberBand(QWidget):
           'ritual_own_ZNK11QRubberBand15initStyleOptionEP22QStyleOptionRubb'
           'erBand')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRubberBandPrivate *QRubberBand::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrubberband.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRubberBandPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QRubberBandPrivate *QRubberBand::d_func()
-    return self.uglySide.call('ritual_ZN11QRubberBand6d_funcEv')

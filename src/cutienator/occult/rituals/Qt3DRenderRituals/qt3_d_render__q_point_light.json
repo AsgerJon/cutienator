@@ -47,11 +47,6 @@
     "ritual_ZN10Qt3DRender11QPointLight27quadraticAttenuationChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender11QPointLight6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender11QPointLight6d_funcEv": ["address", "address"],
-    "ritual_ZN10Qt3DRender11QPointLightC1ERNS_18QPointLightPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DRender_QPointLight": [
       "bool", "address", "chars", "address"
     ],

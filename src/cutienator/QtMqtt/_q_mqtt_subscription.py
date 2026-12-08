@@ -14,22 +14,19 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QMultiHash, QObject
+from ..QtCore import QObject
 from . import QMqtt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QMqttClient, QMqttMessage, QMqttSubscriptionPrivate
-  from . import QMqttTopicFilter, QMqttUserProperties
+  from . import QMqttMessage, QMqttTopicFilter, QMqttUserProperties
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QMqttClient = WAIT['QMqttClient']
   QMqttMessage = WAIT['QMqttMessage']
-  QMqttTopicFilter = WAIT['QMqttTopicFilter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,12 +45,11 @@ class QMqttSubscription(QObject):
   -----------
 
   Every function of Qt's QMqttSubscription that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'state', 'topic',
+  can call so far, 14 names in all: 'metaObject', 'tr', 'state', 'topic',
   'qos', 'reason', 'reasonCode', 'userProperties', 'isSharedSubscription',
   'sharedSubscriptionName', 'stateChanged', 'qosChanged', 'messageReceived',
-  'unsubscribe', 'd_func', 'setState', 'setTopic', 'setClient', 'setQos',
-  'setSharedSubscription', 'setSharedSubscriptionName'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'unsubscribe'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +60,11 @@ class QMqttSubscription(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QMqttSubscription::~QMqttSubscription()': the destructor: Python
     never removes a C++ QMqttSubscription.
-  - Qt's 'const QMqttSubscriptionPrivate *QMqttSubscription::d_func() const':
-    takes in Python what 'QMqttSubscriptionPrivate
-    *QMqttSubscription::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 30 functions Qt declares: 2 not a gap; 2 forbidden.
+  13 of the 30 functions Qt declares: 11 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -335,123 +328,6 @@ class QMqttSubscription(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(SubscriptionState)
-  def setState(self, state: SubscriptionState) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setState(SubscriptionState state)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttsubscription.html#setState
-
-    Parameters
-    ----------
-
-    state : SubscriptionState
-      Passed on as its number.
-    """
-    #  void QMqttSubscription::setState(SubscriptionState state)
-    self.uglySide.call(
-        'ritual_ZN17QMqttSubscription8setStateENS_17SubscriptionStateE',
-        state.value,
-    )
-
-  @overload(QMqttTopicFilter)
-  def setTopic(self, topic: QMqttTopicFilter) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setTopic(const QMqttTopicFilter
-    &topic)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttsubscription.html#setTopic
-
-    Parameters
-    ----------
-
-    topic : QMqttTopicFilter
-      Passed on as a value: Qt reads the C++ QMqttTopicFilter, which stays
-      Python's own.
-    """
-    #  void QMqttSubscription::setTopic(const QMqttTopicFilter &topic)
-    self.uglySide.call(
-        'ritual_ZN17QMqttSubscription8setTopicERK16QMqttTopicFilter',
-        self._valueOf(topic),
-    )
-
-  @overload(QMqttClient)
-  @overload(NoneType)
-  def setClient(self, client: Optional[QMqttClient]) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setClient(QMqttClient *client)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttsubscription.html#setClient
-
-    Parameters
-    ----------
-
-    client : Optional[QMqttClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QMqttSubscription::setClient(QMqttClient *client)
-    self.uglySide.call(
-        'ritual_ZN17QMqttSubscription9setClientEP11QMqttClient',
-        self._addressOf(client),
-    )
-
-  @overload(int)
-  def setQos(self, qos: int) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setQos(quint8 qos)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttsubscription.html#setQos
-
-    Parameters
-    ----------
-
-    qos : int
-      Passed on as it is.
-    """
-    #  void QMqttSubscription::setQos(quint8 qos)
-    self.uglySide.call('ritual_ZN17QMqttSubscription6setQosEh', qos)
-
-  @overload(bool)
-  def setSharedSubscription(self, s: bool) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setSharedSubscription(bool s)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmqttsubscription.html#setSharedSubscription
-
-    Parameters
-    ----------
-
-    s : bool
-      Passed on as it is.
-    """
-    #  void QMqttSubscription::setSharedSubscription(bool s)
-    self.uglySide.call(
-        'ritual_ZN17QMqttSubscription21setSharedSubscriptionEb', s,
-    )
-
-  @overload(str)
-  def setSharedSubscriptionName(self, name: str) -> None:
-    """
-    Calls Qt's 'void QMqttSubscription::setSharedSubscriptionName(const
-    QString &name)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmqttsubscription.html#setSharedSubscriptionName
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QMqttSubscription::setSharedSubscriptionName(const QString &name)
-    self.uglySide.call(
-        'ritual_ZN17QMqttSubscription25setSharedSubscriptionNameERK7QString',
-        name,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,31 +339,6 @@ class QMqttSubscription(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'QMqttSubscription::QMqttSubscription(QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmqttsubscription.html#QMqttSubscription
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QMqttSubscription::QMqttSubscription(QObject *parent)
-    self._noteCreation(QMqttSubscription, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN17QMqttSubscriptionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,55 +426,3 @@ class QMqttSubscription(QObject):
     """
     #  void QMqttSubscription::unsubscribe()
     self.uglySide.call('ritual_ZN17QMqttSubscription11unsubscribeEv')
-
-  def d_func(self) -> Optional[QMqttSubscriptionPrivate]:
-    """
-    Calls Qt's 'QMqttSubscriptionPrivate *QMqttSubscription::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttsubscription.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMqttSubscriptionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMqttSubscriptionPrivate *QMqttSubscription::d_func()
-    address = self.uglySide.call('ritual_ZN17QMqttSubscription6d_funcEv')
-    from . import QMqttSubscriptionPrivate
-    return QMqttSubscriptionPrivate._cuteAt(address)
-
-
-#  Qt's 'QHash<quint16, QMqttSubscription *>', which 'QHash['quint16',
-#  QMqttSubscription]' gives. It is completed here, in the file of the class
-#  whose rituals it has.
-QHash.createSpecialization(
-    'quint16', QMqttSubscription, 'address',
-    make='ritual_map_make_QHash_quint16_QMqttSubscription_ptr',
-    put='ritual_map_put_QHash_quint16_QMqttSubscription_ptr',
-    size='ritual_map_size_QHash_quint16_QMqttSubscription_ptr',
-    key='ritual_map_key_QHash_quint16_QMqttSubscription_ptr',
-    value='ritual_map_value_QHash_quint16_QMqttSubscription_ptr',
-    has='ritual_map_has_QHash_quint16_QMqttSubscription_ptr',
-    get='ritual_map_get_QHash_quint16_QMqttSubscription_ptr',
-    drop='ritual_map_drop_QHash_quint16_QMqttSubscription_ptr',
-)
-
-
-#  Qt's 'QMultiHash<QMqttTopicFilter, QMqttSubscription *>', which
-#  'QMultiHash[QMqttTopicFilter, QMqttSubscription]' gives. It is completed
-#  here, in the file of the class whose rituals it has.
-from . import QMqttTopicFilter
-QMultiHash.createSpecialization(
-    QMqttTopicFilter, QMqttSubscription, 'address',
-    keyCrossing='value',
-    make='ritual_map_make_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    put='ritual_map_put_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    size='ritual_map_size_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    key='ritual_map_key_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    value='ritual_map_value_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    has='ritual_map_has_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    get='ritual_map_get_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-    drop='ritual_map_drop_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
-)

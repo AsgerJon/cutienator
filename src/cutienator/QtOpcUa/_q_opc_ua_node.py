@@ -24,8 +24,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QDateTime, QMetaObject, QVariant
   from . import QOpcUaBrowsePathTarget, QOpcUaBrowseRequest, QOpcUaClient
-  from . import QOpcUaHistoryReadResponse, QOpcUaNodeImpl, QOpcUaNodePrivate
-  from . import QOpcUaReferenceDescription, QOpcUaRelativePathElement
+  from . import QOpcUaHistoryReadResponse, QOpcUaReferenceDescription
+  from . import QOpcUaRelativePathElement
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,7 +34,6 @@ else:
   QOpcUaBrowsePathTarget = WAIT['QOpcUaBrowsePathTarget']
   QOpcUaBrowseRequest = WAIT['QOpcUaBrowseRequest']
   QOpcUaClient = WAIT['QOpcUaClient']
-  QOpcUaNodeImpl = WAIT['QOpcUaNodeImpl']
   QOpcUaReferenceDescription = WAIT['QOpcUaReferenceDescription']
   QOpcUaRelativePathElement = WAIT['QOpcUaRelativePathElement']
   QVariant = WAIT['QVariant']
@@ -534,55 +533,6 @@ class QOpcUaNode(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QOpcUaNodeImpl, QOpcUaClient)
-  @overload(QOpcUaNodeImpl, NoneType)
-  @overload(NoneType, QOpcUaClient)
-  @overload(NoneType, NoneType)
-  @overload(QOpcUaNodeImpl, QOpcUaClient, QObject)
-  @overload(QOpcUaNodeImpl, QOpcUaClient, NoneType)
-  @overload(QOpcUaNodeImpl, NoneType, QObject)
-  @overload(QOpcUaNodeImpl, NoneType, NoneType)
-  @overload(NoneType, QOpcUaClient, QObject)
-  @overload(NoneType, QOpcUaClient, NoneType)
-  @overload(NoneType, NoneType, QObject)
-  @overload(NoneType, NoneType, NoneType)
-  def __init__(
-      self,
-      impl: Optional[QOpcUaNodeImpl],
-      client: Optional[QOpcUaClient],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QOpcUaNode::QOpcUaNode(QOpcUaNodeImpl
-    *impl, QOpcUaClient *client, QObject *parent)', which is called at the
-    first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuanode.html#QOpcUaNode
-
-    Parameters
-    ----------
-
-    impl : Optional[QOpcUaNodeImpl]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    client : Optional[QOpcUaClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QOpcUaNode::QOpcUaNode(QOpcUaNodeImpl *impl, QOpcUaClient *client,
-    #      QObject *parent)
-    self._noteCreation(QOpcUaNode, lambda: Rituals.callFrom(
-        'QtOpcUa',
-        'ritual_ZN10QOpcUaNodeC1EP14QOpcUaNodeImplP12QOpcUaClientP7QObject',
-        self._addressOf(impl), self._addressOf(client),
-        self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,24 +552,6 @@ class QOpcUaNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpcUaNodePrivate]:
-    """
-    Calls Qt's 'QOpcUaNodePrivate *QOpcUaNode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuanode.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpcUaNodePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpcUaNodePrivate *QOpcUaNode::d_func()
-    address = self.uglySide.call('ritual_ZN10QOpcUaNode6d_funcEv')
-    from . import QOpcUaNodePrivate
-    return QOpcUaNodePrivate._cuteAt(address)
 
   @overload(QOpcUa.NodeAttributes)
   def readAttributes(self, attributes: QOpcUa.NodeAttributes) -> bool:

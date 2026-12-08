@@ -28,8 +28,6 @@
     "ritual_ZNK11QFocusFrame15initStyleOptionEP12QStyleOption": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QFocusFrame6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QFocusFrame6d_funcEv": ["address", "address"],
     "ritual_take_QFocusFrame": ["bool", "address", "chars", "address"],
     "ritual_method_list_QFocusFrame": ["address"],
     "ritual_own_ZN11QFocusFrame5eventEP6QEvent": [

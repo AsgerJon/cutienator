@@ -4,7 +4,6 @@
     "QtCore/qstringmatcher.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QStringMatcher15updateSkipTableEv": ["nothing", "address"],
     "ritual_ZN14QStringMatcherC1Ev": ["address"],
     "ritual_ZN14QStringMatcherC1ERK7QStringN2Qt15CaseSensitivityE": [
       "address", "text", "int"
@@ -36,14 +35,6 @@
     "ritual_ZNK14QStringMatcher7patternEv": ["text", "address"],
     "ritual_ZNK14QStringMatcher11patternViewEv": ["text", "address"],
     "ritual_ZNK14QStringMatcher15caseSensitivityEv": ["int", "address"],
-    "ritual_get_14QStringMatcher5d_ptr": ["address", "address"],
-    "ritual_set_14QStringMatcher5d_ptr": ["nothing", "address", "address"],
-    "ritual_get_14QStringMatcher4q_cs": ["int", "address"],
-    "ritual_set_14QStringMatcher4q_cs": ["nothing", "address", "int"],
-    "ritual_get_14QStringMatcher9q_pattern": ["text", "address"],
-    "ritual_set_14QStringMatcher9q_pattern": ["nothing", "address", "text"],
-    "ritual_get_14QStringMatcher4q_sv": ["text", "address"],
-    "ritual_set_14QStringMatcher4q_sv": ["nothing", "address", "text"],
     "ritual_meta_type_QStringMatcher": ["address"]
   }
 }

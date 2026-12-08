@@ -17,14 +17,11 @@
     "ritual_ZneRKN31QLowEnergyAdvertisingParameters11AddressInfoES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfo6equalsERKS0_S2_": [
-      "bool", "address", "address"
+    "ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1ERKS0_": [
+      "address", "address"
     ],
     "ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoD1Ev": [
       "nothing", "address"
-    ],
-    "ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1ERKS0_": [
-      "address", "address"
     ],
     "ritual_get_31QLowEnergyAdvertisingParameters11AddressInfo7address": [
       "address", "address"
@@ -37,6 +34,9 @@
     ],
     "ritual_set_31QLowEnergyAdvertisingParameters11AddressInfo4type": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QLowEnergyAdvertisingParameters_AddressInfo": [
+      "address"
     ],
     "ritual_list_make_QLowEnergyAdvertisingParameters__AddressInfo": [
       "address"
@@ -52,9 +52,6 @@
     ],
     "ritual_list_drop_QLowEnergyAdvertisingParameters__AddressInfo": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QLowEnergyAdvertisingParameters_AddressInfo": [
-      "address"
     ],
     "ritual_list_meta_type_QLowEnergyAdvertisingParameters__AddressInfo": [
       "address"

@@ -886,30 +886,9 @@ bool ritual_ZneRK8QVariantS1_(const QVariant *lhs, const QVariant *rhs) {
 }
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QVariant::qdebugHelper(QDebug a0) const
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZNK8QVariant12qdebugHelperE6QDebug(
-    const QVariant *self,
-    const QDebug *a0) {
-  return new QDebug(self->qdebugHelper(*a0));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QVariant QVariant::moveConstruct(QMetaType type, void *data)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN8QVariant13moveConstructE9QMetaTypePv(
-    const QMetaType *type,
-    void *data) {
-  return new QVariant(QVariant::moveConstruct(*type, data));
-}
 
-//  QVariant QVariant::copyConstruct(QMetaType type, const void *data)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN8QVariant13copyConstructE9QMetaTypePKv(
-    const QMetaType *type,
-    const void *data) {
-  return new QVariant(QVariant::copyConstruct(*type, data));
-}
 
 #if QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 16)
 //  void QVariant::create(int type, const void *copy)
@@ -960,21 +939,7 @@ bool ritual_ZNK8QVariant6equalsERKS_(
   return self->equals(*other);
 }
 
-//  QVariant::QVariant(std::in_place_t a0, QMetaType type)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN8QVariantC1ESt10in_place_t9QMetaType(
-    const std::in_place_t *a0,
-    const QMetaType *type) {
-  return new QVariant(*a0, *type);
-}
 
-//  void *QVariant::prepareForEmplace(QMetaType type)
-extern "C" Q_DECL_EXPORT
-void *ritual_ZN8QVariant17prepareForEmplaceE9QMetaType(
-    QVariant *self,
-    const QMetaType *type) {
-  return self->prepareForEmplace(*type);
-}
 
 //  DataPtr &QVariant::data_ptr()
 extern "C" Q_DECL_EXPORT

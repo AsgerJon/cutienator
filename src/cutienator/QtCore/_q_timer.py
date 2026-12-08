@@ -5,9 +5,10 @@ QTimer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qtimer.h,
 #  Qt 6.12.0. Changes made here are lost, save 'callOnTimeout', 'singleShot',
-#  written by hand on 2026-12-03 and kept by hand, and 'bindableActive',
-#  'bindableInterval', 'bindableSingleShot', 'bindableTimerType', written by
-#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-03 (and 2026-12-08) and kept by hand, and
+#  'bindableActive', 'bindableInterval', 'bindableSingleShot',
+#  'bindableTimerType', written by hand on 2026-12-04 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -17,12 +18,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QObject, QtPrivate
+from . import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
-  from . import QBindable, QMetaObject, QTimerEvent, QTimerPrivate
+  from . import QBindable, QMetaObject, QTimerEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -258,7 +259,7 @@ class QTimer(QObject):
       The time to wait, in milliseconds.
 
     timerType : Qt.TimerType
-      How exact the time is; when left out, 'defaultTypeFor(msec)', as Qt
+      How exact the time is; when left out, as Qt's 'defaultTypeFor(msec)'
       chooses.
 
     context : QObject
@@ -272,7 +273,11 @@ class QTimer(QObject):
     context = args[-2] if len(args) > 1 and isinstance(
         args[-2], QObject) else None
     if timerType is None:
-      timerType = QTimer.defaultTypeFor(msec)
+      #  As Qt's inline 'QTimer::defaultTypeFor', which Qt declares
+      #  private: a precise timer for a shot, a coarse one from two
+      #  seconds on (by hand on 2026-12-08).
+      timerType = Qt.TimerType.CoarseTimer if msec >= 2000 else (
+          Qt.TimerType.PreciseTimer)
     timer = QTimer(context)
     timer.setSingleShot(True)
     timer.setTimerType(timerType)
@@ -292,139 +297,6 @@ class QTimer(QObject):
     timer.destroyed.connect(lambda: shots.pop(key, None))
     shots[key] = timer
     timer.start(msec)
-
-  @staticmethod
-  @overload(int)
-  def from_msecs(ms: int) -> int:
-    """
-    Calls Qt's 'std::chrono::nanoseconds
-    QTimer::from_msecs(std::chrono::milliseconds a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#from_msecs
-
-    Parameters
-    ----------
-
-    ms : int
-      A span of time, as the number of its steps, each step as long as Qt's
-      'std::chrono::milliseconds' says. Passed on as it is.
-
-    Returns
-    -------
-
-    int
-      The span of time Qt gave back, as the number of its steps, each step as
-      long as Qt's 'std::chrono::nanoseconds' says.
-    """
-    #  std::chrono::nanoseconds QTimer::from_msecs(std::chrono::milliseconds
-    #      a0)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1'
-        '000EEEE',
-        ms,
-    )
-
-  @staticmethod
-  @overload(int)
-  def toDuration(msecs: int) -> int:
-    """
-    Calls Qt's 'std::chrono::nanoseconds QTimer::toDuration(int msecs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#toDuration
-
-    Parameters
-    ----------
-
-    msecs : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    int
-      The span of time Qt gave back, as the number of its steps, each step as
-      long as Qt's 'std::chrono::nanoseconds' says.
-    """
-    #  std::chrono::nanoseconds QTimer::toDuration(int msecs)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimer10toDurationEi', msecs,
-    )
-
-  @staticmethod
-  @overload(int)
-  def defaultTypeFor(msecs: int) -> Qt.TimerType:
-    """
-    Calls Qt's 'Qt::TimerType QTimer::defaultTypeFor(int msecs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#defaultTypeFor
-
-    Parameters
-    ----------
-
-    msecs : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    Qt.TimerType
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'Qt.TimerType(number)'
-      gives.
-    """
-    #  Qt::TimerType QTimer::defaultTypeFor(int msecs)
-    return Qt.TimerType(Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimer14defaultTypeForEi', msecs,
-    ))
-
-  @staticmethod
-  @overload(int, Qt.TimerType, QObject, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(int, Qt.TimerType, QObject, NoneType)
-  @overload(int, Qt.TimerType, NoneType, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(int, Qt.TimerType, NoneType, NoneType)
-  def singleShotImpl(
-      interval: int,
-      timerType: Qt.TimerType,
-      receiver: Optional[QObject],
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QTimer::singleShotImpl(std::chrono::nanoseconds
-    interval, Qt::TimerType timerType, const QObject *receiver,
-    QtPrivate::QSlotObjectBase *slotObj)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#singleShotImpl
-
-    Parameters
-    ----------
-
-    interval : int
-      A span of time, as the number of its steps, each step as long as Qt's
-      'std::chrono::nanoseconds' says. Passed on as it is.
-
-    timerType : Qt.TimerType
-      Passed on as its number.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
-    #      Qt::TimerType timerType, const QObject *receiver,
-    #      QtPrivate::QSlotObjectBase *slotObj)
-    Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1'
-        'ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjec'
-        'tBaseE',
-        interval, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -670,8 +542,7 @@ class QTimer(QObject):
     """
     #  QTimer::QTimer(QObject *parent)
     self._noteCreation(QTimer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtCore', 'ritual_ZN6QTimerC1EP7QObject', self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,56 +629,6 @@ class QTimer(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QTimer10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QTimerPrivate]:
-    """
-    Calls Qt's 'QTimerPrivate *QTimer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTimerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTimerPrivate *QTimer::d_func()
-    address = self.uglySide.call('ritual_ZN6QTimer6d_funcEv')
-    from . import QTimerPrivate
-    return QTimerPrivate._cuteAt(address)
-
-  @overload(int)
-  def startTimer(self, a0: int) -> int:
-    """
-    Calls Qt's 'int QTimer::startTimer(int a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#startTimer
-
-    Parameters
-    ----------
-
-    a0 : int
-      Passed on as it is.
-    """
-    #  int QTimer::startTimer(int a0)
-    return self.uglySide.call('ritual_ZN6QTimer10startTimerEi', a0)
-
-  @overload(int)
-  def killTimer(self, id: int) -> None:
-    """
-    Calls Qt's 'void QTimer::killTimer(int a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimer.html#killTimer
-
-    Parameters
-    ----------
-
-    id : int
-      Passed on as it is.
-    """
-    #  void QTimer::killTimer(int a0)
-    self.uglySide.call('ritual_ZN6QTimer9killTimerEi', id)
 
   def bindableActive(self) -> QBindable:
     """

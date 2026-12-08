@@ -7,11 +7,11 @@
     "ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerC1Eb": [
       "address", "bool"
     ],
-    "ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerD1Ev": [
+      "nothing", "address"
     ],
     "ritual_meta_type_QQmlTriviallyDestructibleDebuggingEnabler": ["address"]
   }

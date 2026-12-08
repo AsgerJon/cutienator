@@ -10,6 +10,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  void QQmlDebuggingEnabler::enableDebugging(bool printWarning)
 extern "C" Q_DECL_EXPORT
@@ -87,20 +88,6 @@ bool ritual_ZN20QQmlDebuggingEnabler19startDebugConnectorERK7QStringRK5QHashIS0_
       *configuration);
 }
 
-//  QQmlDebuggingEnabler::~QQmlDebuggingEnabler()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQmlDebuggingEnablerD1Ev(QQmlDebuggingEnabler *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(qml_debug)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(qml_debug)
-
 //  QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -109,15 +96,11 @@ QQmlDebuggingEnabler *ritual_ZN20QQmlDebuggingEnablerC1ERKS_(
   return new QQmlDebuggingEnabler(*other);
 }
 
-#endif  // QT_CONFIG(qml_debug)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(qml_debug)
+//  QQmlDebuggingEnabler::~QQmlDebuggingEnabler()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQmlDebuggingEnablerD1Ev(QQmlDebuggingEnabler *self) {
+  delete self;
+}
 
 //  the QMetaType of QQmlDebuggingEnabler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

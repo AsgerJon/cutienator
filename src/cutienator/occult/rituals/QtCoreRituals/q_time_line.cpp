@@ -5,9 +5,7 @@
 #if QT_CONFIG(easingcurve)
 #include <QtCore/qtimeline.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(easingcurve)
 #include <QtCore/qeasingcurve.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <QtCore/QBindable>
@@ -112,10 +110,10 @@ public:
   //  qreal QTimeLine::valueForTime(int msec) const
   qreal valueForTime(int msec) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTimeLineCall0 call = reinterpret_cast<CuteQTimeLineCall0>(taken[0]);
-      qreal given = call(this, msec, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTimeLineCall0 cuteCall = reinterpret_cast<CuteQTimeLineCall0>(taken[0]);
+      qreal cuteGiven = cuteCall(this, msec, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTimeLine::valueForTime(msec);
   }
@@ -126,10 +124,10 @@ public:
   //  void QTimeLine::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTimeLineCall1 call = reinterpret_cast<CuteQTimeLineCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimeLineCall1 cuteCall = reinterpret_cast<CuteQTimeLineCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTimeLine::timerEvent(event);
   }
@@ -140,10 +138,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTimeLineCall2 call = reinterpret_cast<CuteQTimeLineCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTimeLineCall2 cuteCall = reinterpret_cast<CuteQTimeLineCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -153,10 +151,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTimeLineCall3 call = reinterpret_cast<CuteQTimeLineCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTimeLineCall3 cuteCall = reinterpret_cast<CuteQTimeLineCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -166,10 +164,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTimeLineCall4 call = reinterpret_cast<CuteQTimeLineCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimeLineCall4 cuteCall = reinterpret_cast<CuteQTimeLineCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -179,10 +177,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTimeLineCall5 call = reinterpret_cast<CuteQTimeLineCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimeLineCall5 cuteCall = reinterpret_cast<CuteQTimeLineCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -192,10 +190,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTimeLineCall6 call = reinterpret_cast<CuteQTimeLineCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimeLineCall6 cuteCall = reinterpret_cast<CuteQTimeLineCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -205,10 +203,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTimeLineCall7 call = reinterpret_cast<CuteQTimeLineCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimeLineCall7 cuteCall = reinterpret_cast<CuteQTimeLineCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -555,19 +553,6 @@ void ritual_ZN9QTimeLine10timerEventEP11QTimerEvent(
     QTimeLine *self,
     QTimerEvent *event) {
   self->timerEvent(event);
-}
-
-//  QTimeLinePrivate *QTimeLine::d_func()
-extern "C" Q_DECL_EXPORT
-QTimeLinePrivate *ritual_ZN9QTimeLine6d_funcEv(QTimeLine *self) {
-  return self->d_func();
-}
-
-//  const QTimeLinePrivate *QTimeLine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTimeLinePrivate *ritual_ZNK9QTimeLine6d_funcEv(
-    const QTimeLine *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQTimeLine, for the function named by the

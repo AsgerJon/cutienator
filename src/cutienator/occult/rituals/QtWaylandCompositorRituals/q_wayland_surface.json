@@ -15,11 +15,6 @@
     "ritual_ZN15QWaylandSurface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QWaylandSurface6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QWaylandSurface6d_funcEv": ["address", "address"],
-    "ritual_ZN15QWaylandSurface24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN15QWaylandSurfaceC1Ev": ["address"],
     "ritual_ZN15QWaylandSurfaceC1EP18QWaylandCompositorP14QWaylandClientji": [
       "address", "address", "address", "unsigned int", "int"

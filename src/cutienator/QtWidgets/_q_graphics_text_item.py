@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -79,9 +78,7 @@ class QGraphicsTextItem(QGraphicsObject):
   'focusOutEvent', 'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent',
   'dropEvent', 'inputMethodEvent', 'hoverEnterEvent', 'hoverMoveEvent',
   'hoverLeaveEvent', 'inputMethodQuery', 'supportsExtension', 'setExtension',
-  'extension'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QGraphicsTextItem that Python can read are attributes,
-  1 in all: 'dd'; see the section 'NAMESPACE'.
+  'extension'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,9 +89,6 @@ class QGraphicsTextItem(QGraphicsObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsTextItem::~QGraphicsTextItem()': the destructor: Python
     never removes a C++ QGraphicsTextItem.
-  - Qt's 'writes the data member QGraphicsTextItemPrivate *
-    QGraphicsTextItem::dd': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -185,27 +179,12 @@ class QGraphicsTextItem(QGraphicsObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGraphicsTextItem, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  dd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @dd.GET
-  def _getDd(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QGraphicsTextItemPrivate *
-    QGraphicsTextItem::dd'.
-    """
-    #  reads the data member QGraphicsTextItemPrivate * QGraphicsTextItem::dd
-    return self.uglySide.call('ritual_get_17QGraphicsTextItem2dd')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -354,7 +333,7 @@ class QGraphicsTextItem(QGraphicsObject):
     ritual = 'ritual_ZNK17QGraphicsTextItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QGraphicsTextItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)

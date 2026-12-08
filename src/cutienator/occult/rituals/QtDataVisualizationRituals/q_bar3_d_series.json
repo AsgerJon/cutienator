@@ -47,8 +47,6 @@
     "ritual_ZN12QBar3DSeries16rowColorsChangedERK5QListI6QColorE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QBar3DSeries4dptrEv": ["address", "address"],
-    "ritual_ZNK12QBar3DSeries5dptrcEv": ["address", "address"],
     "ritual_take_QBar3DSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBar3DSeries": ["address"],
     "ritual_list_make_QBar3DSeries_ptr": ["address"],

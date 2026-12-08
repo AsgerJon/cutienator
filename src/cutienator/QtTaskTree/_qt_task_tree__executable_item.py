@@ -836,21 +836,6 @@ class ExecutableItem(QtTaskTree.GroupItem):
         self._valueOf(self))
     return QtTaskTree.Group._cuteOwning(address)
 
-  @staticmethod
-  def withAcceptImpl(*__, **_) -> Never:
-    """
-    Qt's 'Group QtTaskTree::ExecutableItem::withAcceptImpl(const
-    ConnectWrapper &connectWrapper) const': names
-    'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.ExecutableItem.withAcceptImpl' has no cute function "
-        "yet. Qt's 'Group QtTaskTree::ExecutableItem::withAcceptImpl(const "
-        "ConnectWrapper &connectWrapper) const': names "
-        "'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute "
-        "class yet.")
-
   @overload(Callable)
   @overload(Callable, Iterable)
   def withCancel(
@@ -931,22 +916,6 @@ class ExecutableItem(QtTaskTree.GroupItem):
         (None, ctypes.c_void_p, ctypes.c_void_p), self._valueOf(self),
         ctypes.addressof(array), len(items))
     return QtTaskTree.Group._cuteOwning(address)
-
-  @staticmethod
-  def withCancelImpl(*__, **_) -> Never:
-    """
-    Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const
-    ConnectWrapper &connectWrapper, const GroupItems &postCancelRecipe)
-    const': names 'QtTaskTree::ExecutableItem::ConnectWrapper', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.ExecutableItem.withCancelImpl' has no cute function "
-        "yet. Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const "
-        "ConnectWrapper &connectWrapper, const GroupItems "
-        "&postCancelRecipe) const': names "
-        "'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute "
-        "class yet.")
 
   def withTimeout(
       self,

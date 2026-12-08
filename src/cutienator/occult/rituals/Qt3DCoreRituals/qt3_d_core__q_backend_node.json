@@ -15,24 +15,12 @@
     "ritual_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb": [
       "nothing", "address", "address", "bool"
     ],
-    "ritual_ZN8Qt3DCore12QBackendNode6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore12QBackendNode6d_funcEv": ["address", "address"],
-    "ritual_ZN8Qt3DCore12QBackendNodeC1ERNS_19QBackendNodePrivateE": [
-      "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore12QBackendNode9setPeerIdENS_7QNodeIdE": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_Qt3DCore_QBackendNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_Qt3DCore_QBackendNode": ["address"],
     "ritual_own_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb": [
       "nothing", "address", "address", "bool"
-    ],
-    "ritual_get_8Qt3DCore12QBackendNode5d_ptr": ["address", "address"],
-    "ritual_set_8Qt3DCore12QBackendNode5d_ptr": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_Qt3DCore_QBackendNode": ["address"]
+    ]
   }
 }

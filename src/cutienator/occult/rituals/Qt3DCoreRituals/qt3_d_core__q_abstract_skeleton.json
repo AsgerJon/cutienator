@@ -24,13 +24,6 @@
     "ritual_ZN8Qt3DCore17QAbstractSkeleton17jointCountChangedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN8Qt3DCore17QAbstractSkeletonC1ERNS_24QAbstractSkeletonPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore17QAbstractSkeleton6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore17QAbstractSkeleton6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DCore_QAbstractSkeleton": [
       "bool", "address", "chars", "address"
     ],

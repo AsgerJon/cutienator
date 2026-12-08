@@ -8,6 +8,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandView that Python can take functions over in. Every QWaylandView
 //  Python makes is one. Each function below asks the Python
@@ -115,10 +116,10 @@ public:
       const QWaylandBufferRef &buffer,
       const QRegion &damage) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandViewCall0 call = reinterpret_cast<CuteQWaylandViewCall0>(taken[0]);
-      call(this, &buffer, &damage, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall0 cuteCall = reinterpret_cast<CuteQWaylandViewCall0>(taken[0]);
+      cuteCall(this, &buffer, &damage, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandView::bufferCommitted(buffer, damage);
   }
@@ -126,10 +127,10 @@ public:
   //  bool QWaylandView::advance()
   bool advance() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandViewCall1 call = reinterpret_cast<CuteQWaylandViewCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall1 cuteCall = reinterpret_cast<CuteQWaylandViewCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaylandView::advance();
   }
@@ -137,10 +138,10 @@ public:
   //  void QWaylandView::discardCurrentBuffer()
   void discardCurrentBuffer() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandViewCall2 call = reinterpret_cast<CuteQWaylandViewCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall2 cuteCall = reinterpret_cast<CuteQWaylandViewCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandView::discardCurrentBuffer();
   }
@@ -148,10 +149,10 @@ public:
   //  QWaylandBufferRef QWaylandView::currentBuffer()
   QWaylandBufferRef currentBuffer() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandViewCall3 call = reinterpret_cast<CuteQWaylandViewCall3>(taken[3]);
-      const QWaylandBufferRef * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall3 cuteCall = reinterpret_cast<CuteQWaylandViewCall3>(taken[3]);
+      const QWaylandBufferRef * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWaylandView::currentBuffer();
   }
@@ -159,10 +160,10 @@ public:
   //  QRegion QWaylandView::currentDamage()
   QRegion currentDamage() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandViewCall4 call = reinterpret_cast<CuteQWaylandViewCall4>(taken[4]);
-      const QRegion * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall4 cuteCall = reinterpret_cast<CuteQWaylandViewCall4>(taken[4]);
+      const QRegion * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWaylandView::currentDamage();
   }
@@ -171,10 +172,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandViewCall5 call = reinterpret_cast<CuteQWaylandViewCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall5 cuteCall = reinterpret_cast<CuteQWaylandViewCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -184,10 +185,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandViewCall6 call = reinterpret_cast<CuteQWaylandViewCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall6 cuteCall = reinterpret_cast<CuteQWaylandViewCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -197,10 +198,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandViewCall7 call = reinterpret_cast<CuteQWaylandViewCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall7 cuteCall = reinterpret_cast<CuteQWaylandViewCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -210,10 +211,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandViewCall8 call = reinterpret_cast<CuteQWaylandViewCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall8 cuteCall = reinterpret_cast<CuteQWaylandViewCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -223,10 +224,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWaylandViewCall9 call = reinterpret_cast<CuteQWaylandViewCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall9 cuteCall = reinterpret_cast<CuteQWaylandViewCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -236,10 +237,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWaylandViewCall10 call = reinterpret_cast<CuteQWaylandViewCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall10 cuteCall = reinterpret_cast<CuteQWaylandViewCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -249,10 +250,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQWaylandViewCall11 call = reinterpret_cast<CuteQWaylandViewCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewCall11 cuteCall = reinterpret_cast<CuteQWaylandViewCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -339,19 +340,6 @@ QString *ritual_ZN12QWaylandView2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandView::tr(s, c, n));
-}
-
-//  QWaylandViewPrivate *QWaylandView::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandViewPrivate *ritual_ZN12QWaylandView6d_funcEv(QWaylandView *self) {
-  return self->d_func();
-}
-
-//  const QWaylandViewPrivate *QWaylandView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandViewPrivate *ritual_ZNK12QWaylandView6d_funcEv(
-    const QWaylandView *self) {
-  return self->d_func();
 }
 
 //  QWaylandView::QWaylandView(QObject *renderObject, QObject *parent)
@@ -604,12 +592,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWaylandView_ptr(QList<QWaylandView *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QWaylandView *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

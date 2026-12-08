@@ -20,13 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QTextBlock, QTextBlockGroupPrivate, QTextDocument
+  from . import QTextBlock, QTextDocument
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextBlock = WAIT['QTextBlock']
-  QTextBlockGroupPrivate = WAIT['QTextBlockGroupPrivate']
   QTextDocument = WAIT['QTextDocument']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,9 +45,9 @@ class QTextBlockGroup(QTextObject):
   -----------
 
   Every function of Qt's QTextBlockGroup that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'blockInserted',
-  'blockRemoved', 'blockFormatChanged', 'blockList', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'blockInserted',
+  'blockRemoved', 'blockFormatChanged', 'blockList'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +58,11 @@ class QTextBlockGroup(QTextObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextBlockGroup::~QTextBlockGroup()': the destructor: Python never
     removes a C++ QTextBlockGroup.
-  - Qt's 'const QTextBlockGroupPrivate *QTextBlockGroup::d_func() const':
-    takes in Python what 'QTextBlockGroupPrivate *QTextBlockGroup::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 17 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -259,41 +255,6 @@ class QTextBlockGroup(QTextObject):
         self._addressOf(doc),
     ))
 
-  @overload(QTextBlockGroupPrivate, QTextDocument)
-  @overload(QTextBlockGroupPrivate, NoneType)
-  def __init__(
-      self,
-      p: QTextBlockGroupPrivate,
-      doc: Optional[QTextDocument],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p,
-    QTextDocument *doc)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtextblockgroup.html#QTextBlockGroup
-
-    Parameters
-    ----------
-
-    p : QTextBlockGroupPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p,
-    #      QTextDocument *doc)
-    self._noteCreation(QTextBlockGroup, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN15QTextBlockGroupC1ER22QTextBlockGroupPrivateP13QTextDocu'
-        'ment',
-        self._addressOf(p), self._addressOf(doc),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,21 +339,3 @@ class QTextBlockGroup(QTextObject):
           'ritual_own_ZN15QTextBlockGroup18blockFormatChangedERK10QTextBloc'
           'k')
     self.uglySide.call(ritual, self._valueOf(block))
-
-  def d_func(self) -> Optional[QTextBlockGroupPrivate]:
-    """
-    Calls Qt's 'QTextBlockGroupPrivate *QTextBlockGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextblockgroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextBlockGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextBlockGroupPrivate *QTextBlockGroup::d_func()
-    address = self.uglySide.call('ritual_ZN15QTextBlockGroup6d_funcEv')
-    from . import QTextBlockGroupPrivate
-    return QTextBlockGroupPrivate._cuteAt(address)

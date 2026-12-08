@@ -113,13 +113,6 @@ bool ritual_ZNK10QPlaceIcon7isEmptyEv(const QPlaceIcon *self) {
   return self->isEmpty();
 }
 
-//  bool QPlaceIcon::isEqual(const QPlaceIcon &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK10QPlaceIcon7isEqualERKS_(
-    const QPlaceIcon *self,
-    const QPlaceIcon *other) {
-  return self->isEqual(*other);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists

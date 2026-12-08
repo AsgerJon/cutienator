@@ -759,19 +759,7 @@ QString *ritual_ZN13QVulkanWindow2trEPKcS1_i(
   return new QString(QVulkanWindow::tr(s, c, n));
 }
 
-//  QVulkanWindowPrivate *QVulkanWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QVulkanWindowPrivate *ritual_ZN13QVulkanWindow6d_funcEv(
-    QVulkanWindow *self) {
-  return self->d_func();
-}
 
-//  const QVulkanWindowPrivate *QVulkanWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVulkanWindowPrivate *ritual_ZNK13QVulkanWindow6d_funcEv(
-    const QVulkanWindow *self) {
-  return self->d_func();
-}
 
 //  QVulkanWindow::QVulkanWindow(QWindow *parent)
 extern "C" Q_DECL_EXPORT

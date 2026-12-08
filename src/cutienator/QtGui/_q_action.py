@@ -16,20 +16,19 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QObject
+from ..QtCore import Qt, QList, QObject, QHash
 from . import QKeySequence
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QMetaObject, QVariant
-  from . import QActionGroup, QActionPrivate, QFont, QIcon
+  from . import QActionGroup, QFont, QIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QActionGroup = WAIT['QActionGroup']
-  QActionPrivate = WAIT['QActionPrivate']
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
@@ -554,23 +553,6 @@ class QAction(QObject):
         'ritual_ZNK7QAction30isShortcutVisibleInContextMenuEv',
     )
 
-  def menuObject(self) -> Optional[QObject]:
-    """
-    Calls Qt's 'QObject *QAction::menuObject() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaction.html#menuObject
-
-    Returns
-    -------
-
-    Optional[QObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QObject *QAction::menuObject() const
-    address = self.uglySide.call('ritual_ZNK7QAction10menuObjectEv')
-    return QObject._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -997,27 +979,6 @@ class QAction(QObject):
     #  void QAction::setVisible(bool a0)
     self.uglySide.call('ritual_ZN7QAction10setVisibleEb', b)
 
-  @overload(QObject)
-  @overload(NoneType)
-  def setMenuObject(self, object: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void QAction::setMenuObject(QObject *object)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaction.html#setMenuObject
-
-    Parameters
-    ----------
-
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAction::setMenuObject(QObject *object)
-    self.uglySide.call(
-        'ritual_ZN7QAction13setMenuObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1049,8 +1010,7 @@ class QAction(QObject):
     """
     #  QAction::QAction(QObject *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QActionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtGui', 'ritual_ZN7QActionC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str)
@@ -1076,7 +1036,7 @@ class QAction(QObject):
     #  QAction::QAction(const QString &text, QObject *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QActionC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject'),
+        text, self._addressOf(parent),
     ))
 
   @overload(QIcon, str)
@@ -1111,33 +1071,7 @@ class QAction(QObject):
     #      *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QActionC1ERK5QIconRK7QStringP7QObject',
-        self._valueOf(icon), text, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QActionPrivate, QObject)
-  @overload(QActionPrivate, NoneType)
-  def __init__(self, dd: QActionPrivate, parent: Optional[QObject]) -> None:
-    """
-    Notes what was given, for Qt's 'QAction::QAction(QActionPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaction.html#QAction
-
-    Parameters
-    ----------
-
-    dd : QActionPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAction::QAction(QActionPrivate &dd, QObject *parent)
-    self._noteCreation(QAction, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QActionC1ER14QActionPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._valueOf(icon), text, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1159,24 +1093,6 @@ class QAction(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QActionPrivate]:
-    """
-    Calls Qt's 'QActionPrivate *QAction::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaction.html#d_func
-
-    Returns
-    -------
-
-    Optional[QActionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QActionPrivate *QAction::d_func()
-    address = self.uglySide.call('ritual_ZN7QAction6d_funcEv')
-    from . import QActionPrivate
-    return QActionPrivate._cuteAt(address)
 
   @overload(ActionEvent)
   def activate(self, event: ActionEvent) -> None:
@@ -1215,7 +1131,7 @@ class QAction(QObject):
     #  bool QAction::showStatusText(QObject *object)
     return self.uglySide.call(
         'ritual_ZN7QAction14showStatusTextEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(QEvent)
@@ -1436,19 +1352,4 @@ QList.createSpecialization(
     size='ritual_list_size_QAction_ptr',
     at='ritual_list_at_QAction_ptr',
     drop='ritual_list_drop_QAction_ptr',
-)
-
-
-#  Qt's 'QHash<QString, QAction *>', which 'QHash[str, QAction]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    str, QAction, 'address',
-    make='ritual_map_make_QHash_QString_QAction_ptr',
-    put='ritual_map_put_QHash_QString_QAction_ptr',
-    size='ritual_map_size_QHash_QString_QAction_ptr',
-    key='ritual_map_key_QHash_QString_QAction_ptr',
-    value='ritual_map_value_QHash_QString_QAction_ptr',
-    has='ritual_map_has_QHash_QString_QAction_ptr',
-    get='ritual_map_get_QHash_QString_QAction_ptr',
-    drop='ritual_map_drop_QHash_QString_QAction_ptr',
 )

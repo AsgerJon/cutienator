@@ -16,7 +16,6 @@ from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,10 +46,9 @@ class QQmlAspectEngine(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::Quick::QQmlAspectEngine that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'status', 'setSource', 'qmlEngine', 'aspectEngine', 'statusChanged',
-  'sceneCreated', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'sceneCreated'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +60,11 @@ class QQmlAspectEngine(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::Quick::QQmlAspectEngine::~QQmlAspectEngine()': the
     destructor: Python never removes a C++ Qt3DCore::Quick::QQmlAspectEngine.
-  - Qt's 'const QQmlAspectEnginePrivate
-    *Qt3DCore::Quick::QQmlAspectEngine::d_func() const': takes in Python what
-    'QQmlAspectEnginePrivate *Qt3DCore::Quick::QQmlAspectEngine::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -325,7 +319,7 @@ class QQmlAspectEngine(QObject):
     self._noteCreation(QQmlAspectEngine, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,26 +385,5 @@ class QQmlAspectEngine(QObject):
     #      *rootObject)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngine12sceneCreatedEP7QObject',
-        self._addressOf(rootObject, 'QObject'),
+        self._addressOf(rootObject),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.Quick.QQmlAspectEnginePrivate]:
-    """
-    Calls Qt's 'QQmlAspectEnginePrivate
-    *Qt3DCore::Quick::QQmlAspectEngine::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-quick-qqmlaspectengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.Quick.QQmlAspectEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlAspectEnginePrivate *Qt3DCore::Quick::QQmlAspectEngine::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngine6d_funcEv',
-    )
-    return Qt3DCore.Quick.QQmlAspectEnginePrivate._cuteAt(address)

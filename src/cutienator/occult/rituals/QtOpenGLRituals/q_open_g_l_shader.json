@@ -37,8 +37,6 @@
     "ritual_ZN13QOpenGLShader16hasOpenGLShadersE6QFlagsINS_13ShaderTypeBitEEP14QOpenGLContext": [
       "bool", "int", "address"
     ],
-    "ritual_ZN13QOpenGLShader6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QOpenGLShader6d_funcEv": ["address", "address"],
     "ritual_take_QOpenGLShader": ["bool", "address", "chars", "address"],
     "ritual_method_list_QOpenGLShader": ["address"],
     "ritual_list_make_QOpenGLShader_ptr": ["address"],

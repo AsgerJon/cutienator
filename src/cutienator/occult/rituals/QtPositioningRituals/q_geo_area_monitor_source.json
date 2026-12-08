@@ -17,6 +17,7 @@
     "ritual_ZN21QGeoAreaMonitorSource2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject": ["address", "address"],
     "ritual_ZN21QGeoAreaMonitorSourceD1Ev": ["nothing", "address"],
     "ritual_ZN21QGeoAreaMonitorSource19createDefaultSourceEP7QObject": [
       "address", "address"
@@ -69,8 +70,6 @@
     "ritual_ZN21QGeoAreaMonitorSource13errorOccurredENS_5ErrorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN21QGeoAreaMonitorSource6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QGeoAreaMonitorSource6d_funcEv": ["address", "address"],
     "ritual_take_QGeoAreaMonitorSource": [
       "bool", "address", "chars", "address"
     ],
@@ -86,7 +85,6 @@
     ],
     "ritual_own_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString": [
       "address", "address", "text"
-    ],
-    "ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject": ["address", "address"]
+    ]
   }
 }

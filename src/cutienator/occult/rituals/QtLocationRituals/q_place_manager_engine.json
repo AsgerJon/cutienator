@@ -99,12 +99,6 @@
     ],
     "ritual_ZN19QPlaceManagerEngine11dataChangedEv": ["nothing", "address"],
     "ritual_ZNK19QPlaceManagerEngine7managerEv": ["address", "address"],
-    "ritual_ZN19QPlaceManagerEngine14setManagerNameERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN19QPlaceManagerEngine17setManagerVersionEi": [
-      "nothing", "address", "int"
-    ],
     "ritual_take_QPlaceManagerEngine": [
       "bool", "address", "chars", "address"
     ],
@@ -139,8 +133,18 @@
     "ritual_own_ZNK19QPlaceManagerEngine16parentCategoryIdERK7QString": [
       "text", "address", "text"
     ],
+    "ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString": [
+      "address", "address", "text"
+    ],
     "ritual_own_ZNK19QPlaceManagerEngine8categoryERK7QString": [
       "address", "address", "text"
+    ],
+    "ritual_own_ZNK19QPlaceManagerEngine15childCategoriesERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZNK19QPlaceManagerEngine7localesEv": ["address", "address"],
+    "ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE": [
+      "nothing", "address", "address"
     ],
     "ritual_own_ZNK19QPlaceManagerEngine16constructIconUrlERK10QPlaceIconRK5QSize": [
       "address", "address", "address", "address"
@@ -150,20 +154,6 @@
     ],
     "ritual_own_ZN19QPlaceManagerEngine14matchingPlacesERK18QPlaceMatchRequest": [
       "address", "address", "address"
-    ],
-    "ritual_get_19QPlaceManagerEngine5d_ptr": ["address", "address"],
-    "ritual_set_19QPlaceManagerEngine5d_ptr": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString": [
-      "address", "address", "text"
-    ],
-    "ritual_own_ZNK19QPlaceManagerEngine15childCategoriesERK7QString": [
-      "address", "address", "text"
-    ],
-    "ritual_own_ZNK19QPlaceManagerEngine7localesEv": ["address", "address"],
-    "ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE": [
-      "nothing", "address", "address"
     ]
   }
 }

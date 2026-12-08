@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QPointF
   from ..QtCore import QVariant
-  from . import QPdfLink, QPdfLinkModelPrivate
+  from . import QPdfDocument, QPdfLink
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -224,6 +224,7 @@ class QPdfLinkModel(QAbstractListModel):
     """
     #  QPdfDocument *QPdfLinkModel::document() const
     address = self.uglySide.call('ritual_ZNK13QPdfLinkModel8documentEv')
+    from . import QPdfDocument
     return QPdfDocument._cuteAt(address)
 
   def roleNames(self) -> QHash[int, QByteArray]:
@@ -429,8 +430,7 @@ class QPdfLinkModel(QAbstractListModel):
     """
     #  QPdfLink QPdfLinkModel::linkAt(QPointF point) const
     address = self.uglySide.call(
-        'ritual_ZNK13QPdfLinkModel6linkAtE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZNK13QPdfLinkModel6linkAtE7QPointF', self._valueOf(point),
     )
     from . import QPdfLink
     return QPdfLink._cuteOwning(address)
@@ -508,7 +508,7 @@ class QPdfLinkModel(QAbstractListModel):
     #  QPdfLinkModel::QPdfLinkModel(QObject *parent)
     self._noteCreation(QPdfLinkModel, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfLinkModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -555,41 +555,3 @@ class QPdfLinkModel(QAbstractListModel):
     """
     #  void QPdfLinkModel::pageChanged(int page)
     self.uglySide.call('ritual_ZN13QPdfLinkModel11pageChangedEi', page)
-
-  @overload(QPdfDocument.Status)
-  def onStatusChanged(self, status: QPdfDocument.Status) -> None:
-    """
-    Calls Qt's 'void QPdfLinkModel::onStatusChanged(QPdfDocument::Status
-    status)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdflinkmodel.html#onStatusChanged
-
-    Parameters
-    ----------
-
-    status : QPdfDocument.Status
-      Passed on as its number.
-    """
-    #  void QPdfLinkModel::onStatusChanged(QPdfDocument::Status status)
-    self.uglySide.call(
-        'ritual_ZN13QPdfLinkModel15onStatusChangedEN12QPdfDocument6StatusE',
-        status.value,
-    )
-
-  def d_func(self) -> Optional[QPdfLinkModelPrivate]:
-    """
-    Calls Qt's 'QPdfLinkModelPrivate *QPdfLinkModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdflinkmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPdfLinkModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPdfLinkModelPrivate *QPdfLinkModel::d_func()
-    address = self.uglySide.call('ritual_ZN13QPdfLinkModel6d_funcEv')
-    from . import QPdfLinkModelPrivate
-    return QPdfLinkModelPrivate._cuteAt(address)

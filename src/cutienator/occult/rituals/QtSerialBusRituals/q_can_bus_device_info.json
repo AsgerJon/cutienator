@@ -23,9 +23,6 @@
       "bool", "address"
     ],
     "ritual_ZNK17QCanBusDeviceInfo9isVirtualEv": ["bool", "address"],
-    "ritual_ZN17QCanBusDeviceInfoC1ER24QCanBusDeviceInfoPrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QCanBusDeviceInfo": ["address"],
     "ritual_list_add_QCanBusDeviceInfo": ["nothing", "address", "address"],
     "ritual_list_size_QCanBusDeviceInfo": ["long long", "address"],

@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtGui import QInputMethodEvent
@@ -22,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF
-  from . import QVirtualKeyboardInputContextPrivate
   from . import QVirtualKeyboardInputEngine, QVirtualKeyboardObserver
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,13 +45,13 @@ class QVirtualKeyboardInputContext(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputContext that has a ritual and
-  that Python can call so far, 47 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 45 names in all: 'metaObject', 'tr',
   'isShiftActive', 'isCapsLockActive', 'isUppercase', 'anchorPosition',
   'cursorPosition', 'inputMethodHints', 'preeditText', 'setPreeditText',
   'preeditTextAttributes', 'surroundingText', 'selectedText',
   'anchorRectangle', 'cursorRectangle', 'isAnimating', 'setAnimating',
   'locale', 'inputItem', 'inputEngine', 'isSelectionControlVisible',
-  'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect', 'priv',
+  'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect',
   'keyboardObserver', 'sendKeyClick', 'commit', 'clear',
   'setSelectionOnFocusObject', 'preeditTextChanged',
   'inputMethodHintsChanged', 'surroundingTextChanged', 'selectedTextChanged',
@@ -72,19 +70,13 @@ class QVirtualKeyboardInputContext(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QVirtualKeyboardInputContext::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardInputContextPrivate
-    *QVirtualKeyboardInputContext::d_func() const': takes in Python what
-    'QVirtualKeyboardInputContextPrivate
-    *QVirtualKeyboardInputContext::d_func()' takes.
-  - Qt's 'void QVirtualKeyboardInputContext::qt_qmlMarker_singleton()': one
-    of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputContext::~QVirtualKeyboardInputContext()': the
     destructor: Python never removes a C++ QVirtualKeyboardInputContext.
 
   What has no ritual
   ------------------
 
-  4 of the 58 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 58 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -101,19 +93,6 @@ class QVirtualKeyboardInputContext(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QVirtualKeyboardInputContext, each a class in
-  #  here as in C++, and the names Qt has for the combinations of its flags
-  #  enums.
-
-  class QmlIsSingleton(CuteNum, scoped=True):
-    """
-    The enum 'QVirtualKeyboardInputContext::QmlIsSingleton' of Qt, with the 1
-    names Qt gives in it. C++ keeps these names inside the enum, so the class
-    that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,29 +519,6 @@ class QVirtualKeyboardInputContext(QObject):
         'RectEv',
     )
 
-  def priv(self) -> Optional[QVirtualKeyboardInputContextPrivate]:
-    """
-    Calls Qt's 'QVirtualKeyboardInputContextPrivate
-    *QVirtualKeyboardInputContext::priv() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputcontext.html#priv
-
-    Returns
-    -------
-
-    Optional[QVirtualKeyboardInputContextPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVirtualKeyboardInputContextPrivate
-    #      *QVirtualKeyboardInputContext::priv() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QVirtualKeyboardInputContext4privEv',
-    )
-    from . import QVirtualKeyboardInputContextPrivate
-    return QVirtualKeyboardInputContextPrivate._cuteAt(address)
-
   def keyboardObserver(self) -> Optional[QVirtualKeyboardObserver]:
     """
     Calls Qt's 'QVirtualKeyboardObserver
@@ -689,8 +645,7 @@ class QVirtualKeyboardInputContext(QObject):
     self.uglySide.call(
         'ritual_ZN28QVirtualKeyboardInputContext25setSelectionOnFocusObject'
         'ERK7QPointFS2_',
-        self._valueOf(anchorPos, 'QPointF'), self._valueOf(cursorPos,
-        'QPointF'),
+        self._valueOf(anchorPos), self._valueOf(cursorPos),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,7 +685,7 @@ class QVirtualKeyboardInputContext(QObject):
         QVirtualKeyboardInputContext, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN28QVirtualKeyboardInputContextC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,29 +707,6 @@ class QVirtualKeyboardInputContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QVirtualKeyboardInputContextPrivate]:
-    """
-    Calls Qt's 'QVirtualKeyboardInputContextPrivate
-    *QVirtualKeyboardInputContext::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardinputcontext.html#d_func
-
-    Returns
-    -------
-
-    Optional[QVirtualKeyboardInputContextPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVirtualKeyboardInputContextPrivate
-    #      *QVirtualKeyboardInputContext::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN28QVirtualKeyboardInputContext6d_funcEv',
-    )
-    from . import QVirtualKeyboardInputContextPrivate
-    return QVirtualKeyboardInputContextPrivate._cuteAt(address)
 
   @overload(int, str)
   @overload(int, str, int)

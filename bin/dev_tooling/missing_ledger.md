@@ -485,6 +485,52 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-08 afternoon, the public-only course carried out (his
+  decision of the morning; his answers of the day: rewrite hand work
+  leaning on private API on public API, "agreed"; QMetaSequence::Iterable
+  and QMetaAssociation::Iterable with their iterators count as public,
+  "Include those particular objects"). Tooling: those six classes
+  public; private data members closed (FieldExpert) with their Field and
+  accessors (ClassGenerator); names looked up in the class's scopes first
+  (RitualGenerator._findClosedClass: 'State' of QValidator::validate is
+  QValidator::State; 41 public functions had been closed wrongly, as
+  QIcon.addFile and QAbstractItemView.state); a private override of a
+  public or protected base virtual stays open (QAbstractListModel's
+  columnCount and parent, QHttpServer's handleRequest: every list model
+  had turned abstract); ctypes brought in for a 'const char *' data
+  member; list aliases looked up in the class's scopes
+  (QComponentVector). Hand work: dropped where Qt has a public way
+  (fastTryLock*, QGraphsTheme's QML lists, setTextureFunctions,
+  QAbstractFormBuilder's DomProperty members); rewritten on Qt's public
+  templates with a C++ lambda (QMetaObject.invokeMethod with a function,
+  QHttpServer's handlers and its rule's constructors, QAbstractOAuth2.
+  setNetworkRequestModifier, QGrpcInterceptorChain.add and set by
+  CuteInterceptorOf<Mask>); Qt's public ordering constants as class
+  values; QLatin1Char on unicode(); QTimer.singleShot with Qt's inline
+  timer-type rule. Class run 6 on gcheap (~/cutienator-pub6): Summon
+  73/73, nothing left out; 2,126 modules import; suite 1,284 tests,
+  11 errors after the last mends, each waiting on his call; 146 tests
+  of private API to archive/tests. Archived: 6,985 class files and
+  8,277 ritual files; 2,343 and 2,293 stay. Open for him: tmp/keep/public_only/
+  kept_on_private_20261208.md (members kept by hand on private API, the
+  public functions whose hand code calls private helpers, and 54 ritual
+  files that still need a private header, most for Qt's private feature
+  switches or code copied from Qt's source).
+
+- 2026-12-08, the four horsemen run 47971961116 on 4e4a99c79 (the
+  mends below): every target file built again, Linux 147, macOS 145,
+  Windows 145; left out Linux 128, macOS 110, Windows 110, the only one
+  new S13. So S10, S11 and S12 hold. Intel Mac lost its runner 49
+  minutes into the compile ("lost communication with the server"); he
+  started it again, and the second try went through: 145 of 145 built,
+  110 left out, the same rituals as macOS, the bridges' 45 tests OK.
+  Every ritual left out, on all four systems (128, 110, 110, 110),
+  lies in a ritual file the public-only course moves to archive/. Then his decision of the same
+  day: the rituals
+  concern Qt's public content only (private/, qpa/, rhi/, ssg/, spi/
+  out; private access only case by case, as Signal/Slot), which pauses
+  this ledger; see tmp/keep/public_only/look_first_20261208.md.
+
 - 2026-12-08, the scrolls of the full four horsemen run 47950941158
   (0c5a4b39d) read: Linux, macOS, Intel Mac green, Windows red. Three
   target files not built, each for one ritual file: QtNetwork on

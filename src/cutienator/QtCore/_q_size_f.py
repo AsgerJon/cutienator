@@ -115,35 +115,12 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSizeF, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  wd = Field()
-  ht = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @wd.GET
-  def _getWd(self) -> float:
-    """
-    Reads Qt's data member 'qreal QSizeF::wd'.
-    """
-    #  reads the data member qreal QSizeF::wd
-    return self.uglySide.call('ritual_get_6QSizeF2wd')
-
-  @ht.GET
-  def _getHt(self) -> float:
-    """
-    Reads Qt's data member 'qreal QSizeF::ht'.
-    """
-    #  reads the data member qreal QSizeF::ht
-    return self.uglySide.call('ritual_get_6QSizeF2ht')
 
   def isNull(self) -> bool:
     """
@@ -395,28 +372,6 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @wd.SET
-  def _setWd(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QSizeF::wd'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('wd', value, int, float)
-    #  writes the data member qreal QSizeF::wd
-    self.uglySide.call('ritual_set_6QSizeF2wd', value)
-
-  @ht.SET
-  def _setHt(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QSizeF::ht'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('ht', value, int, float)
-    #  writes the data member qreal QSizeF::ht
-    self.uglySide.call('ritual_set_6QSizeF2ht', value)
 
   @overload(float)
   def setWidth(self, w: float) -> None:

@@ -3,6 +3,8 @@
 //  lost.
 #include <Qt3DAnimation/qabstractanimation.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  const QMetaObject *Qt3DAnimation::QAbstractAnimation::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -86,15 +88,6 @@ void ritual_ZN13Qt3DAnimation18QAbstractAnimation11setPositionEf(
   self->setPosition(position);
 }
 
-//  Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(QAbstractAnimationP
-//      rivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAbstractAnimation *ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnimationPrivateEP7QObject(
-    Qt3DAnimation::QAbstractAnimationPrivate *dd,
-    QObject *parent) {
-  return new Qt3DAnimation::QAbstractAnimation(*dd, parent);
-}
-
 //  void Qt3DAnimation::QAbstractAnimation::setDuration(float duration)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation18QAbstractAnimation11setDurationEf(
@@ -127,27 +120,6 @@ void ritual_ZN13Qt3DAnimation18QAbstractAnimation15durationChangedEf(
     float duration) {
   self->durationChanged(duration);
 }
-
-//  QAbstractAnimationPrivate *Qt3DAnimation::QAbstractAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAbstractAnimationPrivate *ritual_ZN13Qt3DAnimation18QAbstractAnimation6d_funcEv(
-    Qt3DAnimation::QAbstractAnimation *self) {
-  return self->d_func();
-}
-
-//  const QAbstractAnimationPrivate
-//      *Qt3DAnimation::QAbstractAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QAbstractAnimationPrivate *ritual_ZNK13Qt3DAnimation18QAbstractAnimation6d_funcEv(
-    const Qt3DAnimation::QAbstractAnimation *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
 
 //  QList<Qt3DAnimation::QAbstractAnimation *>::QList()
 extern "C" Q_DECL_EXPORT
@@ -186,12 +158,6 @@ void ritual_list_drop_Qt3DAnimation__QAbstractAnimation_ptr(
     QList<Qt3DAnimation::QAbstractAnimation *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<Qt3DAnimation::QAbstractAnimation *>, as
 //      QMetaType::fromType gives it

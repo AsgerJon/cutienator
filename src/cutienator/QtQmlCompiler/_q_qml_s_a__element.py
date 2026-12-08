@@ -31,14 +31,14 @@ class Element(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Element that has a ritual and that Python
-  can call so far, 30 names in all: 'scopeType', 'baseType', 'baseTypeName',
+  can call so far, 28 names in all: 'scopeType', 'baseType', 'baseTypeName',
   'parentScope', 'inherits', 'isFileRootComponent', 'isNull', 'internalId',
   'accessSemantics', 'isComposite', 'hasProperty', 'hasOwnProperty',
   'property', 'isPropertyRequired', 'defaultPropertyName', 'hasMethod',
   'ownMethods', 'sourceLocation', 'idSourceLocation', 'filePath',
   'hasPropertyBindings', 'hasOwnPropertyBindings', 'ownPropertyBindings',
-  'propertyBindings', '__bool__', 'name', '__eq__', '__ne__', 'hash', 'swap'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'propertyBindings', '__bool__', 'name', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +53,11 @@ class Element(CuteMixin, metaclass=MetaCute):
     C++ QQmlSA::Element by it, and has no other use for it.
   - Qt's 'bool QQmlSA::Element::operator!() const': an operator Python has no
     name for.
-  - Qt's 'bool QQmlSA::Element::operatorEqualsImpl(const Element &a0, const
-    Element &a1)': an operator Python has no name for.
+
+  What has no ritual
+  ------------------
+
+  3 of the 39 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -590,22 +593,6 @@ class Element(CuteMixin, metaclass=MetaCute):
     #  QString QQmlSA::Element::name() const
     return self.uglySide.call('ritual_ZNK6QQmlSA7Element4nameEv')
 
-  @overload(int)
-  def hash(self, seed: int) -> int:
-    """
-    Calls Qt's 'size_t QQmlSA::Element::hash(size_t seed) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-element.html#hash
-
-    Parameters
-    ----------
-
-    seed : int
-      Passed on as it is.
-    """
-    #  size_t QQmlSA::Element::hash(size_t seed) const
-    return self.uglySide.call('ritual_ZNK6QQmlSA7Element4hashEm', seed)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -756,22 +743,3 @@ class Element(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(THIS)
-  def swap(self, other: Element) -> None:
-    """
-    Calls Qt's 'void QQmlSA::Element::swap(Element &other)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-element.html#swap
-
-    Parameters
-    ----------
-
-    other : Element
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  void QQmlSA::Element::swap(Element &other)
-    self.uglySide.call(
-        'ritual_ZN6QQmlSA7Element4swapERS0_', self._addressOf(other),
-    )

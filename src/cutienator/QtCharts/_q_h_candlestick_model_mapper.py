@@ -464,7 +464,7 @@ class QHCandlestickModelMapper(QCandlestickModelMapper):
     #  QHCandlestickModelMapper::QHCandlestickModelMapper(QObject *parent)
     self._noteCreation(QHCandlestickModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN24QHCandlestickModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

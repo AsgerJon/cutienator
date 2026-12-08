@@ -7,6 +7,7 @@
 #include <QtWidgets/qabstractslider.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1315,29 +1316,6 @@ void ritual_ZN15QAbstractSlider11changeEventEP6QEvent(
   self->changeEvent(e);
 }
 
-//  QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractSlider *ritual_ZN15QAbstractSliderC1ER22QAbstractSliderPrivateP7QWidget(
-    QAbstractSliderPrivate *dd,
-    QWidget *parent) {
-  return new CuteQAbstractSlider(*dd, parent);
-}
-
-//  QAbstractSliderPrivate *QAbstractSlider::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractSliderPrivate *ritual_ZN15QAbstractSlider6d_funcEv(
-    QAbstractSlider *self) {
-  return self->d_func();
-}
-
-//  const QAbstractSliderPrivate *QAbstractSlider::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractSliderPrivate *ritual_ZNK15QAbstractSlider6d_funcEv(
-    const QAbstractSlider *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractSlider, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1362,6 +1340,15 @@ bool ritual_own_ZN15QAbstractSlider5eventEP6QEvent(
     QEvent *e) {
   return static_cast<OwnQAbstractSlider *>(self)->OwnQAbstractSlider::event(
       e);
+}
+
+//  void QAbstractSlider::sliderChange(SliderChange change)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE(
+    QAbstractSlider *self,
+    QAbstractSlider::SliderChange change) {
+  static_cast<OwnQAbstractSlider *>(self)->OwnQAbstractSlider::sliderChange(
+      change);
 }
 
 //  void QAbstractSlider::keyPressEvent(QKeyEvent *ev)
@@ -1399,24 +1386,6 @@ void ritual_own_ZN15QAbstractSlider11changeEventEP6QEvent(
     QEvent *e) {
   static_cast<OwnQAbstractSlider *>(self)->OwnQAbstractSlider::changeEvent(
       e);
-}
-
-#endif  // QT_CONFIG(abstractslider)
-#endif  // QT_CONFIG(abstractslider)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(abstractslider)
-#if QT_CONFIG(abstractslider)
-
-//  void QAbstractSlider::sliderChange(SliderChange change)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN15QAbstractSlider12sliderChangeENS_12SliderChangeE(
-    QAbstractSlider *self,
-    QAbstractSlider::SliderChange change) {
-  static_cast<OwnQAbstractSlider *>(self)->OwnQAbstractSlider::sliderChange(
-      change);
 }
 
 #endif  // QT_CONFIG(abstractslider)

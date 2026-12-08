@@ -15,8 +15,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QCustom3DItem2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QCustom3DItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QCustom3DItem6d_funcEv": ["address", "address"],
     "ritual_ZN13QCustom3DItemC1EP7QObject": ["address", "address"],
     "ritual_ZN13QCustom3DItemC1ERK7QString9QVector3DS3_RK11QQuaternionRK6QImageP7QObject": [
       "address", "text", "address", "address", "address", "address",
@@ -98,9 +96,6 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZN13QCustom3DItem10needUpdateEv": ["nothing", "address"],
-    "ritual_ZN13QCustom3DItemC1ER20QCustom3DItemPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QCustom3DItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCustom3DItem": ["address"],
     "ritual_list_make_QCustom3DItem_ptr": ["address"],

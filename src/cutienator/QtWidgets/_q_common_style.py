@@ -22,14 +22,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize
   from ..QtGui import QPainter, QPalette, QPixmap
-  from . import QApplication, QCommonStylePrivate, QStyleHintReturn
-  from . import QStyleOption, QStyleOptionComplex, QWidget
+  from . import QApplication, QStyleHintReturn, QStyleOption
+  from . import QStyleOptionComplex, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QApplication = WAIT['QApplication']
-  QCommonStylePrivate = WAIT['QCommonStylePrivate']
   QPainter = WAIT['QPainter']
   QPalette = WAIT['QPalette']
   QPixmap = WAIT['QPixmap']
@@ -57,12 +56,12 @@ class QCommonStyle(QStyle):
   -----------
 
   Every function of Qt's QCommonStyle that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'drawPrimitive',
+  call so far, 17 names in all: 'metaObject', 'tr', 'drawPrimitive',
   'drawControl', 'subElementRect', 'drawComplexControl',
   'hitTestComplexControl', 'subControlRect', 'sizeFromContents',
   'pixelMetric', 'styleHint', 'standardIcon', 'standardPixmap',
-  'generatedIconPixmap', 'layoutSpacing', 'polish', 'unpolish', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'generatedIconPixmap', 'layoutSpacing', 'polish', 'unpolish'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,13 +72,11 @@ class QCommonStyle(QStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCommonStyle::~QCommonStyle()': the destructor: Python never
     removes a C++ QCommonStyle.
-  - Qt's 'const QCommonStylePrivate *QCommonStyle::d_func() const': takes in
-    Python what 'QCommonStylePrivate *QCommonStyle::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 31 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -151,12 +148,6 @@ class QCommonStyle(QStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCommonStyle'
-
-  #  What C++ makes a QCommonStyle of, unasked, where a QCommonStyle is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QCommonStyle is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QCommonStylePrivate',)
 
   #  A C++ QCommonStyle Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -802,28 +793,6 @@ class QCommonStyle(QStyle):
         'QtWidgets', 'ritual_ZN12QCommonStyleC1Ev',
     ))
 
-  @overload(QCommonStylePrivate)
-  def __init__(self, dd: QCommonStylePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcommonstyle.html#QCommonStyle
-
-    Parameters
-    ----------
-
-    dd : QCommonStylePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)
-    self._noteCreation(QCommonStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QCommonStyleC1ER19QCommonStylePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1120,21 +1089,3 @@ class QCommonStyle(QStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QCommonStyle8unpolishEP12QApplication'
     self.uglySide.call(ritual, self._addressOf(application))
-
-  def d_func(self) -> Optional[QCommonStylePrivate]:
-    """
-    Calls Qt's 'QCommonStylePrivate *QCommonStyle::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcommonstyle.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCommonStylePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCommonStylePrivate *QCommonStyle::d_func()
-    address = self.uglySide.call('ritual_ZN12QCommonStyle6d_funcEv')
-    from . import QCommonStylePrivate
-    return QCommonStylePrivate._cuteAt(address)

@@ -23,13 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QBindable, QMetaObject, QVariant
-  from . import QGeoPositionInfo, QGeoPositionInfoSourcePrivate
+  from . import QGeoPositionInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoPositionInfo = WAIT['QGeoPositionInfo']
-  QGeoPositionInfoSourcePrivate = WAIT['QGeoPositionInfoSourcePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -206,7 +205,7 @@ class QGeoPositionInfoSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -251,8 +250,7 @@ class QGeoPositionInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource19createDefaultSourceERK4QMapI7QS'
         'tring8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent,
-        'QObject'),
+        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -294,7 +292,7 @@ class QGeoPositionInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringP7QObjec'
         't',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'),
+        sourceName, CuteMixin._addressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -344,7 +342,7 @@ class QGeoPositionInfoSource(QObject):
         'ritual_ZN22QGeoPositionInfoSource12createSourceERK7QStringRK4QMapI'
         'S0_8QVariantEP7QObject',
         sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QGeoPositionInfoSource._cuteAt(address)
 
@@ -779,43 +777,7 @@ class QGeoPositionInfoSource(QObject):
     #  QGeoPositionInfoSource::QGeoPositionInfoSource(QObject *parent)
     self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN22QGeoPositionInfoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QGeoPositionInfoSourcePrivate, QObject)
-  @overload(QGeoPositionInfoSourcePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QGeoPositionInfoSourcePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoPositionInfoSource::QGeoPositionInfoSource(
-    QGeoPositionInfoSourcePrivate &dd, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeopositioninfosource.html#QGeoPositionInfoSource
-
-    Parameters
-    ----------
-
-    dd : QGeoPositionInfoSourcePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGeoPositionInfoSource::QGeoPositionInfoSource(
-    #      QGeoPositionInfoSourcePrivate &dd, QObject *parent)
-    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN22QGeoPositionInfoSourceC1ER29QGeoPositionInfoSourcePriva'
-        'teP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -940,27 +902,6 @@ class QGeoPositionInfoSource(QObject):
         'ritual_ZN22QGeoPositionInfoSource34supportedPositioningMethodsChan'
         'gedEv',
     )
-
-  def d_func(self) -> Optional[QGeoPositionInfoSourcePrivate]:
-    """
-    Calls Qt's 'QGeoPositionInfoSourcePrivate
-    *QGeoPositionInfoSource::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeopositioninfosource.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoPositionInfoSourcePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QGeoPositionInfoSource6d_funcEv',
-    )
-    from . import QGeoPositionInfoSourcePrivate
-    return QGeoPositionInfoSourcePrivate._cuteAt(address)
 
   def bindablePreferredPositioningMethods(self) -> QBindable:
     """

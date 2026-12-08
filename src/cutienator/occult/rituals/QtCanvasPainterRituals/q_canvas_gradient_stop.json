@@ -16,16 +16,9 @@
     "ritual_ZrsR11QDataStreamR19QCanvasGradientStop": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QCanvasGradientStopD1Ev": ["nothing", "address"],
-    "ritual_list_make_QCanvasGradientStop": ["address"],
-    "ritual_list_add_QCanvasGradientStop": ["nothing", "address", "address"],
-    "ritual_list_size_QCanvasGradientStop": ["long long", "address"],
-    "ritual_list_at_QCanvasGradientStop": [
-      "address", "address", "long long"
-    ],
-    "ritual_list_drop_QCanvasGradientStop": ["nothing", "address"],
     "ritual_ZN19QCanvasGradientStopC1Ev": ["address"],
     "ritual_ZN19QCanvasGradientStopC1ERKS_": ["address", "address"],
+    "ritual_ZN19QCanvasGradientStopD1Ev": ["nothing", "address"],
     "ritual_get_19QCanvasGradientStop8position": ["double", "address"],
     "ritual_set_19QCanvasGradientStop8position": [
       "nothing", "address", "double"
@@ -35,6 +28,13 @@
       "nothing", "address", "address"
     ],
     "ritual_meta_type_QCanvasGradientStop": ["address"],
+    "ritual_list_make_QCanvasGradientStop": ["address"],
+    "ritual_list_add_QCanvasGradientStop": ["nothing", "address", "address"],
+    "ritual_list_size_QCanvasGradientStop": ["long long", "address"],
+    "ritual_list_at_QCanvasGradientStop": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QCanvasGradientStop": ["nothing", "address"],
     "ritual_list_meta_type_QCanvasGradientStop": ["address"],
     "ritual_list_meta_sequence_QCanvasGradientStop": ["address"]
   }

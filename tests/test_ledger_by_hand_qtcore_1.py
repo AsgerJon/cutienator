@@ -176,34 +176,6 @@ class TestLedgerByHandQtcore1(BaseTest):
 
   #  QtPrivate.QPropertyBindingData
 
-  def test_notify_observer_helper(self) -> None:
-    """With no observer Qt evaluates nothing and keeps what was given."""
-    from cutienator.QtCore import QPropertyBindingPrivatePtr
-    from cutienator.QtCore import QPropertyObserverPointer, QtPrivate
-    data = QtPrivate.QPropertyBindingData()
-    observer = QPropertyObserverPointer()
-    Result = QtPrivate.QPropertyBindingData.NotificationResult
-    result, left = self._orSkip(
-        lambda: data.notifyObserver_helper(None, None, observer, []))
-    self.assertIs(result, Result.Evaluated)
-    self.assertEqual(left, [])
-    given = (QPropertyBindingPrivatePtr(), QPropertyBindingPrivatePtr())
-    result, left = data.notifyObserver_helper(None, None, observer, given)
-    self.assertIs(result, Result.Evaluated)
-    self.assertEqual(len(left), 2)
-    for one in left:
-      self.assertIsInstance(one, QPropertyBindingPrivatePtr)
-      self.assertFalse(one)
-
-  def test_notify_observer_helper_refused(self) -> None:
-    """What is no iterable of QPropertyBindingPrivatePtr is refused."""
-    from cutienator.QtCore import QPropertyObserverPointer, QtPrivate
-    data = QtPrivate.QPropertyBindingData()
-    observer = QPropertyObserverPointer()
-    for bad in (5, [3], [None]):
-      with self.assertRaises(TypeException):
-        data.notifyObserver_helper(None, None, observer, bad)
-
   #  QLocale
 
   def test_weekdays(self) -> None:

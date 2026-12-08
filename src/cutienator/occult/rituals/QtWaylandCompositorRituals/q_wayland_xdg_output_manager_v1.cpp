@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandxdgoutputv1.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandXdgOutputManagerV1 that Python can take functions over in. Every QWaylandXdgOutputManagerV1
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QWaylandXdgOutputManagerV1::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandXdgOutputManagerV1Call0 call = reinterpret_cast<CuteQWaylandXdgOutputManagerV1Call0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandXdgOutputManagerV1Call0 cuteCall = reinterpret_cast<CuteQWaylandXdgOutputManagerV1Call0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandXdgOutputManagerV1::initialize();
   }
@@ -70,21 +71,6 @@ QString *ritual_ZN26QWaylandXdgOutputManagerV12trEPKcS1_i(
   return new QString(QWaylandXdgOutputManagerV1::tr(s, c, n));
 }
 
-//  QWaylandXdgOutputManagerV1Private *QWaylandXdgOutputManagerV1::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgOutputManagerV1Private *ritual_ZN26QWaylandXdgOutputManagerV16d_funcEv(
-    QWaylandXdgOutputManagerV1 *self) {
-  return self->d_func();
-}
-
-//  const QWaylandXdgOutputManagerV1Private
-//      *QWaylandXdgOutputManagerV1::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgOutputManagerV1Private *ritual_ZNK26QWaylandXdgOutputManagerV16d_funcEv(
-    const QWaylandXdgOutputManagerV1 *self) {
-  return self->d_func();
-}
-
 //  QWaylandXdgOutputManagerV1::QWaylandXdgOutputManagerV1()
 extern "C" Q_DECL_EXPORT
 QWaylandXdgOutputManagerV1 *ritual_ZN26QWaylandXdgOutputManagerV1C1Ev() {
@@ -122,19 +108,6 @@ bool ritual_take_QWaylandXdgOutputManagerV1(
   return static_cast<CuteQWaylandXdgOutputManagerV1 *>(self)->take(key, call);
 }
 
-//  void QWaylandXdgOutputManagerV1::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN26QWaylandXdgOutputManagerV110initializeEv(
-    QWaylandXdgOutputManagerV1 *self) {
-  self->QWaylandXdgOutputManagerV1::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandXdgOutputManagerV1, as QMetaType::fromType gives
 //      it
 extern "C" Q_DECL_EXPORT
@@ -147,4 +120,11 @@ QMetaType *ritual_meta_type_QWaylandXdgOutputManagerV1() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandXdgOutputManagerV1() {
   return &QWaylandXdgOutputManagerV1::staticMetaObject;
+}
+
+//  void QWaylandXdgOutputManagerV1::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QWaylandXdgOutputManagerV110initializeEv(
+    QWaylandXdgOutputManagerV1 *self) {
+  self->QWaylandXdgOutputManagerV1::initialize();
 }

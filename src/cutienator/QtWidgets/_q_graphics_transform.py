@@ -20,12 +20,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4
-  from . import QGraphicsTransformPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QGraphicsTransformPrivate = WAIT['QGraphicsTransformPrivate']
   QMatrix4x4 = WAIT['QMatrix4x4']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,8 +43,8 @@ class QGraphicsTransform(QObject):
   -----------
 
   Every function of Qt's QGraphicsTransform that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'applyTo', 'update',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'metaObject', 'tr', 'applyTo', 'update'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +55,11 @@ class QGraphicsTransform(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsTransform::~QGraphicsTransform()': the destructor: Python
     never removes a C++ QGraphicsTransform.
-  - Qt's 'const QGraphicsTransformPrivate *QGraphicsTransform::d_func()
-    const': takes in Python what 'QGraphicsTransformPrivate
-    *QGraphicsTransform::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  5 of the 13 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -232,42 +227,7 @@ class QGraphicsTransform(QObject):
     #  QGraphicsTransform::QGraphicsTransform(QObject *parent)
     self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGraphicsTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QGraphicsTransformPrivate, QObject)
-  @overload(QGraphicsTransformPrivate, NoneType)
-  def __init__(
-      self,
-      p: QGraphicsTransformPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicstransform.html#QGraphicsTransform
-
-    Parameters
-    ----------
-
-    p : QGraphicsTransformPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
-    #      QObject *parent)
-    self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN18QGraphicsTransformC1ER25QGraphicsTransformPrivateP7QObj'
-        'ect',
-        self._addressOf(p), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,24 +278,6 @@ class QGraphicsTransform(QObject):
     """
     #  void QGraphicsTransform::update()
     self.uglySide.call('ritual_ZN18QGraphicsTransform6updateEv')
-
-  def d_func(self) -> Optional[QGraphicsTransformPrivate]:
-    """
-    Calls Qt's 'QGraphicsTransformPrivate *QGraphicsTransform::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicstransform.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsTransformPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsTransformPrivate *QGraphicsTransform::d_func()
-    address = self.uglySide.call('ritual_ZN18QGraphicsTransform6d_funcEv')
-    from . import QGraphicsTransformPrivate
-    return QGraphicsTransformPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QGraphicsTransform *>': the list of QGraphicsTransform, which

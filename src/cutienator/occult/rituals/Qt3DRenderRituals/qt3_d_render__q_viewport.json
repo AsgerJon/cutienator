@@ -34,11 +34,6 @@
     "ritual_ZN10Qt3DRender9QViewport12gammaChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender9QViewportC1ERNS_16QViewportPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender9QViewport6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender9QViewport6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QViewport": [
       "bool", "address", "chars", "address"
     ],

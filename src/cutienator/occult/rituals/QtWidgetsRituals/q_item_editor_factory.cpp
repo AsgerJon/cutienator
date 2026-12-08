@@ -6,6 +6,7 @@
 #include <QtWidgets/qitemeditorfactory.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QItemEditorFactory that Python can take functions over in. Every QItemEditorFactory
 //  Python makes is one. Each function below asks the Python
@@ -43,10 +44,10 @@ public:
   //      *parent) const
   QWidget *createEditor(int userType, QWidget *parent) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQItemEditorFactoryCall0 call = reinterpret_cast<CuteQItemEditorFactoryCall0>(taken[0]);
-      void * given = call(this, userType, parent, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQItemEditorFactoryCall0 cuteCall = reinterpret_cast<CuteQItemEditorFactoryCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, userType, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QItemEditorFactory::createEditor(userType, parent);
   }
@@ -56,10 +57,10 @@ public:
   //  QByteArray QItemEditorFactory::valuePropertyName(int userType) const
   QByteArray valuePropertyName(int userType) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQItemEditorFactoryCall1 call = reinterpret_cast<CuteQItemEditorFactoryCall1>(taken[1]);
-      const QByteArray * given = call(this, userType, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQItemEditorFactoryCall1 cuteCall = reinterpret_cast<CuteQItemEditorFactoryCall1>(taken[1]);
+      const QByteArray * cuteGiven = cuteCall(this, userType, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QItemEditorFactory::valuePropertyName(userType);
   }
@@ -119,6 +120,13 @@ void ritual_ZN18QItemEditorFactory17setDefaultFactoryEPS_(
   QItemEditorFactory::setDefaultFactory(factory);
 }
 
+//  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory &other)
+extern "C" Q_DECL_EXPORT
+QItemEditorFactory *ritual_ZN18QItemEditorFactoryC1ERKS_(
+    const QItemEditorFactory *other) {
+  return new CuteQItemEditorFactory(*other);
+}
+
 //  a Python function taken by a CuteQItemEditorFactory, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -127,6 +135,12 @@ bool ritual_take_QItemEditorFactory(
     const char *key,
     void *call) {
   return static_cast<CuteQItemEditorFactory *>(self)->take(key, call);
+}
+
+//  the QMetaType of QItemEditorFactory, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QItemEditorFactory() {
+  return new QMetaType(QMetaType::fromType<QItemEditorFactory>());
 }
 
 //  QWidget *QItemEditorFactory::createEditor(int userType, QWidget *parent)
@@ -147,61 +161,6 @@ QByteArray *ritual_own_ZNK18QItemEditorFactory17valuePropertyNameEi(
   return new QByteArray(
       self->QItemEditorFactory::valuePropertyName(
           userType));
-}
-
-#endif  // QT_CONFIG(itemviews)
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-#include <QtCore/qmap.h>
-#include <QtCore/qhash.h>
-#include <iterator>
-
-//  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory &other)
-extern "C" Q_DECL_EXPORT
-QItemEditorFactory *ritual_ZN18QItemEditorFactoryC1ERKS_(
-    const QItemEditorFactory *other) {
-  return new CuteQItemEditorFactory(*other);
-}
-
-//  reads the data member QHash<int, QItemEditorCreatorBase *>
-//      QItemEditorFactory::creatorMap
-extern "C" Q_DECL_EXPORT
-QHash<int, QItemEditorCreatorBase *> *ritual_get_18QItemEditorFactory10creatorMap(
-    QItemEditorFactory *self) {
-  return &self->creatorMap;
-}
-
-//  writes the data member QHash<int, QItemEditorCreatorBase *>
-//      QItemEditorFactory::creatorMap
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QItemEditorFactory10creatorMap(
-    QItemEditorFactory *self,
-    const QHash<int, QItemEditorCreatorBase *> *value) {
-  self->creatorMap = *value;
-}
-
-#endif  // QT_CONFIG(itemviews)
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-
-//  the QMetaType of QItemEditorFactory, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QItemEditorFactory() {
-  return new QMetaType(QMetaType::fromType<QItemEditorFactory>());
 }
 
 #endif  // QT_CONFIG(itemviews)

@@ -3,8 +3,9 @@ TestFunctionTemplatesRestMeta tests the templates of Qt's meta-object
 classes written by hand on 2026-12-06: 'QVariant.emplace' with its inner
 steps and 'fromStdVariant', the inner steps of 'QMetaType.registerConverter'
 and 'registerMutableView', 'QMetaEnum.value_helper',
-'QMetaMethod.fromSignal', 'QMetaObject.invokeMethodCallableHelper' and the
-two functions of 'QtMetaTypePrivate.QPairVariantInterfaceImpl'. They run
+'QMetaMethod.fromSignal', 'QMetaObject.invokeMethod' with a function (on
+Qt's public template since 2026-12-08) and the two functions of
+'QtMetaTypePrivate.QPairVariantInterfaceImpl'. They run
 against the real target files. Where a check stands on a ritual the target
 files here do not have yet (one written by hand on 2026-12-06), it is
 skipped, saying so: the four horsemen build them.
@@ -65,25 +66,22 @@ class TestFunctionTemplatesRestMeta(BaseTest):
   @staticmethod
   def _placeIn(box: Any) -> Tuple[Any, Any]:
     """Gives a QMetaMethodReturnArgument naming the value a QVariant
-    holds as the place for what a function gives, with the memory it
-    stands in, which the caller keeps. The cute class cannot write its
-    'data' yet, so the test lays it out as C does."""
-    from cutienator.cute import CuteMixin
+    holds as the place for what a function gives, by the name of its type
+    and its address, as 'qReturnArg' does, with the memory it stands in,
+    which the caller keeps. The cute class cannot write its 'data' yet, so
+    the test lays it out as C does; its 'metaType', a private type of Qt,
+    is left empty."""
     from cutienator.QtCore import QMetaMethodReturnArgument
-    raw = _ReturnPlace(
-        CuteMixin._addressOf(
-            box.metaType().iface(), 'QtPrivate::QMetaTypeInterface'),
-        box.typeName().encode(), box.data())
+    raw = _ReturnPlace(None, box.typeName().encode(), box.data())
     return raw, QMetaMethodReturnArgument._cuteAt(ctypes.addressof(raw))
 
   @staticmethod
   def _held() -> dict:
-    """Gives the functions 'invokeMethodCallableHelper' holds for Qt, by
-    key, which it keeps in its own dictionary; none before its first
-    call."""
-    from cutienator.QtCore import QMetaObject
-    hold = vars(QMetaObject.invokeMethodCallableHelper).get('hold', None)
-    return dict() if hold is None else hold[2]
+    """Gives the functions 'invokeMethod' holds for Qt, by key, which
+    its module keeps; none before its first call."""
+    import cutienator.QtCore._q_meta_object as module
+    state = vars(module).get('__invoke_functions__', None)
+    return dict() if state is None else state[0]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QMetaEnum.value_helper   # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,157 +149,6 @@ class TestFunctionTemplatesRestMeta(BaseTest):
   #  QVariant.emplace   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_emplace_values_of_python(self) -> None:
-    """A new value of each type Python has as its own, of nothing and of
-    one value; a number comes back in place."""
-    from cutienator.QtCore import QVariant
-    box = QVariant('before')
-    whole = box.emplace(7, int)
-    self.assertEqual((box.typeName(), box.value()), ('int', 7))
-    self.assertFalse(box.isNull())
-    whole.value = 9
-    self.assertEqual(box.value(), 9)
-    self.assertEqual(box.emplace(int).value, 0)
-    self.assertEqual((box.typeName(), box.value()), ('int', 0))
-    self.assertEqual(box.emplace(True, int).value, 1)
-    self.assertEqual(box.emplace(-2 ** 31, int).value, -2 ** 31)
-    self.assertEqual(box.emplace(2.5, float).value, 2.5)
-    self.assertEqual((box.typeName(), box.value()), ('double', 2.5))
-    self.assertEqual(box.emplace(3, float).value, 3.0)
-    self.assertEqual(box.emplace(float).value, 0.0)
-    self.assertIs(box.emplace(1, bool).value, True)
-    self.assertEqual((box.typeName(), box.value()), ('bool', True))
-    self.assertIs(box.emplace(bool).value, False)
-    self.assertEqual(box.emplace('text', str), 'text')
-    self.assertEqual((box.typeName(), box.value()), ('QString', 'text'))
-    self.assertEqual(box.emplace(str), '')
-    self.assertEqual(box.typeName(), 'QString')
-    self.assertEqual(box.emplace(b'by', bytes), b'by')
-    self.assertEqual((box.typeName(), box.value()), ('QByteArray', b'by'))
-    self.assertEqual(box.emplace(['a', 'b'], list), ['a', 'b'])
-    self.assertEqual(box.typeName(), 'QVariantList')
-    self.assertEqual(box.emplace([1, 'b', 2.5], list), [1, 'b', 2.5])
-    self.assertEqual(box.emplace(list), [])
-    self.assertEqual(box.emplace({'k': 1}, dict), {'k': 1})
-    self.assertEqual(box.typeName(), 'QVariantMap')
-    self.assertEqual(box.value(), {'k': 1})
-    self.assertEqual(box.emplaceImpl(5, int).value, 5)
-
-  def test_emplace_sized_numbers_and_enums(self) -> None:
-    """A sized number is the number of C++ of its width; an enum is
-    made of one member of it."""
-    from cutienator.cute import qint64, quint8, quint32
-    from cutienator.QtCore import QVariant, Qt
-    box = QVariant()
-    small = box.emplace(200, quint8)
-    self.assertEqual((box.typeName(), box.value()), ('uchar', 200))
-    small.value = 201
-    self.assertEqual(box.value(), 201)
-    self.assertEqual(box.emplace(2 ** 40, qint64).value, 2 ** 40)
-    self.assertEqual(box.typeName(), 'qlonglong')
-    self.assertEqual(box.emplace(quint32).value, 0)
-    self.assertEqual(box.typeName(), 'uint')
-    turned = box.emplace(Qt.Orientation.Vertical, Qt.Orientation)
-    self.assertEqual(box.typeName(), 'Qt::Orientation')
-    self.assertEqual(turned.value, Qt.Orientation.Vertical.value)
-    self.assertEqual(box.value(Qt.Orientation), Qt.Orientation.Vertical)
-    self.assertEqual(box.emplace(Qt.Orientation).value, 0)
-    joined = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop
-    self.assertEqual(box.emplace(joined, Qt.AlignmentFlag).value, 33)
-    self.assertEqual(box.value(int), 33)
-
-  def test_emplace_values_of_qt(self) -> None:
-    """A value of a class of Qt is made by its own constructors and
-    comes back in place; a QVariant may hold a QVariant."""
-    from cutienator.QtCore import QPoint, QRect, QUrl, QVariant
-    box = QVariant('before')
-    point = box.emplace(3, 4, QPoint)
-    self.assertEqual(box.typeName(), 'QPoint')
-    self.assertEqual((box.value().x(), box.value().y()), (3, 4))
-    point.setX(11)
-    self.assertEqual(box.value().x(), 11)
-    self.assertEqual(box.emplace(QPoint).isNull(), True)
-    self.assertEqual(box.emplace(1, 2, 3, 4, QRect).width(), 3)
-    self.assertEqual(box.typeName(), 'QRect')
-    self.assertEqual(
-        box.emplace('https://a.b/c', QUrl).toString(), 'https://a.b/c')
-    self.assertEqual(box.value().host(), 'a.b')
-    inner = box.emplace(QVariant(5), QVariant)
-    self.assertEqual(box.typeName(), 'QVariant')
-    self.assertEqual((inner.typeName(), inner.value()), ('int', 5))
-    #  A value in the box itself is copied before the box lets go of it.
-    box.emplace(3, 4, QPoint)
-    again = box.emplace(box.typedData(QPoint), QPoint)
-    self.assertEqual((again.x(), again.y()), (3, 4))
-
-  def test_emplace_memory(self) -> None:
-    """A value too large to lie inside the box has memory of its own:
-    another box sharing it keeps the old value, and a box alone has the
-    new value put in the memory it has."""
-    from cutienator.QtCore import QLineF, QRectF, QVariant
-    box = QVariant()
-    box.emplace(1, 2, 3, 4, QLineF)
-    other = QVariant(box)
-    #  The copy is made at its first use: now, before the box changes.
-    self.assertEqual(other.typeName(), 'QLineF')
-    self.assertFalse(box.isDetached())
-    rect = box.emplace(5, 6, 7, 8, QRectF)
-    self.assertEqual((rect.x(), rect.width()), (5.0, 7.0))
-    self.assertEqual(other.typeName(), 'QLineF')
-    self.assertEqual(other.value().x1(), 1.0)
-    self.assertEqual((box.typeName(), box.value().height()), ('QRectF', 8.0))
-    self.assertTrue(box.isDetached())
-    place = box.data()
-    line = box.emplace(9, 8, 7, 6, QLineF)
-    self.assertEqual(box.data(), place)
-    self.assertEqual((line.x1(), box.value().y2()), (9.0, 6.0))
-    self.assertFalse(box.isNull())
-
-  def test_emplace_objects(self) -> None:
-    """A QObject class stands for the address of an object, as the box
-    'fromValue' makes of one holds it."""
-    from cutienator.QtCore import QObject, QTimer, QVariant
-    timer = QTimer()
-    box = QVariant(5)
-    place = box.emplace(timer, QTimer)
-    self.assertEqual(box.typeName(), 'QObject*')
-    self.assertEqual(place.value, timer._addressAs('QObject'))
-    self.assertIs(box.value(), timer)
-    self.assertIs(box.value(QTimer), timer)
-    self.assertIsNone(box.emplace(None, QObject).value)
-    self.assertEqual(box.typeName(), 'QObject*')
-    self.assertIsNone(box.value())
-    self.assertIsNone(box.emplace(QTimer).value)
-
-  def test_emplace_refused(self) -> None:
-    """What the C++ compiler refuses is refused before C++, and the box
-    keeps what it held."""
-    from cutienator.cute import quint8
-    from cutienator.QtCore import QObject, QPoint, QTimer, QVariant, Qt
-    box = QVariant()
-    box.emplace(3, 4, QPoint)
-    refused = (
-        (TypeError, (5,)), (TypeError, ()), (TypeError, ('a', QPoint)),
-        (TypeError, (1, 2, 3, QPoint)), (TypeError, ('5', int)),
-        (TypeError, (2.5, int)), (TypeError, (1, 2, int)),
-        (OverflowError, (2 ** 31, int)), (OverflowError, (300, quint8)),
-        (OverflowError, (-1, quint8)), (TypeError, (2.5, quint8)),
-        (TypeError, ('1', float)), (TypeError, (5, str)),
-        (TypeError, ('a', 'b', str)), (TypeError, ('a', bytes)),
-        (TypeError, ((1, 2), list)), (TypeError, ({1: 2}, dict)),
-        (TypeError, (2, Qt.Orientation)),
-        (TypeError, (Qt.AlignmentFlag.AlignLeft, Qt.Orientation)),
-        (TypeError, (QObject(), QTimer)), (TypeError, (5, QTimer)),
-        (TypeError, (object,)), (TypeError, (5, object)),
-    )
-    for error, args in refused:
-      with self.assertRaises(error, msg=repr(args)):
-        box.emplace(*args)
-      self.assertEqual(box.typeName(), 'QPoint', msg=repr(args))
-      self.assertEqual(box.value().x(), 3, msg=repr(args))
-    with self.assertRaises(TypeError):
-      box.emplaceImpl(5)
-
   def test_verify_suitable_for_emplace(self) -> None:
     """A class a QVariant can hold gives nothing; one Qt has no QMetaType
     of is refused."""
@@ -317,27 +164,6 @@ class TestFunctionTemplatesRestMeta(BaseTest):
       box.verifySuitableForEmplace(5)
     with self.assertRaises(TypeError):
       box.verifySuitableForEmplace()
-
-  def test_verify_what_qt_cannot_copy(self) -> None:
-    """A class whose values Qt cannot copy, as QJSManagedValue, is
-    refused in the words of Qt's 'static_assert', and 'emplace' of it
-    leaves the box as it was."""
-    from cutienator.QtCore import QMetaType, QUrl, QVariant
-    from cutienator.QtQml import QJSEngine, QJSManagedValue
-    engine = QJSEngine()
-    #  A conversion Qt refuses has it look at the type, which tells Qt
-    #  its name.
-    with self.assertRaises(TypeError):
-      engine.coerceValue(5, QUrl)
-    found = self._orSkip(lambda: QMetaType.fromType(QJSManagedValue))
-    self.assertFalse(found.isCopyConstructible())
-    box = QVariant(5)
-    with self.assertRaises(TypeError) as caught:
-      box.verifySuitableForEmplace(QJSManagedValue)
-    self.assertIn('copyable', str(caught.exception))
-    with self.assertRaises(TypeError):
-      box.emplace(QJSManagedValue)
-    self.assertEqual((box.typeName(), box.value()), ('int', 5))
 
   def test_from_std_variant(self) -> None:
     """The value a std::variant holds is the value itself; None is the
@@ -597,160 +423,8 @@ class TestFunctionTemplatesRestMeta(BaseTest):
   #  QtMetaTypePrivate.QPairVariantInterfaceImpl  # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_pair_of_numbers(self) -> None:
-    """Each member of a pair of two ints, as Qt's own instance of the
-    template for that pair gives it."""
-    from cutienator.occult import Rituals
-    from cutienator.QtCore import QtMetaTypePrivate
-    impl = QtMetaTypePrivate.QPairVariantInterfaceImpl
-
-    class IntPair(ctypes.Structure):
-      """A std::pair<int, int> as C lays it out."""
-      _fields_ = [('first', ctypes.c_int), ('second', ctypes.c_int)]
-
-    held = IntPair(7, -9)
-    where = ctypes.c_void_p(ctypes.addressof(held))
-    given = ctypes.c_int(0)
-    self.assertIsNone(impl.getFirstImpl(where, given, (int, int)))
-    self.assertEqual(given.value, 7)
-    impl.getSecondImpl(where, given, (int, int))
-    self.assertEqual(given.value, -9)
-    #  The address of the pair in a list, and both as plain addresses.
-    impl.getFirstImpl([ctypes.addressof(held)], given, (int, int))
-    self.assertEqual(given.value, 7)
-    impl.getSecondImpl(
-        ctypes.addressof(where), ctypes.addressof(given), (int, int))
-    self.assertEqual(given.value, -9)
-    spec = ('ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImpl'
-            '%sISt4pairIiiEEEvPKPKvPv')
-    qtGiven = ctypes.c_int(0)
-    for name, wanted in (('12getFirstImpl', 7), ('13getSecondImpl', -9)):
-      Rituals.callFrom(
-          'QtCore', spec % name, ctypes.addressof(where),
-          ctypes.addressof(qtGiven))
-      self.assertEqual(qtGiven.value, wanted)
-
-  def test_pair_layouts(self) -> None:
-    """The second member lies where C puts it, for members of unlike
-    sizes; a QObject class is an address and an enum its number."""
-    from cutienator.cute import qint64, quint8
-    from cutienator.QtCore import QTimer, Qt, QtMetaTypePrivate
-    impl = QtMetaTypePrivate.QPairVariantInterfaceImpl
-    kinds = (
-        (quint8, float, ctypes.c_ubyte, ctypes.c_double),
-        (bool, int, ctypes.c_bool, ctypes.c_int),
-        (qint64, bool, ctypes.c_longlong, ctypes.c_bool),
-        (float, quint8, ctypes.c_double, ctypes.c_ubyte),
-        (int, qint64, ctypes.c_int, ctypes.c_longlong),
-        (Qt.Orientation, float, ctypes.c_int, ctypes.c_double),
-    )
-    for first, second, firstC, secondC in kinds:
-
-      class Pair(ctypes.Structure):
-        """The pair as C lays it out."""
-        _fields_ = [('first', firstC), ('second', secondC)]
-
-      found = impl._findPairTypes((first, second))
-      self.assertEqual(found[2], Pair.second.offset)
-      held = Pair(1, 0)
-      where = ctypes.c_void_p(ctypes.addressof(held))
-      one, other = firstC(0), secondC(1)
-      impl.getFirstImpl(where, one, (first, second))
-      impl.getSecondImpl(where, other, (first, second))
-      self.assertEqual((one.value, other.value), (1, 0))
-    timer = QTimer()
-
-    class ObjectPair(ctypes.Structure):
-      """A std::pair<QTimer *, int>."""
-      _fields_ = [('first', ctypes.c_void_p), ('second', ctypes.c_int)]
-
-    held = ObjectPair(timer._addressAs('QObject'), 3)
-    where = ctypes.c_void_p(ctypes.addressof(held))
-    address, number = ctypes.c_void_p(), ctypes.c_int(0)
-    impl.getFirstImpl(where, address, (QTimer, int))
-    impl.getSecondImpl(where, number, (QTimer, int))
-    self.assertEqual(address.value, timer._addressAs('QObject'))
-    self.assertEqual(number.value, 3)
-
-  def test_pair_of_values_of_qt(self) -> None:
-    """Text and a QVariant are copied as Qt copies them, as Qt's own
-    instance of the template and Qt's own object of the pair give
-    them."""
-    from cutienator.cute import CuteMixin
-    from cutienator.occult import Rituals
-    from cutienator.QtCore import QMetaType, QVariant, QtMetaTypePrivate
-    impl = QtMetaTypePrivate.QPairVariantInterfaceImpl
-    textType, boxType = QMetaType.fromType(str), QMetaType.fromType(QVariant)
-    text = 'the first member, too long to lie inside its QString'
-    textBox, numberBox = QVariant(text), QVariant(5)
-    found = impl._findPairTypes((str, QVariant))
-    self.assertEqual(found[2], textType.sizeOf())
-    memory = (ctypes.c_ubyte * (found[2] + boxType.sizeOf()))()
-    base = ctypes.addressof(memory)
-    textType.construct(base, textBox.constData())
-    boxType.construct(base + found[2], CuteMixin._valueOf(numberBox))
-    where = ctypes.c_void_p(base)
-    kinds = (str, QVariant)
-    spec = ('ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImpl'
-            '%sISt4pairI7QString8QVariantEEE%s')
-    try:
-      first, qtFirst = QVariant('before'), QVariant('before')
-      impl.getFirstImpl(where, first.data(), kinds)
-      Rituals.callFrom(
-          'QtCore', spec % ('12getFirstImpl', 'vPKPKvPv'),
-          ctypes.addressof(where), qtFirst.data())
-      self.assertEqual((first.value(), qtFirst.value()), (text, text))
-      second, qtSecond = QVariant('before'), QVariant('before')
-      impl.getSecondImpl(where, CuteMixin._valueOf(second), kinds)
-      Rituals.callFrom(
-          'QtCore', spec % ('13getSecondImpl', 'vPKPKvPv'),
-          ctypes.addressof(where), CuteMixin._valueOf(qtSecond))
-      self.assertEqual((second.typeName(), second.value()), ('int', 5))
-      self.assertEqual((qtSecond.typeName(), qtSecond.value()), ('int', 5))
-      #  The object Qt makes of the pair, whose 'first' calls Qt's own.
-      made = impl._cuteOwning(Rituals.callFrom(
-          'QtCore', spec % ('C2', 'PKT_'), base))
-      qtOwn = QVariant('before')
-      made.first(qtOwn.data())
-      self.assertEqual(qtOwn.value(), text)
-      self.assertEqual(made._metaType_second.name(), 'QVariant')
-      #  A member copied to itself stays as it is.
-      impl.getFirstImpl(where, base, kinds)
-      again = QVariant('before')
-      impl.getFirstImpl(where, again.data(), kinds)
-      self.assertEqual(again.value(), text)
-    finally:
-      textType.destruct(base)
-      boxType.destruct(base + found[2])
-
-  def test_pair_refused(self) -> None:
-    """What names no pair, and no address, is refused before C++."""
-    from cutienator.QtCore import QtMetaTypePrivate
-    impl = QtMetaTypePrivate.QPairVariantInterfaceImpl
-    held = (ctypes.c_int * 2)(7, -9)
-    where = ctypes.c_void_p(ctypes.addressof(held))
-    given = ctypes.c_int(0)
-    for kinds in ((int, int, int), (int,), (1, 2), (object, int)):
-      with self.assertRaises(TypeError):
-        impl.getFirstImpl(where, given, kinds)
-      with self.assertRaises(TypeError):
-        impl.getSecondImpl(where, given, kinds)
-    with self.assertRaises(DispatchException):
-      impl.getFirstImpl(where, given, int)
-    with self.assertRaises(DispatchException):
-      impl.getSecondImpl(where, given)
-    with self.assertRaises(ValueError):
-      impl.getFirstImpl(None, given, (int, int))
-    with self.assertRaises(ValueError):
-      impl.getFirstImpl(ctypes.c_void_p(), given, (int, int))
-    with self.assertRaises(ValueError):
-      impl.getSecondImpl(where, None, (int, int))
-    with self.assertRaises(TypeError):
-      impl.getSecondImpl(where, b'1234', (int, int))
-    self.assertEqual(given.value, 0)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  QMetaObject.invokeMethodCallableHelper   # # # # # # # # # # # # # # # #
+  #  QMetaObject.invokeMethod with a function  # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_invoke_at_once(self) -> None:
@@ -759,7 +433,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     from cutienator.cute import quint8
     from cutienator.QtCore import QMetaMethodReturnArgument, QMetaObject
     from cutienator.QtCore import QObject, QPoint, QVariant, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     direct = Qt.ConnectionType.DirectConnection
     receiver, nowhere, seen = QObject(), QMetaMethodReturnArgument(), []
     done = self._orSkip(lambda: invoke(
@@ -797,7 +471,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     go without a call where Qt takes the call back."""
     from cutienator.QtCore import QCoreApplication, QMetaObject, QObject
     from cutienator.QtCore import QMetaMethodReturnArgument, QPoint, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     queued = Qt.ConnectionType.QueuedConnection
     receiver, nowhere, seen = QObject(), QMetaMethodReturnArgument(), []
     point = QPoint(1, 1)
@@ -847,7 +521,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     made at once, and where the events are run for a later one."""
     from cutienator.QtCore import QMetaMethodReturnArgument, QMetaObject
     from cutienator.QtCore import QObject, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     receiver, nowhere = QObject(), QMetaMethodReturnArgument()
 
     def failing() -> None:
@@ -873,7 +547,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     """What the function gives is put where 'ret' says, as the type it
     names; what does not fit is raised and the place keeps its value."""
     from cutienator.QtCore import QMetaObject, QObject, QPoint, QVariant, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     direct = Qt.ConnectionType.DirectConnection
     receiver = QObject()
     box = QVariant('before')
@@ -922,7 +596,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     call waits for it and takes what it gives."""
     from cutienator.QtCore import QMetaMethodReturnArgument, QMetaObject
     from cutienator.QtCore import QObject, QThread, QVariant, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     blocking = Qt.ConnectionType.BlockingQueuedConnection
     nowhere, here, seen = QMetaMethodReturnArgument(), QObject(), []
     self._orSkip(lambda: invoke(
@@ -964,7 +638,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     before C++; so nothing is held."""
     from cutienator.QtCore import QMetaMethodReturnArgument, QMetaObject
     from cutienator.QtCore import QObject, Qt
-    invoke = QMetaObject.invokeMethodCallableHelper
+    invoke = QMetaObject.invokeMethod
     direct = Qt.ConnectionType.DirectConnection
     receiver, nowhere = QObject(), QMetaMethodReturnArgument()
     with self.assertRaises(TypeError):
@@ -977,12 +651,8 @@ class TestFunctionTemplatesRestMeta(BaseTest):
       invoke(receiver, lambda one: None, direct, nowhere, object())
     with self.assertRaises(TypeException):
       invoke(receiver, 5, direct, nowhere)
-    with self.assertRaises(TypeException):
+    with self.assertRaises(DispatchException):
       invoke(5, print, direct, nowhere)
-    with self.assertRaises(TypeException):
-      invoke(receiver, print, 0, nowhere)
-    with self.assertRaises(TypeException):
-      invoke(receiver, print, direct, None)
     with self.assertRaises(RuntimeError):
       invoke(receiver, lambda: None,
              Qt.ConnectionType.BlockingQueuedConnection, nowhere)

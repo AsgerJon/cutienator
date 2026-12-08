@@ -9,6 +9,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QGeoLocation::QGeoLocation()
 extern "C" Q_DECL_EXPORT
@@ -139,13 +140,10 @@ bool ritual_ZNK12QGeoLocation7isEmptyEv(const QGeoLocation *self) {
   return self->isEmpty();
 }
 
-//  bool QGeoLocation::equals(const QGeoLocation &lhs, const QGeoLocation
-//      &rhs)
+//  the QMetaType of QGeoLocation, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QGeoLocation6equalsERKS_S1_(
-    const QGeoLocation *lhs,
-    const QGeoLocation *rhs) {
-  return QGeoLocation::equals(*lhs, *rhs);
+QMetaType *ritual_meta_type_QGeoLocation() {
+  return new QMetaType(QMetaType::fromType<QGeoLocation>());
 }
 
 //  QList<QGeoLocation>::QList()
@@ -180,18 +178,6 @@ QGeoLocation *ritual_list_at_QGeoLocation(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoLocation(QList<QGeoLocation> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QGeoLocation, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGeoLocation() {
-  return new QMetaType(QMetaType::fromType<QGeoLocation>());
 }
 
 //  the QMetaType of QList<QGeoLocation>, as QMetaType::fromType gives it

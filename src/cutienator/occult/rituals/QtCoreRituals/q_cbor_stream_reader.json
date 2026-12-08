@@ -109,31 +109,6 @@
     "ritual_ZN17QCborStreamReader16readAllByteArrayEv": [
       "address", "address"
     ],
-    "ritual_ZN17QCborStreamReader22_enterContainer_helperEv": [
-      "bool", "address"
-    ],
-    "ritual_ZNK17QCborStreamReader23_currentStringChunkSizeEv": [
-      "long long", "address"
-    ],
-    "ritual_ZN17QCborStreamReader29_readAndAppendToString_helperER7QString": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN17QCborStreamReader33_readAndAppendToUtf8String_helperER10QByteArray": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10QByteArray": [
-      "bool", "address", "address"
-    ],
-    "ritual_get_17QCborStreamReader7value64": [
-      "unsigned long long", "address"
-    ],
-    "ritual_set_17QCborStreamReader7value64": [
-      "nothing", "address", "unsigned long long"
-    ],
-    "ritual_get_17QCborStreamReader5type_": ["unsigned char", "address"],
-    "ritual_set_17QCborStreamReader5type_": [
-      "nothing", "address", "unsigned char"
-    ],
     "ritual_cute_cbor_read_string": ["int", "address", "address"],
     "ritual_cute_cbor_read_utf8_string": ["int", "address", "address"],
     "ritual_cute_cbor_read_byte_array": ["int", "address", "address"],

@@ -115,12 +115,6 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QRecursiveMutex, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  count = Field()
 
   #  Virtual Variables
 
@@ -128,28 +122,9 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @count.GET
-  def _getCount(self) -> int:
-    """
-    Reads Qt's data member 'uint QRecursiveMutex::count'.
-    """
-    #  reads the data member uint QRecursiveMutex::count
-    return self.uglySide.call('ritual_get_15QRecursiveMutex5count')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @count.SET
-  def _setCount(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QRecursiveMutex::count'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('count', value, int)
-    #  writes the data member uint QRecursiveMutex::count
-    self.uglySide.call('ritual_set_15QRecursiveMutex5count', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

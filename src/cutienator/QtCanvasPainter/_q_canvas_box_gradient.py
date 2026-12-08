@@ -19,12 +19,10 @@ from . import QCanvasGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRectF
-  from . import QCanvasBrush
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasBrush = WAIT['QCanvasBrush']
   QRectF = WAIT['QRectF']
 
 
@@ -45,7 +43,7 @@ class QCanvasBoxGradient(QCanvasGradient):
 
   Every function of Qt's QCanvasBoxGradient that has a ritual and that Python
   can call so far, 7 names in all: 'swap', 'rect', 'setRect', 'feather',
-  'setFeather', 'radius', 'setRadius'. It can be made from Python, in 5 ways;
+  'setFeather', 'radius', 'setRadius'. It can be made from Python, in 4 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,6 +59,11 @@ class QCanvasBoxGradient(QCanvasGradient):
     Python binds a name and has no operator for it.
   - Qt's 'QCanvasBoxGradient::~QCanvasBoxGradient()': the destructor: Python
     removes its C++ QCanvasBoxGradient by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 17 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -354,30 +357,6 @@ class QCanvasBoxGradient(QCanvasGradient):
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1ERKS_',
         self._valueOf(a0),
-    ))
-
-  @overload(QCanvasBrush)
-  def __init__(self, brush: QCanvasBrush) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasBoxGradient::QCanvasBoxGradient(const QCanvasBrush &brush)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasboxgradient.html#QCanvasBoxGradient
-
-    Parameters
-    ----------
-
-    brush : QCanvasBrush
-      Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
-      Python's own.
-    """
-    #  QCanvasBoxGradient::QCanvasBoxGradient(const QCanvasBrush &brush)
-    self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN18QCanvasBoxGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

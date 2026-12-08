@@ -266,26 +266,8 @@ QString *ritual_ZN21QVirtualKeyboardTrace2trEPKcS1_i(
   return new QString(QVirtualKeyboardTrace::tr(s, c, n));
 }
 
-//  QVirtualKeyboardTracePrivate *QVirtualKeyboardTrace::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardTracePrivate *ritual_ZN21QVirtualKeyboardTrace6d_funcEv(
-    QVirtualKeyboardTrace *self) {
-  return self->d_func();
-}
 
-//  const QVirtualKeyboardTracePrivate *QVirtualKeyboardTrace::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardTracePrivate *ritual_ZNK21QVirtualKeyboardTrace6d_funcEv(
-    const QVirtualKeyboardTrace *self) {
-  return self->d_func();
-}
 
-//  void QVirtualKeyboardTrace::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QVirtualKeyboardTrace24qt_qmlMarker_uncreatableEv(
-    QVirtualKeyboardTrace *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QVirtualKeyboardTrace::QVirtualKeyboardTrace(QObject *parent)
 extern "C" Q_DECL_EXPORT

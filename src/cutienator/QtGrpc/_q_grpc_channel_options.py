@@ -48,7 +48,7 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcChannelOptions that has a ritual and that
-  Python can call so far, 23 names in all: 'swap', 'deadlineTimeout',
+  Python can call so far, 22 names in all: 'swap', 'deadlineTimeout',
   'setDeadlineTimeout', 'metadata', 'setMetadata', 'addMetadata',
   'filterServerMetadata', 'setFilterServerMetadata',
   'maximumReceiveMessageSize', 'setMaximumReceiveMessageSize',
@@ -56,8 +56,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   'supportedCompressionAlgorithms', 'acceptedCompressionAlgorithms',
   'setAcceptedCompressionAlgorithms', 'serializationFormat',
   'setSerializationFormat', 'sslConfiguration', 'setSslConfiguration',
-  '__eq__', '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,14 +85,11 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcChannelOptions::setMetadata(std::initializer_list<std::
     pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'const QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()
-    const': takes in Python what 'QGrpcChannelOptionsPrivate
-    *QGrpcChannelOptions::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 40 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 40 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -948,19 +945,3 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), self._valueOf(value),
     )
     return QGrpcChannelOptions._cuteAt(address)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgrpcchanneloptions.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGrpcChannelOptionsPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()
-    return self.uglySide.call('ritual_ZN19QGrpcChannelOptions6d_funcEv')

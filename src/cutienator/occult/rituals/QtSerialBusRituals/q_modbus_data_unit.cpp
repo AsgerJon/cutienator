@@ -142,63 +142,13 @@ QModbusDataUnit *ritual_ZN15QModbusDataUnitC1ERKS_(
   return new QModbusDataUnit(*other);
 }
 
-//  reads the data member RegisterType QModbusDataUnit::m_type
-extern "C" Q_DECL_EXPORT
-QModbusDataUnit::RegisterType ritual_get_15QModbusDataUnit6m_type(
-    QModbusDataUnit *self) {
-  return self->m_type;
-}
 
-//  writes the data member RegisterType QModbusDataUnit::m_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QModbusDataUnit6m_type(
-    QModbusDataUnit *self,
-    QModbusDataUnit::RegisterType value) {
-  self->m_type = value;
-}
 
-//  reads the data member int QModbusDataUnit::m_startAddress
-extern "C" Q_DECL_EXPORT
-int ritual_get_15QModbusDataUnit14m_startAddress(QModbusDataUnit *self) {
-  return self->m_startAddress;
-}
 
-//  writes the data member int QModbusDataUnit::m_startAddress
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QModbusDataUnit14m_startAddress(
-    QModbusDataUnit *self,
-    int value) {
-  self->m_startAddress = value;
-}
 
-//  reads the data member QList<quint16> QModbusDataUnit::m_values
-extern "C" Q_DECL_EXPORT
-QList<unsigned short> *ritual_get_15QModbusDataUnit8m_values(
-    QModbusDataUnit *self) {
-  return &self->m_values;
-}
 
-//  writes the data member QList<quint16> QModbusDataUnit::m_values
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QModbusDataUnit8m_values(
-    QModbusDataUnit *self,
-    const QList<unsigned short> *value) {
-  self->m_values = *value;
-}
 
-//  reads the data member qsizetype QModbusDataUnit::m_valueCount
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_15QModbusDataUnit12m_valueCount(QModbusDataUnit *self) {
-  return self->m_valueCount;
-}
 
-//  writes the data member qsizetype QModbusDataUnit::m_valueCount
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QModbusDataUnit12m_valueCount(
-    QModbusDataUnit *self,
-    qsizetype value) {
-  self->m_valueCount = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

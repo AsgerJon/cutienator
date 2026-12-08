@@ -4,6 +4,7 @@
 #include <QtQuick/qsgimagenode.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGImageNode that Python can take functions over in. Every QSGImageNode
 //  Python makes is one. Each function below asks the Python
@@ -110,129 +111,129 @@ public:
   //  void QSGImageNode::setRect(const QRectF &rect)
   void setRect(const QRectF &rect) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGImageNodeCall0 call = reinterpret_cast<CuteQSGImageNodeCall0>(taken[0]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall0 cuteCall = reinterpret_cast<CuteQSGImageNodeCall0>(taken[0]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QRectF QSGImageNode::rect() const
   QRectF rect() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGImageNodeCall1 call = reinterpret_cast<CuteQSGImageNodeCall1>(taken[1]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall1 cuteCall = reinterpret_cast<CuteQSGImageNodeCall1>(taken[1]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QRectF();
   }
 
   //  void QSGImageNode::setSourceRect(const QRectF &r)
   void setSourceRect(const QRectF &r) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGImageNodeCall2 call = reinterpret_cast<CuteQSGImageNodeCall2>(taken[2]);
-      call(this, &r, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall2 cuteCall = reinterpret_cast<CuteQSGImageNodeCall2>(taken[2]);
+      cuteCall(this, &r, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QRectF QSGImageNode::sourceRect() const
   QRectF sourceRect() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGImageNodeCall3 call = reinterpret_cast<CuteQSGImageNodeCall3>(taken[3]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall3 cuteCall = reinterpret_cast<CuteQSGImageNodeCall3>(taken[3]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QRectF();
   }
 
   //  void QSGImageNode::setTexture(QSGTexture *texture)
   void setTexture(QSGTexture *texture) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGImageNodeCall4 call = reinterpret_cast<CuteQSGImageNodeCall4>(taken[4]);
-      call(this, texture, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall4 cuteCall = reinterpret_cast<CuteQSGImageNodeCall4>(taken[4]);
+      cuteCall(this, texture, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSGTexture *QSGImageNode::texture() const
   QSGTexture *texture() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGImageNodeCall5 call = reinterpret_cast<CuteQSGImageNodeCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGTexture *>(given);
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall5 cuteCall = reinterpret_cast<CuteQSGImageNodeCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QSGImageNode::setFiltering(QSGTexture::Filtering filtering)
   void setFiltering(QSGTexture::Filtering filtering) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSGImageNodeCall6 call = reinterpret_cast<CuteQSGImageNodeCall6>(taken[6]);
-      call(this, static_cast<int>(filtering), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall6 cuteCall = reinterpret_cast<CuteQSGImageNodeCall6>(taken[6]);
+      cuteCall(this, static_cast<int>(filtering), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSGTexture::Filtering QSGImageNode::filtering() const
   QSGTexture::Filtering filtering() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSGImageNodeCall7 call = reinterpret_cast<CuteQSGImageNodeCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSGTexture::Filtering>(given);
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall7 cuteCall = reinterpret_cast<CuteQSGImageNodeCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture::Filtering>(cuteGiven);
     }
-    return {};
+    return QSGTexture::Filtering();
   }
 
   //  void QSGImageNode::setMipmapFiltering(QSGTexture::Filtering
   //      filtering)
   void setMipmapFiltering(QSGTexture::Filtering filtering) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSGImageNodeCall8 call = reinterpret_cast<CuteQSGImageNodeCall8>(taken[8]);
-      call(this, static_cast<int>(filtering), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall8 cuteCall = reinterpret_cast<CuteQSGImageNodeCall8>(taken[8]);
+      cuteCall(this, static_cast<int>(filtering), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSGTexture::Filtering QSGImageNode::mipmapFiltering() const
   QSGTexture::Filtering mipmapFiltering() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSGImageNodeCall9 call = reinterpret_cast<CuteQSGImageNodeCall9>(taken[9]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSGTexture::Filtering>(given);
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall9 cuteCall = reinterpret_cast<CuteQSGImageNodeCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture::Filtering>(cuteGiven);
     }
-    return {};
+    return QSGTexture::Filtering();
   }
 
   //  void QSGImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
   //      level)
   void setAnisotropyLevel(QSGTexture::AnisotropyLevel level) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSGImageNodeCall10 call = reinterpret_cast<CuteQSGImageNodeCall10>(taken[10]);
-      call(this, static_cast<int>(level), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall10 cuteCall = reinterpret_cast<CuteQSGImageNodeCall10>(taken[10]);
+      cuteCall(this, static_cast<int>(level), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSGTexture::AnisotropyLevel QSGImageNode::anisotropyLevel() const
   QSGTexture::AnisotropyLevel anisotropyLevel() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQSGImageNodeCall11 call = reinterpret_cast<CuteQSGImageNodeCall11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSGTexture::AnisotropyLevel>(given);
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall11 cuteCall = reinterpret_cast<CuteQSGImageNodeCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture::AnisotropyLevel>(cuteGiven);
     }
-    return {};
+    return QSGTexture::AnisotropyLevel();
   }
 
   //  void QSGImageNode::setTextureCoordinatesTransform(TextureCoordinatesT
@@ -240,10 +241,10 @@ public:
   void setTextureCoordinatesTransform(
       QSGImageNode::TextureCoordinatesTransformMode mode) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQSGImageNodeCall12 call = reinterpret_cast<CuteQSGImageNodeCall12>(taken[12]);
-      call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall12 cuteCall = reinterpret_cast<CuteQSGImageNodeCall12>(taken[12]);
+      cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -251,42 +252,42 @@ public:
   //      QSGImageNode::textureCoordinatesTransform() const
   QSGImageNode::TextureCoordinatesTransformMode textureCoordinatesTransform() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQSGImageNodeCall13 call = reinterpret_cast<CuteQSGImageNodeCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSGImageNode::TextureCoordinatesTransformFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall13 cuteCall = reinterpret_cast<CuteQSGImageNodeCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGImageNode::TextureCoordinatesTransformFlag>::fromInt(cuteGiven);
     }
-    return {};
+    return QSGImageNode::TextureCoordinatesTransformMode();
   }
 
   //  void QSGImageNode::setOwnsTexture(bool owns)
   void setOwnsTexture(bool owns) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQSGImageNodeCall14 call = reinterpret_cast<CuteQSGImageNodeCall14>(taken[14]);
-      call(this, owns, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall14 cuteCall = reinterpret_cast<CuteQSGImageNodeCall14>(taken[14]);
+      cuteCall(this, owns, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QSGImageNode::ownsTexture() const
   bool ownsTexture() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQSGImageNodeCall15 call = reinterpret_cast<CuteQSGImageNodeCall15>(taken[15]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall15 cuteCall = reinterpret_cast<CuteQSGImageNodeCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQSGImageNodeCall16 call = reinterpret_cast<CuteQSGImageNodeCall16>(taken[16]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall16 cuteCall = reinterpret_cast<CuteQSGImageNodeCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -294,10 +295,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQSGImageNodeCall17 call = reinterpret_cast<CuteQSGImageNodeCall17>(taken[17]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGImageNodeCall17 cuteCall = reinterpret_cast<CuteQSGImageNodeCall17>(taken[17]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -468,6 +469,12 @@ void ritual_ZN12QSGImageNode15rebuildGeometryEP11QSGGeometryP10QSGTextureRK6QRec
       QFlags<QSGImageNode::TextureCoordinatesTransformFlag>::fromInt(texCoordMode));
 }
 
+//  QSGImageNode::QSGImageNode()
+extern "C" Q_DECL_EXPORT
+QSGImageNode *ritual_ZN12QSGImageNodeC1Ev() {
+  return new CuteQSGImageNode();
+}
+
 //  a Python function taken by a CuteQSGImageNode, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -477,22 +484,6 @@ bool ritual_take_QSGImageNode(
     void *call) {
   return static_cast<CuteQSGImageNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QSGImageNode::QSGImageNode()
-extern "C" Q_DECL_EXPORT
-QSGImageNode *ritual_ZN12QSGImageNodeC1Ev() {
-  return new CuteQSGImageNode();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGImageNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -324,19 +324,7 @@ void ritual_ZN10Qt3DExtras12QSpriteSheet14spritesChangedE5QListIPNS_16QSpriteShe
   self->spritesChanged(*sprites);
 }
 
-//  QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QSpriteSheetPrivate *ritual_ZN10Qt3DExtras12QSpriteSheet6d_funcEv(
-    Qt3DExtras::QSpriteSheet *self) {
-  return self->d_func();
-}
 
-//  const QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::QSpriteSheetPrivate *ritual_ZNK10Qt3DExtras12QSpriteSheet6d_funcEv(
-    const Qt3DExtras::QSpriteSheet *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DExtras_QSpriteSheet, for the
 //      function named by the key

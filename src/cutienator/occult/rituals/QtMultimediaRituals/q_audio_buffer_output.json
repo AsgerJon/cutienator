@@ -24,9 +24,9 @@
     "ritual_ZN18QAudioBufferOutput19audioBufferReceivedERK12QAudioBuffer": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QAudioBufferOutput6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QAudioBufferOutput6d_funcEv": ["address", "address"],
-    "ritual_take_QAudioBufferOutput": ["bool", "address", "chars", "address"],
+    "ritual_take_QAudioBufferOutput": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_QAudioBufferOutput": ["address"]
   }
 }

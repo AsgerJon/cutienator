@@ -6,6 +6,7 @@
 #include <QtDesigner/abstractdnditem.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1174,6 +1175,17 @@ QString *ritual_ZN27QDesignerWidgetBoxInterface2trEPKcS1_i(
   return new QString(QDesignerWidgetBoxInterface::tr(s, c, n));
 }
 
+//  QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget *parent,
+//      Qt::WindowFlags flags)
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetBoxInterface *ritual_ZN27QDesignerWidgetBoxInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
+    QWidget *parent,
+    int flags) {
+  return new CuteQDesignerWidgetBoxInterface(
+      parent,
+      QFlags<Qt::WindowType>::fromInt(flags));
+}
+
 //  QDesignerWidgetBoxInterface::~QDesignerWidgetBoxInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN27QDesignerWidgetBoxInterfaceD1Ev(
@@ -1316,19 +1328,4 @@ bool ritual_take_QDesignerWidgetBoxInterface(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QDesignerWidgetBoxInterface() {
   return &QDesignerWidgetBoxInterface::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget *parent,
-//      Qt::WindowFlags flags)
-extern "C" Q_DECL_EXPORT
-QDesignerWidgetBoxInterface *ritual_ZN27QDesignerWidgetBoxInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QWidget *parent,
-    int flags) {
-  return new CuteQDesignerWidgetBoxInterface(
-      parent,
-      QFlags<Qt::WindowType>::fromInt(flags));
 }

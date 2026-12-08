@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomCharacterData, QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomTextPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomTextPrivate = WAIT['QDomTextPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomText(QDomCharacterData):
@@ -48,7 +33,7 @@ class QDomText(QDomCharacterData):
 
   Every function of Qt's QDomText that has a ritual and that Python can call
   so far, 2 names in all: 'splitText', 'nodeType'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +42,11 @@ class QDomText(QDomCharacterData):
     Python binds a name and has no operator for it.
   - Qt's 'QDomText::~QDomText()': the destructor: Python removes its C++
     QDomText by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 7 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -82,12 +72,6 @@ class QDomText(QDomCharacterData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomText'
-
-  #  What C++ makes a QDomText of, unasked, where a QDomText is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QDomText is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QDomTextPrivate',)
 
   #  Qt's '~QDomText()'. Naming it makes this a value class: Python owns
   #  every C++ QDomText behind a cute one, and removes it by this ritual.
@@ -182,28 +166,6 @@ class QDomText(QDomCharacterData):
     #  QDomText::QDomText(const QDomText &text)
     self._noteCreation(QDomText, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN8QDomTextC1ERKS_', self._valueOf(text),
-    ))
-
-  @overload(QDomTextPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomTextPrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QDomText::QDomText(QDomTextPrivate *a0)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomtext.html#QDomText
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomTextPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomText::QDomText(QDomTextPrivate *a0)
-    self._noteCreation(QDomText, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN8QDomTextC1EP15QDomTextPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

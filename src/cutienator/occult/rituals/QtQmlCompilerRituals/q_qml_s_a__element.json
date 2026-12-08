@@ -62,11 +62,6 @@
     "ritual_ZNK6QQmlSA7Element4nameEv": ["text", "address"],
     "ritual_ZN6QQmlSAeqERKNS_7ElementES2_": ["bool", "address", "address"],
     "ritual_ZN6QQmlSAneERKNS_7ElementES2_": ["bool", "address", "address"],
-    "ritual_ZN6QQmlSA7Element18operatorEqualsImplERKS0_S2_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZNK6QQmlSA7Element4hashEm": ["size_t", "address", "size_t"],
-    "ritual_ZN6QQmlSA7Element4swapERS0_": ["nothing", "address", "address"],
     "ritual_drop_QQmlSA_Element__QList_QQmlSA_Binding": [
       "nothing", "address"
     ],

@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplaceratings.h, Qt 6.12.0. Changes made here are lost.
 #include <QtLocation/qplaceratings.h>
+#include <QtCore/qmetatype.h>
 
 //  QPlaceRatings::QPlaceRatings()
 extern "C" Q_DECL_EXPORT
@@ -109,20 +110,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK13QPlaceRatings7isEmptyEv(const QPlaceRatings *self) {
   return self->isEmpty();
 }
-
-//  bool QPlaceRatings::isEqual(const QPlaceRatings &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK13QPlaceRatings7isEqualERKS_(
-    const QPlaceRatings *self,
-    const QPlaceRatings *other) {
-  return self->isEqual(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPlaceRatings, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

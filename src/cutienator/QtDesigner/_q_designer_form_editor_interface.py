@@ -21,31 +21,24 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QIcon
   from ..QtWidgets import QWidget
-  from . import QDesignerActionEditorInterface, QDesignerDialogGuiInterface
+  from . import QDesignerActionEditorInterface
   from . import QDesignerFormWindowManagerInterface
-  from . import QDesignerIntegrationInterface
-  from . import QDesignerIntrospectionInterface
-  from . import QDesignerMetaDataBaseInterface
+  from . import QDesignerIntegrationInterface, QDesignerMetaDataBaseInterface
   from . import QDesignerObjectInspectorInterface
-  from . import QDesignerOptionsPageInterface, QDesignerPluginManager
-  from . import QDesignerPromotionInterface, QDesignerPropertyEditorInterface
-  from . import QDesignerSettingsInterface, QDesignerWidgetBoxInterface
-  from . import QDesignerWidgetDataBaseInterface
+  from . import QDesignerOptionsPageInterface, QDesignerPromotionInterface
+  from . import QDesignerPropertyEditorInterface, QDesignerSettingsInterface
+  from . import QDesignerWidgetBoxInterface, QDesignerWidgetDataBaseInterface
   from . import QDesignerWidgetFactoryInterface, QExtensionManager
-  from . import QtResourceModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDesignerActionEditorInterface = WAIT['QDesignerActionEditorInterface']
-  QDesignerDialogGuiInterface = WAIT['QDesignerDialogGuiInterface']
   QDesignerFormWindowManagerInterface = WAIT['QDesignerFormWindowManagerInterface']
   QDesignerIntegrationInterface = WAIT['QDesignerIntegrationInterface']
-  QDesignerIntrospectionInterface = WAIT['QDesignerIntrospectionInterface']
   QDesignerMetaDataBaseInterface = WAIT['QDesignerMetaDataBaseInterface']
   QDesignerObjectInspectorInterface = WAIT['QDesignerObjectInspectorInterface']
   QDesignerOptionsPageInterface = WAIT['QDesignerOptionsPageInterface']
-  QDesignerPluginManager = WAIT['QDesignerPluginManager']
   QDesignerPromotionInterface = WAIT['QDesignerPromotionInterface']
   QDesignerPropertyEditorInterface = WAIT['QDesignerPropertyEditorInterface']
   QDesignerSettingsInterface = WAIT['QDesignerSettingsInterface']
@@ -54,7 +47,6 @@ else:
   QDesignerWidgetFactoryInterface = WAIT['QDesignerWidgetFactoryInterface']
   QExtensionManager = WAIT['QExtensionManager']
   QWidget = WAIT['QWidget']
-  QtResourceModel = WAIT['QtResourceModel']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -73,20 +65,17 @@ class QDesignerFormEditorInterface(QObject):
   -----------
 
   Every function of Qt's QDesignerFormEditorInterface that has a ritual and
-  that Python can call so far, 43 names in all: 'metaObject', 'tr',
+  that Python can call so far, 35 names in all: 'metaObject', 'tr',
   'extensionManager', 'topLevel', 'widgetBox', 'propertyEditor',
   'objectInspector', 'formWindowManager', 'widgetDataBase', 'metaDataBase',
   'promotion', 'widgetFactory', 'actionEditor', 'integration',
-  'pluginManager', 'introspection', 'dialogGui', 'settingsManager',
-  'resourceLocation', 'resourceModel', 'gradientManager', 'optionsPages',
+  'settingsManager', 'resourceLocation', 'gradientManager', 'optionsPages',
   'setTopLevel', 'setWidgetBox', 'setPropertyEditor', 'setObjectInspector',
-  'setPluginManager', 'setActionEditor', 'setIntegration',
-  'setIntrospection', 'setDialogGui', 'setSettingsManager',
-  'setResourceModel', 'setGradientManager', 'setOptionsPages',
-  'pluginInstances', 'createIcon', 'setFormManager', 'setMetaDataBase',
-  'setWidgetDataBase', 'setPromotion', 'setWidgetFactory',
-  'setExtensionManager'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setActionEditor', 'setIntegration', 'setSettingsManager',
+  'setGradientManager', 'setOptionsPages', 'pluginInstances', 'createIcon',
+  'setFormManager', 'setMetaDataBase', 'setWidgetDataBase', 'setPromotion',
+  'setWidgetFactory', 'setExtensionManager'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,7 +90,7 @@ class QDesignerFormEditorInterface(QObject):
   What has no ritual
   ------------------
 
-  2 of the 49 functions Qt declares: 2 not a gap.
+  10 of the 49 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -522,75 +511,6 @@ class QDesignerFormEditorInterface(QObject):
     from . import QDesignerIntegrationInterface
     return QDesignerIntegrationInterface._cuteAt(address)
 
-  def pluginManager(self) -> Optional[QDesignerPluginManager]:
-    """
-    Calls Qt's 'QDesignerPluginManager
-    *QDesignerFormEditorInterface::pluginManager() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#pluginManager
-
-    Returns
-    -------
-
-    Optional[QDesignerPluginManager]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDesignerPluginManager *QDesignerFormEditorInterface::pluginManager()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormEditorInterface13pluginManagerEv',
-    )
-    from . import QDesignerPluginManager
-    return QDesignerPluginManager._cuteAt(address)
-
-  def introspection(self) -> Optional[QDesignerIntrospectionInterface]:
-    """
-    Calls Qt's 'QDesignerIntrospectionInterface
-    *QDesignerFormEditorInterface::introspection() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#introspection
-
-    Returns
-    -------
-
-    Optional[QDesignerIntrospectionInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDesignerIntrospectionInterface
-    #      *QDesignerFormEditorInterface::introspection() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormEditorInterface13introspectionEv',
-    )
-    from . import QDesignerIntrospectionInterface
-    return QDesignerIntrospectionInterface._cuteAt(address)
-
-  def dialogGui(self) -> Optional[QDesignerDialogGuiInterface]:
-    """
-    Calls Qt's 'QDesignerDialogGuiInterface
-    *QDesignerFormEditorInterface::dialogGui() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#dialogGui
-
-    Returns
-    -------
-
-    Optional[QDesignerDialogGuiInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDesignerDialogGuiInterface *QDesignerFormEditorInterface::dialogGui()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormEditorInterface9dialogGuiEv',
-    )
-    from . import QDesignerDialogGuiInterface
-    return QDesignerDialogGuiInterface._cuteAt(address)
-
   def settingsManager(self) -> Optional[QDesignerSettingsInterface]:
     """
     Calls Qt's 'QDesignerSettingsInterface
@@ -632,28 +552,6 @@ class QDesignerFormEditorInterface(QObject):
     return self.uglySide.call(
         'ritual_ZNK28QDesignerFormEditorInterface16resourceLocationEv',
     )
-
-  def resourceModel(self) -> Optional[QtResourceModel]:
-    """
-    Calls Qt's 'QtResourceModel
-    *QDesignerFormEditorInterface::resourceModel() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#resourceModel
-
-    Returns
-    -------
-
-    Optional[QtResourceModel]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QtResourceModel *QDesignerFormEditorInterface::resourceModel() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormEditorInterface13resourceModelEv',
-    )
-    from . import QtResourceModel
-    return QtResourceModel._cuteAt(address)
 
   def gradientManager(self) -> Optional[int]:
     """
@@ -830,35 +728,6 @@ class QDesignerFormEditorInterface(QObject):
         self._addressOf(objectInspector),
     )
 
-  @overload(QDesignerPluginManager)
-  @overload(NoneType)
-  def setPluginManager(
-      self,
-      pluginManager: Optional[QDesignerPluginManager],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QDesignerFormEditorInterface::setPluginManager(QDesignerPluginManager
-    *pluginManager)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#setPluginManager
-
-    Parameters
-    ----------
-
-    pluginManager : Optional[QDesignerPluginManager]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QDesignerFormEditorInterface::setPluginManager(
-    #      QDesignerPluginManager *pluginManager)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormEditorInterface16setPluginManagerEP22QDesi'
-        'gnerPluginManager',
-        self._addressOf(pluginManager),
-    )
-
   @overload(QDesignerActionEditorInterface)
   @overload(NoneType)
   def setActionEditor(
@@ -915,63 +784,6 @@ class QDesignerFormEditorInterface(QObject):
         self._addressOf(integration),
     )
 
-  @overload(QDesignerIntrospectionInterface)
-  @overload(NoneType)
-  def setIntrospection(
-      self,
-      introspection: Optional[QDesignerIntrospectionInterface],
-  ) -> None:
-    """
-    Calls Qt's 'void QDesignerFormEditorInterface::setIntrospection(
-    QDesignerIntrospectionInterface *introspection)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#setIntrospection
-
-    Parameters
-    ----------
-
-    introspection : Optional[QDesignerIntrospectionInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QDesignerFormEditorInterface::setIntrospection(
-    #      QDesignerIntrospectionInterface *introspection)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormEditorInterface16setIntrospectionEP31QDesi'
-        'gnerIntrospectionInterface',
-        self._addressOf(introspection),
-    )
-
-  @overload(QDesignerDialogGuiInterface)
-  @overload(NoneType)
-  def setDialogGui(
-      self,
-      dialogGui: Optional[QDesignerDialogGuiInterface],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QDesignerFormEditorInterface::setDialogGui(QDesignerDialogGuiInterface
-    *dialogGui)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#setDialogGui
-
-    Parameters
-    ----------
-
-    dialogGui : Optional[QDesignerDialogGuiInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QDesignerFormEditorInterface::setDialogGui(
-    #      QDesignerDialogGuiInterface *dialogGui)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormEditorInterface12setDialogGuiEP27QDesigner'
-        'DialogGuiInterface',
-        self._addressOf(dialogGui),
-    )
-
   @overload(QDesignerSettingsInterface)
   @overload(NoneType)
   def setSettingsManager(
@@ -998,31 +810,6 @@ class QDesignerFormEditorInterface(QObject):
         'ritual_ZN28QDesignerFormEditorInterface18setSettingsManagerEP26QDe'
         'signerSettingsInterface',
         self._addressOf(settingsManager),
-    )
-
-  @overload(QtResourceModel)
-  @overload(NoneType)
-  def setResourceModel(self, model: Optional[QtResourceModel]) -> None:
-    """
-    Calls Qt's 'void
-    QDesignerFormEditorInterface::setResourceModel(QtResourceModel *model)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerformeditorinterface.html#setResourceModel
-
-    Parameters
-    ----------
-
-    model : Optional[QtResourceModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QDesignerFormEditorInterface::setResourceModel(QtResourceModel
-    #      *model)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormEditorInterface16setResourceModelEP15QtRes'
-        'ourceModel',
-        self._addressOf(model),
     )
 
   @overload(int)
@@ -1288,7 +1075,7 @@ class QDesignerFormEditorInterface(QObject):
         QDesignerFormEditorInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN28QDesignerFormEditorInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

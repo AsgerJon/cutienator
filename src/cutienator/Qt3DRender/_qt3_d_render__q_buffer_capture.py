@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,8 +39,8 @@ class QBufferCapture(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QBufferCapture that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 2 names in all: 'metaObject', 'tr'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QBufferCapture(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QBufferCapture::~QBufferCapture()': the destructor:
     Python never removes a C++ Qt3DRender::QBufferCapture.
-  - Qt's 'const QBufferCapturePrivate *Qt3DRender::QBufferCapture::d_func()
-    const': takes in Python what 'QBufferCapturePrivate
-    *Qt3DRender::QBufferCapture::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  4 of the 10 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -232,23 +229,3 @@ class QBufferCapture(Qt3DRender.QFrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DRender.QBufferCapturePrivate]:
-    """
-    Calls Qt's 'QBufferCapturePrivate *Qt3DRender::QBufferCapture::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qbuffercapture.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QBufferCapturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBufferCapturePrivate *Qt3DRender::QBufferCapture::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QBufferCapture6d_funcEv',
-    )
-    return Qt3DRender.QBufferCapturePrivate._cuteAt(address)

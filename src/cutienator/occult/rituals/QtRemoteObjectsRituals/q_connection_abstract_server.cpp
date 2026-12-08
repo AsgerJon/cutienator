@@ -115,55 +115,55 @@ public:
   //  bool QConnectionAbstractServer::hasPendingConnections() const
   bool hasPendingConnections() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall0 call = reinterpret_cast<CuteQConnectionAbstractServerCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall0 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QUrl QConnectionAbstractServer::address() const
   QUrl address() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall1 call = reinterpret_cast<CuteQConnectionAbstractServerCall1>(taken[1]);
-      const QUrl * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall1 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall1>(taken[1]);
+      const QUrl * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QUrl();
   }
 
   //  bool QConnectionAbstractServer::listen(const QUrl &address)
   bool listen(const QUrl &address) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall2 call = reinterpret_cast<CuteQConnectionAbstractServerCall2>(taken[2]);
-      bool given = call(this, &address, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall2 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &address, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QAbstractSocket::SocketError QConnectionAbstractServer::serverError()
   //      const
   QAbstractSocket::SocketError serverError() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall3 call = reinterpret_cast<CuteQConnectionAbstractServerCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSocket::SocketError>(given);
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall3 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSocket::SocketError>(cuteGiven);
     }
-    return {};
+    return QAbstractSocket::SocketError();
   }
 
   //  void QConnectionAbstractServer::close()
   void close() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall4 call = reinterpret_cast<CuteQConnectionAbstractServerCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall4 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -171,22 +171,22 @@ public:
   //      *QConnectionAbstractServer::configureNewConnection()
   QtROServerIoDevice *configureNewConnection() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall5 call = reinterpret_cast<CuteQConnectionAbstractServerCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QtROServerIoDevice *>(given);
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall5 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QtROServerIoDevice *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall6 call = reinterpret_cast<CuteQConnectionAbstractServerCall6>(taken[6]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall6 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -196,10 +196,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall7 call = reinterpret_cast<CuteQConnectionAbstractServerCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall7 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -209,10 +209,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall8 call = reinterpret_cast<CuteQConnectionAbstractServerCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall8 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -222,10 +222,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall9 call = reinterpret_cast<CuteQConnectionAbstractServerCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall9 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -235,10 +235,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall10 call = reinterpret_cast<CuteQConnectionAbstractServerCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall10 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -248,10 +248,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall11 call = reinterpret_cast<CuteQConnectionAbstractServerCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall11 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -261,10 +261,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQConnectionAbstractServerCall12 call = reinterpret_cast<CuteQConnectionAbstractServerCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQConnectionAbstractServerCall12 cuteCall = reinterpret_cast<CuteQConnectionAbstractServerCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

@@ -1799,32 +1799,9 @@ bool ritual_ZN20QOpenGLShaderProgram23hasOpenGLShaderProgramsEP14QOpenGLContext(
   return QOpenGLShaderProgram::hasOpenGLShaderPrograms(context);
 }
 
-//  void QOpenGLShaderProgram::shaderDestroyed()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QOpenGLShaderProgram15shaderDestroyedEv(
-    QOpenGLShaderProgram *self) {
-  self->shaderDestroyed();
-}
 
-//  QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLShaderProgramPrivate *ritual_ZN20QOpenGLShaderProgram6d_funcEv(
-    QOpenGLShaderProgram *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLShaderProgramPrivate *QOpenGLShaderProgram::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLShaderProgramPrivate *ritual_ZNK20QOpenGLShaderProgram6d_funcEv(
-    const QOpenGLShaderProgram *self) {
-  return self->d_func();
-}
 
-//  bool QOpenGLShaderProgram::init()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QOpenGLShaderProgram4initEv(QOpenGLShaderProgram *self) {
-  return self->init();
-}
 
 //  a Python function taken by a CuteQOpenGLShaderProgram, for the function
 //      named by the key

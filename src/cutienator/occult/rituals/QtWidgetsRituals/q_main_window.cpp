@@ -8,9 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(dockwidget)
 #include <QtWidgets/qdockwidget.h>
-#endif
 #include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
@@ -1560,19 +1558,6 @@ bool ritual_ZN11QMainWindow5eventEP6QEvent(
     QMainWindow *self,
     QEvent *event) {
   return self->event(event);
-}
-
-//  QMainWindowPrivate *QMainWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QMainWindowPrivate *ritual_ZN11QMainWindow6d_funcEv(QMainWindow *self) {
-  return self->d_func();
-}
-
-//  const QMainWindowPrivate *QMainWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMainWindowPrivate *ritual_ZNK11QMainWindow6d_funcEv(
-    const QMainWindow *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQMainWindow, for the function named by

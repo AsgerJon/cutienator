@@ -193,11 +193,6 @@ QPrinterInfo *ritual_ZN12QPrinterInfo11printerInfoERK7QString(
   return new QPrinterInfo(QPrinterInfo::printerInfo(*printerName));
 }
 
-//  QPrinterInfo::QPrinterInfo(const QString &name)
-extern "C" Q_DECL_EXPORT
-QPrinterInfo *ritual_ZN12QPrinterInfoC1ERK7QString(const QString *name) {
-  return new QPrinterInfo(*name);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug debug, const QPrinterInfo &a1)
@@ -209,18 +204,7 @@ QDebug *ritual_Zls6QDebugRK12QPrinterInfo(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QPrinterInfoPrivate *QPrinterInfo::d_func()
-extern "C" Q_DECL_EXPORT
-QPrinterInfoPrivate *ritual_ZN12QPrinterInfo6d_funcEv(QPrinterInfo *self) {
-  return self->d_func();
-}
 
-//  const QPrinterInfoPrivate *QPrinterInfo::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPrinterInfoPrivate *ritual_ZNK12QPrinterInfo6d_funcEv(
-    const QPrinterInfo *self) {
-  return self->d_func();
-}
 
 //  QList<QPrinterInfo>::QList()
 extern "C" Q_DECL_EXPORT

@@ -12,20 +12,8 @@
     ],
     "ritual_ZNK12QtConcurrent6Median13isMedianValidEv": ["bool", "address"],
     "ritual_ZN12QtConcurrent6Median6medianEv": ["double", "address"],
-    "ritual_ZN12QtConcurrent6MedianD1Ev": ["nothing", "address"],
     "ritual_ZN12QtConcurrent6MedianC1ERKS0_": ["address", "address"],
-    "ritual_get_12QtConcurrent6Median13currentMedian": ["double", "address"],
-    "ritual_set_12QtConcurrent6Median13currentMedian": [
-      "nothing", "address", "double"
-    ],
-    "ritual_get_12QtConcurrent6Median12currentIndex": ["int", "address"],
-    "ritual_set_12QtConcurrent6Median12currentIndex": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_12QtConcurrent6Median5valid": ["bool", "address"],
-    "ritual_set_12QtConcurrent6Median5valid": ["nothing", "address", "bool"],
-    "ritual_get_12QtConcurrent6Median5dirty": ["bool", "address"],
-    "ritual_set_12QtConcurrent6Median5dirty": ["nothing", "address", "bool"],
+    "ritual_ZN12QtConcurrent6MedianD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtConcurrent_Median": ["address"]
   }
 }

@@ -223,25 +223,8 @@ QSGNode *ritual_ZN7QSGNodeC1ENS_8NodeTypeE(QSGNode::NodeType type) {
   return new CuteQSGNode(type);
 }
 
-//  QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE(
-    QSGNodePrivate *dd,
-    QSGNode::NodeType type) {
-  return new CuteQSGNode(*dd, type);
-}
 
-//  void QSGNode::init()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QSGNode4initEv(QSGNode *self) {
-  self->init();
-}
 
-//  void QSGNode::destroy()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QSGNode7destroyEv(QSGNode *self) {
-  self->destroy();
-}
 
 //  a Python function taken by a CuteQSGNode, for the function named by the
 //      key
@@ -268,103 +251,21 @@ void ritual_own_ZN7QSGNode10preprocessEv(QSGNode *self) {
 
 #include <QtCore/qlist.h>
 
-//  reads the data member QSGNode * QSGNode::m_parent
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_get_7QSGNode8m_parent(QSGNode *self) {
-  return self->m_parent;
-}
 
-//  writes the data member QSGNode * QSGNode::m_parent
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode8m_parent(QSGNode *self, QSGNode *value) {
-  self->m_parent = value;
-}
 
-//  reads the data member NodeType QSGNode::m_type
-extern "C" Q_DECL_EXPORT
-QSGNode::NodeType ritual_get_7QSGNode6m_type(QSGNode *self) {
-  return self->m_type;
-}
 
-//  writes the data member NodeType QSGNode::m_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode6m_type(QSGNode *self, QSGNode::NodeType value) {
-  self->m_type = value;
-}
 
-//  reads the data member QSGNode * QSGNode::m_firstChild
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_get_7QSGNode12m_firstChild(QSGNode *self) {
-  return self->m_firstChild;
-}
 
-//  writes the data member QSGNode * QSGNode::m_firstChild
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode12m_firstChild(QSGNode *self, QSGNode *value) {
-  self->m_firstChild = value;
-}
 
-//  reads the data member QSGNode * QSGNode::m_lastChild
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_get_7QSGNode11m_lastChild(QSGNode *self) {
-  return self->m_lastChild;
-}
 
-//  writes the data member QSGNode * QSGNode::m_lastChild
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode11m_lastChild(QSGNode *self, QSGNode *value) {
-  self->m_lastChild = value;
-}
 
-//  reads the data member QSGNode * QSGNode::m_nextSibling
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_get_7QSGNode13m_nextSibling(QSGNode *self) {
-  return self->m_nextSibling;
-}
 
-//  writes the data member QSGNode * QSGNode::m_nextSibling
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode13m_nextSibling(QSGNode *self, QSGNode *value) {
-  self->m_nextSibling = value;
-}
 
-//  reads the data member QSGNode * QSGNode::m_previousSibling
-extern "C" Q_DECL_EXPORT
-QSGNode *ritual_get_7QSGNode17m_previousSibling(QSGNode *self) {
-  return self->m_previousSibling;
-}
 
-//  writes the data member QSGNode * QSGNode::m_previousSibling
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode17m_previousSibling(QSGNode *self, QSGNode *value) {
-  self->m_previousSibling = value;
-}
 
-//  reads the data member int QSGNode::m_subtreeRenderableCount
-extern "C" Q_DECL_EXPORT
-int ritual_get_7QSGNode24m_subtreeRenderableCount(QSGNode *self) {
-  return self->m_subtreeRenderableCount;
-}
 
-//  writes the data member int QSGNode::m_subtreeRenderableCount
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode24m_subtreeRenderableCount(
-    QSGNode *self,
-    int value) {
-  self->m_subtreeRenderableCount = value;
-}
 
-//  reads the data member Flags QSGNode::m_nodeFlags
-extern "C" Q_DECL_EXPORT
-int ritual_get_7QSGNode11m_nodeFlags(QSGNode *self) {
-  return static_cast<int>(self->m_nodeFlags.toInt());
-}
 
-//  writes the data member Flags QSGNode::m_nodeFlags
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QSGNode11m_nodeFlags(QSGNode *self, int value) {
-  self->m_nodeFlags = QFlags<QSGNode::Flag>::fromInt(value);
-}
 
 //  QList<QSGNode *>::QList()
 extern "C" Q_DECL_EXPORT

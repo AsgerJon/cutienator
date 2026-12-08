@@ -42,12 +42,12 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyAdvertisingData that has a ritual and that
-  Python can call so far, 18 names in all: '__eq__', '__ne__',
+  Python can call so far, 17 names in all: '__eq__', '__ne__',
   'setLocalName', 'localName', 'invalidManufacturerId',
   'setManufacturerData', 'manufacturerId', 'manufacturerData',
   'setIncludePowerLevel', 'includePowerLevel', 'setDiscoverability',
   'discoverability', 'setServices', 'services', 'setRawData', 'rawData',
-  'swap', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'swap'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +58,11 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyAdvertisingData
     &QLowEnergyAdvertisingData::operator=(const QLowEnergyAdvertisingData
     &other)': assignment: Python binds a name and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 22 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -103,37 +108,6 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN25QLowEnergyAdvertisingData21invalidManufacturerIdEv',
-    )
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(
-      a: QLowEnergyAdvertisingData,
-      b: QLowEnergyAdvertisingData,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyAdvertisingData::equals(const
-    QLowEnergyAdvertisingData &a, const QLowEnergyAdvertisingData &b)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergyadvertisingdata.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyAdvertisingData
-      Passed on as a value: Qt reads the C++ QLowEnergyAdvertisingData, which
-      stays Python's own.
-
-    b : QLowEnergyAdvertisingData
-      Passed on as a value: Qt reads the C++ QLowEnergyAdvertisingData, which
-      stays Python's own.
-    """
-    #  bool QLowEnergyAdvertisingData::equals(const QLowEnergyAdvertisingData
-    #      &a, const QLowEnergyAdvertisingData &b)
-    return Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN25QLowEnergyAdvertisingData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,12 +19,10 @@ from . import QCanvasGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
-  from . import QCanvasBrush
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasBrush = WAIT['QCanvasBrush']
   QPointF = WAIT['QPointF']
 
 
@@ -48,7 +46,7 @@ class QCanvasRadialGradient(QCanvasGradient):
   'setCenterPosition', 'innerCenterPosition', 'setInnerCenterPosition',
   'outerCenterPosition', 'setOuterCenterPosition', 'outerRadius',
   'setOuterRadius', 'innerRadius', 'setInnerRadius'. It can be made from
-  Python, in 7 ways; see '__init__'.
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +62,11 @@ class QCanvasRadialGradient(QCanvasGradient):
   - Qt's 'QCanvasRadialGradient::~QCanvasRadialGradient()': the destructor:
     Python removes its C++ QCanvasRadialGradient by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 25 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -238,7 +241,7 @@ class QCanvasRadialGradient(QCanvasGradient):
     #  void QCanvasRadialGradient::setCenterPosition(QPointF center)
     self.uglySide.call(
         'ritual_ZN21QCanvasRadialGradient17setCenterPositionE7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float, float)
@@ -283,7 +286,7 @@ class QCanvasRadialGradient(QCanvasGradient):
     #  void QCanvasRadialGradient::setInnerCenterPosition(QPointF center)
     self.uglySide.call(
         'ritual_ZN21QCanvasRadialGradient22setInnerCenterPositionE7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float, float)
@@ -328,7 +331,7 @@ class QCanvasRadialGradient(QCanvasGradient):
     #  void QCanvasRadialGradient::setOuterCenterPosition(QPointF center)
     self.uglySide.call(
         'ritual_ZN21QCanvasRadialGradient22setOuterCenterPositionE7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float)
@@ -479,7 +482,7 @@ class QCanvasRadialGradient(QCanvasGradient):
     #      qreal innerRadius, qreal outerRadius)
     self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1E7QPointFdd',
-        self._valueOf(centerPosition, 'QPointF'), innerRadius, outerRadius,
+        self._valueOf(centerPosition), innerRadius, outerRadius,
     ))
 
   @overload(float, float, float, float, float, float)
@@ -571,8 +574,8 @@ class QCanvasRadialGradient(QCanvasGradient):
     self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN21QCanvasRadialGradientC1E7QPointFdS0_d',
-        self._valueOf(innerCenterPosition, 'QPointF'), innerRadius,
-        self._valueOf(outerCenterPosition, 'QPointF'), outerRadius,
+        self._valueOf(innerCenterPosition), innerRadius,
+        self._valueOf(outerCenterPosition), outerRadius,
     ))
 
   @overload(THIS)
@@ -597,31 +600,6 @@ class QCanvasRadialGradient(QCanvasGradient):
     self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasRadialGradientC1ERKS_',
         self._valueOf(a0),
-    ))
-
-  @overload(QCanvasBrush)
-  def __init__(self, brush: QCanvasBrush) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasRadialGradient::QCanvasRadialGradient(const QCanvasBrush
-    &brush)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasradialgradient.html#QCanvasRadialGradient
-
-    Parameters
-    ----------
-
-    brush : QCanvasBrush
-      Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
-      Python's own.
-    """
-    #  QCanvasRadialGradient::QCanvasRadialGradient(const QCanvasBrush
-    #      &brush)
-    self._noteCreation(QCanvasRadialGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN21QCanvasRadialGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

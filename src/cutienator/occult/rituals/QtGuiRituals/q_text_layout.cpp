@@ -357,11 +357,6 @@ QList<QGlyphRun> *ritual_ZNK11QTextLayout9glyphRunsEii(
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #endif  // !defined(QT_NO_RAWFONT)
 
-//  QTextEngine *QTextLayout::engine() const
-extern "C" Q_DECL_EXPORT
-QTextEngine *ritual_ZNK11QTextLayout6engineEv(const QTextLayout *self) {
-  return self->engine();
-}
 
 //  void QTextLayout::setFlags(int flags)
 extern "C" Q_DECL_EXPORT
@@ -369,11 +364,6 @@ void ritual_ZN11QTextLayout8setFlagsEi(QTextLayout *self, int flags) {
   self->setFlags(flags);
 }
 
-//  QTextLayout::QTextLayout(QTextEngine *e)
-extern "C" Q_DECL_EXPORT
-QTextLayout *ritual_ZN11QTextLayoutC1EP11QTextEngine(QTextEngine *e) {
-  return new QTextLayout(e);
-}
 
 //  a QList<QTextLayout::FormatRange> a ritual of QTextLayout gave
 extern "C" Q_DECL_EXPORT
@@ -386,17 +376,7 @@ void ritual_drop_QTextLayout__QList_QTextLayout_FormatRange(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QTextEngine * QTextLayout::d
-extern "C" Q_DECL_EXPORT
-QTextEngine *ritual_get_11QTextLayout1d(QTextLayout *self) {
-  return self->d;
-}
 
-//  writes the data member QTextEngine * QTextLayout::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextLayout1d(QTextLayout *self, QTextEngine *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

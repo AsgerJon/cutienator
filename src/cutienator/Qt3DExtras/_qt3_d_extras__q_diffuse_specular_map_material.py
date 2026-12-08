@@ -16,7 +16,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,12 +47,12 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QDiffuseSpecularMapMaterial that has a
-  ritual and that Python can call so far, 18 names in all: 'metaObject',
+  ritual and that Python can call so far, 17 names in all: 'metaObject',
   'tr', 'ambient', 'diffuse', 'specular', 'shininess', 'textureScale',
   'setAmbient', 'setDiffuse', 'setSpecular', 'setShininess',
   'setTextureScale', 'ambientChanged', 'diffuseChanged', 'specularChanged',
-  'shininessChanged', 'textureScaleChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'shininessChanged', 'textureScaleChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,15 +66,11 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     'Qt3DExtras::QDiffuseSpecularMapMaterial::~QDiffuseSpecularMapMaterial(
     )': the destructor: Python never removes a C++
     Qt3DExtras::QDiffuseSpecularMapMaterial.
-  - Qt's 'const QDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QDiffuseSpecularMapMaterial::d_func() const': takes in
-    Python what 'QDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QDiffuseSpecularMapMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  4 of the 25 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -614,27 +609,3 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
         'angedEf',
         textureScale,
     )
-
-  def d_func(
-      self,
-  ) -> Optional[Qt3DExtras.QDiffuseSpecularMapMaterialPrivate]:
-    """
-    Calls Qt's 'QDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QDiffuseSpecularMapMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qdiffusespecularmapmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QDiffuseSpecularMapMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDiffuseSpecularMapMaterialPrivate
-    #      *Qt3DExtras::QDiffuseSpecularMapMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras27QDiffuseSpecularMapMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QDiffuseSpecularMapMaterialPrivate._cuteAt(address)

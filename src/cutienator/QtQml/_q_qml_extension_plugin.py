@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QQmlEngine, QQmlExtensionPluginPrivate
+  from . import QQmlEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,9 +46,9 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
   -----------
 
   Every function of Qt's QQmlExtensionPlugin that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'baseUrl', 'registerTypes', 'unregisterTypes', 'initializeEngine'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'baseUrl',
+  'registerTypes', 'unregisterTypes', 'initializeEngine'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,16 +57,13 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
     Qt's own inner workings.
   - Qt's 'int QQmlExtensionPlugin::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQmlExtensionPluginPrivate *QQmlExtensionPlugin::d_func()
-    const': takes in Python what 'QQmlExtensionPluginPrivate
-    *QQmlExtensionPlugin::d_func()' takes.
   - Qt's 'QQmlExtensionPlugin::~QQmlExtensionPlugin()': the destructor:
     Python never removes a C++ QQmlExtensionPlugin.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -253,7 +250,7 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
     #  QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)
     self._noteCreation(QQmlExtensionPlugin, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlExtensionPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,24 +272,6 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlExtensionPluginPrivate]:
-    """
-    Calls Qt's 'QQmlExtensionPluginPrivate *QQmlExtensionPlugin::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlextensionplugin.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlExtensionPluginPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlExtensionPluginPrivate *QQmlExtensionPlugin::d_func()
-    address = self.uglySide.call('ritual_ZN19QQmlExtensionPlugin6d_funcEv')
-    from . import QQmlExtensionPluginPrivate
-    return QQmlExtensionPluginPrivate._cuteAt(address)
 
   @overload(str)
   @overload(NoneType)

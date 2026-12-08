@@ -96,10 +96,10 @@ public:
   //  bool QMultiObjectRegistryRef::event(QEvent *a0)
   bool event(QEvent *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall0 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall0>(taken[0]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall0 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QMultiObjectRegistryRef::event(a0);
   }
@@ -109,10 +109,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall1 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall1 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -122,10 +122,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall2 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall2 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -135,10 +135,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall3 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall3 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -148,10 +148,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall4 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall4 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -161,10 +161,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall5 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall5 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -174,10 +174,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQMultiObjectRegistryRefCall6 call = reinterpret_cast<CuteQMultiObjectRegistryRefCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMultiObjectRegistryRefCall6 cuteCall = reinterpret_cast<CuteQMultiObjectRegistryRefCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -265,21 +265,6 @@ QString *ritual_ZN23QMultiObjectRegistryRef2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QMultiObjectRegistryRef::tr(s, c, n));
-}
-
-//  QMultiObjectRegistryRefPrivate *QMultiObjectRegistryRef::d_func()
-extern "C" Q_DECL_EXPORT
-QMultiObjectRegistryRefPrivate *ritual_ZN23QMultiObjectRegistryRef6d_funcEv(
-    QMultiObjectRegistryRef *self) {
-  return self->d_func();
-}
-
-//  const QMultiObjectRegistryRefPrivate *QMultiObjectRegistryRef::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QMultiObjectRegistryRefPrivate *ritual_ZNK23QMultiObjectRegistryRef6d_funcEv(
-    const QMultiObjectRegistryRef *self) {
-  return self->d_func();
 }
 
 //  QMultiObjectRegistryRef::QMultiObjectRegistryRef(QObject *parent)

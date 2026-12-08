@@ -12,18 +12,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray
   from . import QMqttPublishProperties, QMqttTopicName
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QByteArray = WAIT['QByteArray']
-  QMqttTopicName = WAIT['QMqttTopicName']
 
 
 class QMqttMessage(CuteMixin, metaclass=MetaCute):
@@ -41,7 +35,7 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMqttMessage that has a ritual and that Python can
   call so far, 9 names in all: '__eq__', '__ne__', 'payload', 'qos', 'id',
   'topic', 'duplicate', 'retain', 'publishProperties'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +48,7 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  4 of the 17 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -306,55 +300,6 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
     #  QMqttMessage::QMqttMessage(const QMqttMessage &other)
     self._noteCreation(QMqttMessage, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN12QMqttMessageC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload(QMqttTopicName, QByteArray, int, int, bool, bool)
-  def __init__(
-      self,
-      topic: QMqttTopicName,
-      payload: QByteArray,
-      id: int,
-      qos: int,
-      dup: bool,
-      retain: bool,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QMqttMessage::QMqttMessage(const
-    QMqttTopicName &topic, const QByteArray &payload, quint16 id, quint8 qos,
-    bool dup, bool retain)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmqttmessage.html#QMqttMessage
-
-    Parameters
-    ----------
-
-    topic : QMqttTopicName
-      Passed on as a value: Qt reads the C++ QMqttTopicName, which stays
-      Python's own.
-
-    payload : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    id : int
-      Passed on as it is.
-
-    qos : int
-      Passed on as it is.
-
-    dup : bool
-      Passed on as it is.
-
-    retain : bool
-      Passed on as it is.
-    """
-    #  QMqttMessage::QMqttMessage(const QMqttTopicName &topic, const
-    #      QByteArray &payload, quint16 id, quint8 qos, bool dup, bool
-    #      retain)
-    self._noteCreation(QMqttMessage, lambda: Rituals.callFrom(
-        'QtMqtt',
-        'ritual_ZN12QMqttMessageC1ERK14QMqttTopicNameRK10QByteArraythbb',
-        self._valueOf(topic), self._valueOf(payload), id, qos, dup, retain,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

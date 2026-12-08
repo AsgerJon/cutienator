@@ -198,9 +198,6 @@
     "ritual_ZN18QAbstractItemModel17resetInternalDataEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZNK18QAbstractItemModel11createIndexEiiPKv": [
       "address", "address", "int", "int", "address"
     ],
@@ -262,11 +259,6 @@
     "ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_RK9QCollator": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN18QAbstractItemModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QAbstractItemModel6d_funcEv": ["address", "address"],
-    "ritual_ZN18QAbstractItemModel15compareDataImplERK8QVariantS2_PK9QCollator": [
-      "address", "address", "address", "address"
-    ],
     "ritual_take_QAbstractItemModel": [
       "bool", "address", "chars", "address"
     ],
@@ -286,8 +278,18 @@
     "ritual_own_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti": [
       "bool", "address", "int", "int", "address", "int"
     ],
+    "ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
+      "bool", "address", "address", "address"
+    ],
     "ritual_own_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZNK18QAbstractItemModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
     ],
     "ritual_own_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex": [
       "bool", "address", "address", "int", "int", "int", "address"
@@ -334,9 +336,13 @@
     "ritual_own_ZNK18QAbstractItemModel5buddyERK11QModelIndex": [
       "address", "address", "address"
     ],
+    "ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE": [
+      "address", "address", "address", "int", "address", "int", "int"
+    ],
     "ritual_own_ZNK18QAbstractItemModel4spanERK11QModelIndex": [
       "address", "address", "address"
     ],
+    "ritual_own_ZNK18QAbstractItemModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan": [
       "nothing", "address", "address", "address"
     ],
@@ -354,20 +360,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QAbstractItemModel_ptr": ["nothing", "address"],
-    "ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex": [
-      "address", "address", "address"
-    ],
-    "ritual_own_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_own_ZNK18QAbstractItemModel9mimeTypesEv": ["address", "address"],
-    "ritual_own_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE": [
-      "address", "address", "address"
-    ],
-    "ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE": [
-      "address", "address", "address", "int", "address", "int", "int"
-    ],
-    "ritual_own_ZNK18QAbstractItemModel9roleNamesEv": ["address", "address"],
     "ritual_list_meta_type_QAbstractItemModel_ptr": ["address"],
     "ritual_list_meta_sequence_QAbstractItemModel_ptr": ["address"]
   }

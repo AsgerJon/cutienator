@@ -17,14 +17,14 @@
     "ritual_ZNK27QAccessibleValueChangeEvent5valueEv": [
       "address", "address"
     ],
-    "ritual_take_QAccessibleValueChangeEvent": [
-      "bool", "address", "chars", "address"
-    ],
     "ritual_get_27QAccessibleValueChangeEvent7m_value": [
       "address", "address"
     ],
     "ritual_set_27QAccessibleValueChangeEvent7m_value": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QAccessibleValueChangeEvent": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QAccessibleValueChangeEvent": ["address"]
   }

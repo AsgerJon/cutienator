@@ -58,8 +58,6 @@
     "ritual_ZNK9QGroupBox15initStyleOptionEP20QStyleOptionGroupBox": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9QGroupBox6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QGroupBox6d_funcEv": ["address", "address"],
     "ritual_take_QGroupBox": ["bool", "address", "chars", "address"],
     "ritual_method_list_QGroupBox": ["address"],
     "ritual_own_ZNK9QGroupBox15minimumSizeHintEv": ["address", "address"],

@@ -17,8 +17,6 @@
     "ritual_ZN15QPieModelMapper2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QPieModelMapper6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QPieModelMapper6d_funcEv": ["address", "address"],
     "ritual_ZN15QPieModelMapperC1EP7QObject": ["address", "address"],
     "ritual_ZN15QPieModelMapperD1Ev": ["nothing", "address"],
     "ritual_ZNK15QPieModelMapper6seriesEv": ["address", "address"],
@@ -67,9 +65,6 @@
     ],
     "ritual_ZN15QPieModelMapper19onSliceValueChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN15QPieModelMapperC1ER22QPieModelMapperPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QPieModelMapper": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPieModelMapper": ["address"]

@@ -6,11 +6,10 @@
 #if QT_CONFIG(messagebox)
 #include <QtWidgets/qmessagebox.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(abstractbutton)
 #include <QtWidgets/qabstractbutton.h>
-#endif
 #include <QtGui/qpixmap.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1932,19 +1931,6 @@ void ritual_ZN11QMessageBox11changeEventEP6QEvent(
     QMessageBox *self,
     QEvent *event) {
   self->changeEvent(event);
-}
-
-//  QMessageBoxPrivate *QMessageBox::d_func()
-extern "C" Q_DECL_EXPORT
-QMessageBoxPrivate *ritual_ZN11QMessageBox6d_funcEv(QMessageBox *self) {
-  return self->d_func();
-}
-
-//  const QMessageBoxPrivate *QMessageBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMessageBoxPrivate *ritual_ZNK11QMessageBox6d_funcEv(
-    const QMessageBox *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQMessageBox, for the function named by

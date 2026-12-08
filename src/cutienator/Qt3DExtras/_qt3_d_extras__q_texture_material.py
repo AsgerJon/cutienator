@@ -467,27 +467,6 @@ class QTextureMaterial(Qt3DRender.QMaterial):
         enabled,
     )
 
-  def d_func(self) -> Optional[Qt3DExtras.QTextureMaterialPrivate]:
-    """
-    Calls Qt's 'QTextureMaterialPrivate
-    *Qt3DExtras::QTextureMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qtexturematerial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QTextureMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextureMaterialPrivate *Qt3DExtras::QTextureMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras16QTextureMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QTextureMaterialPrivate._cuteAt(address)
-
   @overload(WAIT['QMatrix3x3'])
   def setTextureTransform(self, matrix: QMatrix3x3) -> None:
     """

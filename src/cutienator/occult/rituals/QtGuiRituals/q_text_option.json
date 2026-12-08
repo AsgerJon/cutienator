@@ -45,26 +45,6 @@
     "ritual_ZNK11QTextOption16useDesignMetricsEv": ["bool", "address"],
     "ritual_drop_QTextOption__QList_qreal": ["nothing", "address"],
     "ritual_drop_QTextOption__QList_QTextOption_Tab": ["nothing", "address"],
-    "ritual_get_11QTextOption5align": ["unsigned int", "address"],
-    "ritual_set_11QTextOption5align": ["nothing", "address", "unsigned int"],
-    "ritual_get_11QTextOption8wordWrap": ["unsigned int", "address"],
-    "ritual_set_11QTextOption8wordWrap": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_11QTextOption6design": ["unsigned int", "address"],
-    "ritual_set_11QTextOption6design": ["nothing", "address", "unsigned int"],
-    "ritual_get_11QTextOption9direction": ["unsigned int", "address"],
-    "ritual_set_11QTextOption9direction": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_11QTextOption6unused": ["unsigned int", "address"],
-    "ritual_set_11QTextOption6unused": ["nothing", "address", "unsigned int"],
-    "ritual_get_11QTextOption1f": ["unsigned int", "address"],
-    "ritual_set_11QTextOption1f": ["nothing", "address", "unsigned int"],
-    "ritual_get_11QTextOption3tab": ["double", "address"],
-    "ritual_set_11QTextOption3tab": ["nothing", "address", "double"],
-    "ritual_get_11QTextOption1d": ["address", "address"],
-    "ritual_set_11QTextOption1d": ["nothing", "address", "address"],
     "ritual_meta_type_QTextOption": ["address"]
   }
 }

@@ -87,10 +87,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandObjectCall0 call = reinterpret_cast<CuteQWaylandObjectCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall0 cuteCall = reinterpret_cast<CuteQWaylandObjectCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandObjectCall1 call = reinterpret_cast<CuteQWaylandObjectCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall1 cuteCall = reinterpret_cast<CuteQWaylandObjectCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +113,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandObjectCall2 call = reinterpret_cast<CuteQWaylandObjectCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall2 cuteCall = reinterpret_cast<CuteQWaylandObjectCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandObjectCall3 call = reinterpret_cast<CuteQWaylandObjectCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall3 cuteCall = reinterpret_cast<CuteQWaylandObjectCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandObjectCall4 call = reinterpret_cast<CuteQWaylandObjectCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall4 cuteCall = reinterpret_cast<CuteQWaylandObjectCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandObjectCall5 call = reinterpret_cast<CuteQWaylandObjectCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall5 cuteCall = reinterpret_cast<CuteQWaylandObjectCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandObjectCall6 call = reinterpret_cast<CuteQWaylandObjectCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandObjectCall6 cuteCall = reinterpret_cast<CuteQWaylandObjectCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -311,12 +311,21 @@ QWaylandObject *ritual_ZN14QWaylandObjectC1EP7QObject(QObject *parent) {
   return new CuteQWaylandObject(parent);
 }
 
-//  QWaylandObject::QWaylandObject(QObjectPrivate &d, QObject *parent)
+//  reads the data member QList<QWaylandCompositorExtension *>
+//      QWaylandObject::extension_vector
 extern "C" Q_DECL_EXPORT
-QWaylandObject *ritual_ZN14QWaylandObjectC1ER14QObjectPrivateP7QObject(
-    QObjectPrivate *d,
-    QObject *parent) {
-  return new CuteQWaylandObject(*d, parent);
+QList<QWaylandCompositorExtension *> *ritual_get_14QWaylandObject16extension_vector(
+    QWaylandObject *self) {
+  return &self->extension_vector;
+}
+
+//  writes the data member QList<QWaylandCompositorExtension *>
+//      QWaylandObject::extension_vector
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWaylandObject16extension_vector(
+    QWaylandObject *self,
+    const QList<QWaylandCompositorExtension *> *value) {
+  self->extension_vector = *value;
 }
 
 //  a Python function taken by a CuteQWaylandObject, for the function named
@@ -334,25 +343,4 @@ bool ritual_take_QWaylandObject(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandObject() {
   return &QWaylandObject::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QList<QWaylandCompositorExtension *>
-//      QWaylandObject::extension_vector
-extern "C" Q_DECL_EXPORT
-QList<QWaylandCompositorExtension *> *ritual_get_14QWaylandObject16extension_vector(
-    QWaylandObject *self) {
-  return &self->extension_vector;
-}
-
-//  writes the data member QList<QWaylandCompositorExtension *>
-//      QWaylandObject::extension_vector
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QWaylandObject16extension_vector(
-    QWaylandObject *self,
-    const QList<QWaylandCompositorExtension *> *value) {
-  self->extension_vector = *value;
 }

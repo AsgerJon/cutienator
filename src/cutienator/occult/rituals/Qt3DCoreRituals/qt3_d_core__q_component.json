@@ -30,11 +30,6 @@
     "ritual_ZN8Qt3DCore10QComponent17removedFromEntityEPNS_7QEntityE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore10QComponentC1ERNS_17QComponentPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore10QComponent6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore10QComponent6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QComponent": [
       "bool", "address", "chars", "address"
     ],

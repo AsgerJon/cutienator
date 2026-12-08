@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandxdgdecorationv1.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandXdgDecorationManagerV1 that Python can take functions over in. Every QWaylandXdgDecorationManagerV1
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QWaylandXdgDecorationManagerV1::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandXdgDecorationManagerV1Call0 call = reinterpret_cast<CuteQWaylandXdgDecorationManagerV1Call0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandXdgDecorationManagerV1Call0 cuteCall = reinterpret_cast<CuteQWaylandXdgDecorationManagerV1Call0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandXdgDecorationManagerV1::initialize();
   }
@@ -68,22 +69,6 @@ QString *ritual_ZN30QWaylandXdgDecorationManagerV12trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandXdgDecorationManagerV1::tr(s, c, n));
-}
-
-//  QWaylandXdgDecorationManagerV1Private
-//      *QWaylandXdgDecorationManagerV1::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgDecorationManagerV1Private *ritual_ZN30QWaylandXdgDecorationManagerV16d_funcEv(
-    QWaylandXdgDecorationManagerV1 *self) {
-  return self->d_func();
-}
-
-//  const QWaylandXdgDecorationManagerV1Private
-//      *QWaylandXdgDecorationManagerV1::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgDecorationManagerV1Private *ritual_ZNK30QWaylandXdgDecorationManagerV16d_funcEv(
-    const QWaylandXdgDecorationManagerV1 *self) {
-  return self->d_func();
 }
 
 //  QWaylandXdgDecorationManagerV1::QWaylandXdgDecorationManagerV1()
@@ -139,19 +124,6 @@ bool ritual_take_QWaylandXdgDecorationManagerV1(
   return static_cast<CuteQWaylandXdgDecorationManagerV1 *>(self)->take(key, call);
 }
 
-//  void QWaylandXdgDecorationManagerV1::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN30QWaylandXdgDecorationManagerV110initializeEv(
-    QWaylandXdgDecorationManagerV1 *self) {
-  self->QWaylandXdgDecorationManagerV1::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandXdgDecorationManagerV1, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT
@@ -164,4 +136,11 @@ QMetaType *ritual_meta_type_QWaylandXdgDecorationManagerV1() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandXdgDecorationManagerV1() {
   return &QWaylandXdgDecorationManagerV1::staticMetaObject;
+}
+
+//  void QWaylandXdgDecorationManagerV1::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN30QWaylandXdgDecorationManagerV110initializeEv(
+    QWaylandXdgDecorationManagerV1 *self) {
+  self->QWaylandXdgDecorationManagerV1::initialize();
 }

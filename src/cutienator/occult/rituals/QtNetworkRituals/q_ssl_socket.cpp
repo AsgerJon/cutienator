@@ -1495,18 +1495,7 @@ qint64 ritual_ZN10QSslSocket9writeDataEPKcx(
   return self->writeData(data, len);
 }
 
-//  QSslSocketPrivate *QSslSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QSslSocketPrivate *ritual_ZN10QSslSocket6d_funcEv(QSslSocket *self) {
-  return self->d_func();
-}
 
-//  const QSslSocketPrivate *QSslSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSslSocketPrivate *ritual_ZNK10QSslSocket6d_funcEv(
-    const QSslSocket *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQSslSocket, for the function named by
 //      the key

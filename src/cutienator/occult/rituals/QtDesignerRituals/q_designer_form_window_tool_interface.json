@@ -41,12 +41,6 @@
     "ritual_ZN32QDesignerFormWindowToolInterface11deactivatedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QWidget": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QWidget": [
-      "nothing", "address", "address", "address"
-    ],
     "ritual_ZN32QDesignerFormWindowToolInterface11handleEventEP7QWidgetS1_P6QEvent": [
       "bool", "address", "address", "address", "address"
     ],

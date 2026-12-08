@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -43,8 +42,7 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QStaticPlugin that has a ritual and that Python can
   call so far, 1 name in all: 'metaData'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QStaticPlugin that Python
-  can read are attributes, 3 in all: 'instance', 'rawMetaDataSize',
-  'rawMetaData'; see the section 'NAMESPACE'.
+  can read are attributes, 1 in all: 'instance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +52,6 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   - Qt's 'writes the data member QtPluginInstanceFunction
     QStaticPlugin::instance': a data member of a type Python has no way to
     hand over yet.
-  - Qt's 'writes the data member const void * QStaticPlugin::rawMetaData': a
-    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -99,8 +95,6 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   instance = Field()
-  rawMetaDataSize = Field()
-  rawMetaData = Field()
 
   #  Virtual Variables
 
@@ -116,22 +110,6 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QtPluginInstanceFunction QStaticPlugin::instance
     return self.uglySide.call('ritual_get_13QStaticPlugin8instance')
-
-  @rawMetaDataSize.GET
-  def _getRawMetaDataSize(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QStaticPlugin::rawMetaDataSize'.
-    """
-    #  reads the data member qsizetype QStaticPlugin::rawMetaDataSize
-    return self.uglySide.call('ritual_get_13QStaticPlugin15rawMetaDataSize')
-
-  @rawMetaData.GET
-  def _getRawMetaData(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'const void * QStaticPlugin::rawMetaData'.
-    """
-    #  reads the data member const void * QStaticPlugin::rawMetaData
-    return self.uglySide.call('ritual_get_13QStaticPlugin11rawMetaData')
 
   def metaData(self) -> QJsonObject:
     """
@@ -153,17 +131,6 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rawMetaDataSize.SET
-  def _setRawMetaDataSize(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QStaticPlugin::rawMetaDataSize'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('rawMetaDataSize', value, int)
-    #  writes the data member qsizetype QStaticPlugin::rawMetaDataSize
-    self.uglySide.call('ritual_set_13QStaticPlugin15rawMetaDataSize', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

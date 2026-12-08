@@ -49,12 +49,11 @@ class QSyntaxHighlighter(QObject):
   -----------
 
   Every function of Qt's QSyntaxHighlighter that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
-  'setDocument', 'document', 'rehighlight', 'rehighlightBlock',
-  'highlightBlock', 'setFormat', 'format', 'previousBlockState',
-  'currentBlockState', 'setCurrentBlockState', 'setCurrentBlockUserData',
-  'currentBlockUserData', 'currentBlock'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 15 names in all: 'metaObject', 'tr', 'setDocument',
+  'document', 'rehighlight', 'rehighlightBlock', 'highlightBlock',
+  'setFormat', 'format', 'previousBlockState', 'currentBlockState',
+  'setCurrentBlockState', 'setCurrentBlockUserData', 'currentBlockUserData',
+  'currentBlock'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,16 +62,13 @@ class QSyntaxHighlighter(QObject):
     own inner workings.
   - Qt's 'int QSyntaxHighlighter::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSyntaxHighlighterPrivate *QSyntaxHighlighter::d_func()
-    const': takes in Python what 'QSyntaxHighlighterPrivate
-    *QSyntaxHighlighter::d_func()' takes.
   - Qt's 'QSyntaxHighlighter::~QSyntaxHighlighter()': the destructor: Python
     never removes a C++ QSyntaxHighlighter.
 
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 28 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -524,7 +520,7 @@ class QSyntaxHighlighter(QObject):
     #  QSyntaxHighlighter::QSyntaxHighlighter(QObject *parent)
     self._noteCreation(QSyntaxHighlighter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QSyntaxHighlighterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,22 +542,6 @@ class QSyntaxHighlighter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSyntaxHighlighterPrivate *QSyntaxHighlighter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsyntaxhighlighter.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSyntaxHighlighterPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QSyntaxHighlighterPrivate *QSyntaxHighlighter::d_func()
-    return self.uglySide.call('ritual_ZN18QSyntaxHighlighter6d_funcEv')
 
   def rehighlight(self) -> None:
     """

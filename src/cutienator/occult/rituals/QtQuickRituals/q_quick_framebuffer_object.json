@@ -17,8 +17,6 @@
     "ritual_ZN23QQuickFramebufferObject2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN23QQuickFramebufferObject6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QQuickFramebufferObject6d_funcEv": ["address", "address"],
     "ritual_ZNK23QQuickFramebufferObject22textureFollowsItemSizeEv": [
       "bool", "address"
     ],
@@ -54,9 +52,6 @@
     ],
     "ritual_ZN23QQuickFramebufferObject23mirrorVerticallyChangedEb": [
       "nothing", "address", "bool"
-    ],
-    "ritual_ZN23QQuickFramebufferObject20invalidateSceneGraphEv": [
-      "nothing", "address"
     ],
     "ritual_own_ZNK23QQuickFramebufferObject17isTextureProviderEv": [
       "bool", "address"

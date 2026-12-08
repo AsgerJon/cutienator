@@ -42,12 +42,12 @@
     "ritual_ZN16QOpcUaReadResult8setValueERK8QVariant": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaReadResult": ["address"],
     "ritual_list_make_QOpcUaReadResult": ["address"],
     "ritual_list_add_QOpcUaReadResult": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaReadResult": ["long long", "address"],
     "ritual_list_at_QOpcUaReadResult": ["address", "address", "long long"],
     "ritual_list_drop_QOpcUaReadResult": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaReadResult": ["address"],
     "ritual_list_meta_type_QOpcUaReadResult": ["address"],
     "ritual_list_meta_sequence_QOpcUaReadResult": ["address"]
   }

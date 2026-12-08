@@ -187,12 +187,12 @@ public:
   //      *widget) const
   QWidget *containerWindow(QWidget *widget) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall0 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall0>(taken[0]);
-      void * given = call(this, widget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QDesignerResourceBrowserInterface
@@ -201,71 +201,71 @@ public:
   QDesignerResourceBrowserInterface *createResourceBrowser(
       QWidget *parent) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall1 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall1>(taken[1]);
-      void * given = call(this, parent, &handled);
-      if (handled) return static_cast<QDesignerResourceBrowserInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerResourceBrowserInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QString QDesignerIntegrationInterface::headerSuffix() const
   QString headerSuffix() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall2 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall2>(taken[2]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerIntegrationInterface::setHeaderSuffix(const QString
   //      &headerSuffix)
   void setHeaderSuffix(const QString &headerSuffix) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall3 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall3>(taken[3]);
-      call(this, &headerSuffix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall3>(taken[3]);
+      cuteCall(this, &headerSuffix, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerIntegrationInterface::isHeaderLowercase() const
   bool isHeaderLowercase() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall4 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerIntegrationInterface::setHeaderLowercase(bool
   //      headerLowerCase)
   void setHeaderLowercase(bool headerLowerCase) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall5 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall5>(taken[5]);
-      call(this, headerLowerCase, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall5>(taken[5]);
+      cuteCall(this, headerLowerCase, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  Feature QDesignerIntegrationInterface::features() const
   QDesignerIntegrationInterface::Feature features() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall6 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall6>(taken[6]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QDesignerIntegrationInterface::FeatureFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QDesignerIntegrationInterface::FeatureFlag>::fromInt(cuteGiven);
     }
-    return {};
+    return QDesignerIntegrationInterface::Feature();
   }
 
   //  ResourceFileWatcherBehaviour
@@ -273,12 +273,12 @@ public:
   //      const
   QDesignerIntegrationInterface::ResourceFileWatcherBehaviour resourceFileWatcherBehaviour() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall7 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDesignerIntegrationInterface::ResourceFileWatcherBehaviour>(given);
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerIntegrationInterface::ResourceFileWatcherBehaviour>(cuteGiven);
     }
-    return {};
+    return QDesignerIntegrationInterface::ResourceFileWatcherBehaviour();
   }
 
   //  void QDesignerIntegrationInterface::setResourceFileWatcherBehaviour(R
@@ -286,35 +286,35 @@ public:
   void setResourceFileWatcherBehaviour(
       QDesignerIntegrationInterface::ResourceFileWatcherBehaviour behaviour) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall8 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall8>(taken[8]);
-      call(this, static_cast<int>(behaviour), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall8 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall8>(taken[8]);
+      cuteCall(this, static_cast<int>(behaviour), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerIntegrationInterface::contextHelpId() const
   QString contextHelpId() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall9 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall9>(taken[9]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall9 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall9>(taken[9]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerIntegrationInterface::setFeatures(Feature f)
   void setFeatures(QDesignerIntegrationInterface::Feature f) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall10 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall10>(taken[10]);
-      call(this, static_cast<int>(f.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall10 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall10>(taken[10]);
+      cuteCall(this, static_cast<int>(f.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -325,10 +325,10 @@ public:
       const QVariant &value,
       bool enableSubPropertyHandling) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall11 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall11>(taken[11]);
-      call(this, &name, &value, enableSubPropertyHandling, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall11>(taken[11]);
+      cuteCall(this, &name, &value, enableSubPropertyHandling, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -336,10 +336,10 @@ public:
   //      &name, const QVariant &value)
   void updateProperty(const QString &name, const QVariant &value) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall12 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall12>(taken[12]);
-      call(this, &name, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall12>(taken[12]);
+      cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -347,10 +347,10 @@ public:
   //      &name)
   void resetProperty(const QString &name) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall13 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall13>(taken[13]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall13>(taken[13]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -360,10 +360,10 @@ public:
       const QString &name,
       const QVariant &value) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall14 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall14>(taken[14]);
-      call(this, &name, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall14 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall14>(taken[14]);
+      cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -371,10 +371,10 @@ public:
   //      QString &name)
   void removeDynamicProperty(const QString &name) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall15 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall15>(taken[15]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall15 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall15>(taken[15]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -383,10 +383,10 @@ public:
   void updateActiveFormWindow(
       QDesignerFormWindowInterface *formWindow) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall16 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall16>(taken[16]);
-      call(this, formWindow, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall16 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall16>(taken[16]);
+      cuteCall(this, formWindow, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -394,30 +394,30 @@ public:
   //      owInterface *formWindow)
   void setupFormWindow(QDesignerFormWindowInterface *formWindow) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall17 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall17>(taken[17]);
-      call(this, formWindow, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall17 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall17>(taken[17]);
+      cuteCall(this, formWindow, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerIntegrationInterface::updateSelection()
   void updateSelection() override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall18 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall18>(taken[18]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall18 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerIntegrationInterface::updateCustomWidgetPlugins()
   void updateCustomWidgetPlugins() override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall19 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall19>(taken[19]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall19 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall19>(taken[19]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -425,10 +425,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall20 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall20>(taken[20]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall20 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -438,10 +438,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall21 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall21>(taken[21]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall21 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -451,10 +451,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall22 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall22 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -464,10 +464,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall23 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall23 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -477,10 +477,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall24 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall24 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -490,10 +490,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall25 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall25>(taken[25]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall25 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall25>(taken[25]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -503,10 +503,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQDesignerIntegrationInterfaceCall26 call = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall26>(taken[26]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerIntegrationInterfaceCall26 cuteCall = reinterpret_cast<CuteQDesignerIntegrationInterfaceCall26>(taken[26]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

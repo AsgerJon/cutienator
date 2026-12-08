@@ -217,7 +217,7 @@ class QWaylandQuickShellIntegration(QObject):
         QWaylandQuickShellIntegration, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN29QWaylandQuickShellIntegrationC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

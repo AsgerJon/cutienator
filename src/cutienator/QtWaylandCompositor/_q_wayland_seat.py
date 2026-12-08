@@ -10,11 +10,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QEvent, QList
+from ..QtCore import Qt
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +54,7 @@ class QWaylandSeat(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandSeat that has a ritual and that Python can
-  call so far, 41 names in all: 'metaObject', 'tr', 'd_func', 'initialize',
+  call so far, 38 names in all: 'metaObject', 'tr', 'initialize',
   'isInitialized', 'sendMousePressEvent', 'sendMouseReleaseEvent',
   'sendMouseMoveEvent', 'sendMouseWheelEvent', 'sendKeyPressEvent',
   'sendKeyReleaseEvent', 'sendFullKeyEvent', 'sendKeyEvent',
@@ -65,9 +64,8 @@ class QWaylandSeat(QWaylandObject):
   'sendFullTouchEvent', 'pointer', 'mouseFocus', 'setMouseFocus', 'keyboard',
   'keyboardFocus', 'setKeyboardFocus', 'keymap', 'touch', 'compositor',
   'drag', 'capabilities', 'isOwner', 'fromSeatResource', 'mouseFocusChanged',
-  'keyboardFocusChanged', 'cursorSurfaceRequest', 'cursorSurfaceRequested',
-  'sendUnicodeKeyEvent', 'handleMouseFocusDestroyed'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'keyboardFocusChanged', 'cursorSurfaceRequest', 'cursorSurfaceRequested'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,17 +74,13 @@ class QWaylandSeat(QWaylandObject):
     inner workings.
   - Qt's 'int QWaylandSeat::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandSeatPrivate *QWaylandSeat::d_func() const': takes in
-    Python what 'QWaylandSeatPrivate *QWaylandSeat::d_func()' takes.
-  - Qt's 'void QWaylandSeat::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QWaylandSeat::~QWaylandSeat()': the destructor: Python never
     removes a C++ QWaylandSeat.
 
   What has no ritual
   ------------------
 
-  2 of the 49 functions Qt declares: 2 not a gap.
+  7 of the 49 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -120,15 +114,6 @@ class QWaylandSeat(QWaylandObject):
     DefaultCapabilities = 0x7
 
   CapabilityFlags = CapabilityFlag
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandSeat::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,22 +559,6 @@ class QWaylandSeat(QWaylandObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandSeatPrivate *QWaylandSeat::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandseat.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandSeatPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QWaylandSeatPrivate *QWaylandSeat::d_func()
-    return self.uglySide.call('ritual_ZN12QWaylandSeat6d_funcEv')
-
   def initialize(self) -> None:
     """
     Calls Qt's 'void QWaylandSeat::initialize()'.
@@ -684,8 +653,8 @@ class QWaylandSeat(QWaylandObject):
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat18sendMouseMoveEventEP12QWaylandViewRK7QPoi'
         'ntFS4_',
-        self._addressOf(surface), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(outputSpacePos, 'QPointF'),
+        self._addressOf(surface), self._valueOf(localPos),
+        self._valueOf(outputSpacePos),
     )
 
   @overload(Qt.Orientation, int)
@@ -871,8 +840,7 @@ class QWaylandSeat(QWaylandObject):
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendTouchPointEventEP15QWaylandSurfaceiRK'
         '7QPointFN2Qt15TouchPointStateE',
-        self._addressOf(surface), id, self._valueOf(point, 'QPointF'),
-        state.value,
+        self._addressOf(surface), id, self._valueOf(point), state.value,
     )
 
   @overload(QWaylandSurface, int, QPointF)
@@ -909,7 +877,7 @@ class QWaylandSeat(QWaylandObject):
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat21sendTouchPointPressedEP15QWaylandSurfacei'
         'RK7QPointF',
-        self._addressOf(surface), id, self._valueOf(position, 'QPointF'),
+        self._addressOf(surface), id, self._valueOf(position),
     )
 
   @overload(QWaylandSurface, int, QPointF)
@@ -946,7 +914,7 @@ class QWaylandSeat(QWaylandObject):
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat22sendTouchPointReleasedEP15QWaylandSurface'
         'iRK7QPointF',
-        self._addressOf(surface), id, self._valueOf(position, 'QPointF'),
+        self._addressOf(surface), id, self._valueOf(position),
     )
 
   @overload(QWaylandSurface, int, QPointF)
@@ -983,7 +951,7 @@ class QWaylandSeat(QWaylandObject):
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendTouchPointMovedEP15QWaylandSurfaceiRK'
         '7QPointF',
-        self._addressOf(surface), id, self._valueOf(position, 'QPointF'),
+        self._addressOf(surface), id, self._valueOf(position),
     )
 
   @overload(QWaylandClient)
@@ -1232,53 +1200,3 @@ class QWaylandSeat(QWaylandObject):
         self._addressOf(surface), hotspotX, hotspotY,
         self._addressOf(client),
     )
-
-  @overload(int, QEvent.Type)
-  def sendUnicodeKeyEvent(self, unicode: int, type: QEvent.Type) -> None:
-    """
-    Calls Qt's 'void QWaylandSeat::sendUnicodeKeyEvent(uint unicode,
-    QEvent::Type type)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandseat.html#sendUnicodeKeyEvent
-
-    Parameters
-    ----------
-
-    unicode : int
-      Passed on as it is.
-
-    type : QEvent.Type
-      Passed on as its number.
-    """
-    #  void QWaylandSeat::sendUnicodeKeyEvent(uint unicode, QEvent::Type
-    #      type)
-    self.uglySide.call(
-        'ritual_ZN12QWaylandSeat19sendUnicodeKeyEventEjN6QEvent4TypeE',
-        unicode, type.value,
-    )
-
-  def handleMouseFocusDestroyed(self) -> None:
-    """
-    Calls Qt's 'void QWaylandSeat::handleMouseFocusDestroyed()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandseat.html#handleMouseFocusDestroyed
-    """
-    #  void QWaylandSeat::handleMouseFocusDestroyed()
-    self.uglySide.call(
-        'ritual_ZN12QWaylandSeat25handleMouseFocusDestroyedEv',
-    )
-
-
-#  Qt's 'QList<QWaylandSeat *>': the list of QWaylandSeat, which
-#  'QList[QWaylandSeat]' gives. It is made here, so that there is one as soon
-#  as there can be a QWaylandSeat.
-QList.createSpecialization(
-    QWaylandSeat, 'address',
-    make='ritual_list_make_QWaylandSeat_ptr',
-    add='ritual_list_add_QWaylandSeat_ptr',
-    size='ritual_list_size_QWaylandSeat_ptr',
-    at='ritual_list_at_QWaylandSeat_ptr',
-    drop='ritual_list_drop_QWaylandSeat_ptr',
-)

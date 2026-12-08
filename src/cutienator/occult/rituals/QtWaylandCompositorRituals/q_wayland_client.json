@@ -15,11 +15,6 @@
     "ritual_ZN14QWaylandClient2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QWaylandClient6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWaylandClient6d_funcEv": ["address", "address"],
-    "ritual_ZN14QWaylandClient24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN14QWaylandClientD1Ev": ["nothing", "address"],
     "ritual_ZNK14QWaylandClient18textInputProtocolsEv": ["int", "address"],
     "ritual_ZN14QWaylandClient21setTextInputProtocolsE6QFlagsINS_17TextInputProtocolEE": [
@@ -35,9 +30,6 @@
     "ritual_ZNK14QWaylandClient9processIdEv": ["long long", "address"],
     "ritual_ZN14QWaylandClient4killEi": ["nothing", "address", "int"],
     "ritual_ZN14QWaylandClient5closeEv": ["nothing", "address"],
-    "ritual_ZN14QWaylandClientC1EP18QWaylandCompositorP9wl_client": [
-      "address", "address", "address"
-    ],
     "ritual_take_QWaylandClient": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWaylandClient": ["address"],
     "ritual_list_make_QWaylandClient_ptr": ["address"],

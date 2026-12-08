@@ -19,15 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QRect
-  from . import QExposeEvent, QPaintDeviceWindowPrivate, QPaintEngine
-  from . import QPaintEvent, QRegion
+  from . import QExposeEvent, QPaintEngine, QPaintEvent, QRegion
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QExposeEvent = WAIT['QExposeEvent']
-  QPaintDeviceWindowPrivate = WAIT['QPaintDeviceWindowPrivate']
   QPaintEvent = WAIT['QPaintEvent']
   QRect = WAIT['QRect']
   QRegion = WAIT['QRegion']
@@ -51,9 +49,10 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   -----------
 
   Every function of Qt's QPaintDeviceWindow that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'd_func', 'update',
-  'exposeEvent', 'paintEvent', 'metric', 'event', 'paintEngine'. It can be
-  made from Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'update',
+  'exposeEvent', 'paintEvent', 'metric', 'event', 'paintEngine'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +61,11 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     own inner workings.
   - Qt's 'int QPaintDeviceWindow::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPaintDeviceWindowPrivate *QPaintDeviceWindow::d_func()
-    const': takes in Python what 'QPaintDeviceWindowPrivate
-    *QPaintDeviceWindow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 19 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -244,41 +240,6 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QPaintDeviceWindowPrivate, QWindow)
-  @overload(QPaintDeviceWindowPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QPaintDeviceWindowPrivate,
-      parent: Optional[QWindow],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate &dd,
-    QWindow *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpaintdevicewindow.html#QPaintDeviceWindow
-
-    Parameters
-    ----------
-
-    dd : QPaintDeviceWindowPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate &dd,
-    #      QWindow *parent)
-    self._noteCreation(QPaintDeviceWindow, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN18QPaintDeviceWindowC1ER25QPaintDeviceWindowPrivateP7QWin'
-        'dow',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,24 +259,6 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPaintDeviceWindowPrivate]:
-    """
-    Calls Qt's 'QPaintDeviceWindowPrivate *QPaintDeviceWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpaintdevicewindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPaintDeviceWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPaintDeviceWindowPrivate *QPaintDeviceWindow::d_func()
-    address = self.uglySide.call('ritual_ZN18QPaintDeviceWindow6d_funcEv')
-    from . import QPaintDeviceWindowPrivate
-    return QPaintDeviceWindowPrivate._cuteAt(address)
 
   @overload(QRect)
   def update(self, rect: QRect) -> None:

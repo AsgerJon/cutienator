@@ -12,16 +12,15 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,9 +40,8 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderAspect that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'executeCommand', 'onRegistered', 'onUnregistered', 'onEngineStartup',
-  'dependencies'. It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'dependencies'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,17 +52,11 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderAspect::~QRenderAspect()': the destructor:
     Python never removes a C++ Qt3DRender::QRenderAspect.
-  - Qt's 'const QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func()
-    const': takes in Python what 'QRenderAspectPrivate
-    *Qt3DRender::QRenderAspect::d_func()' takes.
-  - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
-    Qt3DRender::QRenderAspect::jobsToExecute(qint64 time)': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 2 not a gap.
+  10 of the 18 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -248,7 +240,7 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DRender::QRenderAspect::QRenderAspect(QObject *parent)
     self._noteCreation(QRenderAspect, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRenderAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(SubmissionType)
@@ -283,42 +275,7 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRenderAspectC1ENS0_14SubmissionTypeEP7QObj'
         'ect',
-        submissionType.value, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], QObject)
-  @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderAspectPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#QRenderAspect
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderAspectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QRenderAspect, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender13QRenderAspectC1ERNS_20QRenderAspectPrivateE'
-        'P7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        submissionType.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,98 +297,3 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderAspectPrivate]:
-    """
-    Calls Qt's 'QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderAspectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender13QRenderAspect6d_funcEv',
-    )
-    return Qt3DRender.QRenderAspectPrivate._cuteAt(address)
-
-  @overload(QStringList)
-  def executeCommand(self, args: QStringList) -> QVariant:
-    """
-    Calls Qt's 'QVariant Qt3DRender::QRenderAspect::executeCommand(const
-    QStringList &args)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#executeCommand
-
-    Parameters
-    ----------
-
-    args : QStringList
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  QVariant Qt3DRender::QRenderAspect::executeCommand(const QStringList
-    #      &args)
-    ritual = (
-        'ritual_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QListI7QSt'
-        'ringE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QLis'
-          'tI7QStringE')
-    address = self.uglySide.call(ritual, self._valueOf(args))
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
-
-  def onRegistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DRender::QRenderAspect::onRegistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#onRegistered
-    """
-    #  void Qt3DRender::QRenderAspect::onRegistered()
-    ritual = 'ritual_ZN10Qt3DRender13QRenderAspect12onRegisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10Qt3DRender13QRenderAspect12onRegisteredEv'
-    self.uglySide.call(ritual)
-
-  def onUnregistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DRender::QRenderAspect::onUnregistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#onUnregistered
-    """
-    #  void Qt3DRender::QRenderAspect::onUnregistered()
-    ritual = 'ritual_ZN10Qt3DRender13QRenderAspect14onUnregisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10Qt3DRender13QRenderAspect14onUnregisteredEv'
-    self.uglySide.call(ritual)
-
-  def onEngineStartup(self) -> None:
-    """
-    Calls Qt's 'void Qt3DRender::QRenderAspect::onEngineStartup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#onEngineStartup
-    """
-    #  void Qt3DRender::QRenderAspect::onEngineStartup()
-    ritual = 'ritual_ZN10Qt3DRender13QRenderAspect15onEngineStartupEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN10Qt3DRender13QRenderAspect15onEngineStartupEv'
-    self.uglySide.call(ritual)

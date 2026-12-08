@@ -18,9 +18,6 @@
     "ritual_ZN24QOpcUaBinaryDataEncoding22truncateBufferToOffsetEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding10enoughDataEi": [
-      "bool", "address", "int"
-    ],
     "ritual_ZN24QOpcUaBinaryDataEncodingD1Ev": ["nothing", "address"],
     "ritual_ZN24QOpcUaBinaryDataEncoding6decodeIiLN6QOpcUa5TypesE4294967295EEET_Rb": [
       "int", "address", "address"
@@ -86,14 +83,6 @@
       "long long", "address"
     ],
     "ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_": ["address", "address"],
-    "ritual_get_24QOpcUaBinaryDataEncoding6m_data": ["address", "address"],
-    "ritual_set_24QOpcUaBinaryDataEncoding6m_data": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_24QOpcUaBinaryDataEncoding8m_offset": ["int", "address"],
-    "ritual_set_24QOpcUaBinaryDataEncoding8m_offset": [
-      "nothing", "address", "int"
-    ],
     "ritual_cute_opc_ua_decode_qint8": ["signed char", "address", "address"],
     "ritual_cute_opc_ua_decode_quint8": [
       "unsigned char", "address", "address"

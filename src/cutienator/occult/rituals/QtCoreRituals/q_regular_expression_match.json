@@ -72,9 +72,6 @@
     "ritual_ZNK23QRegularExpressionMatch11capturedEndE14QAnyStringView": [
       "long long", "address", "text"
     ],
-    "ritual_ZN23QRegularExpressionMatchC1ER30QRegularExpressionMatchPrivate": [
-      "address", "address"
-    ],
     "ritual_meta_type_QRegularExpressionMatch": ["address"]
   }
 }

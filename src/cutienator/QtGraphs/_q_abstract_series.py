@@ -23,15 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from . import QAbstractAxis, QGraphsView, QLegendData
-  from ..QtCharts import QAbstractSeriesPrivate
+  from . import QAbstractAxis, QLegendData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAxis = WAIT['QtGraphs:QAbstractAxis']
-  QAbstractSeriesPrivate = WAIT['QAbstractSeriesPrivate']
-  QGraphsView = WAIT['QGraphsView']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -104,9 +101,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     alive; see 'QQmlListProperty'.
   """
 
-  #  The enums Qt writes inside QAbstractSeries, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
   class QmlIsAnonymous(CuteNum, scoped=True):
     """
     The enum 'QAbstractSeries::QmlIsAnonymous' of Qt, with the 1 names Qt
@@ -115,6 +109,9 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     """
 
     yes = Kee[int](1)
+
+  #  The enums Qt writes inside QAbstractSeries, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
 
   class SeriesType(CuteNum, scoped=True):
     """
@@ -324,24 +321,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
         'ritual_ZNK15QAbstractSeries16valuesMultiplierEv',
     )
 
-  def graph(self) -> Optional[QGraphsView]:
-    """
-    Calls Qt's 'QGraphsView *QAbstractSeries::graph() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractseries.html#graph
-
-    Returns
-    -------
-
-    Optional[QGraphsView]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphsView *QAbstractSeries::graph() const
-    address = self.uglySide.call('ritual_ZNK15QAbstractSeries5graphEv')
-    from . import QGraphsView
-    return QGraphsView._cuteAt(address)
-
   def legendData(self) -> QList[QLegendData]:
     """
     Calls Qt's 'const QList<QLegendData> QAbstractSeries::legendData()
@@ -524,27 +503,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
         valuesMultiplier,
     )
 
-  @overload(QGraphsView)
-  @overload(NoneType)
-  def setGraph(self, graph: Optional[QGraphsView]) -> None:
-    """
-    Calls Qt's 'void QAbstractSeries::setGraph(QGraphsView *graph)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractseries.html#setGraph
-
-    Parameters
-    ----------
-
-    graph : Optional[QGraphsView]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAbstractSeries::setGraph(QGraphsView *graph)
-    self.uglySide.call(
-        'ritual_ZN15QAbstractSeries8setGraphEP11QGraphsView',
-        self._addressOf(graph),
-    )
-
   @overload(bool)
   def setHoverable(self, newHoverable: bool) -> None:
     """
@@ -651,41 +609,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractSeriesPrivate)
-  @overload(QAbstractSeriesPrivate, QObject)
-  @overload(QAbstractSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractseries.html#QAbstractSeries
-
-    Parameters
-    ----------
-
-    dd : QAbstractSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QAbstractSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,24 +628,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractSeriesPrivate]:
-    """
-    Calls Qt's 'QAbstractSeriesPrivate *QAbstractSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSeriesPrivate *QAbstractSeries::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstractSeries6d_funcEv')
-    from ..QtCharts import QAbstractSeriesPrivate
-    return QAbstractSeriesPrivate._cuteAt(address)
 
   def classBegin(self) -> None:
     """
@@ -878,8 +783,7 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     #      position, QPointF value)
     self.uglySide.call(
         'ritual_ZN15QAbstractSeries10hoverEnterERK7QString7QPointFS3_',
-        seriesName, self._valueOf(position, 'QPointF'), self._valueOf(value,
-        'QPointF'),
+        seriesName, self._valueOf(position), self._valueOf(value),
     )
 
   @overload(str, QPointF)
@@ -904,7 +808,7 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     #      position)
     self.uglySide.call(
         'ritual_ZN15QAbstractSeries9hoverExitERK7QString7QPointF',
-        seriesName, self._valueOf(position, 'QPointF'),
+        seriesName, self._valueOf(position),
     )
 
   @overload(str, QPointF, QPointF)
@@ -938,8 +842,7 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     #      position, QPointF value)
     self.uglySide.call(
         'ritual_ZN15QAbstractSeries5hoverERK7QString7QPointFS3_',
-        seriesName, self._valueOf(position, 'QPointF'), self._valueOf(value,
-        'QPointF'),
+        seriesName, self._valueOf(position), self._valueOf(value),
     )
 
   @overload(bool)

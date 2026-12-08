@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  void QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
 //      &other)
@@ -50,17 +51,6 @@ bool ritual_ZneRKN10QByteArray16FromBase64ResultES2_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QByteArray::FromBase64Result::~FromBase64Result()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QByteArray16FromBase64ResultD1Ev(
-    QByteArray::FromBase64Result *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QByteArray::FromBase64Result::FromBase64Result()
 extern "C" Q_DECL_EXPORT
 QByteArray::FromBase64Result *ritual_ZN10QByteArray16FromBase64ResultC1Ev() {
@@ -73,6 +63,13 @@ extern "C" Q_DECL_EXPORT
 QByteArray::FromBase64Result *ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_(
     const QByteArray::FromBase64Result *other) {
   return new QByteArray::FromBase64Result(*other);
+}
+
+//  QByteArray::FromBase64Result::~FromBase64Result()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QByteArray16FromBase64ResultD1Ev(
+    QByteArray::FromBase64Result *self) {
+  delete self;
 }
 
 //  reads the data member QByteArray QByteArray::FromBase64Result::decoded
@@ -106,12 +103,6 @@ void ritual_set_10QByteArray16FromBase64Result14decodingStatus(
     QByteArray::Base64DecodingStatus value) {
   self->decodingStatus = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QByteArray::FromBase64Result, as QMetaType::fromType
 //      gives it

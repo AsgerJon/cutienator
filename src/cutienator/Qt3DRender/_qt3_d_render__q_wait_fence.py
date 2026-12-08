@@ -45,11 +45,11 @@ class QWaitFence(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QWaitFence that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  Python can call so far, 14 names in all: 'metaObject', 'tr',
   'setHandleType', 'setHandle', 'handleType', 'handle', 'waitOnCPU',
   'setWaitOnCPU', 'timeout', 'setTimeout', 'waitOnCPUChanged',
-  'timeoutChanged', 'handleTypeChanged', 'handleChanged', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'timeoutChanged', 'handleTypeChanged', 'handleChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +60,11 @@ class QWaitFence(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QWaitFence::~QWaitFence()': the destructor: Python
     never removes a C++ Qt3DRender::QWaitFence.
-  - Qt's 'const QWaitFencePrivate *Qt3DRender::QWaitFence::d_func() const':
-    takes in Python what 'QWaitFencePrivate
-    *Qt3DRender::QWaitFence::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  5 of the 23 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -379,42 +376,6 @@ class QWaitFence(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QWaitFencePrivate'])
-  @overload(WAIT['Qt3DRender.QWaitFencePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QWaitFencePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QWaitFencePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QWaitFence::QWaitFence(QWaitFencePrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qwaitfence.html#QWaitFence
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QWaitFencePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QWaitFence::QWaitFence(QWaitFencePrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QWaitFence, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender10QWaitFenceC1ERNS_17QWaitFencePrivateEPN8Qt3'
-        'DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,22 +479,3 @@ class QWaitFence(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender10QWaitFence13handleChangedE8QVariant',
         self._valueOf(handle),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QWaitFencePrivate]:
-    """
-    Calls Qt's 'QWaitFencePrivate *Qt3DRender::QWaitFence::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qwaitfence.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QWaitFencePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaitFencePrivate *Qt3DRender::QWaitFence::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QWaitFence6d_funcEv',
-    )
-    return Qt3DRender.QWaitFencePrivate._cuteAt(address)

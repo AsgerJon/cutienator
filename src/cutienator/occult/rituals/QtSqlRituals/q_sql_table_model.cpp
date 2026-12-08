@@ -7,12 +7,11 @@
 #include <QtSql/qsqltablemodel.h>
 #include <QtCore/qstring.h>
 #include <QtSql/qsqldatabase.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtSql/qsqlrecord.h>
 #include <QtCore/qvariant.h>
 #include <QtSql/qsqlindex.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1615,20 +1614,6 @@ QString *ritual_ZN14QSqlTableModel2trEPKcS1_i(
   return new QString(QSqlTableModel::tr(s, c, n));
 }
 
-//  QSqlTableModelPrivate *QSqlTableModel::d_func()
-extern "C" Q_DECL_EXPORT
-QSqlTableModelPrivate *ritual_ZN14QSqlTableModel6d_funcEv(
-    QSqlTableModel *self) {
-  return self->d_func();
-}
-
-//  const QSqlTableModelPrivate *QSqlTableModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSqlTableModelPrivate *ritual_ZNK14QSqlTableModel6d_funcEv(
-    const QSqlTableModel *self) {
-  return self->d_func();
-}
-
 //  QSqlTableModel::QSqlTableModel(QObject *parent, const QSqlDatabase &db)
 extern "C" Q_DECL_EXPORT
 QSqlTableModel *ritual_ZN14QSqlTableModelC1EP7QObjectRK12QSqlDatabase(
@@ -1940,16 +1925,6 @@ void ritual_ZN14QSqlTableModel12beforeDeleteEi(
     QSqlTableModel *self,
     int row) {
   self->beforeDelete(row);
-}
-
-//  QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
-//      *parent, const QSqlDatabase &db)
-extern "C" Q_DECL_EXPORT
-QSqlTableModel *ritual_ZN14QSqlTableModelC1ER21QSqlTableModelPrivateP7QObjectRK12QSqlDatabase(
-    QSqlTableModelPrivate *dd,
-    QObject *parent,
-    const QSqlDatabase *db) {
-  return new CuteQSqlTableModel(*dd, parent, *db);
 }
 
 //  bool QSqlTableModel::updateRowInTable(int row, const QSqlRecord &values)

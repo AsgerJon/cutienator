@@ -27,7 +27,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QMetaObject, QVariant
   from . import QOcspResponse, QSslCertificate, QSslCipher, QSslConfiguration
   from . import QSslError, QSslKey, QSslPreSharedKeyAuthenticator
-  from . import QSslSocketPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -1229,7 +1228,7 @@ class QSslSocket(QTcpSocket):
     #  QSslSocket::QSslSocket(QObject *parent)
     self._noteCreation(QSslSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QSslSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1913,24 +1912,6 @@ class QSslSocket(QTcpSocket):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslSocket9writeDataEPKcx'
     return self.uglySide.call(ritual, data, len(data))
-
-  def d_func(self) -> Optional[QSslSocketPrivate]:
-    """
-    Calls Qt's 'QSslSocketPrivate *QSslSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsslsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSslSocketPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSslSocketPrivate *QSslSocket::d_func()
-    address = self.uglySide.call('ritual_ZN10QSslSocket6d_funcEv')
-    from . import QSslSocketPrivate
-    return QSslSocketPrivate._cuteAt(address)
 
   @staticmethod
   @overload()

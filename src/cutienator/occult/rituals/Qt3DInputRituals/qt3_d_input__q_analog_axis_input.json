@@ -28,10 +28,6 @@
     "ritual_ZN9Qt3DInput16QAnalogAxisInput11axisChangedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN9Qt3DInput16QAnalogAxisInput6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput16QAnalogAxisInput6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DInput_QAnalogAxisInput": [
       "bool", "address", "chars", "address"
     ],

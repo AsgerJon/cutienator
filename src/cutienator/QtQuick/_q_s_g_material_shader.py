@@ -23,15 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QRect
-  from ..QtGui import QMatrix4x4, QRhi, QRhiResourceUpdateBatch, QShader
-  from . import QSGMaterial, QSGMaterialShaderPrivate
+  from ..QtGui import QMatrix4x4
+  from . import QSGMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSGMaterial = WAIT['QSGMaterial']
-  QSGMaterialShaderPrivate = WAIT['QSGMaterialShaderPrivate']
-  QShader = WAIT['QShader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,19 +45,21 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGMaterialShader that has a ritual and that Python
-  can call so far, 10 names in all: 'updateUniformData',
-  'updateSampledImage', 'updateGraphicsPipelineState', 'flags', 'setFlag',
-  'setFlags', 'combinedImageSamplerCount', 'd_func', 'setShaderFileName',
-  'setShader'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 8 names in all: 'updateUniformData', 'updateSampledImage',
+  'updateGraphicsPipelineState', 'flags', 'setFlag', 'setFlags',
+  'combinedImageSamplerCount', 'setShaderFileName'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGMaterialShader::~QSGMaterialShader()': the destructor: Python
     never removes a C++ QSGMaterialShader.
-  - Qt's 'const QSGMaterialShaderPrivate *QSGMaterialShader::d_func() const':
-    takes in Python what 'QSGMaterialShaderPrivate
-    *QSGMaterialShader::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -781,14 +781,11 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QSGMaterialShader::RenderState that has a ritual
-    and that Python can call so far, 15 names in all: 'dirtyStates',
+    and that Python can call so far, 13 names in all: 'dirtyStates',
     'isMatrixDirty', 'isOpacityDirty', 'opacity', 'combinedMatrix',
     'modelViewMatrix', 'projectionMatrix', 'projectionMatrixCount',
     'viewportRect', 'deviceRect', 'determinant', 'devicePixelRatio',
-    'uniformData', 'resourceUpdateBatch', 'rhi'. It can be made from Python,
-    in 2 ways; see '__init__'. The data members of Qt's
-    QSGMaterialShader::RenderState that Python can read are attributes, 2 in
-    all: 'm_dirty', 'm_data'; see the section 'NAMESPACE'.
+    'uniformData'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -796,9 +793,11 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSGMaterialShader::RenderState::~RenderState()': the destructor:
       Python removes its C++ QSGMaterialShader::RenderState by it, and has no
       other use for it.
-    - Qt's 'writes the data member const void *
-      QSGMaterialShader::RenderState::m_data': a data member of a type Python
-      has no way to hand over yet.
+
+    What has no ritual
+    ------------------
+
+    2 of the 20 functions Qt declares: 2 not a gap.
 
     What to expect
     --------------
@@ -855,44 +854,12 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QSGMaterialShader::RenderState, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    m_dirty = Field()
-    m_data = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @m_dirty.GET
-    def _getM_dirty(self) -> DirtyStates:
-      """
-      Reads Qt's data member 'QSGMaterialShader::RenderState::DirtyStates
-      QSGMaterialShader::RenderState::m_dirty'.
-      """
-      #  reads the data member DirtyStates
-      #      QSGMaterialShader::RenderState::m_dirty
-      return QSGMaterialShader.RenderState.DirtyStates(self.uglySide.call(
-          'ritual_get_17QSGMaterialShader11RenderState7m_dirty',
-      ))
-
-    @m_data.GET
-    def _getM_data(self) -> Optional[int]:
-      """
-      Reads Qt's data member 'const void *
-      QSGMaterialShader::RenderState::m_data'.
-      """
-      #  reads the data member const void *
-      #      QSGMaterialShader::RenderState::m_data
-      return self.uglySide.call(
-          'ritual_get_17QSGMaterialShader11RenderState6m_data',
-      )
 
     def dirtyStates(self) -> DirtyStates:
       """
@@ -1163,22 +1130,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @m_dirty.SET
-    def _setM_dirty(self, value: DirtyStates) -> None:
-      """
-      Writes Qt's data member 'QSGMaterialShader::RenderState::DirtyStates
-      QSGMaterialShader::RenderState::m_dirty'. Anything but what the member
-      holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, QSGMaterialShader.RenderState.DirtyStates):
-        raise TypeException(
-            'm_dirty', value, QSGMaterialShader.RenderState.DirtyStates)
-      #  writes the data member DirtyStates
-      #      QSGMaterialShader::RenderState::m_dirty
-      self.uglySide.call(
-          'ritual_set_17QSGMaterialShader11RenderState7m_dirty', value.value,
-      )
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1286,50 +1237,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       from ..QtCore import QByteArray
       return QByteArray._cuteAt(address)
 
-    def resourceUpdateBatch(self) -> Optional[QRhiResourceUpdateBatch]:
-      """
-      Calls Qt's 'QRhiResourceUpdateBatch
-      *QSGMaterialShader::RenderState::resourceUpdateBatch()'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html
-
-      Returns
-      -------
-
-      Optional[QRhiResourceUpdateBatch]
-        The cute object standing for what Qt gave back. None when Qt gave
-        back no object.
-      """
-      #  QRhiResourceUpdateBatch
-      #      *QSGMaterialShader::RenderState::resourceUpdateBatch()
-      address = self.uglySide.call(
-          'ritual_ZN17QSGMaterialShader11RenderState19resourceUpdateBatchEv',
-      )
-      from ..QtGui import QRhiResourceUpdateBatch
-      return QRhiResourceUpdateBatch._cuteAt(address)
-
-    def rhi(self) -> Optional[QRhi]:
-      """
-      Calls Qt's 'QRhi *QSGMaterialShader::RenderState::rhi()'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#rhi
-
-      Returns
-      -------
-
-      Optional[QRhi]
-        The cute object standing for what Qt gave back. None when Qt gave
-        back no object.
-      """
-      #  QRhi *QSGMaterialShader::RenderState::rhi()
-      address = self.uglySide.call(
-          'ritual_ZN17QSGMaterialShader11RenderState3rhiEv',
-      )
-      from ..QtGui import QRhi
-      return QRhi._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1341,12 +1248,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGMaterialShader'
-
-  #  What C++ makes a QSGMaterialShader of, unasked, where a
-  #  QSGMaterialShader is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QSGMaterialShader is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QSGMaterialShaderPrivate',)
 
   #  A C++ QSGMaterialShader Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1553,30 +1454,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         stage.value, filename, viewCount,
     )
 
-  @overload(Stage, QShader)
-  def setShader(self, stage: Stage, shader: QShader) -> None:
-    """
-    Calls Qt's 'void QSGMaterialShader::setShader(Stage stage, const QShader
-    &shader)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgmaterialshader.html#setShader
-
-    Parameters
-    ----------
-
-    stage : Stage
-      Passed on as its number.
-
-    shader : QShader
-      Passed on as a value: Qt reads the C++ QShader, which stays Python's
-      own.
-    """
-    #  void QSGMaterialShader::setShader(Stage stage, const QShader &shader)
-    self.uglySide.call(
-        'ritual_ZN17QSGMaterialShader9setShaderENS_5StageERK7QShader',
-        stage.value, self._valueOf(shader),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1601,30 +1478,6 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  QSGMaterialShader::QSGMaterialShader()
     self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGMaterialShaderC1Ev',
-    ))
-
-  @overload(QSGMaterialShaderPrivate)
-  def __init__(self, dd: QSGMaterialShaderPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSGMaterialShader::QSGMaterialShader(QSGMaterialShaderPrivate &dd)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsgmaterialshader.html#QSGMaterialShader
-
-    Parameters
-    ----------
-
-    dd : QSGMaterialShaderPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QSGMaterialShader::QSGMaterialShader(QSGMaterialShaderPrivate &dd)
-    self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN17QSGMaterialShaderC1ER24QSGMaterialShaderPrivate',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1814,21 +1667,3 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
         self._addressOf(state), self._addressOf(ps),
         self._addressOf(newMaterial), self._addressOf(oldMaterial),
     )
-
-  def d_func(self) -> Optional[QSGMaterialShaderPrivate]:
-    """
-    Calls Qt's 'QSGMaterialShaderPrivate *QSGMaterialShader::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgmaterialshader.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSGMaterialShaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSGMaterialShaderPrivate *QSGMaterialShader::d_func()
-    address = self.uglySide.call('ritual_ZN17QSGMaterialShader6d_funcEv')
-    from . import QSGMaterialShaderPrivate
-    return QSGMaterialShaderPrivate._cuteAt(address)

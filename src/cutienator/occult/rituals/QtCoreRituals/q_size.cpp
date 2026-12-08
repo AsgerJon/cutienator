@@ -213,13 +213,6 @@ QSizeF *ritual_ZNK5QSize7toSizeFEv(const QSize *self) {
   return new QSizeF(self->toSizeF());
 }
 
-//  QSize::QSize(Representation w, Representation h)
-extern "C" Q_DECL_EXPORT
-QSize *ritual_ZN5QSizeC1EN9QtPrivate16QCheckedIntegers11QCheckedIntIiNS1_13SafeCheckImplIiEENS1_18AssertReportPolicyEEES6_(
-    const QSize::Representation *w,
-    const QSize::Representation *h) {
-  return new QSize(*w, *h);
-}
 
 //  QSize::~QSize()
 extern "C" Q_DECL_EXPORT

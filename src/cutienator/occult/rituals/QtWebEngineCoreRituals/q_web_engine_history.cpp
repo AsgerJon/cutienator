@@ -168,39 +168,6 @@ QWebEngineHistoryModel *ritual_ZNK17QWebEngineHistory17forwardItemsModelEv(
   return self->forwardItemsModel();
 }
 
-//  QWebEngineHistory::QWebEngineHistory(QWebEngineHistoryPrivate *d)
-extern "C" Q_DECL_EXPORT
-QWebEngineHistory *ritual_ZN17QWebEngineHistoryC1EP24QWebEngineHistoryPrivate(
-    QWebEngineHistoryPrivate *d) {
-  return new QWebEngineHistory(d);
-}
-
-//  QWebEngineHistory::~QWebEngineHistory()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QWebEngineHistoryD1Ev(QWebEngineHistory *self) {
-  delete self;
-}
-
-//  QWebEngineHistoryPrivate *QWebEngineHistory::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineHistoryPrivate *ritual_ZN17QWebEngineHistory6d_funcEv(
-    QWebEngineHistory *self) {
-  return self->d_func();
-}
-
-//  const QWebEngineHistoryPrivate *QWebEngineHistory::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEngineHistoryPrivate *ritual_ZNK17QWebEngineHistory6d_funcEv(
-    const QWebEngineHistory *self) {
-  return self->d_func();
-}
-
-//  void QWebEngineHistory::reset()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QWebEngineHistory5resetEv(QWebEngineHistory *self) {
-  self->reset();
-}
-
 //  QDataStream &operator>>(QDataStream &a0, QWebEngineHistory &a1)
 extern "C" Q_DECL_EXPORT
 QDataStream *ritual_ZrsR11QDataStreamR17QWebEngineHistory(

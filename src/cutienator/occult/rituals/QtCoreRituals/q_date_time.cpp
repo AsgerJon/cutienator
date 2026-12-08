@@ -827,13 +827,6 @@ void ritual_ZN9QDateTimemIENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE(
   self->operator-=(std::chrono::milliseconds(duration));
 }
 
-//  bool QDateTime::equals(const QDateTime &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK9QDateTime6equalsERKS_(
-    const QDateTime *self,
-    const QDateTime *other) {
-  return self->equals(*other);
-}
 
 //  bool operator==(const QDateTime &lhs, const QDateTime &rhs)
 extern "C" Q_DECL_EXPORT
@@ -905,17 +898,7 @@ QDebug *ritual_Zls6QDebugRK9QDateTime(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  reads the data member Data QDateTime::d
-extern "C" Q_DECL_EXPORT
-QDateTime::Data *ritual_get_9QDateTime1d(QDateTime *self) {
-  return &self->d;
-}
 
-//  writes the data member Data QDateTime::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QDateTime1d(QDateTime *self, const QDateTime::Data *value) {
-  self->d = *value;
-}
 
 //  Added by hand on 2026-12-06, for QDateTime.fromStdTimePoint: calls
 //  Qt's 'QDateTime QDateTime::fromStdTimePoint(std::chrono::time_point<

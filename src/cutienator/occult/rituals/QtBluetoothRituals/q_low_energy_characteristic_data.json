@@ -71,9 +71,7 @@
     "ritual_ZN28QLowEnergyCharacteristicData4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QLowEnergyCharacteristicData6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
+    "ritual_meta_type_QLowEnergyCharacteristicData": ["address"],
     "ritual_list_make_QLowEnergyCharacteristicData": ["address"],
     "ritual_list_add_QLowEnergyCharacteristicData": [
       "nothing", "address", "address"
@@ -85,7 +83,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QLowEnergyCharacteristicData": ["nothing", "address"],
-    "ritual_meta_type_QLowEnergyCharacteristicData": ["address"],
     "ritual_list_meta_type_QLowEnergyCharacteristicData": ["address"],
     "ritual_list_meta_sequence_QLowEnergyCharacteristicData": ["address"]
   }

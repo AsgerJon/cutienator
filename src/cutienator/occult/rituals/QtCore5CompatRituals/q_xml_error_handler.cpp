@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlErrorHandler that Python can take functions over in. Every QXmlErrorHandler
 //  Python makes is one. Each function below asks the Python
@@ -39,50 +40,50 @@ public:
   //  bool QXmlErrorHandler::warning(const QXmlParseException &exception)
   bool warning(const QXmlParseException &exception) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlErrorHandlerCall0 call = reinterpret_cast<CuteQXmlErrorHandlerCall0>(taken[0]);
-      bool given = call(this, &exception, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlErrorHandlerCall0 cuteCall = reinterpret_cast<CuteQXmlErrorHandlerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &exception, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlErrorHandler::error(const QXmlParseException &exception)
   bool error(const QXmlParseException &exception) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlErrorHandlerCall1 call = reinterpret_cast<CuteQXmlErrorHandlerCall1>(taken[1]);
-      bool given = call(this, &exception, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlErrorHandlerCall1 cuteCall = reinterpret_cast<CuteQXmlErrorHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &exception, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlErrorHandler::fatalError(const QXmlParseException
   //      &exception)
   bool fatalError(const QXmlParseException &exception) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQXmlErrorHandlerCall2 call = reinterpret_cast<CuteQXmlErrorHandlerCall2>(taken[2]);
-      bool given = call(this, &exception, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlErrorHandlerCall2 cuteCall = reinterpret_cast<CuteQXmlErrorHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &exception, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QXmlErrorHandler::errorString() const
   QString errorString() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQXmlErrorHandlerCall3 call = reinterpret_cast<CuteQXmlErrorHandlerCall3>(taken[3]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlErrorHandlerCall3 cuteCall = reinterpret_cast<CuteQXmlErrorHandlerCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -123,6 +124,12 @@ QString *ritual_ZNK16QXmlErrorHandler11errorStringEv(
   return new QString(self->errorString());
 }
 
+//  QXmlErrorHandler::QXmlErrorHandler()
+extern "C" Q_DECL_EXPORT
+QXmlErrorHandler *ritual_ZN16QXmlErrorHandlerC1Ev() {
+  return new CuteQXmlErrorHandler();
+}
+
 //  a Python function taken by a CuteQXmlErrorHandler, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -132,22 +139,6 @@ bool ritual_take_QXmlErrorHandler(
     void *call) {
   return static_cast<CuteQXmlErrorHandler *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QXmlErrorHandler::QXmlErrorHandler()
-extern "C" Q_DECL_EXPORT
-QXmlErrorHandler *ritual_ZN16QXmlErrorHandlerC1Ev() {
-  return new CuteQXmlErrorHandler();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlErrorHandler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

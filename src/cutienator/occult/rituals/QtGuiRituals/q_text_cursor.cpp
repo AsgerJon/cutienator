@@ -6,6 +6,7 @@
 #include <QtGui/qtextformat.h>
 #include <QtGui/qtextdocumentfragment.h>
 #include <QtGui/qimage.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextCursor::QTextCursor()
 extern "C" Q_DECL_EXPORT
@@ -18,21 +19,6 @@ extern "C" Q_DECL_EXPORT
 QTextCursor *ritual_ZN11QTextCursorC1EP13QTextDocument(
     QTextDocument *document) {
   return new QTextCursor(document);
-}
-
-//  QTextCursor::QTextCursor(QTextDocumentPrivate *p, int pos)
-extern "C" Q_DECL_EXPORT
-QTextCursor *ritual_ZN11QTextCursorC1EP20QTextDocumentPrivatei(
-    QTextDocumentPrivate *p,
-    int pos) {
-  return new QTextCursor(p, pos);
-}
-
-//  QTextCursor::QTextCursor(QTextCursorPrivate *d)
-extern "C" Q_DECL_EXPORT
-QTextCursor *ritual_ZN11QTextCursorC1EP18QTextCursorPrivate(
-    QTextCursorPrivate *d) {
-  return new QTextCursor(d);
 }
 
 //  QTextCursor::QTextCursor(QTextFrame *frame)
@@ -629,12 +615,6 @@ extern "C" Q_DECL_EXPORT
 QTextDocument *ritual_ZNK11QTextCursor8documentEv(const QTextCursor *self) {
   return self->document();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QTextCursor, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

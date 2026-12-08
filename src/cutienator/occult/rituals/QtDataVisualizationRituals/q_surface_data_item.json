@@ -21,12 +21,6 @@
     "ritual_ZNK16QSurfaceDataItem1yEv": ["float", "address"],
     "ritual_ZNK16QSurfaceDataItem1zEv": ["float", "address"],
     "ritual_ZN16QSurfaceDataItem15createExtraDataEv": ["nothing", "address"],
-    "ritual_get_16QSurfaceDataItem5d_ptr": ["address", "address"],
-    "ritual_set_16QSurfaceDataItem5d_ptr": ["nothing", "address", "address"],
-    "ritual_get_16QSurfaceDataItem10m_position": ["address", "address"],
-    "ritual_set_16QSurfaceDataItem10m_position": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QSurfaceDataItem": ["address"]
   }
 }

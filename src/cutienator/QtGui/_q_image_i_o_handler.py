@@ -43,8 +43,8 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QImageIOHandler that has a ritual and that Python
-  can call so far, 19 names in all: 'd_func', 'setDevice', 'device',
-  'setFormat', 'format', 'canRead', 'read', 'write', 'option', 'setOption',
+  can call so far, 18 names in all: 'setDevice', 'device', 'setFormat',
+  'format', 'canRead', 'read', 'write', 'option', 'setOption',
   'supportsOption', 'jumpToNextImage', 'jumpToImage', 'loopCount',
   'imageCount', 'nextImageDelay', 'currentImageNumber', 'currentImageRect',
   'allocateImage'. It can be made from Python, in 1 way; see '__init__'.
@@ -52,9 +52,6 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QImageIOHandlerPrivate *QImageIOHandler::d_func() const':
-    takes in Python what 'QImageIOHandlerPrivate *QImageIOHandler::d_func()'
-    takes.
   - Qt's 'QImageIOHandler::~QImageIOHandler()': the destructor: Python never
     removes a C++ QImageIOHandler.
   - Qt's 'void QImageIOHandler::setFormat(const QByteArray &format) const':
@@ -66,7 +63,7 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 forbidden.
+  4 of the 26 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -562,22 +559,6 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QImageIOHandlerPrivate *QImageIOHandler::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qimageiohandler.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QImageIOHandlerPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QImageIOHandlerPrivate *QImageIOHandler::d_func()
-    return self.uglySide.call('ritual_ZN15QImageIOHandler6d_funcEv')
 
   @overload(QImage)
   @overload(NoneType)

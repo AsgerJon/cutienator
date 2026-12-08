@@ -16,7 +16,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
 
 
 class AssignmentInfo(CuteMixin, metaclass=MetaCute):
@@ -272,17 +271,3 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<QScxmlExecutableContent::AssignmentInfo>': the list of
-#  QScxmlExecutableContent::AssignmentInfo, which 'QList[AssignmentInfo]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QScxmlExecutableContent::AssignmentInfo.
-QList.createSpecialization(
-    AssignmentInfo, 'value',
-    make='ritual_list_make_QScxmlExecutableContent__AssignmentInfo',
-    add='ritual_list_add_QScxmlExecutableContent__AssignmentInfo',
-    size='ritual_list_size_QScxmlExecutableContent__AssignmentInfo',
-    at='ritual_list_at_QScxmlExecutableContent__AssignmentInfo',
-    drop='ritual_list_drop_QScxmlExecutableContent__AssignmentInfo',
-)

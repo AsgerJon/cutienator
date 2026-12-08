@@ -2,6 +2,7 @@
 //  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QHideEvent that Python can take functions over in. Every QHideEvent
 //  Python makes is one. Each function below asks the Python
@@ -29,10 +30,10 @@ public:
   //  QHideEvent *QHideEvent::clone() const
   QHideEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQHideEventCall0 call = reinterpret_cast<CuteQHideEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QHideEvent *>(given);
+      int cuteHandled = 0;
+      CuteQHideEventCall0 cuteCall = reinterpret_cast<CuteQHideEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QHideEvent *>(cuteGiven);
     }
     return QHideEvent::clone();
   }
@@ -40,10 +41,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQHideEventCall1 call = reinterpret_cast<CuteQHideEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHideEventCall1 cuteCall = reinterpret_cast<CuteQHideEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -88,20 +89,14 @@ bool ritual_take_QHideEvent(QHideEvent *self, const char *key, void *call) {
   return static_cast<CuteQHideEvent *>(self)->take(key, call);
 }
 
-//  QHideEvent *QHideEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QHideEvent *ritual_own_ZNK10QHideEvent5cloneEv(const QHideEvent *self) {
-  return self->QHideEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QHideEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QHideEvent() {
   return new QMetaType(QMetaType::fromType<QHideEvent>());
+}
+
+//  QHideEvent *QHideEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QHideEvent *ritual_own_ZNK10QHideEvent5cloneEv(const QHideEvent *self) {
+  return self->QHideEvent::clone();
 }

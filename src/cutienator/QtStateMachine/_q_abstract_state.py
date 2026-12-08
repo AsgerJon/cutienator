@@ -412,22 +412,6 @@ class QAbstractState(QObject):
       ritual = 'ritual_own_ZN14QAbstractState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAbstractStatePrivate *QAbstractState::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractstate.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAbstractStatePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QAbstractStatePrivate *QAbstractState::d_func()
-    return self.uglySide.call('ritual_ZN14QAbstractState6d_funcEv')
-
   def bindableActive(self) -> QBindable:
     """
     Gives the binding of the property 'active', as Qt's 'QBindable<bool>

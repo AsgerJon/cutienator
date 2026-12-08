@@ -46,14 +46,14 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorSpace that has a ritual and that Python can
-  call so far, 27 names in all: 'swap', 'primaries', 'transferFunction',
+  call so far, 26 names in all: 'swap', 'primaries', 'transferFunction',
   'gamma', 'description', 'setDescription', 'setTransferFunction',
   'setTransferFunctions', 'withTransferFunction', 'withTransferFunctions',
   'setPrimaries', 'setWhitePoint', 'whitePoint', 'setPrimaryPoints',
   'primaryPoints', 'transformModel', 'colorModel', 'detach', 'isValid',
   'isValidTarget', '__eq__', '__ne__', 'fromIccProfile', 'iccProfile',
-  'transformationToColorSpace', 'equals', '__rlshift__'. It can be made from
-  Python, in 12 ways; see '__init__'.
+  'transformationToColorSpace', '__rlshift__'. It can be made from Python, in
+  12 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +73,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 50 functions Qt declares: 3 not a gap.
+  4 of the 50 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -338,7 +338,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       #      QColorSpace::PrimaryPoints::whitePoint
       self.uglySide.call(
           'ritual_set_11QColorSpace13PrimaryPoints10whitePoint',
-          self._valueOf(value, 'QPointF'),
+          self._valueOf(value),
       )
 
     @redPoint.SET
@@ -353,7 +353,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       #  writes the data member QPointF QColorSpace::PrimaryPoints::redPoint
       self.uglySide.call(
           'ritual_set_11QColorSpace13PrimaryPoints8redPoint',
-          self._valueOf(value, 'QPointF'),
+          self._valueOf(value),
       )
 
     @greenPoint.SET
@@ -370,7 +370,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       #      QColorSpace::PrimaryPoints::greenPoint
       self.uglySide.call(
           'ritual_set_11QColorSpace13PrimaryPoints10greenPoint',
-          self._valueOf(value, 'QPointF'),
+          self._valueOf(value),
       )
 
     @bluePoint.SET
@@ -386,7 +386,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       #  writes the data member QPointF QColorSpace::PrimaryPoints::bluePoint
       self.uglySide.call(
           'ritual_set_11QColorSpace13PrimaryPoints9bluePoint',
-          self._valueOf(value, 'QPointF'),
+          self._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -877,25 +877,6 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     from . import QColorTransform
     return QColorTransform._cuteOwning(address)
 
-  @overload(THIS)
-  def equals(self, other: QColorSpace) -> bool:
-    """
-    Calls Qt's 'bool QColorSpace::equals(const QColorSpace &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#equals
-
-    Parameters
-    ----------
-
-    other : QColorSpace
-      Passed on as a value: Qt reads the C++ QColorSpace, which stays
-      Python's own.
-    """
-    #  bool QColorSpace::equals(const QColorSpace &other) const
-    return self.uglySide.call(
-        'ritual_ZNK11QColorSpace6equalsERKS_', self._valueOf(other),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1080,9 +1061,8 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #      &bluePoint)
     self.uglySide.call(
         'ritual_ZN11QColorSpace12setPrimariesERK7QPointFS2_S2_S2_',
-        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
-        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
-        self._valueOf(bluePoint, 'QPointF'),
+        self._valueOf(whitePoint), self._valueOf(redPoint),
+        self._valueOf(greenPoint), self._valueOf(bluePoint),
     )
 
   @overload(QPointF)
@@ -1102,7 +1082,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  void QColorSpace::setWhitePoint(QPointF whitePoint)
     self.uglySide.call(
         'ritual_ZN11QColorSpace13setWhitePointE7QPointF',
-        self._valueOf(whitePoint, 'QPointF'),
+        self._valueOf(whitePoint),
     )
 
   @overload(PrimaryPoints)
@@ -1314,7 +1294,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #      transferFunction, float gamma)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1E7QPointFNS_16TransferFunctionEf',
-        self._valueOf(whitePoint, 'QPointF'), transferFunction.value, gamma,
+        self._valueOf(whitePoint), transferFunction.value, gamma,
     ))
 
   @overload(QPointF, QList['quint16'])
@@ -1346,8 +1326,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #      &transferFunctionTable)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1E7QPointFRK5QListItE',
-        self._valueOf(whitePoint, 'QPointF'),
-        self._valueOf(transferFunctionTable),
+        self._valueOf(whitePoint), self._valueOf(transferFunctionTable),
     ))
 
   @overload(Primaries, TransferFunction)
@@ -1490,9 +1469,9 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_NS_16TransferFunctionE'
         'f',
-        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
-        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
-        self._valueOf(bluePoint, 'QPointF'), transferFunction.value, gamma,
+        self._valueOf(whitePoint), self._valueOf(redPoint),
+        self._valueOf(greenPoint), self._valueOf(bluePoint),
+        transferFunction.value, gamma,
     ))
 
   @overload(PrimaryPoints, TransferFunction)
@@ -1578,9 +1557,8 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #      const QList<uint16_t> &transferFunctionTable)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_RK5QListItE',
-        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
-        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
-        self._valueOf(bluePoint, 'QPointF'),
+        self._valueOf(whitePoint), self._valueOf(redPoint),
+        self._valueOf(greenPoint), self._valueOf(bluePoint),
         self._valueOf(transferFunctionTable),
     ))
 
@@ -1649,9 +1627,8 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_RK5QListItES6_S6_',
-        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
-        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
-        self._valueOf(bluePoint, 'QPointF'),
+        self._valueOf(whitePoint), self._valueOf(redPoint),
+        self._valueOf(greenPoint), self._valueOf(bluePoint),
         self._valueOf(redTransferFunctionTable),
         self._valueOf(greenTransferFunctionTable),
         self._valueOf(blueTransferFunctionTable),

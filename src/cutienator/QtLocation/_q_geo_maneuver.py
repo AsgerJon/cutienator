@@ -41,13 +41,13 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoManeuver that has a ritual and that Python can
-  call so far, 19 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  call so far, 18 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'setPosition', 'position', 'setInstructionText', 'instructionText',
   'setDirection', 'direction', 'setTimeToNextInstruction',
   'timeToNextInstruction', 'setDistanceToNextInstruction',
   'distanceToNextInstruction', 'setWaypoint', 'waypoint',
-  'setExtendedAttributes', 'extendedAttributes', 'isEqual'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setExtendedAttributes', 'extendedAttributes'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 28 functions Qt declares: 3 not a gap.
+  4 of the 28 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -250,25 +250,6 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QGeoManeuver) -> bool:
-    """
-    Calls Qt's 'bool QGeoManeuver::isEqual(const QGeoManeuver &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeomaneuver.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QGeoManeuver
-      Passed on as a value: Qt reads the C++ QGeoManeuver, which stays
-      Python's own.
-    """
-    #  bool QGeoManeuver::isEqual(const QGeoManeuver &other) const
-    return self.uglySide.call(
-        'ritual_ZNK12QGeoManeuver7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

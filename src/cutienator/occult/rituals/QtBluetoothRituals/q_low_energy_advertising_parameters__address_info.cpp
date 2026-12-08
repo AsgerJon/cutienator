@@ -3,6 +3,8 @@
 //  here are lost.
 #include <QtBluetooth/qlowenergyadvertisingparameters.h>
 #include <QtBluetooth/qbluetoothaddress.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
 //      QBluetoothAddress &addr, QLowEnergyController::RemoteAddressType t)
@@ -35,13 +37,12 @@ bool ritual_ZneRKN31QLowEnergyAdvertisingParameters11AddressInfoES2_(
   return operator!=(*a, *b);
 }
 
-//  bool QLowEnergyAdvertisingParameters::AddressInfo::equals(const
-//      AddressInfo &a, const AddressInfo &b)
+//  QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
+//      QLowEnergyAdvertisingParameters::AddressInfo &other)
 extern "C" Q_DECL_EXPORT
-bool ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfo6equalsERKS0_S2_(
-    const QLowEnergyAdvertisingParameters::AddressInfo *a,
-    const QLowEnergyAdvertisingParameters::AddressInfo *b) {
-  return QLowEnergyAdvertisingParameters::AddressInfo::equals(*a, *b);
+QLowEnergyAdvertisingParameters::AddressInfo *ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1ERKS0_(
+    const QLowEnergyAdvertisingParameters::AddressInfo *other) {
+  return new QLowEnergyAdvertisingParameters::AddressInfo(*other);
 }
 
 //  QLowEnergyAdvertisingParameters::AddressInfo::~AddressInfo()
@@ -49,20 +50,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoD1Ev(
     QLowEnergyAdvertisingParameters::AddressInfo *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
-//  QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
-//      QLowEnergyAdvertisingParameters::AddressInfo &other)
-extern "C" Q_DECL_EXPORT
-QLowEnergyAdvertisingParameters::AddressInfo *ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1ERKS0_(
-    const QLowEnergyAdvertisingParameters::AddressInfo *other) {
-  return new QLowEnergyAdvertisingParameters::AddressInfo(*other);
 }
 
 //  reads the data member QBluetoothAddress
@@ -97,6 +84,13 @@ void ritual_set_31QLowEnergyAdvertisingParameters11AddressInfo4type(
     QLowEnergyAdvertisingParameters::AddressInfo *self,
     QLowEnergyController::RemoteAddressType value) {
   self->type = value;
+}
+
+//  the QMetaType of QLowEnergyAdvertisingParameters::AddressInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLowEnergyAdvertisingParameters_AddressInfo() {
+  return new QMetaType(QMetaType::fromType<QLowEnergyAdvertisingParameters::AddressInfo>());
 }
 
 //  QList<QLowEnergyAdvertisingParameters::AddressInfo>::QList()
@@ -137,19 +131,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLowEnergyAdvertisingParameters__AddressInfo(
     QList<QLowEnergyAdvertisingParameters::AddressInfo> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QLowEnergyAdvertisingParameters::AddressInfo, as
-//      QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QLowEnergyAdvertisingParameters_AddressInfo() {
-  return new QMetaType(QMetaType::fromType<QLowEnergyAdvertisingParameters::AddressInfo>());
 }
 
 //  the QMetaType of QList<QLowEnergyAdvertisingParameters::AddressInfo>, as

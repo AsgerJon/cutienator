@@ -54,10 +54,9 @@
     "ritual_ZN15QPdfSearchModel10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QPdfSearchModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QPdfSearchModel6d_funcEv": ["address", "address"],
     "ritual_take_QPdfSearchModel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPdfSearchModel": ["address"],
+    "ritual_own_ZNK15QPdfSearchModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZNK15QPdfSearchModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -66,11 +65,6 @@
     ],
     "ritual_own_ZN15QPdfSearchModel10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
-    ],
-    "ritual_get_15QPdfSearchModel11m_roleNames": ["address", "address"],
-    "ritual_set_15QPdfSearchModel11m_roleNames": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK15QPdfSearchModel9roleNamesEv": ["address", "address"]
+    ]
   }
 }

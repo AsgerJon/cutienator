@@ -57,8 +57,6 @@
     "ritual_ZNK10QPdfWriter6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
     ],
-    "ritual_ZN10QPdfWriter6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QPdfWriter6d_funcEv": ["address", "address"],
     "ritual_cast_QPdfWriter_QPagedPaintDevice": ["address", "address"],
     "ritual_take_QPdfWriter": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPdfWriter": ["address"],

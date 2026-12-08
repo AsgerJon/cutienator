@@ -22,11 +22,6 @@
     "ritual_ZN16QPieLegendMarker4typeEv": ["int", "address"],
     "ritual_ZN16QPieLegendMarker6seriesEv": ["address", "address"],
     "ritual_ZN16QPieLegendMarker5sliceEv": ["address", "address"],
-    "ritual_ZN16QPieLegendMarkerC1ER23QPieLegendMarkerPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QPieLegendMarker6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QPieLegendMarker6d_funcEv": ["address", "address"],
     "ritual_take_QPieLegendMarker": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPieLegendMarker": ["address"],
     "ritual_own_ZN16QPieLegendMarker4typeEv": ["int", "address"],

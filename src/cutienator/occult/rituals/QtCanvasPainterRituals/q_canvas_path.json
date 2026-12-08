@@ -123,10 +123,6 @@
     ],
     "ritual_ZeqRK11QCanvasPathS1_": ["bool", "address", "address"],
     "ritual_ZneRK11QCanvasPathS1_": ["bool", "address", "address"],
-    "ritual_ZN11QCanvasPath6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QCanvasPath6d_funcEv": ["address", "address"],
-    "ritual_get_11QCanvasPath5d_ptr": ["address", "address"],
-    "ritual_set_11QCanvasPath5d_ptr": ["nothing", "address", "address"],
     "ritual_meta_type_QCanvasPath": ["address"]
   }
 }

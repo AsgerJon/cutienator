@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QMap, QMultiMap, QSet
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
@@ -24,12 +24,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QPointF, QRectF, QSize, QVariant
   from ..QtGui import QCursor, QFocusEvent, QInputMethodEvent, QKeyEvent
   from ..QtGui import QPainter, QPainterPath, QPolygonF, QRegion, QTransform
-  from . import QGraphicsEffect, QGraphicsItemGroup, QGraphicsItemPrivate
-  from . import QGraphicsObject, QGraphicsScene
-  from . import QGraphicsSceneContextMenuEvent, QGraphicsSceneDragDropEvent
-  from . import QGraphicsSceneHoverEvent, QGraphicsSceneMouseEvent
-  from . import QGraphicsSceneWheelEvent, QGraphicsTransform, QGraphicsWidget
-  from . import QStyleOptionGraphicsItem, QWidget
+  from . import QGraphicsEffect, QGraphicsItemGroup, QGraphicsObject
+  from . import QGraphicsScene, QGraphicsSceneContextMenuEvent
+  from . import QGraphicsSceneDragDropEvent, QGraphicsSceneHoverEvent
+  from . import QGraphicsSceneMouseEvent, QGraphicsSceneWheelEvent
+  from . import QGraphicsTransform, QGraphicsWidget, QStyleOptionGraphicsItem
+  from . import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,7 +39,6 @@ else:
   QFocusEvent = WAIT['QFocusEvent']
   QGraphicsEffect = WAIT['QGraphicsEffect']
   QGraphicsItemGroup = WAIT['QGraphicsItemGroup']
-  QGraphicsItemPrivate = WAIT['QGraphicsItemPrivate']
   QGraphicsSceneContextMenuEvent = WAIT['QGraphicsSceneContextMenuEvent']
   QGraphicsSceneDragDropEvent = WAIT['QGraphicsSceneDragDropEvent']
   QGraphicsSceneHoverEvent = WAIT['QGraphicsSceneHoverEvent']
@@ -73,7 +72,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsItem that has a ritual and that Python can
-  call so far, 167 names in all: 'scene', 'parentItem', 'topLevelItem',
+  call so far, 166 names in all: 'scene', 'parentItem', 'topLevelItem',
   'parentObject', 'parentWidget', 'topLevelWidget', 'window', 'panel',
   'setParentItem', 'childItems', 'isWidget', 'isWindow', 'isPanel',
   'toGraphicsObject', 'group', 'setGroup', 'flags', 'setFlag', 'setFlags',
@@ -112,8 +111,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'wheelEvent',
   'inputMethodEvent', 'inputMethodQuery', 'itemChange', 'supportsExtension',
   'setExtension', 'extension', 'addToIndex', 'removeFromIndex',
-  'prepareGeometryChange', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'prepareGeometryChange'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,13 +122,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QGraphicsObject *QGraphicsItem::toGraphicsObject() const':
     takes in Python what 'QGraphicsObject *QGraphicsItem::toGraphicsObject()'
     takes.
-  - Qt's 'const QGraphicsItemPrivate *QGraphicsItem::d_func() const': takes
-    in Python what 'QGraphicsItemPrivate *QGraphicsItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 215 functions Qt declares: 2 forbidden.
+  5 of the 215 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1511,9 +1508,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK13QGraphicsItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QGraphicsItem8containsERK7QPointF'
-    return self._callAs(
-        'QGraphicsItem', ritual, self._valueOf(point, 'QPointF'),
-    )
+    return self._callAs('QGraphicsItem', ritual, self._valueOf(point))
 
   @overload(THIS)
   @overload(NoneType)
@@ -1805,8 +1800,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs(
         'QGraphicsItem',
         'ritual_ZNK13QGraphicsItem9mapToItemEPKS_RK7QPointF',
-        self._addressOf(item, 'QGraphicsItem'), self._valueOf(point,
-        'QPointF'),
+        self._addressOf(item, 'QGraphicsItem'), self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2046,7 +2040,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     #  QPointF QGraphicsItem::mapToParent(const QPointF &point) const
     address = self._callAs(
         'QGraphicsItem', 'ritual_ZNK13QGraphicsItem11mapToParentERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2232,7 +2226,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     #  QPointF QGraphicsItem::mapToScene(const QPointF &point) const
     address = self._callAs(
         'QGraphicsItem', 'ritual_ZNK13QGraphicsItem10mapToSceneERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2660,8 +2654,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs(
         'QGraphicsItem',
         'ritual_ZNK13QGraphicsItem11mapFromItemEPKS_RK7QPointF',
-        self._addressOf(item, 'QGraphicsItem'), self._valueOf(point,
-        'QPointF'),
+        self._addressOf(item, 'QGraphicsItem'), self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -2903,7 +2896,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs(
         'QGraphicsItem',
         'ritual_ZNK13QGraphicsItem13mapFromParentERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -3098,7 +3091,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     address = self._callAs(
         'QGraphicsItem',
         'ritual_ZNK13QGraphicsItem12mapFromSceneERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -4237,7 +4230,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     #  void QGraphicsItem::setPos(const QPointF &pos)
     self._callAs(
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem6setPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(float, float)
@@ -4371,7 +4364,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QGraphicsItem',
         'ritual_ZN13QGraphicsItem23setTransformOriginPointERK7QPointF',
-        self._valueOf(origin, 'QPointF'),
+        self._valueOf(origin),
     )
 
   @overload(float, float)
@@ -4547,38 +4540,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsItemC1EPS_',
         self._addressOf(parent, 'QGraphicsItem'),
-    ))
-
-  @overload(QGraphicsItemPrivate, THIS)
-  @overload(QGraphicsItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QGraphicsItemPrivate,
-      parent: Optional[QGraphicsItem],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem
-
-    Parameters
-    ----------
-
-    dd : QGraphicsItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
-    #      *parent)
-    self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5668,26 +5629,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem21prepareGeometryChangeEv',
     )
 
-  def d_func(self) -> Optional[QGraphicsItemPrivate]:
-    """
-    Calls Qt's 'QGraphicsItemPrivate *QGraphicsItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsItemPrivate *QGraphicsItem::d_func()
-    address = self._callAs(
-        'QGraphicsItem', 'ritual_ZN13QGraphicsItem6d_funcEv',
-    )
-    from . import QGraphicsItemPrivate
-    return QGraphicsItemPrivate._cuteAt(address)
-
 
 #  Qt's 'QList<QGraphicsItem *>': the list of QGraphicsItem, which
 #  'QList[QGraphicsItem]' gives. It is made here, so that there is one as
@@ -5699,80 +5640,4 @@ QList.createSpecialization(
     size='ritual_list_size_QGraphicsItem_ptr',
     at='ritual_list_at_QGraphicsItem_ptr',
     drop='ritual_list_drop_QGraphicsItem_ptr',
-)
-
-
-#  Qt's 'QSet<QGraphicsItem *>': the set of QGraphicsItem, which
-#  'QSet[QGraphicsItem]' gives. It is made here, so that there is one as soon
-#  as there can be a QGraphicsItem.
-QSet.createSpecialization(
-    QGraphicsItem, 'address',
-    make='ritual_qset_make_QGraphicsItem_ptr',
-    add='ritual_qset_add_QGraphicsItem_ptr',
-    size='ritual_qset_size_QGraphicsItem_ptr',
-    at='ritual_qset_at_QGraphicsItem_ptr',
-    drop='ritual_qset_drop_QGraphicsItem_ptr',
-)
-
-
-#  Qt's 'QList<QList<QGraphicsItem *>>': the list of QList<QGraphicsItem *>,
-#  which 'QList[QList[QGraphicsItem]]' gives. It is made here, so that there
-#  is one as soon as there can be a QList<QGraphicsItem *>.
-QList.createSpecialization(
-    QList[QGraphicsItem], 'list',
-    make='ritual_list_make_QList_QGraphicsItem_ptr',
-    add='ritual_list_add_QList_QGraphicsItem_ptr',
-    size='ritual_list_size_QList_QGraphicsItem_ptr',
-    at='ritual_list_at_QList_QGraphicsItem_ptr',
-    drop='ritual_list_drop_QList_QGraphicsItem_ptr',
-)
-
-
-#  Qt's 'QHash<QGraphicsItem *, QPointF>', which 'QHash[QGraphicsItem,
-#  QPointF]' gives. It is completed here, in the file of the class whose
-#  rituals it has.
-from ..QtCore import QPointF
-QHash.createSpecialization(
-    QGraphicsItem, QPointF, 'value',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QGraphicsItem_ptr_QPointF',
-    put='ritual_map_put_QHash_QGraphicsItem_ptr_QPointF',
-    size='ritual_map_size_QHash_QGraphicsItem_ptr_QPointF',
-    key='ritual_map_key_QHash_QGraphicsItem_ptr_QPointF',
-    value='ritual_map_value_QHash_QGraphicsItem_ptr_QPointF',
-    has='ritual_map_has_QHash_QGraphicsItem_ptr_QPointF',
-    get='ritual_map_get_QHash_QGraphicsItem_ptr_QPointF',
-    drop='ritual_map_drop_QHash_QGraphicsItem_ptr_QPointF',
-)
-
-
-#  Qt's 'QMultiMap<QGraphicsItem *, QGraphicsItem *>', which
-#  'QMultiMap[QGraphicsItem, QGraphicsItem]' gives. It is completed here, in
-#  the file of the class whose rituals it has.
-QMultiMap.createSpecialization(
-    QGraphicsItem, QGraphicsItem, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    put='ritual_map_put_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    size='ritual_map_size_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    key='ritual_map_key_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    value='ritual_map_value_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    has='ritual_map_has_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    get='ritual_map_get_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-    drop='ritual_map_drop_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
-)
-
-
-#  Qt's 'QMap<int, QGraphicsItem *>', which 'QMap[int, QGraphicsItem]' gives.
-#  It is completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QGraphicsItem, 'address',
-    make='ritual_map_make_QMap_int_QGraphicsItem_ptr',
-    put='ritual_map_put_QMap_int_QGraphicsItem_ptr',
-    size='ritual_map_size_QMap_int_QGraphicsItem_ptr',
-    key='ritual_map_key_QMap_int_QGraphicsItem_ptr',
-    value='ritual_map_value_QMap_int_QGraphicsItem_ptr',
-    has='ritual_map_has_QMap_int_QGraphicsItem_ptr',
-    get='ritual_map_get_QMap_int_QGraphicsItem_ptr',
-    drop='ritual_map_drop_QMap_int_QGraphicsItem_ptr',
 )

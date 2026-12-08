@@ -24,6 +24,7 @@
     "ritual_ZNK22QDnsMailExchangeRecord10timeToLiveEv": [
       "unsigned int", "address"
     ],
+    "ritual_meta_type_QDnsMailExchangeRecord": ["address"],
     "ritual_list_make_QDnsMailExchangeRecord": ["address"],
     "ritual_list_add_QDnsMailExchangeRecord": [
       "nothing", "address", "address"
@@ -33,7 +34,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QDnsMailExchangeRecord": ["nothing", "address"],
-    "ritual_meta_type_QDnsMailExchangeRecord": ["address"],
     "ritual_list_meta_type_QDnsMailExchangeRecord": ["address"],
     "ritual_list_meta_sequence_QDnsMailExchangeRecord": ["address"]
   }

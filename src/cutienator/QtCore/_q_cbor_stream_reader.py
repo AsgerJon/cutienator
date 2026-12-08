@@ -176,35 +176,12 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCborStreamReader, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  value64 = Field()
-  type_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @value64.GET
-  def _getValue64(self) -> int:
-    """
-    Reads Qt's data member 'quint64 QCborStreamReader::value64'.
-    """
-    #  reads the data member quint64 QCborStreamReader::value64
-    return self.uglySide.call('ritual_get_17QCborStreamReader7value64')
-
-  @type_.GET
-  def _getType_(self) -> int:
-    """
-    Reads Qt's data member 'quint8 QCborStreamReader::type_'.
-    """
-    #  reads the data member quint8 QCborStreamReader::type_
-    return self.uglySide.call('ritual_get_17QCborStreamReader5type_')
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -641,44 +618,9 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  qint64 QCborStreamReader::toInteger() const
     return self.uglySide.call('ritual_ZNK17QCborStreamReader9toIntegerEv')
 
-  def _currentStringChunkSize(self) -> int:
-    """
-    Calls Qt's 'qsizetype QCborStreamReader::_currentStringChunkSize()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html#_currentStringChunkSize
-    """
-    #  qsizetype QCborStreamReader::_currentStringChunkSize() const
-    return self.uglySide.call(
-        'ritual_ZNK17QCborStreamReader23_currentStringChunkSizeEv',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @value64.SET
-  def _setValue64(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint64 QCborStreamReader::value64'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('value64', value, int)
-    #  writes the data member quint64 QCborStreamReader::value64
-    self.uglySide.call('ritual_set_17QCborStreamReader7value64', value)
-
-  @type_.SET
-  def _setType_(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint8 QCborStreamReader::type_'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('type_', value, int)
-    #  writes the data member quint8 QCborStreamReader::type_
-    self.uglySide.call('ritual_set_17QCborStreamReader5type_', value)
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -1114,97 +1056,6 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
-
-  def _enterContainer_helper(self) -> bool:
-    """
-    Calls Qt's 'bool QCborStreamReader::_enterContainer_helper()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html#_enterContainer_helper
-    """
-    #  bool QCborStreamReader::_enterContainer_helper()
-    return self.uglySide.call(
-        'ritual_ZN17QCborStreamReader22_enterContainer_helperEv',
-    )
-
-  @overload(str)
-  def _readAndAppendToString_helper(self, dst: str) -> Tuple[bool, str]:
-    """
-    Calls Qt's 'bool QCborStreamReader::_readAndAppendToString_helper(QString
-    &a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html
-
-    Parameters
-    ----------
-
-    dst : str
-      Qt reads the text and may change it: the text as Qt left it is given
-      back after the result.
-
-    Returns
-    -------
-
-    Tuple[bool, str]
-      What Qt gave back. Then what Qt left in 'dst'.
-    """
-    #  bool QCborStreamReader::_readAndAppendToString_helper(QString &a0)
-    dst = Rituals.holdText(dst)
-    given = self.uglySide.call(
-        'ritual_ZN17QCborStreamReader29_readAndAppendToString_helperER7QStr'
-        'ing',
-        dst,
-    )
-    return given, Rituals.releaseText(dst)
-
-  @overload(QByteArray)
-  def _readAndAppendToUtf8String_helper(self, dst: QByteArray) -> bool:
-    """
-    Calls Qt's 'bool
-    QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray &a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html
-
-    Parameters
-    ----------
-
-    dst : QByteArray
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  bool QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray
-    #      &a0)
-    return self.uglySide.call(
-        'ritual_ZN17QCborStreamReader33_readAndAppendToUtf8String_helperER1'
-        '0QByteArray',
-        self._addressOf(dst),
-    )
-
-  @overload(QByteArray)
-  def _readAndAppendToByteArray_helper(self, dst: QByteArray) -> bool:
-    """
-    Calls Qt's 'bool
-    QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray &a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborstreamreader.html
-
-    Parameters
-    ----------
-
-    dst : QByteArray
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  bool QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray
-    #      &a0)
-    return self.uglySide.call(
-        'ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10'
-        'QByteArray',
-        self._addressOf(dst),
-    )
 
   def _readByteArray_helper(self) -> Tuple[QByteArray, StringResultCode]:
     """

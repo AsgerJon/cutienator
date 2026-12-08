@@ -387,66 +387,10 @@ bool ritual_ZNK11QMetaMethod7isValidEv(const QMetaMethod *self) {
   return self->isValid();
 }
 
-//  bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
-//      Qt::ConnectionType a2, qsizetype paramCount, const void *const
-//      *parameters, const char *const *typeNames, const
-//      QtPrivate::QMetaTypeInterface *const *metaTypes)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN11QMetaMethod10invokeImplES_PvN2Qt14ConnectionTypeExPKPKvPKPKcPKPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QMetaMethod *self_,
-    void *target,
-    Qt::ConnectionType a2,
-    qsizetype paramCount,
-    const void *const *parameters,
-    const char *const *typeNames,
-    const QtPrivate::QMetaTypeInterface *const *metaTypes) {
-  return QMetaMethod::invokeImpl(
-      *self_,
-      target,
-      a2,
-      paramCount,
-      parameters,
-      typeNames,
-      metaTypes);
-}
 
-//  QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void **a1)
-extern "C" Q_DECL_EXPORT
-QMetaMethod *ritual_ZN11QMetaMethod14fromSignalImplEPK11QMetaObjectPPv(
-    const QMetaObject *a0,
-    void **a1) {
-  return new QMetaMethod(QMetaMethod::fromSignalImpl(a0, a1));
-}
 
-//  QMetaMethod QMetaMethod::fromRelativeMethodIndex(const QMetaObject *mobj,
-//      int index)
-extern "C" Q_DECL_EXPORT
-QMetaMethod *ritual_ZN11QMetaMethod23fromRelativeMethodIndexEPK11QMetaObjecti(
-    const QMetaObject *mobj,
-    int index) {
-  return new QMetaMethod(QMetaMethod::fromRelativeMethodIndex(mobj, index));
-}
 
-//  QMetaMethod QMetaMethod::fromRelativeConstructorIndex(const QMetaObject
-//      *mobj, int index)
-extern "C" Q_DECL_EXPORT
-QMetaMethod *ritual_ZN11QMetaMethod28fromRelativeConstructorIndexEPK11QMetaObjecti(
-    const QMetaObject *mobj,
-    int index) {
-  return new QMetaMethod(
-      QMetaMethod::fromRelativeConstructorIndex(
-          mobj,
-          index));
-}
 
-//  QMetaMethod::QMetaMethod(const QMetaObject *metaObject, const Data
-//      &data_)
-extern "C" Q_DECL_EXPORT
-QMetaMethod *ritual_ZN11QMetaMethodC1EPK11QMetaObjectRKNS_4DataE(
-    const QMetaObject *metaObject,
-    const QMetaMethod::Data *data_) {
-  return new QMetaMethod(metaObject, *data_);
-}
 
 //  bool operator==(const QMetaMethod &lhs, const QMetaMethod &rhs)
 extern "C" Q_DECL_EXPORT

@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QRegion
   from . import QWaylandBufferRef, QWaylandOutput, QWaylandSurface
-  from . import QWaylandViewPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,7 +47,7 @@ class QWaylandView(QObject):
   -----------
 
   Every function of Qt's QWaylandView that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'd_func', 'renderObject',
+  call so far, 24 names in all: 'metaObject', 'tr', 'renderObject',
   'surface', 'setSurface', 'output', 'setOutput', 'bufferCommitted',
   'advance', 'discardCurrentBuffer', 'currentBuffer', 'currentDamage',
   'isBufferLocked', 'setBufferLocked', 'allowDiscardFrontBuffer',
@@ -64,15 +63,13 @@ class QWaylandView(QObject):
     inner workings.
   - Qt's 'int QWaylandView::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandViewPrivate *QWaylandView::d_func() const': takes in
-    Python what 'QWaylandViewPrivate *QWaylandView::d_func()' takes.
   - Qt's 'QWaylandView::~QWaylandView()': the destructor: Python never
     removes a C++ QWaylandView.
 
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 not a gap.
+  4 of the 32 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -461,8 +458,7 @@ class QWaylandView(QObject):
     #  QWaylandView::QWaylandView(QObject *renderObject, QObject *parent)
     self._noteCreation(QWaylandView, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandViewC1EP7QObjectS1_',
-        self._addressOf(renderObject, 'QObject'), self._addressOf(parent,
-        'QObject'),
+        self._addressOf(renderObject), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,24 +480,6 @@ class QWaylandView(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandViewPrivate]:
-    """
-    Calls Qt's 'QWaylandViewPrivate *QWaylandView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandViewPrivate *QWaylandView::d_func()
-    address = self.uglySide.call('ritual_ZN12QWaylandView6d_funcEv')
-    from . import QWaylandViewPrivate
-    return QWaylandViewPrivate._cuteAt(address)
 
   @overload(QWaylandBufferRef, QRegion)
   def bufferCommitted(

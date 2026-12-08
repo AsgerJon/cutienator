@@ -278,7 +278,7 @@ class QGyroscopeReading(QSensorReading):
     #  QGyroscopeReading::QGyroscopeReading(QObject *parent)
     self._noteCreation(QGyroscopeReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN17QGyroscopeReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

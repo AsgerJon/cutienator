@@ -15,10 +15,10 @@
     "ritual_ZNK11QChildEvent5addedEv": ["bool", "address"],
     "ritual_ZNK11QChildEvent8polishedEv": ["bool", "address"],
     "ritual_ZNK11QChildEvent7removedEv": ["bool", "address"],
-    "ritual_take_QChildEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QChildEvent5cloneEv": ["address", "address"],
     "ritual_get_11QChildEvent1c": ["address", "address"],
     "ritual_set_11QChildEvent1c": ["nothing", "address", "address"],
-    "ritual_meta_type_QChildEvent": ["address"]
+    "ritual_take_QChildEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QChildEvent": ["address"],
+    "ritual_own_ZNK11QChildEvent5cloneEv": ["address", "address"]
   }
 }

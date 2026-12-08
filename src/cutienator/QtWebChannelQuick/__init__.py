@@ -17,20 +17,17 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QQmlWebChannelAttached',
     'QQmlWebChannel',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_qml_web_channel_attached import QQmlWebChannelAttached
   from ._q_qml_web_channel import QQmlWebChannel
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QQmlWebChannelAttached': '_q_qml_web_channel_attached',
       'QQmlWebChannel': '_q_qml_web_channel',
   }
   #  The name each class of the part goes by where it is not the

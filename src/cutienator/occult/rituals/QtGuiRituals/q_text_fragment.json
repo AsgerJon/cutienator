@@ -4,9 +4,6 @@
     "QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QTextFragmentC1EPK20QTextDocumentPrivateii": [
-      "address", "address", "int", "int"
-    ],
     "ritual_ZN13QTextFragmentC1Ev": ["address"],
     "ritual_ZN13QTextFragmentC1ERKS_": ["address", "address"],
     "ritual_ZN13QTextFragmentaSERKS_": ["address", "address", "address"],
@@ -24,12 +21,6 @@
       "address", "address", "int", "int"
     ],
     "ritual_ZN13QTextFragmentD1Ev": ["nothing", "address"],
-    "ritual_get_13QTextFragment1p": ["address", "address"],
-    "ritual_set_13QTextFragment1p": ["nothing", "address", "address"],
-    "ritual_get_13QTextFragment1n": ["int", "address"],
-    "ritual_set_13QTextFragment1n": ["nothing", "address", "int"],
-    "ritual_get_13QTextFragment2ne": ["int", "address"],
-    "ritual_set_13QTextFragment2ne": ["nothing", "address", "int"],
     "ritual_meta_type_QTextFragment": ["address"]
   }
 }

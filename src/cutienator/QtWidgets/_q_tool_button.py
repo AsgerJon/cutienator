@@ -56,15 +56,15 @@ class QToolButton(QAbstractButton):
   -----------
 
   Every function of Qt's QToolButton that has a ritual and that Python can
-  call so far, 32 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 31 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'toolButtonStyle', 'arrowType', 'setArrowType',
   'setMenu', 'menu', 'setPopupMode', 'popupMode', 'defaultAction',
   'setAutoRaise', 'autoRaise', 'showMenu', 'setToolButtonStyle',
   'setDefaultAction', 'triggered', 'event', 'mousePressEvent',
   'mouseReleaseEvent', 'paintEvent', 'actionEvent', 'enterEvent',
   'leaveEvent', 'timerEvent', 'changeEvent', 'hitButton', 'checkStateSet',
-  'nextCheckState', 'initStyleOption', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'nextCheckState', 'initStyleOption'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,13 +75,11 @@ class QToolButton(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QToolButton::~QToolButton()': the destructor: Python never removes
     a C++ QToolButton.
-  - Qt's 'const QToolButtonPrivate *QToolButton::d_func() const': takes in
-    Python what 'QToolButtonPrivate *QToolButton::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 41 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -825,19 +823,3 @@ class QToolButton(QAbstractButton):
           'ritual_own_ZNK11QToolButton15initStyleOptionEP22QStyleOptionTool'
           'Button')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QToolButtonPrivate *QToolButton::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtoolbutton.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QToolButtonPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QToolButtonPrivate *QToolButton::d_func()
-    return self.uglySide.call('ritual_ZN11QToolButton6d_funcEv')

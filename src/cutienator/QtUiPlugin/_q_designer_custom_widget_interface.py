@@ -13,7 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -465,20 +465,4 @@ QList.createSpecialization(
     size='ritual_list_size_QDesignerCustomWidgetInterface_ptr',
     at='ritual_list_at_QDesignerCustomWidgetInterface_ptr',
     drop='ritual_list_drop_QDesignerCustomWidgetInterface_ptr',
-)
-
-
-#  Qt's 'QMap<QString, QDesignerCustomWidgetInterface *>', which 'QMap[str,
-#  QDesignerCustomWidgetInterface]' gives. It is completed here, in the file
-#  of the class whose rituals it has.
-QMap.createSpecialization(
-    str, QDesignerCustomWidgetInterface, 'address',
-    make='ritual_map_make_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    put='ritual_map_put_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    size='ritual_map_size_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    key='ritual_map_key_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    value='ritual_map_value_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    has='ritual_map_has_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    get='ritual_map_get_QMap_QString_QDesignerCustomWidgetInterface_ptr',
-    drop='ritual_map_drop_QMap_QString_QDesignerCustomWidgetInterface_ptr',
 )

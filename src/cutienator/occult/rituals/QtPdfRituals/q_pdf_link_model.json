@@ -32,19 +32,14 @@
     "ritual_ZN13QPdfLinkModel7setPageEi": ["nothing", "address", "int"],
     "ritual_ZN13QPdfLinkModel15documentChangedEv": ["nothing", "address"],
     "ritual_ZN13QPdfLinkModel11pageChangedEi": ["nothing", "address", "int"],
-    "ritual_ZN13QPdfLinkModel15onStatusChangedEN12QPdfDocument6StatusE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN13QPdfLinkModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QPdfLinkModel6d_funcEv": ["address", "address"],
     "ritual_take_QPdfLinkModel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPdfLinkModel": ["address"],
+    "ritual_own_ZNK13QPdfLinkModel9roleNamesEv": ["address", "address"],
     "ritual_own_ZNK13QPdfLinkModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
     "ritual_own_ZNK13QPdfLinkModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
-    ],
-    "ritual_own_ZNK13QPdfLinkModel9roleNamesEv": ["address", "address"]
+    ]
   }
 }

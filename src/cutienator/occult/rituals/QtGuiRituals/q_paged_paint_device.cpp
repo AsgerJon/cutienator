@@ -6,6 +6,7 @@
 #include <QtCore/qmargins.h>
 #include <QtGui/qpageranges.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QPagedPaintDevice that Python can take functions over in. Every QPagedPaintDevice
 //  Python makes is one. Each function below asks the Python
@@ -82,21 +83,21 @@ public:
   //  bool QPagedPaintDevice::newPage()
   bool newPage() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall0 call = reinterpret_cast<CuteQPagedPaintDeviceCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall0 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QPagedPaintDevice::setPageLayout(const QPageLayout &pageLayout)
   bool setPageLayout(const QPageLayout &pageLayout) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall1 call = reinterpret_cast<CuteQPagedPaintDeviceCall1>(taken[1]);
-      bool given = call(this, &pageLayout, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall1 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &pageLayout, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageLayout(pageLayout);
   }
@@ -104,10 +105,10 @@ public:
   //  bool QPagedPaintDevice::setPageSize(const QPageSize &pageSize)
   bool setPageSize(const QPageSize &pageSize) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall2 call = reinterpret_cast<CuteQPagedPaintDeviceCall2>(taken[2]);
-      bool given = call(this, &pageSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall2 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &pageSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageSize(pageSize);
   }
@@ -116,10 +117,10 @@ public:
   //      orientation)
   bool setPageOrientation(QPageLayout::Orientation orientation) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall3 call = reinterpret_cast<CuteQPagedPaintDeviceCall3>(taken[3]);
-      bool given = call(this, static_cast<int>(orientation), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall3 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(orientation), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageOrientation(orientation);
   }
@@ -130,10 +131,10 @@ public:
       const QMarginsF &margins,
       QPageLayout::Unit units) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall4 call = reinterpret_cast<CuteQPagedPaintDeviceCall4>(taken[4]);
-      bool given = call(this, &margins, static_cast<int>(units), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall4 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &margins, static_cast<int>(units), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPagedPaintDevice::setPageMargins(margins, units);
   }
@@ -141,10 +142,10 @@ public:
   //  void QPagedPaintDevice::setPageRanges(const QPageRanges &ranges)
   void setPageRanges(const QPageRanges &ranges) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall5 call = reinterpret_cast<CuteQPagedPaintDeviceCall5>(taken[5]);
-      call(this, &ranges, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall5 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall5>(taken[5]);
+      cuteCall(this, &ranges, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPagedPaintDevice::setPageRanges(ranges);
   }
@@ -152,10 +153,10 @@ public:
   //  int QPaintDevice::devType() const
   int devType() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall6 call = reinterpret_cast<CuteQPagedPaintDeviceCall6>(taken[6]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall6 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::devType();
   }
@@ -163,21 +164,21 @@ public:
   //  QPaintEngine *QPaintDevice::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall7 call = reinterpret_cast<CuteQPagedPaintDeviceCall7>(taken[7]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall7 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  int QPaintDevice::metric(PaintDeviceMetric metric) const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall8 call = reinterpret_cast<CuteQPagedPaintDeviceCall8>(taken[8]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall8 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::metric(metric);
   }
@@ -185,10 +186,10 @@ public:
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall9 call = reinterpret_cast<CuteQPagedPaintDeviceCall9>(taken[9]);
-      call(this, painter, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall9 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall9>(taken[9]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
@@ -196,10 +197,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall10 call = reinterpret_cast<CuteQPagedPaintDeviceCall10>(taken[10]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall10 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -207,10 +208,10 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPagedPaintDeviceCall11 call = reinterpret_cast<CuteQPagedPaintDeviceCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQPagedPaintDeviceCall11 cuteCall = reinterpret_cast<CuteQPagedPaintDeviceCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
@@ -285,20 +286,6 @@ QPageRanges *ritual_ZNK17QPagedPaintDevice10pageRangesEv(
   return new QPageRanges(self->pageRanges());
 }
 
-//  QPagedPaintDevice::QPagedPaintDevice(QPagedPaintDevicePrivate *dd)
-extern "C" Q_DECL_EXPORT
-QPagedPaintDevice *ritual_ZN17QPagedPaintDeviceC1EP24QPagedPaintDevicePrivate(
-    QPagedPaintDevicePrivate *dd) {
-  return new CuteQPagedPaintDevice(dd);
-}
-
-//  QPagedPaintDevicePrivate *QPagedPaintDevice::dd()
-extern "C" Q_DECL_EXPORT
-QPagedPaintDevicePrivate *ritual_ZN17QPagedPaintDevice2ddEv(
-    QPagedPaintDevice *self) {
-  return self->dd();
-}
-
 //  a Python function taken by a CuteQPagedPaintDevice, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -307,6 +294,12 @@ bool ritual_take_QPagedPaintDevice(
     const char *key,
     void *call) {
   return static_cast<CuteQPagedPaintDevice *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPagedPaintDevice, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPagedPaintDevice() {
+  return new QMetaType(QMetaType::fromType<QPagedPaintDevice>());
 }
 
 //  bool QPagedPaintDevice::setPageLayout(const QPageLayout &pageLayout)
@@ -350,35 +343,4 @@ void ritual_own_ZN17QPagedPaintDevice13setPageRangesERK11QPageRanges(
     QPagedPaintDevice *self,
     const QPageRanges *ranges) {
   self->QPagedPaintDevice::setPageRanges(*ranges);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
-extern "C" Q_DECL_EXPORT
-QPagedPaintDevicePrivate *ritual_get_17QPagedPaintDevice1d(
-    QPagedPaintDevice *self) {
-  return self->d;
-}
-
-//  writes the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QPagedPaintDevice1d(
-    QPagedPaintDevice *self,
-    QPagedPaintDevicePrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPagedPaintDevice, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPagedPaintDevice() {
-  return new QMetaType(QMetaType::fromType<QPagedPaintDevice>());
 }

@@ -14,8 +14,6 @@
     "ritual_ZN18QSyntaxHighlighter2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QSyntaxHighlighter6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QSyntaxHighlighter6d_funcEv": ["address", "address"],
     "ritual_ZN18QSyntaxHighlighterC1EP7QObject": ["address", "address"],
     "ritual_ZN18QSyntaxHighlighterC1EP13QTextDocument": [
       "address", "address"
@@ -58,7 +56,9 @@
       "address", "address"
     ],
     "ritual_ZNK18QSyntaxHighlighter12currentBlockEv": ["address", "address"],
-    "ritual_take_QSyntaxHighlighter": ["bool", "address", "chars", "address"],
+    "ritual_take_QSyntaxHighlighter": [
+      "bool", "address", "chars", "address"
+    ],
     "ritual_method_list_QSyntaxHighlighter": ["address"]
   }
 }

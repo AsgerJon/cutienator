@@ -17,8 +17,6 @@
     "ritual_ZN15QCustom3DVolume2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QCustom3DVolume6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QCustom3DVolume6d_funcEv": ["address", "address"],
     "ritual_ZN15QCustom3DVolumeC1EP7QObject": ["address", "address"],
     "ritual_ZN15QCustom3DVolumeC1E9QVector3DS0_RK11QQuaternioniiiP5QListIhEN6QImage6FormatERKS4_IjEP7QObject": [
       "address", "address", "address", "address", "int", "int", "int",

@@ -4,11 +4,6 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
 
-//  QTime::QTime(int ms)
-extern "C" Q_DECL_EXPORT
-QTime *ritual_ZN5QTimeC1Ei(int ms) {
-  return new QTime(ms);
-}
 
 //  QTime::QTime()
 extern "C" Q_DECL_EXPORT
@@ -195,11 +190,6 @@ bool ritual_ZN5QTime7isValidEiiii(int h, int m, int s, int ms) {
   return QTime::isValid(h, m, s, ms);
 }
 
-//  int QTime::ds() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK5QTime2dsEv(const QTime *self) {
-  return self->ds();
-}
 
 //  bool operator==(const QTime &lhs, const QTime &rhs)
 extern "C" Q_DECL_EXPORT
@@ -271,17 +261,7 @@ QTime *ritual_ZN5QTimeC1ERKS_(const QTime *other) {
   return new QTime(*other);
 }
 
-//  reads the data member int QTime::mds
-extern "C" Q_DECL_EXPORT
-int ritual_get_5QTime3mds(QTime *self) {
-  return self->mds;
-}
 
-//  writes the data member int QTime::mds
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QTime3mds(QTime *self, int value) {
-  self->mds = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

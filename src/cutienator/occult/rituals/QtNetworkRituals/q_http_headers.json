@@ -139,9 +139,6 @@
     "ritual_ZrsR11QDataStreamR12QHttpHeaders": [
       "address", "address", "address"
     ],
-    "ritual_ZNK12QHttpHeaders6verifyExx": [
-      "nothing", "address", "long long", "long long"
-    ],
     "ritual_drop_QHttpHeaders__std_optional_qint64": ["nothing", "address"],
     "ritual_drop_QHttpHeaders__std_optional_QList_qint64": [
       "nothing", "address"

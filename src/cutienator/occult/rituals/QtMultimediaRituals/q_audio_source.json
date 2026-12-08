@@ -55,13 +55,8 @@
     "ritual_ZN12QAudioSource12stateChangedEN6QAudio5StateE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN12QAudioSource12startABIImplEOSt7variantIJSt8functionIFv5QSpanIKfLm18446744073709551615EEEES1_IFvS2_IKhLm18446744073709551615EEEES1_IFvS2_IKsLm18446744073709551615EEEES1_IFvS2_IKiLm18446744073709551615EEEEEE": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_QAudioSource": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAudioSource": ["address"],
-    "ritual_get_12QAudioSource1d": ["address", "address"],
-    "ritual_set_12QAudioSource1d": ["nothing", "address", "address"],
     "ritual_cute_audio_source_start": [
       "nothing", "address", "address", "address", "address", "int"
     ],

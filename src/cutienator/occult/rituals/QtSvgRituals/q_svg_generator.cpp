@@ -7,6 +7,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QSvgGenerator may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -74,10 +75,10 @@ public:
   //  QPaintEngine *QSvgGenerator::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall0 call = reinterpret_cast<CuteQSvgGeneratorCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall0 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QSvgGenerator::paintEngine();
   }
@@ -88,10 +89,10 @@ public:
   //      const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall1 call = reinterpret_cast<CuteQSvgGeneratorCall1>(taken[1]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall1 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgGenerator::metric(metric);
   }
@@ -101,10 +102,10 @@ public:
   //  void QSvgGenerator::initPainter(QPainter *a0) const
   void initPainter(QPainter *a0) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall2 call = reinterpret_cast<CuteQSvgGeneratorCall2>(taken[2]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall2 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSvgGenerator::initPainter(a0);
   }
@@ -113,10 +114,10 @@ public:
   //  int QPaintDevice::devType() const
   int devType() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall3 call = reinterpret_cast<CuteQSvgGeneratorCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall3 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPaintDevice::devType();
   }
@@ -124,10 +125,10 @@ public:
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall4 call = reinterpret_cast<CuteQSvgGeneratorCall4>(taken[4]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall4 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
@@ -135,28 +136,14 @@ public:
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSvgGeneratorCall5 call = reinterpret_cast<CuteQSvgGeneratorCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+      int cuteHandled = 0;
+      CuteQSvgGeneratorCall5 cuteCall = reinterpret_cast<CuteQSvgGeneratorCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
 };
-
-//  QSvgGeneratorPrivate *QSvgGenerator::d_func()
-extern "C" Q_DECL_EXPORT
-QSvgGeneratorPrivate *ritual_ZN13QSvgGenerator6d_funcEv(
-    QSvgGenerator *self) {
-  return self->d_func();
-}
-
-//  const QSvgGeneratorPrivate *QSvgGenerator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSvgGeneratorPrivate *ritual_ZNK13QSvgGenerator6d_funcEv(
-    const QSvgGenerator *self) {
-  return self->d_func();
-}
 
 //  QSvgGenerator::QSvgGenerator()
 extern "C" Q_DECL_EXPORT
@@ -331,6 +318,12 @@ bool ritual_take_QSvgGenerator(
   return static_cast<CuteQSvgGenerator *>(self)->take(key, call);
 }
 
+//  the QMetaType of QSvgGenerator, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgGenerator() {
+  return new QMetaType(QMetaType::fromType<QSvgGenerator>());
+}
+
 //  QPaintEngine *QSvgGenerator::paintEngine() const
 extern "C" Q_DECL_EXPORT
 QPaintEngine *ritual_own_ZNK13QSvgGenerator11paintEngineEv(
@@ -354,22 +347,6 @@ void ritual_own_ZNK13QSvgGenerator11initPainterEP8QPainter(
     QPainter *a0) {
   static_cast<const OwnQSvgGenerator *>(self)->OwnQSvgGenerator::initPainter(
       a0);
-}
-
-#endif  // !defined(QT_NO_SVGGENERATOR)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_SVGGENERATOR)
-
-//  the QMetaType of QSvgGenerator, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSvgGenerator() {
-  return new QMetaType(QMetaType::fromType<QSvgGenerator>());
 }
 
 #endif  // !defined(QT_NO_SVGGENERATOR)

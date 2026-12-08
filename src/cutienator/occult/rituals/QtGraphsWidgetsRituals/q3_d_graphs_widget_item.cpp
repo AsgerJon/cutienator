@@ -1148,15 +1148,6 @@ void ritual_ZN19Q3DGraphsWidgetItem9setWidgetEP12QQuickWidget(
   self->setWidget(widget);
 }
 
-//  Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate &dd,
-//      QObject *parent, const QString &graph)
-extern "C" Q_DECL_EXPORT
-Q3DGraphsWidgetItem *ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QObjectRK7QString(
-    Q3DGraphsWidgetItemPrivate *dd,
-    QObject *parent,
-    const QString *graph) {
-  return new CuteQ3DGraphsWidgetItem(*dd, parent, *graph);
-}
 
 //  bool Q3DGraphsWidgetItem::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
@@ -1581,19 +1572,7 @@ void ritual_ZN19Q3DGraphsWidgetItem19gridLineTypeChangedEv(
   self->gridLineTypeChanged();
 }
 
-//  Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func()
-extern "C" Q_DECL_EXPORT
-Q3DGraphsWidgetItemPrivate *ritual_ZN19Q3DGraphsWidgetItem6d_funcEv(
-    Q3DGraphsWidgetItem *self) {
-  return self->d_func();
-}
 
-//  const Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const Q3DGraphsWidgetItemPrivate *ritual_ZNK19Q3DGraphsWidgetItem6d_funcEv(
-    const Q3DGraphsWidgetItem *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQ3DGraphsWidgetItem, for the function
 //      named by the key

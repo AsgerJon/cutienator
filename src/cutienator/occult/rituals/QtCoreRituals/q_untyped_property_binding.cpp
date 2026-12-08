@@ -82,12 +82,6 @@ QMetaType *ritual_ZNK23QUntypedPropertyBinding13valueMetaTypeEv(
   return new QMetaType(self->valueMetaType());
 }
 
-//  QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)
-extern "C" Q_DECL_EXPORT
-QUntypedPropertyBinding *ritual_ZN23QUntypedPropertyBindingC1EPv(
-    void *priv) {
-  return new QUntypedPropertyBinding(priv);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
@@ -130,22 +124,7 @@ inline void QPropertyBindingPrivatePtr::reset(QtPrivate::RefCounted *ptr) noexce
 
 //  -----------------------------------------------------------------------
 
-//  reads the data member QPropertyBindingPrivatePtr
-//      QUntypedPropertyBinding::d
-extern "C" Q_DECL_EXPORT
-QPropertyBindingPrivatePtr *ritual_get_23QUntypedPropertyBinding1d(
-    QUntypedPropertyBinding *self) {
-  return &self->d;
-}
 
-//  writes the data member QPropertyBindingPrivatePtr
-//      QUntypedPropertyBinding::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QUntypedPropertyBinding1d(
-    QUntypedPropertyBinding *self,
-    const QPropertyBindingPrivatePtr *value) {
-  self->d = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

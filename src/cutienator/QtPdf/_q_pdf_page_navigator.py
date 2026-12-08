@@ -312,7 +312,7 @@ class QPdfPageNavigator(QObject):
     #  QPdfPageNavigator::QPdfPageNavigator(QObject *parent)
     self._noteCreation(QPdfPageNavigator, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN17QPdfPageNavigatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +390,7 @@ class QPdfPageNavigator(QObject):
     #      zoom)
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator4jumpEiRK7QPointFd',
-        page, self._valueOf(location, 'QPointF'), zoom,
+        page, self._valueOf(location), zoom,
     )
 
   @overload(int, QPointF, float)
@@ -418,7 +418,7 @@ class QPdfPageNavigator(QObject):
     #      qreal zoom)
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator6updateEiRK7QPointFd',
-        page, self._valueOf(location, 'QPointF'), zoom,
+        page, self._valueOf(location), zoom,
     )
 
   def forward(self) -> None:
@@ -477,7 +477,7 @@ class QPdfPageNavigator(QObject):
     #  void QPdfPageNavigator::currentLocationChanged(QPointF location)
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator22currentLocationChangedE7QPointF',
-        self._valueOf(location, 'QPointF'),
+        self._valueOf(location),
     )
 
   @overload(float)

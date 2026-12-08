@@ -6,14 +6,9 @@
 #if QT_CONFIG(graphs_3d_surface3d)
 #include <QtGraphsWidgets/q3dsurfacewidgetitem.h>
 #include <QtCore/qstring.h>
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qsurface3dseries.h>
-#endif
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-#include <QtGraphs/QtGraphs>
 #include <QtGraphs/qvalue3daxis.h>
-#endif
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -104,10 +99,10 @@ public:
   //  bool Q3DSurfaceWidgetItem::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall0 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall0 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Q3DSurfaceWidgetItem::event(event);
   }
@@ -117,10 +112,10 @@ public:
   //  bool Q3DGraphsWidgetItem::eventFilter(QObject *obj, QEvent *event)
   bool eventFilter(QObject *obj, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall1 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall1>(taken[1]);
-      bool given = call(this, obj, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall1 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, obj, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Q3DGraphsWidgetItem::eventFilter(obj, event);
   }
@@ -130,10 +125,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall2 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall2 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -143,10 +138,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall3 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall3 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -156,10 +151,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall4 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall4 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -169,10 +164,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall5 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall5 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -182,10 +177,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQ3DSurfaceWidgetItemCall6 call = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DSurfaceWidgetItemCall6 cuteCall = reinterpret_cast<CuteQ3DSurfaceWidgetItemCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -467,34 +462,6 @@ void ritual_ZN20Q3DSurfaceWidgetItem17sliceImageChangedERK6QImage(
     Q3DSurfaceWidgetItem *self,
     const QImage *image) {
   self->sliceImageChanged(*image);
-}
-
-//  Q3DSurfaceWidgetItemPrivate *Q3DSurfaceWidgetItem::d_func()
-extern "C" Q_DECL_EXPORT
-Q3DSurfaceWidgetItemPrivate *ritual_ZN20Q3DSurfaceWidgetItem6d_funcEv(
-    Q3DSurfaceWidgetItem *self) {
-  return self->d_func();
-}
-
-//  const Q3DSurfaceWidgetItemPrivate *Q3DSurfaceWidgetItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const Q3DSurfaceWidgetItemPrivate *ritual_ZNK20Q3DSurfaceWidgetItem6d_funcEv(
-    const Q3DSurfaceWidgetItem *self) {
-  return self->d_func();
-}
-
-//  QQuickGraphsSurface *Q3DSurfaceWidgetItem::graphSurface()
-extern "C" Q_DECL_EXPORT
-QQuickGraphsSurface *ritual_ZN20Q3DSurfaceWidgetItem12graphSurfaceEv(
-    Q3DSurfaceWidgetItem *self) {
-  return self->graphSurface();
-}
-
-//  const QQuickGraphsSurface *Q3DSurfaceWidgetItem::graphSurface() const
-extern "C" Q_DECL_EXPORT
-const QQuickGraphsSurface *ritual_ZNK20Q3DSurfaceWidgetItem12graphSurfaceEv(
-    const Q3DSurfaceWidgetItem *self) {
-  return self->graphSurface();
 }
 
 //  a Python function taken by a CuteQ3DSurfaceWidgetItem, for the function

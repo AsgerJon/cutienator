@@ -393,26 +393,8 @@ QString *ritual_ZN18QWaylandCompositor2trEPKcS1_i(
   return new QString(QWaylandCompositor::tr(s, c, n));
 }
 
-//  QWaylandCompositorPrivate *QWaylandCompositor::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandCompositorPrivate *ritual_ZN18QWaylandCompositor6d_funcEv(
-    QWaylandCompositor *self) {
-  return self->d_func();
-}
 
-//  const QWaylandCompositorPrivate *QWaylandCompositor::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandCompositorPrivate *ritual_ZNK18QWaylandCompositor6d_funcEv(
-    const QWaylandCompositor *self) {
-  return self->d_func();
-}
 
-//  void QWaylandCompositor::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandCompositor24qt_qmlMarker_uncreatableEv(
-    QWaylandCompositor *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QWaylandCompositor::QWaylandCompositor(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -641,14 +623,6 @@ void ritual_ZN18QWaylandCompositor20processWaylandEventsEv(
   self->processWaylandEvents();
 }
 
-//  void QWaylandCompositor::applicationStateChanged(Qt::ApplicationState
-//      state)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandCompositor23applicationStateChangedEN2Qt16ApplicationStateE(
-    QWaylandCompositor *self,
-    Qt::ApplicationState state) {
-  self->applicationStateChanged(state);
-}
 
 //  void QWaylandCompositor::createdChanged()
 extern "C" Q_DECL_EXPORT

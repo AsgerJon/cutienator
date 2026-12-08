@@ -386,14 +386,6 @@ void ritual_ZN17QHelpFilterEngineD1Ev(QHelpFilterEngine *self) {
   delete self;
 }
 
-//  void QHelpFilterEngine::setCollectionHandler(QHelpCollectionHandler
-//      *collectionHandler)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QHelpFilterEngine20setCollectionHandlerEP22QHelpCollectionHandler(
-    QHelpFilterEngine *self,
-    QHelpCollectionHandler *collectionHandler) {
-  self->setCollectionHandler(collectionHandler);
-}
 
 //  a Python function taken by a CuteQHelpFilterEngine, for the function
 //      named by the key
@@ -423,17 +415,4 @@ void ritual_drop_QHelpFilterEngine__QMap_QString_QString(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
-extern "C" Q_DECL_EXPORT
-QHelpFilterEnginePrivate *ritual_get_17QHelpFilterEngine1d(
-    QHelpFilterEngine *self) {
-  return self->d;
-}
 
-//  writes the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QHelpFilterEngine1d(
-    QHelpFilterEngine *self,
-    QHelpFilterEnginePrivate *value) {
-  self->d = value;
-}

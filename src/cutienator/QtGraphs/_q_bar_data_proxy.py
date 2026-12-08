@@ -21,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
-  from . import QBar3DSeries, QBarDataItem, QBarDataProxyPrivate
+  from . import QBar3DSeries, QBarDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBar3DSeries = WAIT['QtGraphs:QBar3DSeries']
   QBarDataItem = WAIT['QtGraphs:QBarDataItem']
-  QBarDataProxyPrivate = WAIT['QtGraphs:QBarDataProxyPrivate']
   QPoint = WAIT['QPoint']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,12 +47,12 @@ class QBarDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QBarDataProxy that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'd_func', 'series',
-  'rowCount', 'colCount', 'rowAt', 'itemAt', 'resetArray', 'setRow',
-  'setRows', 'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows',
-  'removeRows', 'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved',
-  'rowsInserted', 'itemChanged', 'rowCountChanged', 'colCountChanged',
-  'seriesChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 25 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  'colCount', 'rowAt', 'itemAt', 'resetArray', 'setRow', 'setRows',
+  'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
+  'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
+  'itemChanged', 'rowCountChanged', 'colCountChanged', 'seriesChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,17 +61,13 @@ class QBarDataProxy(QAbstractDataProxy):
     inner workings.
   - Qt's 'int QBarDataProxy::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBarDataProxyPrivate *QBarDataProxy::d_func() const': takes
-    in Python what 'QBarDataProxyPrivate *QBarDataProxy::d_func()' takes.
-  - Qt's 'void QBarDataProxy::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QBarDataProxy::~QBarDataProxy()': the destructor: Python never
     removes a C++ QBarDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 47 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 47 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -92,15 +87,6 @@ class QBarDataProxy(QAbstractDataProxy):
 
   #  The enums Qt writes inside QBarDataProxy, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QBarDataProxy::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class RemoveLabels(CuteNum, scoped=True):
     """
@@ -548,40 +534,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QBarDataProxyPrivate)
-  @overload(QBarDataProxyPrivate, QObject)
-  @overload(QBarDataProxyPrivate, NoneType)
-  def __init__(
-      self,
-      d: QBarDataProxyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#QBarDataProxy
-
-    Parameters
-    ----------
-
-    d : QBarDataProxyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject *parent)
-    self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN13QBarDataProxyC1ER20QBarDataProxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,24 +556,6 @@ class QBarDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBarDataProxyPrivate]:
-    """
-    Calls Qt's 'QBarDataProxyPrivate *QBarDataProxy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBarDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarDataProxyPrivate *QBarDataProxy::d_func()
-    address = self.uglySide.call('ritual_ZN13QBarDataProxy6d_funcEv')
-    from . import QBarDataProxyPrivate
-    return QBarDataProxyPrivate._cuteAt(address)
 
   @overload()
   def resetArray(self) -> None:

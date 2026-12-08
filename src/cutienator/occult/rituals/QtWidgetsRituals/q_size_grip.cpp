@@ -7,6 +7,7 @@
 #include <QtWidgets/qsizegrip.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1123,19 +1124,6 @@ bool ritual_ZN9QSizeGrip11eventFilterEP7QObjectP6QEvent(
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN9QSizeGrip5eventEP6QEvent(QSizeGrip *self, QEvent *a0) {
   return self->event(a0);
-}
-
-//  QSizeGripPrivate *QSizeGrip::d_func()
-extern "C" Q_DECL_EXPORT
-QSizeGripPrivate *ritual_ZN9QSizeGrip6d_funcEv(QSizeGrip *self) {
-  return self->d_func();
-}
-
-//  const QSizeGripPrivate *QSizeGrip::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSizeGripPrivate *ritual_ZNK9QSizeGrip6d_funcEv(
-    const QSizeGrip *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSizeGrip, for the function named by the

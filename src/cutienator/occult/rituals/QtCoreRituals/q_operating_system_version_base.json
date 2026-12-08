@@ -52,22 +52,6 @@
     "ritual_ZN27QOperatingSystemVersionBaseC1Ev": ["address"],
     "ritual_ZN27QOperatingSystemVersionBaseD1Ev": ["nothing", "address"],
     "ritual_ZN27QOperatingSystemVersionBaseC1ERKS_": ["address", "address"],
-    "ritual_get_27QOperatingSystemVersionBase4m_os": ["int", "address"],
-    "ritual_set_27QOperatingSystemVersionBase4m_os": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_27QOperatingSystemVersionBase7m_major": ["int", "address"],
-    "ritual_set_27QOperatingSystemVersionBase7m_major": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_27QOperatingSystemVersionBase7m_minor": ["int", "address"],
-    "ritual_set_27QOperatingSystemVersionBase7m_minor": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_27QOperatingSystemVersionBase7m_micro": ["int", "address"],
-    "ritual_set_27QOperatingSystemVersionBase7m_micro": [
-      "nothing", "address", "int"
-    ],
     "ritual_cute_os_version_is_any_of_type": [
       "bool", "address", "long long", "int"
     ],

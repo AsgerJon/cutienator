@@ -24,7 +24,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QQuaternion, QVector3D
-  from . import QCustom3DVolumePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +49,7 @@ class QCustom3DVolume(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DVolume that has a ritual and that Python
-  can call so far, 64 names in all: 'metaObject', 'tr', 'setTextureWidth',
+  can call so far, 62 names in all: 'metaObject', 'tr', 'setTextureWidth',
   'textureWidth', 'setTextureHeight', 'textureHeight', 'setTextureDepth',
   'textureDepth', 'setTextureDimensions', 'textureDataWidth',
   'setSliceIndexX', 'sliceIndexX', 'setSliceIndexY', 'sliceIndexY',
@@ -69,8 +68,8 @@ class QCustom3DVolume(QCustom3DItem):
   'alphaMultiplierChanged', 'preserveOpacityChanged',
   'useHighDefShaderChanged', 'drawSlicesChanged', 'drawSliceFramesChanged',
   'sliceFrameColorChanged', 'sliceFrameWidthsChanged',
-  'sliceFrameGapsChanged', 'sliceFrameThicknessesChanged', 'dptr', 'dptrc'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'sliceFrameGapsChanged', 'sliceFrameThicknessesChanged'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,7 +84,7 @@ class QCustom3DVolume(QCustom3DItem):
   What has no ritual
   ------------------
 
-  4 of the 74 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 74 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -460,25 +459,6 @@ class QCustom3DVolume(QCustom3DItem):
     )
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
-
-  def dptrc(self) -> Optional[QCustom3DVolumePrivate]:
-    """
-    Calls Qt's 'const QCustom3DVolumePrivate *QCustom3DVolume::dptrc()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QCustom3DVolumePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QCustom3DVolumePrivate *QCustom3DVolume::dptrc() const
-    address = self.uglySide.call('ritual_ZNK15QCustom3DVolume5dptrcEv')
-    from . import QCustom3DVolumePrivate
-    return QCustom3DVolumePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1000,7 +980,7 @@ class QCustom3DVolume(QCustom3DItem):
     #  QCustom3DVolume::QCustom3DVolume(QObject *parent)
     self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15QCustom3DVolumeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(
@@ -1103,7 +1083,7 @@ class QCustom3DVolume(QCustom3DItem):
         self._valueOf(position), self._valueOf(scaling),
         self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
         textureData, textureFormat.value, self._valueOf(colorTable),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1538,21 +1518,3 @@ class QCustom3DVolume(QCustom3DItem):
         'r3D',
         self._valueOf(values),
     )
-
-  def dptr(self) -> Optional[QCustom3DVolumePrivate]:
-    """
-    Calls Qt's 'QCustom3DVolumePrivate *QCustom3DVolume::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#dptr
-
-    Returns
-    -------
-
-    Optional[QCustom3DVolumePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCustom3DVolumePrivate *QCustom3DVolume::dptr()
-    address = self.uglySide.call('ritual_ZN15QCustom3DVolume4dptrEv')
-    from . import QCustom3DVolumePrivate
-    return QCustom3DVolumePrivate._cuteAt(address)

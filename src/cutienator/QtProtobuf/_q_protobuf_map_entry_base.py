@@ -41,23 +41,19 @@ class QProtobufMapEntryBase(QProtobufMessage):
   What exists
   -----------
 
-  Every function of Qt's QProtobufMapEntryBase that has a ritual and that
-  Python can call so far, 1 name in all: 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  No function of Qt's QProtobufMapEntryBase yet. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QProtobufMapEntryBase::~QProtobufMapEntryBase()': the destructor:
     Python never removes a C++ QProtobufMapEntryBase.
-  - Qt's 'const QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()
-    const': takes in Python what 'QProtobufMapEntryBasePrivate
-    *QProtobufMapEntryBase::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  7 of the 11 functions Qt declares: 4 forbidden; 3 not a gap.
+  9 of the 11 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -172,20 +168,3 @@ class QProtobufMapEntryBase(QProtobufMessage):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QProtobufMapEntryBasePrivate
-    *QProtobufMapEntryBase::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprotobufmapentrybase.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QProtobufMapEntryBasePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QProtobufMapEntryBasePrivate *QProtobufMapEntryBase::d_func()
-    return self.uglySide.call('ritual_ZN21QProtobufMapEntryBase6d_funcEv')

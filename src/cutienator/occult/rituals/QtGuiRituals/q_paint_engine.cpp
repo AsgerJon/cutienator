@@ -2,13 +2,16 @@
 //  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qpaintengine.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qline.h>
 #include <QtGui/qpainterpath.h>
-#include <QtGui/qpixmap.h>
 #include <QtCore/qpoint.h>
+#include <QtGui/qpixmap.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qregion.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QPaintEngine that Python can take functions over in. Every QPaintEngine
 //  Python makes is one. Each function below asks the Python
@@ -135,42 +138,42 @@ public:
   //  bool QPaintEngine::begin(QPaintDevice *pdev)
   bool begin(QPaintDevice *pdev) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPaintEngineCall0 call = reinterpret_cast<CuteQPaintEngineCall0>(taken[0]);
-      bool given = call(this, pdev, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall0 cuteCall = reinterpret_cast<CuteQPaintEngineCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, pdev, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QPaintEngine::end()
   bool end() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPaintEngineCall1 call = reinterpret_cast<CuteQPaintEngineCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall1 cuteCall = reinterpret_cast<CuteQPaintEngineCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QPaintEngine::updateState(const QPaintEngineState &state)
   void updateState(const QPaintEngineState &state) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPaintEngineCall2 call = reinterpret_cast<CuteQPaintEngineCall2>(taken[2]);
-      call(this, &state, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall2 cuteCall = reinterpret_cast<CuteQPaintEngineCall2>(taken[2]);
+      cuteCall(this, &state, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
   void drawRects(const QRect *rects, int rectCount) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPaintEngineCall3 call = reinterpret_cast<CuteQPaintEngineCall3>(taken[3]);
-      call(this, rects, rectCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall3 cuteCall = reinterpret_cast<CuteQPaintEngineCall3>(taken[3]);
+      cuteCall(this, rects, rectCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawRects(rects, rectCount);
   }
@@ -178,10 +181,10 @@ public:
   //  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
   void drawRects(const QRectF *rects, int rectCount) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPaintEngineCall4 call = reinterpret_cast<CuteQPaintEngineCall4>(taken[4]);
-      call(this, rects, rectCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall4 cuteCall = reinterpret_cast<CuteQPaintEngineCall4>(taken[4]);
+      cuteCall(this, rects, rectCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawRects(rects, rectCount);
   }
@@ -189,10 +192,10 @@ public:
   //  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
   void drawLines(const QLine *lines, int lineCount) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPaintEngineCall5 call = reinterpret_cast<CuteQPaintEngineCall5>(taken[5]);
-      call(this, lines, lineCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall5 cuteCall = reinterpret_cast<CuteQPaintEngineCall5>(taken[5]);
+      cuteCall(this, lines, lineCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawLines(lines, lineCount);
   }
@@ -200,10 +203,10 @@ public:
   //  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
   void drawLines(const QLineF *lines, int lineCount) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPaintEngineCall6 call = reinterpret_cast<CuteQPaintEngineCall6>(taken[6]);
-      call(this, lines, lineCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall6 cuteCall = reinterpret_cast<CuteQPaintEngineCall6>(taken[6]);
+      cuteCall(this, lines, lineCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawLines(lines, lineCount);
   }
@@ -211,10 +214,10 @@ public:
   //  void QPaintEngine::drawEllipse(const QRectF &r)
   void drawEllipse(const QRectF &r) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPaintEngineCall7 call = reinterpret_cast<CuteQPaintEngineCall7>(taken[7]);
-      call(this, &r, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall7 cuteCall = reinterpret_cast<CuteQPaintEngineCall7>(taken[7]);
+      cuteCall(this, &r, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawEllipse(r);
   }
@@ -222,10 +225,10 @@ public:
   //  void QPaintEngine::drawEllipse(const QRect &r)
   void drawEllipse(const QRect &r) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPaintEngineCall8 call = reinterpret_cast<CuteQPaintEngineCall8>(taken[8]);
-      call(this, &r, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall8 cuteCall = reinterpret_cast<CuteQPaintEngineCall8>(taken[8]);
+      cuteCall(this, &r, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawEllipse(r);
   }
@@ -233,10 +236,10 @@ public:
   //  void QPaintEngine::drawPath(const QPainterPath &path)
   void drawPath(const QPainterPath &path) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPaintEngineCall9 call = reinterpret_cast<CuteQPaintEngineCall9>(taken[9]);
-      call(this, &path, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall9 cuteCall = reinterpret_cast<CuteQPaintEngineCall9>(taken[9]);
+      cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawPath(path);
   }
@@ -244,10 +247,10 @@ public:
   //  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
   void drawPoints(const QPointF *points, int pointCount) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPaintEngineCall10 call = reinterpret_cast<CuteQPaintEngineCall10>(taken[10]);
-      call(this, points, pointCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall10 cuteCall = reinterpret_cast<CuteQPaintEngineCall10>(taken[10]);
+      cuteCall(this, points, pointCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawPoints(points, pointCount);
   }
@@ -255,10 +258,10 @@ public:
   //  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
   void drawPoints(const QPoint *points, int pointCount) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPaintEngineCall11 call = reinterpret_cast<CuteQPaintEngineCall11>(taken[11]);
-      call(this, points, pointCount, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall11 cuteCall = reinterpret_cast<CuteQPaintEngineCall11>(taken[11]);
+      cuteCall(this, points, pointCount, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawPoints(points, pointCount);
   }
@@ -270,10 +273,10 @@ public:
       int pointCount,
       QPaintEngine::PolygonDrawMode mode) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPaintEngineCall12 call = reinterpret_cast<CuteQPaintEngineCall12>(taken[12]);
-      call(this, points, pointCount, static_cast<int>(mode), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall12 cuteCall = reinterpret_cast<CuteQPaintEngineCall12>(taken[12]);
+      cuteCall(this, points, pointCount, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawPolygon(points, pointCount, mode);
   }
@@ -285,10 +288,10 @@ public:
       int pointCount,
       QPaintEngine::PolygonDrawMode mode) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQPaintEngineCall13 call = reinterpret_cast<CuteQPaintEngineCall13>(taken[13]);
-      call(this, points, pointCount, static_cast<int>(mode), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall13 cuteCall = reinterpret_cast<CuteQPaintEngineCall13>(taken[13]);
+      cuteCall(this, points, pointCount, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawPolygon(points, pointCount, mode);
   }
@@ -300,10 +303,10 @@ public:
       const QPixmap &pm,
       const QRectF &sr) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQPaintEngineCall14 call = reinterpret_cast<CuteQPaintEngineCall14>(taken[14]);
-      call(this, &r, &pm, &sr, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall14 cuteCall = reinterpret_cast<CuteQPaintEngineCall14>(taken[14]);
+      cuteCall(this, &r, &pm, &sr, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -311,10 +314,10 @@ public:
   //      &textItem)
   void drawTextItem(const QPointF &p, const QTextItem &textItem) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQPaintEngineCall15 call = reinterpret_cast<CuteQPaintEngineCall15>(taken[15]);
-      call(this, &p, &textItem, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall15 cuteCall = reinterpret_cast<CuteQPaintEngineCall15>(taken[15]);
+      cuteCall(this, &p, &textItem, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawTextItem(p, textItem);
   }
@@ -326,10 +329,10 @@ public:
       const QPixmap &pixmap,
       const QPointF &s) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQPaintEngineCall16 call = reinterpret_cast<CuteQPaintEngineCall16>(taken[16]);
-      call(this, &r, &pixmap, &s, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall16 cuteCall = reinterpret_cast<CuteQPaintEngineCall16>(taken[16]);
+      cuteCall(this, &r, &pixmap, &s, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawTiledPixmap(r, pixmap, s);
   }
@@ -342,10 +345,10 @@ public:
       const QRectF &sr,
       Qt::ImageConversionFlags flags) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQPaintEngineCall17 call = reinterpret_cast<CuteQPaintEngineCall17>(taken[17]);
-      call(this, &r, &pm, &sr, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall17 cuteCall = reinterpret_cast<CuteQPaintEngineCall17>(taken[17]);
+      cuteCall(this, &r, &pm, &sr, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintEngine::drawImage(r, pm, sr, flags);
   }
@@ -353,10 +356,10 @@ public:
   //  QPoint QPaintEngine::coordinateOffset() const
   QPoint coordinateOffset() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQPaintEngineCall18 call = reinterpret_cast<CuteQPaintEngineCall18>(taken[18]);
-      const QPoint * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall18 cuteCall = reinterpret_cast<CuteQPaintEngineCall18>(taken[18]);
+      const QPoint * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPaintEngine::coordinateOffset();
   }
@@ -364,21 +367,21 @@ public:
   //  Type QPaintEngine::type() const
   QPaintEngine::Type type() const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQPaintEngineCall19 call = reinterpret_cast<CuteQPaintEngineCall19>(taken[19]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine::Type>(given);
+      int cuteHandled = 0;
+      CuteQPaintEngineCall19 cuteCall = reinterpret_cast<CuteQPaintEngineCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine::Type>(cuteGiven);
     }
-    return {};
+    return QPaintEngine::Type();
   }
 
   //  QPixmap QPaintEngine::createPixmap(QSize size)
   QPixmap createPixmap(QSize size) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQPaintEngineCall20 call = reinterpret_cast<CuteQPaintEngineCall20>(taken[20]);
-      const QPixmap * given = call(this, &size, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall20 cuteCall = reinterpret_cast<CuteQPaintEngineCall20>(taken[20]);
+      const QPixmap * cuteGiven = cuteCall(this, &size, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPaintEngine::createPixmap(size);
   }
@@ -389,27 +392,14 @@ public:
       QImage image,
       Qt::ImageConversionFlags flags) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQPaintEngineCall21 call = reinterpret_cast<CuteQPaintEngineCall21>(taken[21]);
-      const QPixmap * given = call(this, &image, static_cast<int>(flags.toInt()), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPaintEngineCall21 cuteCall = reinterpret_cast<CuteQPaintEngineCall21>(taken[21]);
+      const QPixmap * cuteGiven = cuteCall(this, &image, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPaintEngine::createPixmapFromImage(image, flags);
   }
 };
-
-//  QPaintEnginePrivate *QPaintEngine::d_func()
-extern "C" Q_DECL_EXPORT
-QPaintEnginePrivate *ritual_ZN12QPaintEngine6d_funcEv(QPaintEngine *self) {
-  return self->d_func();
-}
-
-//  const QPaintEnginePrivate *QPaintEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPaintEnginePrivate *ritual_ZNK12QPaintEngine6d_funcEv(
-    const QPaintEngine *self) {
-  return self->d_func();
-}
 
 //  QPaintEngine::QPaintEngine(PaintEngineFeatures features)
 extern "C" Q_DECL_EXPORT
@@ -468,6 +458,14 @@ void ritual_ZN12QPaintEngine9drawRectsEPK5QRecti(
   self->drawRects(rects, rectCount);
 }
 
+//  void QPaintEngine::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti(
+    QPaintEngine *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
 //  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPaintEngine9drawRectsEPK6QRectFi(
@@ -475,6 +473,14 @@ void ritual_ZN12QPaintEngine9drawRectsEPK6QRectFi(
     const QRectF *rects,
     int rectCount) {
   self->drawRects(rects, rectCount);
+}
+
+//  void QPaintEngine::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi(
+    QPaintEngine *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
 }
 
 //  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
@@ -486,6 +492,14 @@ void ritual_ZN12QPaintEngine9drawLinesEPK5QLinei(
   self->drawLines(lines, lineCount);
 }
 
+//  void QPaintEngine::drawLines(const QList<QLine> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei(
+    QPaintEngine *self,
+    const QList<QLine> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
 //  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPaintEngine9drawLinesEPK6QLineFi(
@@ -493,6 +507,14 @@ void ritual_ZN12QPaintEngine9drawLinesEPK6QLineFi(
     const QLineF *lines,
     int lineCount) {
   self->drawLines(lines, lineCount);
+}
+
+//  void QPaintEngine::drawLines(const QList<QLineF> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi(
+    QPaintEngine *self,
+    const QList<QLineF> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
 }
 
 //  void QPaintEngine::drawEllipse(const QRectF &r)
@@ -528,6 +550,14 @@ void ritual_ZN12QPaintEngine10drawPointsEPK7QPointFi(
   self->drawPoints(points, pointCount);
 }
 
+//  void QPaintEngine::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi(
+    QPaintEngine *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
 //  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPaintEngine10drawPointsEPK6QPointi(
@@ -535,6 +565,14 @@ void ritual_ZN12QPaintEngine10drawPointsEPK6QPointi(
     const QPoint *points,
     int pointCount) {
   self->drawPoints(points, pointCount);
+}
+
+//  void QPaintEngine::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi(
+    QPaintEngine *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
 }
 
 //  void QPaintEngine::drawPolygon(const QPointF *points, int pointCount,
@@ -548,6 +586,16 @@ void ritual_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE(
   self->drawPolygon(points, pointCount, mode);
 }
 
+//  void QPaintEngine::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE(
+    QPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
 //  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
 //      PolygonDrawMode mode)
 extern "C" Q_DECL_EXPORT
@@ -557,6 +605,16 @@ void ritual_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE(
     int pointCount,
     QPaintEngine::PolygonDrawMode mode) {
   self->drawPolygon(points, pointCount, mode);
+}
+
+//  void QPaintEngine::drawPolygon(const QList<QPoint> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE(
+    QPaintEngine *self,
+    const QList<QPoint> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
 }
 
 //  void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm, const
@@ -747,29 +805,68 @@ QPixmap *ritual_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt19Ima
           QFlags<Qt::ImageConversionFlag>::fromInt(flags)));
 }
 
-//  QPaintEngine::QPaintEngine(QPaintEnginePrivate &data, PaintEngineFeatures
-//      devcaps)
+//  reads the data member QPaintEngineState * QPaintEngine::state
 extern "C" Q_DECL_EXPORT
-QPaintEngine *ritual_ZN12QPaintEngineC1ER19QPaintEnginePrivate6QFlagsINS_18PaintEngineFeatureEE(
-    QPaintEnginePrivate *data,
-    int devcaps) {
-  return new CuteQPaintEngine(
-      *data,
-      QFlags<QPaintEngine::PaintEngineFeature>::fromInt(devcaps));
+QPaintEngineState *ritual_get_12QPaintEngine5state(QPaintEngine *self) {
+  return self->state;
 }
 
-//  void QPaintEngine::setAutoDestruct(bool autoDestr)
+//  writes the data member QPaintEngineState * QPaintEngine::state
 extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPaintEngine15setAutoDestructEb(
+void ritual_set_12QPaintEngine5state(
     QPaintEngine *self,
-    bool autoDestr) {
-  self->setAutoDestruct(autoDestr);
+    QPaintEngineState *value) {
+  self->state = value;
 }
 
-//  bool QPaintEngine::autoDestruct() const
+//  reads the data member PaintEngineFeatures QPaintEngine::gccaps
 extern "C" Q_DECL_EXPORT
-bool ritual_ZNK12QPaintEngine12autoDestructEv(const QPaintEngine *self) {
-  return self->autoDestruct();
+int ritual_get_12QPaintEngine6gccaps(QPaintEngine *self) {
+  return static_cast<int>(self->gccaps.toInt());
+}
+
+//  writes the data member PaintEngineFeatures QPaintEngine::gccaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine6gccaps(QPaintEngine *self, int value) {
+  self->gccaps = QFlags<QPaintEngine::PaintEngineFeature>::fromInt(value);
+}
+
+//  reads the data member uint QPaintEngine::active
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine6active(QPaintEngine *self) {
+  return self->active;
+}
+
+//  writes the data member uint QPaintEngine::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine6active(QPaintEngine *self, uint value) {
+  self->active = value;
+}
+
+//  reads the data member uint QPaintEngine::selfDestruct
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine12selfDestruct(QPaintEngine *self) {
+  return self->selfDestruct;
+}
+
+//  writes the data member uint QPaintEngine::selfDestruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine12selfDestruct(
+    QPaintEngine *self,
+    uint value) {
+  self->selfDestruct = value;
+}
+
+//  reads the data member uint QPaintEngine::extended
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine8extended(QPaintEngine *self) {
+  return self->extended;
+}
+
+//  writes the data member uint QPaintEngine::extended
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine8extended(QPaintEngine *self, uint value) {
+  self->extended = value;
 }
 
 //  a Python function taken by a CuteQPaintEngine, for the function named by
@@ -780,6 +877,12 @@ bool ritual_take_QPaintEngine(
     const char *key,
     void *call) {
   return static_cast<CuteQPaintEngine *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPaintEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPaintEngine() {
+  return new QMetaType(QMetaType::fromType<QPaintEngine>());
 }
 
 //  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
@@ -945,155 +1048,4 @@ QPixmap *ritual_own_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt1
       self->QPaintEngine::createPixmapFromImage(
           *image,
           QFlags<Qt::ImageConversionFlag>::fromInt(flags)));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qline.h>
-#include <QtCore/qlist.h>
-
-//  void QPaintEngine::drawRects(const QList<QRect> &rects)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti(
-    QPaintEngine *self,
-    const QList<QRect> *rects) {
-  self->drawRects(rects->constData(), int(rects->size()));
-}
-
-//  void QPaintEngine::drawRects(const QList<QRectF> &rects)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi(
-    QPaintEngine *self,
-    const QList<QRectF> *rects) {
-  self->drawRects(rects->constData(), int(rects->size()));
-}
-
-//  void QPaintEngine::drawLines(const QList<QLine> &lines)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei(
-    QPaintEngine *self,
-    const QList<QLine> *lines) {
-  self->drawLines(lines->constData(), int(lines->size()));
-}
-
-//  void QPaintEngine::drawLines(const QList<QLineF> &lines)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi(
-    QPaintEngine *self,
-    const QList<QLineF> *lines) {
-  self->drawLines(lines->constData(), int(lines->size()));
-}
-
-//  void QPaintEngine::drawPoints(const QList<QPointF> &points)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi(
-    QPaintEngine *self,
-    const QList<QPointF> *points) {
-  self->drawPoints(points->constData(), int(points->size()));
-}
-
-//  void QPaintEngine::drawPoints(const QList<QPoint> &points)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi(
-    QPaintEngine *self,
-    const QList<QPoint> *points) {
-  self->drawPoints(points->constData(), int(points->size()));
-}
-
-//  void QPaintEngine::drawPolygon(const QList<QPointF> &points,
-//      PolygonDrawMode mode)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE(
-    QPaintEngine *self,
-    const QList<QPointF> *points,
-    QPaintEngine::PolygonDrawMode mode) {
-  self->drawPolygon(points->constData(), int(points->size()), mode);
-}
-
-//  void QPaintEngine::drawPolygon(const QList<QPoint> &points,
-//      PolygonDrawMode mode)
-extern "C" Q_DECL_EXPORT
-void ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE(
-    QPaintEngine *self,
-    const QList<QPoint> *points,
-    QPaintEngine::PolygonDrawMode mode) {
-  self->drawPolygon(points->constData(), int(points->size()), mode);
-}
-
-//  reads the data member QPaintEngineState * QPaintEngine::state
-extern "C" Q_DECL_EXPORT
-QPaintEngineState *ritual_get_12QPaintEngine5state(QPaintEngine *self) {
-  return self->state;
-}
-
-//  writes the data member QPaintEngineState * QPaintEngine::state
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintEngine5state(
-    QPaintEngine *self,
-    QPaintEngineState *value) {
-  self->state = value;
-}
-
-//  reads the data member PaintEngineFeatures QPaintEngine::gccaps
-extern "C" Q_DECL_EXPORT
-int ritual_get_12QPaintEngine6gccaps(QPaintEngine *self) {
-  return static_cast<int>(self->gccaps.toInt());
-}
-
-//  writes the data member PaintEngineFeatures QPaintEngine::gccaps
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintEngine6gccaps(QPaintEngine *self, int value) {
-  self->gccaps = QFlags<QPaintEngine::PaintEngineFeature>::fromInt(value);
-}
-
-//  reads the data member uint QPaintEngine::active
-extern "C" Q_DECL_EXPORT
-uint ritual_get_12QPaintEngine6active(QPaintEngine *self) {
-  return self->active;
-}
-
-//  writes the data member uint QPaintEngine::active
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintEngine6active(QPaintEngine *self, uint value) {
-  self->active = value;
-}
-
-//  reads the data member uint QPaintEngine::selfDestruct
-extern "C" Q_DECL_EXPORT
-uint ritual_get_12QPaintEngine12selfDestruct(QPaintEngine *self) {
-  return self->selfDestruct;
-}
-
-//  writes the data member uint QPaintEngine::selfDestruct
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintEngine12selfDestruct(
-    QPaintEngine *self,
-    uint value) {
-  self->selfDestruct = value;
-}
-
-//  reads the data member uint QPaintEngine::extended
-extern "C" Q_DECL_EXPORT
-uint ritual_get_12QPaintEngine8extended(QPaintEngine *self) {
-  return self->extended;
-}
-
-//  writes the data member uint QPaintEngine::extended
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPaintEngine8extended(QPaintEngine *self, uint value) {
-  self->extended = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPaintEngine, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPaintEngine() {
-  return new QMetaType(QMetaType::fromType<QPaintEngine>());
 }

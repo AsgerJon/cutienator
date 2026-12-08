@@ -370,7 +370,7 @@ class QDragMoveEvent(QDropEvent):
         'ritual_ZN14QDragMoveEventC1E7QPointF6QFlagsIN2Qt10DropActionEEPK9Q'
         'MimeDataS1_INS2_11MouseButtonEES1_INS2_16KeyboardModifierEEN6QEven'
         't4TypeE',
-        self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
+        self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value, type.value,
     ))
 

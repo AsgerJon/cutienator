@@ -45,10 +45,10 @@ class QClipPlane(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QClipPlane that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'planeIndex',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'planeIndex',
   'normal', 'distance', 'setPlaneIndex', 'setNormal', 'setDistance',
-  'planeIndexChanged', 'normalChanged', 'distanceChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'planeIndexChanged', 'normalChanged', 'distanceChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +59,11 @@ class QClipPlane(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QClipPlane::~QClipPlane()': the destructor: Python
     never removes a C++ Qt3DRender::QClipPlane.
-  - Qt's 'const QClipPlanePrivate *Qt3DRender::QClipPlane::d_func() const':
-    takes in Python what 'QClipPlanePrivate
-    *Qt3DRender::QClipPlane::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -407,22 +404,3 @@ class QClipPlane(Qt3DRender.QRenderState):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QClipPlane15distanceChangedEf', distance,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QClipPlanePrivate]:
-    """
-    Calls Qt's 'QClipPlanePrivate *Qt3DRender::QClipPlane::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qclipplane.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QClipPlanePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QClipPlanePrivate *Qt3DRender::QClipPlane::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QClipPlane6d_funcEv',
-    )
-    return Qt3DRender.QClipPlanePrivate._cuteAt(address)

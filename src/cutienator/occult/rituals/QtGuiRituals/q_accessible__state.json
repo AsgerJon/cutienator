@@ -6,8 +6,8 @@
   "sigils": {
     "ritual_ZN11QAccessible5StateC1Ev": ["address"],
     "ritual_ZeqRKN11QAccessible5StateES2_": ["bool", "address", "address"],
-    "ritual_ZN11QAccessible5StateD1Ev": ["nothing", "address"],
     "ritual_ZN11QAccessible5StateC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QAccessible5StateD1Ev": ["nothing", "address"],
     "ritual_get_11QAccessible5State8disabled": [
       "unsigned long long", "address"
     ],
@@ -180,7 +180,9 @@
     "ritual_set_11QAccessible5State8hasPopup": [
       "nothing", "address", "unsigned long long"
     ],
-    "ritual_get_11QAccessible5State5modal": ["unsigned long long", "address"],
+    "ritual_get_11QAccessible5State5modal": [
+      "unsigned long long", "address"
+    ],
     "ritual_set_11QAccessible5State5modal": [
       "nothing", "address", "unsigned long long"
     ],

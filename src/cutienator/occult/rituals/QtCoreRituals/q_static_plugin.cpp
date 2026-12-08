@@ -3,6 +3,7 @@
 #include <QtCore/qplugin.h>
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
 //      QtPluginMetaDataFunction m)
@@ -22,10 +23,34 @@ QJsonObject *ritual_ZNK13QStaticPlugin8metaDataEv(
   return new QJsonObject(self->metaData());
 }
 
+//  QStaticPlugin::QStaticPlugin(const QStaticPlugin &other)
+extern "C" Q_DECL_EXPORT
+QStaticPlugin *ritual_ZN13QStaticPluginC1ERKS_(const QStaticPlugin *other) {
+  return new QStaticPlugin(*other);
+}
+
 //  QStaticPlugin::~QStaticPlugin()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13QStaticPluginD1Ev(QStaticPlugin *self) {
   delete self;
+}
+
+//  reads the data member QtPluginInstanceFunction QStaticPlugin::instance
+extern "C" Q_DECL_EXPORT
+void *ritual_get_13QStaticPlugin8instance(QStaticPlugin *self) {
+  return reinterpret_cast<void *>(self->instance);
+}
+
+//  writes the data member QtPluginInstanceFunction QStaticPlugin::instance
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStaticPlugin8instance(QStaticPlugin *self, void *value) {
+  self->instance = reinterpret_cast<QtPluginInstanceFunction>(value);
+}
+
+//  the QMetaType of QStaticPlugin, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStaticPlugin() {
+  return new QMetaType(QMetaType::fromType<QStaticPlugin>());
 }
 
 //  QList<QStaticPlugin>::QList()
@@ -60,68 +85,6 @@ QStaticPlugin *ritual_list_at_QStaticPlugin(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QStaticPlugin(QList<QStaticPlugin> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QStaticPlugin::QStaticPlugin(const QStaticPlugin &other)
-extern "C" Q_DECL_EXPORT
-QStaticPlugin *ritual_ZN13QStaticPluginC1ERKS_(const QStaticPlugin *other) {
-  return new QStaticPlugin(*other);
-}
-
-//  reads the data member QtPluginInstanceFunction QStaticPlugin::instance
-extern "C" Q_DECL_EXPORT
-void *ritual_get_13QStaticPlugin8instance(QStaticPlugin *self) {
-  return reinterpret_cast<void *>(self->instance);
-}
-
-//  writes the data member QtPluginInstanceFunction QStaticPlugin::instance
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStaticPlugin8instance(QStaticPlugin *self, void *value) {
-  self->instance = reinterpret_cast<QtPluginInstanceFunction>(value);
-}
-
-//  reads the data member qsizetype QStaticPlugin::rawMetaDataSize
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_13QStaticPlugin15rawMetaDataSize(QStaticPlugin *self) {
-  return self->rawMetaDataSize;
-}
-
-//  writes the data member qsizetype QStaticPlugin::rawMetaDataSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStaticPlugin15rawMetaDataSize(
-    QStaticPlugin *self,
-    qsizetype value) {
-  self->rawMetaDataSize = value;
-}
-
-//  reads the data member const void * QStaticPlugin::rawMetaData
-extern "C" Q_DECL_EXPORT
-const void *ritual_get_13QStaticPlugin11rawMetaData(QStaticPlugin *self) {
-  return self->rawMetaData;
-}
-
-//  writes the data member const void * QStaticPlugin::rawMetaData
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QStaticPlugin11rawMetaData(
-    QStaticPlugin *self,
-    const void *value) {
-  self->rawMetaData = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QStaticPlugin, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QStaticPlugin() {
-  return new QMetaType(QMetaType::fromType<QStaticPlugin>());
 }
 
 //  the QMetaType of QList<QStaticPlugin>, as QMetaType::fromType gives it

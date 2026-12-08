@@ -31,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QFocusEvent, QFont, QInputMethodEvent, QKeyEvent
   from ..QtGui import QMouseEvent, QPagedPaintDevice, QPaintEvent
   from ..QtGui import QResizeEvent, QShowEvent, QTextCharFormat, QWheelEvent
-  from . import QMenu, QTextEditPrivate
+  from . import QMenu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -56,7 +56,6 @@ else:
   QResizeEvent = WAIT['QResizeEvent']
   QShowEvent = WAIT['QShowEvent']
   QTextCharFormat = WAIT['QTextCharFormat']
-  QTextEditPrivate = WAIT['QTextEditPrivate']
   QTimerEvent = WAIT['QTimerEvent']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
@@ -79,9 +78,9 @@ class QTextEdit(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QTextEdit that has a ritual and that Python can call
-  so far, 124 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
-  'document', 'setPlaceholderText', 'placeholderText', 'setTextCursor',
-  'textCursor', 'isReadOnly', 'setReadOnly', 'setTextInteractionFlags',
+  so far, 123 names in all: 'metaObject', 'tr', 'setDocument', 'document',
+  'setPlaceholderText', 'placeholderText', 'setTextCursor', 'textCursor',
+  'isReadOnly', 'setReadOnly', 'setTextInteractionFlags',
   'textInteractionFlags', 'fontPointSize', 'fontFamily', 'fontWeight',
   'fontUnderline', 'fontItalic', 'textColor', 'textBackgroundColor',
   'currentFont', 'alignment', 'mergeCurrentCharFormat',
@@ -111,7 +110,7 @@ class QTextEdit(QAbstractScrollArea):
   'focusInEvent', 'focusOutEvent', 'showEvent', 'changeEvent', 'wheelEvent',
   'createMimeDataFromSelection', 'canInsertFromMimeData',
   'insertFromMimeData', 'inputMethodEvent', 'scrollContentsBy',
-  'doSetTextCursor', 'zoomInF'. It can be made from Python, in 3 ways; see
+  'doSetTextCursor', 'zoomInF'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -121,15 +120,13 @@ class QTextEdit(QAbstractScrollArea):
     inner workings.
   - Qt's 'int QTextEdit::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QTextEditPrivate *QTextEdit::d_func() const': takes in Python
-    what 'QTextEditPrivate *QTextEdit::d_func()' takes.
   - Qt's 'QTextEdit::~QTextEdit()': the destructor: Python never removes a
     C++ QTextEdit.
 
   What has no ritual
   ------------------
 
-  4 of the 139 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 139 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1832,36 +1829,6 @@ class QTextEdit(QAbstractScrollArea):
         text, self._addressOf(parent),
     ))
 
-  @overload(QTextEditPrivate, QWidget)
-  @overload(QTextEditPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QTextEditPrivate,
-      parent: Optional[QWidget],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QTextEdit::QTextEdit(QTextEditPrivate
-    &dd, QWidget *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#QTextEdit
-
-    Parameters
-    ----------
-
-    dd : QTextEditPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextEdit::QTextEdit(QTextEditPrivate &dd, QWidget *parent)
-    self._noteCreation(QTextEdit, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QTextEditC1ER16QTextEditPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1881,24 +1848,6 @@ class QTextEdit(QAbstractScrollArea):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QTextEditPrivate]:
-    """
-    Calls Qt's 'QTextEditPrivate *QTextEdit::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTextEditPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextEditPrivate *QTextEdit::d_func()
-    address = self.uglySide.call('ritual_ZN9QTextEdit6d_funcEv')
-    from . import QTextEditPrivate
-    return QTextEditPrivate._cuteAt(address)
 
   @overload(QTextCharFormat)
   def mergeCurrentCharFormat(self, modifier: QTextCharFormat) -> None:

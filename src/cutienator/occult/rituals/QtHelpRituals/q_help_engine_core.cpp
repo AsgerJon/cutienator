@@ -746,20 +746,7 @@ void ritual_drop_QHelpEngineCore__QFuture_QStringList(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QHelpEngineCorePrivate * QHelpEngineCore::d
-extern "C" Q_DECL_EXPORT
-QHelpEngineCorePrivate *ritual_get_15QHelpEngineCore1d(
-    QHelpEngineCore *self) {
-  return self->d;
-}
 
-//  writes the data member QHelpEngineCorePrivate * QHelpEngineCore::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QHelpEngineCore1d(
-    QHelpEngineCore *self,
-    QHelpEngineCorePrivate *value) {
-  self->d = value;
-}
 
 //  Added by hand on 2026-12-07: the rituals of the two QFuture types the
 //  functions above give, for the cute QFuture (QtCore/_q_future.py), under

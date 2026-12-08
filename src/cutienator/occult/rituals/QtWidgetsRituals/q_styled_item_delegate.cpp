@@ -6,9 +6,7 @@
 #include <QtWidgets/qstyleditemdelegate.h>
 #include <QtCore/qstring.h>
 #include <QtWidgets/qstyleoption.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlocale.h>
@@ -722,20 +720,6 @@ bool ritual_ZN19QStyledItemDelegate11editorEventEP6QEventP18QAbstractItemModelRK
     const QStyleOptionViewItem *option,
     const QModelIndex *index) {
   return self->editorEvent(event, model, *option, *index);
-}
-
-//  QStyledItemDelegatePrivate *QStyledItemDelegate::d_func()
-extern "C" Q_DECL_EXPORT
-QStyledItemDelegatePrivate *ritual_ZN19QStyledItemDelegate6d_funcEv(
-    QStyledItemDelegate *self) {
-  return self->d_func();
-}
-
-//  const QStyledItemDelegatePrivate *QStyledItemDelegate::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStyledItemDelegatePrivate *ritual_ZNK19QStyledItemDelegate6d_funcEv(
-    const QStyledItemDelegate *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQStyledItemDelegate, for the function

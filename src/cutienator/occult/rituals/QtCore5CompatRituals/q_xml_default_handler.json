@@ -167,10 +167,6 @@
     "ritual_own_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInputSource": [
       "bool", "address", "text", "text", "address"
     ],
-    "ritual_get_18QXmlDefaultHandler8unusable": ["address", "address"],
-    "ritual_set_18QXmlDefaultHandler8unusable": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QXmlDefaultHandler": ["address"]
   }
 }

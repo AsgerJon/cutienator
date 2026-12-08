@@ -57,10 +57,6 @@
     "ritual_ZN10Qt3DExtras14QPhongMaterial16shininessChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras14QPhongMaterial6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DExtras14QPhongMaterial6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QPhongMaterial": [
       "bool", "address", "chars", "address"
     ],

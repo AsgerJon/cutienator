@@ -62,9 +62,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK16QGeoRouteRequest13departureTimeEv": ["address", "address"],
-    "ritual_ZNK16QGeoRouteRequest7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_drop_QGeoRouteRequest__QList_QGeoRouteRequest_FeatureType": [
       "nothing", "address"
     ],

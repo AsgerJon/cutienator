@@ -19,9 +19,9 @@
     "ritual_ZN14QSensorManager17setDefaultBackendERK10QByteArrayS2_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSensorManagerD1Ev": ["nothing", "address"],
     "ritual_ZN14QSensorManagerC1Ev": ["address"],
     "ritual_ZN14QSensorManagerC1ERKS_": ["address", "address"],
+    "ritual_ZN14QSensorManagerD1Ev": ["nothing", "address"],
     "ritual_meta_type_QSensorManager": ["address"]
   }
 }

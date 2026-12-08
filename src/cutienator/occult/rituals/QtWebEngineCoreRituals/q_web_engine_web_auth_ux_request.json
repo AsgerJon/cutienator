@@ -42,13 +42,6 @@
     "ritual_ZN26QWebEngineWebAuthUxRequest6setPinERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN26QWebEngineWebAuthUxRequestC1EP33QWebEngineWebAuthUxRequestPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN26QWebEngineWebAuthUxRequest6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QWebEngineWebAuthUxRequest6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QWebEngineWebAuthUxRequest": [
       "bool", "address", "chars", "address"
     ],

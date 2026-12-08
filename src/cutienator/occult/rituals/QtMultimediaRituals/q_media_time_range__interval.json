@@ -27,16 +27,9 @@
     "ritual_ZneN15QMediaTimeRange8IntervalES0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN15QMediaTimeRange8IntervalD1Ev": ["nothing", "address"],
     "ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_": ["address", "address"],
-    "ritual_get_15QMediaTimeRange8Interval1s": ["long long", "address"],
-    "ritual_set_15QMediaTimeRange8Interval1s": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_get_15QMediaTimeRange8Interval1e": ["long long", "address"],
-    "ritual_set_15QMediaTimeRange8Interval1e": [
-      "nothing", "address", "long long"
-    ],
+    "ritual_ZN15QMediaTimeRange8IntervalD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QMediaTimeRange_Interval": ["address"],
     "ritual_list_make_QMediaTimeRange__Interval": ["address"],
     "ritual_list_add_QMediaTimeRange__Interval": [
       "nothing", "address", "address"
@@ -46,7 +39,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QMediaTimeRange__Interval": ["nothing", "address"],
-    "ritual_meta_type_QMediaTimeRange_Interval": ["address"],
     "ritual_list_meta_type_QMediaTimeRange__Interval": ["address"],
     "ritual_list_meta_sequence_QMediaTimeRange__Interval": ["address"]
   }

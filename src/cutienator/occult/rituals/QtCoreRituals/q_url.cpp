@@ -539,11 +539,6 @@ bool ritual_ZgeRK4QUrlS1_(const QUrl *lhs, const QUrl *rhs) {
   return operator>=(*lhs, *rhs);
 }
 
-//  void QUrl::detachToClear()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN4QUrl13detachToClearEv(QUrl *self) {
-  self->detachToClear();
-}
 
 //  DataPtr &QUrl::data_ptr()
 extern "C" Q_DECL_EXPORT
@@ -585,17 +580,7 @@ void ritual_list_drop_QUrl(QList<QUrl> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QUrlPrivate * QUrl::d
-extern "C" Q_DECL_EXPORT
-QUrlPrivate *ritual_get_4QUrl1d(QUrl *self) {
-  return self->d;
-}
 
-//  writes the data member QUrlPrivate * QUrl::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_4QUrl1d(QUrl *self, QUrlPrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

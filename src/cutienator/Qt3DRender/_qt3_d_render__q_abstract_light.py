@@ -15,7 +15,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,10 +45,10 @@ class QAbstractLight(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractLight that has a ritual and
-  that Python can call so far, 10 names in all: 'metaObject', 'tr', 'type',
+  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'type',
   'color', 'intensity', 'setColor', 'setIntensity', 'colorChanged',
-  'intensityChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'intensityChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QAbstractLight(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractLight::~QAbstractLight()': the destructor:
     Python never removes a C++ Qt3DRender::QAbstractLight.
-  - Qt's 'const QAbstractLightPrivate *Qt3DRender::QAbstractLight::d_func()
-    const': takes in Python what 'QAbstractLightPrivate
-    *Qt3DRender::QAbstractLight::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -306,42 +302,6 @@ class QAbstractLight(Qt3DCore.QComponent):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DRender.QAbstractLightPrivate'])
-  @overload(WAIT['Qt3DRender.QAbstractLightPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QAbstractLightPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QAbstractLightPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QAbstractLight::QAbstractLight(QAbstractLightPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstractlight.html#QAbstractLight
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QAbstractLightPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QAbstractLight::QAbstractLight(QAbstractLightPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractLight, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender14QAbstractLightC1ERNS_21QAbstractLightPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,23 +364,3 @@ class QAbstractLight(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender14QAbstractLight16intensityChangedEf',
         intensity,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QAbstractLightPrivate]:
-    """
-    Calls Qt's 'QAbstractLightPrivate *Qt3DRender::QAbstractLight::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstractlight.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QAbstractLightPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractLightPrivate *Qt3DRender::QAbstractLight::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QAbstractLight6d_funcEv',
-    )
-    return Qt3DRender.QAbstractLightPrivate._cuteAt(address)

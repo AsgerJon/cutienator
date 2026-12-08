@@ -4,9 +4,9 @@
     "QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QMetaObject4DataD1Ev": ["nothing", "address"],
     "ritual_ZN11QMetaObject4DataC1Ev": ["address"],
     "ritual_ZN11QMetaObject4DataC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QMetaObject4DataD1Ev": ["nothing", "address"],
     "ritual_get_11QMetaObject4Data9superdata": ["address", "address"],
     "ritual_set_11QMetaObject4Data9superdata": [
       "nothing", "address", "address"
@@ -25,10 +25,6 @@
       "address", "address"
     ],
     "ritual_set_11QMetaObject4Data18relatedMetaObjects": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_11QMetaObject4Data9metaTypes": ["address", "address"],
-    "ritual_set_11QMetaObject4Data9metaTypes": [
       "nothing", "address", "address"
     ],
     "ritual_get_11QMetaObject4Data9extradata": ["address", "address"],

@@ -390,205 +390,6 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, object, Qt.ConnectionType, int, object, object, object)
-  def invokeImpl(
-      self_: QMetaMethod,
-      target: object,
-      connectionType: Qt.ConnectionType,
-      paramCount: int,
-      parameters: object,
-      typeNames: object,
-      metaTypes: object,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
-    Qt::ConnectionType a2, qsizetype paramCount, const void *const
-    *parameters, const char *const *typeNames, const
-    QtPrivate::QMetaTypeInterface *const *metaTypes)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#invokeImpl
-
-    Parameters
-    ----------
-
-    self_ : QMetaMethod
-      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
-      Python's own.
-
-    target : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    connectionType : Qt.ConnectionType
-      Passed on as its number.
-
-    paramCount : int
-      Passed on as it is.
-
-    parameters : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
-
-    typeNames : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of texts,
-      each a str or bytes, is passed on as the addresses of the texts, each
-      ending in a zero byte. An int is taken as an address and passed on as
-      it is, and None as no address.
-
-    metaTypes : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
-    """
-    #  bool QMetaMethod::invokeImpl(QMetaMethod self_, void *target,
-    #      Qt::ConnectionType a2, qsizetype paramCount, const void *const
-    #      *parameters, const char *const *typeNames, const
-    #      QtPrivate::QMetaTypeInterface *const *metaTypes)
-    target = CuteMixin._memoryOf(target, None, True)
-    parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, False)
-    typeNames = CuteMixin._memoryOf(typeNames, ctypes.c_char_p, False)
-    metaTypes = CuteMixin._memoryOf(metaTypes, ctypes.c_void_p, False)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QMetaMethod10invokeImplES_PvN2Qt14ConnectionTypeExPKPKv'
-        'PKPKcPKPKN9QtPrivate18QMetaTypeInterfaceE',
-        CuteMixin._valueOf(self_), target[0], connectionType.value,
-        paramCount, parameters[0], typeNames[0], metaTypes[0],
-    )
-
-  @staticmethod
-  @overload(QMetaObject, object)
-  @overload(NoneType, object)
-  def fromSignalImpl(
-      metaObject: Optional[QMetaObject],
-      signal: object,
-  ) -> QMetaMethod:
-    """
-    Calls Qt's 'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject
-    *a0, void **a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#fromSignalImpl
-
-    Parameters
-    ----------
-
-    metaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    signal : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    Returns
-    -------
-
-    QMetaMethod
-      A new cute QMetaMethod around the copy Qt gave back. Python owns it.
-    """
-    #  QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void
-    #      **a1)
-    signal = CuteMixin._memoryOf(signal, ctypes.c_void_p, True)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QMetaMethod14fromSignalImplEPK11QMetaObjectPPv',
-        CuteMixin._addressOf(metaObject, 'QMetaObject'), signal[0],
-    )
-    return QMetaMethod._cuteOwning(address)
-
-  @staticmethod
-  @overload(QMetaObject, int)
-  @overload(NoneType, int)
-  def fromRelativeMethodIndex(
-      mobj: Optional[QMetaObject],
-      index: int,
-  ) -> QMetaMethod:
-    """
-    Calls Qt's 'QMetaMethod QMetaMethod::fromRelativeMethodIndex(const
-    QMetaObject *mobj, int index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmetamethod.html#fromRelativeMethodIndex
-
-    Parameters
-    ----------
-
-    mobj : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    index : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QMetaMethod
-      A new cute QMetaMethod around the copy Qt gave back. Python owns it.
-    """
-    #  QMetaMethod QMetaMethod::fromRelativeMethodIndex(const QMetaObject
-    #      *mobj, int index)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QMetaMethod23fromRelativeMethodIndexEPK11QMetaObjecti',
-        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
-    )
-    return QMetaMethod._cuteOwning(address)
-
-  @staticmethod
-  @overload(QMetaObject, int)
-  @overload(NoneType, int)
-  def fromRelativeConstructorIndex(
-      mobj: Optional[QMetaObject],
-      index: int,
-  ) -> QMetaMethod:
-    """
-    Calls Qt's 'QMetaMethod QMetaMethod::fromRelativeConstructorIndex(const
-    QMetaObject *mobj, int index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmetamethod.html#fromRelativeConstructorIndex
-
-    Parameters
-    ----------
-
-    mobj : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    index : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QMetaMethod
-      A new cute QMetaMethod around the copy Qt gave back. Python owns it.
-    """
-    #  QMetaMethod QMetaMethod::fromRelativeConstructorIndex(const
-    #      QMetaObject *mobj, int index)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QMetaMethod28fromRelativeConstructorIndexEPK11QMetaObje'
-        'cti',
-        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
-    )
-    return QMetaMethod._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1072,7 +873,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod6invokeEP7QObjectN2Qt14ConnectionTypeE22QGe'
         'nericReturnArgument16QGenericArgumentS5_S5_S5_S5_S5_S5_S5_S5_S5_',
-        self._addressOf(object, 'QObject'), connectionType.value,
+        self._addressOf(object), connectionType.value,
         self._valueOf(returnValue), self._valueOf(val0), self._valueOf(val1),
         self._valueOf(val2), self._valueOf(val3), self._valueOf(val4),
         self._valueOf(val5), self._valueOf(val6), self._valueOf(val7),
@@ -1174,7 +975,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod6invokeEP7QObject22QGenericReturnArgument16'
         'QGenericArgumentS3_S3_S3_S3_S3_S3_S3_S3_S3_',
-        self._addressOf(object, 'QObject'), self._valueOf(returnValue),
+        self._addressOf(object), self._valueOf(returnValue),
         self._valueOf(val0), self._valueOf(val1), self._valueOf(val2),
         self._valueOf(val3), self._valueOf(val4), self._valueOf(val5),
         self._valueOf(val6), self._valueOf(val7), self._valueOf(val8),
@@ -1274,11 +1075,10 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod6invokeEP7QObjectN2Qt14ConnectionTypeE16QGe'
         'nericArgumentS4_S4_S4_S4_S4_S4_S4_S4_S4_',
-        self._addressOf(object, 'QObject'), connectionType.value,
-        self._valueOf(val0), self._valueOf(val1), self._valueOf(val2),
-        self._valueOf(val3), self._valueOf(val4), self._valueOf(val5),
-        self._valueOf(val6), self._valueOf(val7), self._valueOf(val8),
-        self._valueOf(val9),
+        self._addressOf(object), connectionType.value, self._valueOf(val0),
+        self._valueOf(val1), self._valueOf(val2), self._valueOf(val3),
+        self._valueOf(val4), self._valueOf(val5), self._valueOf(val6),
+        self._valueOf(val7), self._valueOf(val8), self._valueOf(val9),
     )
 
   @overload(
@@ -1369,10 +1169,10 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod6invokeEP7QObject16QGenericArgumentS2_S2_S2'
         '_S2_S2_S2_S2_S2_S2_',
-        self._addressOf(object, 'QObject'), self._valueOf(val0),
-        self._valueOf(val1), self._valueOf(val2), self._valueOf(val3),
-        self._valueOf(val4), self._valueOf(val5), self._valueOf(val6),
-        self._valueOf(val7), self._valueOf(val8), self._valueOf(val9),
+        self._addressOf(object), self._valueOf(val0), self._valueOf(val1),
+        self._valueOf(val2), self._valueOf(val3), self._valueOf(val4),
+        self._valueOf(val5), self._valueOf(val6), self._valueOf(val7),
+        self._valueOf(val8), self._valueOf(val9),
     )
 
   @overload(
@@ -1592,8 +1392,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       raise TypeException('mobj', value, QMetaObject, NoneType)
     #  writes the data member const QMetaObject * QMetaMethod::mobj
     self.uglySide.call(
-        'ritual_set_11QMetaMethod4mobj',
-        self._addressOf(value, 'QMetaObject'),
+        'ritual_set_11QMetaMethod4mobj', self._addressOf(value),
     )
 
   @data.SET
@@ -1701,34 +1500,6 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #  QMetaMethod::QMetaMethod()
     self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaMethodC1Ev',
-    ))
-
-  @overload(QMetaObject, Data)
-  @overload(NoneType, Data)
-  def __init__(self, metaObject: Optional[QMetaObject], data_: Data) -> None:
-    """
-    Notes what was given, for Qt's 'QMetaMethod::QMetaMethod(const
-    QMetaObject *metaObject, const Data &data_)', which is called at the
-    first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#QMetaMethod
-
-    Parameters
-    ----------
-
-    metaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    data_ : Data
-      Passed on as a value: Qt reads the C++ QMetaMethod::Data, which stays
-      Python's own.
-    """
-    #  QMetaMethod::QMetaMethod(const QMetaObject *metaObject, const Data
-    #      &data_)
-    self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QMetaMethodC1EPK11QMetaObjectRKNS_4DataE',
-        self._addressOf(metaObject, 'QMetaObject'), self._valueOf(data_),
     ))
 
   @overload(THIS)

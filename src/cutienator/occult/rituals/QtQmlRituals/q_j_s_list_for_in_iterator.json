@@ -12,14 +12,6 @@
     ],
     "ritual_ZN20QJSListForInIteratorC1Ev": ["address"],
     "ritual_ZN20QJSListForInIteratorC1ERKS_": ["address", "address"],
-    "ritual_get_20QJSListForInIterator7m_index": ["long long", "address"],
-    "ritual_set_20QJSListForInIterator7m_index": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_get_20QJSListForInIterator6m_size": ["long long", "address"],
-    "ritual_set_20QJSListForInIterator6m_size": [
-      "nothing", "address", "long long"
-    ],
     "ritual_meta_type_QJSListForInIterator": ["address"]
   }
 }

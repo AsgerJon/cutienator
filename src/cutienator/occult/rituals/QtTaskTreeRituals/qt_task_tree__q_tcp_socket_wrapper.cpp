@@ -257,20 +257,7 @@ QString *ritual_ZN10QtTaskTree17QTcpSocketWrapper2trEPKcS2_i(
   return new QString(QtTaskTree::QTcpSocketWrapper::tr(s, c, n));
 }
 
-//  QTcpSocketWrapperPrivate *QtTaskTree::QTcpSocketWrapper::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QTcpSocketWrapperPrivate *ritual_ZN10QtTaskTree17QTcpSocketWrapper6d_funcEv(
-    QtTaskTree::QTcpSocketWrapper *self) {
-  return self->d_func();
-}
 
-//  const QTcpSocketWrapperPrivate *QtTaskTree::QTcpSocketWrapper::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QTcpSocketWrapperPrivate *ritual_ZNK10QtTaskTree17QTcpSocketWrapper6d_funcEv(
-    const QtTaskTree::QTcpSocketWrapper *self) {
-  return self->d_func();
-}
 
 //  QtTaskTree::QTcpSocketWrapper::QTcpSocketWrapper()
 extern "C" Q_DECL_EXPORT

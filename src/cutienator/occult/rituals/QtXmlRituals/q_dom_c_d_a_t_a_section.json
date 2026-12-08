@@ -8,9 +8,6 @@
     "ritual_ZN16QDomCDATASectionC1ERKS_": ["address", "address"],
     "ritual_ZN16QDomCDATASectionaSERKS_": ["address", "address", "address"],
     "ritual_ZNK16QDomCDATASection8nodeTypeEv": ["int", "address"],
-    "ritual_ZN16QDomCDATASectionC1EP23QDomCDATASectionPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN16QDomCDATASectionD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDomCDATASection": ["address"]
   }

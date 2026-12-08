@@ -632,7 +632,7 @@ class QBarSet(QObject):
     #  QBarSet::QBarSet(const QString label, QObject *parent)
     self._noteCreation(QBarSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN7QBarSetC1E7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject'),
+        label, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

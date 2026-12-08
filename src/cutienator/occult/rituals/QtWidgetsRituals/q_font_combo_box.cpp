@@ -1295,19 +1295,7 @@ bool ritual_ZN13QFontComboBox5eventEP6QEvent(
   return self->event(e);
 }
 
-//  QFontComboBoxPrivate *QFontComboBox::d_func()
-extern "C" Q_DECL_EXPORT
-QFontComboBoxPrivate *ritual_ZN13QFontComboBox6d_funcEv(
-    QFontComboBox *self) {
-  return self->d_func();
-}
 
-//  const QFontComboBoxPrivate *QFontComboBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFontComboBoxPrivate *ritual_ZNK13QFontComboBox6d_funcEv(
-    const QFontComboBox *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQFontComboBox, for the function named by
 //      the key

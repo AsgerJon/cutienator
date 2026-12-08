@@ -21,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QRemoteObjectRegistryHostPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QRemoteObjectRegistryHostPrivate = WAIT['QRemoteObjectRegistryHostPrivate']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,9 +45,8 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
   -----------
 
   Every function of Qt's QRemoteObjectRegistryHost that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'setRegistryUrl', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'setRegistryUrl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +57,11 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectRegistryHost::~QRemoteObjectRegistryHost()': the
     destructor: Python never removes a C++ QRemoteObjectRegistryHost.
-  - Qt's 'const QRemoteObjectRegistryHostPrivate
-    *QRemoteObjectRegistryHost::d_func() const': takes in Python what
-    'QRemoteObjectRegistryHostPrivate *QRemoteObjectRegistryHost::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  5 of the 12 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -262,43 +255,7 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
     self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN25QRemoteObjectRegistryHostC1ERK4QUrlP7QObject',
-        self._valueOf(registryAddress), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QRemoteObjectRegistryHostPrivate, QObject)
-  @overload(QRemoteObjectRegistryHostPrivate, NoneType)
-  def __init__(
-      self,
-      a0: QRemoteObjectRegistryHostPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectRegistryHost::QRemoteObjectRegistryHost(
-    QRemoteObjectRegistryHostPrivate &a0, QObject *a1)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectregistryhost.html
-
-    Parameters
-    ----------
-
-    a0 : QRemoteObjectRegistryHostPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectRegistryHost::QRemoteObjectRegistryHost(
-    #      QRemoteObjectRegistryHostPrivate &a0, QObject *a1)
-    self._noteCreation(QRemoteObjectRegistryHost, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN25QRemoteObjectRegistryHostC1ER32QRemoteObjectRegistryHos'
-        'tPrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._valueOf(registryAddress), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,25 +277,3 @@ class QRemoteObjectRegistryHost(QRemoteObjectHostBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QRemoteObjectRegistryHostPrivate]:
-    """
-    Calls Qt's 'QRemoteObjectRegistryHostPrivate
-    *QRemoteObjectRegistryHost::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectregistryhost.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRemoteObjectRegistryHostPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRemoteObjectRegistryHostPrivate *QRemoteObjectRegistryHost::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN25QRemoteObjectRegistryHost6d_funcEv',
-    )
-    from . import QRemoteObjectRegistryHostPrivate
-    return QRemoteObjectRegistryHostPrivate._cuteAt(address)

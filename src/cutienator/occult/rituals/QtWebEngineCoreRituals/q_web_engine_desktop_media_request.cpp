@@ -101,13 +101,6 @@ void ritual_ZNK29QWebEngineDesktopMediaRequest6cancelEv(
   self->cancel();
 }
 
-//  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(QtWebEngineC
-//      ore::DesktopMediaController *controller)
-extern "C" Q_DECL_EXPORT
-QWebEngineDesktopMediaRequest *ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore22DesktopMediaControllerE(
-    QtWebEngineCore::DesktopMediaController *controller) {
-  return new QWebEngineDesktopMediaRequest(controller);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

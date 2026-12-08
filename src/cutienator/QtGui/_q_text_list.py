@@ -45,9 +45,9 @@ class QTextList(QTextBlockGroup):
   -----------
 
   Every function of Qt's QTextList that has a ritual and that Python can call
-  so far, 12 names in all: 'metaObject', 'tr', 'count', 'item', 'itemNumber',
-  'itemText', 'removeItem', 'remove', 'add', 'setFormat', 'format', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  so far, 11 names in all: 'metaObject', 'tr', 'count', 'item', 'itemNumber',
+  'itemText', 'removeItem', 'remove', 'add', 'setFormat', 'format'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,13 +58,11 @@ class QTextList(QTextBlockGroup):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextList::~QTextList()': the destructor: Python never removes a
     C++ QTextList.
-  - Qt's 'const QTextListPrivate *QTextList::d_func() const': takes in Python
-    what 'QTextListPrivate *QTextList::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 21 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -398,19 +396,3 @@ class QTextList(QTextBlockGroup):
     self.uglySide.call(
         'ritual_ZN9QTextList3addERK10QTextBlock', self._valueOf(block),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QTextListPrivate *QTextList::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextlist.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QTextListPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QTextListPrivate *QTextList::d_func()
-    return self.uglySide.call('ritual_ZN9QTextList6d_funcEv')

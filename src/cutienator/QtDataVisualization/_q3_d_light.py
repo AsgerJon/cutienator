@@ -216,7 +216,7 @@ class Q3DLight(Q3DObject):
     #  Q3DLight::Q3DLight(QObject *parent)
     self._noteCreation(Q3DLight, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DLightC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,18 +14,16 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QObject, QSet
+from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from . import QGesturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QGesturePrivate = WAIT['QGesturePrivate']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,10 +43,10 @@ class QGesture(QObject):
   -----------
 
   Every function of Qt's QGesture that has a ritual and that Python can call
-  so far, 11 names in all: 'metaObject', 'tr', 'd_func', 'gestureType',
-  'state', 'hotSpot', 'setHotSpot', 'hasHotSpot', 'unsetHotSpot',
+  so far, 10 names in all: 'metaObject', 'tr', 'gestureType', 'state',
+  'hotSpot', 'setHotSpot', 'hasHotSpot', 'unsetHotSpot',
   'setGestureCancelPolicy', 'gestureCancelPolicy'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +55,13 @@ class QGesture(QObject):
     workings.
   - Qt's 'int QGesture::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QGesturePrivate *QGesture::d_func() const': takes in Python
-    what 'QGesturePrivate *QGesture::d_func()' takes.
   - Qt's 'QGesture::~QGesture()': the destructor: Python never removes a C++
     QGesture.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -284,8 +280,7 @@ class QGesture(QObject):
     """
     #  void QGesture::setHotSpot(const QPointF &value)
     self.uglySide.call(
-        'ritual_ZN8QGesture10setHotSpotERK7QPointF',
-        self._valueOf(value, 'QPointF'),
+        'ritual_ZN8QGesture10setHotSpotERK7QPointF', self._valueOf(value),
     )
 
   @overload(GestureCancelPolicy)
@@ -342,33 +337,7 @@ class QGesture(QObject):
     #  QGesture::QGesture(QObject *parent)
     self._noteCreation(QGesture, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QGesturePrivate, QObject)
-  @overload(QGesturePrivate, NoneType)
-  def __init__(self, dd: QGesturePrivate, parent: Optional[QObject]) -> None:
-    """
-    Notes what was given, for Qt's 'QGesture::QGesture(QGesturePrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgesture.html#QGesture
-
-    Parameters
-    ----------
-
-    dd : QGesturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGesture::QGesture(QGesturePrivate &dd, QObject *parent)
-    self._noteCreation(QGesture, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,24 +360,6 @@ class QGesture(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QGesturePrivate]:
-    """
-    Calls Qt's 'QGesturePrivate *QGesture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgesture.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGesturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGesturePrivate *QGesture::d_func()
-    address = self.uglySide.call('ritual_ZN8QGesture6d_funcEv')
-    from . import QGesturePrivate
-    return QGesturePrivate._cuteAt(address)
-
   def unsetHotSpot(self) -> None:
     """
     Calls Qt's 'void QGesture::unsetHotSpot()'.
@@ -429,35 +380,4 @@ QList.createSpecialization(
     size='ritual_list_size_QGesture_ptr',
     at='ritual_list_at_QGesture_ptr',
     drop='ritual_list_drop_QGesture_ptr',
-)
-
-
-#  Qt's 'QSet<QGesture *>': the set of QGesture, which 'QSet[QGesture]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QGesture.
-QSet.createSpecialization(
-    QGesture, 'address',
-    make='ritual_qset_make_QGesture_ptr',
-    add='ritual_qset_add_QGesture_ptr',
-    size='ritual_qset_size_QGesture_ptr',
-    at='ritual_qset_at_QGesture_ptr',
-    drop='ritual_qset_drop_QGesture_ptr',
-)
-
-
-#  Qt's 'QHash<QGesture *, QObject *>', which 'QHash[QGesture, QObject]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-from ..QtCore import QObject
-QHash.createSpecialization(
-    QGesture, QObject, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QGesture_ptr_QObject_ptr',
-    put='ritual_map_put_QHash_QGesture_ptr_QObject_ptr',
-    size='ritual_map_size_QHash_QGesture_ptr_QObject_ptr',
-    key='ritual_map_key_QHash_QGesture_ptr_QObject_ptr',
-    value='ritual_map_value_QHash_QGesture_ptr_QObject_ptr',
-    has='ritual_map_has_QHash_QGesture_ptr_QObject_ptr',
-    get='ritual_map_get_QHash_QGesture_ptr_QObject_ptr',
-    drop='ritual_map_drop_QHash_QGesture_ptr_QObject_ptr',
 )

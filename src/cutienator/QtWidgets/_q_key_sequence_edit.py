@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import QList
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QKeyCombination, QMetaObject, QTimerEvent
   from ..QtGui import QFocusEvent, QKeyEvent, QKeySequence
-  from . import QKeySequenceEditPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +30,6 @@ else:
   QKeyCombination = WAIT['QKeyCombination']
   QKeyEvent = WAIT['QKeyEvent']
   QKeySequence = WAIT['QKeySequence']
-  QKeySequenceEditPrivate = WAIT['QKeySequenceEditPrivate']
   QTimerEvent = WAIT['QTimerEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,13 +49,13 @@ class QKeySequenceEdit(QWidget):
   -----------
 
   Every function of Qt's QKeySequenceEdit that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'keySequence',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'keySequence',
   'maximumSequenceLength', 'setClearButtonEnabled', 'isClearButtonEnabled',
   'setFinishingKeyCombinations', 'finishingKeyCombinations',
   'setKeySequence', 'clear', 'setMaximumSequenceLength', 'editingFinished',
   'keySequenceChanged', 'event', 'keyPressEvent', 'keyReleaseEvent',
-  'timerEvent', 'focusOutEvent', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'timerEvent', 'focusOutEvent'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,14 +66,11 @@ class QKeySequenceEdit(QWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QKeySequenceEdit::~QKeySequenceEdit()': the destructor: Python
     never removes a C++ QKeySequenceEdit.
-  - Qt's 'const QKeySequenceEditPrivate *QKeySequenceEdit::d_func() const':
-    takes in Python what 'QKeySequenceEditPrivate
-    *QKeySequenceEdit::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 30 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 30 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -418,45 +413,6 @@ class QKeySequenceEdit(QWidget):
         self._valueOf(keySequence), self._addressOf(parent),
     ))
 
-  @overload(QKeySequenceEditPrivate, QWidget, Qt.WindowFlags)
-  @overload(QKeySequenceEditPrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      d: QKeySequenceEditPrivate,
-      parent: Optional[QWidget],
-      f: Qt.WindowFlags,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QKeySequenceEdit::QKeySequenceEdit(QKeySequenceEditPrivate &d, QWidget
-    *parent, Qt::WindowFlags f)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qkeysequenceedit.html#QKeySequenceEdit
-
-    Parameters
-    ----------
-
-    d : QKeySequenceEditPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    f : Qt.WindowFlags
-      Passed on as its number.
-    """
-    #  QKeySequenceEdit::QKeySequenceEdit(QKeySequenceEditPrivate &d, QWidget
-    #      *parent, Qt::WindowFlags f)
-    self._noteCreation(QKeySequenceEdit, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN16QKeySequenceEditC1ER23QKeySequenceEditPrivateP7QWidget6'
-        'QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(d), self._addressOf(parent), f.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -627,21 +583,3 @@ class QKeySequenceEdit(QWidget):
       ritual = (
           'ritual_own_ZN16QKeySequenceEdit13focusOutEventEP11QFocusEvent')
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QKeySequenceEditPrivate]:
-    """
-    Calls Qt's 'QKeySequenceEditPrivate *QKeySequenceEdit::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qkeysequenceedit.html#d_func
-
-    Returns
-    -------
-
-    Optional[QKeySequenceEditPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QKeySequenceEditPrivate *QKeySequenceEdit::d_func()
-    address = self.uglySide.call('ritual_ZN16QKeySequenceEdit6d_funcEv')
-    from . import QKeySequenceEditPrivate
-    return QKeySequenceEditPrivate._cuteAt(address)

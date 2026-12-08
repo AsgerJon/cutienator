@@ -14,9 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,7 +45,7 @@ class QShaderProgram(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QShaderProgram that has a ritual and
-  that Python can call so far, 31 names in all: 'metaObject', 'tr',
+  that Python can call so far, 30 names in all: 'metaObject', 'tr',
   'vertexShaderCode', 'tessellationControlShaderCode',
   'tessellationEvaluationShaderCode', 'geometryShaderCode',
   'fragmentShaderCode', 'computeShaderCode', 'setShaderCode', 'shaderCode',
@@ -58,8 +56,8 @@ class QShaderProgram(Qt3DCore.QNode):
   'tessellationControlShaderCodeChanged',
   'tessellationEvaluationShaderCodeChanged', 'geometryShaderCodeChanged',
   'fragmentShaderCodeChanged', 'computeShaderCodeChanged', 'logChanged',
-  'statusChanged', 'formatChanged', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'statusChanged', 'formatChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,14 +68,11 @@ class QShaderProgram(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QShaderProgram::~QShaderProgram()': the destructor:
     Python never removes a C++ Qt3DRender::QShaderProgram.
-  - Qt's 'const QShaderProgramPrivate *Qt3DRender::QShaderProgram::d_func()
-    const': takes in Python what 'QShaderProgramPrivate
-    *Qt3DRender::QShaderProgram::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 39 functions Qt declares: 2 not a gap.
+  5 of the 39 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -130,19 +125,6 @@ class QShaderProgram(Qt3DCore.QNode):
     NotReady = Kee[int](0)
     Ready = Kee[int](1)
     Error = Kee[int](2)
-
-  #  Qt's 'QSet<Qt3DRender::QShaderProgram::ShaderType>': the set of
-  #  Qt3DRender::QShaderProgram::ShaderType, which 'QSet[ShaderType]' gives.
-  #  It is made here, so that there is one as soon as there can be a
-  #  Qt3DRender::QShaderProgram::ShaderType.
-  QSet.createSpecialization(
-      ShaderType, 'enum',
-      make='ritual_qset_make_Qt3DRender__QShaderProgram__ShaderType',
-      add='ritual_qset_add_Qt3DRender__QShaderProgram__ShaderType',
-      size='ritual_qset_size_Qt3DRender__QShaderProgram__ShaderType',
-      at='ritual_qset_at_Qt3DRender__QShaderProgram__ShaderType',
-      drop='ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType',
-  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,42 +718,6 @@ class QShaderProgram(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QShaderProgramPrivate'])
-  @overload(WAIT['Qt3DRender.QShaderProgramPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QShaderProgramPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QShaderProgramPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QShaderProgram::QShaderProgram(QShaderProgramPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qshaderprogram.html#QShaderProgram
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QShaderProgramPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QShaderProgram::QShaderProgram(QShaderProgramPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QShaderProgram, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender14QShaderProgramC1ERNS_21QShaderProgramPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1016,23 +962,3 @@ class QShaderProgram(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender14QShaderProgram13formatChangedENS0_6FormatE',
         format.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QShaderProgramPrivate]:
-    """
-    Calls Qt's 'QShaderProgramPrivate *Qt3DRender::QShaderProgram::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qshaderprogram.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QShaderProgramPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QShaderProgramPrivate *Qt3DRender::QShaderProgram::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QShaderProgram6d_funcEv',
-    )
-    return Qt3DRender.QShaderProgramPrivate._cuteAt(address)

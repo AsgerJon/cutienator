@@ -56,11 +56,6 @@
     "ritual_ZN10Qt3DRender11QRenderPass20shaderProgramChangedEPNS_14QShaderProgramE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender11QRenderPassC1ERNS_18QRenderPassPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender11QRenderPass6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender11QRenderPass6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QRenderPass": [
       "bool", "address", "chars", "address"
     ],

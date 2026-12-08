@@ -9,23 +9,6 @@
     "ritual_ZN11QBasicMutex6unlockEv": ["nothing", "address"],
     "ritual_ZN11QBasicMutex7tryLockEv": ["bool", "address"],
     "ritual_ZN11QBasicMutex8try_lockEv": ["bool", "address"],
-    "ritual_ZN11QBasicMutex11fastTryLockEv": ["bool", "address"],
-    "ritual_ZN11QBasicMutex12lockInternalEv": ["nothing", "address"],
-    "ritual_ZN11QBasicMutex12lockInternalE14QDeadlineTimer": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN11QBasicMutex12lockInternalEi": ["bool", "address", "int"],
-    "ritual_ZN11QBasicMutex14unlockInternalEv": ["nothing", "address"],
-    "ritual_ZN11QBasicMutex19unlockInternalFutexEPv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN11QBasicMutex14unlockInternalEPv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN11QBasicMutex15destroyInternalEPv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN11QBasicMutex11dummyLockedEv": ["address"],
     "ritual_meta_type_QBasicMutex": ["address"]
   }
 }

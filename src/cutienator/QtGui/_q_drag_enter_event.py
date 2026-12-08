@@ -291,7 +291,7 @@ class QDragEnterEvent(QDragMoveEvent):
         'QtGui',
         'ritual_ZN15QDragEnterEventC1E7QPointF6QFlagsIN2Qt10DropActionEEPK9'
         'QMimeDataS1_INS2_11MouseButtonEES1_INS2_16KeyboardModifierEE',
-        self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
+        self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value,
     ))
 

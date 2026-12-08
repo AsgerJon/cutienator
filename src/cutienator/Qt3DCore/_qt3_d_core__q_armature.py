@@ -37,9 +37,9 @@ class QArmature(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DCore::QArmature that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'skeleton',
-  'setSkeleton', 'skeletonChanged', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'skeleton',
+  'setSkeleton', 'skeletonChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,13 +50,11 @@ class QArmature(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QArmature::~QArmature()': the destructor: Python never
     removes a C++ Qt3DCore::QArmature.
-  - Qt's 'const QArmaturePrivate *Qt3DCore::QArmature::d_func() const': takes
-    in Python what 'QArmaturePrivate *Qt3DCore::QArmature::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -131,12 +129,6 @@ class QArmature(Qt3DCore.QComponent):
   #  The signals Qt declares in Qt3DCore::QArmature, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('skeletonChanged',)
-
-  #  What C++ makes a Qt3DCore::QArmature of, unasked, where a
-  #  Qt3DCore::QArmature is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  Qt3DCore::QArmature is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DCore.QArmaturePrivate',)
 
   #  A C++ Qt3DCore::QArmature Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -259,40 +251,6 @@ class QArmature(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QArmaturePrivate'])
-  @overload(WAIT['Qt3DCore.QArmaturePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QArmaturePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QArmaturePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QArmature::QArmature(QArmaturePrivate &dd, Qt3DCore::QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qarmature.html#QArmature
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QArmaturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QArmature::QArmature(QArmaturePrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QArmature, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore9QArmatureC1ERNS_16QArmaturePrivateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,20 +299,3 @@ class QArmature(Qt3DCore.QComponent):
         'tonE',
         self._addressOf(skeleton),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QArmaturePrivate]:
-    """
-    Calls Qt's 'QArmaturePrivate *Qt3DCore::QArmature::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qarmature.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QArmaturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QArmaturePrivate *Qt3DCore::QArmature::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore9QArmature6d_funcEv')
-    return Qt3DCore.QArmaturePrivate._cuteAt(address)

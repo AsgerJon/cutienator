@@ -51,26 +51,22 @@ class QGraphicsPixmapItem(QGraphicsItem):
   -----------
 
   Every function of Qt's QGraphicsPixmapItem that has a ritual and that
-  Python can call so far, 19 names in all: 'pixmap', 'setPixmap',
+  Python can call so far, 18 names in all: 'pixmap', 'setPixmap',
   'transformationMode', 'setTransformationMode', 'offset', 'setOffset',
   'boundingRect', 'shape', 'contains', 'paint', 'isObscuredBy', 'opaqueArea',
   'type', 'shapeMode', 'setShapeMode', 'supportsExtension', 'setExtension',
-  'extension', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'extension'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsPixmapItem::~QGraphicsPixmapItem()': the destructor:
     Python never removes a C++ QGraphicsPixmapItem.
-  - Qt's 'const QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()
-    const': takes in Python what 'QGraphicsPixmapItemPrivate
-    *QGraphicsPixmapItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 forbidden.
+  4 of the 26 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -242,7 +238,7 @@ class QGraphicsPixmapItem(QGraphicsItem):
     ritual = 'ritual_ZNK19QGraphicsPixmapItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QGraphicsPixmapItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -440,7 +436,7 @@ class QGraphicsPixmapItem(QGraphicsItem):
     #  void QGraphicsPixmapItem::setOffset(const QPointF &offset)
     self.uglySide.call(
         'ritual_ZN19QGraphicsPixmapItem9setOffsetERK7QPointF',
-        self._valueOf(offset, 'QPointF'),
+        self._valueOf(offset),
     )
 
   @overload(float, float)
@@ -657,19 +653,3 @@ class QGraphicsPixmapItem(QGraphicsItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicspixmapitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsPixmapItemPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsPixmapItemPrivate *QGraphicsPixmapItem::d_func()
-    return self.uglySide.call('ritual_ZN19QGraphicsPixmapItem6d_funcEv')

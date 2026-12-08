@@ -486,17 +486,7 @@ void ritual_map_drop_QHash_QString_QJSValue(QHash<QString, QJSValue> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member quint64 QJSValue::d
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_8QJSValue1d(QJSValue *self) {
-  return self->d;
-}
 
-//  writes the data member quint64 QJSValue::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_8QJSValue1d(QJSValue *self, quint64 value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

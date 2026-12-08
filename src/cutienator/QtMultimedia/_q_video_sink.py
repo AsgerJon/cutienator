@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,13 +19,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QSize
-  from ..QtGui import QRhi
-  from . import QPlatformVideoSink, QVideoFrame
+  from . import QVideoFrame
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QRhi = WAIT['QRhi']
   QVideoFrame = WAIT['QVideoFrame']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,12 +43,10 @@ class QVideoSink(QObject):
   -----------
 
   Every function of Qt's QVideoSink that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'rhi', 'setRhi',
-  'videoSize', 'subtitleText', 'setSubtitleText', 'setVideoFrame',
-  'videoFrame', 'platformVideoSink', 'videoFrameChanged',
-  'subtitleTextChanged', 'videoSizeChanged', 'setSource'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QVideoSink that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  call so far, 10 names in all: 'metaObject', 'tr', 'videoSize',
+  'subtitleText', 'setSubtitleText', 'setVideoFrame', 'videoFrame',
+  'videoFrameChanged', 'subtitleTextChanged', 'videoSizeChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +57,11 @@ class QVideoSink(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoSink::~QVideoSink()': the destructor: Python never removes a
     C++ QVideoSink.
-  - Qt's 'writes the data member QVideoSinkPrivate * QVideoSink::d': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  6 of the 20 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -160,26 +153,12 @@ class QVideoSink(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QVideoSink, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QVideoSinkPrivate * QVideoSink::d'.
-    """
-    #  reads the data member QVideoSinkPrivate * QVideoSink::d
-    return self.uglySide.call('ritual_get_10QVideoSink1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -198,24 +177,6 @@ class QVideoSink(QObject):
     address = self.uglySide.call('ritual_ZNK10QVideoSink10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  def rhi(self) -> Optional[QRhi]:
-    """
-    Calls Qt's 'QRhi *QVideoSink::rhi() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideosink.html#rhi
-
-    Returns
-    -------
-
-    Optional[QRhi]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhi *QVideoSink::rhi() const
-    address = self.uglySide.call('ritual_ZNK10QVideoSink3rhiEv')
-    from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
 
   def videoSize(self) -> QSize:
     """
@@ -266,49 +227,9 @@ class QVideoSink(QObject):
     from . import QVideoFrame
     return QVideoFrame._cuteOwning(address)
 
-  def platformVideoSink(self) -> Optional[QPlatformVideoSink]:
-    """
-    Calls Qt's 'QPlatformVideoSink *QVideoSink::platformVideoSink() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideosink.html#platformVideoSink
-
-    Returns
-    -------
-
-    Optional[QPlatformVideoSink]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformVideoSink *QVideoSink::platformVideoSink() const
-    address = self.uglySide.call(
-        'ritual_ZNK10QVideoSink17platformVideoSinkEv',
-    )
-    from . import QPlatformVideoSink
-    return QPlatformVideoSink._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QRhi)
-  @overload(NoneType)
-  def setRhi(self, rhi: Optional[QRhi]) -> None:
-    """
-    Calls Qt's 'void QVideoSink::setRhi(QRhi *rhi)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideosink.html#setRhi
-
-    Parameters
-    ----------
-
-    rhi : Optional[QRhi]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QVideoSink::setRhi(QRhi *rhi)
-    self.uglySide.call(
-        'ritual_ZN10QVideoSink6setRhiEP4QRhi', self._addressOf(rhi),
-    )
 
   @overload(str)
   def setSubtitleText(self, subtitle: str) -> None:
@@ -348,27 +269,6 @@ class QVideoSink(QObject):
         self._valueOf(frame),
     )
 
-  @overload(QObject)
-  @overload(NoneType)
-  def setSource(self, source: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void QVideoSink::setSource(QObject *source)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideosink.html#setSource
-
-    Parameters
-    ----------
-
-    source : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QVideoSink::setSource(QObject *source)
-    self.uglySide.call(
-        'ritual_ZN10QVideoSink9setSourceEP7QObject',
-        self._addressOf(source, 'QObject'),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +301,7 @@ class QVideoSink(QObject):
     #  QVideoSink::QVideoSink(QObject *parent)
     self._noteCreation(QVideoSink, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN10QVideoSinkC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

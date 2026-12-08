@@ -43,8 +43,6 @@
     "ritual_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN5QDial6d_funcEv": ["address", "address"],
-    "ritual_ZNK5QDial6d_funcEv": ["address", "address"],
     "ritual_take_QDial": ["bool", "address", "chars", "address"],
     "ritual_method_list_QDial": ["address"],
     "ritual_own_ZNK5QDial8sizeHintEv": ["address", "address"],
@@ -65,11 +63,11 @@
     "ritual_own_ZN5QDial14mouseMoveEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider": [
-      "nothing", "address", "address"
-    ],
     "ritual_own_ZN5QDial12sliderChangeEN15QAbstractSlider12SliderChangeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider": [
+      "nothing", "address", "address"
     ]
   }
 }

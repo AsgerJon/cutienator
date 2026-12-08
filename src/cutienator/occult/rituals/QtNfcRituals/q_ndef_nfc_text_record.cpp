@@ -4,6 +4,7 @@
 #include <QtNfc/qndefrecord.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 #if !defined(Q_QDOC)
 //  QNdefNfcTextRecord::QNdefNfcTextRecord()
@@ -67,10 +68,23 @@ void ritual_ZN18QNdefNfcTextRecord11setEncodingENS_8EncodingE(
   self->setEncoding(encoding);
 }
 
+//  QNdefNfcTextRecord::QNdefNfcTextRecord(const QNdefNfcTextRecord &other)
+extern "C" Q_DECL_EXPORT
+QNdefNfcTextRecord *ritual_ZN18QNdefNfcTextRecordC1ERKS_(
+    const QNdefNfcTextRecord *other) {
+  return new QNdefNfcTextRecord(*other);
+}
+
 //  QNdefNfcTextRecord::~QNdefNfcTextRecord()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN18QNdefNfcTextRecordD1Ev(QNdefNfcTextRecord *self) {
   delete self;
+}
+
+//  the QMetaType of QNdefNfcTextRecord, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNdefNfcTextRecord() {
+  return new QMetaType(QMetaType::fromType<QNdefNfcTextRecord>());
 }
 
 //  QList<QNdefNfcTextRecord>::QList()
@@ -107,29 +121,6 @@ QNdefNfcTextRecord *ritual_list_at_QNdefNfcTextRecord(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QNdefNfcTextRecord(QList<QNdefNfcTextRecord> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QNdefNfcTextRecord::QNdefNfcTextRecord(const QNdefNfcTextRecord &other)
-extern "C" Q_DECL_EXPORT
-QNdefNfcTextRecord *ritual_ZN18QNdefNfcTextRecordC1ERKS_(
-    const QNdefNfcTextRecord *other) {
-  return new QNdefNfcTextRecord(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QNdefNfcTextRecord, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QNdefNfcTextRecord() {
-  return new QMetaType(QMetaType::fromType<QNdefNfcTextRecord>());
 }
 
 //  the QMetaType of QList<QNdefNfcTextRecord>, as QMetaType::fromType gives

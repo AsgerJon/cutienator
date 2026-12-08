@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QColor, QPen
-  from . import QScatterSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,12 +47,11 @@ class QScatterSeries(QXYSeries):
   -----------
 
   Every function of Qt's QScatterSeries that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'type', 'setPen',
+  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'setPen',
   'setBrush', 'brush', 'setColor', 'color', 'setBorderColor', 'borderColor',
   'markerShape', 'setMarkerShape', 'markerSize', 'setMarkerSize',
   'colorChanged', 'borderColorChanged', 'markerShapeChanged',
-  'markerSizeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'markerSizeChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +62,11 @@ class QScatterSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QScatterSeries::~QScatterSeries()': the destructor: Python never
     removes a C++ QScatterSeries.
-  - Qt's 'const QScatterSeriesPrivate *QScatterSeries::d_func() const': takes
-    in Python what 'QScatterSeriesPrivate *QScatterSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 28 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -454,7 +450,7 @@ class QScatterSeries(QXYSeries):
     #  QScatterSeries::QScatterSeries(QObject *parent)
     self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,21 +552,3 @@ class QScatterSeries(QXYSeries):
     self.uglySide.call(
         'ritual_ZN14QScatterSeries17markerSizeChangedEd', size,
     )
-
-  def d_func(self) -> Optional[QScatterSeriesPrivate]:
-    """
-    Calls Qt's 'QScatterSeriesPrivate *QScatterSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScatterSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatterSeriesPrivate *QScatterSeries::d_func()
-    address = self.uglySide.call('ritual_ZN14QScatterSeries6d_funcEv')
-    from . import QScatterSeriesPrivate
-    return QScatterSeriesPrivate._cuteAt(address)

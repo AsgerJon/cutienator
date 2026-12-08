@@ -6,9 +6,7 @@
 #if QT_CONFIG(completer)
 #include <QtWidgets/qcompleter.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -636,19 +634,6 @@ void ritual_ZN10QCompleter11highlightedERK11QModelIndex(
   self->highlighted(*index);
 }
 
-//  QCompleterPrivate *QCompleter::d_func()
-extern "C" Q_DECL_EXPORT
-QCompleterPrivate *ritual_ZN10QCompleter6d_funcEv(QCompleter *self) {
-  return self->d_func();
-}
-
-//  const QCompleterPrivate *QCompleter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCompleterPrivate *ritual_ZNK10QCompleter6d_funcEv(
-    const QCompleter *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQCompleter, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -671,6 +656,14 @@ QString *ritual_own_ZNK10QCompleter13pathFromIndexERK11QModelIndex(
   return new QString(self->QCompleter::pathFromIndex(*index));
 }
 
+//  QStringList QCompleter::splitPath(const QString &path) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK10QCompleter9splitPathERK7QString(
+    const QCompleter *self,
+    const QString *path) {
+  return new QList<QString>(self->QCompleter::splitPath(*path));
+}
+
 //  bool QCompleter::eventFilter(QObject *o, QEvent *e)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QCompleter11eventFilterEP7QObjectP6QEvent(
@@ -686,24 +679,6 @@ bool ritual_own_ZN10QCompleter11eventFilterEP7QObjectP6QEvent(
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QCompleter5eventEP6QEvent(QCompleter *self, QEvent *a0) {
   return static_cast<OwnQCompleter *>(self)->OwnQCompleter::event(a0);
-}
-
-#endif  // QT_CONFIG(completer)
-#endif  // QT_CONFIG(completer)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(completer)
-#if QT_CONFIG(completer)
-
-//  QStringList QCompleter::splitPath(const QString &path) const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK10QCompleter9splitPathERK7QString(
-    const QCompleter *self,
-    const QString *path) {
-  return new QList<QString>(self->QCompleter::splitPath(*path));
 }
 
 #endif  // QT_CONFIG(completer)

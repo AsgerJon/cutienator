@@ -110,19 +110,7 @@ void ritual_ZN13Qt3DAnimation12QMorphTarget21attributeNamesChangedERK5QListI7QSt
   self->attributeNamesChanged(*attributeNames);
 }
 
-//  QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QMorphTargetPrivate *ritual_ZN13Qt3DAnimation12QMorphTarget6d_funcEv(
-    Qt3DAnimation::QMorphTarget *self) {
-  return self->d_func();
-}
 
-//  const QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QMorphTargetPrivate *ritual_ZNK13Qt3DAnimation12QMorphTarget6d_funcEv(
-    const Qt3DAnimation::QMorphTarget *self) {
-  return self->d_func();
-}
 
 //  a QList<Qt3DCore::QAttribute *> a ritual of Qt3DAnimation::QMorphTarget
 //      gave

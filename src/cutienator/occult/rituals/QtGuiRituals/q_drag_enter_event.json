@@ -15,7 +15,7 @@
       "address", "address", "int", "address", "int", "int"
     ],
     "ritual_take_QDragEnterEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK15QDragEnterEvent5cloneEv": ["address", "address"],
-    "ritual_meta_type_QDragEnterEvent": ["address"]
+    "ritual_meta_type_QDragEnterEvent": ["address"],
+    "ritual_own_ZNK15QDragEnterEvent5cloneEv": ["address", "address"]
   }
 }

@@ -19,7 +19,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from . import QAccessibilityHintsPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +42,7 @@ class QAccessibilityHints(QObject):
   -----------
 
   Every function of Qt's QAccessibilityHints that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
   'contrastPreference', 'motionPreference', 'contrastPreferenceChanged',
   'motionPreferenceChanged', 'event'. It can be made from Python, in 1 way;
   see '__init__'.
@@ -55,16 +54,13 @@ class QAccessibilityHints(QObject):
     Qt's own inner workings.
   - Qt's 'int QAccessibilityHints::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAccessibilityHintsPrivate *QAccessibilityHints::d_func()
-    const': takes in Python what 'QAccessibilityHintsPrivate
-    *QAccessibilityHints::d_func()' takes.
   - Qt's 'QAccessibilityHints::~QAccessibilityHints()': the destructor:
     Python never removes a C++ QAccessibilityHints.
 
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -258,7 +254,7 @@ class QAccessibilityHints(QObject):
     #  QAccessibilityHints::QAccessibilityHints(QObject *parent)
     self._noteCreation(QAccessibilityHints, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QAccessibilityHintsC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,24 +276,6 @@ class QAccessibilityHints(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAccessibilityHintsPrivate]:
-    """
-    Calls Qt's 'QAccessibilityHintsPrivate *QAccessibilityHints::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaccessibilityhints.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAccessibilityHintsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAccessibilityHintsPrivate *QAccessibilityHints::d_func()
-    address = self.uglySide.call('ritual_ZN19QAccessibilityHints6d_funcEv')
-    from . import QAccessibilityHintsPrivate
-    return QAccessibilityHintsPrivate._cuteAt(address)
 
   @overload(Qt.ContrastPreference)
   def contrastPreferenceChanged(

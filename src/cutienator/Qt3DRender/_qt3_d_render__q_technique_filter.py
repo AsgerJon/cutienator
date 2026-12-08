@@ -40,10 +40,9 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QTechniqueFilter that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'matchAll', 'addMatch', 'removeMatch', 'addParameter', 'removeParameter',
-  'parameters', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'parameters'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTechniqueFilter::~QTechniqueFilter()': the destructor:
     Python never removes a C++ Qt3DRender::QTechniqueFilter.
-  - Qt's 'const QTechniqueFilterPrivate
-    *Qt3DRender::QTechniqueFilter::d_func() const': takes in Python what
-    'QTechniqueFilterPrivate *Qt3DRender::QTechniqueFilter::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -135,13 +131,6 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QTechniqueFilter'
-
-  #  What C++ makes a Qt3DRender::QTechniqueFilter of, unasked, where a
-  #  Qt3DRender::QTechniqueFilter is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DRender::QTechniqueFilter is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DRender.QTechniqueFilterPrivate',)
 
   #  A C++ Qt3DRender::QTechniqueFilter Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -265,42 +254,6 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QTechniqueFilterPrivate'])
-  @overload(WAIT['Qt3DRender.QTechniqueFilterPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QTechniqueFilterPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QTechniqueFilterPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QTechniqueFilter::QTechniqueFilter(QTechniqueFilterPrivate
-    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtechniquefilter.html#QTechniqueFilter
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QTechniqueFilterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QTechniqueFilter::QTechniqueFilter(QTechniqueFilterPrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QTechniqueFilter, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender16QTechniqueFilterC1ERNS_23QTechniqueFilterPr'
-        'ivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,24 +368,3 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'rameterE',
         self._addressOf(p),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QTechniqueFilterPrivate]:
-    """
-    Calls Qt's 'QTechniqueFilterPrivate
-    *Qt3DRender::QTechniqueFilter::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtechniquefilter.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QTechniqueFilterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTechniqueFilterPrivate *Qt3DRender::QTechniqueFilter::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender16QTechniqueFilter6d_funcEv',
-    )
-    return Qt3DRender.QTechniqueFilterPrivate._cuteAt(address)

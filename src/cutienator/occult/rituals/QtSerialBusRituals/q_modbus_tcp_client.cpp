@@ -111,10 +111,10 @@ public:
   //  bool QModbusTcpClient::open()
   bool open() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall0 call = reinterpret_cast<CuteQModbusTcpClientCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall0 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusTcpClient::open();
   }
@@ -122,10 +122,10 @@ public:
   //  void QModbusTcpClient::close()
   void close() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall1 call = reinterpret_cast<CuteQModbusTcpClientCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall1 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QModbusTcpClient::close();
   }
@@ -136,10 +136,10 @@ public:
       const QModbusResponse &response,
       QModbusDataUnit *data) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall2 call = reinterpret_cast<CuteQModbusTcpClientCall2>(taken[2]);
-      bool given = call(this, &response, data, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall2 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &response, data, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusClient::processResponse(response, data);
   }
@@ -150,10 +150,10 @@ public:
       const QModbusResponse &response,
       QModbusDataUnit *data) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall3 call = reinterpret_cast<CuteQModbusTcpClientCall3>(taken[3]);
-      bool given = call(this, &response, data, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall3 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &response, data, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QModbusClient::processPrivateResponse(response, data);
   }
@@ -162,10 +162,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall4 call = reinterpret_cast<CuteQModbusTcpClientCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall4 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -175,10 +175,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall5 call = reinterpret_cast<CuteQModbusTcpClientCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall5 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -188,10 +188,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall6 call = reinterpret_cast<CuteQModbusTcpClientCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall6 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -201,10 +201,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall7 call = reinterpret_cast<CuteQModbusTcpClientCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall7 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -214,10 +214,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall8 call = reinterpret_cast<CuteQModbusTcpClientCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall8 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -227,10 +227,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall9 call = reinterpret_cast<CuteQModbusTcpClientCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall9 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -240,10 +240,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQModbusTcpClientCall10 call = reinterpret_cast<CuteQModbusTcpClientCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusTcpClientCall10 cuteCall = reinterpret_cast<CuteQModbusTcpClientCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -333,20 +333,6 @@ QString *ritual_ZN16QModbusTcpClient2trEPKcS1_i(
   return new QString(QModbusTcpClient::tr(s, c, n));
 }
 
-//  QModbusTcpClientPrivate *QModbusTcpClient::d_func()
-extern "C" Q_DECL_EXPORT
-QModbusTcpClientPrivate *ritual_ZN16QModbusTcpClient6d_funcEv(
-    QModbusTcpClient *self) {
-  return self->d_func();
-}
-
-//  const QModbusTcpClientPrivate *QModbusTcpClient::d_func() const
-extern "C" Q_DECL_EXPORT
-const QModbusTcpClientPrivate *ritual_ZNK16QModbusTcpClient6d_funcEv(
-    const QModbusTcpClient *self) {
-  return self->d_func();
-}
-
 //  QModbusTcpClient::QModbusTcpClient(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QModbusTcpClient *ritual_ZN16QModbusTcpClientC1EP7QObject(QObject *parent) {
@@ -357,15 +343,6 @@ QModbusTcpClient *ritual_ZN16QModbusTcpClientC1EP7QObject(QObject *parent) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QModbusTcpClientD1Ev(QModbusTcpClient *self) {
   delete self;
-}
-
-//  QModbusTcpClient::QModbusTcpClient(QModbusTcpClientPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QModbusTcpClient *ritual_ZN16QModbusTcpClientC1ER23QModbusTcpClientPrivateP7QObject(
-    QModbusTcpClientPrivate *dd,
-    QObject *parent) {
-  return new CuteQModbusTcpClient(*dd, parent);
 }
 
 //  bool QModbusTcpClient::open()

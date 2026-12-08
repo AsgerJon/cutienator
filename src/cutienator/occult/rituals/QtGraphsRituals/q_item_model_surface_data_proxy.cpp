@@ -6,9 +6,7 @@
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qitemmodelsurfacedataproxy.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(regularexpression)
 #include <QtCore/qregularexpression.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -92,10 +90,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall0 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall0 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -105,10 +103,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall1 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall1 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -118,10 +116,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall2 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall2 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -131,10 +129,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall3 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall3 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -144,10 +142,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall4 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall4 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -157,10 +155,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall5 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall5 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -170,10 +168,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQItemModelSurfaceDataProxyCall6 call = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQItemModelSurfaceDataProxyCall6 cuteCall = reinterpret_cast<CuteQItemModelSurfaceDataProxyCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -262,21 +260,6 @@ QString *ritual_ZN26QItemModelSurfaceDataProxy2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QItemModelSurfaceDataProxy::tr(s, c, n));
-}
-
-//  QItemModelSurfaceDataProxyPrivate *QItemModelSurfaceDataProxy::d_func()
-extern "C" Q_DECL_EXPORT
-QItemModelSurfaceDataProxyPrivate *ritual_ZN26QItemModelSurfaceDataProxy6d_funcEv(
-    QItemModelSurfaceDataProxy *self) {
-  return self->d_func();
-}
-
-//  const QItemModelSurfaceDataProxyPrivate
-//      *QItemModelSurfaceDataProxy::d_func() const
-extern "C" Q_DECL_EXPORT
-const QItemModelSurfaceDataProxyPrivate *ritual_ZNK26QItemModelSurfaceDataProxy6d_funcEv(
-    const QItemModelSurfaceDataProxy *self) {
-  return self->d_func();
 }
 
 //  QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy(QObject *parent)

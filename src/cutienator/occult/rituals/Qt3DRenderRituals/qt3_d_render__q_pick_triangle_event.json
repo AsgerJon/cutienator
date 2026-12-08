@@ -43,12 +43,6 @@
     "ritual_ZNK10Qt3DRender18QPickTriangleEvent3uvwEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender18QPickTriangleEvent6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender18QPickTriangleEvent6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QPickTriangleEvent": [
       "bool", "address", "chars", "address"
     ],

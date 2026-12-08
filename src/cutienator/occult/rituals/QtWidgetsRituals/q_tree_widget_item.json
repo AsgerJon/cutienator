@@ -157,26 +157,20 @@
       "nothing", "address", "int", "int"
     ],
     "ritual_ZN15QTreeWidgetItem15emitDataChangedEv": ["nothing", "address"],
-    "ritual_ZN15QTreeWidgetItem12sortChildrenEiN2Qt9SortOrderEb": [
-      "nothing", "address", "int", "int", "bool"
-    ],
-    "ritual_ZNK15QTreeWidgetItem18childrenCheckStateEi": [
-      "address", "address", "int"
-    ],
-    "ritual_ZN15QTreeWidgetItem11itemChangedEv": ["nothing", "address"],
-    "ritual_ZNK15QTreeWidgetItem18executePendingSortEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZNK15QTreeWidgetItem9treeModelEP11QTreeWidget": [
-      "address", "address", "address"
-    ],
     "ritual_take_QTreeWidgetItem": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTreeWidgetItem": ["address"],
     "ritual_own_ZNK15QTreeWidgetItem5cloneEv": ["address", "address"],
     "ritual_own_ZNK15QTreeWidgetItem4dataEii": [
       "address", "address", "int", "int"
     ],
     "ritual_own_ZN15QTreeWidgetItem7setDataEiiRK8QVariant": [
       "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZN15QTreeWidgetItem4readER11QDataStream": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK15QTreeWidgetItem5writeER11QDataStream": [
+      "nothing", "address", "address"
     ],
     "ritual_list_make_QTreeWidgetItem_ptr": ["address"],
     "ritual_list_add_QTreeWidgetItem_ptr": ["nothing", "address", "address"],
@@ -185,25 +179,7 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QTreeWidgetItem_ptr": ["nothing", "address"],
-    "ritual_get_15QTreeWidgetItem4rtti": ["int", "address"],
-    "ritual_set_15QTreeWidgetItem4rtti": ["nothing", "address", "int"],
-    "ritual_get_15QTreeWidgetItem4view": ["address", "address"],
-    "ritual_set_15QTreeWidgetItem4view": ["nothing", "address", "address"],
-    "ritual_get_15QTreeWidgetItem1d": ["address", "address"],
-    "ritual_set_15QTreeWidgetItem1d": ["nothing", "address", "address"],
-    "ritual_get_15QTreeWidgetItem3par": ["address", "address"],
-    "ritual_set_15QTreeWidgetItem3par": ["nothing", "address", "address"],
-    "ritual_get_15QTreeWidgetItem8children": ["address", "address"],
-    "ritual_set_15QTreeWidgetItem8children": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_15QTreeWidgetItem9itemFlags": ["int", "address"],
-    "ritual_set_15QTreeWidgetItem9itemFlags": ["nothing", "address", "int"],
-    "ritual_own_ZN15QTreeWidgetItem4readER11QDataStream": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK15QTreeWidgetItem5writeER11QDataStream": [
-      "nothing", "address", "address"
-    ]
+    "ritual_list_meta_type_QTreeWidgetItem_ptr": ["address"],
+    "ritual_list_meta_sequence_QTreeWidgetItem_ptr": ["address"]
   }
 }

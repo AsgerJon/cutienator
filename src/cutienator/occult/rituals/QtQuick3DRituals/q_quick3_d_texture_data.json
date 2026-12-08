@@ -15,11 +15,6 @@
     "ritual_ZN19QQuick3DTextureData2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QQuick3DTextureData6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QQuick3DTextureData6d_funcEv": ["address", "address"],
-    "ritual_ZN19QQuick3DTextureData24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN19QQuick3DTextureDataC1EP14QQuick3DObject": [
       "address", "address"
     ],
@@ -48,9 +43,6 @@
     ],
     "ritual_ZN19QQuick3DTextureData20textureDataNodeDirtyEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN19QQuick3DTextureData17updateSpatialNodeEP21QSSGRenderGraphObject": [
-      "address", "address", "address"
     ],
     "ritual_ZN19QQuick3DTextureData12markAllDirtyEv": ["nothing", "address"],
     "ritual_take_QQuick3DTextureData": [

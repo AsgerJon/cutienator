@@ -297,21 +297,7 @@ void ritual_ZN31QRemoteObjectPendingCallWatcher8finishedEPS_(
   self->finished(self_);
 }
 
-//  QRemoteObjectPendingCallWatcherPrivate
-//      *QRemoteObjectPendingCallWatcher::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectPendingCallWatcherPrivate *ritual_ZN31QRemoteObjectPendingCallWatcher6d_funcEv(
-    QRemoteObjectPendingCallWatcher *self) {
-  return self->d_func();
-}
 
-//  const QRemoteObjectPendingCallWatcherPrivate
-//      *QRemoteObjectPendingCallWatcher::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectPendingCallWatcherPrivate *ritual_ZNK31QRemoteObjectPendingCallWatcher6d_funcEv(
-    const QRemoteObjectPendingCallWatcher *self) {
-  return self->d_func();
-}
 
 //  QRemoteObjectPendingCallWatcher as the QRemoteObjectPendingCall it is
 //      built on

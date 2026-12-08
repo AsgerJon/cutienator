@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlexecutablecontent.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <cstring>
 
 //  A QScxmlDynamicScxmlServiceFactory that Python can take functions over in. Every QScxmlDynamicScxmlServiceFactory
@@ -92,10 +93,10 @@ public:
   QScxmlInvokableService *invoke(
       QScxmlStateMachine *parentStateMachine) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall0 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall0>(taken[0]);
-      void * given = call(this, parentStateMachine, &handled);
-      if (handled) return static_cast<QScxmlInvokableService *>(given);
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall0 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, parentStateMachine, &cuteHandled);
+      if (cuteHandled) return static_cast<QScxmlInvokableService *>(cuteGiven);
     }
     return QScxmlDynamicScxmlServiceFactory::invoke(parentStateMachine);
   }
@@ -104,10 +105,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall1 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall1 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -117,10 +118,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall2 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall2 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -130,10 +131,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall3 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall3 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -143,10 +144,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall4 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall4 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -156,10 +157,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall5 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall5 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -169,10 +170,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall6 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall6 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -182,10 +183,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQScxmlDynamicScxmlServiceFactoryCall7 call = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlDynamicScxmlServiceFactoryCall7 cuteCall = reinterpret_cast<CuteQScxmlDynamicScxmlServiceFactoryCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

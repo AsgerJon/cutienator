@@ -17,13 +17,12 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QtProtobufPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QByteArrayView, QMetaObject, QVariant
-  from . import QAbstractProtobufSerializer, QProtobufMessagePrivate
+  from . import QAbstractProtobufSerializer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +30,6 @@ else:
   QAbstractProtobufSerializer = WAIT['QAbstractProtobufSerializer']
   QByteArrayView = WAIT['QByteArrayView']
   QMetaObject = WAIT['QMetaObject']
-  QProtobufMessagePrivate = WAIT['QProtobufMessagePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -240,50 +238,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
-  def propertyOrdering(
-      self,
-  ) -> Optional[QtProtobufPrivate.QProtobufPropertyOrdering]:
-    """
-    Calls Qt's 'const QtProtobufPrivate::QProtobufPropertyOrdering
-    *QProtobufMessage::propertyOrdering() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprotobufmessage.html#propertyOrdering
-
-    Returns
-    -------
-
-    Optional[QtProtobufPrivate.QProtobufPropertyOrdering]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtProtobufPrivate::QProtobufPropertyOrdering
-    #      *QProtobufMessage::propertyOrdering() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QProtobufMessage16propertyOrderingEv',
-    )
-    return QtProtobufPrivate.QProtobufPropertyOrdering._cuteAt(address)
-
-  def metaObject(self) -> Optional[QMetaObject]:
-    """
-    Calls Qt's 'const QMetaObject *QProtobufMessage::metaObject() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprotobufmessage.html#metaObject
-
-    Returns
-    -------
-
-    Optional[QMetaObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QMetaObject *QProtobufMessage::metaObject() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QProtobufMessage10metaObjectEv',
-    )
-    from ..QtCore import QMetaObject
-    return QMetaObject._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,69 +354,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QMetaObject, WAIT['QtProtobufPrivate.QProtobufPropertyOrdering'])
-  @overload(QMetaObject, NoneType)
-  @overload(NoneType, WAIT['QtProtobufPrivate.QProtobufPropertyOrdering'])
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      metaObject: Optional[QMetaObject],
-      ordering: Optional[QtProtobufPrivate.QProtobufPropertyOrdering],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QProtobufMessage::QProtobufMessage(const
-    QMetaObject *metaObject, const
-    QtProtobufPrivate::QProtobufPropertyOrdering *ordering)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprotobufmessage.html#QProtobufMessage
-
-    Parameters
-    ----------
-
-    metaObject : Optional[QMetaObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    ordering : Optional[QtProtobufPrivate.QProtobufPropertyOrdering]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QProtobufMessage::QProtobufMessage(const QMetaObject *metaObject,
-    #      const QtProtobufPrivate::QProtobufPropertyOrdering *ordering)
-    self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
-        'QtProtobuf',
-        'ritual_ZN16QProtobufMessageC1EPK11QMetaObjectPKN17QtProtobufPrivat'
-        'e25QProtobufPropertyOrderingE',
-        self._addressOf(metaObject, 'QMetaObject'),
-        self._addressOf(ordering),
-    ))
-
-  @overload(QProtobufMessagePrivate)
-  def __init__(self, dd: QProtobufMessagePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qprotobufmessage.html#QProtobufMessage
-
-    Parameters
-    ----------
-
-    dd : QProtobufMessagePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)
-    self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
-        'QtProtobuf',
-        'ritual_ZN16QProtobufMessageC1ER23QProtobufMessagePrivate',
-        self._addressOf(dd),
-    ))
-
   @overload(THIS)
   def __init__(self, other: QProtobufMessage) -> None:
     """
@@ -556,24 +447,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QProtobufMessage4swapERS_', self._addressOf(other),
     )
-
-  def d_func(self) -> Optional[QProtobufMessagePrivate]:
-    """
-    Calls Qt's 'QProtobufMessagePrivate *QProtobufMessage::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprotobufmessage.html#d_func
-
-    Returns
-    -------
-
-    Optional[QProtobufMessagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QProtobufMessagePrivate *QProtobufMessage::d_func()
-    address = self.uglySide.call('ritual_ZN16QProtobufMessage6d_funcEv')
-    from . import QProtobufMessagePrivate
-    return QProtobufMessagePrivate._cuteAt(address)
 
   @staticmethod
   @overload(str)

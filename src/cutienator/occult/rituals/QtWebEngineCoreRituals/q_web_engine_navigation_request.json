@@ -37,24 +37,8 @@
     "ritual_ZN27QWebEngineNavigationRequest6rejectEv": [
       "nothing", "address"
     ],
-    "ritual_ZNK27QWebEngineNavigationRequest6actionEv": ["int", "address"],
-    "ritual_ZN27QWebEngineNavigationRequest9setActionENS_23NavigationRequestActionE": [
-      "nothing", "address", "int"
-    ],
     "ritual_ZN27QWebEngineNavigationRequest13actionChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN27QWebEngineNavigationRequestC1ERK4QUrlNS_14NavigationTypeEbbbP7QObject": [
-      "address", "address", "int", "bool", "bool", "bool", "address"
-    ],
-    "ritual_ZNK27QWebEngineNavigationRequest10isAcceptedEv": [
-      "bool", "address"
-    ],
-    "ritual_ZN27QWebEngineNavigationRequest6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QWebEngineNavigationRequest6d_funcEv": [
-      "address", "address"
     ],
     "ritual_take_QWebEngineNavigationRequest": [
       "bool", "address", "chars", "address"

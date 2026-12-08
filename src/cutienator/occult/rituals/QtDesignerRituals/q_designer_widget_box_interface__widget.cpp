@@ -2,6 +2,8 @@
 //  QtDesigner/abstractwidgetbox.h, Qt 6.12.0. Changes made here are lost.
 #include <QtDesigner/abstractwidgetbox.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QDesignerWidgetBoxInterface::Widget::Widget(const QString &aname, const
 //      QString &xml, const QString &icon_name, Type atype)
@@ -108,15 +110,61 @@ bool ritual_ZNK27QDesignerWidgetBoxInterface6Widget6isNullEv(
   return self->isNull();
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QDesignerWidgetBoxInterface::Widget, as
 //      QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDesignerWidgetBoxInterface_Widget() {
   return new QMetaType(QMetaType::fromType<QDesignerWidgetBoxInterface::Widget>());
+}
+
+//  QList<QDesignerWidgetBoxInterface::Widget>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDesignerWidgetBoxInterface::Widget> *ritual_list_make_QDesignerWidgetBoxInterface__Widget() {
+  return new QList<QDesignerWidgetBoxInterface::Widget>();
+}
+
+//  void QList<QDesignerWidgetBoxInterface::Widget>::append(const
+//      QDesignerWidgetBoxInterface::Widget &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDesignerWidgetBoxInterface__Widget(
+    QList<QDesignerWidgetBoxInterface::Widget> *self,
+    const QDesignerWidgetBoxInterface::Widget *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QDesignerWidgetBoxInterface::Widget>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDesignerWidgetBoxInterface__Widget(
+    const QList<QDesignerWidgetBoxInterface::Widget> *self) {
+  return self->size();
+}
+
+//  const QDesignerWidgetBoxInterface::Widget
+//      &QList<QDesignerWidgetBoxInterface::Widget>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetBoxInterface::Widget *ritual_list_at_QDesignerWidgetBoxInterface__Widget(
+    const QList<QDesignerWidgetBoxInterface::Widget> *self,
+    long long index) {
+  return new QDesignerWidgetBoxInterface::Widget(self->at(index));
+}
+
+//  QList<QDesignerWidgetBoxInterface::Widget>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDesignerWidgetBoxInterface__Widget(
+    QList<QDesignerWidgetBoxInterface::Widget> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QDesignerWidgetBoxInterface::Widget>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QDesignerWidgetBoxInterface__Widget() {
+  return new QMetaType(QMetaType::fromType<QList<QDesignerWidgetBoxInterface::Widget>>());
+}
+
+//  the QMetaSequence of QList<QDesignerWidgetBoxInterface::Widget>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QDesignerWidgetBoxInterface__Widget() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QDesignerWidgetBoxInterface::Widget>>());
 }

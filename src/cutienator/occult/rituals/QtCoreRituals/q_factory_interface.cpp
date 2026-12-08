@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QFactoryInterface that Python can take functions over in. Every QFactoryInterface
 //  Python makes is one. Each function below asks the Python
@@ -46,12 +47,6 @@ QList<QString> *ritual_ZNK17QFactoryInterface4keysEv(
     const QFactoryInterface *self) {
   return new QList<QString>(self->keys());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  QFactoryInterface::QFactoryInterface()
 extern "C" Q_DECL_EXPORT

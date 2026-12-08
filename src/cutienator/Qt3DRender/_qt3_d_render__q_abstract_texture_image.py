@@ -40,12 +40,11 @@ class QAbstractTextureImage(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTextureImage that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'mipLevel', 'layer', 'face', 'setMipLevel', 'setLayer', 'setFace',
   'mipLevelChanged', 'layerChanged', 'faceChanged',
-  'notifyDataGeneratorChanged', 'dataGenerator', 'd_func'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'notifyDataGeneratorChanged', 'dataGenerator'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +56,11 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractTextureImage::~QAbstractTextureImage()': the
     destructor: Python never removes a C++ Qt3DRender::QAbstractTextureImage.
-  - Qt's 'const QAbstractTextureImagePrivate
-    *Qt3DRender::QAbstractTextureImage::d_func() const': takes in Python what
-    'QAbstractTextureImagePrivate
-    *Qt3DRender::QAbstractTextureImage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 the class is abstract, so
+  6 of the 22 functions Qt declares: 5 not a gap; 1 the class is abstract, so
   C++ cannot make one, and the Cute++ class does not fill in every function
   it leaves open.
 
@@ -358,14 +353,10 @@ class QAbstractTextureImage(Qt3DCore.QNode):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's
-      'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore::
-      QNode *parent)': the class is abstract, so C++ cannot make one, and the
-      Cute++ class does not fill in every function it leaves open.
-    - Qt's 'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(
-      QAbstractTextureImagePrivate &dd, Qt3DCore::QNode *parent)': the class
-      is abstract, so C++ cannot make one, and the Cute++ class does not fill
-      in every function it leaves open.
+    Qt's
+    'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore::QNode
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAbstractTextureImage.__init__' has no cute function "
@@ -373,11 +364,7 @@ class QAbstractTextureImage(Qt3DCore.QNode):
         "'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore:"
         ":QNode *parent)': the class is abstract, so C++ cannot make one, "
         "and the Cute++ class does not fill in every function it leaves "
-        "open. Qt's "
-        "'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(QAbstract"
-        "TextureImagePrivate &dd, Qt3DCore::QNode *parent)': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,28 +468,6 @@ class QAbstractTextureImage(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender21QAbstractTextureImage26notifyDataGeneratorC'
         'hangedEv',
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QAbstractTextureImagePrivate]:
-    """
-    Calls Qt's 'QAbstractTextureImagePrivate
-    *Qt3DRender::QAbstractTextureImage::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstracttextureimage.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QAbstractTextureImagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractTextureImagePrivate
-    #      *Qt3DRender::QAbstractTextureImage::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender21QAbstractTextureImage6d_funcEv',
-    )
-    return Qt3DRender.QAbstractTextureImagePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QAbstractTextureImage *>': the list of

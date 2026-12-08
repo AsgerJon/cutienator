@@ -8,6 +8,7 @@
 #include <QtSql/qsqlrecord.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QSqlResult may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -193,10 +194,10 @@ public:
   //  QVariant QSqlResult::handle() const
   QVariant handle() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSqlResultCall0 call = reinterpret_cast<CuteQSqlResultCall0>(taken[0]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall0 cuteCall = reinterpret_cast<CuteQSqlResultCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlResult::handle();
   }
@@ -204,10 +205,10 @@ public:
   //  void QSqlResult::setAt(int at)
   void setAt(int at) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSqlResultCall1 call = reinterpret_cast<CuteQSqlResultCall1>(taken[1]);
-      call(this, at, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall1 cuteCall = reinterpret_cast<CuteQSqlResultCall1>(taken[1]);
+      cuteCall(this, at, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setAt(at);
   }
@@ -215,10 +216,10 @@ public:
   //  void QSqlResult::setActive(bool a)
   void setActive(bool a) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSqlResultCall2 call = reinterpret_cast<CuteQSqlResultCall2>(taken[2]);
-      call(this, a, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall2 cuteCall = reinterpret_cast<CuteQSqlResultCall2>(taken[2]);
+      cuteCall(this, a, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setActive(a);
   }
@@ -226,10 +227,10 @@ public:
   //  void QSqlResult::setLastError(const QSqlError &e)
   void setLastError(const QSqlError &e) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSqlResultCall3 call = reinterpret_cast<CuteQSqlResultCall3>(taken[3]);
-      call(this, &e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall3 cuteCall = reinterpret_cast<CuteQSqlResultCall3>(taken[3]);
+      cuteCall(this, &e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setLastError(e);
   }
@@ -237,10 +238,10 @@ public:
   //  void QSqlResult::setQuery(const QString &query)
   void setQuery(const QString &query) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSqlResultCall4 call = reinterpret_cast<CuteQSqlResultCall4>(taken[4]);
-      call(this, &query, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall4 cuteCall = reinterpret_cast<CuteQSqlResultCall4>(taken[4]);
+      cuteCall(this, &query, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setQuery(query);
   }
@@ -248,10 +249,10 @@ public:
   //  void QSqlResult::setSelect(bool s)
   void setSelect(bool s) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSqlResultCall5 call = reinterpret_cast<CuteQSqlResultCall5>(taken[5]);
-      call(this, s, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall5 cuteCall = reinterpret_cast<CuteQSqlResultCall5>(taken[5]);
+      cuteCall(this, s, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setSelect(s);
   }
@@ -259,10 +260,10 @@ public:
   //  void QSqlResult::setForwardOnly(bool forward)
   void setForwardOnly(bool forward) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSqlResultCall6 call = reinterpret_cast<CuteQSqlResultCall6>(taken[6]);
-      call(this, forward, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall6 cuteCall = reinterpret_cast<CuteQSqlResultCall6>(taken[6]);
+      cuteCall(this, forward, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setForwardOnly(forward);
   }
@@ -270,10 +271,10 @@ public:
   //  bool QSqlResult::exec()
   bool exec() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSqlResultCall7 call = reinterpret_cast<CuteQSqlResultCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall7 cuteCall = reinterpret_cast<CuteQSqlResultCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::exec();
   }
@@ -281,10 +282,10 @@ public:
   //  bool QSqlResult::prepare(const QString &query)
   bool prepare(const QString &query) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSqlResultCall8 call = reinterpret_cast<CuteQSqlResultCall8>(taken[8]);
-      bool given = call(this, &query, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall8 cuteCall = reinterpret_cast<CuteQSqlResultCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &query, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::prepare(query);
   }
@@ -292,10 +293,10 @@ public:
   //  bool QSqlResult::savePrepare(const QString &sqlquery)
   bool savePrepare(const QString &sqlquery) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSqlResultCall9 call = reinterpret_cast<CuteQSqlResultCall9>(taken[9]);
-      bool given = call(this, &sqlquery, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall9 cuteCall = reinterpret_cast<CuteQSqlResultCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &sqlquery, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::savePrepare(sqlquery);
   }
@@ -307,10 +308,10 @@ public:
       const QVariant &val,
       QSql::ParamType type) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSqlResultCall10 call = reinterpret_cast<CuteQSqlResultCall10>(taken[10]);
-      call(this, pos, &val, static_cast<int>(type.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall10 cuteCall = reinterpret_cast<CuteQSqlResultCall10>(taken[10]);
+      cuteCall(this, pos, &val, static_cast<int>(type.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::bindValue(pos, val, type);
   }
@@ -322,10 +323,10 @@ public:
       const QVariant &val,
       QSql::ParamType type) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQSqlResultCall11 call = reinterpret_cast<CuteQSqlResultCall11>(taken[11]);
-      call(this, &placeholder, &val, static_cast<int>(type.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall11 cuteCall = reinterpret_cast<CuteQSqlResultCall11>(taken[11]);
+      cuteCall(this, &placeholder, &val, static_cast<int>(type.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::bindValue(placeholder, val, type);
   }
@@ -333,54 +334,54 @@ public:
   //  QVariant QSqlResult::data(int i)
   QVariant data(int i) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQSqlResultCall12 call = reinterpret_cast<CuteQSqlResultCall12>(taken[12]);
-      const QVariant * given = call(this, i, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall12 cuteCall = reinterpret_cast<CuteQSqlResultCall12>(taken[12]);
+      const QVariant * cuteGiven = cuteCall(this, i, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 
   //  bool QSqlResult::isNull(int i)
   bool isNull(int i) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQSqlResultCall13 call = reinterpret_cast<CuteQSqlResultCall13>(taken[13]);
-      bool given = call(this, i, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall13 cuteCall = reinterpret_cast<CuteQSqlResultCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, i, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSqlResult::reset(const QString &sqlquery)
   bool reset(const QString &sqlquery) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQSqlResultCall14 call = reinterpret_cast<CuteQSqlResultCall14>(taken[14]);
-      bool given = call(this, &sqlquery, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall14 cuteCall = reinterpret_cast<CuteQSqlResultCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &sqlquery, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSqlResult::fetch(int i)
   bool fetch(int i) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQSqlResultCall15 call = reinterpret_cast<CuteQSqlResultCall15>(taken[15]);
-      bool given = call(this, i, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall15 cuteCall = reinterpret_cast<CuteQSqlResultCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, i, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSqlResult::fetchNext()
   bool fetchNext() override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQSqlResultCall16 call = reinterpret_cast<CuteQSqlResultCall16>(taken[16]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall16 cuteCall = reinterpret_cast<CuteQSqlResultCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::fetchNext();
   }
@@ -388,10 +389,10 @@ public:
   //  bool QSqlResult::fetchPrevious()
   bool fetchPrevious() override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQSqlResultCall17 call = reinterpret_cast<CuteQSqlResultCall17>(taken[17]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall17 cuteCall = reinterpret_cast<CuteQSqlResultCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::fetchPrevious();
   }
@@ -399,54 +400,54 @@ public:
   //  bool QSqlResult::fetchFirst()
   bool fetchFirst() override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQSqlResultCall18 call = reinterpret_cast<CuteQSqlResultCall18>(taken[18]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall18 cuteCall = reinterpret_cast<CuteQSqlResultCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QSqlResult::fetchLast()
   bool fetchLast() override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQSqlResultCall19 call = reinterpret_cast<CuteQSqlResultCall19>(taken[19]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall19 cuteCall = reinterpret_cast<CuteQSqlResultCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  int QSqlResult::size()
   int size() override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQSqlResultCall20 call = reinterpret_cast<CuteQSqlResultCall20>(taken[20]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall20 cuteCall = reinterpret_cast<CuteQSqlResultCall20>(taken[20]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int QSqlResult::numRowsAffected()
   int numRowsAffected() override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQSqlResultCall21 call = reinterpret_cast<CuteQSqlResultCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall21 cuteCall = reinterpret_cast<CuteQSqlResultCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QSqlRecord QSqlResult::record() const
   QSqlRecord record() const override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQSqlResultCall22 call = reinterpret_cast<CuteQSqlResultCall22>(taken[22]);
-      const QSqlRecord * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall22 cuteCall = reinterpret_cast<CuteQSqlResultCall22>(taken[22]);
+      const QSqlRecord * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlResult::record();
   }
@@ -454,10 +455,10 @@ public:
   //  QVariant QSqlResult::lastInsertId() const
   QVariant lastInsertId() const override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQSqlResultCall23 call = reinterpret_cast<CuteQSqlResultCall23>(taken[23]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall23 cuteCall = reinterpret_cast<CuteQSqlResultCall23>(taken[23]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlResult::lastInsertId();
   }
@@ -465,10 +466,10 @@ public:
   //  void QSqlResult::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQSqlResultCall24 call = reinterpret_cast<CuteQSqlResultCall24>(taken[24]);
-      call(this, id, data, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall24 cuteCall = reinterpret_cast<CuteQSqlResultCall24>(taken[24]);
+      cuteCall(this, id, data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::virtual_hook(id, data);
   }
@@ -476,10 +477,10 @@ public:
   //  bool QSqlResult::execBatch(bool arrayBind)
   bool execBatch(bool arrayBind) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQSqlResultCall25 call = reinterpret_cast<CuteQSqlResultCall25>(taken[25]);
-      bool given = call(this, arrayBind, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall25 cuteCall = reinterpret_cast<CuteQSqlResultCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, arrayBind, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::execBatch(arrayBind);
   }
@@ -487,10 +488,10 @@ public:
   //  void QSqlResult::detachFromResultSet()
   void detachFromResultSet() override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQSqlResultCall26 call = reinterpret_cast<CuteQSqlResultCall26>(taken[26]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall26 cuteCall = reinterpret_cast<CuteQSqlResultCall26>(taken[26]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::detachFromResultSet();
   }
@@ -500,10 +501,10 @@ public:
   void setNumericalPrecisionPolicy(
       QSql::NumericalPrecisionPolicy policy) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQSqlResultCall27 call = reinterpret_cast<CuteQSqlResultCall27>(taken[27]);
-      call(this, static_cast<int>(policy), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlResultCall27 cuteCall = reinterpret_cast<CuteQSqlResultCall27>(taken[27]);
+      cuteCall(this, static_cast<int>(policy), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlResult::setNumericalPrecisionPolicy(policy);
   }
@@ -511,27 +512,14 @@ public:
   //  bool QSqlResult::nextResult()
   bool nextResult() override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQSqlResultCall28 call = reinterpret_cast<CuteQSqlResultCall28>(taken[28]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlResultCall28 cuteCall = reinterpret_cast<CuteQSqlResultCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlResult::nextResult();
   }
 };
-
-//  QSqlResultPrivate *QSqlResult::d_func()
-extern "C" Q_DECL_EXPORT
-QSqlResultPrivate *ritual_ZN10QSqlResult6d_funcEv(QSqlResult *self) {
-  return self->d_func();
-}
-
-//  const QSqlResultPrivate *QSqlResult::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSqlResultPrivate *ritual_ZNK10QSqlResult6d_funcEv(
-    const QSqlResult *self) {
-  return self->d_func();
-}
 
 //  QSqlResult::~QSqlResult()
 extern "C" Q_DECL_EXPORT
@@ -549,13 +537,6 @@ QVariant *ritual_ZNK10QSqlResult6handleEv(const QSqlResult *self) {
 extern "C" Q_DECL_EXPORT
 QSqlResult *ritual_ZN10QSqlResultC1EPK10QSqlDriver(const QSqlDriver *db) {
   return new CuteQSqlResult(db);
-}
-
-//  QSqlResult::QSqlResult(QSqlResultPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSqlResult *ritual_ZN10QSqlResultC1ER17QSqlResultPrivate(
-    QSqlResultPrivate *dd) {
-  return new CuteQSqlResult(*dd);
 }
 
 //  int QSqlResult::at() const
@@ -946,6 +927,12 @@ bool ritual_take_QSqlResult(QSqlResult *self, const char *key, void *call) {
   return static_cast<CuteQSqlResult *>(self)->take(key, call);
 }
 
+//  the QMetaType of QSqlResult, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSqlResult() {
+  return new QMetaType(QMetaType::fromType<QSqlResult>());
+}
+
 //  QVariant QSqlResult::handle() const
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_own_ZNK10QSqlResult6handleEv(const QSqlResult *self) {
@@ -1111,34 +1098,4 @@ void ritual_own_ZN10QSqlResult27setNumericalPrecisionPolicyEN4QSql24NumericalPre
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QSqlResult10nextResultEv(QSqlResult *self) {
   return static_cast<OwnQSqlResult *>(self)->OwnQSqlResult::nextResult();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSqlResultPrivate * QSqlResult::d_ptr
-extern "C" Q_DECL_EXPORT
-QSqlResultPrivate *ritual_get_10QSqlResult5d_ptr(QSqlResult *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QSqlResultPrivate * QSqlResult::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QSqlResult5d_ptr(
-    QSqlResult *self,
-    QSqlResultPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSqlResult, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSqlResult() {
-  return new QMetaType(QMetaType::fromType<QSqlResult>());
 }

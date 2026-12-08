@@ -1607,17 +1607,7 @@ void ritual_ZN7QWizard11cleanupPageEi(QWizard *self, int id) {
   self->cleanupPage(id);
 }
 
-//  QWizardPrivate *QWizard::d_func()
-extern "C" Q_DECL_EXPORT
-QWizardPrivate *ritual_ZN7QWizard6d_funcEv(QWizard *self) {
-  return self->d_func();
-}
 
-//  const QWizardPrivate *QWizard::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWizardPrivate *ritual_ZNK7QWizard6d_funcEv(const QWizard *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQWizard, for the function named by the
 //      key

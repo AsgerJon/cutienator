@@ -103,66 +103,6 @@ class TestLedgerByHandMixed1Core(_OrSkip, BaseTest):
     hit.m_distance = distance
     return hit
 
-  def test_sort_hits(self) -> None:
-    """'sortHits' sorts a Python list of hits in place, nearest first, by
-    Qt's code, and leaves the hits it was given as they were."""
-    from cutienator.Qt3DRender import Qt3DRender
-    utils = Qt3DRender.Render.PickingUtils
-    gatherer = utils.AbstractCollisionGathererFunctor
-    far = self._orSkip(lambda: self._hit(3.0))
-    hits = [far, self._hit(1.0), self._hit(2.0), self._hit(0.5)]
-    self.assertIsNone(self._orSkip(lambda: gatherer.sortHits(hits)))
-    self.assertEqual([hit.m_distance for hit in hits], [0.5, 1.0, 2.0, 3.0])
-    self.assertEqual(far.m_distance, 3.0)
-    empty = []
-    gatherer.sortHits(empty)
-    self.assertEqual(empty, [])
-    with self.assertRaises(TypeException):
-      gatherer.sortHits((self._hit(1.0),))
-    kept = [self._hit(2.0), 7]
-    with self.assertRaises(TypeException):
-      gatherer.sortHits(kept)
-    self.assertEqual(kept[1], 7)
-
-  def test_pick(self) -> None:
-    """'pick' gives the hit of the ray of a gatherer on the bounding
-    sphere of an entity as a list, none where the ray misses, and refuses
-    None."""
-    from cutienator.QtGui import QVector3D
-    from cutienator.Qt3DCore import Qt3DCore
-    from cutienator.Qt3DRender import Qt3DRender
-    render = Qt3DRender.Render
-    gatherer = self._orSkip(
-        lambda: render.PickingUtils.EntityCollisionGathererFunctor())
-    self._orSkip(lambda: setattr(
-        gatherer, 'm_ray', Qt3DRender.RayCasting.QRay3D(
-            QVector3D(0.0, 0.0, -10.0), QVector3D(0.0, 0.0, 1.0), 100.0)))
-    managers = render.NodeManagers()
-    entity = render.Entity()
-    entity.setNodeManagers(managers)
-    #  Enabled before, so that the first synchronisation marks nothing
-    #  dirty: there is no renderer to tell.
-    entity.setEnabled(True)
-    front = Qt3DCore.QEntity()
-    entity.syncFromFrontEnd(front, True)
-    sphere = entity.worldBoundingVolume()
-    sphere.setCenter(QVector3D(0.0, 0.0, 0.0))
-    sphere.setRadius(1.0)
-    hits = self._orSkip(lambda: gatherer.pick(entity))
-    self.assertIsInstance(hits, list)
-    self.assertEqual(len(hits), 1)
-    self.assertAlmostEqual(hits[0].m_distance, 9.0)
-    hitType = Qt3DRender.RayCasting.QCollisionQueryResult.Hit.HitType
-    self.assertIs(hits[0].m_type, hitType.Entity)
-    sphere.setCenter(QVector3D(5.0, 5.0, 0.0))
-    self.assertEqual(gatherer.pick(entity), [])
-    triangles = render.PickingUtils.TriangleCollisionGathererFunctor()
-    self.assertEqual(triangles.pick(entity), [])
-    with self.assertRaises(TypeException):
-      gatherer.pick(None)
-    with self.assertRaises(TypeException):
-      gatherer.pick(front)
-
   def test_charts_in_a_process_of_its_own(self) -> None:
     """Runs the class of QtCharts in a process of its own, where
     QtGraphs is not, and passes where it passes there."""

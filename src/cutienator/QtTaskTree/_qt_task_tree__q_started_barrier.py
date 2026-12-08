@@ -225,7 +225,7 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     #  QtTaskTree::QStartedBarrier::QStartedBarrier(QObject *parent)
     self._noteCreation(QStartedBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(int)
@@ -254,7 +254,7 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     #      *parent)
     self._noteCreation(QStartedBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1ExP7QObject',
-        limit, self._addressOf(parent, 'QObject'),
+        limit, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

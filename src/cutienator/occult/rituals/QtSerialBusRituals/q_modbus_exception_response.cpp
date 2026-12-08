@@ -2,6 +2,7 @@
 //  QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost.
 #include <QtSerialBus/qmodbuspdu.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QModbusExceptionResponse that Python can take functions over in. Every QModbusExceptionResponse
 //  Python makes is one. Each function below asks the Python
@@ -24,10 +25,10 @@ public:
   //  void QModbusExceptionResponse::setFunctionCode(FunctionCode c)
   void setFunctionCode(QModbusPdu::FunctionCode c) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQModbusExceptionResponseCall0 call = reinterpret_cast<CuteQModbusExceptionResponseCall0>(taken[0]);
-      call(this, static_cast<int>(c), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQModbusExceptionResponseCall0 cuteCall = reinterpret_cast<CuteQModbusExceptionResponseCall0>(taken[0]);
+      cuteCall(this, static_cast<int>(c), &cuteHandled);
+      if (cuteHandled) return;
     }
     QModbusExceptionResponse::setFunctionCode(c);
   }
@@ -78,6 +79,14 @@ void ritual_ZN24QModbusExceptionResponse16setExceptionCodeEN10QModbusPdu13Except
   self->setExceptionCode(ec);
 }
 
+//  QModbusExceptionResponse::QModbusExceptionResponse(const
+//      QModbusExceptionResponse &other)
+extern "C" Q_DECL_EXPORT
+QModbusExceptionResponse *ritual_ZN24QModbusExceptionResponseC1ERKS_(
+    const QModbusExceptionResponse *other) {
+  return new CuteQModbusExceptionResponse(*other);
+}
+
 //  a Python function taken by a CuteQModbusExceptionResponse, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -88,35 +97,17 @@ bool ritual_take_QModbusExceptionResponse(
   return static_cast<CuteQModbusExceptionResponse *>(self)->take(key, call);
 }
 
+//  the QMetaType of QModbusExceptionResponse, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QModbusExceptionResponse() {
+  return new QMetaType(QMetaType::fromType<QModbusExceptionResponse>());
+}
+
 //  void QModbusExceptionResponse::setFunctionCode(FunctionCode c)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN24QModbusExceptionResponse15setFunctionCodeEN10QModbusPdu12FunctionCodeE(
     QModbusExceptionResponse *self,
     QModbusPdu::FunctionCode c) {
   self->QModbusExceptionResponse::setFunctionCode(c);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QModbusExceptionResponse::QModbusExceptionResponse(const
-//      QModbusExceptionResponse &other)
-extern "C" Q_DECL_EXPORT
-QModbusExceptionResponse *ritual_ZN24QModbusExceptionResponseC1ERKS_(
-    const QModbusExceptionResponse *other) {
-  return new CuteQModbusExceptionResponse(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QModbusExceptionResponse, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QModbusExceptionResponse() {
-  return new QMetaType(QMetaType::fromType<QModbusExceptionResponse>());
 }

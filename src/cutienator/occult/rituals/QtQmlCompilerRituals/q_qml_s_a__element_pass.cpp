@@ -2,6 +2,7 @@
 //  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQmlCompiler/qqmlsa.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlSA::ElementPass that Python can take functions over in. Every QQmlSA::ElementPass
 //  Python makes is one. Each function below asks the Python
@@ -28,10 +29,10 @@ public:
   //  bool QQmlSA::ElementPass::shouldRun(const Element &element)
   bool shouldRun(const QQmlSA::Element &element) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlSA_ElementPassCall0 call = reinterpret_cast<CuteQQmlSA_ElementPassCall0>(taken[0]);
-      bool given = call(this, &element, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlSA_ElementPassCall0 cuteCall = reinterpret_cast<CuteQQmlSA_ElementPassCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &element, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlSA::ElementPass::shouldRun(element);
   }
@@ -39,10 +40,10 @@ public:
   //  void QQmlSA::ElementPass::run(const Element &element)
   void run(const QQmlSA::Element &element) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlSA_ElementPassCall1 call = reinterpret_cast<CuteQQmlSA_ElementPassCall1>(taken[1]);
-      call(this, &element, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlSA_ElementPassCall1 cuteCall = reinterpret_cast<CuteQQmlSA_ElementPassCall1>(taken[1]);
+      cuteCall(this, &element, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -80,22 +81,16 @@ bool ritual_take_QQmlSA_ElementPass(
   return static_cast<CuteQQmlSA_ElementPass *>(self)->take(key, call);
 }
 
+//  the QMetaType of QQmlSA::ElementPass, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlSA_ElementPass() {
+  return new QMetaType(QMetaType::fromType<QQmlSA::ElementPass>());
+}
+
 //  bool QQmlSA::ElementPass::shouldRun(const Element &element)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN6QQmlSA11ElementPass9shouldRunERKNS_7ElementE(
     QQmlSA::ElementPass *self,
     const QQmlSA::Element *element) {
   return self->QQmlSA::ElementPass::shouldRun(*element);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlSA::ElementPass, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlSA_ElementPass() {
-  return new QMetaType(QMetaType::fromType<QQmlSA::ElementPass>());
 }

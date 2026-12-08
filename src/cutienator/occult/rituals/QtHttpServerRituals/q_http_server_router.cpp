@@ -12,19 +12,7 @@
 #include <memory>
 #include <utility>
 
-//  QHttpServerRouterPrivate *QHttpServerRouter::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpServerRouterPrivate *ritual_ZN17QHttpServerRouter6d_funcEv(
-    QHttpServerRouter *self) {
-  return self->d_func();
-}
 
-//  const QHttpServerRouterPrivate *QHttpServerRouter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpServerRouterPrivate *ritual_ZNK17QHttpServerRouter6d_funcEv(
-    const QHttpServerRouter *self) {
-  return self->d_func();
-}
 
 //  QHttpServerRouter::QHttpServerRouter(QAbstractHttpServer *server)
 extern "C" Q_DECL_EXPORT
@@ -87,18 +75,6 @@ bool ritual_ZNK17QHttpServerRouter13handleRequestERK18QHttpServerRequestR20QHttp
 
 #include <QtHttpServer/qhttpserverrouterrule.h>
 
-//  QHttpServerRouterRule
-//      *QHttpServerRouter::addRuleImpl(std::unique_ptr<QHttpServerRouterRule
-//      > rule, std::initializer_list<QMetaType> metaTypes)
-extern "C" Q_DECL_EXPORT
-QHttpServerRouterRule *ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI21QHttpServerRouterRuleSt14default_deleteIS1_EESt16initializer_listI9QMetaTypeE(
-    QHttpServerRouter *self,
-    QHttpServerRouterRule *rule,
-    const std::initializer_list<QMetaType> *metaTypes) {
-  return self->addRuleImpl(
-      std::unique_ptr<QHttpServerRouterRule>(rule),
-      *metaTypes);
-}
 
 //  QHttpServerRouter::addRuleHelper<ViewTraits, Idx...>(rule,
 //  std::index_sequence<Idx...>), written by hand on 2026-12-06, for

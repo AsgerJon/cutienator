@@ -11,9 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -24,13 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QBluetoothAddress, QBluetoothSocketBasePrivate
+  from . import QBluetoothAddress
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
-  QBluetoothSocketBasePrivate = WAIT['QBluetoothSocketBasePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,17 +46,15 @@ class QBluetoothSocket(QIODevice):
   -----------
 
   Every function of Qt's QBluetoothSocket that has a ritual and that Python
-  can call so far, 36 names in all: 'metaObject', 'tr', 'd_func', 'abort',
-  'close', 'isSequential', 'bytesAvailable', 'bytesToWrite', 'canReadLine',
+  can call so far, 33 names in all: 'metaObject', 'tr', 'abort', 'close',
+  'isSequential', 'bytesAvailable', 'bytesToWrite', 'canReadLine',
   'connectToService', 'disconnectFromService', 'localName', 'localAddress',
   'localPort', 'peerName', 'peerAddress', 'peerPort', 'setSocketDescriptor',
   'socketDescriptor', 'socketType', 'state', 'error', 'errorString',
   'setPreferredSecurityFlags', 'preferredSecurityFlags', 'connected',
   'disconnected', 'errorOccurred', 'stateChanged', 'readData', 'writeData',
-  'setSocketState', 'setSocketError', 'doDeviceDiscovery',
-  'serviceDiscovered', 'discoveryFinished'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QBluetoothSocket that Python
-  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'setSocketState', 'setSocketError', 'doDeviceDiscovery'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,16 +63,13 @@ class QBluetoothSocket(QIODevice):
     own inner workings.
   - Qt's 'int QBluetoothSocket::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBluetoothSocketBasePrivate *QBluetoothSocket::d_func()
-    const': takes in Python what 'QBluetoothSocketBasePrivate
-    *QBluetoothSocket::d_func()' takes.
   - Qt's 'QBluetoothSocket::~QBluetoothSocket()': the destructor: Python
     never removes a C++ QBluetoothSocket.
 
   What has no ritual
   ------------------
 
-  2 of the 48 functions Qt declares: 2 not a gap.
+  7 of the 48 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -200,30 +192,12 @@ class QBluetoothSocket(QIODevice):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothSocket, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBluetoothSocketBasePrivate]:
-    """
-    Reads Qt's data member 'QBluetoothSocketBasePrivate *
-    QBluetoothSocket::d_ptr'.
-    """
-    #  reads the data member QBluetoothSocketBasePrivate *
-    #      QBluetoothSocket::d_ptr
-    address = self.uglySide.call('ritual_get_16QBluetoothSocket5d_ptr')
-    from . import QBluetoothSocketBasePrivate
-    return QBluetoothSocketBasePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -491,23 +465,6 @@ class QBluetoothSocket(QIODevice):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QBluetoothSocketBasePrivate) -> None:
-    """
-    Writes Qt's data member 'QBluetoothSocketBasePrivate *
-    QBluetoothSocket::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QBluetoothSocketBasePrivate
-    if not isinstance(value, (QBluetoothSocketBasePrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QBluetoothSocketBasePrivate, NoneType)
-    #  writes the data member QBluetoothSocketBasePrivate *
-    #      QBluetoothSocket::d_ptr
-    self.uglySide.call(
-        'ritual_set_16QBluetoothSocket5d_ptr', self._addressOf(value),
-    )
-
   @overload(int, QBluetoothServiceInfo.Protocol)
   @overload(int, QBluetoothServiceInfo.Protocol, SocketState)
   @overload(
@@ -668,7 +625,7 @@ class QBluetoothSocket(QIODevice):
         'QtBluetooth',
         'ritual_ZN16QBluetoothSocketC1EN21QBluetoothServiceInfo8ProtocolEP7'
         'QObject',
-        socketType.value, self._addressOf(parent, 'QObject'),
+        socketType.value, self._addressOf(parent),
     ))
 
   @overload()
@@ -693,56 +650,7 @@ class QBluetoothSocket(QIODevice):
     #  QBluetoothSocket::QBluetoothSocket(QObject *parent)
     self._noteCreation(QBluetoothSocket, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN16QBluetoothSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QBluetoothSocketBasePrivate, QBluetoothServiceInfo.Protocol)
-  @overload(NoneType, QBluetoothServiceInfo.Protocol)
-  @overload(
-      QBluetoothSocketBasePrivate, QBluetoothServiceInfo.Protocol, QObject,
-  )
-  @overload(
-      QBluetoothSocketBasePrivate, QBluetoothServiceInfo.Protocol, NoneType,
-  )
-  @overload(NoneType, QBluetoothServiceInfo.Protocol, QObject)
-  @overload(NoneType, QBluetoothServiceInfo.Protocol, NoneType)
-  def __init__(
-      self,
-      d: Optional[QBluetoothSocketBasePrivate],
-      socketType: QBluetoothServiceInfo.Protocol,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QBluetoothSocket::QBluetoothSocket(QBluetoothSocketBasePrivate *d,
-    QBluetoothServiceInfo::Protocol socketType, QObject *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbluetoothsocket.html#QBluetoothSocket
-
-    Parameters
-    ----------
-
-    d : Optional[QBluetoothSocketBasePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    socketType : QBluetoothServiceInfo.Protocol
-      Passed on as its number.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBluetoothSocket::QBluetoothSocket(QBluetoothSocketBasePrivate *d,
-    #      QBluetoothServiceInfo::Protocol socketType, QObject *parent)
-    self._noteCreation(QBluetoothSocket, lambda: Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN16QBluetoothSocketC1EP27QBluetoothSocketBasePrivateN21QBl'
-        'uetoothServiceInfo8ProtocolEP7QObject',
-        self._addressOf(d), socketType.value, self._addressOf(parent,
-        'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,24 +672,6 @@ class QBluetoothSocket(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBluetoothSocketBasePrivate]:
-    """
-    Calls Qt's 'QBluetoothSocketBasePrivate *QBluetoothSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBluetoothSocketBasePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBluetoothSocketBasePrivate *QBluetoothSocket::d_func()
-    address = self.uglySide.call('ritual_ZN16QBluetoothSocket6d_funcEv')
-    from . import QBluetoothSocketBasePrivate
-    return QBluetoothSocketBasePrivate._cuteAt(address)
 
   def abort(self) -> None:
     """
@@ -1107,37 +997,3 @@ class QBluetoothSocket(QIODevice):
         'ceInfo6QFlagsIN13QIODeviceBase12OpenModeFlagEE',
         self._valueOf(service), openMode.value,
     )
-
-  @overload(QBluetoothServiceInfo)
-  def serviceDiscovered(self, service: QBluetoothServiceInfo) -> None:
-    """
-    Calls Qt's 'void QBluetoothSocket::serviceDiscovered(const
-    QBluetoothServiceInfo &service)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbluetoothsocket.html#serviceDiscovered
-
-    Parameters
-    ----------
-
-    service : QBluetoothServiceInfo
-      Passed on as a value: Qt reads the C++ QBluetoothServiceInfo, which
-      stays Python's own.
-    """
-    #  void QBluetoothSocket::serviceDiscovered(const QBluetoothServiceInfo
-    #      &service)
-    self.uglySide.call(
-        'ritual_ZN16QBluetoothSocket17serviceDiscoveredERK21QBluetoothServi'
-        'ceInfo',
-        self._valueOf(service),
-    )
-
-  def discoveryFinished(self) -> None:
-    """
-    Calls Qt's 'void QBluetoothSocket::discoveryFinished()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbluetoothsocket.html#discoveryFinished
-    """
-    #  void QBluetoothSocket::discoveryFinished()
-    self.uglySide.call('ritual_ZN16QBluetoothSocket17discoveryFinishedEv')

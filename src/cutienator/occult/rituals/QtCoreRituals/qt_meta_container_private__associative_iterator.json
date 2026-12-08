@@ -19,20 +19,20 @@
     "ritual_ZNK22QtMetaContainerPrivate19AssociativeIteratorptEv": [
       "address", "address"
     ],
+    "ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorC1ERKS0_": [
+      "address", "address"
+    ],
     "ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtMetaContainerPrivate_AssociativeIterator": [
+      "address"
     ],
     "ritual_drop_QtMetaContainerPrivate_AssociativeIterator__QtMetaContainerPrivate_AssociativeIterator_reference": [
       "nothing", "address"
     ],
     "ritual_drop_QtMetaContainerPrivate_AssociativeIterator__QtMetaContainerPrivate_AssociativeIterator_pointer": [
       "nothing", "address"
-    ],
-    "ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorC1ERKS0_": [
-      "address", "address"
-    ],
-    "ritual_meta_type_QtMetaContainerPrivate_AssociativeIterator": [
-      "address"
     ]
   }
 }

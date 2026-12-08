@@ -94,22 +94,22 @@ public:
   //  AxisType QAbstractAxis::type() const
   QAbstractAxis::AxisType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractAxisCall0 call = reinterpret_cast<CuteQAbstractAxisCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractAxis::AxisType>(given);
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall0 cuteCall = reinterpret_cast<CuteQAbstractAxisCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractAxis::AxisType>(cuteGiven);
     }
-    return {};
+    return QAbstractAxis::AxisType();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractAxisCall1 call = reinterpret_cast<CuteQAbstractAxisCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall1 cuteCall = reinterpret_cast<CuteQAbstractAxisCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -119,10 +119,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractAxisCall2 call = reinterpret_cast<CuteQAbstractAxisCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall2 cuteCall = reinterpret_cast<CuteQAbstractAxisCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -132,10 +132,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractAxisCall3 call = reinterpret_cast<CuteQAbstractAxisCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall3 cuteCall = reinterpret_cast<CuteQAbstractAxisCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -145,10 +145,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractAxisCall4 call = reinterpret_cast<CuteQAbstractAxisCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall4 cuteCall = reinterpret_cast<CuteQAbstractAxisCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -158,10 +158,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractAxisCall5 call = reinterpret_cast<CuteQAbstractAxisCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall5 cuteCall = reinterpret_cast<CuteQAbstractAxisCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -171,10 +171,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractAxisCall6 call = reinterpret_cast<CuteQAbstractAxisCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall6 cuteCall = reinterpret_cast<CuteQAbstractAxisCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -184,10 +184,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractAxisCall7 call = reinterpret_cast<CuteQAbstractAxisCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractAxisCall7 cuteCall = reinterpret_cast<CuteQAbstractAxisCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -274,41 +274,6 @@ QString *ritual_ZN13QAbstractAxis2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QAbstractAxis::tr(s, c, n));
-}
-
-//  void QAbstractAxis::qt_qmlMarker_foreign()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QAbstractAxis20qt_qmlMarker_foreignEv(QAbstractAxis *self) {
-  self->qt_qmlMarker_foreign();
-}
-
-//  void QAbstractAxis::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QAbstractAxis24qt_qmlMarker_uncreatableEv(
-    QAbstractAxis *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
-//  QAbstractAxisPrivate *QAbstractAxis::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractAxisPrivate *ritual_ZN13QAbstractAxis6d_funcEv(
-    QAbstractAxis *self) {
-  return self->d_func();
-}
-
-//  const QAbstractAxisPrivate *QAbstractAxis::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractAxisPrivate *ritual_ZNK13QAbstractAxis6d_funcEv(
-    const QAbstractAxis *self) {
-  return self->d_func();
-}
-
-//  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractAxis *ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject(
-    QAbstractAxisPrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractAxis(*dd, parent);
 }
 
 //  QAbstractAxis::~QAbstractAxis()

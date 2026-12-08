@@ -18,13 +18,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
-
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
 
 
 class QChar(CuteMixin, metaclass=MetaCute):
@@ -651,130 +650,6 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar21currentUnicodeVersionEv',
     ))
 
-  @staticmethod
-  @overload(int)
-  def isSpace_helper(ucs4: int) -> bool:
-    """
-    Calls Qt's 'bool QChar::isSpace_helper(char32_t ucs4)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#isSpace_helper
-
-    Parameters
-    ----------
-
-    ucs4 : int
-      Passed on as it is.
-    """
-    #  bool QChar::isSpace_helper(char32_t ucs4)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14isSpace_helperEDi', ucs4,
-    )
-
-  @staticmethod
-  @overload(int)
-  def isLetter_helper(ucs4: int) -> bool:
-    """
-    Calls Qt's 'bool QChar::isLetter_helper(char32_t ucs4)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#isLetter_helper
-
-    Parameters
-    ----------
-
-    ucs4 : int
-      Passed on as it is.
-    """
-    #  bool QChar::isLetter_helper(char32_t ucs4)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15isLetter_helperEDi', ucs4,
-    )
-
-  @staticmethod
-  @overload(int)
-  def isNumber_helper(ucs4: int) -> bool:
-    """
-    Calls Qt's 'bool QChar::isNumber_helper(char32_t ucs4)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#isNumber_helper
-
-    Parameters
-    ----------
-
-    ucs4 : int
-      Passed on as it is.
-    """
-    #  bool QChar::isNumber_helper(char32_t ucs4)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15isNumber_helperEDi', ucs4,
-    )
-
-  @staticmethod
-  @overload(int)
-  def isLetterOrNumber_helper(ucs4: int) -> bool:
-    """
-    Calls Qt's 'bool QChar::isLetterOrNumber_helper(char32_t ucs4)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#isLetterOrNumber_helper
-
-    Parameters
-    ----------
-
-    ucs4 : int
-      Passed on as it is.
-    """
-    #  bool QChar::isLetterOrNumber_helper(char32_t ucs4)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar23isLetterOrNumber_helperEDi', ucs4,
-    )
-
-  @staticmethod
-  @overload(THIS, str)
-  @overload(THIS, NoneType)
-  def equal_helper(lhs: QChar, rhs: Optional[str]) -> bool:
-    """
-    Calls Qt's 'bool QChar::equal_helper(QChar lhs, const char *rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#equal_helper
-
-    Parameters
-    ----------
-
-    lhs : QChar
-      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
-
-    rhs : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-    """
-    #  bool QChar::equal_helper(QChar lhs, const char *rhs)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar12equal_helperES_PKc',
-        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs),
-    )
-
-  @staticmethod
-  @overload(THIS, str)
-  @overload(THIS, NoneType)
-  def compare_helper(lhs: QChar, rhs: Optional[str]) -> int:
-    """
-    Calls Qt's 'int QChar::compare_helper(QChar lhs, const char *rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchar.html#compare_helper
-
-    Parameters
-    ----------
-
-    lhs : QChar
-      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
-
-    rhs : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-    """
-    #  int QChar::compare_helper(QChar lhs, const char *rhs)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14compare_helperES_PKc',
-        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -792,26 +667,12 @@ class QChar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QChar, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  ucs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @ucs.GET
-  def _getUcs(self) -> int:
-    """
-    Reads Qt's data member 'char16_t QChar::ucs'.
-    """
-    #  reads the data member char16_t QChar::ucs
-    return self.uglySide.call('ritual_get_5QChar3ucs')
 
   @overload()
   def category(self) -> Category:
@@ -2173,17 +2034,6 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @ucs.SET
-  def _setUcs(self, value: int) -> None:
-    """
-    Writes Qt's data member 'char16_t QChar::ucs'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('ucs', value, int)
-    #  writes the data member char16_t QChar::ucs
-    self.uglySide.call('ritual_set_5QChar3ucs', value)
 
   @overload(int)
   def setCell(self, acell: int) -> None:

@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #include <QtGui/qcolorspace.h>
+#include <QtCore/qmetatype.h>
 
 //  QPdfOutputIntent::QPdfOutputIntent()
 extern "C" Q_DECL_EXPORT
@@ -118,16 +119,6 @@ void ritual_ZN16QPdfOutputIntent16setOutputProfileERK11QColorSpace(
     const QColorSpace *profile) {
   self->setOutputProfile(*profile);
 }
-
-#endif  // !defined(QT_NO_PDF)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_PDF)
 
 //  the QMetaType of QPdfOutputIntent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

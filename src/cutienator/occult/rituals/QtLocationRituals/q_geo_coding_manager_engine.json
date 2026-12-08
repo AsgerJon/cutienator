@@ -46,12 +46,6 @@
     "ritual_ZN23QGeoCodingManagerEngine13errorOccurredEP13QGeoCodeReplyNS0_5ErrorERK7QString": [
       "nothing", "address", "address", "int", "text"
     ],
-    "ritual_ZN23QGeoCodingManagerEngine14setManagerNameERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN23QGeoCodingManagerEngine17setManagerVersionEi": [
-      "nothing", "address", "int"
-    ],
     "ritual_take_QGeoCodingManagerEngine": [
       "bool", "address", "chars", "address"
     ],
@@ -64,10 +58,6 @@
     ],
     "ritual_own_ZN23QGeoCodingManagerEngine14reverseGeocodeERK14QGeoCoordinateRK9QGeoShape": [
       "address", "address", "address", "address"
-    ],
-    "ritual_get_23QGeoCodingManagerEngine5d_ptr": ["address", "address"],
-    "ritual_set_23QGeoCodingManagerEngine5d_ptr": [
-      "nothing", "address", "address"
     ]
   }
 }

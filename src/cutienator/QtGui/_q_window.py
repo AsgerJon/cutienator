@@ -27,10 +27,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF, QRect, QSize
   from . import QAccessibleInterface, QCloseEvent, QCursor, QExposeEvent
   from . import QFocusEvent, QHideEvent, QIcon, QKeyEvent, QMouseEvent
-  from . import QMoveEvent, QPaintEvent, QPlatformSurface, QPlatformWindow
-  from . import QRegion, QResizeEvent, QScreen, QShowEvent, QSurfaceFormat
-  from . import QTabletEvent, QTouchEvent, QVulkanInstance, QWheelEvent
-  from . import QWindowPrivate
+  from . import QMoveEvent, QPaintEvent, QRegion, QResizeEvent, QScreen
+  from . import QShowEvent, QSurfaceFormat, QTabletEvent, QTouchEvent
+  from . import QVulkanInstance, QWheelEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -61,7 +60,6 @@ else:
   QTouchEvent = WAIT['QTouchEvent']
   QVulkanInstance = WAIT['QVulkanInstance']
   QWheelEvent = WAIT['QWheelEvent']
-  QWindowPrivate = WAIT['QWindowPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -1138,24 +1136,6 @@ class QWindow(QObject, QSurface):
     from . import QIcon
     return QIcon._cuteOwning(address)
 
-  def handle(self) -> Optional[QPlatformWindow]:
-    """
-    Calls Qt's 'QPlatformWindow *QWindow::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformWindow]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformWindow *QWindow::handle() const
-    address = self.uglySide.call('ritual_ZNK7QWindow6handleEv')
-    from . import QPlatformWindow
-    return QPlatformWindow._cuteAt(address)
-
   def screen(self) -> Optional[QScreen]:
     """
     Calls Qt's 'QScreen *QWindow::screen() const'.
@@ -1237,8 +1217,7 @@ class QWindow(QObject, QSurface):
     """
     #  QPointF QWindow::mapToGlobal(const QPointF &pos) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWindow11mapToGlobalERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWindow11mapToGlobalERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1292,8 +1271,7 @@ class QWindow(QObject, QSurface):
     """
     #  QPointF QWindow::mapFromGlobal(const QPointF &pos) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWindow13mapFromGlobalERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZNK7QWindow13mapFromGlobalERK7QPointF', self._valueOf(pos),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1394,27 +1372,6 @@ class QWindow(QObject, QSurface):
         'ritual_ZNK7QWindow16resolveInterfaceEPKci',
         self._bytesOf(name), revision,
     )
-
-  def surfaceHandle(self) -> Optional[QPlatformSurface]:
-    """
-    Calls Qt's 'QPlatformSurface *QWindow::surfaceHandle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#surfaceHandle
-
-    Returns
-    -------
-
-    Optional[QPlatformSurface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformSurface *QWindow::surfaceHandle() const
-    ritual = 'ritual_ZNK7QWindow13surfaceHandleEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK7QWindow13surfaceHandleEv'
-    address = self.uglySide.call(ritual)
-    from . import QPlatformSurface
-    return QPlatformSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2187,32 +2144,6 @@ class QWindow(QObject, QSurface):
         'QtGui', 'ritual_ZN7QWindowC1EPS_', self._addressOf(parent),
     ))
 
-  @overload(QWindowPrivate, THIS)
-  @overload(QWindowPrivate, NoneType)
-  def __init__(self, dd: QWindowPrivate, parent: Optional[QWindow]) -> None:
-    """
-    Notes what was given, for Qt's 'QWindow::QWindow(QWindowPrivate &dd,
-    QWindow *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#QWindow
-
-    Parameters
-    ----------
-
-    dd : QWindowPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWindow::QWindow(QWindowPrivate &dd, QWindow *parent)
-    self._noteCreation(QWindow, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QWindowC1ER14QWindowPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2232,24 +2163,6 @@ class QWindow(QObject, QSurface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWindowPrivate]:
-    """
-    Calls Qt's 'QWindowPrivate *QWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWindowPrivate *QWindow::d_func()
-    address = self.uglySide.call('ritual_ZN7QWindow6d_funcEv')
-    from . import QWindowPrivate
-    return QWindowPrivate._cuteAt(address)
 
   def create(self) -> None:
     """
@@ -2728,7 +2641,7 @@ class QWindow(QObject, QSurface):
     #  void QWindow::safeAreaMarginsChanged(QMargins arg)
     self.uglySide.call(
         'ritual_ZN7QWindow22safeAreaMarginsChangedE8QMargins',
-        self._valueOf(arg, 'QMargins'),
+        self._valueOf(arg),
     )
 
   @overload(bool)
@@ -2820,7 +2733,7 @@ class QWindow(QObject, QSurface):
     #  void QWindow::focusObjectChanged(QObject *object)
     self.uglySide.call(
         'ritual_ZN7QWindow18focusObjectChangedEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(float)

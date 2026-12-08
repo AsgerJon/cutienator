@@ -166,13 +166,6 @@ bool ritual_ZNK9QMetaEnum7isValidEv(const QMetaEnum *self) {
   return self->isValid();
 }
 
-//  QMetaEnum::QMetaEnum(const QMetaObject *mobj, int index)
-extern "C" Q_DECL_EXPORT
-QMetaEnum *ritual_ZN9QMetaEnumC1EPK11QMetaObjecti(
-    const QMetaObject *mobj,
-    int index) {
-  return new QMetaEnum(mobj, index);
-}
 
 //  QMetaEnum::~QMetaEnum()
 extern "C" Q_DECL_EXPORT
@@ -227,35 +220,13 @@ QMetaEnum *ritual_ZN9QMetaEnumC1ERKS_(const QMetaEnum *other) {
   return new QMetaEnum(*other);
 }
 
-//  reads the data member const QMetaObject * QMetaEnum::mobj
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_get_9QMetaEnum4mobj(QMetaEnum *self) {
-  return self->mobj;
-}
 
-//  writes the data member const QMetaObject * QMetaEnum::mobj
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QMetaEnum4mobj(QMetaEnum *self, const QMetaObject *value) {
-  self->mobj = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  reads the data member Data QMetaEnum::data
-extern "C" Q_DECL_EXPORT
-QMetaEnum::Data *ritual_get_9QMetaEnum4data(QMetaEnum *self) {
-  return &self->data;
-}
 
-//  writes the data member Data QMetaEnum::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QMetaEnum4data(
-    QMetaEnum *self,
-    const QMetaEnum::Data *value) {
-  self->data = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

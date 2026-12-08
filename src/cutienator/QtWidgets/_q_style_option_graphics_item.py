@@ -17,7 +17,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QStyleOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -299,17 +298,3 @@ class QStyleOptionGraphicsItem(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<QStyleOptionGraphicsItem>': the list of
-#  QStyleOptionGraphicsItem, which 'QList[QStyleOptionGraphicsItem]' gives.
-#  It is made here, so that there is one as soon as there can be a
-#  QStyleOptionGraphicsItem.
-QList.createSpecialization(
-    QStyleOptionGraphicsItem, 'value',
-    make='ritual_list_make_QStyleOptionGraphicsItem',
-    add='ritual_list_add_QStyleOptionGraphicsItem',
-    size='ritual_list_size_QStyleOptionGraphicsItem',
-    at='ritual_list_at_QStyleOptionGraphicsItem',
-    drop='ritual_list_drop_QStyleOptionGraphicsItem',
-)

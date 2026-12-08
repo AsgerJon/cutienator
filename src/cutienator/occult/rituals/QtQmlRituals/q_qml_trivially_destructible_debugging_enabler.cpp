@@ -4,6 +4,7 @@
 #if QT_CONFIG(qml_debug)
 #include <QtQml/QtQml>
 #include <QtQml/qqmldebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QQmlTriviallyDestructibleDebuggingEnabler::QQmlTriviallyDestructibleDebug
 //      gingEnabler(bool printWarning)
@@ -13,22 +14,6 @@ QQmlTriviallyDestructibleDebuggingEnabler *ritual_ZN12_GLOBAL__N_141QQmlTriviall
   return new QQmlTriviallyDestructibleDebuggingEnabler(printWarning);
 }
 
-//  QQmlTriviallyDestructibleDebuggingEnabler::~QQmlTriviallyDestructibleDebu
-//      ggingEnabler()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerD1Ev(
-    QQmlTriviallyDestructibleDebuggingEnabler *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(qml_debug)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(qml_debug)
-
 //  QQmlTriviallyDestructibleDebuggingEnabler::QQmlTriviallyDestructibleDebug
 //      gingEnabler(const QQmlTriviallyDestructibleDebuggingEnabler &other)
 extern "C" Q_DECL_EXPORT
@@ -37,15 +22,13 @@ QQmlTriviallyDestructibleDebuggingEnabler *ritual_ZN12_GLOBAL__N_141QQmlTriviall
   return new QQmlTriviallyDestructibleDebuggingEnabler(*other);
 }
 
-#endif  // QT_CONFIG(qml_debug)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(qml_debug)
+//  QQmlTriviallyDestructibleDebuggingEnabler::~QQmlTriviallyDestructibleDebu
+//      ggingEnabler()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerD1Ev(
+    QQmlTriviallyDestructibleDebuggingEnabler *self) {
+  delete self;
+}
 
 //  the QMetaType of QQmlTriviallyDestructibleDebuggingEnabler, as
 //      QMetaType::fromType gives it

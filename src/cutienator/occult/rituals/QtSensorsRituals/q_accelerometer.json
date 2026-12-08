@@ -24,8 +24,6 @@
     "ritual_ZN14QAccelerometer23accelerationModeChangedENS_16AccelerationModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN14QAccelerometer6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QAccelerometer6d_funcEv": ["address", "address"],
     "ritual_take_QAccelerometer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAccelerometer": ["address"]
   }

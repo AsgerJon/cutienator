@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,10 +39,10 @@ class QPolygonOffset(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QPolygonOffset that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'scaleFactor', 'depthSteps', 'setScaleFactor', 'setDepthSteps',
-  'scaleFactorChanged', 'depthStepsChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'scaleFactorChanged', 'depthStepsChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QPolygonOffset(Qt3DRender.QRenderState):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPolygonOffset::~QPolygonOffset()': the destructor:
     Python never removes a C++ Qt3DRender::QPolygonOffset.
-  - Qt's 'const QPolygonOffsetPrivate *Qt3DRender::QPolygonOffset::d_func()
-    const': takes in Python what 'QPolygonOffsetPrivate
-    *Qt3DRender::QPolygonOffset::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -344,23 +341,3 @@ class QPolygonOffset(Qt3DRender.QRenderState):
         'ritual_ZN10Qt3DRender14QPolygonOffset17depthStepsChangedEf',
         depthSteps,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QPolygonOffsetPrivate]:
-    """
-    Calls Qt's 'QPolygonOffsetPrivate *Qt3DRender::QPolygonOffset::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qpolygonoffset.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPolygonOffsetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPolygonOffsetPrivate *Qt3DRender::QPolygonOffset::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QPolygonOffset6d_funcEv',
-    )
-    return Qt3DRender.QPolygonOffsetPrivate._cuteAt(address)

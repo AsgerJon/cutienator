@@ -43,8 +43,6 @@
     "ritual_ZN18QCommandLinkButton10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QCommandLinkButton6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QCommandLinkButton6d_funcEv": ["address", "address"],
     "ritual_take_QCommandLinkButton": [
       "bool", "address", "chars", "address"
     ],

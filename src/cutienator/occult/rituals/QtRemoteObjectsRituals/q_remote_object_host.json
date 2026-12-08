@@ -31,11 +31,6 @@
       "nothing", "int"
     ],
     "ritual_ZN17QRemoteObjectHost14hostUrlChangedEv": ["nothing", "address"],
-    "ritual_ZN17QRemoteObjectHostC1ER24QRemoteObjectHostPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN17QRemoteObjectHost6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QRemoteObjectHost6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectHost": ["bool", "address", "chars", "address"],
     "ritual_method_list_QRemoteObjectHost": ["address"],
     "ritual_own_ZNK17QRemoteObjectHost7hostUrlEv": ["address", "address"],

@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QSize
   from ..QtGui import QFocusEvent, QIcon, QKeyEvent, QMouseEvent, QPaintEvent
-  from . import QMenu, QPushButtonPrivate, QStyleOptionButton
+  from . import QMenu, QStyleOptionButton
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +33,6 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
   QPoint = WAIT['QPoint']
-  QPushButtonPrivate = WAIT['QPushButtonPrivate']
   QStyleOptionButton = WAIT['QStyleOptionButton']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,12 +52,12 @@ class QPushButton(QAbstractButton):
   -----------
 
   Every function of Qt's QPushButton that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 21 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'autoDefault', 'setAutoDefault', 'isDefault',
   'setDefault', 'setMenu', 'menu', 'setFlat', 'isFlat', 'showMenu', 'event',
   'paintEvent', 'keyPressEvent', 'focusInEvent', 'focusOutEvent',
-  'mouseMoveEvent', 'initStyleOption', 'hitButton', 'd_func'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  'mouseMoveEvent', 'initStyleOption', 'hitButton'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +68,11 @@ class QPushButton(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPushButton::~QPushButton()': the destructor: Python never removes
     a C++ QPushButton.
-  - Qt's 'const QPushButtonPrivate *QPushButton::d_func() const': takes in
-    Python what 'QPushButtonPrivate *QPushButton::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 34 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 34 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -147,12 +144,6 @@ class QPushButton(QAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPushButton'
-
-  #  What C++ makes a QPushButton of, unasked, where a QPushButton is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QPushButton is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QPushButtonPrivate',)
 
   #  A C++ QPushButton Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -477,39 +468,6 @@ class QPushButton(QAbstractButton):
         self._valueOf(icon), text, self._addressOf(parent),
     ))
 
-  @overload(QPushButtonPrivate)
-  @overload(QPushButtonPrivate, QWidget)
-  @overload(QPushButtonPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QPushButtonPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpushbutton.html#QPushButton
-
-    Parameters
-    ----------
-
-    dd : QPushButtonPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)
-    self._noteCreation(QPushButton, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN11QPushButtonC1ER18QPushButtonPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,21 +646,3 @@ class QPushButton(QAbstractButton):
           'ritual_own_ZNK11QPushButton15initStyleOptionEP18QStyleOptionButt'
           'on')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[QPushButtonPrivate]:
-    """
-    Calls Qt's 'QPushButtonPrivate *QPushButton::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpushbutton.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPushButtonPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPushButtonPrivate *QPushButton::d_func()
-    address = self.uglySide.call('ritual_ZN11QPushButton6d_funcEv')
-    from . import QPushButtonPrivate
-    return QPushButtonPrivate._cuteAt(address)

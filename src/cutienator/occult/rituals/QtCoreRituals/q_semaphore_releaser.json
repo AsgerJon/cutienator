@@ -19,12 +19,6 @@
     ],
     "ritual_ZNK18QSemaphoreReleaser9semaphoreEv": ["address", "address"],
     "ritual_ZN18QSemaphoreReleaser6cancelEv": ["address", "address"],
-    "ritual_get_18QSemaphoreReleaser5m_sem": ["address", "address"],
-    "ritual_set_18QSemaphoreReleaser5m_sem": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_18QSemaphoreReleaser3m_n": ["int", "address"],
-    "ritual_set_18QSemaphoreReleaser3m_n": ["nothing", "address", "int"],
     "ritual_meta_type_QSemaphoreReleaser": ["address"]
   }
 }

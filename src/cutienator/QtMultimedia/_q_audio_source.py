@@ -175,28 +175,12 @@ class QAudioSource(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioSource, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPlatformAudioSource]:
-    """
-    Reads Qt's data member 'QPlatformAudioSource * QAudioSource::d'.
-    """
-    #  reads the data member QPlatformAudioSource * QAudioSource::d
-    address = self.uglySide.call('ritual_get_12QAudioSource1d')
-    from . import QPlatformAudioSource
-    return QPlatformAudioSource._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -359,18 +343,6 @@ class QAudioSource(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QPlatformAudioSource) -> None:
-    """
-    Writes Qt's data member 'QPlatformAudioSource * QAudioSource::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPlatformAudioSource
-    if not isinstance(value, (QPlatformAudioSource, NoneType)):
-      raise TypeException('d', value, QPlatformAudioSource, NoneType)
-    #  writes the data member QPlatformAudioSource * QAudioSource::d
-    self.uglySide.call('ritual_set_12QAudioSource1d', self._addressOf(value))
-
   @overload(int)
   def setBufferSize(self, bytes: int) -> None:
     """
@@ -490,7 +462,7 @@ class QAudioSource(QObject):
     self._noteCreation(QAudioSource, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QAudioSourceC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
+        self._valueOf(format), self._addressOf(parent),
     ))
 
   @overload(QAudioDevice)
@@ -536,7 +508,7 @@ class QAudioSource(QObject):
         'ritual_ZN12QAudioSourceC1ERK12QAudioDeviceRK12QAudioFormatP7QObjec'
         't',
         self._valueOf(audioDeviceInfo), self._valueOf(format),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

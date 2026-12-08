@@ -20,13 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QVariant
-  from . import QRemoteObjectAbstractPersistedStorePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QRemoteObjectAbstractPersistedStorePrivate = WAIT['QRemoteObjectAbstractPersistedStorePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,9 +45,9 @@ class QRemoteObjectAbstractPersistedStore(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectAbstractPersistedStore that has a
-  ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'saveProperties', 'restoreProperties', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'saveProperties', 'restoreProperties'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +60,11 @@ class QRemoteObjectAbstractPersistedStore(QObject):
   - Qt's 'QRemoteObjectAbstractPersistedStore::
     ~QRemoteObjectAbstractPersistedStore()': the destructor: Python never
     removes a C++ QRemoteObjectAbstractPersistedStore.
-  - Qt's 'const QRemoteObjectAbstractPersistedStorePrivate
-    *QRemoteObjectAbstractPersistedStore::d_func() const': takes in Python
-    what 'QRemoteObjectAbstractPersistedStorePrivate
-    *QRemoteObjectAbstractPersistedStore::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  5 of the 13 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -260,45 +254,7 @@ class QRemoteObjectAbstractPersistedStore(QObject):
         QRemoteObjectAbstractPersistedStore, lambda: Rituals.callFrom(
             'QtRemoteObjects',
             'ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
-
-  @overload(QRemoteObjectAbstractPersistedStorePrivate, QObject)
-  @overload(QRemoteObjectAbstractPersistedStorePrivate, NoneType)
-  def __init__(
-      self,
-      dptr: QRemoteObjectAbstractPersistedStorePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QRemoteObjectAbstractPersistedStore::
-    QRemoteObjectAbstractPersistedStore(
-    QRemoteObjectAbstractPersistedStorePrivate &a0, QObject *parent)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectabstractpersistedstore.html
-
-    Parameters
-    ----------
-
-    dptr : QRemoteObjectAbstractPersistedStorePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectAbstractPersistedStore::
-    #      QRemoteObjectAbstractPersistedStore(
-    #      QRemoteObjectAbstractPersistedStorePrivate &a0, QObject *parent)
-    self._noteCreation(
-        QRemoteObjectAbstractPersistedStore, lambda: Rituals.callFrom(
-            'QtRemoteObjects',
-            'ritual_ZN35QRemoteObjectAbstractPersistedStoreC1ER42QRemoteObj'
-            'ectAbstractPersistedStorePrivateP7QObject',
-            self._addressOf(dptr), self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,26 +345,3 @@ class QRemoteObjectAbstractPersistedStore(QObject):
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-
-  def d_func(self) -> Optional[QRemoteObjectAbstractPersistedStorePrivate]:
-    """
-    Calls Qt's 'QRemoteObjectAbstractPersistedStorePrivate
-    *QRemoteObjectAbstractPersistedStore::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectabstractpersistedstore.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRemoteObjectAbstractPersistedStorePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRemoteObjectAbstractPersistedStorePrivate
-    #      *QRemoteObjectAbstractPersistedStore::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN35QRemoteObjectAbstractPersistedStore6d_funcEv',
-    )
-    from . import QRemoteObjectAbstractPersistedStorePrivate
-    return QRemoteObjectAbstractPersistedStorePrivate._cuteAt(address)

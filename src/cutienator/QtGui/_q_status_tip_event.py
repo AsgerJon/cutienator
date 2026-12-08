@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QEvent
@@ -38,9 +36,7 @@ class QStatusTipEvent(QEvent):
 
   Every function of Qt's QStatusTipEvent that has a ritual and that Python
   can call so far, 2 names in all: 'clone', 'tip'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QStatusTipEvent
-  that Python can read are attributes, 1 in all: 'm_tip'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,26 +92,12 @@ class QStatusTipEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QStatusTipEvent, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_tip = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_tip.GET
-  def _getM_tip(self) -> str:
-    """
-    Reads Qt's data member 'QString QStatusTipEvent::m_tip'.
-    """
-    #  reads the data member QString QStatusTipEvent::m_tip
-    return self.uglySide.call('ritual_get_15QStatusTipEvent5m_tip')
 
   def clone(self) -> Optional[QStatusTipEvent]:
     """
@@ -155,17 +137,6 @@ class QStatusTipEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_tip.SET
-  def _setM_tip(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QStatusTipEvent::m_tip'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_tip', value, str)
-    #  writes the data member QString QStatusTipEvent::m_tip
-    self.uglySide.call('ritual_set_15QStatusTipEvent5m_tip', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

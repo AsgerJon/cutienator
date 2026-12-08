@@ -19,9 +19,6 @@
     "ritual_ZNK13QCameraDevice16photoResolutionsEv": ["address", "address"],
     "ritual_ZNK13QCameraDevice12videoFormatsEv": ["address", "address"],
     "ritual_ZNK13QCameraDevice15correctionAngleEv": ["int", "address"],
-    "ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QCameraDevice": ["address"],
     "ritual_list_add_QCameraDevice": ["nothing", "address", "address"],
     "ritual_list_size_QCameraDevice": ["long long", "address"],

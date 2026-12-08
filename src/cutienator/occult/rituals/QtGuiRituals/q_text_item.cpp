@@ -3,6 +3,7 @@
 #include <QtGui/qpaintengine.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
+#include <QtCore/qmetatype.h>
 
 //  qreal QTextItem::descent() const
 extern "C" Q_DECL_EXPORT
@@ -40,16 +41,6 @@ QFont *ritual_ZNK9QTextItem4fontEv(const QTextItem *self) {
   return new QFont(self->font());
 }
 
-//  QTextItem::~QTextItem()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTextItemD1Ev(QTextItem *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QTextItem::QTextItem()
 extern "C" Q_DECL_EXPORT
 QTextItem *ritual_ZN9QTextItemC1Ev() {
@@ -62,11 +53,11 @@ QTextItem *ritual_ZN9QTextItemC1ERKS_(const QTextItem *other) {
   return new QTextItem(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QTextItem::~QTextItem()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QTextItemD1Ev(QTextItem *self) {
+  delete self;
+}
 
 //  the QMetaType of QTextItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

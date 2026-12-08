@@ -23,13 +23,6 @@
     "ritual_ZNK8QPdfLink15copyToClipboardEN10QClipboard4ModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN8QPdfLinkC1Ei7QPointFd": [
-      "address", "int", "address", "double"
-    ],
-    "ritual_ZN8QPdfLinkC1Ei5QListI6QRectFE7QStringS3_": [
-      "address", "int", "address", "text", "text"
-    ],
-    "ritual_ZN8QPdfLinkC1EP15QPdfLinkPrivate": ["address", "address"],
     "ritual_list_make_QPdfLink": ["address"],
     "ritual_list_add_QPdfLink": ["nothing", "address", "address"],
     "ritual_list_size_QPdfLink": ["long long", "address"],

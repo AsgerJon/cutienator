@@ -118,12 +118,6 @@ QMetaType *ritual_ZN9QMetaTypeC1Ei(int type) {
   return new QMetaType(type);
 }
 
-//  QMetaType::QMetaType(const QtPrivate::QMetaTypeInterface *d)
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_ZN9QMetaTypeC1EPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *d) {
-  return new QMetaType(d);
-}
 
 //  QMetaType::QMetaType()
 extern "C" Q_DECL_EXPORT
@@ -589,64 +583,14 @@ void ritual_ZN9QMetaType18unregisterMetaTypeES_(const QMetaType *type) {
 }
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  const QtPrivate::QMetaTypeInterface *QMetaType::iface()
-extern "C" Q_DECL_EXPORT
-const QtPrivate::QMetaTypeInterface *ritual_ZN9QMetaType5ifaceEv(
-    QMetaType *self) {
-  return self->iface();
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
-//  const QtPrivate::QMetaTypeInterface *QMetaType::iface() const
-extern "C" Q_DECL_EXPORT
-const QtPrivate::QMetaTypeInterface *ritual_ZNK9QMetaType5ifaceEv(
-    const QMetaType *self) {
-  return self->iface();
-}
 
-//  bool QMetaType::isDefaultConstructible(const
-//      QtPrivate::QMetaTypeInterface *a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QMetaType22isDefaultConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *a0) {
-  return QMetaType::isDefaultConstructible(a0);
-}
 
-//  bool QMetaType::isCopyConstructible(const QtPrivate::QMetaTypeInterface
-//      *a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QMetaType19isCopyConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *a0) {
-  return QMetaType::isCopyConstructible(a0);
-}
 
-//  bool QMetaType::isMoveConstructible(const QtPrivate::QMetaTypeInterface
-//      *a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QMetaType19isMoveConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *a0) {
-  return QMetaType::isMoveConstructible(a0);
-}
 
-//  bool QMetaType::isDestructible(const QtPrivate::QMetaTypeInterface *a0)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QMetaType14isDestructibleEPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *a0) {
-  return QMetaType::isDestructible(a0);
-}
 
-//  int QMetaType::registerHelper(const QtPrivate::QMetaTypeInterface *iface)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN9QMetaType14registerHelperEPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QtPrivate::QMetaTypeInterface *iface) {
-  return QMetaType::registerHelper(iface);
-}
 
-//  int QMetaType::registerHelper() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK9QMetaType14registerHelperEv(const QMetaType *self) {
-  return self->registerHelper();
-}
 
 //  QMetaType::~QMetaType()
 extern "C" Q_DECL_EXPORT
@@ -801,22 +745,7 @@ QMetaType *ritual_ZN9QMetaTypeC1ERKS_(const QMetaType *other) {
   return new QMetaType(*other);
 }
 
-//  reads the data member const QtPrivate::QMetaTypeInterface *
-//      QMetaType::d_ptr
-extern "C" Q_DECL_EXPORT
-const QtPrivate::QMetaTypeInterface *ritual_get_9QMetaType5d_ptr(
-    QMetaType *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member const QtPrivate::QMetaTypeInterface *
-//      QMetaType::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QMetaType5d_ptr(
-    QMetaType *self,
-    const QtPrivate::QMetaTypeInterface *value) {
-  self->d_ptr = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

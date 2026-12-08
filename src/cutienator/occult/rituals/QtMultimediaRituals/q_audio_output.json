@@ -33,17 +33,11 @@
     "ritual_ZN12QAudioOutput12mutedChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK12QAudioOutput6handleEv": ["address", "address"],
-    "ritual_ZN12QAudioOutput21setDisconnectFunctionESt8functionIFvvEE": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_QAudioOutput": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAudioOutput": ["address"],
     "ritual_callback_ZN12QAudioOutput21setDisconnectFunctionESt8functionIFvvEE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_get_12QAudioOutput1d": ["address", "address"],
-    "ritual_set_12QAudioOutput1d": ["nothing", "address", "address"],
     "ritual_cute_audio_output_set_disconnect_function": [
       "nothing", "address", "address", "address", "address"
     ]

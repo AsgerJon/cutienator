@@ -40,11 +40,11 @@ class QRenderSettings(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderSettings that has a ritual and
-  that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'renderCapabilities', 'pickingSettings', 'activeFrameGraph',
   'renderPolicy', 'setActiveFrameGraph', 'setRenderPolicy',
-  'activeFrameGraphChanged', 'renderPolicyChanged', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'activeFrameGraphChanged', 'renderPolicyChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QRenderSettings(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderSettings::~QRenderSettings()': the destructor:
     Python never removes a C++ Qt3DRender::QRenderSettings.
-  - Qt's 'const QRenderSettingsPrivate *Qt3DRender::QRenderSettings::d_func()
-    const': takes in Python what 'QRenderSettingsPrivate
-    *Qt3DRender::QRenderSettings::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -327,42 +324,6 @@ class QRenderSettings(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QRenderSettingsPrivate'])
-  @overload(WAIT['Qt3DRender.QRenderSettingsPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderSettingsPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderSettingsPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderSettings::QRenderSettings(QRenderSettingsPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendersettings.html#QRenderSettings
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderSettingsPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderSettings::QRenderSettings(QRenderSettingsPrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderSettings, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender15QRenderSettingsC1ERNS_22QRenderSettingsPriv'
-        'ateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,24 +438,3 @@ class QRenderSettings(Qt3DCore.QComponent):
         'RenderPolicyE',
         renderPolicy.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderSettingsPrivate]:
-    """
-    Calls Qt's 'QRenderSettingsPrivate
-    *Qt3DRender::QRenderSettings::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendersettings.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderSettingsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderSettingsPrivate *Qt3DRender::QRenderSettings::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender15QRenderSettings6d_funcEv',
-    )
-    return Qt3DRender.QRenderSettingsPrivate._cuteAt(address)

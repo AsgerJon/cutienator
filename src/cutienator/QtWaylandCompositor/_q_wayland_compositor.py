@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import QList, QObject
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,7 +58,7 @@ class QWaylandCompositor(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandCompositor that has a ritual and that Python
-  can call so far, 50 names in all: 'metaObject', 'tr', 'd_func', 'create',
+  can call so far, 48 names in all: 'metaObject', 'tr', 'create',
   'isCreated', 'setSocketName', 'socketName', 'addSocketDescriptor',
   'display', 'nextSerial', 'clients', 'destroyClientForSurface',
   'destroyClient', 'surfaces', 'surfacesForClient', 'outputFor',
@@ -67,14 +67,14 @@ class QWaylandCompositor(QWaylandObject):
   'overrideSelection', 'defaultSeat', 'seatFor',
   'useHardwareIntegrationExtension', 'setUseHardwareIntegrationExtension',
   'additionalShmFormats', 'setAdditionalShmFormats', 'grabSurface',
-  'processWaylandEvents', 'applicationStateChanged', 'createdChanged',
-  'socketNameChanged', 'retainedSelectionChanged', 'surfaceRequested',
-  'surfaceCreated', 'surfaceAboutToBeDestroyed', 'subsurfaceChanged',
-  'defaultOutputChanged', 'defaultSeatChanged',
-  'useHardwareIntegrationExtensionChanged', 'outputAdded', 'outputRemoved',
-  'additionalShmFormatsChanged', 'retainedSelectionReceived', 'createSeat',
-  'createPointerDevice', 'createKeyboardDevice', 'createTouchDevice'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'processWaylandEvents', 'createdChanged', 'socketNameChanged',
+  'retainedSelectionChanged', 'surfaceRequested', 'surfaceCreated',
+  'surfaceAboutToBeDestroyed', 'subsurfaceChanged', 'defaultOutputChanged',
+  'defaultSeatChanged', 'useHardwareIntegrationExtensionChanged',
+  'outputAdded', 'outputRemoved', 'additionalShmFormatsChanged',
+  'retainedSelectionReceived', 'createSeat', 'createPointerDevice',
+  'createKeyboardDevice', 'createTouchDevice'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,11 +83,6 @@ class QWaylandCompositor(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandCompositor::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandCompositorPrivate *QWaylandCompositor::d_func()
-    const': takes in Python what 'QWaylandCompositorPrivate
-    *QWaylandCompositor::d_func()' takes.
-  - Qt's 'void QWaylandCompositor::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QWaylandCompositor::~QWaylandCompositor()': the destructor: Python
     never removes a C++ QWaylandCompositor.
   - Qt's 'QWaylandCompositor::QWaylandCompositor(QWaylandCompositorPrivate
@@ -97,7 +92,7 @@ class QWaylandCompositor(QWaylandObject):
   What has no ritual
   ------------------
 
-  2 of the 59 functions Qt declares: 2 not a gap.
+  6 of the 59 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -117,15 +112,6 @@ class QWaylandCompositor(QWaylandObject):
 
   #  The enums Qt writes inside QWaylandCompositor, each a class in here as
   #  in C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandCompositor::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class ShmFormat(CuteNum):
     """
@@ -741,7 +727,7 @@ class QWaylandCompositor(QWaylandObject):
     #  QWaylandCompositor::QWaylandCompositor(QObject *parent)
     self._noteCreation(QWaylandCompositor, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN18QWaylandCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -763,22 +749,6 @@ class QWaylandCompositor(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandCompositorPrivate *QWaylandCompositor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandcompositor.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandCompositorPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandCompositorPrivate *QWaylandCompositor::d_func()
-    return self.uglySide.call('ritual_ZN18QWaylandCompositor6d_funcEv')
 
   def create(self) -> None:
     """
@@ -976,29 +946,6 @@ class QWaylandCompositor(QWaylandObject):
     #  void QWaylandCompositor::processWaylandEvents()
     self.uglySide.call(
         'ritual_ZN18QWaylandCompositor20processWaylandEventsEv',
-    )
-
-  @overload(Qt.ApplicationState)
-  def applicationStateChanged(self, state: Qt.ApplicationState) -> None:
-    """
-    Calls Qt's 'void
-    QWaylandCompositor::applicationStateChanged(Qt::ApplicationState state)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandcompositor.html#applicationStateChanged
-
-    Parameters
-    ----------
-
-    state : Qt.ApplicationState
-      Passed on as its number.
-    """
-    #  void QWaylandCompositor::applicationStateChanged(Qt::ApplicationState
-    #      state)
-    self.uglySide.call(
-        'ritual_ZN18QWaylandCompositor23applicationStateChangedEN2Qt16Appli'
-        'cationStateE',
-        state.value,
     )
 
   def createdChanged(self) -> None:

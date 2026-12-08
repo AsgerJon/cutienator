@@ -24,7 +24,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from . import QAbstractEventDispatcher, QDeadlineTimer, QEvent, QMetaObject
-  from . import QThreadPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +31,6 @@ else:
   QAbstractEventDispatcher = WAIT['QAbstractEventDispatcher']
   QDeadlineTimer = WAIT['QDeadlineTimer']
   QEvent = WAIT['QEvent']
-  QThreadPrivate = WAIT['QThreadPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -320,25 +318,6 @@ class QThread(QObject):
     #  void QThread::setTerminationEnabled(bool enabled)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN7QThread21setTerminationEnabledEb', enabled,
-    )
-
-  @staticmethod
-  def currentThreadIdImpl() -> Optional[int]:
-    """
-    Calls Qt's 'Qt::HANDLE QThread::currentThreadIdImpl()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qthread.html#currentThreadIdImpl
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
-      gave back no address.
-    """
-    #  Qt::HANDLE QThread::currentThreadIdImpl()
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QThread19currentThreadIdImplEv',
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,39 +611,7 @@ class QThread(QObject):
     """
     #  QThread::QThread(QObject *parent)
     self._noteCreation(QThread, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QThreadC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QThreadPrivate)
-  @overload(QThreadPrivate, QObject)
-  @overload(QThreadPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QThreadPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QThread::QThread(QThreadPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qthread.html#QThread
-
-    Parameters
-    ----------
-
-    dd : QThreadPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QThread::QThread(QThreadPrivate &dd, QObject *parent)
-    self._noteCreation(QThread, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QThreadC1ER14QThreadPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        'QtCore', 'ritual_ZN7QThreadC1EP7QObject', self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -857,24 +804,6 @@ class QThread(QObject):
     """
     #  int QThread::exec()
     return self.uglySide.call('ritual_ZN7QThread4execEv')
-
-  def d_func(self) -> Optional[QThreadPrivate]:
-    """
-    Calls Qt's 'QThreadPrivate *QThread::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qthread.html#d_func
-
-    Returns
-    -------
-
-    Optional[QThreadPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QThreadPrivate *QThread::d_func()
-    address = self.uglySide.call('ritual_ZN7QThread6d_funcEv')
-    from . import QThreadPrivate
-    return QThreadPrivate._cuteAt(address)
 
   @staticmethod
   def create(f: Callable, *args: Any) -> QThread:

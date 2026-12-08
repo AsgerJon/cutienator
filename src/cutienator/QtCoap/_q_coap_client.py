@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QHostAddress, QNetworkInterface
-  from . import QCoapClientPrivate, QCoapMessage, QCoapReply, QCoapRequest
+  from . import QCoapMessage, QCoapReply, QCoapRequest
   from . import QCoapResourceDiscoveryReply, QCoapSecurityConfiguration
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -56,13 +56,13 @@ class QCoapClient(QObject):
   -----------
 
   Every function of Qt's QCoapClient that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'get', 'put', 'post',
+  call so far, 24 names in all: 'metaObject', 'tr', 'get', 'put', 'post',
   'deleteResource', 'observe', 'cancelObserve', 'disconnect', 'discover',
   'setSecurityConfiguration', 'setBlockSize', 'setSocketOption',
   'setMaximumServerResponseDelay', 'setAckTimeout', 'setAckRandomFactor',
   'setMaximumRetransmitCount', 'setMinimumTokenSize', 'setBindInterface',
   'bindInterface', 'finished', 'responseToMulticastReceived', 'error',
-  'bindInterfaceChanged', 'd_func'. It can be made from Python, in 1 way; see
+  'bindInterfaceChanged'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -74,13 +74,11 @@ class QCoapClient(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCoapClient::~QCoapClient()': the destructor: Python never removes
     a C++ QCoapClient.
-  - Qt's 'const QCoapClientPrivate *QCoapClient::d_func() const': takes in
-    Python what 'QCoapClientPrivate *QCoapClient::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 41 functions Qt declares: 2 not a gap.
+  4 of the 41 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -453,7 +451,7 @@ class QCoapClient(QObject):
     self._noteCreation(QCoapClient, lambda: Rituals.callFrom(
         'QtCoap',
         'ritual_ZN11QCoapClientC1EN6QtCoap12SecurityModeEP7QObject',
-        securityMode.value, self._addressOf(parent, 'QObject'),
+        securityMode.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1129,21 +1127,3 @@ class QCoapClient(QObject):
         'ritual_ZN11QCoapClient20bindInterfaceChangedERK17QNetworkInterface',
         self._valueOf(iface),
     )
-
-  def d_func(self) -> Optional[QCoapClientPrivate]:
-    """
-    Calls Qt's 'QCoapClientPrivate *QCoapClient::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoapclient.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapClientPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapClientPrivate *QCoapClient::d_func()
-    address = self.uglySide.call('ritual_ZN11QCoapClient6d_funcEv')
-    from . import QCoapClientPrivate
-    return QCoapClientPrivate._cuteAt(address)

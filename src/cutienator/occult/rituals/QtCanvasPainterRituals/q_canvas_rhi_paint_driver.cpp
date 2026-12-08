@@ -34,57 +34,8 @@ void ritual_ZN21QCanvasRhiPaintDriver16resetForNewFrameEv(
   self->resetForNewFrame();
 }
 
-//  void QCanvasRhiPaintDriver::beginPaint(QRhiCommandBuffer *cb,
-//      QRhiRenderTarget *rt, QColor fillColor, QSize logicalSize, qreal dpr,
-//      BeginPaintFlags flags)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QCanvasRhiPaintDriver10beginPaintEP17QRhiCommandBufferP16QRhiRenderTarget6QColor5QSized6QFlagsINS_14BeginPaintFlagEE(
-    QCanvasRhiPaintDriver *self,
-    QRhiCommandBuffer *cb,
-    QRhiRenderTarget *rt,
-    const QColor *fillColor,
-    const QSize *logicalSize,
-    qreal dpr,
-    int flags) {
-  self->beginPaint(
-      cb,
-      rt,
-      *fillColor,
-      *logicalSize,
-      dpr,
-      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
-}
 
-//  void QCanvasRhiPaintDriver::beginPaint(QRhiCommandBuffer *cb,
-//      QRhiRenderTarget *rt, const QMatrix4x4 &matrix, BeginPaintFlags
-//      flags)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QCanvasRhiPaintDriver10beginPaintEP17QRhiCommandBufferP16QRhiRenderTargetRK10QMatrix4x46QFlagsINS_14BeginPaintFlagEE(
-    QCanvasRhiPaintDriver *self,
-    QRhiCommandBuffer *cb,
-    QRhiRenderTarget *rt,
-    const QMatrix4x4 *matrix,
-    int flags) {
-  self->beginPaint(
-      cb,
-      rt,
-      *matrix,
-      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
-}
 
-//  void QCanvasRhiPaintDriver::beginPaint(QCanvasOffscreenCanvas &canvas,
-//      QRhiCommandBuffer *cb, BeginPaintFlags flags)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QCanvasRhiPaintDriver10beginPaintER22QCanvasOffscreenCanvasP17QRhiCommandBuffer6QFlagsINS_14BeginPaintFlagEE(
-    QCanvasRhiPaintDriver *self,
-    QCanvasOffscreenCanvas *canvas,
-    QRhiCommandBuffer *cb,
-    int flags) {
-  self->beginPaint(
-      *canvas,
-      cb,
-      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
-}
 
 //  void QCanvasRhiPaintDriver::endPaint(EndPaintFlags flags)
 extern "C" Q_DECL_EXPORT
@@ -102,16 +53,6 @@ void ritual_ZN21QCanvasRhiPaintDriver11renderPaintEv(
   self->renderPaint();
 }
 
-//  void QCanvasRhiPaintDriver::grabCanvasImpl(const QCanvasOffscreenCanvas
-//      &canvas, const QObject *context, QtPrivate::QSlotObjectBase *slotObj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QCanvasRhiPaintDriver14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QCanvasRhiPaintDriver *self,
-    const QCanvasOffscreenCanvas *canvas,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj) {
-  self->grabCanvasImpl(*canvas, context, slotObj);
-}
 
 //  QCanvasRhiPaintDriver::grabCanvas<Functor>(canvas, context, callback),
 //  written by hand on 2026-12-06, for QCanvasRhiPaintDriver.grabCanvas:

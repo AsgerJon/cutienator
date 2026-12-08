@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickrhiitem.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQuickRhiItemRenderer that Python can take functions over in. Every QQuickRhiItemRenderer
 //  Python makes is one. Each function below asks the Python
@@ -34,30 +35,30 @@ public:
   //  void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)
   void initialize(QRhiCommandBuffer *cb) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickRhiItemRendererCall0 call = reinterpret_cast<CuteQQuickRhiItemRendererCall0>(taken[0]);
-      call(this, cb, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickRhiItemRendererCall0 cuteCall = reinterpret_cast<CuteQQuickRhiItemRendererCall0>(taken[0]);
+      cuteCall(this, cb, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)
   void synchronize(QQuickRhiItem *item) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickRhiItemRendererCall1 call = reinterpret_cast<CuteQQuickRhiItemRendererCall1>(taken[1]);
-      call(this, item, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickRhiItemRendererCall1 cuteCall = reinterpret_cast<CuteQQuickRhiItemRendererCall1>(taken[1]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)
   void render(QRhiCommandBuffer *cb) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickRhiItemRendererCall2 call = reinterpret_cast<CuteQQuickRhiItemRendererCall2>(taken[2]);
-      call(this, cb, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickRhiItemRendererCall2 cuteCall = reinterpret_cast<CuteQQuickRhiItemRendererCall2>(taken[2]);
+      cuteCall(this, cb, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -74,14 +75,6 @@ void ritual_ZN21QQuickRhiItemRendererD1Ev(QQuickRhiItemRenderer *self) {
   delete self;
 }
 
-//  void QQuickRhiItemRenderer::initialize(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QQuickRhiItemRenderer10initializeEP17QRhiCommandBuffer(
-    QQuickRhiItemRenderer *self,
-    QRhiCommandBuffer *cb) {
-  self->initialize(cb);
-}
-
 //  void QQuickRhiItemRenderer::synchronize(QQuickRhiItem *item)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem(
@@ -90,60 +83,10 @@ void ritual_ZN21QQuickRhiItemRenderer11synchronizeEP13QQuickRhiItem(
   self->synchronize(item);
 }
 
-//  void QQuickRhiItemRenderer::render(QRhiCommandBuffer *cb)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QQuickRhiItemRenderer6renderEP17QRhiCommandBuffer(
-    QQuickRhiItemRenderer *self,
-    QRhiCommandBuffer *cb) {
-  self->render(cb);
-}
-
 //  void QQuickRhiItemRenderer::update()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQuickRhiItemRenderer6updateEv(QQuickRhiItemRenderer *self) {
   self->update();
-}
-
-//  QRhi *QQuickRhiItemRenderer::rhi() const
-extern "C" Q_DECL_EXPORT
-QRhi *ritual_ZNK21QQuickRhiItemRenderer3rhiEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->rhi();
-}
-
-//  QRhiTexture *QQuickRhiItemRenderer::colorTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK21QQuickRhiItemRenderer12colorTextureEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->colorTexture();
-}
-
-//  QRhiRenderBuffer *QQuickRhiItemRenderer::msaaColorBuffer() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderBuffer *ritual_ZNK21QQuickRhiItemRenderer15msaaColorBufferEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->msaaColorBuffer();
-}
-
-//  QRhiTexture *QQuickRhiItemRenderer::resolveTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK21QQuickRhiItemRenderer14resolveTextureEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->resolveTexture();
-}
-
-//  QRhiRenderBuffer *QQuickRhiItemRenderer::depthStencilBuffer() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderBuffer *ritual_ZNK21QQuickRhiItemRenderer18depthStencilBufferEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->depthStencilBuffer();
-}
-
-//  QRhiRenderTarget *QQuickRhiItemRenderer::renderTarget() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderTarget *ritual_ZNK21QQuickRhiItemRenderer12renderTargetEv(
-    const QQuickRhiItemRenderer *self) {
-  return self->renderTarget();
 }
 
 //  a Python function taken by a CuteQQuickRhiItemRenderer, for the function
@@ -155,31 +98,6 @@ bool ritual_take_QQuickRhiItemRenderer(
     void *call) {
   return static_cast<CuteQQuickRhiItemRenderer *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
-extern "C" Q_DECL_EXPORT
-QQuickRhiItemNode *ritual_get_21QQuickRhiItemRenderer4node(
-    QQuickRhiItemRenderer *self) {
-  return self->node;
-}
-
-//  writes the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
-extern "C" Q_DECL_EXPORT
-void ritual_set_21QQuickRhiItemRenderer4node(
-    QQuickRhiItemRenderer *self,
-    QQuickRhiItemNode *value) {
-  self->node = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQuickRhiItemRenderer, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

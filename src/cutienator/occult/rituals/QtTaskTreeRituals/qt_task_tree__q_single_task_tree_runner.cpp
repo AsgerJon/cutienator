@@ -45,20 +45,7 @@ void ritual_ZN10QtTaskTree21QSingleTaskTreeRunner5resetEv(
   self->reset();
 }
 
-//  QSingleTaskTreeRunnerPrivate *QtTaskTree::QSingleTaskTreeRunner::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QSingleTaskTreeRunnerPrivate *ritual_ZN10QtTaskTree21QSingleTaskTreeRunner6d_funcEv(
-    QtTaskTree::QSingleTaskTreeRunner *self) {
-  return self->d_func();
-}
 
-//  const QSingleTaskTreeRunnerPrivate
-//      *QtTaskTree::QSingleTaskTreeRunner::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QSingleTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree21QSingleTaskTreeRunner6d_funcEv(
-    const QtTaskTree::QSingleTaskTreeRunner *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -66,22 +53,6 @@ const QtTaskTree::QSingleTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree21QSingleT
 
 #include <QtTaskTree/qtasktree.h>
 
-//  void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group &recipe,
-//      const TreeSetupHandler &setupHandler, const TreeDoneHandler
-//      &doneHandler, CallDone callDone)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE(
-    QtTaskTree::QSingleTaskTreeRunner *self,
-    const QtTaskTree::Group *recipe,
-    const QtTaskTree::TreeSetupHandler *setupHandler,
-    const QtTaskTree::TreeDoneHandler *doneHandler,
-    int callDone) {
-  self->startImpl(
-      *recipe,
-      *setupHandler,
-      *doneHandler,
-      QFlags<QtTaskTree::CallDoneFlag>::fromInt(callDone));
-}
 
 //  QtTaskTree::wrapTreeSetupHandler<Handler>(Handler &&handler), written by
 //  hand on 2026-12-06, for 'start' and 'enqueue' of the three task tree

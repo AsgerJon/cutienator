@@ -832,19 +832,6 @@ qint64 ritual_ZN11QSctpSocket12readLineDataEPcx(
   return self->readLineData(data, maxlen);
 }
 
-//  QSctpSocketPrivate *QSctpSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QSctpSocketPrivate *ritual_ZN11QSctpSocket6d_funcEv(QSctpSocket *self) {
-  return self->d_func();
-}
-
-//  const QSctpSocketPrivate *QSctpSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSctpSocketPrivate *ritual_ZNK11QSctpSocket6d_funcEv(
-    const QSctpSocket *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQSctpSocket, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT

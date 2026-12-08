@@ -16,51 +16,27 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QAccelerometerReadingPrivate',
-    'QAmbientLightReadingPrivate',
-    'QAmbientTemperatureReadingPrivate',
-    'QCompassReadingPrivate',
-    'QGyroscopeReadingPrivate',
-    'QHumidityReadingPrivate',
-    'QIRProximityReadingPrivate',
-    'QLidReadingPrivate',
-    'QMagnetometerReadingPrivate',
-    'QOrientationReadingPrivate',
-    'QPressureReadingPrivate',
-    'QProximityReadingPrivate',
-    'QRotationReadingPrivate',
     'QSensorChangesInterface',
     'QSensorPluginInterface',
-    'QSensorReadingPrivate',
-    'QTapReadingPrivate',
-    'QTiltReadingPrivate',
     'qoutputrange',
-    'QLightReadingPrivate',
-    'QSensorPrivate',
     'QSensorReading',
-    'QAccelerometerPrivate',
     'QAccelerometerReading',
     'QAmbientLightReading',
     'QAmbientTemperatureReading',
     'QCompassReading',
     'QGyroscopeReading',
     'QHumidityReading',
-    'QHumiditySensorPrivate',
     'QIRProximityReading',
     'QLidReading',
     'QLightReading',
-    'QLightSensorPrivate',
-    'QMagnetometerPrivate',
     'QMagnetometerReading',
     'QOrientationReading',
     'QPressureReading',
     'QProximityReading',
     'QRotationReading',
-    'QRotationSensorPrivate',
     'QSensor',
     'QSensorFilter',
     'QTapReading',
-    'QTapSensorPrivate',
     'QTiltReading',
     'QAccelerometer',
     'QAccelerometerFilter',
@@ -104,51 +80,27 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_accelerometer_reading_private import QAccelerometerReadingPrivate
-  from ._q_ambient_light_reading_private import QAmbientLightReadingPrivate
-  from ._q_ambient_temperature_reading_private import QAmbientTemperatureReadingPrivate
-  from ._q_compass_reading_private import QCompassReadingPrivate
-  from ._q_gyroscope_reading_private import QGyroscopeReadingPrivate
-  from ._q_humidity_reading_private import QHumidityReadingPrivate
-  from ._q_i_r_proximity_reading_private import QIRProximityReadingPrivate
-  from ._q_lid_reading_private import QLidReadingPrivate
-  from ._q_magnetometer_reading_private import QMagnetometerReadingPrivate
-  from ._q_orientation_reading_private import QOrientationReadingPrivate
-  from ._q_pressure_reading_private import QPressureReadingPrivate
-  from ._q_proximity_reading_private import QProximityReadingPrivate
-  from ._q_rotation_reading_private import QRotationReadingPrivate
   from ._q_sensor_changes_interface import QSensorChangesInterface
   from ._q_sensor_plugin_interface import QSensorPluginInterface
-  from ._q_sensor_reading_private import QSensorReadingPrivate
-  from ._q_tap_reading_private import QTapReadingPrivate
-  from ._q_tilt_reading_private import QTiltReadingPrivate
   from ._qoutputrange import qoutputrange
-  from ._q_light_reading_private import QLightReadingPrivate
-  from ._q_sensor_private import QSensorPrivate
   from ._q_sensor_reading import QSensorReading
-  from ._q_accelerometer_private import QAccelerometerPrivate
   from ._q_accelerometer_reading import QAccelerometerReading
   from ._q_ambient_light_reading import QAmbientLightReading
   from ._q_ambient_temperature_reading import QAmbientTemperatureReading
   from ._q_compass_reading import QCompassReading
   from ._q_gyroscope_reading import QGyroscopeReading
   from ._q_humidity_reading import QHumidityReading
-  from ._q_humidity_sensor_private import QHumiditySensorPrivate
   from ._q_i_r_proximity_reading import QIRProximityReading
   from ._q_lid_reading import QLidReading
   from ._q_light_reading import QLightReading
-  from ._q_light_sensor_private import QLightSensorPrivate
-  from ._q_magnetometer_private import QMagnetometerPrivate
   from ._q_magnetometer_reading import QMagnetometerReading
   from ._q_orientation_reading import QOrientationReading
   from ._q_pressure_reading import QPressureReading
   from ._q_proximity_reading import QProximityReading
   from ._q_rotation_reading import QRotationReading
-  from ._q_rotation_sensor_private import QRotationSensorPrivate
   from ._q_sensor import QSensor
   from ._q_sensor_filter import QSensorFilter
   from ._q_tap_reading import QTapReading
-  from ._q_tap_sensor_private import QTapSensorPrivate
   from ._q_tilt_reading import QTiltReading
   from ._q_accelerometer import QAccelerometer
   from ._q_accelerometer_filter import QAccelerometerFilter
@@ -191,51 +143,27 @@ else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QAccelerometerReadingPrivate': '_q_accelerometer_reading_private',
-      'QAmbientLightReadingPrivate': '_q_ambient_light_reading_private',
-      'QAmbientTemperatureReadingPrivate': '_q_ambient_temperature_reading_private',
-      'QCompassReadingPrivate': '_q_compass_reading_private',
-      'QGyroscopeReadingPrivate': '_q_gyroscope_reading_private',
-      'QHumidityReadingPrivate': '_q_humidity_reading_private',
-      'QIRProximityReadingPrivate': '_q_i_r_proximity_reading_private',
-      'QLidReadingPrivate': '_q_lid_reading_private',
-      'QMagnetometerReadingPrivate': '_q_magnetometer_reading_private',
-      'QOrientationReadingPrivate': '_q_orientation_reading_private',
-      'QPressureReadingPrivate': '_q_pressure_reading_private',
-      'QProximityReadingPrivate': '_q_proximity_reading_private',
-      'QRotationReadingPrivate': '_q_rotation_reading_private',
       'QSensorChangesInterface': '_q_sensor_changes_interface',
       'QSensorPluginInterface': '_q_sensor_plugin_interface',
-      'QSensorReadingPrivate': '_q_sensor_reading_private',
-      'QTapReadingPrivate': '_q_tap_reading_private',
-      'QTiltReadingPrivate': '_q_tilt_reading_private',
       'qoutputrange': '_qoutputrange',
-      'QLightReadingPrivate': '_q_light_reading_private',
-      'QSensorPrivate': '_q_sensor_private',
       'QSensorReading': '_q_sensor_reading',
-      'QAccelerometerPrivate': '_q_accelerometer_private',
       'QAccelerometerReading': '_q_accelerometer_reading',
       'QAmbientLightReading': '_q_ambient_light_reading',
       'QAmbientTemperatureReading': '_q_ambient_temperature_reading',
       'QCompassReading': '_q_compass_reading',
       'QGyroscopeReading': '_q_gyroscope_reading',
       'QHumidityReading': '_q_humidity_reading',
-      'QHumiditySensorPrivate': '_q_humidity_sensor_private',
       'QIRProximityReading': '_q_i_r_proximity_reading',
       'QLidReading': '_q_lid_reading',
       'QLightReading': '_q_light_reading',
-      'QLightSensorPrivate': '_q_light_sensor_private',
-      'QMagnetometerPrivate': '_q_magnetometer_private',
       'QMagnetometerReading': '_q_magnetometer_reading',
       'QOrientationReading': '_q_orientation_reading',
       'QPressureReading': '_q_pressure_reading',
       'QProximityReading': '_q_proximity_reading',
       'QRotationReading': '_q_rotation_reading',
-      'QRotationSensorPrivate': '_q_rotation_sensor_private',
       'QSensor': '_q_sensor',
       'QSensorFilter': '_q_sensor_filter',
       'QTapReading': '_q_tap_reading',
-      'QTapSensorPrivate': '_q_tap_sensor_private',
       'QTiltReading': '_q_tilt_reading',
       'QAccelerometer': '_q_accelerometer',
       'QAccelerometerFilter': '_q_accelerometer_filter',

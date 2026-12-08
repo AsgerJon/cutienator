@@ -7,6 +7,7 @@
 #include <QtWidgets/qslider.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1169,18 +1170,6 @@ void ritual_ZNK7QSlider15initStyleOptionEP18QStyleOptionSlider(
     const QSlider *self,
     QStyleOptionSlider *option) {
   self->initStyleOption(option);
-}
-
-//  QSliderPrivate *QSlider::d_func()
-extern "C" Q_DECL_EXPORT
-QSliderPrivate *ritual_ZN7QSlider6d_funcEv(QSlider *self) {
-  return self->d_func();
-}
-
-//  const QSliderPrivate *QSlider::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSliderPrivate *ritual_ZNK7QSlider6d_funcEv(const QSlider *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSlider, for the function named by the

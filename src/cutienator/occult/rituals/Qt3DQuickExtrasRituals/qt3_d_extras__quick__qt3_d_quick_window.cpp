@@ -7,6 +7,7 @@
 #include <QtCore/qurl.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -763,53 +764,6 @@ void ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow9showEventEP10QShowEvent(
     Qt3DExtras::Quick::Qt3DQuickWindow *self,
     QShowEvent *e) {
   self->showEvent(e);
-}
-
-//  void Qt3DExtras::Quick::Qt3DQuickWindow::onSceneCreated(QObject
-//      *rootObject)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow14onSceneCreatedEP7QObject(
-    Qt3DExtras::Quick::Qt3DQuickWindow *self,
-    QObject *rootObject) {
-  self->onSceneCreated(rootObject);
-}
-
-//  void Qt3DExtras::Quick::Qt3DQuickWindow::setWindowSurface(QObject
-//      *rootObject)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow16setWindowSurfaceEP7QObject(
-    Qt3DExtras::Quick::Qt3DQuickWindow *self,
-    QObject *rootObject) {
-  self->setWindowSurface(rootObject);
-}
-
-//  void Qt3DExtras::Quick::Qt3DQuickWindow::setCameraAspectModeHelper()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow25setCameraAspectModeHelperEv(
-    Qt3DExtras::Quick::Qt3DQuickWindow *self) {
-  self->setCameraAspectModeHelper();
-}
-
-//  void Qt3DExtras::Quick::Qt3DQuickWindow::updateCameraAspectRatio()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow23updateCameraAspectRatioEv(
-    Qt3DExtras::Quick::Qt3DQuickWindow *self) {
-  self->updateCameraAspectRatio();
-}
-
-//  Qt3DQuickWindowPrivate *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::Quick::Qt3DQuickWindowPrivate *ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow6d_funcEv(
-    Qt3DExtras::Quick::Qt3DQuickWindow *self) {
-  return self->d_func();
-}
-
-//  const Qt3DQuickWindowPrivate
-//      *Qt3DExtras::Quick::Qt3DQuickWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::Quick::Qt3DQuickWindowPrivate *ritual_ZNK10Qt3DExtras5Quick15Qt3DQuickWindow6d_funcEv(
-    const Qt3DExtras::Quick::Qt3DQuickWindow *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DExtras_Quick_Qt3DQuickWindow, for

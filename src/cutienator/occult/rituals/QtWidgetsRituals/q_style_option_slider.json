@@ -44,7 +44,9 @@
       "nothing", "address", "int"
     ],
     "ritual_get_18QStyleOptionSlider8pageStep": ["int", "address"],
-    "ritual_set_18QStyleOptionSlider8pageStep": ["nothing", "address", "int"],
+    "ritual_set_18QStyleOptionSlider8pageStep": [
+      "nothing", "address", "int"
+    ],
     "ritual_get_18QStyleOptionSlider11notchTarget": ["double", "address"],
     "ritual_set_18QStyleOptionSlider11notchTarget": [
       "nothing", "address", "double"

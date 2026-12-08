@@ -94,10 +94,10 @@ public:
   //  void QWaylandCompositorExtension::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandShellCall0 call = reinterpret_cast<CuteQWaylandShellCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall0 cuteCall = reinterpret_cast<CuteQWaylandShellCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandCompositorExtension::initialize();
   }
@@ -106,22 +106,22 @@ public:
   //      *QWaylandCompositorExtension::extensionInterface() const
   const struct wl_interface *extensionInterface() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandShellCall1 call = reinterpret_cast<CuteQWaylandShellCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const struct wl_interface *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandShellCall1 cuteCall = reinterpret_cast<CuteQWaylandShellCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QWaylandCompositorExtension::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandShellCall2 call = reinterpret_cast<CuteQWaylandShellCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall2 cuteCall = reinterpret_cast<CuteQWaylandShellCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaylandCompositorExtension::event(event);
   }
@@ -131,10 +131,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandShellCall3 call = reinterpret_cast<CuteQWaylandShellCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall3 cuteCall = reinterpret_cast<CuteQWaylandShellCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -144,10 +144,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandShellCall4 call = reinterpret_cast<CuteQWaylandShellCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall4 cuteCall = reinterpret_cast<CuteQWaylandShellCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -157,10 +157,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandShellCall5 call = reinterpret_cast<CuteQWaylandShellCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall5 cuteCall = reinterpret_cast<CuteQWaylandShellCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -170,10 +170,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandShellCall6 call = reinterpret_cast<CuteQWaylandShellCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall6 cuteCall = reinterpret_cast<CuteQWaylandShellCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -183,10 +183,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandShellCall7 call = reinterpret_cast<CuteQWaylandShellCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall7 cuteCall = reinterpret_cast<CuteQWaylandShellCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -196,10 +196,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandShellCall8 call = reinterpret_cast<CuteQWaylandShellCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellCall8 cuteCall = reinterpret_cast<CuteQWaylandShellCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -288,27 +288,6 @@ QString *ritual_ZN13QWaylandShell2trEPKcS1_i(
   return new QString(QWaylandShell::tr(s, c, n));
 }
 
-//  QWaylandShellPrivate *QWaylandShell::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandShellPrivate *ritual_ZN13QWaylandShell6d_funcEv(
-    QWaylandShell *self) {
-  return self->d_func();
-}
-
-//  const QWaylandShellPrivate *QWaylandShell::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandShellPrivate *ritual_ZNK13QWaylandShell6d_funcEv(
-    const QWaylandShell *self) {
-  return self->d_func();
-}
-
-//  void QWaylandShell::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QWaylandShell24qt_qmlMarker_uncreatableEv(
-    QWaylandShell *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
 //  QWaylandShell::QWaylandShell()
 extern "C" Q_DECL_EXPORT
 QWaylandShell *ritual_ZN13QWaylandShellC1Ev() {
@@ -341,22 +320,6 @@ void ritual_ZN13QWaylandShell14setFocusPolicyENS_11FocusPolicyE(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13QWaylandShell18focusPolicyChangedEv(QWaylandShell *self) {
   self->focusPolicyChanged();
-}
-
-//  QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandShell *ritual_ZN13QWaylandShellC1ER20QWaylandShellPrivate(
-    QWaylandShellPrivate *dd) {
-  return new CuteQWaylandShell(*dd);
-}
-
-//  QWaylandShell::QWaylandShell(QWaylandObject *container,
-//      QWaylandShellPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandShell *ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivate(
-    QWaylandObject *container,
-    QWaylandShellPrivate *dd) {
-  return new CuteQWaylandShell(container, *dd);
 }
 
 //  a Python function taken by a CuteQWaylandShell, for the function named by

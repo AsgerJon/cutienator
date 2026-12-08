@@ -7,6 +7,7 @@
 #include <QtCore/qsize.h>
 #include <QtDataVisualization/qabstract3daxis.h>
 #include <QtGui/qsurfaceformat.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -982,18 +983,6 @@ void ritual_ZN7Q3DBars21selectedSeriesChangedEP12QBar3DSeries(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN7Q3DBars17floorLevelChangedEf(Q3DBars *self, float level) {
   self->floorLevelChanged(level);
-}
-
-//  Q3DBarsPrivate *Q3DBars::dptr()
-extern "C" Q_DECL_EXPORT
-Q3DBarsPrivate *ritual_ZN7Q3DBars4dptrEv(Q3DBars *self) {
-  return self->dptr();
-}
-
-//  const Q3DBarsPrivate *Q3DBars::dptrc() const
-extern "C" Q_DECL_EXPORT
-const Q3DBarsPrivate *ritual_ZNK7Q3DBars5dptrcEv(const Q3DBars *self) {
-  return self->dptrc();
 }
 
 //  a Python function taken by a CuteQ3DBars, for the function named by the

@@ -343,19 +343,7 @@ void ritual_ZN9Qt3DInput14QInputSequence21buttonIntervalChangedEi(
   self->buttonIntervalChanged(buttonInterval);
 }
 
-//  QInputSequencePrivate *Qt3DInput::QInputSequence::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QInputSequencePrivate *ritual_ZN9Qt3DInput14QInputSequence6d_funcEv(
-    Qt3DInput::QInputSequence *self) {
-  return self->d_func();
-}
 
-//  const QInputSequencePrivate *Qt3DInput::QInputSequence::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QInputSequencePrivate *ritual_ZNK9Qt3DInput14QInputSequence6d_funcEv(
-    const Qt3DInput::QInputSequence *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QInputSequence, for the
 //      function named by the key

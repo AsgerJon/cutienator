@@ -14,21 +14,7 @@
 #include <QtOpcUa/qopcuax509distinguishedname.h>
 #include <QtCore/qbytearray.h>
 
-//  QOpcUaX509CertificateSigningRequestPrivate
-//      *QOpcUaX509CertificateSigningRequest::d_func()
-extern "C" Q_DECL_EXPORT
-QOpcUaX509CertificateSigningRequestPrivate *ritual_ZN35QOpcUaX509CertificateSigningRequest6d_funcEv(
-    QOpcUaX509CertificateSigningRequest *self) {
-  return self->d_func();
-}
 
-//  const QOpcUaX509CertificateSigningRequestPrivate
-//      *QOpcUaX509CertificateSigningRequest::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpcUaX509CertificateSigningRequestPrivate *ritual_ZNK35QOpcUaX509CertificateSigningRequest6d_funcEv(
-    const QOpcUaX509CertificateSigningRequest *self) {
-  return self->d_func();
-}
 
 //  QOpcUaX509CertificateSigningRequest::QOpcUaX509CertificateSigningRequest(
 //      )
@@ -142,22 +128,7 @@ QOpcUaX509CertificateSigningRequest *ritual_ZN35QOpcUaX509CertificateSigningRequ
   return new QOpcUaX509CertificateSigningRequest(*other);
 }
 
-//  reads the data member QOpcUaX509CertificateSigningRequestPrivate *
-//      QOpcUaX509CertificateSigningRequest::d_ptr
-extern "C" Q_DECL_EXPORT
-QOpcUaX509CertificateSigningRequestPrivate *ritual_get_35QOpcUaX509CertificateSigningRequest5d_ptr(
-    QOpcUaX509CertificateSigningRequest *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QOpcUaX509CertificateSigningRequestPrivate *
-//      QOpcUaX509CertificateSigningRequest::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_35QOpcUaX509CertificateSigningRequest5d_ptr(
-    QOpcUaX509CertificateSigningRequest *self,
-    QOpcUaX509CertificateSigningRequestPrivate *value) {
-  self->d_ptr = value;
-}
 
 #endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
 

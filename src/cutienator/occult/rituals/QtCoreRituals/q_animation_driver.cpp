@@ -130,10 +130,10 @@ public:
   //  void QAnimationDriver::advance()
   void advance() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAnimationDriverCall0 call = reinterpret_cast<CuteQAnimationDriverCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall0 cuteCall = reinterpret_cast<CuteQAnimationDriverCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAnimationDriver::advance();
   }
@@ -143,10 +143,10 @@ public:
   //  qint64 QAnimationDriver::elapsed() const
   qint64 elapsed() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAnimationDriverCall1 call = reinterpret_cast<CuteQAnimationDriverCall1>(taken[1]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall1 cuteCall = reinterpret_cast<CuteQAnimationDriverCall1>(taken[1]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAnimationDriver::elapsed();
   }
@@ -156,10 +156,10 @@ public:
   //  void QAnimationDriver::start()
   void start() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAnimationDriverCall2 call = reinterpret_cast<CuteQAnimationDriverCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall2 cuteCall = reinterpret_cast<CuteQAnimationDriverCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAnimationDriver::start();
   }
@@ -169,10 +169,10 @@ public:
   //  void QAnimationDriver::stop()
   void stop() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAnimationDriverCall3 call = reinterpret_cast<CuteQAnimationDriverCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall3 cuteCall = reinterpret_cast<CuteQAnimationDriverCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAnimationDriver::stop();
   }
@@ -182,10 +182,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAnimationDriverCall4 call = reinterpret_cast<CuteQAnimationDriverCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall4 cuteCall = reinterpret_cast<CuteQAnimationDriverCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -195,10 +195,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAnimationDriverCall5 call = reinterpret_cast<CuteQAnimationDriverCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall5 cuteCall = reinterpret_cast<CuteQAnimationDriverCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -208,10 +208,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAnimationDriverCall6 call = reinterpret_cast<CuteQAnimationDriverCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall6 cuteCall = reinterpret_cast<CuteQAnimationDriverCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -221,10 +221,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAnimationDriverCall7 call = reinterpret_cast<CuteQAnimationDriverCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall7 cuteCall = reinterpret_cast<CuteQAnimationDriverCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -234,10 +234,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAnimationDriverCall8 call = reinterpret_cast<CuteQAnimationDriverCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall8 cuteCall = reinterpret_cast<CuteQAnimationDriverCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -247,10 +247,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQAnimationDriverCall9 call = reinterpret_cast<CuteQAnimationDriverCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall9 cuteCall = reinterpret_cast<CuteQAnimationDriverCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -260,10 +260,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQAnimationDriverCall10 call = reinterpret_cast<CuteQAnimationDriverCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationDriverCall10 cuteCall = reinterpret_cast<CuteQAnimationDriverCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -353,20 +353,6 @@ QString *ritual_ZN16QAnimationDriver2trEPKcS1_i(
   return new QString(QAnimationDriver::tr(s, c, n));
 }
 
-//  QAnimationDriverPrivate *QAnimationDriver::d_func()
-extern "C" Q_DECL_EXPORT
-QAnimationDriverPrivate *ritual_ZN16QAnimationDriver6d_funcEv(
-    QAnimationDriver *self) {
-  return self->d_func();
-}
-
-//  const QAnimationDriverPrivate *QAnimationDriver::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAnimationDriverPrivate *ritual_ZNK16QAnimationDriver6d_funcEv(
-    const QAnimationDriver *self) {
-  return self->d_func();
-}
-
 //  QAnimationDriver::QAnimationDriver(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QAnimationDriver *ritual_ZN16QAnimationDriverC1EP7QObject(QObject *parent) {
@@ -438,15 +424,6 @@ void ritual_ZN16QAnimationDriver5startEv(QAnimationDriver *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QAnimationDriver4stopEv(QAnimationDriver *self) {
   self->stop();
-}
-
-//  QAnimationDriver::QAnimationDriver(QAnimationDriverPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAnimationDriver *ritual_ZN16QAnimationDriverC1ER23QAnimationDriverPrivateP7QObject(
-    QAnimationDriverPrivate *dd,
-    QObject *parent) {
-  return new CuteQAnimationDriver(*dd, parent);
 }
 
 //  a Python function taken by a CuteQAnimationDriver, for the function named

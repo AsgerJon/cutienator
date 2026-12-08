@@ -15,8 +15,8 @@
       "bool", "address", "text", "text", "text"
     ],
     "ritual_ZNK15QXmlDeclHandler11errorStringEv": ["text", "address"],
-    "ritual_take_QXmlDeclHandler": ["bool", "address", "chars", "address"],
     "ritual_ZN15QXmlDeclHandlerC1Ev": ["address"],
+    "ritual_take_QXmlDeclHandler": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QXmlDeclHandler": ["address"]
   }
 }

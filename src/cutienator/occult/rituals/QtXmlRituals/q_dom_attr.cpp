@@ -62,11 +62,6 @@ QDomNode::NodeType ritual_ZNK8QDomAttr8nodeTypeEv(const QDomAttr *self) {
   return self->nodeType();
 }
 
-//  QDomAttr::QDomAttr(QDomAttrPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomAttr *ritual_ZN8QDomAttrC1EP15QDomAttrPrivate(QDomAttrPrivate *a0) {
-  return new QDomAttr(a0);
-}
 
 //  QDomAttr::~QDomAttr()
 extern "C" Q_DECL_EXPORT

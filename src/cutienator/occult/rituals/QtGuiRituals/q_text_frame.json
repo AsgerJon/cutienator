@@ -30,11 +30,6 @@
     "ritual_ZNK10QTextFrame11parentFrameEv": ["address", "address"],
     "ritual_ZNK10QTextFrame5beginEv": ["address", "address"],
     "ritual_ZNK10QTextFrame3endEv": ["address", "address"],
-    "ritual_ZN10QTextFrameC1ER17QTextFramePrivateP13QTextDocument": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10QTextFrame6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QTextFrame6d_funcEv": ["address", "address"],
     "ritual_take_QTextFrame": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTextFrame": ["address"],
     "ritual_list_make_QTextFrame_ptr": ["address"],

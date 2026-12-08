@@ -7,22 +7,9 @@
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qjsonarray.h>
 #include <QtNetwork/qhttpheaders.h>
+#include <QtCore/qmetatype.h>
 #include <QtHttpServer/QHttpServerResponse>
 #include <QtCore/QString>
-
-//  QHttpServerResponsePrivate *QHttpServerResponse::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpServerResponsePrivate *ritual_ZN19QHttpServerResponse6d_funcEv(
-    QHttpServerResponse *self) {
-  return self->d_func();
-}
-
-//  const QHttpServerResponsePrivate *QHttpServerResponse::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpServerResponsePrivate *ritual_ZNK19QHttpServerResponse6d_funcEv(
-    const QHttpServerResponse *self) {
-  return self->d_func();
-}
 
 //  QHttpServerResponse::QHttpServerResponse(QHttpServerResponse &&other)
 extern "C" Q_DECL_EXPORT
@@ -187,42 +174,15 @@ void ritual_ZN19QHttpServerResponse10setHeadersEO12QHttpHeaders(
   self->setHeaders(std::move(*newHeaders));
 }
 
+//  the QMetaType of QHttpServerResponse, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpServerResponse() {
+  return new QMetaType(QMetaType::fromType<QHttpServerResponse>());
+}
+
 //  a QHttpServerResponse a ritual of QHttpServerResponse gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QHttpServerResponse__QHttpServerResponse(
     QHttpServerResponse *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QHttpServerResponsePrivate *
-//      QHttpServerResponse::d_ptr
-extern "C" Q_DECL_EXPORT
-QHttpServerResponsePrivate *ritual_get_19QHttpServerResponse5d_ptr(
-    QHttpServerResponse *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QHttpServerResponsePrivate *
-//      QHttpServerResponse::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QHttpServerResponse5d_ptr(
-    QHttpServerResponse *self,
-    QHttpServerResponsePrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QHttpServerResponse, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QHttpServerResponse() {
-  return new QMetaType(QMetaType::fromType<QHttpServerResponse>());
 }

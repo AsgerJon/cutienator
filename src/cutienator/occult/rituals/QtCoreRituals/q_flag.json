@@ -10,10 +10,8 @@
     "ritual_ZN5QFlagC1Es": ["address", "short"],
     "ritual_ZN5QFlagC1Et": ["address", "unsigned short"],
     "ritual_ZNK5QFlagcvjEv": ["unsigned int", "address"],
-    "ritual_ZN5QFlagD1Ev": ["nothing", "address"],
     "ritual_ZN5QFlagC1ERKS_": ["address", "address"],
-    "ritual_get_5QFlag1i": ["int", "address"],
-    "ritual_set_5QFlag1i": ["nothing", "address", "int"],
+    "ritual_ZN5QFlagD1Ev": ["nothing", "address"],
     "ritual_meta_type_QFlag": ["address"]
   }
 }

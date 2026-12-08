@@ -291,43 +291,6 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'])
-  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'], NoneType)
-  def __init__(
-      self,
-      d: Qt3DExtras.QAbstractSpriteSheetPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
-    QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheet.html
-
-    Parameters
-    ----------
-
-    d : Qt3DExtras.QAbstractSpriteSheetPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
-    #      QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractSpriteSheet, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras20QAbstractSpriteSheetC1ERNS_27QAbstractSprit'
-        'eSheetPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(d), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,28 +361,6 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
         'ritual_ZN10Qt3DExtras20QAbstractSpriteSheet19currentIndexChangedEi',
         currentIndex,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QAbstractSpriteSheetPrivate]:
-    """
-    Calls Qt's 'QAbstractSpriteSheetPrivate
-    *Qt3DExtras::QAbstractSpriteSheet::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheet.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QAbstractSpriteSheetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSpriteSheetPrivate
-    #      *Qt3DExtras::QAbstractSpriteSheet::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras20QAbstractSpriteSheet6d_funcEv',
-    )
-    return Qt3DExtras.QAbstractSpriteSheetPrivate._cuteAt(address)
 
   def textureTransform(self) -> QMatrix3x3:
     """

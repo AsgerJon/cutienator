@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -44,10 +44,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBrush that has a ritual and that Python can call so
-  far, 20 names in all: 'swap', 'style', 'setStyle', 'transform',
+  far, 16 names in all: 'swap', 'style', 'setStyle', 'transform',
   'setTransform', 'texture', 'setTexture', 'textureImage', 'setTextureImage',
   'color', 'setColor', 'gradient', 'isOpaque', '__eq__', '__ne__',
-  'doCompareEqualColor', 'doCompareEqualStyle', 'detach', 'init',
   'isDetached'. It can be made from Python, in 10 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -91,6 +90,11 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     names 'Qt::BrushStyle', which has no cute class yet.
   - Qt's 'DataPtr &QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData,
     QBrushDataPointerDeleter>', which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  4 of the 51 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -255,44 +259,6 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     """
     #  bool QBrush::isOpaque() const
     return self.uglySide.call('ritual_ZNK6QBrush8isOpaqueEv')
-
-  @overload(QColor)
-  def doCompareEqualColor(self, rhs: QColor) -> bool:
-    """
-    Calls Qt's 'bool QBrush::doCompareEqualColor(QColor rhs) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#doCompareEqualColor
-
-    Parameters
-    ----------
-
-    rhs : QColor
-      Passed on as a value: Qt reads the C++ QColor, which stays Python's
-      own.
-    """
-    #  bool QBrush::doCompareEqualColor(QColor rhs) const
-    return self.uglySide.call(
-        'ritual_ZNK6QBrush19doCompareEqualColorE6QColor', self._valueOf(rhs),
-    )
-
-  @overload(Qt.BrushStyle)
-  def doCompareEqualStyle(self, rhs: Qt.BrushStyle) -> bool:
-    """
-    Calls Qt's 'bool QBrush::doCompareEqualStyle(Qt::BrushStyle rhs) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#doCompareEqualStyle
-
-    Parameters
-    ----------
-
-    rhs : Qt.BrushStyle
-      Passed on as its number.
-    """
-    #  bool QBrush::doCompareEqualStyle(Qt::BrushStyle rhs) const
-    return self.uglySide.call(
-        'ritual_ZNK6QBrush19doCompareEqualStyleEN2Qt10BrushStyleE',
-        rhs.value,
-    )
 
   def isDetached(self) -> bool:
     """
@@ -792,47 +758,6 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     #  void QBrush::swap(QBrush &other)
     self.uglySide.call('ritual_ZN6QBrush4swapERS_', self._addressOf(other))
 
-  @overload(Qt.BrushStyle)
-  def detach(self, newStyle: Qt.BrushStyle) -> None:
-    """
-    Calls Qt's 'void QBrush::detach(Qt::BrushStyle newStyle)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#detach
-
-    Parameters
-    ----------
-
-    newStyle : Qt.BrushStyle
-      Passed on as its number.
-    """
-    #  void QBrush::detach(Qt::BrushStyle newStyle)
-    self.uglySide.call(
-        'ritual_ZN6QBrush6detachEN2Qt10BrushStyleE', newStyle.value,
-    )
-
-  @overload(QColor, Qt.BrushStyle)
-  def init(self, color: QColor, bs: Qt.BrushStyle) -> None:
-    """
-    Calls Qt's 'void QBrush::init(const QColor &color, Qt::BrushStyle bs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#init
-
-    Parameters
-    ----------
-
-    color : QColor
-      Passed on as a value: Qt reads the C++ QColor, which stays Python's
-      own.
-
-    bs : Qt.BrushStyle
-      Passed on as its number.
-    """
-    #  void QBrush::init(const QColor &color, Qt::BrushStyle bs)
-    self.uglySide.call(
-        'ritual_ZN6QBrush4initERK6QColorN2Qt10BrushStyleE',
-        self._valueOf(color), bs.value,
-    )
-
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
@@ -843,15 +768,3 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         "'QBrush.data_ptr' has no cute function yet. Qt's 'DataPtr "
         "&QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData, "
         "QBrushDataPointerDeleter>', which has no cute class yet.")
-
-
-#  Qt's 'QList<QBrush>': the list of QBrush, which 'QList[QBrush]' gives. It
-#  is made here, so that there is one as soon as there can be a QBrush.
-QList.createSpecialization(
-    QBrush, 'value',
-    make='ritual_list_make_QBrush',
-    add='ritual_list_add_QBrush',
-    size='ritual_list_size_QBrush',
-    at='ritual_list_at_QBrush',
-    drop='ritual_list_drop_QBrush',
-)

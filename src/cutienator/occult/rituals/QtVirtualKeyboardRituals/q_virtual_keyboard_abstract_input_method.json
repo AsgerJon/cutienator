@@ -17,15 +17,6 @@
     "ritual_ZN35QVirtualKeyboardAbstractInputMethod2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN35QVirtualKeyboardAbstractInputMethod6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK35QVirtualKeyboardAbstractInputMethod6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN35QVirtualKeyboardAbstractInputMethod22qt_qmlMarker_anonymousEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN35QVirtualKeyboardAbstractInputMethodD1Ev": [
       "nothing", "address"
     ],
@@ -95,9 +86,6 @@
     "ritual_ZN35QVirtualKeyboardAbstractInputMethod14clearInputModeEv": [
       "nothing", "address"
     ],
-    "ritual_ZN35QVirtualKeyboardAbstractInputMethod14setInputEngineEP27QVirtualKeyboardInputEngine": [
-      "nothing", "address", "address"
-    ],
     "ritual_take_QVirtualKeyboardAbstractInputMethod": [
       "bool", "address", "chars", "address"
     ],
@@ -140,9 +128,6 @@
     ],
     "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE": [
       "bool", "address", "int", "address"
-    ],
-    "ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKeyboardAbstractInputMethodPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject": [
       "address", "address"

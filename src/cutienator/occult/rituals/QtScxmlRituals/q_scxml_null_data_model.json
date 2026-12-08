@@ -15,8 +15,6 @@
     "ritual_ZN19QScxmlNullDataModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QScxmlNullDataModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QScxmlNullDataModel6d_funcEv": ["address", "address"],
     "ritual_ZN19QScxmlNullDataModelC1EP7QObject": ["address", "address"],
     "ritual_ZN19QScxmlNullDataModelD1Ev": ["nothing", "address"],
     "ritual_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE": [
@@ -59,6 +57,9 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QScxmlNullDataModel": ["address"],
+    "ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE": [
+      "bool", "address", "address"
+    ],
     "ritual_own_ZN19QScxmlNullDataModel13setScxmlEventERK11QScxmlEvent": [
       "nothing", "address", "address"
     ],
@@ -70,9 +71,6 @@
     ],
     "ritual_own_ZN19QScxmlNullDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_": [
       "bool", "address", "text", "address", "text"
-    ],
-    "ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE": [
-      "bool", "address", "address"
     ]
   }
 }

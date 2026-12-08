@@ -69,13 +69,6 @@
     "ritual_ZN10Qt3DExtras14QTorusGeometry18minorRadiusChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras14QTorusGeometryC1ERNS_21QTorusGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras14QTorusGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DExtras14QTorusGeometry6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QTorusGeometry": [
       "bool", "address", "chars", "address"
     ],

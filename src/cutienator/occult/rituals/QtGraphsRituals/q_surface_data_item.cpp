@@ -6,6 +6,7 @@
 #include <QtGraphs/qsurfacedataitem.h>
 #include <QtGui/qvectornd.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QSurfaceDataItem::QSurfaceDataItem()
 extern "C" Q_DECL_EXPORT
@@ -86,10 +87,23 @@ float ritual_ZNK16QSurfaceDataItem1zEv(const QSurfaceDataItem *self) {
   return self->z();
 }
 
+//  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
+extern "C" Q_DECL_EXPORT
+QSurfaceDataItem *ritual_ZN16QSurfaceDataItemC1ERKS_(
+    const QSurfaceDataItem *other) {
+  return new QSurfaceDataItem(*other);
+}
+
 //  QSurfaceDataItem::~QSurfaceDataItem()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSurfaceDataItemD1Ev(QSurfaceDataItem *self) {
   delete self;
+}
+
+//  the QMetaType of QSurfaceDataItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSurfaceDataItem() {
+  return new QMetaType(QMetaType::fromType<QSurfaceDataItem>());
 }
 
 //  QList<QSurfaceDataItem>::QList()
@@ -127,43 +141,18 @@ void ritual_list_drop_QSurfaceDataItem(QList<QSurfaceDataItem> *self) {
   delete self;
 }
 
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
+//  the QMetaType of QList<QSurfaceDataItem>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QSurfaceDataItem *ritual_ZN16QSurfaceDataItemC1ERKS_(
-    const QSurfaceDataItem *other) {
-  return new QSurfaceDataItem(*other);
+QMetaType *ritual_list_meta_type_QSurfaceDataItem() {
+  return new QMetaType(QMetaType::fromType<QList<QSurfaceDataItem>>());
 }
 
-//  reads the data member QVector3D QSurfaceDataItem::m_position
+//  the QMetaSequence of QList<QSurfaceDataItem>, as
+//      QMetaSequence::fromContainer gives it
 extern "C" Q_DECL_EXPORT
-QVector3D *ritual_get_16QSurfaceDataItem10m_position(
-    QSurfaceDataItem *self) {
-  return &self->m_position;
+QMetaSequence *ritual_list_meta_sequence_QSurfaceDataItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSurfaceDataItem>>());
 }
-
-//  writes the data member QVector3D QSurfaceDataItem::m_position
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QSurfaceDataItem10m_position(
-    QSurfaceDataItem *self,
-    const QVector3D *value) {
-  self->m_position = *value;
-}
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
 
 //  QList<QList<QSurfaceDataItem>>::QList()
 extern "C" Q_DECL_EXPORT
@@ -201,35 +190,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QList_QSurfaceDataItem(
     QList<QList<QSurfaceDataItem>> *self) {
   delete self;
-}
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  the QMetaType of QSurfaceDataItem, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSurfaceDataItem() {
-  return new QMetaType(QMetaType::fromType<QSurfaceDataItem>());
-}
-
-//  the QMetaType of QList<QSurfaceDataItem>, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_list_meta_type_QSurfaceDataItem() {
-  return new QMetaType(QMetaType::fromType<QList<QSurfaceDataItem>>());
-}
-
-//  the QMetaSequence of QList<QSurfaceDataItem>, as
-//      QMetaSequence::fromContainer gives it
-extern "C" Q_DECL_EXPORT
-QMetaSequence *ritual_list_meta_sequence_QSurfaceDataItem() {
-  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSurfaceDataItem>>());
 }
 
 //  the QMetaType of QList<QList<QSurfaceDataItem>>, as QMetaType::fromType

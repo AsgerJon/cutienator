@@ -377,20 +377,7 @@ bool ritual_ZNK27QOAuthUriSchemeReplyHandler11isListeningEv(
   return self->isListening();
 }
 
-//  QOAuthUriSchemeReplyHandlerPrivate *QOAuthUriSchemeReplyHandler::d_func()
-extern "C" Q_DECL_EXPORT
-QOAuthUriSchemeReplyHandlerPrivate *ritual_ZN27QOAuthUriSchemeReplyHandler6d_funcEv(
-    QOAuthUriSchemeReplyHandler *self) {
-  return self->d_func();
-}
 
-//  const QOAuthUriSchemeReplyHandlerPrivate
-//      *QOAuthUriSchemeReplyHandler::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOAuthUriSchemeReplyHandlerPrivate *ritual_ZNK27QOAuthUriSchemeReplyHandler6d_funcEv(
-    const QOAuthUriSchemeReplyHandler *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQOAuthUriSchemeReplyHandler, for the
 //      function named by the key

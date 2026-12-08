@@ -82,11 +82,6 @@ QList<QColor> *ritual_ZNK9QColormap8colormapEv(const QColormap *self) {
   return new QList<QColor>(self->colormap());
 }
 
-//  QColormap::QColormap()
-extern "C" Q_DECL_EXPORT
-QColormap *ritual_ZN9QColormapC1Ev() {
-  return new QColormap();
-}
 
 #endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
 
@@ -96,17 +91,7 @@ QColormap *ritual_ZN9QColormapC1Ev() {
 
 #if QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
 
-//  reads the data member QColormapPrivate * QColormap::d
-extern "C" Q_DECL_EXPORT
-QColormapPrivate *ritual_get_9QColormap1d(QColormap *self) {
-  return self->d;
-}
 
-//  writes the data member QColormapPrivate * QColormap::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QColormap1d(QColormap *self, QColormapPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
 

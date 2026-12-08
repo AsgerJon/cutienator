@@ -8,9 +8,7 @@
 #include <QtGui/qfont.h>
 #include <QtGui/qbrush.h>
 #include <QtGui/qpen.h>
-#if QT_CONFIG(easingcurve)
 #include <QtCore/qeasingcurve.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qmargins.h>
 #include <QtCore/qlocale.h>

@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QInputMethod2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QInputMethod6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QInputMethod6d_funcEv": ["address", "address"],
     "ritual_ZNK12QInputMethod18inputItemTransformEv": ["address", "address"],
     "ritual_ZN12QInputMethod21setInputItemTransformERK10QTransform": [
       "nothing", "address", "address"
@@ -63,8 +61,6 @@
     "ritual_ZN12QInputMethod13localeChangedEv": ["nothing", "address"],
     "ritual_ZN12QInputMethod21inputDirectionChangedEN2Qt15LayoutDirectionE": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN12QInputMethodC1Ev": ["address"],
-    "ritual_ZN12QInputMethodD1Ev": ["nothing", "address"]
+    ]
   }
 }

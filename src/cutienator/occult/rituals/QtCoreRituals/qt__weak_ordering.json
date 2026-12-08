@@ -7,42 +7,6 @@
     "ritual_ZNK2Qt13weak_orderingcvNS_16partial_orderingEEv": [
       "address", "address"
     ],
-    "ritual_ZN2QteqENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtneENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtltENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtleENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtgtENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtgeENS_13weak_orderingEN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QteqEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtneEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtltEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtleEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtgtEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN2QtgeEN9QtPrivate25CompareAgainstLiteralZeroENS_13weak_orderingE": [
-      "bool", "address", "address"
-    ],
     "ritual_ZN2QteqENS_13weak_orderingES0_": ["bool", "address", "address"],
     "ritual_ZN2QtneENS_13weak_orderingES0_": ["bool", "address", "address"],
     "ritual_ZN2QteqENS_13weak_orderingENS_16partial_orderingE": [
@@ -57,15 +21,11 @@
     "ritual_ZN2QtneENS_16partial_orderingENS_13weak_orderingE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN2Qt13weak_orderingC1EN9QtPrivate8OrderingE": [
-      "address", "signed char"
-    ],
     "ritual_ZN2Qt13weak_orderingD1Ev": ["nothing", "address"],
     "ritual_ZN2Qt13weak_orderingC1ERKS0_": ["address", "address"],
-    "ritual_get_2Qt13weak_ordering7m_order": ["signed char", "address"],
-    "ritual_set_2Qt13weak_ordering7m_order": [
-      "nothing", "address", "signed char"
-    ],
-    "ritual_meta_type_Qt_weak_ordering": ["address"]
+    "ritual_meta_type_Qt_weak_ordering": ["address"],
+    "ritual_cute_weak_ordering_less": ["address"],
+    "ritual_cute_weak_ordering_equivalent": ["address"],
+    "ritual_cute_weak_ordering_greater": ["address"]
   }
 }

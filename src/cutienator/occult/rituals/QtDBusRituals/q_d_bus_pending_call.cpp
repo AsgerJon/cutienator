@@ -129,12 +129,6 @@ QDBusPendingCall *ritual_ZN16QDBusPendingCall17fromCompletedCallERK12QDBusMessag
   return new QDBusPendingCall(QDBusPendingCall::fromCompletedCall(*message));
 }
 
-//  QDBusPendingCall::QDBusPendingCall(QDBusPendingCallPrivate *dd)
-extern "C" Q_DECL_EXPORT
-QDBusPendingCall *ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate(
-    QDBusPendingCallPrivate *dd) {
-  return new QDBusPendingCall(dd);
-}
 
 #endif  // !defined(QT_NO_DBUS)
 

@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import Qt, QEvent
@@ -38,9 +36,7 @@ class QWindowStateChangeEvent(QEvent):
 
   Every function of Qt's QWindowStateChangeEvent that has a ritual and that
   Python can call so far, 3 names in all: 'clone', 'oldState', 'isOverride'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QWindowStateChangeEvent that Python can read are attributes, 2 in all:
-  'm_oldStates', 'm_override'; see the section 'NAMESPACE'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,41 +94,12 @@ class QWindowStateChangeEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWindowStateChangeEvent, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_oldStates = Field()
-  m_override = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_oldStates.GET
-  def _getM_oldStates(self) -> Qt.WindowStates:
-    """
-    Reads Qt's data member 'Qt::WindowStates
-    QWindowStateChangeEvent::m_oldStates'.
-    """
-    #  reads the data member Qt::WindowStates
-    #      QWindowStateChangeEvent::m_oldStates
-    return Qt.WindowStates(self.uglySide.call(
-        'ritual_get_23QWindowStateChangeEvent11m_oldStates',
-    ))
-
-  @m_override.GET
-  def _getM_override(self) -> bool:
-    """
-    Reads Qt's data member 'bool QWindowStateChangeEvent::m_override'.
-    """
-    #  reads the data member bool QWindowStateChangeEvent::m_override
-    return self.uglySide.call(
-        'ritual_get_23QWindowStateChangeEvent10m_override',
-    )
 
   def clone(self) -> Optional[QWindowStateChangeEvent]:
     """
@@ -188,34 +155,6 @@ class QWindowStateChangeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_oldStates.SET
-  def _setM_oldStates(self, value: Qt.WindowStates) -> None:
-    """
-    Writes Qt's data member 'Qt::WindowStates
-    QWindowStateChangeEvent::m_oldStates'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.WindowStates):
-      raise TypeException('m_oldStates', value, Qt.WindowStates)
-    #  writes the data member Qt::WindowStates
-    #      QWindowStateChangeEvent::m_oldStates
-    self.uglySide.call(
-        'ritual_set_23QWindowStateChangeEvent11m_oldStates', value.value,
-    )
-
-  @m_override.SET
-  def _setM_override(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QWindowStateChangeEvent::m_override'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_override', value, bool)
-    #  writes the data member bool QWindowStateChangeEvent::m_override
-    self.uglySide.call(
-        'ritual_set_23QWindowStateChangeEvent10m_override', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

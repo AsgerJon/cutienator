@@ -15,9 +15,7 @@
     "ritual_ZNK11QFocusEvent9lostFocusEv": ["bool", "address"],
     "ritual_ZNK11QFocusEvent6reasonEv": ["int", "address"],
     "ritual_take_QFocusEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QFocusEvent5cloneEv": ["address", "address"],
-    "ritual_get_11QFocusEvent8m_reason": ["int", "address"],
-    "ritual_set_11QFocusEvent8m_reason": ["nothing", "address", "int"],
-    "ritual_meta_type_QFocusEvent": ["address"]
+    "ritual_meta_type_QFocusEvent": ["address"],
+    "ritual_own_ZNK11QFocusEvent5cloneEv": ["address", "address"]
   }
 }

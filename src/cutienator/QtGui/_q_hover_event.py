@@ -250,7 +250,7 @@ class QHoverEvent(QSinglePointEvent):
       raise TypeException('m_oldPos', value, QPointF)
     #  writes the data member QPointF QHoverEvent::m_oldPos
     self.uglySide.call(
-        'ritual_set_11QHoverEvent8m_oldPos', self._valueOf(value, 'QPointF'),
+        'ritual_set_11QHoverEvent8m_oldPos', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +359,8 @@ class QHoverEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN11QHoverEventC1EN6QEvent4TypeERK7QPointFS4_S4_6QFlagsIN2Q'
         't16KeyboardModifierEEPK15QPointingDevice',
-        type.value, self._valueOf(scenePos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), self._valueOf(oldPos,
-        'QPointF'), modifiers.value, self._addressOf(device),
+        type.value, self._valueOf(scenePos), self._valueOf(globalPos),
+        self._valueOf(oldPos), modifiers.value, self._addressOf(device),
     ))
 
   @overload(QEvent.Type, QPointF, QPointF)
@@ -418,8 +417,8 @@ class QHoverEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN11QHoverEventC1EN6QEvent4TypeERK7QPointFS4_6QFlagsIN2Qt16'
         'KeyboardModifierEEPK15QPointingDevice',
-        type.value, self._valueOf(pos, 'QPointF'), self._valueOf(oldPos,
-        'QPointF'), modifiers.value, self._addressOf(device),
+        type.value, self._valueOf(pos), self._valueOf(oldPos),
+        modifiers.value, self._addressOf(device),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

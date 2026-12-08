@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qdatetime.h>
+#include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -747,22 +748,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN30QOAuth2DeviceAuthorizationFlow27refreshTokensImplementationEv(
     QOAuth2DeviceAuthorizationFlow *self) {
   self->refreshTokensImplementation();
-}
-
-//  QOAuth2DeviceAuthorizationFlowPrivate
-//      *QOAuth2DeviceAuthorizationFlow::d_func()
-extern "C" Q_DECL_EXPORT
-QOAuth2DeviceAuthorizationFlowPrivate *ritual_ZN30QOAuth2DeviceAuthorizationFlow6d_funcEv(
-    QOAuth2DeviceAuthorizationFlow *self) {
-  return self->d_func();
-}
-
-//  const QOAuth2DeviceAuthorizationFlowPrivate
-//      *QOAuth2DeviceAuthorizationFlow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOAuth2DeviceAuthorizationFlowPrivate *ritual_ZNK30QOAuth2DeviceAuthorizationFlow6d_funcEv(
-    const QOAuth2DeviceAuthorizationFlow *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQOAuth2DeviceAuthorizationFlow, for the

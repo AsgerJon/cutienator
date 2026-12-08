@@ -5,12 +5,12 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN27QAbstractTextDocumentLayout9SelectionD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN27QAbstractTextDocumentLayout9SelectionC1Ev": ["address"],
     "ritual_ZN27QAbstractTextDocumentLayout9SelectionC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN27QAbstractTextDocumentLayout9SelectionD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_27QAbstractTextDocumentLayout9Selection6cursor": [
       "address", "address"
@@ -24,6 +24,7 @@
     "ritual_set_27QAbstractTextDocumentLayout9Selection6format": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QAbstractTextDocumentLayout_Selection": ["address"],
     "ritual_list_make_QAbstractTextDocumentLayout__Selection": ["address"],
     "ritual_list_add_QAbstractTextDocumentLayout__Selection": [
       "nothing", "address", "address"
@@ -37,7 +38,6 @@
     "ritual_list_drop_QAbstractTextDocumentLayout__Selection": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QAbstractTextDocumentLayout_Selection": ["address"],
     "ritual_list_meta_type_QAbstractTextDocumentLayout__Selection": [
       "address"
     ],

@@ -14,9 +14,6 @@
     "ritual_ZN15QQuickTransform2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QQuickTransform22qt_qmlMarker_anonymousEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN15QQuickTransformC1EP7QObject": ["address", "address"],
     "ritual_ZN15QQuickTransformD1Ev": ["nothing", "address"],
     "ritual_ZN15QQuickTransform12appendToItemEP10QQuickItem": [
@@ -29,11 +26,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN15QQuickTransform6updateEv": ["nothing", "address"],
-    "ritual_ZN15QQuickTransformC1ER22QQuickTransformPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN15QQuickTransform6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QQuickTransform6d_funcEv": ["address", "address"],
     "ritual_take_QQuickTransform": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickTransform": ["address"],
     "ritual_list_make_QQuickTransform_ptr": ["address"],

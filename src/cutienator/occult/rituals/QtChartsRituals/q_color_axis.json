@@ -47,11 +47,6 @@
     "ritual_ZN10QColorAxis16autoRangeChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10QColorAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QColorAxis6d_funcEv": ["address", "address"],
     "ritual_take_QColorAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_QColorAxis": ["address"],
     "ritual_own_ZNK10QColorAxis4typeEv": ["int", "address"]

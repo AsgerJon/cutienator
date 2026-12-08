@@ -53,8 +53,6 @@
     "ritual_ZN19QStyledItemDelegate11editorEventEP6QEventP18QAbstractItemModelRK20QStyleOptionViewItemRK11QModelIndex": [
       "bool", "address", "address", "address", "address", "address"
     ],
-    "ritual_ZN19QStyledItemDelegate6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QStyledItemDelegate6d_funcEv": ["address", "address"],
     "ritual_take_QStyledItemDelegate": [
       "bool", "address", "chars", "address"
     ],

@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleSelectionInterface that Python can take functions over in. Every QAccessibleSelectionInterface
 //  Python makes is one. Each function below asks the Python
@@ -200,6 +201,12 @@ public:
 #endif  // QT_CONFIG(accessibility)
 };
 
+//  QAccessibleSelectionInterface::QAccessibleSelectionInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleSelectionInterface *ritual_ZN29QAccessibleSelectionInterfaceC1Ev() {
+  return new CuteQAccessibleSelectionInterface();
+}
+
 //  QAccessibleSelectionInterface::~QAccessibleSelectionInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN29QAccessibleSelectionInterfaceD1Ev(
@@ -282,6 +289,13 @@ bool ritual_take_QAccessibleSelectionInterface(
   return static_cast<CuteQAccessibleSelectionInterface *>(self)->take(key, call);
 }
 
+//  the QMetaType of QAccessibleSelectionInterface, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleSelectionInterface() {
+  return new QMetaType(QMetaType::fromType<QAccessibleSelectionInterface>());
+}
+
 //  QAccessibleInterface *QAccessibleSelectionInterface::selectedItem(int
 //      selectionIndex) const
 extern "C" Q_DECL_EXPORT
@@ -298,37 +312,6 @@ bool ritual_own_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAccessibleInt
     const QAccessibleSelectionInterface *self,
     QAccessibleInterface *childItem) {
   return self->QAccessibleSelectionInterface::isSelected(childItem);
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(accessibility)
-
-//  QAccessibleSelectionInterface::QAccessibleSelectionInterface()
-extern "C" Q_DECL_EXPORT
-QAccessibleSelectionInterface *ritual_ZN29QAccessibleSelectionInterfaceC1Ev() {
-  return new CuteQAccessibleSelectionInterface();
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-
-//  the QMetaType of QAccessibleSelectionInterface, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAccessibleSelectionInterface() {
-  return new QMetaType(QMetaType::fromType<QAccessibleSelectionInterface>());
 }
 
 #endif  // QT_CONFIG(accessibility)

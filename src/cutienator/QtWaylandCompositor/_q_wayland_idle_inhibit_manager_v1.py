@@ -40,7 +40,7 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandIdleInhibitManagerV1 that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 4 names in all: 'metaObject', 'tr',
   'initialize', 'interface'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -51,17 +51,13 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QWaylandIdleInhibitManagerV1::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandIdleInhibitManagerV1Private
-    *QWaylandIdleInhibitManagerV1::d_func() const': takes in Python what
-    'QWaylandIdleInhibitManagerV1Private
-    *QWaylandIdleInhibitManagerV1::d_func()' takes.
   - Qt's 'QWaylandIdleInhibitManagerV1::~QWaylandIdleInhibitManagerV1()': the
     destructor: Python never removes a C++ QWaylandIdleInhibitManagerV1.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -287,27 +283,6 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandIdleInhibitManagerV1Private
-    *QWaylandIdleInhibitManagerV1::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandidleinhibitmanagerv1.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandIdleInhibitManagerV1Private *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QWaylandIdleInhibitManagerV1Private
-    #      *QWaylandIdleInhibitManagerV1::d_func()
-    return self.uglySide.call(
-        'ritual_ZN28QWaylandIdleInhibitManagerV16d_funcEv',
-    )
 
   def initialize(self) -> None:
     """

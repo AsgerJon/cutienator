@@ -343,12 +343,6 @@ bool ritual_ZneRK18QRegularExpressionS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QRegularExpression::QRegularExpression(QRegularExpressionPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QRegularExpression *ritual_ZN18QRegularExpressionC1ER25QRegularExpressionPrivate(
-    QRegularExpressionPrivate *dd) {
-  return new QRegularExpression(*dd);
-}
 
 #endif  // QT_CONFIG(regularexpression)
 #endif  // QT_CONFIG(regularexpression)

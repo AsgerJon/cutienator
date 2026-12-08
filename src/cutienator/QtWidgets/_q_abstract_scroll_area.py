@@ -24,12 +24,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QContextMenuEvent, QDragEnterEvent, QDragLeaveEvent
   from ..QtGui import QDragMoveEvent, QDropEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QPaintEvent, QResizeEvent, QWheelEvent
-  from . import QAbstractScrollAreaPrivate, QScrollBar
+  from . import QScrollBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractScrollAreaPrivate = WAIT['QAbstractScrollAreaPrivate']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QDragEnterEvent = WAIT['QDragEnterEvent']
   QDragLeaveEvent = WAIT['QDragLeaveEvent']
@@ -61,7 +60,7 @@ class QAbstractScrollArea(QFrame):
   -----------
 
   Every function of Qt's QAbstractScrollArea that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr',
+  Python can call so far, 42 names in all: 'metaObject', 'tr',
   'verticalScrollBarPolicy', 'setVerticalScrollBarPolicy',
   'verticalScrollBar', 'setVerticalScrollBar', 'horizontalScrollBarPolicy',
   'setHorizontalScrollBarPolicy', 'horizontalScrollBar',
@@ -73,8 +72,8 @@ class QAbstractScrollArea(QFrame):
   'paintEvent', 'mousePressEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'mouseMoveEvent', 'wheelEvent',
   'contextMenuEvent', 'dragEnterEvent', 'dragMoveEvent', 'dragLeaveEvent',
-  'dropEvent', 'keyPressEvent', 'scrollContentsBy', 'viewportSizeHint',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'dropEvent', 'keyPressEvent', 'scrollContentsBy', 'viewportSizeHint'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,14 +84,11 @@ class QAbstractScrollArea(QFrame):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractScrollArea::~QAbstractScrollArea()': the destructor:
     Python never removes a C++ QAbstractScrollArea.
-  - Qt's 'const QAbstractScrollAreaPrivate *QAbstractScrollArea::d_func()
-    const': takes in Python what 'QAbstractScrollAreaPrivate
-    *QAbstractScrollArea::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 54 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 54 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -177,12 +173,6 @@ class QAbstractScrollArea(QFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractScrollArea'
-
-  #  What C++ makes a QAbstractScrollArea of, unasked, where a
-  #  QAbstractScrollArea is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QAbstractScrollArea is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractScrollAreaPrivate',)
 
   #  A C++ QAbstractScrollArea Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -726,7 +716,7 @@ class QAbstractScrollArea(QFrame):
     #  void QAbstractScrollArea::setViewportMargins(const QMargins &margins)
     self.uglySide.call(
         'ritual_ZN19QAbstractScrollArea18setViewportMarginsERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        self._valueOf(margins),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,42 +754,6 @@ class QAbstractScrollArea(QFrame):
     self._noteCreation(QAbstractScrollArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QAbstractScrollAreaC1EP7QWidget',
         self._addressOf(parent),
-    ))
-
-  @overload(QAbstractScrollAreaPrivate)
-  @overload(QAbstractScrollAreaPrivate, QWidget)
-  @overload(QAbstractScrollAreaPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractScrollAreaPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractScrollArea::QAbstractScrollArea(QAbstractScrollAreaPrivate &dd,
-    QWidget *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractscrollarea.html#QAbstractScrollArea
-
-    Parameters
-    ----------
-
-    dd : QAbstractScrollAreaPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractScrollArea::QAbstractScrollArea(QAbstractScrollAreaPrivate
-    #      &dd, QWidget *parent)
-    self._noteCreation(QAbstractScrollArea, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN19QAbstractScrollAreaC1ER26QAbstractScrollAreaPrivateP7QW'
-        'idget',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -935,9 +889,7 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea11eventFilterEP7QObjectP6QEven'
           't')
-    return self.uglySide.call(
-        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
-    )
+    return self.uglySide.call(ritual, self._addressOf(o), self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
@@ -1322,21 +1274,3 @@ class QAbstractScrollArea(QFrame):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QAbstractScrollArea16scrollContentsByEii'
     self.uglySide.call(ritual, dx, dy)
-
-  def d_func(self) -> Optional[QAbstractScrollAreaPrivate]:
-    """
-    Calls Qt's 'QAbstractScrollAreaPrivate *QAbstractScrollArea::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractscrollarea.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractScrollAreaPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractScrollAreaPrivate *QAbstractScrollArea::d_func()
-    address = self.uglySide.call('ritual_ZN19QAbstractScrollArea6d_funcEv')
-    from . import QAbstractScrollAreaPrivate
-    return QAbstractScrollAreaPrivate._cuteAt(address)

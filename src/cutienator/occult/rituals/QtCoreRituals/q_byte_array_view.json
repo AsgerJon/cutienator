@@ -5,10 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN14QByteArrayView21lengthHelperCharArrayEPKcm": [
-      "long long", "chars", "size_t"
-    ],
-    "ritual_ZN14QByteArrayView10castHelperEPKc": ["address", "address"],
     "ritual_ZN14QByteArrayViewC1Ev": ["address"],
     "ritual_ZN14QByteArrayViewC1EDn": ["address"],
     "ritual_ZNK14QByteArrayView11toByteArrayEv": ["address", "address"],
@@ -127,9 +123,6 @@
     "ritual_ZNK14QByteArrayView6lengthEv": ["long long", "address"],
     "ritual_ZNK14QByteArrayView5firstEv": ["char", "address"],
     "ritual_ZNK14QByteArrayView4lastEv": ["char", "address"],
-    "ritual_ZNK14QByteArrayView6verifyExx": [
-      "nothing", "address", "long long", "long long"
-    ],
     "ritual_ZeqRK14QByteArrayViewS1_": ["bool", "address", "address"],
     "ritual_ZneRK14QByteArrayViewS1_": ["bool", "address", "address"],
     "ritual_ZltRK14QByteArrayViewS1_": ["bool", "address", "address"],
@@ -217,10 +210,6 @@
       "address", "address"
     ],
     "ritual_ZN14QByteArrayViewC1ERKS_": ["address", "address"],
-    "ritual_get_14QByteArrayView6m_size": ["long long", "address"],
-    "ritual_set_14QByteArrayView6m_size": ["nothing", "address", "long long"],
-    "ritual_get_14QByteArrayView6m_data": ["address", "address"],
-    "ritual_set_14QByteArrayView6m_data": ["nothing", "address", "address"],
     "ritual_cute_byte_array_view_std_string_view_data": [
       "chars", "address"
     ],

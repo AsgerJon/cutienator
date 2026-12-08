@@ -39,10 +39,9 @@ class QEffect(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QEffect that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'addParameter',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'addParameter',
   'removeParameter', 'parameters', 'addTechnique', 'removeTechnique',
-  'techniques', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'techniques'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,13 +52,11 @@ class QEffect(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QEffect::~QEffect()': the destructor: Python never
     removes a C++ Qt3DRender::QEffect.
-  - Qt's 'const QEffectPrivate *Qt3DRender::QEffect::d_func() const': takes
-    in Python what 'QEffectPrivate *Qt3DRender::QEffect::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -245,41 +242,6 @@ class QEffect(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QEffectPrivate'])
-  @overload(WAIT['Qt3DRender.QEffectPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QEffectPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QEffectPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QEffect::QEffect(QEffectPrivate &dd, Qt3DCore::QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qeffect.html#QEffect
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QEffectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QEffect::QEffect(QEffectPrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QEffect, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender7QEffectC1ERNS_14QEffectPrivateEPN8Qt3DCore5Q'
-        'NodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,20 +354,3 @@ class QEffect(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender7QEffect15removeTechniqueEPNS_10QTechniqueE',
         self._addressOf(t),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QEffectPrivate]:
-    """
-    Calls Qt's 'QEffectPrivate *Qt3DRender::QEffect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qeffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QEffectPrivate *Qt3DRender::QEffect::d_func()
-    address = self.uglySide.call('ritual_ZN10Qt3DRender7QEffect6d_funcEv')
-    return Qt3DRender.QEffectPrivate._cuteAt(address)

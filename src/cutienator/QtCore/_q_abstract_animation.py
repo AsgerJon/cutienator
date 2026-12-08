@@ -22,13 +22,11 @@ from . import QHash, QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractAnimationPrivate, QAnimationGroup, QEvent
-  from . import QBindable, QMetaObject
+  from . import QAnimationGroup, QBindable, QEvent, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractAnimationPrivate = WAIT['QAbstractAnimationPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -191,7 +189,7 @@ class QAbstractAnimation(QObject):
   #  QAbstractAnimation is taken: the one argument of each constructor Qt
   #  does not declare 'explicit'. A call given one of these where a
   #  QAbstractAnimation is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject', 'QAbstractAnimationPrivate',)
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QAbstractAnimation Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -498,43 +496,7 @@ class QAbstractAnimation(QObject):
     #  QAbstractAnimation::QAbstractAnimation(QObject *parent)
     self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractAnimationPrivate)
-  @overload(QAbstractAnimationPrivate, QObject)
-  @overload(QAbstractAnimationPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractAnimationPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractanimation.html#QAbstractAnimation
-
-    Parameters
-    ----------
-
-    dd : QAbstractAnimationPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN18QAbstractAnimationC1ER25QAbstractAnimationPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -779,24 +741,6 @@ class QAbstractAnimation(QObject):
           'E')
     self.uglySide.call(ritual, direction.value)
 
-  def d_func(self) -> Optional[QAbstractAnimationPrivate]:
-    """
-    Calls Qt's 'QAbstractAnimationPrivate *QAbstractAnimation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractAnimationPrivate *QAbstractAnimation::d_func()
-    address = self.uglySide.call('ritual_ZN18QAbstractAnimation6d_funcEv')
-    from . import QAbstractAnimationPrivate
-    return QAbstractAnimationPrivate._cuteAt(address)
-
   def bindableCurrentLoop(self) -> QBindable:
     """
     Gives the binding of the property 'currentLoop', as Qt's 'QBindable<int>
@@ -850,21 +794,4 @@ QList.createSpecialization(
     size='ritual_list_size_QAbstractAnimation_ptr',
     at='ritual_list_at_QAbstractAnimation_ptr',
     drop='ritual_list_drop_QAbstractAnimation_ptr',
-)
-
-
-#  Qt's 'QHash<QAbstractAnimation *, int>', which 'QHash[QAbstractAnimation,
-#  int]' gives. It is completed here, in the file of the class whose rituals
-#  it has.
-QHash.createSpecialization(
-    QAbstractAnimation, int, 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QAbstractAnimation_ptr_int',
-    put='ritual_map_put_QHash_QAbstractAnimation_ptr_int',
-    size='ritual_map_size_QHash_QAbstractAnimation_ptr_int',
-    key='ritual_map_key_QHash_QAbstractAnimation_ptr_int',
-    value='ritual_map_value_QHash_QAbstractAnimation_ptr_int',
-    has='ritual_map_has_QHash_QAbstractAnimation_ptr_int',
-    get='ritual_map_get_QHash_QAbstractAnimation_ptr_int',
-    drop='ritual_map_drop_QHash_QAbstractAnimation_ptr_int',
 )

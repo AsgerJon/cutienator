@@ -7,6 +7,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTextFrame that Python can take functions over in. Every QTextFrame
 //  Python makes is one. Each function below asks the Python
@@ -87,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTextFrameCall0 call = reinterpret_cast<CuteQTextFrameCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTextFrameCall0 cuteCall = reinterpret_cast<CuteQTextFrameCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTextFrameCall1 call = reinterpret_cast<CuteQTextFrameCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTextFrameCall1 cuteCall = reinterpret_cast<CuteQTextFrameCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTextFrameCall2 call = reinterpret_cast<CuteQTextFrameCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextFrameCall2 cuteCall = reinterpret_cast<CuteQTextFrameCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTextFrameCall3 call = reinterpret_cast<CuteQTextFrameCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextFrameCall3 cuteCall = reinterpret_cast<CuteQTextFrameCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTextFrameCall4 call = reinterpret_cast<CuteQTextFrameCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextFrameCall4 cuteCall = reinterpret_cast<CuteQTextFrameCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTextFrameCall5 call = reinterpret_cast<CuteQTextFrameCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextFrameCall5 cuteCall = reinterpret_cast<CuteQTextFrameCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTextFrameCall6 call = reinterpret_cast<CuteQTextFrameCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextFrameCall6 cuteCall = reinterpret_cast<CuteQTextFrameCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -351,27 +352,6 @@ QTextFrame::iterator *ritual_ZNK10QTextFrame3endEv(const QTextFrame *self) {
   return new QTextFrame::iterator(self->end());
 }
 
-//  QTextFrame::QTextFrame(QTextFramePrivate &p, QTextDocument *doc)
-extern "C" Q_DECL_EXPORT
-QTextFrame *ritual_ZN10QTextFrameC1ER17QTextFramePrivateP13QTextDocument(
-    QTextFramePrivate *p,
-    QTextDocument *doc) {
-  return new CuteQTextFrame(*p, doc);
-}
-
-//  QTextFramePrivate *QTextFrame::d_func()
-extern "C" Q_DECL_EXPORT
-QTextFramePrivate *ritual_ZN10QTextFrame6d_funcEv(QTextFrame *self) {
-  return self->d_func();
-}
-
-//  const QTextFramePrivate *QTextFrame::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextFramePrivate *ritual_ZNK10QTextFrame6d_funcEv(
-    const QTextFrame *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQTextFrame, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -419,12 +399,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextFrame_ptr(QList<QTextFrame *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QTextFrame *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

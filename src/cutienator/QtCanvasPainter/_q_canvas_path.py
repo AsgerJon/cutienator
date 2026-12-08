@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,15 +44,14 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPath that has a ritual and that Python can
-  call so far, 30 names in all: 'swap', 'closePath', 'moveTo', 'lineTo',
+  call so far, 29 names in all: 'swap', 'closePath', 'moveTo', 'lineTo',
   'bezierCurveTo', 'quadraticCurveTo', 'arcTo', 'arc', 'rect', 'roundRect',
   'ellipse', 'circle', 'setPathWinding', 'beginSolidSubPath',
   'beginHoleSubPath', 'addPath', 'isEmpty', 'clear', 'squeeze',
   'commandsSize', 'commandsDataSize', 'commandsCapacity',
   'commandsDataCapacity', 'reserve', 'currentPosition', 'positionAt',
-  'sliced', '__eq__', '__ne__', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QCanvasPath that Python can
-  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'sliced', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +66,11 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QCanvasPath::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'const QCanvasPathPrivate *QCanvasPath::d_func() const': takes in
-    Python what 'QCanvasPathPrivate *QCanvasPath::d_func()' takes.
-  - Qt's 'writes the data member QCanvasPathPrivate * QCanvasPath::d_ptr': a
-    data member of a type Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  2 of the 54 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -108,26 +107,12 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCanvasPath, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QCanvasPathPrivate * QCanvasPath::d_ptr'.
-    """
-    #  reads the data member QCanvasPathPrivate * QCanvasPath::d_ptr
-    return self.uglySide.call('ritual_get_11QCanvasPath5d_ptr')
 
   def isEmpty(self) -> bool:
     """
@@ -517,8 +502,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPath::moveTo(QPointF point)
     self.uglySide.call(
-        'ritual_ZN11QCanvasPath6moveToE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN11QCanvasPath6moveToE7QPointF', self._valueOf(point),
     )
 
   @overload(float, float)
@@ -556,8 +540,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPath::lineTo(QPointF point)
     self.uglySide.call(
-        'ritual_ZN11QCanvasPath6lineToE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN11QCanvasPath6lineToE7QPointF', self._valueOf(point),
     )
 
   @overload(float, float, float, float, float, float)
@@ -636,8 +619,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #      controlPoint2, QPointF endPoint)
     self.uglySide.call(
         'ritual_ZN11QCanvasPath13bezierCurveToE7QPointFS0_S0_',
-        self._valueOf(controlPoint1, 'QPointF'), self._valueOf(controlPoint2,
-        'QPointF'), self._valueOf(endPoint, 'QPointF'),
+        self._valueOf(controlPoint1), self._valueOf(controlPoint2),
+        self._valueOf(endPoint),
     )
 
   @overload(float, float, float, float)
@@ -702,8 +685,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #      endPoint)
     self.uglySide.call(
         'ritual_ZN11QCanvasPath16quadraticCurveToE7QPointFS0_',
-        self._valueOf(controlPoint, 'QPointF'), self._valueOf(endPoint,
-        'QPointF'),
+        self._valueOf(controlPoint), self._valueOf(endPoint),
     )
 
   @overload(float, float, float, float, float)
@@ -776,8 +758,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #      qreal radius)
     self.uglySide.call(
         'ritual_ZN11QCanvasPath5arcToE7QPointFS0_d',
-        self._valueOf(controlPoint1, 'QPointF'), self._valueOf(controlPoint2,
-        'QPointF'), radius,
+        self._valueOf(controlPoint1), self._valueOf(controlPoint2), radius,
     )
 
   @overload(float, float, float, float, float)
@@ -894,8 +875,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QCanvasPath3arcE7QPointFdddN14QCanvasPainter11PathWindi'
         'ngENS1_14PathConnectionE',
-        self._valueOf(centerPoint, 'QPointF'), radius, a0, a1,
-        direction.value, connection.value,
+        self._valueOf(centerPoint), radius, a0, a1, direction.value,
+        connection.value,
     )
 
   @overload(float, float, float, float)
@@ -1204,7 +1185,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #  void QCanvasPath::circle(QPointF centerPoint, qreal radius)
     self.uglySide.call(
         'ritual_ZN11QCanvasPath6circleE7QPointFd',
-        self._valueOf(centerPoint, 'QPointF'), radius,
+        self._valueOf(centerPoint), radius,
     )
 
   def beginSolidSubPath(self) -> None:
@@ -1395,19 +1376,3 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QCanvasPath7reserveExx', commandsSize, commandsDataSize,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QCanvasPathPrivate *QCanvasPath::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvaspath.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QCanvasPathPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QCanvasPathPrivate *QCanvasPath::d_func()
-    return self.uglySide.call('ritual_ZN11QCanvasPath6d_funcEv')

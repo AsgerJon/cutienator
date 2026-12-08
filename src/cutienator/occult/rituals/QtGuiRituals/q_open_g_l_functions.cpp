@@ -3,6 +3,7 @@
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglfunctions.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLFunctions::QOpenGLFunctions()
 extern "C" Q_DECL_EXPORT
@@ -1605,14 +1606,6 @@ bool ritual_ZN16QOpenGLFunctions13isInitializedEPK23QOpenGLFunctionsPrivate(
   return QOpenGLFunctions::isInitialized(d);
 }
 
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
-
 //  QOpenGLFunctions::QOpenGLFunctions(const QOpenGLFunctions &other)
 extern "C" Q_DECL_EXPORT
 QOpenGLFunctions *ritual_ZN16QOpenGLFunctionsC1ERKS_(
@@ -1634,16 +1627,6 @@ void ritual_set_16QOpenGLFunctions5d_ptr(
     QOpenGLFunctionsPrivate *value) {
   self->d_ptr = value;
 }
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
 
 //  the QMetaType of QOpenGLFunctions, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -124,23 +124,8 @@
       "address", "double", "double"
     ],
     "ritual_ZN10QTransform9fromScaleEdd": ["address", "double", "double"],
-    "ritual_ZN10QTransform14asAffineMatrixEv": ["address", "address"],
-    "ritual_ZrsR11QDataStreamRN10QTransform6AffineE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZlsR11QDataStreamRKN10QTransform6AffineE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK10QTransform11inline_typeEv": ["int", "address"],
-    "ritual_ZNK10QTransform6do_mapEddRdS0_": [
-      "nothing", "address", "double", "double", "address", "address"
-    ],
     "ritual_ZN10QTransformD1Ev": ["nothing", "address"],
     "ritual_drop_QTransform__QTransform_Affine": ["nothing", "address"],
-    "ritual_get_10QTransform6m_type": ["unsigned int", "address"],
-    "ritual_set_10QTransform6m_type": ["nothing", "address", "unsigned int"],
-    "ritual_get_10QTransform7m_dirty": ["unsigned int", "address"],
-    "ritual_set_10QTransform7m_dirty": ["nothing", "address", "unsigned int"],
     "ritual_list_make_QTransform": ["address"],
     "ritual_list_add_QTransform": ["nothing", "address", "address"],
     "ritual_list_size_QTransform": ["long long", "address"],

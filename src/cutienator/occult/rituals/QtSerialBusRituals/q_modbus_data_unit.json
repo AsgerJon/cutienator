@@ -39,20 +39,6 @@
     "ritual_ZN15QModbusDataUnitD1Ev": ["nothing", "address"],
     "ritual_drop_QModbusDataUnit__QList_quint16": ["nothing", "address"],
     "ritual_ZN15QModbusDataUnitC1ERKS_": ["address", "address"],
-    "ritual_get_15QModbusDataUnit6m_type": ["int", "address"],
-    "ritual_set_15QModbusDataUnit6m_type": ["nothing", "address", "int"],
-    "ritual_get_15QModbusDataUnit14m_startAddress": ["int", "address"],
-    "ritual_set_15QModbusDataUnit14m_startAddress": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_15QModbusDataUnit8m_values": ["address", "address"],
-    "ritual_set_15QModbusDataUnit8m_values": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_15QModbusDataUnit12m_valueCount": ["long long", "address"],
-    "ritual_set_15QModbusDataUnit12m_valueCount": [
-      "nothing", "address", "long long"
-    ],
     "ritual_map_make_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit": [
       "address"
     ],

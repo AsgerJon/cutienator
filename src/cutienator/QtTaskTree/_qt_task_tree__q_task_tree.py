@@ -322,7 +322,7 @@ class QTaskTree(QObject):
     #  QtTaskTree::QTaskTree::QTaskTree(QObject *parent)
     self._noteCreation(QTaskTree, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree9QTaskTreeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(WAIT['QtTaskTree.Group'])
@@ -355,7 +355,7 @@ class QTaskTree(QObject):
     self._noteCreation(QTaskTree, lambda: Rituals.callFrom(
         'QtTaskTree',
         'ritual_ZN10QtTaskTree9QTaskTreeC1ERKNS_5GroupEP7QObject',
-        self._valueOf(recipe), self._addressOf(parent, 'QObject'),
+        self._valueOf(recipe), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

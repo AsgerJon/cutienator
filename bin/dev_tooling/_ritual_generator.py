@@ -319,6 +319,13 @@ class RitualGenerator:
   __work_folder__ = None  # type: Optional[str]
   __written_rituals__ = None  # type: Optional[Rituals]
   __unwritten_functions__ = None  # type: Optional[Reasons]
+  #  The rituals a function would have, which is no gap for being out of
+  #  Qt's public API; see 'getClosedRituals'.
+  __closed_rituals__ = None  # type: Optional[List[str]]
+  #  The compiler's names of the functions the class declares private
+  #  that take the place of a virtual function a class it is built on
+  #  declares public or protected; see '_overridesOpenVirtual'.
+  __open_overrides__ = None  # type: Optional[FrozenSet[str]]
   __type_tables__ = None  # type: Optional[Record]
   #  The experts of the generator, one of each kind, made at the first
   #  call of 'getExpert'; and the type expert of each kind of passing.
@@ -585,6 +592,19 @@ class RitualGenerator:
     self.getWritten()
     return self.__unwritten_functions__
 
+  def getClosedRituals(self) -> Tuple[str, ...]:
+    """
+    Gives the name of the ritual each function of the class would have
+    that is no gap for being out of Qt's public API: one Qt declares
+    private, or one naming a class Qt keeps out of it (his decision of
+    2026-12-08). 'RetakeExpert' takes such rituals out of a ritual file
+    kept by hand.
+
+    Decided for you, together with 'getWritten'.
+    """
+    self.getWritten()
+    return (*dict.fromkeys(self.__closed_rituals__ or ()),)
+
   def getNotWrittenExtras(self) -> Reasons:
     """
     Gives the rituals of ours that stand for no function of the header
@@ -748,6 +768,8 @@ class RitualGenerator:
     """Forgets what was decided, and the experts that decided it."""
     self.__written_rituals__ = None
     self.__unwritten_functions__ = None
+    self.__closed_rituals__ = None
+    self.__open_overrides__ = None
     self.__ritual_experts__ = None
     self.__type_kinds__ = None
 
@@ -1793,6 +1815,92 @@ class RitualGenerator:
       place += 1
     return counted, dict(member, inner=inner)
 
+  def _overridesOpenVirtual(self, member: Record) -> bool:
+    """
+    Says whether a function the class declares private puts one of its
+    own in the place of a virtual function that a class it is built on
+    declares public or protected, as 'QAbstractListModel::columnCount'
+    does that of 'QAbstractItemModel::columnCount', and
+    'QHttpServer::handleRequest' that of QAbstractHttpServer. C++ calls
+    it through that one, so it is of Qt's public API all the same: Qt
+    only keeps it out of the class's own list. A virtual function a class
+    declares private first, as 'QAbstractGrpcChannel::call', is not.
+
+    Decided for you, at the first call, for the class.
+    """
+    if self.__open_overrides__ is None:
+      found = set()  # type: Set[str]
+      className = self.getClassName()
+      expert = self.getExpert(CuteClassExpert)
+      for virtual in expert._findVirtuals():
+        nearest, root = virtual['nearest'], virtual['root']
+        if nearest['owner'] != className or nearest['access'] != 'private':
+          continue
+        if root['owner'] == className or root['access'] == 'private':
+          continue
+        mangled = nearest['member'].get('mangledName')
+        if mangled:
+          found.add(mangled)
+      self.__open_overrides__ = frozenset(found)
+    mangled = member.get('mangledName')
+    return mangled is not None and mangled in self.__open_overrides__
+
+  def _noteClosed(self, plan: Record) -> None:
+    """Notes the ritual of a function out of Qt's public API; see
+    'getClosedRituals'."""
+    if self.__closed_rituals__ is None:
+      self.__closed_rituals__ = []
+    self.__closed_rituals__.append(plan['ritualName'])
+
+  def _findClosedClass(self, cppTypes: Tuple[str, ...]) -> Optional[str]:
+    """
+    Gives the first class named in some text of C++, as a function
+    as C++ writes it, that Qt keeps out of its public API (see
+    'DependencyTree.isPublicClass'), or None when it names none. A name
+    that is no class of the tree, as that of a parameter, is passed by.
+
+    A name is looked up as C++ looks it up inside the class: in the class
+    itself first, then in each class or namespace around it, and last at
+    the top. 'State' in 'State QValidator::validate(QString &, int &)' is
+    'QValidator::State', and not some other class of that short name a
+    private header of Qt has. A name written with '::' in front is looked
+    up at the top alone.
+    """
+    tree, partName = self.getDependencyTree(), self.getPartName()
+
+    def findPublic(name: str) -> Optional[bool]:
+      """Says whether the tree's class or enum of that full name is of
+      Qt's public API; None where the tree has neither."""
+      try:
+        return tree.isPublicClass(name, partName)
+      except LookupError:
+        pass
+      #  An enum Qt keeps out of its public API closes it as well, as
+      #  'QtPrivate::Ordering', which 'Qt::partial_ordering' is made of.
+      try:
+        return tree.isPublicEnum(name, partName)
+      except (LookupError, ValueError):
+        return None
+
+    scopes = self.getClassName().split('::')
+    for cppType in cppTypes:
+      for written in re.findall(
+          r'(?<![\w:])(?:::)?\w+(?:::\w+)*', cppType):
+        name = written.lstrip(':')
+        candidates = [name]
+        if not written.startswith('::'):
+          candidates = [
+              '::'.join((*scopes[:depth], name))
+              for depth in range(len(scopes), 0, -1)] + candidates
+        for candidate in candidates:
+          public = findPublic(candidate)
+          if public is None:
+            continue
+          if not public:
+            return candidate
+          break
+    return None
+
   def _findReason(
       self,
       plan: Record,
@@ -1809,11 +1917,15 @@ class RitualGenerator:
     can reach it having it; see '__reach_experts__'. Where none can,
     the reason names what each way would do and why it could not.
 
-    That C++ marks a function 'private' or 'protected' is no such
-    reason. C++ means by it that only the class itself, or a class
-    built on it, may call the function. cutienator does not care: the
-    rituals are compiled with '-fno-access-control', which turns that
-    rule of the compiler off, and every function Qt has is taken.
+    cutienator covers Qt's public API alone (his decision of
+    2026-12-08, which reversed his rule of 2026-11-22 of taking every
+    function Qt has): a function Qt declares 'private', and one taking
+    or giving a class Qt keeps out of its public API (see
+    'DependencyTree.isPublicClass'), are no gap; they are not written,
+    and the cute class has nothing for them. A function declared
+    'protected' is taken: it is Qt's API for the classes built on the
+    class. The rituals are compiled with '-fno-access-control', which
+    lets a ritual call it.
 
     That Qt has marked a function as deprecated is no such reason. It
     gets its ritual like any other, and the compiler then passes on
@@ -1827,6 +1939,20 @@ class RitualGenerator:
       workings, or Qt declares it for the compiler to check something,
       and nobody calls it"""
       return ' '.join(infoSpec.split())
+    if access == 'private' and not self._overridesOpenVirtual(member):
+      self._noteClosed(plan)
+      infoSpec = """not a gap: Qt declares it private, and cutienator
+      covers Qt's public API alone"""
+      return ' '.join(infoSpec.split())
+    #  The function as C++ writes it names every type it takes and gives,
+    #  an address of such a class too, which would otherwise cross as a
+    #  bare number, as 'QPlatformWindow *QWindow::handle() const'.
+    closed = self._findClosedClass((plan['function'],))
+    if closed is not None:
+      self._noteClosed(plan)
+      infoSpec = """not a gap: it takes or gives '%s', which Qt keeps
+      out of its public API, and cutienator covers that alone"""
+      return ' '.join((infoSpec % closed).split())
     if plan['kind'] == 'constructor' and abstract:
       cuteExpert = self.getExpert(CuteClassExpert)
       if not cuteExpert.fillsEveryOpenFunction():

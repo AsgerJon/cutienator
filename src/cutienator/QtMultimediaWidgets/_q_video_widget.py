@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -24,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QHideEvent, QMoveEvent, QResizeEvent, QShowEvent
   from ..QtMultimedia import QVideoSink
-  from . import QVideoWidgetPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,13 +49,11 @@ class QVideoWidget(QWidget):
   -----------
 
   Every function of Qt's QVideoWidget that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'videoSink',
+  call so far, 14 names in all: 'metaObject', 'tr', 'videoSink',
   'aspectRatioMode', 'sizeHint', 'setFullScreen', 'setAspectRatioMode',
   'fullScreenChanged', 'aspectRatioModeChanged', 'event', 'showEvent',
-  'hideEvent', 'resizeEvent', 'moveEvent', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QVideoWidget
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'hideEvent', 'resizeEvent', 'moveEvent'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +64,11 @@ class QVideoWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoWidget::~QVideoWidget()': the destructor: Python never
     removes a C++ QVideoWidget.
-  - Qt's 'const QVideoWidgetPrivate *QVideoWidget::d_func() const': takes in
-    Python what 'QVideoWidgetPrivate *QVideoWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -161,28 +154,12 @@ class QVideoWidget(QWidget):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QVideoWidget, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QVideoWidgetPrivate]:
-    """
-    Reads Qt's data member 'QVideoWidgetPrivate * QVideoWidget::d_ptr'.
-    """
-    #  reads the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
-    address = self.uglySide.call('ritual_get_12QVideoWidget5d_ptr')
-    from . import QVideoWidgetPrivate
-    return QVideoWidgetPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -262,20 +239,6 @@ class QVideoWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QVideoWidgetPrivate) -> None:
-    """
-    Writes Qt's data member 'QVideoWidgetPrivate * QVideoWidget::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QVideoWidgetPrivate
-    if not isinstance(value, (QVideoWidgetPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QVideoWidgetPrivate, NoneType)
-    #  writes the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
-    self.uglySide.call(
-        'ritual_set_12QVideoWidget5d_ptr', self._addressOf(value),
-    )
 
   @overload(bool)
   def setFullScreen(self, fullScreen: bool) -> None:
@@ -516,21 +479,3 @@ class QVideoWidget(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QVideoWidget9moveEventEP10QMoveEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QVideoWidgetPrivate]:
-    """
-    Calls Qt's 'QVideoWidgetPrivate *QVideoWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvideowidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QVideoWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVideoWidgetPrivate *QVideoWidget::d_func()
-    address = self.uglySide.call('ritual_ZN12QVideoWidget6d_funcEv')
-    from . import QVideoWidgetPrivate
-    return QVideoWidgetPrivate._cuteAt(address)

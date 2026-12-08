@@ -272,17 +272,7 @@ QString *ritual_ZN7QAction2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QAction::tr(s, c, n));
 }
 
-//  QActionPrivate *QAction::d_func()
-extern "C" Q_DECL_EXPORT
-QActionPrivate *ritual_ZN7QAction6d_funcEv(QAction *self) {
-  return self->d_func();
-}
 
-//  const QActionPrivate *QAction::d_func() const
-extern "C" Q_DECL_EXPORT
-const QActionPrivate *ritual_ZNK7QAction6d_funcEv(const QAction *self) {
-  return self->d_func();
-}
 
 //  QAction::QAction(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -642,13 +632,6 @@ bool ritual_ZN7QAction5eventEP6QEvent(QAction *self, QEvent *a0) {
   return self->event(a0);
 }
 
-//  QAction::QAction(QActionPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAction *ritual_ZN7QActionC1ER14QActionPrivateP7QObject(
-    QActionPrivate *dd,
-    QObject *parent) {
-  return new CuteQAction(*dd, parent);
-}
 
 //  void QAction::trigger()
 extern "C" Q_DECL_EXPORT
@@ -740,19 +723,7 @@ void ritual_ZN7QAction7toggledEb(QAction *self, bool a0) {
   self->toggled(a0);
 }
 
-//  QObject *QAction::menuObject() const
-extern "C" Q_DECL_EXPORT
-QObject *ritual_ZNK7QAction10menuObjectEv(const QAction *self) {
-  return self->menuObject();
-}
 
-//  void QAction::setMenuObject(QObject *object)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QAction13setMenuObjectEP7QObject(
-    QAction *self,
-    QObject *object) {
-  self->setMenuObject(object);
-}
 
 //  a Python function taken by a CuteQAction, for the function named by the
 //      key

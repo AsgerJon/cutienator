@@ -5,11 +5,11 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN18QCanFrameProcessor11ParseResultD1Ev": ["nothing", "address"],
     "ritual_ZN18QCanFrameProcessor11ParseResultC1Ev": ["address"],
     "ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_": [
       "address", "address"
     ],
+    "ritual_ZN18QCanFrameProcessor11ParseResultD1Ev": ["nothing", "address"],
     "ritual_get_18QCanFrameProcessor11ParseResult8uniqueId": [
       "unsigned int", "address"
     ],

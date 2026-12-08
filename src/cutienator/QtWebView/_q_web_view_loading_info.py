@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -25,7 +23,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
-  QUrl = WAIT['QUrl']
 
 
 class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
@@ -42,9 +39,8 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebViewLoadingInfo that has a ritual and that
   Python can call so far, 5 names in all: 'swap', 'url', 'status',
-  'errorString', '__rlshift__'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QWebViewLoadingInfo that Python can
-  read are attributes, 1 in all: 'm_status'; see the section 'NAMESPACE'.
+  'errorString', '__rlshift__'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +60,7 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 3 not a gap; 3 forbidden.
+  7 of the 18 functions Qt declares: 4 not a gap; 3 forbidden.
 
   What to expect
   --------------
@@ -117,29 +113,12 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWebViewLoadingInfo, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_status = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_status.GET
-  def _getM_status(self) -> LoadStatus:
-    """
-    Reads Qt's data member 'QWebViewLoadingInfo::LoadStatus
-    QWebViewLoadingInfo::m_status'.
-    """
-    #  reads the data member LoadStatus QWebViewLoadingInfo::m_status
-    return QWebViewLoadingInfo.LoadStatus(self.uglySide.call(
-        'ritual_get_19QWebViewLoadingInfo8m_status',
-    ))
 
   def url(self) -> QUrl:
     """
@@ -198,20 +177,6 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_status.SET
-  def _setM_status(self, value: LoadStatus) -> None:
-    """
-    Writes Qt's data member 'QWebViewLoadingInfo::LoadStatus
-    QWebViewLoadingInfo::m_status'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QWebViewLoadingInfo.LoadStatus):
-      raise TypeException('m_status', value, QWebViewLoadingInfo.LoadStatus)
-    #  writes the data member LoadStatus QWebViewLoadingInfo::m_status
-    self.uglySide.call(
-        'ritual_set_19QWebViewLoadingInfo8m_status', value.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,41 +278,6 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebViewLoadingInfo, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN19QWebViewLoadingInfoC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QUrl, LoadStatus, str)
-  def __init__(
-      self,
-      url: QUrl,
-      status: LoadStatus,
-      errorString: str,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebViewLoadingInfo::QWebViewLoadingInfo(const QUrl &url, LoadStatus
-    status, const QString &errorString)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebviewloadinginfo.html#QWebViewLoadingInfo
-
-    Parameters
-    ----------
-
-    url : QUrl
-      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
-
-    status : LoadStatus
-      Passed on as its number.
-
-    errorString : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  QWebViewLoadingInfo::QWebViewLoadingInfo(const QUrl &url, LoadStatus
-    #      status, const QString &errorString)
-    self._noteCreation(QWebViewLoadingInfo, lambda: Rituals.callFrom(
-        'QtWebView',
-        'ritual_ZN19QWebViewLoadingInfoC1ERK4QUrlNS_10LoadStatusERK7QString',
-        self._valueOf(url), status.value, errorString,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

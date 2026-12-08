@@ -215,7 +215,7 @@ class QGyroscope(QSensor):
     #  QGyroscope::QGyroscope(QObject *parent)
     self._noteCreation(QGyroscope, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN10QGyroscopeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

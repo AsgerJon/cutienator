@@ -223,7 +223,7 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
     #  QQmlEngineExtensionPlugin::QQmlEngineExtensionPlugin(QObject *parent)
     self._noteCreation(QQmlEngineExtensionPlugin, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlEngineExtensionPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

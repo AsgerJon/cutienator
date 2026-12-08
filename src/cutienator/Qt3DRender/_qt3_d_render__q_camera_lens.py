@@ -15,7 +15,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,7 +46,7 @@ class QCameraLens(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QCameraLens that has a ritual and that
-  Python can call so far, 42 names in all: 'metaObject', 'tr',
+  Python can call so far, 41 names in all: 'metaObject', 'tr',
   'projectionType', 'nearPlane', 'farPlane', 'fieldOfView', 'aspectRatio',
   'left', 'right', 'bottom', 'top', 'projectionMatrix',
   'setOrthographicProjection', 'setFrustumProjection',
@@ -57,8 +56,8 @@ class QCameraLens(Qt3DCore.QComponent):
   'setProjectionMatrix', 'setExposure', 'projectionTypeChanged',
   'nearPlaneChanged', 'farPlaneChanged', 'fieldOfViewChanged',
   'aspectRatioChanged', 'leftChanged', 'rightChanged', 'bottomChanged',
-  'topChanged', 'projectionMatrixChanged', 'exposureChanged', 'viewSphere',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'topChanged', 'projectionMatrixChanged', 'exposureChanged', 'viewSphere'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +68,11 @@ class QCameraLens(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QCameraLens::~QCameraLens()': the destructor: Python
     never removes a C++ Qt3DRender::QCameraLens.
-  - Qt's 'const QCameraLensPrivate *Qt3DRender::QCameraLens::d_func() const':
-    takes in Python what 'QCameraLensPrivate
-    *Qt3DRender::QCameraLens::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 50 functions Qt declares: 2 not a gap.
+  5 of the 50 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -738,42 +734,6 @@ class QCameraLens(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QCameraLensPrivate'])
-  @overload(WAIT['Qt3DRender.QCameraLensPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QCameraLensPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QCameraLensPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QCameraLens::QCameraLens(QCameraLensPrivate &dd, QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qcameralens.html#QCameraLens
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QCameraLensPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QCameraLens::QCameraLens(QCameraLensPrivate &dd, QNode
-    #      *parent)
-    self._noteCreation(QCameraLens, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender11QCameraLensC1ERNS_18QCameraLensPrivateEPN8Q'
-        't3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1099,22 +1059,3 @@ class QCameraLens(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender11QCameraLens10viewSphereERK9QVector3Df',
         self._valueOf(center), radius,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QCameraLensPrivate]:
-    """
-    Calls Qt's 'QCameraLensPrivate *Qt3DRender::QCameraLens::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qcameralens.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QCameraLensPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCameraLensPrivate *Qt3DRender::QCameraLens::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender11QCameraLens6d_funcEv',
-    )
-    return Qt3DRender.QCameraLensPrivate._cuteAt(address)

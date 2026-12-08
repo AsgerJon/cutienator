@@ -1443,28 +1443,8 @@ void ritual_ZN15QAbstractButton10timerEventEP11QTimerEvent(
   self->timerEvent(e);
 }
 
-//  QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractButton *ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget(
-    QAbstractButtonPrivate *dd,
-    QWidget *parent) {
-  return new CuteQAbstractButton(*dd, parent);
-}
 
-//  QAbstractButtonPrivate *QAbstractButton::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractButtonPrivate *ritual_ZN15QAbstractButton6d_funcEv(
-    QAbstractButton *self) {
-  return self->d_func();
-}
 
-//  const QAbstractButtonPrivate *QAbstractButton::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractButtonPrivate *ritual_ZNK15QAbstractButton6d_funcEv(
-    const QAbstractButton *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractButton, for the function named
 //      by the key

@@ -5,21 +5,7 @@
 #include <QtCore/qcompare.h>
 #include <QtCore/QCborMap>
 
-//  QCborMap::ConstIterator::ConstIterator(QCborValueConstRef it)
-extern "C" Q_DECL_EXPORT
-QCborMap::ConstIterator *ritual_ZN8QCborMap13ConstIteratorC1E18QCborValueConstRef(
-    const QCborValueConstRef *it) {
-  return new QCborMap::ConstIterator(*it);
-}
 
-//  QCborMap::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
-//      qsizetype ii)
-extern "C" Q_DECL_EXPORT
-QCborMap::ConstIterator *ritual_ZN8QCborMap13ConstIteratorC1EP21QCborContainerPrivatex(
-    QCborContainerPrivate *dd,
-    qsizetype ii) {
-  return new QCborMap::ConstIterator(dd, ii);
-}
 
 //  QCborMap::ConstIterator::ConstIterator()
 extern "C" Q_DECL_EXPORT
@@ -162,26 +148,7 @@ qsizetype ritual_ZNK8QCborMap13ConstIteratormiES0_(
   return self->operator-(*j);
 }
 
-//  bool QCborMap::ConstIterator::comparesEqual_helper(const ConstIterator
-//      &lhs, const ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QCborMap13ConstIterator20comparesEqual_helperERKS0_S2_(
-    const QCborMap::ConstIterator *lhs,
-    const QCborMap::ConstIterator *rhs) {
-  return QCborMap::ConstIterator::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  Qt::strong_ordering QCborMap::ConstIterator::compareThreeWay_helper(const
-//      ConstIterator &lhs, const ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN8QCborMap13ConstIterator22compareThreeWay_helperERKS0_S2_(
-    const QCborMap::ConstIterator *lhs,
-    const QCborMap::ConstIterator *rhs) {
-  return new Qt::strong_ordering(
-      QCborMap::ConstIterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
 //  bool operator==(const ConstIterator &lhs, const ConstIterator &rhs)
 extern "C" Q_DECL_EXPORT
@@ -243,12 +210,6 @@ void ritual_drop_QCborMap_ConstIterator__QCborMap_ConstIterator_value_type(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QCborValueConstRef QCborMap::ConstIterator::item
-extern "C" Q_DECL_EXPORT
-QCborValueConstRef *ritual_get_8QCborMap13ConstIterator4item(
-    QCborMap::ConstIterator *self) {
-  return &self->item;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -55,8 +55,6 @@
     "ritual_ZN21QQmlApplicationEngine20objectCreationFailedERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QQmlApplicationEngine6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QQmlApplicationEngine6d_funcEv": ["address", "address"],
     "ritual_take_QQmlApplicationEngine": [
       "bool", "address", "chars", "address"
     ],

@@ -3,6 +3,7 @@
 //  lost.
 #include <QtDataVisualization/qsurfacedataitem.h>
 #include <QtGui/qvectornd.h>
+#include <QtCore/qmetatype.h>
 
 //  QSurfaceDataItem::QSurfaceDataItem()
 extern "C" Q_DECL_EXPORT
@@ -101,46 +102,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSurfaceDataItem15createExtraDataEv(QSurfaceDataItem *self) {
   self->createExtraData();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSurfaceDataItemPrivate * QSurfaceDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-QSurfaceDataItemPrivate *ritual_get_16QSurfaceDataItem5d_ptr(
-    QSurfaceDataItem *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QSurfaceDataItemPrivate * QSurfaceDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QSurfaceDataItem5d_ptr(
-    QSurfaceDataItem *self,
-    QSurfaceDataItemPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  reads the data member QVector3D QSurfaceDataItem::m_position
-extern "C" Q_DECL_EXPORT
-QVector3D *ritual_get_16QSurfaceDataItem10m_position(
-    QSurfaceDataItem *self) {
-  return &self->m_position;
-}
-
-//  writes the data member QVector3D QSurfaceDataItem::m_position
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QSurfaceDataItem10m_position(
-    QSurfaceDataItem *self,
-    const QVector3D *value) {
-  self->m_position = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSurfaceDataItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

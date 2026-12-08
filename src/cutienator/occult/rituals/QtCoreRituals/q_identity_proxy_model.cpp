@@ -5,14 +5,11 @@
 #if QT_CONFIG(identityproxymodel)
 #include <QtCore/qidentityproxymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -1761,15 +1758,6 @@ bool ritual_ZNK19QIdentityProxyModel23handleSourceDataChangesEv(
   return self->handleSourceDataChanges();
 }
 
-//  QIdentityProxyModel::QIdentityProxyModel(QIdentityProxyModelPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QIdentityProxyModel *ritual_ZN19QIdentityProxyModelC1ER26QIdentityProxyModelPrivateP7QObject(
-    QIdentityProxyModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQIdentityProxyModel(*dd, parent);
-}
-
 //  void QIdentityProxyModel::setHandleSourceLayoutChanges(bool a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QIdentityProxyModel28setHandleSourceLayoutChangesEb(
@@ -1784,20 +1772,6 @@ void ritual_ZN19QIdentityProxyModel26setHandleSourceDataChangesEb(
     QIdentityProxyModel *self,
     bool a0) {
   self->setHandleSourceDataChanges(a0);
-}
-
-//  QIdentityProxyModelPrivate *QIdentityProxyModel::d_func()
-extern "C" Q_DECL_EXPORT
-QIdentityProxyModelPrivate *ritual_ZN19QIdentityProxyModel6d_funcEv(
-    QIdentityProxyModel *self) {
-  return self->d_func();
-}
-
-//  const QIdentityProxyModelPrivate *QIdentityProxyModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QIdentityProxyModelPrivate *ritual_ZNK19QIdentityProxyModel6d_funcEv(
-    const QIdentityProxyModel *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQIdentityProxyModel, for the function
@@ -1949,6 +1923,25 @@ QItemSelection *ritual_own_ZNK19QIdentityProxyModel20mapSelectionToSourceERK14QI
           *selection));
 }
 
+//  QModelIndexList QIdentityProxyModel::match(const QModelIndex &start, int
+//      role, const QVariant &value, int hits, Qt::MatchFlags flags) const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK19QIdentityProxyModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
+    const QIdentityProxyModel *self,
+    const QModelIndex *start,
+    int role,
+    const QVariant *value,
+    int hits,
+    int flags) {
+  return new QList<QModelIndex>(
+      self->QIdentityProxyModel::match(
+          *start,
+          role,
+          *value,
+          hits,
+          QFlags<Qt::MatchFlag>::fromInt(flags)));
+}
+
 //  void QIdentityProxyModel::setSourceModel(QAbstractItemModel *sourceModel)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QIdentityProxyModel14setSourceModelEP18QAbstractItemModel(
@@ -2037,35 +2030,6 @@ bool ritual_own_ZN19QIdentityProxyModel11moveColumnsERK11QModelIndexiiS2_i(
       count,
       *destinationParent,
       destinationChild);
-}
-
-#endif  // QT_CONFIG(identityproxymodel)
-#endif  // QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
-#if QT_CONFIG(identityproxymodel)
-
-//  QModelIndexList QIdentityProxyModel::match(const QModelIndex &start, int
-//      role, const QVariant &value, int hits, Qt::MatchFlags flags) const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK19QIdentityProxyModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
-    const QIdentityProxyModel *self,
-    const QModelIndex *start,
-    int role,
-    const QVariant *value,
-    int hits,
-    int flags) {
-  return new QList<QModelIndex>(
-      self->QIdentityProxyModel::match(
-          *start,
-          role,
-          *value,
-          hits,
-          QFlags<Qt::MatchFlag>::fromInt(flags)));
 }
 
 #endif  // QT_CONFIG(identityproxymodel)

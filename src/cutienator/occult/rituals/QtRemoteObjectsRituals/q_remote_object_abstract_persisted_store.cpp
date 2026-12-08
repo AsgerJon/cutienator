@@ -301,6 +301,14 @@ QString *ritual_ZN35QRemoteObjectAbstractPersistedStore2trEPKcS1_i(
   return new QString(QRemoteObjectAbstractPersistedStore::tr(s, c, n));
 }
 
+//  QRemoteObjectAbstractPersistedStore::QRemoteObjectAbstractPersistedStore(
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectAbstractPersistedStore *ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject(
+    QObject *parent) {
+  return new CuteQRemoteObjectAbstractPersistedStore(parent);
+}
+
 //  QRemoteObjectAbstractPersistedStore::~QRemoteObjectAbstractPersistedStore
 //      ()
 extern "C" Q_DECL_EXPORT
@@ -330,22 +338,6 @@ QList<QVariant> *ritual_ZN35QRemoteObjectAbstractPersistedStore17restoreProperti
   return new QList<QVariant>(self->restoreProperties(*repName, *repSig));
 }
 
-//  QRemoteObjectAbstractPersistedStorePrivate
-//      *QRemoteObjectAbstractPersistedStore::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectAbstractPersistedStorePrivate *ritual_ZN35QRemoteObjectAbstractPersistedStore6d_funcEv(
-    QRemoteObjectAbstractPersistedStore *self) {
-  return self->d_func();
-}
-
-//  const QRemoteObjectAbstractPersistedStorePrivate
-//      *QRemoteObjectAbstractPersistedStore::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectAbstractPersistedStorePrivate *ritual_ZNK35QRemoteObjectAbstractPersistedStore6d_funcEv(
-    const QRemoteObjectAbstractPersistedStore *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQRemoteObjectAbstractPersistedStore, for
 //      the function named by the key
 extern "C" Q_DECL_EXPORT
@@ -361,25 +353,4 @@ bool ritual_take_QRemoteObjectAbstractPersistedStore(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QRemoteObjectAbstractPersistedStore() {
   return &QRemoteObjectAbstractPersistedStore::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QRemoteObjectAbstractPersistedStore::QRemoteObjectAbstractPersistedStore(
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectAbstractPersistedStore *ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject(
-    QObject *parent) {
-  return new CuteQRemoteObjectAbstractPersistedStore(parent);
-}
-
-//  QRemoteObjectAbstractPersistedStore::QRemoteObjectAbstractPersistedStore(
-//      QRemoteObjectAbstractPersistedStorePrivate &a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectAbstractPersistedStore *ritual_ZN35QRemoteObjectAbstractPersistedStoreC1ER42QRemoteObjectAbstractPersistedStorePrivateP7QObject(
-    QRemoteObjectAbstractPersistedStorePrivate *a0,
-    QObject *parent) {
-  return new CuteQRemoteObjectAbstractPersistedStore(*a0, parent);
 }

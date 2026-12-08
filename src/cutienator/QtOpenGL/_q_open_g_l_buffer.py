@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
@@ -34,12 +33,10 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLBuffer that has a ritual and that Python can
-  call so far, 18 names in all: 'swap', 'type', 'usagePattern',
+  call so far, 17 names in all: 'swap', 'type', 'usagePattern',
   'setUsagePattern', 'create', 'isCreated', 'destroy', 'bind', 'release',
   'bufferId', 'size', 'read', 'write', 'allocate', 'map', 'mapRange',
-  'unmap', 'd_func'. It can be made from Python, in 3 ways; see '__init__'.
-  The data members of Qt's QOpenGLBuffer that Python can read are attributes,
-  1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'unmap'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,11 +49,11 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpenGLBuffer &QOpenGLBuffer::operator=(QOpenGLBuffer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': takes
-    in Python what 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()' takes.
-  - Qt's 'writes the data member QOpenGLBufferPrivate *
-    QOpenGLBuffer::d_ptr': a data member of a type Python has no way to hand
-    over yet.
+
+  What has no ritual
+  ------------------
+
+  2 of the 28 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -151,26 +148,12 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpenGLBuffer, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr'.
-    """
-    #  reads the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr
-    return self.uglySide.call('ritual_get_13QOpenGLBuffer5d_ptr')
 
   def type(self) -> Type:
     """
@@ -613,19 +596,3 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  bool QOpenGLBuffer::unmap()
     return self.uglySide.call('ritual_ZN13QOpenGLBuffer5unmapEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLBufferPrivate *QOpenGLBuffer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLBufferPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QOpenGLBufferPrivate *QOpenGLBuffer::d_func()
-    return self.uglySide.call('ritual_ZN13QOpenGLBuffer6d_funcEv')

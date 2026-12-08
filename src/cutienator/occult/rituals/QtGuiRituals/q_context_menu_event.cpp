@@ -5,6 +5,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QContextMenuEvent that Python can take functions over in. Every QContextMenuEvent
 //  Python makes is one. Each function below asks the Python
@@ -42,10 +43,10 @@ public:
   //  QContextMenuEvent *QContextMenuEvent::clone() const
   QContextMenuEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQContextMenuEventCall0 call = reinterpret_cast<CuteQContextMenuEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QContextMenuEvent *>(given);
+      int cuteHandled = 0;
+      CuteQContextMenuEventCall0 cuteCall = reinterpret_cast<CuteQContextMenuEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QContextMenuEvent *>(cuteGiven);
     }
     return QContextMenuEvent::clone();
   }
@@ -54,10 +55,10 @@ public:
   //  void QInputEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQContextMenuEventCall1 call = reinterpret_cast<CuteQContextMenuEventCall1>(taken[1]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQContextMenuEventCall1 cuteCall = reinterpret_cast<CuteQContextMenuEventCall1>(taken[1]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QInputEvent::setTimestamp(timestamp);
   }
@@ -65,10 +66,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQContextMenuEventCall2 call = reinterpret_cast<CuteQContextMenuEventCall2>(taken[2]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQContextMenuEventCall2 cuteCall = reinterpret_cast<CuteQContextMenuEventCall2>(taken[2]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -172,31 +173,6 @@ QContextMenuEvent::Reason ritual_ZNK17QContextMenuEvent6reasonEv(
   return self->reason();
 }
 
-//  a Python function taken by a CuteQContextMenuEvent, for the function
-//      named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QContextMenuEvent(
-    QContextMenuEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQContextMenuEvent *>(self)->take(key, call);
-}
-
-//  QContextMenuEvent *QContextMenuEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QContextMenuEvent *ritual_own_ZNK17QContextMenuEvent5cloneEv(
-    const QContextMenuEvent *self) {
-  return self->QContextMenuEvent::clone();
-}
-
-#endif  // !defined(QT_NO_CONTEXTMENU)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_CONTEXTMENU)
-
 //  reads the data member QPoint QContextMenuEvent::m_pos
 extern "C" Q_DECL_EXPORT
 QPoint *ritual_get_17QContextMenuEvent5m_pos(QContextMenuEvent *self) {
@@ -240,20 +216,27 @@ void ritual_set_17QContextMenuEvent8m_reason(
   self->m_reason = value;
 }
 
-#endif  // !defined(QT_NO_CONTEXTMENU)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_CONTEXTMENU)
+//  a Python function taken by a CuteQContextMenuEvent, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QContextMenuEvent(
+    QContextMenuEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQContextMenuEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QContextMenuEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QContextMenuEvent() {
   return new QMetaType(QMetaType::fromType<QContextMenuEvent>());
+}
+
+//  QContextMenuEvent *QContextMenuEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QContextMenuEvent *ritual_own_ZNK17QContextMenuEvent5cloneEv(
+    const QContextMenuEvent *self) {
+  return self->QContextMenuEvent::clone();
 }
 
 #endif  // !defined(QT_NO_CONTEXTMENU)

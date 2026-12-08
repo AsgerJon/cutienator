@@ -2,25 +2,8 @@
 //  QtCore/qcalendar.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qcalendar.h>
 
-//  bool QCalendar::SystemId::isInEnum() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK9QCalendar8SystemId8isInEnumEv(
-    const QCalendar::SystemId *self) {
-  return self->isInEnum();
-}
 
-//  QCalendar::SystemId::SystemId(QCalendar::System e)
-extern "C" Q_DECL_EXPORT
-QCalendar::SystemId *ritual_ZN9QCalendar8SystemIdC1ENS_6SystemE(
-    QCalendar::System e) {
-  return new QCalendar::SystemId(e);
-}
 
-//  QCalendar::SystemId::SystemId(size_t i)
-extern "C" Q_DECL_EXPORT
-QCalendar::SystemId *ritual_ZN9QCalendar8SystemIdC1Em(size_t i) {
-  return new QCalendar::SystemId(i);
-}
 
 //  QCalendar::SystemId::SystemId()
 extern "C" Q_DECL_EXPORT
@@ -59,19 +42,7 @@ QCalendar::SystemId *ritual_ZN9QCalendar8SystemIdC1ERKS0_(
   return new QCalendar::SystemId(*other);
 }
 
-//  reads the data member size_t QCalendar::SystemId::id
-extern "C" Q_DECL_EXPORT
-size_t ritual_get_9QCalendar8SystemId2id(QCalendar::SystemId *self) {
-  return self->id;
-}
 
-//  writes the data member size_t QCalendar::SystemId::id
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QCalendar8SystemId2id(
-    QCalendar::SystemId *self,
-    size_t value) {
-  self->id = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

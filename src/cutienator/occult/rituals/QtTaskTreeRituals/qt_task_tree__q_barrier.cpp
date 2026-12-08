@@ -253,19 +253,7 @@ QString *ritual_ZN10QtTaskTree8QBarrier2trEPKcS2_i(
   return new QString(QtTaskTree::QBarrier::tr(s, c, n));
 }
 
-//  QBarrierPrivate *QtTaskTree::QBarrier::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QBarrierPrivate *ritual_ZN10QtTaskTree8QBarrier6d_funcEv(
-    QtTaskTree::QBarrier *self) {
-  return self->d_func();
-}
 
-//  const QBarrierPrivate *QtTaskTree::QBarrier::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QBarrierPrivate *ritual_ZNK10QtTaskTree8QBarrier6d_funcEv(
-    const QtTaskTree::QBarrier *self) {
-  return self->d_func();
-}
 
 //  QtTaskTree::QBarrier::QBarrier()
 extern "C" Q_DECL_EXPORT

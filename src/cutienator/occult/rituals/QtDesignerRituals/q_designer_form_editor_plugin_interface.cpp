@@ -3,6 +3,7 @@
 //  lost.
 #include <QtDesigner/abstractformeditorplugin.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerFormEditorPluginInterface that Python can take functions over in. Every QDesignerFormEditorPluginInterface
 //  Python makes is one. Each function below asks the Python
@@ -39,46 +40,46 @@ public:
   //  bool QDesignerFormEditorPluginInterface::isInitialized() const
   bool isInitialized() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerFormEditorPluginInterfaceCall0 call = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorPluginInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerFormEditorPluginInterface::initialize(QDesignerFormEdit
   //      orInterface *core)
   void initialize(QDesignerFormEditorInterface *core) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerFormEditorPluginInterfaceCall1 call = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall1>(taken[1]);
-      call(this, core, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorPluginInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall1>(taken[1]);
+      cuteCall(this, core, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QAction *QDesignerFormEditorPluginInterface::action() const
   QAction *action() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerFormEditorPluginInterfaceCall2 call = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAction *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorPluginInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAction *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QDesignerFormEditorInterface
   //      *QDesignerFormEditorPluginInterface::core() const
   QDesignerFormEditorInterface *core() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerFormEditorPluginInterfaceCall3 call = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QDesignerFormEditorInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerFormEditorPluginInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerFormEditorPluginInterfaceCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerFormEditorInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 };
 
@@ -135,12 +136,6 @@ bool ritual_take_QDesignerFormEditorPluginInterface(
     void *call) {
   return static_cast<CuteQDesignerFormEditorPluginInterface *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerFormEditorPluginInterface, as
 //      QMetaType::fromType gives it

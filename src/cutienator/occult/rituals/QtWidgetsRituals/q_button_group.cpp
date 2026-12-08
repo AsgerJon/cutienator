@@ -5,9 +5,7 @@
 #if QT_CONFIG(buttongroup)
 #include <QtWidgets/qbuttongroup.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(abstractbutton)
 #include <QtWidgets/qabstractbutton.h>
-#endif
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -91,10 +89,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQButtonGroupCall0 call = reinterpret_cast<CuteQButtonGroupCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall0 cuteCall = reinterpret_cast<CuteQButtonGroupCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -104,10 +102,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQButtonGroupCall1 call = reinterpret_cast<CuteQButtonGroupCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall1 cuteCall = reinterpret_cast<CuteQButtonGroupCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -117,10 +115,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQButtonGroupCall2 call = reinterpret_cast<CuteQButtonGroupCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall2 cuteCall = reinterpret_cast<CuteQButtonGroupCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -130,10 +128,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQButtonGroupCall3 call = reinterpret_cast<CuteQButtonGroupCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall3 cuteCall = reinterpret_cast<CuteQButtonGroupCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -143,10 +141,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQButtonGroupCall4 call = reinterpret_cast<CuteQButtonGroupCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall4 cuteCall = reinterpret_cast<CuteQButtonGroupCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -156,10 +154,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQButtonGroupCall5 call = reinterpret_cast<CuteQButtonGroupCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall5 cuteCall = reinterpret_cast<CuteQButtonGroupCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -169,10 +167,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQButtonGroupCall6 call = reinterpret_cast<CuteQButtonGroupCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQButtonGroupCall6 cuteCall = reinterpret_cast<CuteQButtonGroupCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -405,19 +403,6 @@ void ritual_ZN12QButtonGroup9idToggledEib(
     int a0,
     bool a1) {
   self->idToggled(a0, a1);
-}
-
-//  QButtonGroupPrivate *QButtonGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QButtonGroupPrivate *ritual_ZN12QButtonGroup6d_funcEv(QButtonGroup *self) {
-  return self->d_func();
-}
-
-//  const QButtonGroupPrivate *QButtonGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QButtonGroupPrivate *ritual_ZNK12QButtonGroup6d_funcEv(
-    const QButtonGroup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQButtonGroup, for the function named by

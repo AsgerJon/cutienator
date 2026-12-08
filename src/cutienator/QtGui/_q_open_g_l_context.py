@@ -5,8 +5,8 @@ QOpenGLContext binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', 'setTextureFunctions', written by hand on 2026-12-06
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,10 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QOpenGLContextGroup, QOpenGLContextPrivate
-  from . import QOpenGLExtraFunctions, QOpenGLFunctions
-  from . import QPlatformOpenGLContext, QScreen, QSurface, QSurfaceFormat
-  from ..QtOpenGL import QOpenGLTextureHelper
+  from . import QOpenGLContextGroup, QOpenGLExtraFunctions, QOpenGLFunctions
+  from . import QScreen, QSurface, QSurfaceFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -61,8 +59,7 @@ class QOpenGLContext(QObject):
   'extraFunctions', 'extensions', 'hasExtension', 'openGLModuleType',
   'isOpenGLES', 'supportsThreadedOpenGL', 'globalShareContext',
   'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy',
-  'nativeInterface', 'setTextureFunctions'. It can be made from Python, in 1
-  way; see '__init__'.
+  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,10 +92,6 @@ class QOpenGLContext(QObject):
   - Qt tells when it has removed the C++ QOpenGLContext. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Qt's 'setTextureFunctions', which takes a std::function, is written
-    by hand: it takes any function of Python, called with nothing, or
-    None, as 'context.setTextureFunctions(helper, lambda: ...)'. Python
-    holds the function as long as Qt keeps it; see 'setTextureFunctions'.
   - Qt's templates choosing a type at the call, 'nativeInterface', are
     written by hand: the type is an argument, as
     'nativeInterface<QNativeInterface::QEGLContext>()' is
@@ -491,42 +484,6 @@ class QOpenGLContext(QObject):
     from . import QSurface
     return QSurface._cuteAt(address)
 
-  def handle(self) -> Optional[QPlatformOpenGLContext]:
-    """
-    Calls Qt's 'QPlatformOpenGLContext *QOpenGLContext::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformOpenGLContext]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformOpenGLContext *QOpenGLContext::handle() const
-    address = self.uglySide.call('ritual_ZNK14QOpenGLContext6handleEv')
-    from . import QPlatformOpenGLContext
-    return QPlatformOpenGLContext._cuteAt(address)
-
-  def shareHandle(self) -> Optional[QPlatformOpenGLContext]:
-    """
-    Calls Qt's 'QPlatformOpenGLContext *QOpenGLContext::shareHandle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#shareHandle
-
-    Returns
-    -------
-
-    Optional[QPlatformOpenGLContext]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformOpenGLContext *QOpenGLContext::shareHandle() const
-    address = self.uglySide.call('ritual_ZNK14QOpenGLContext11shareHandleEv')
-    from . import QPlatformOpenGLContext
-    return QPlatformOpenGLContext._cuteAt(address)
-
   def functions(self) -> Optional[QOpenGLFunctions]:
     """
     Calls Qt's 'QOpenGLFunctions *QOpenGLContext::functions() const'.
@@ -650,28 +607,6 @@ class QOpenGLContext(QObject):
         self._bytesOf(name), revision,
     )
 
-  def textureFunctions(self) -> Optional[QOpenGLTextureHelper]:
-    """
-    Calls Qt's 'QOpenGLTextureHelper *QOpenGLContext::textureFunctions()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglcontext.html#textureFunctions
-
-    Returns
-    -------
-
-    Optional[QOpenGLTextureHelper]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLTextureHelper *QOpenGLContext::textureFunctions() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QOpenGLContext16textureFunctionsEv',
-    )
-    from ..QtOpenGL import QOpenGLTextureHelper
-    return QOpenGLTextureHelper._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,7 +708,7 @@ class QOpenGLContext(QObject):
     #  QOpenGLContext::QOpenGLContext(QObject *parent)
     self._noteCreation(QOpenGLContext, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContextC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -795,24 +730,6 @@ class QOpenGLContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpenGLContextPrivate]:
-    """
-    Calls Qt's 'QOpenGLContextPrivate *QOpenGLContext::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpenGLContextPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLContextPrivate *QOpenGLContext::d_func()
-    address = self.uglySide.call('ritual_ZN14QOpenGLContext6d_funcEv')
-    from . import QOpenGLContextPrivate
-    return QOpenGLContextPrivate._cuteAt(address)
 
   def create(self) -> bool:
     """
@@ -883,15 +800,6 @@ class QOpenGLContext(QObject):
     """
     #  void QOpenGLContext::aboutToBeDestroyed()
     self.uglySide.call('ritual_ZN14QOpenGLContext18aboutToBeDestroyedEv')
-
-  def destroy(self) -> None:
-    """
-    Calls Qt's 'void QOpenGLContext::destroy()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#destroy
-    """
-    #  void QOpenGLContext::destroy()
-    self.uglySide.call('ritual_ZN14QOpenGLContext7destroyEv')
 
   def nativeInterface(self, cls: type) -> Optional[Any]:
     """
@@ -968,125 +876,6 @@ class QOpenGLContext(QObject):
       raise TypeError(' '.join((infoSpec % (known, cls)).split()))
     address = self.uglySide.call(rituals[name])
     return cls._cuteAt(address)
-
-  @overload(WAIT['QOpenGLTextureHelper'], object)
-  @overload(NoneType, object)
-  def setTextureFunctions(
-      self,
-      textureFuncs: Optional[QOpenGLTextureHelper],
-      destroyCallback: Optional[Callable],
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLContext::setTextureFunctions(
-    QOpenGLTextureHelper *textureFuncs, std::function<void ()>
-    destroyCallback)': hands the context the helper its textures use,
-    and a function Qt calls when the context is destroyed, as
-    'context.setTextureFunctions(helper, lambda: ...)'. Written by hand: a
-    ritual written by hand hands Qt a std::function that calls the
-    function of Python.
-
-    Qt keeps the function with the context, and Python holds it exactly
-    as long: Qt calls it once, at 'destroy', which removing the context
-    calls too, and lets go of it then; it lets go of it uncalled when the
-    context is handed another. What it raises is kept by
-    'Rituals.keepException' and raised where Python next comes back from
-    Qt, as from 'destroy'; while an exception is kept, it is not called.
-
-    Qt's own words: Qt documents no internal function; see
-    https://doc.qt.io/qt-6/qopenglcontext.html
-
-    Parameters
-    ----------
-
-    textureFuncs : Optional[QOpenGLTextureHelper]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Python does not keep it alive: it is to live as long as the
-      context holds it, as in C++.
-
-    destroyCallback : Optional[Callable]
-      Called with nothing. None is passed on as an empty std::function,
-      which Qt does not call.
-
-    Raises
-    ------
-
-    TypeException
-      'destroyCallback' is neither None nor anything Python can call.
-
-    TypeError
-      'destroyCallback' cannot be called with nothing, which the C++
-      compiler refuses. Nothing reaches C++ then.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in for it.
-    import ctypes
-    import inspect
-    import itertools
-    from collections.abc import Callable
-    from worktoy.waitaminute import TypeException
-    if destroyCallback is None:
-      #  void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
-      #      *textureFuncs, std::function<void ()> destroyCallback)
-      self.uglySide.call(
-          'ritual_cute_open_g_l_context_set_texture_functions',
-          self._addressOf(textureFuncs), None, None, None)
-      return
-    if not callable(destroyCallback):
-      raise TypeException('destroyCallback', destroyCallback, Callable)
-    try:
-      signature = inspect.signature(destroyCallback)
-    except (TypeError, ValueError):
-      #  A callable Python cannot read the parameters of is taken as it is.
-      signature = None
-    if signature is not None:
-      try:
-        signature.bind()
-      except TypeError as typeError:
-        infoSpec = """Qt's 'QOpenGLContext::setTextureFunctions' takes a
-        function it calls with nothing, and %r cannot be called so: %s."""
-        info = infoSpec % (destroyCallback, typeError)
-        raise TypeError(' '.join(info.split())) from typeError
-    state = globals().get('__texture_callbacks__', None)
-    if state is None:
-      #  Made once and kept by the module, as C++ holds only addresses:
-      #  each function by its key, the two functions of C every such
-      #  std::function calls, and the next key.
-      waiting = dict()
-
-      def call(key: int) -> None:
-        """Runs a function Qt calls at 'destroy' of a context."""
-        try:
-          #  As 'keepException' says: while one is kept, Qt asks no
-          #  function of Python.
-          if not Rituals.hasKeptException():
-            waiting[key]()
-        except BaseException as exception:
-          Rituals.keepException(exception)
-
-      def drop(key: int) -> None:
-        """Lets go of a function Qt lets go of."""
-        waiting.pop(key, None)
-
-      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
-      state = (waiting, shape(call), shape(drop), itertools.count(1))
-      #  Of two threads asking at once, the second takes what the first
-      #  made.
-      state = globals().setdefault('__texture_callbacks__', state)
-    waiting, call, drop, keys = state
-    key = next(keys)
-    waiting[key] = destroyCallback
-    try:
-      #  void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
-      #      *textureFuncs, std::function<void ()> destroyCallback)
-      self.uglySide.call(
-          'ritual_cute_open_g_l_context_set_texture_functions',
-          self._addressOf(textureFuncs),
-          ctypes.cast(call, ctypes.c_void_p).value,
-          ctypes.cast(drop, ctypes.c_void_p).value, key)
-    except NotImplementedError:
-      #  No ritual here: Qt took nothing, and never lets go of it.
-      waiting.pop(key, None)
-      raise
 
 
 #  Qt's 'QList<QOpenGLContext *>': the list of QOpenGLContext, which

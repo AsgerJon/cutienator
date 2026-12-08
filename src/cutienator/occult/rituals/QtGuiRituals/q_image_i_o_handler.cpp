@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QImageIOHandler that Python can take functions over in. Every QImageIOHandler
 //  Python makes is one. Each function below asks the Python
@@ -88,32 +89,32 @@ public:
   //  bool QImageIOHandler::canRead() const
   bool canRead() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall0 call = reinterpret_cast<CuteQImageIOHandlerCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall0 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QImageIOHandler::read(QImage *image)
   bool read(QImage *image) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall1 call = reinterpret_cast<CuteQImageIOHandlerCall1>(taken[1]);
-      bool given = call(this, image, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall1 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, image, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QImageIOHandler::write(const QImage &image)
   bool write(const QImage &image) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall2 call = reinterpret_cast<CuteQImageIOHandlerCall2>(taken[2]);
-      bool given = call(this, &image, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall2 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &image, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::write(image);
   }
@@ -121,10 +122,10 @@ public:
   //  QVariant QImageIOHandler::option(ImageOption option) const
   QVariant option(QImageIOHandler::ImageOption option) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall3 call = reinterpret_cast<CuteQImageIOHandlerCall3>(taken[3]);
-      const QVariant * given = call(this, static_cast<int>(option), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall3 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall3>(taken[3]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(option), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QImageIOHandler::option(option);
   }
@@ -135,10 +136,10 @@ public:
       QImageIOHandler::ImageOption option,
       const QVariant &value) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall4 call = reinterpret_cast<CuteQImageIOHandlerCall4>(taken[4]);
-      call(this, static_cast<int>(option), &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall4 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall4>(taken[4]);
+      cuteCall(this, static_cast<int>(option), &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QImageIOHandler::setOption(option, value);
   }
@@ -146,10 +147,10 @@ public:
   //  bool QImageIOHandler::supportsOption(ImageOption option) const
   bool supportsOption(QImageIOHandler::ImageOption option) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall5 call = reinterpret_cast<CuteQImageIOHandlerCall5>(taken[5]);
-      bool given = call(this, static_cast<int>(option), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall5 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(option), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::supportsOption(option);
   }
@@ -157,10 +158,10 @@ public:
   //  bool QImageIOHandler::jumpToNextImage()
   bool jumpToNextImage() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall6 call = reinterpret_cast<CuteQImageIOHandlerCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall6 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::jumpToNextImage();
   }
@@ -168,10 +169,10 @@ public:
   //  bool QImageIOHandler::jumpToImage(int imageNumber)
   bool jumpToImage(int imageNumber) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall7 call = reinterpret_cast<CuteQImageIOHandlerCall7>(taken[7]);
-      bool given = call(this, imageNumber, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall7 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, imageNumber, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::jumpToImage(imageNumber);
   }
@@ -179,10 +180,10 @@ public:
   //  int QImageIOHandler::loopCount() const
   int loopCount() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall8 call = reinterpret_cast<CuteQImageIOHandlerCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall8 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::loopCount();
   }
@@ -190,10 +191,10 @@ public:
   //  int QImageIOHandler::imageCount() const
   int imageCount() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall9 call = reinterpret_cast<CuteQImageIOHandlerCall9>(taken[9]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall9 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::imageCount();
   }
@@ -201,10 +202,10 @@ public:
   //  int QImageIOHandler::nextImageDelay() const
   int nextImageDelay() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall10 call = reinterpret_cast<CuteQImageIOHandlerCall10>(taken[10]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall10 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::nextImageDelay();
   }
@@ -212,10 +213,10 @@ public:
   //  int QImageIOHandler::currentImageNumber() const
   int currentImageNumber() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall11 call = reinterpret_cast<CuteQImageIOHandlerCall11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall11 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QImageIOHandler::currentImageNumber();
   }
@@ -223,28 +224,14 @@ public:
   //  QRect QImageIOHandler::currentImageRect() const
   QRect currentImageRect() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQImageIOHandlerCall12 call = reinterpret_cast<CuteQImageIOHandlerCall12>(taken[12]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQImageIOHandlerCall12 cuteCall = reinterpret_cast<CuteQImageIOHandlerCall12>(taken[12]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QImageIOHandler::currentImageRect();
   }
 };
-
-//  QImageIOHandlerPrivate *QImageIOHandler::d_func()
-extern "C" Q_DECL_EXPORT
-QImageIOHandlerPrivate *ritual_ZN15QImageIOHandler6d_funcEv(
-    QImageIOHandler *self) {
-  return self->d_func();
-}
-
-//  const QImageIOHandlerPrivate *QImageIOHandler::d_func() const
-extern "C" Q_DECL_EXPORT
-const QImageIOHandlerPrivate *ritual_ZNK15QImageIOHandler6d_funcEv(
-    const QImageIOHandler *self) {
-  return self->d_func();
-}
 
 //  QImageIOHandler::QImageIOHandler()
 extern "C" Q_DECL_EXPORT
@@ -418,6 +405,12 @@ bool ritual_take_QImageIOHandler(
   return static_cast<CuteQImageIOHandler *>(self)->take(key, call);
 }
 
+//  the QMetaType of QImageIOHandler, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QImageIOHandler() {
+  return new QMetaType(QMetaType::fromType<QImageIOHandler>());
+}
+
 //  bool QImageIOHandler::write(const QImage &image)
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN15QImageIOHandler5writeERK6QImage(
@@ -500,16 +493,4 @@ extern "C" Q_DECL_EXPORT
 QRect *ritual_own_ZNK15QImageIOHandler16currentImageRectEv(
     const QImageIOHandler *self) {
   return new QRect(self->QImageIOHandler::currentImageRect());
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QImageIOHandler, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QImageIOHandler() {
-  return new QMetaType(QMetaType::fromType<QImageIOHandler>());
 }

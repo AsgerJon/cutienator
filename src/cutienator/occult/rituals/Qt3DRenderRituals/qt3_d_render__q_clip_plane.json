@@ -41,8 +41,6 @@
     "ritual_ZN10Qt3DRender10QClipPlane15distanceChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender10QClipPlane6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QClipPlane6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QClipPlane": [
       "bool", "address", "chars", "address"
     ],

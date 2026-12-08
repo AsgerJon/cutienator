@@ -11,6 +11,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QGeoAreaMonitorInfo::QGeoAreaMonitorInfo(const QString &name)
 extern "C" Q_DECL_EXPORT
@@ -180,15 +181,6 @@ void ritual_ZN19QGeoAreaMonitorInfo6detachEv(QGeoAreaMonitorInfo *self) {
   self->detach();
 }
 
-//  bool QGeoAreaMonitorInfo::equals(const QGeoAreaMonitorInfo &lhs, const
-//      QGeoAreaMonitorInfo &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_(
-    const QGeoAreaMonitorInfo *lhs,
-    const QGeoAreaMonitorInfo *rhs) {
-  return QGeoAreaMonitorInfo::equals(*lhs, *rhs);
-}
-
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &ds, const QGeoAreaMonitorInfo
 //      &monitor)
@@ -210,28 +202,6 @@ QDataStream *ritual_ZrsR11QDataStreamR19QGeoAreaMonitorInfo(
 }
 #endif  // !defined(QT_NO_DATASTREAM)
 
-#if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds, const
-//      QGeoAreaMonitorInfo &monitor)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN19QGeoAreaMonitorInfo13dataStreamOutER11QDataStreamRKS_(
-    QDataStream *ds,
-    const QGeoAreaMonitorInfo *monitor) {
-  return &(QGeoAreaMonitorInfo::dataStreamOut(*ds, *monitor));
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
-#if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
-//      QGeoAreaMonitorInfo &monitor)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN19QGeoAreaMonitorInfo12dataStreamInER11QDataStreamRS_(
-    QDataStream *ds,
-    QGeoAreaMonitorInfo *monitor) {
-  return &(QGeoAreaMonitorInfo::dataStreamIn(*ds, *monitor));
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QGeoAreaMonitorInfo &monitor)
 extern "C" Q_DECL_EXPORT
@@ -242,16 +212,11 @@ QDebug *ritual_Zls6QDebugRK19QGeoAreaMonitorInfo(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-#if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QGeoAreaMonitorInfo::debugStreaming(QDebug dbg, const
-//      QGeoAreaMonitorInfo &monitor)
+//  the QMetaType of QGeoAreaMonitorInfo, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN19QGeoAreaMonitorInfo14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QGeoAreaMonitorInfo *monitor) {
-  return new QDebug(QGeoAreaMonitorInfo::debugStreaming(*dbg, *monitor));
+QMetaType *ritual_meta_type_QGeoAreaMonitorInfo() {
+  return new QMetaType(QMetaType::fromType<QGeoAreaMonitorInfo>());
 }
-#endif  // !defined(QT_NO_DEBUG_STREAM)
 
 //  QList<QGeoAreaMonitorInfo>::QList()
 extern "C" Q_DECL_EXPORT
@@ -287,18 +252,6 @@ QGeoAreaMonitorInfo *ritual_list_at_QGeoAreaMonitorInfo(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoAreaMonitorInfo(QList<QGeoAreaMonitorInfo> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QGeoAreaMonitorInfo, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGeoAreaMonitorInfo() {
-  return new QMetaType(QMetaType::fromType<QGeoAreaMonitorInfo>());
 }
 
 //  the QMetaType of QList<QGeoAreaMonitorInfo>, as QMetaType::fromType gives

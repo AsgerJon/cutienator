@@ -289,25 +289,8 @@ QString *ritual_ZN12QWaylandSeat2trEPKcS1_i(
   return new QString(QWaylandSeat::tr(s, c, n));
 }
 
-//  QWaylandSeatPrivate *QWaylandSeat::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandSeatPrivate *ritual_ZN12QWaylandSeat6d_funcEv(QWaylandSeat *self) {
-  return self->d_func();
-}
 
-//  const QWaylandSeatPrivate *QWaylandSeat::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandSeatPrivate *ritual_ZNK12QWaylandSeat6d_funcEv(
-    const QWaylandSeat *self) {
-  return self->d_func();
-}
 
-//  void QWaylandSeat::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QWaylandSeat24qt_qmlMarker_uncreatableEv(
-    QWaylandSeat *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QWaylandSeat::QWaylandSeat(QWaylandCompositor *compositor,
 //      CapabilityFlags capabilityFlags)
@@ -633,21 +616,7 @@ void ritual_ZN12QWaylandSeat22cursorSurfaceRequestedEP15QWaylandSurfaceiiP14QWay
   self->cursorSurfaceRequested(surface, hotspotX, hotspotY, client);
 }
 
-//  void QWaylandSeat::sendUnicodeKeyEvent(uint unicode, QEvent::Type type)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QWaylandSeat19sendUnicodeKeyEventEjN6QEvent4TypeE(
-    QWaylandSeat *self,
-    uint unicode,
-    QEvent::Type type) {
-  self->sendUnicodeKeyEvent(unicode, type);
-}
 
-//  void QWaylandSeat::handleMouseFocusDestroyed()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QWaylandSeat25handleMouseFocusDestroyedEv(
-    QWaylandSeat *self) {
-  self->handleMouseFocusDestroyed();
-}
 
 //  a Python function taken by a CuteQWaylandSeat, for the function named by
 //      the key

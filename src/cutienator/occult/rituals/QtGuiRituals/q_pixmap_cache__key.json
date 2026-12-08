@@ -16,9 +16,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK12QPixmapCache3Key7isValidEv": ["bool", "address"],
-    "ritual_ZNK12QPixmapCache3Key4hashEm": ["size_t", "address", "size_t"],
-    "ritual_get_12QPixmapCache3Key1d": ["address", "address"],
-    "ritual_set_12QPixmapCache3Key1d": ["nothing", "address", "address"],
     "ritual_meta_type_QPixmapCache_Key": ["address"]
   }
 }

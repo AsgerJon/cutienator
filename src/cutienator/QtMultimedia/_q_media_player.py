@@ -21,8 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QIODevice, QMetaObject, QUrl
   from . import QAudioBufferOutput, QAudioOutput, QMediaMetaData
-  from . import QMediaPlayerPrivate, QMediaTimeRange, QPlaybackOptions
-  from . import QVideoSink
+  from . import QMediaTimeRange, QPlaybackOptions, QVideoSink
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +50,7 @@ class QMediaPlayer(QObject):
   -----------
 
   Every function of Qt's QMediaPlayer that has a ritual and that Python can
-  call so far, 74 names in all: 'metaObject', 'tr', 'audioTracks',
+  call so far, 73 names in all: 'metaObject', 'tr', 'audioTracks',
   'videoTracks', 'subtitleTracks', 'activeAudioTrack', 'activeVideoTrack',
   'activeSubtitleTrack', 'setActiveAudioTrack', 'setActiveVideoTrack',
   'setActiveSubtitleTrack', 'setAudioBufferOutput', 'audioBufferOutput',
@@ -70,8 +69,8 @@ class QMediaPlayer(QObject):
   'playbackRateChanged', 'loopsChanged', 'metaDataChanged',
   'videoOutputChanged', 'audioOutputChanged', 'audioBufferOutputChanged',
   'tracksChanged', 'activeTracksChanged', 'errorChanged', 'errorOccurred',
-  'pitchCompensationChanged', 'playbackOptionsChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'pitchCompensationChanged', 'playbackOptionsChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,13 +81,11 @@ class QMediaPlayer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMediaPlayer::~QMediaPlayer()': the destructor: Python never
     removes a C++ QMediaPlayer.
-  - Qt's 'const QMediaPlayerPrivate *QMediaPlayer::d_func() const': takes in
-    Python what 'QMediaPlayerPrivate *QMediaPlayer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 83 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 83 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -838,7 +835,7 @@ class QMediaPlayer(QObject):
     #  void QMediaPlayer::setVideoOutput(QObject *a0)
     self.uglySide.call(
         'ritual_ZN12QMediaPlayer14setVideoOutputEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(a0),
     )
 
   @overload(QVideoSink)
@@ -1037,7 +1034,7 @@ class QMediaPlayer(QObject):
     #  QMediaPlayer::QMediaPlayer(QObject *parent)
     self._noteCreation(QMediaPlayer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QMediaPlayerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1433,21 +1430,3 @@ class QMediaPlayer(QObject):
     """
     #  void QMediaPlayer::playbackOptionsChanged()
     self.uglySide.call('ritual_ZN12QMediaPlayer22playbackOptionsChangedEv')
-
-  def d_func(self) -> Optional[QMediaPlayerPrivate]:
-    """
-    Calls Qt's 'QMediaPlayerPrivate *QMediaPlayer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmediaplayer.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMediaPlayerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMediaPlayerPrivate *QMediaPlayer::d_func()
-    address = self.uglySide.call('ritual_ZN12QMediaPlayer6d_funcEv')
-    from . import QMediaPlayerPrivate
-    return QMediaPlayerPrivate._cuteAt(address)

@@ -34,8 +34,6 @@
     "ritual_ZN10Qt3DRender11QRasterMode15faceModeChangedENS0_8FaceModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender11QRasterMode6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender11QRasterMode6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QRasterMode": [
       "bool", "address", "chars", "address"
     ],

@@ -248,19 +248,7 @@ QString *ritual_ZN10Qt3DRender14QAlphaCoverage2trEPKcS2_i(
   return new QString(Qt3DRender::QAlphaCoverage::tr(s, c, n));
 }
 
-//  Qt3DRender::QAlphaCoveragePrivate *Qt3DRender::QAlphaCoverage::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAlphaCoveragePrivate *ritual_ZN10Qt3DRender14QAlphaCoverage6d_funcEv(
-    Qt3DRender::QAlphaCoverage *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QAlphaCoveragePrivate *Qt3DRender::QAlphaCoverage::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QAlphaCoveragePrivate *ritual_ZNK10Qt3DRender14QAlphaCoverage6d_funcEv(
-    const Qt3DRender::QAlphaCoverage *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QAlphaCoverage, for the
 //      function named by the key

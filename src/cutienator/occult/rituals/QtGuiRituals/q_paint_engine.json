@@ -4,8 +4,6 @@
     "QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QPaintEngine6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QPaintEngine6d_funcEv": ["address", "address"],
     "ritual_ZN12QPaintEngineC1E6QFlagsINS_18PaintEngineFeatureEE": [
       "address", "int"
     ],
@@ -22,14 +20,26 @@
     "ritual_ZN12QPaintEngine9drawRectsEPK5QRecti": [
       "nothing", "address", "address", "int"
     ],
+    "ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti": [
+      "nothing", "address", "address"
+    ],
     "ritual_ZN12QPaintEngine9drawRectsEPK6QRectFi": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
     ],
     "ritual_ZN12QPaintEngine9drawLinesEPK5QLinei": [
       "nothing", "address", "address", "int"
     ],
+    "ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei": [
+      "nothing", "address", "address"
+    ],
     "ritual_ZN12QPaintEngine9drawLinesEPK6QLineFi": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi": [
+      "nothing", "address", "address"
     ],
     "ritual_ZN12QPaintEngine11drawEllipseERK6QRectF": [
       "nothing", "address", "address"
@@ -43,14 +53,26 @@
     "ritual_ZN12QPaintEngine10drawPointsEPK7QPointFi": [
       "nothing", "address", "address", "int"
     ],
+    "ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
     "ritual_ZN12QPaintEngine10drawPointsEPK6QPointi": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi": [
+      "nothing", "address", "address"
     ],
     "ritual_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE": [
       "nothing", "address", "address", "int", "int"
     ],
+    "ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
     "ritual_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
     ],
     "ritual_ZN12QPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_": [
       "nothing", "address", "address", "address", "address"
@@ -102,14 +124,24 @@
     "ritual_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt19ImageConversionFlagEE": [
       "address", "address", "address", "int"
     ],
-    "ritual_ZN12QPaintEngineC1ER19QPaintEnginePrivate6QFlagsINS_18PaintEngineFeatureEE": [
-      "address", "address", "int"
+    "ritual_get_12QPaintEngine5state": ["address", "address"],
+    "ritual_set_12QPaintEngine5state": ["nothing", "address", "address"],
+    "ritual_get_12QPaintEngine6gccaps": ["int", "address"],
+    "ritual_set_12QPaintEngine6gccaps": ["nothing", "address", "int"],
+    "ritual_get_12QPaintEngine6active": ["unsigned int", "address"],
+    "ritual_set_12QPaintEngine6active": [
+      "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN12QPaintEngine15setAutoDestructEb": [
-      "nothing", "address", "bool"
+    "ritual_get_12QPaintEngine12selfDestruct": ["unsigned int", "address"],
+    "ritual_set_12QPaintEngine12selfDestruct": [
+      "nothing", "address", "unsigned int"
     ],
-    "ritual_ZNK12QPaintEngine12autoDestructEv": ["bool", "address"],
+    "ritual_get_12QPaintEngine8extended": ["unsigned int", "address"],
+    "ritual_set_12QPaintEngine8extended": [
+      "nothing", "address", "unsigned int"
+    ],
     "ritual_take_QPaintEngine": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QPaintEngine": ["address"],
     "ritual_own_ZN12QPaintEngine9drawRectsEPK5QRecti": [
       "nothing", "address", "address", "int"
     ],
@@ -160,47 +192,6 @@
     ],
     "ritual_own_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt19ImageConversionFlagEE": [
       "address", "address", "address", "int"
-    ],
-    "ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi": [
-      "nothing", "address", "address"
-    ],
-    "ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE": [
-      "nothing", "address", "address", "int"
-    ],
-    "ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE": [
-      "nothing", "address", "address", "int"
-    ],
-    "ritual_get_12QPaintEngine5state": ["address", "address"],
-    "ritual_set_12QPaintEngine5state": ["nothing", "address", "address"],
-    "ritual_get_12QPaintEngine6gccaps": ["int", "address"],
-    "ritual_set_12QPaintEngine6gccaps": ["nothing", "address", "int"],
-    "ritual_get_12QPaintEngine6active": ["unsigned int", "address"],
-    "ritual_set_12QPaintEngine6active": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_12QPaintEngine12selfDestruct": ["unsigned int", "address"],
-    "ritual_set_12QPaintEngine12selfDestruct": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_12QPaintEngine8extended": ["unsigned int", "address"],
-    "ritual_set_12QPaintEngine8extended": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_meta_type_QPaintEngine": ["address"]
+    ]
   }
 }

@@ -38,10 +38,9 @@ class QComponent(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QComponent that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'isShareable',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'isShareable',
   'entities', 'setShareable', 'shareableChanged', 'addedToEntity',
-  'removedFromEntity', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'removedFromEntity'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,14 +51,11 @@ class QComponent(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QComponent::~QComponent()': the destructor: Python never
     removes a C++ Qt3DCore::QComponent.
-  - Qt's 'const QComponentPrivate *Qt3DCore::QComponent::d_func() const':
-    takes in Python what 'QComponentPrivate *Qt3DCore::QComponent::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -262,41 +258,6 @@ class QComponent(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QComponentPrivate'])
-  @overload(WAIT['Qt3DCore.QComponentPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QComponentPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QComponentPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode *parent)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcomponent.html#QComponent
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QComponentPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode *parent)
-    self._noteCreation(QComponent, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore10QComponentC1ERNS_17QComponentPrivateEPNS_5QNod'
-        'eE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,23 +342,6 @@ class QComponent(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore10QComponent17removedFromEntityEPNS_7QEntityE',
         self._addressOf(entity),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QComponentPrivate]:
-    """
-    Calls Qt's 'QComponentPrivate *Qt3DCore::QComponent::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qcomponent.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QComponentPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QComponentPrivate *Qt3DCore::QComponent::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore10QComponent6d_funcEv')
-    return Qt3DCore.QComponentPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DCore::QComponent *>': the list of Qt3DCore::QComponent,

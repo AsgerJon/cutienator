@@ -52,18 +52,6 @@
     "ritual_ZgtRK17QJSPrimitiveValueS1_": ["bool", "address", "address"],
     "ritual_ZleRK17QJSPrimitiveValueS1_": ["bool", "address", "address"],
     "ritual_ZgeRK17QJSPrimitiveValueS1_": ["bool", "address", "address"],
-    "ritual_ZNK17QJSPrimitiveValue9asBooleanEv": ["bool", "address"],
-    "ritual_ZNK17QJSPrimitiveValue9asIntegerEv": ["int", "address"],
-    "ritual_ZNK17QJSPrimitiveValue8asDoubleEv": ["double", "address"],
-    "ritual_ZNK17QJSPrimitiveValue8asStringEv": ["text", "address"],
-    "ritual_ZNK17QJSPrimitiveValue12parsedEqualsERKS_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN17QJSPrimitiveValue16numberFromStringERK7QString": [
-      "address", "text"
-    ],
-    "ritual_ZN17QJSPrimitiveValue8toStringEd": ["text", "double"],
-    "ritual_ZNK17QJSPrimitiveValue16isNanOrUndefinedEv": ["bool", "address"],
     "ritual_ZN17QJSPrimitiveValueD1Ev": ["nothing", "address"],
     "ritual_ZNK17QJSPrimitiveValue2toILNS_4TypeE0EEES_v": [
       "address", "address"
@@ -83,8 +71,6 @@
     "ritual_ZN17QJSPrimitiveValueC1ERKS_": ["address", "address"],
     "ritual_ZNK17QJSPrimitiveValue8metaTypeEv": ["address", "address"],
     "ritual_ZNK17QJSPrimitiveValue9toVariantEv": ["address", "address"],
-    "ritual_get_17QJSPrimitiveValue1d": ["address", "address"],
-    "ritual_set_17QJSPrimitiveValue1d": ["nothing", "address", "address"],
     "ritual_cute_operate_AddOperators": [
       "address", "address", "address"
     ],

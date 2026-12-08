@@ -263,11 +263,14 @@ class EnumGenerator:
       'numbers not known' for an enum whose numbers the compiler did not
       write down as whole numbers; 'None names a flag' for a flags enum
       with a flag named 'None', which Python writes 'NULL', the name a
-      flags class keeps for 0; or None. An enum Qt keeps for its
-      class, private or protected, is written as any other: nothing of
-      C++ is private to us, and the rituals are compiled with
-      '-fno-access-control'.
+      flags class keeps for 0; 'not of Qt's public API' for one Qt
+      keeps out of it (see 'DependencyTree.isPublicEnum'; his decision
+      of 2026-12-08), as one it declares private in its class; or
+      None. One Qt declares protected is written as any other.
     """
+    tree = self.getDependencyTree()
+    if not tree.isPublicEnum(self.getEnumName(), self.getPartName()):
+      return "not of Qt's public API"
     record = self.getEnumRecord()
     if self.isFlags() and any(
         PYTHON_WORDS.get(name) == 'NULL' and number != 0

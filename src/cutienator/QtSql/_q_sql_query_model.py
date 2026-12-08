@@ -21,8 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
-  from . import QSqlDatabase, QSqlError, QSqlQuery, QSqlQueryModelPrivate
-  from . import QSqlRecord
+  from . import QSqlDatabase, QSqlError, QSqlQuery, QSqlRecord
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +30,6 @@ else:
   QSqlDatabase = WAIT['QSqlDatabase']
   QSqlError = WAIT['QSqlError']
   QSqlQuery = WAIT['QSqlQuery']
-  QSqlQueryModelPrivate = WAIT['QSqlQueryModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -711,41 +709,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  QSqlQueryModel::QSqlQueryModel(QObject *parent)
     self._noteCreation(QSqlQueryModel, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlQueryModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSqlQueryModelPrivate)
-  @overload(QSqlQueryModelPrivate, QObject)
-  @overload(QSqlQueryModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QSqlQueryModelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#QSqlQueryModel
-
-    Parameters
-    ----------
-
-    dd : QSqlQueryModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QSqlQueryModel, lambda: Rituals.callFrom(
-        'QtSql',
-        'ritual_ZN14QSqlQueryModelC1ER21QSqlQueryModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -767,24 +731,6 @@ class QSqlQueryModel(QAbstractTableModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSqlQueryModelPrivate]:
-    """
-    Calls Qt's 'QSqlQueryModelPrivate *QSqlQueryModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSqlQueryModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSqlQueryModelPrivate *QSqlQueryModel::d_func()
-    address = self.uglySide.call('ritual_ZN14QSqlQueryModel6d_funcEv')
-    from . import QSqlQueryModelPrivate
-    return QSqlQueryModelPrivate._cuteAt(address)
 
   @overload(int, int)
   @overload(int, int, QModelIndex)

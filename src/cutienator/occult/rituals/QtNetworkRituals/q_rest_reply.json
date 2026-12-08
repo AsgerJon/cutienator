@@ -25,10 +25,6 @@
     "ritual_drop_QRestReply__std_optional_QJsonDocument": [
       "nothing", "address"
     ],
-    "ritual_get_10QRestReply1d": ["address", "address"],
-    "ritual_set_10QRestReply1d": ["nothing", "address", "address"],
-    "ritual_get_10QRestReply7wrapped": ["address", "address"],
-    "ritual_set_10QRestReply7wrapped": ["nothing", "address", "address"],
     "ritual_meta_type_QRestReply": ["address"]
   }
 }

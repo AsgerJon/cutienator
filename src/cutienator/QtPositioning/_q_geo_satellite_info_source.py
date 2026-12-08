@@ -22,13 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QBindable, QMetaObject, QVariant
-  from . import QGeoSatelliteInfo, QGeoSatelliteInfoSourcePrivate
+  from . import QGeoSatelliteInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoSatelliteInfo = WAIT['QGeoSatelliteInfo']
-  QGeoSatelliteInfoSourcePrivate = WAIT['QGeoSatelliteInfoSourcePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -189,7 +188,7 @@ class QGeoSatelliteInfoSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -234,8 +233,7 @@ class QGeoSatelliteInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource19createDefaultSourceERK4QMapI7Q'
         'String8QVariantEP7QObject',
-        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent,
-        'QObject'),
+        CuteMixin._valueOf(parameters), CuteMixin._addressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -277,7 +275,7 @@ class QGeoSatelliteInfoSource(QObject):
         'QtPositioning',
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringP7QObje'
         'ct',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'),
+        sourceName, CuteMixin._addressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -327,7 +325,7 @@ class QGeoSatelliteInfoSource(QObject):
         'ritual_ZN23QGeoSatelliteInfoSource12createSourceERK7QStringRK4QMap'
         'IS0_8QVariantEP7QObject',
         sourceName, CuteMixin._valueOf(parameters),
-        CuteMixin._addressOf(parent, 'QObject'),
+        CuteMixin._addressOf(parent),
     )
     return QGeoSatelliteInfoSource._cuteAt(address)
 
@@ -641,43 +639,7 @@ class QGeoSatelliteInfoSource(QObject):
     #  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(QObject *parent)
     self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN23QGeoSatelliteInfoSourceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QGeoSatelliteInfoSourcePrivate, QObject)
-  @overload(QGeoSatelliteInfoSourcePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QGeoSatelliteInfoSourcePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
-    QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeosatelliteinfosource.html
-
-    Parameters
-    ----------
-
-    dd : QGeoSatelliteInfoSourcePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
-    #      QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)
-    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN23QGeoSatelliteInfoSourceC1ER30QGeoSatelliteInfoSourcePri'
-        'vateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,28 +783,6 @@ class QGeoSatelliteInfoSource(QObject):
         'ritual_ZN23QGeoSatelliteInfoSource13errorOccurredENS_5ErrorE',
         a0.value,
     )
-
-  def d_func(self) -> Optional[QGeoSatelliteInfoSourcePrivate]:
-    """
-    Calls Qt's 'QGeoSatelliteInfoSourcePrivate
-    *QGeoSatelliteInfoSource::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeosatelliteinfosource.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoSatelliteInfoSourcePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN23QGeoSatelliteInfoSource6d_funcEv',
-    )
-    from . import QGeoSatelliteInfoSourcePrivate
-    return QGeoSatelliteInfoSourcePrivate._cuteAt(address)
 
   def bindableUpdateInterval(self) -> QBindable:
     """

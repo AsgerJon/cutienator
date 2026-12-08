@@ -2,6 +2,7 @@
 //  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qcoreevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QChildEvent that Python can take functions over in. Every QChildEvent
 //  Python makes is one. Each function below asks the Python
@@ -29,10 +30,10 @@ public:
   //  QChildEvent *QChildEvent::clone() const
   QChildEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQChildEventCall0 call = reinterpret_cast<CuteQChildEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QChildEvent *>(given);
+      int cuteHandled = 0;
+      CuteQChildEventCall0 cuteCall = reinterpret_cast<CuteQChildEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QChildEvent *>(cuteGiven);
     }
     return QChildEvent::clone();
   }
@@ -40,10 +41,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQChildEventCall1 call = reinterpret_cast<CuteQChildEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChildEventCall1 cuteCall = reinterpret_cast<CuteQChildEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -107,26 +108,6 @@ bool ritual_ZNK11QChildEvent7removedEv(const QChildEvent *self) {
   return self->removed();
 }
 
-//  a Python function taken by a CuteQChildEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QChildEvent(
-    QChildEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQChildEvent *>(self)->take(key, call);
-}
-
-//  QChildEvent *QChildEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QChildEvent *ritual_own_ZNK11QChildEvent5cloneEv(const QChildEvent *self) {
-  return self->QChildEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QObject * QChildEvent::c
 extern "C" Q_DECL_EXPORT
 QObject *ritual_get_11QChildEvent1c(QChildEvent *self) {
@@ -139,14 +120,24 @@ void ritual_set_11QChildEvent1c(QChildEvent *self, QObject *value) {
   self->c = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQChildEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QChildEvent(
+    QChildEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQChildEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QChildEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QChildEvent() {
   return new QMetaType(QMetaType::fromType<QChildEvent>());
+}
+
+//  QChildEvent *QChildEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QChildEvent *ritual_own_ZNK11QChildEvent5cloneEv(const QChildEvent *self) {
+  return self->QChildEvent::clone();
 }

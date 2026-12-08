@@ -4,14 +4,9 @@
     "QtSensors/qsensor.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12qoutputrangeD1Ev": ["nothing", "address"],
-    "ritual_list_make_qoutputrange": ["address"],
-    "ritual_list_add_qoutputrange": ["nothing", "address", "address"],
-    "ritual_list_size_qoutputrange": ["long long", "address"],
-    "ritual_list_at_qoutputrange": ["address", "address", "long long"],
-    "ritual_list_drop_qoutputrange": ["nothing", "address"],
     "ritual_ZN12qoutputrangeC1Ev": ["address"],
     "ritual_ZN12qoutputrangeC1ERKS_": ["address", "address"],
+    "ritual_ZN12qoutputrangeD1Ev": ["nothing", "address"],
     "ritual_get_12qoutputrange7minimum": ["double", "address"],
     "ritual_set_12qoutputrange7minimum": ["nothing", "address", "double"],
     "ritual_get_12qoutputrange7maximum": ["double", "address"],
@@ -19,6 +14,11 @@
     "ritual_get_12qoutputrange8accuracy": ["double", "address"],
     "ritual_set_12qoutputrange8accuracy": ["nothing", "address", "double"],
     "ritual_meta_type_qoutputrange": ["address"],
+    "ritual_list_make_qoutputrange": ["address"],
+    "ritual_list_add_qoutputrange": ["nothing", "address", "address"],
+    "ritual_list_size_qoutputrange": ["long long", "address"],
+    "ritual_list_at_qoutputrange": ["address", "address", "long long"],
+    "ritual_list_drop_qoutputrange": ["nothing", "address"],
     "ritual_list_meta_type_qoutputrange": ["address"],
     "ritual_list_meta_sequence_qoutputrange": ["address"]
   }

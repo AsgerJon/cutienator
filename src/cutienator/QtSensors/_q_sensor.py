@@ -20,15 +20,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QSensorBackend, QSensorFilter, QSensorPrivate, QSensorReading
-  from . import qoutputrange
+  from . import QSensorBackend, QSensorFilter, QSensorReading, qoutputrange
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QSensorFilter = WAIT['QSensorFilter']
-  QSensorPrivate = WAIT['QSensorPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +45,7 @@ class QSensor(QObject):
   -----------
 
   Every function of Qt's QSensor that has a ritual and that Python can call
-  so far, 61 names in all: 'metaObject', 'tr', 'identifier', 'setIdentifier',
+  so far, 59 names in all: 'metaObject', 'tr', 'identifier', 'setIdentifier',
   'type', 'connectToBackend', 'isConnectedToBackend', 'isBusy', 'setActive',
   'isActive', 'isAlwaysOn', 'setAlwaysOn', 'skipDuplicates',
   'setSkipDuplicates', 'dataRate', 'setDataRate', 'outputRanges',
@@ -63,8 +61,8 @@ class QSensor(QObject):
   'skipDuplicatesChanged', 'axesOrientationModeChanged',
   'currentOrientationChanged', 'userOrientationChanged',
   'maxBufferSizeChanged', 'efficientBufferSizeChanged', 'bufferSizeChanged',
-  'identifierChanged', 'backend', 'registerInstance', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'identifierChanged', 'backend'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,13 +75,11 @@ class QSensor(QObject):
     QSensor.
   - Qt's 'qrangelist QSensor::availableDataRates() const': gives a type
     Python has no way to take yet.
-  - Qt's 'const QSensorPrivate *QSensor::d_func() const': takes in Python
-    what 'QSensorPrivate *QSensor::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 72 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 72 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -844,46 +840,7 @@ class QSensor(QObject):
     #  QSensor::QSensor(const QByteArray &type, QObject *parent)
     self._noteCreation(QSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN7QSensorC1ERK10QByteArrayP7QObject',
-        self._valueOf(type), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QByteArray, QSensorPrivate)
-  @overload(QByteArray, QSensorPrivate, QObject)
-  @overload(QByteArray, QSensorPrivate, NoneType)
-  def __init__(
-      self,
-      type: QByteArray,
-      dd: QSensorPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QSensor::QSensor(const QByteArray &type,
-    QSensorPrivate &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsensor.html#QSensor
-
-    Parameters
-    ----------
-
-    type : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    dd : QSensorPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSensor::QSensor(const QByteArray &type, QSensorPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QSensor, lambda: Rituals.callFrom(
-        'QtSensors',
-        'ritual_ZN7QSensorC1ERK10QByteArrayR14QSensorPrivateP7QObject',
-        self._valueOf(type), self._addressOf(dd), self._addressOf(parent,
-        'QObject'),
+        self._valueOf(type), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1192,33 +1149,6 @@ class QSensor(QObject):
     """
     #  void QSensor::identifierChanged()
     self.uglySide.call('ritual_ZN7QSensor17identifierChangedEv')
-
-  def registerInstance(self) -> None:
-    """
-    Calls Qt's 'void QSensor::registerInstance()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsensor.html#registerInstance
-    """
-    #  void QSensor::registerInstance()
-    self.uglySide.call('ritual_ZN7QSensor16registerInstanceEv')
-
-  def d_func(self) -> Optional[QSensorPrivate]:
-    """
-    Calls Qt's 'QSensorPrivate *QSensor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsensor.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSensorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSensorPrivate *QSensor::d_func()
-    address = self.uglySide.call('ritual_ZN7QSensor6d_funcEv')
-    from . import QSensorPrivate
-    return QSensorPrivate._cuteAt(address)
 
   @staticmethod
   def availableDataRates(*__, **_) -> Never:

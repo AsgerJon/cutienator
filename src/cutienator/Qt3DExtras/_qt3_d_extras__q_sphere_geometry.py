@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,13 +38,13 @@ class QSphereGeometry(Qt3DCore.QGeometry):
   -----------
 
   Every function of Qt's Qt3DExtras::QSphereGeometry that has a ritual and
-  that Python can call so far, 22 names in all: 'metaObject', 'tr',
+  that Python can call so far, 21 names in all: 'metaObject', 'tr',
   'updateVertices', 'updateIndices', 'generateTangents', 'rings', 'slices',
   'radius', 'positionAttribute', 'normalAttribute', 'texCoordAttribute',
   'tangentAttribute', 'indexAttribute', 'setRings', 'setSlices', 'setRadius',
   'setGenerateTangents', 'radiusChanged', 'ringsChanged', 'slicesChanged',
-  'generateTangentsChanged', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'generateTangentsChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,14 +55,11 @@ class QSphereGeometry(Qt3DCore.QGeometry):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QSphereGeometry::~QSphereGeometry()': the destructor:
     Python never removes a C++ Qt3DExtras::QSphereGeometry.
-  - Qt's 'const QSphereGeometryPrivate *Qt3DExtras::QSphereGeometry::d_func()
-    const': takes in Python what 'QSphereGeometryPrivate
-    *Qt3DExtras::QSphereGeometry::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 30 functions Qt declares: 2 not a gap.
+  5 of the 30 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -142,13 +138,6 @@ class QSphereGeometry(Qt3DCore.QGeometry):
       'radiusChanged', 'ringsChanged', 'slicesChanged',
       'generateTangentsChanged',
   )
-
-  #  What C++ makes a Qt3DExtras::QSphereGeometry of, unasked, where a
-  #  Qt3DExtras::QSphereGeometry is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DExtras::QSphereGeometry is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DExtras.QSphereGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QSphereGeometry Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -466,42 +455,6 @@ class QSphereGeometry(Qt3DCore.QGeometry):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QSphereGeometryPrivate'])
-  @overload(WAIT['Qt3DExtras.QSphereGeometryPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QSphereGeometryPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QSphereGeometryPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QSphereGeometry::QSphereGeometry(QSphereGeometryPrivate &dd,
-    QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qspheregeometry.html#QSphereGeometry
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QSphereGeometryPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QSphereGeometry::QSphereGeometry(QSphereGeometryPrivate
-    #      &dd, QNode *parent)
-    self._noteCreation(QSphereGeometry, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras15QSphereGeometryC1ERNS_22QSphereGeometryPriv'
-        'ateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,24 +579,3 @@ class QSphereGeometry(Qt3DCore.QGeometry):
         'ritual_ZN10Qt3DExtras15QSphereGeometry23generateTangentsChangedEb',
         generateTangents,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QSphereGeometryPrivate]:
-    """
-    Calls Qt's 'QSphereGeometryPrivate
-    *Qt3DExtras::QSphereGeometry::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qspheregeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QSphereGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSphereGeometryPrivate *Qt3DExtras::QSphereGeometry::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras15QSphereGeometry6d_funcEv',
-    )
-    return Qt3DExtras.QSphereGeometryPrivate._cuteAt(address)

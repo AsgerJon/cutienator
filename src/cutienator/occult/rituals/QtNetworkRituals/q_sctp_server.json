@@ -24,8 +24,6 @@
     "ritual_ZN11QSctpServer18incomingConnectionEx": [
       "nothing", "address", "long long"
     ],
-    "ritual_ZN11QSctpServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QSctpServer6d_funcEv": ["address", "address"],
     "ritual_take_QSctpServer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSctpServer": ["address"],
     "ritual_own_ZN11QSctpServer18incomingConnectionEx": [

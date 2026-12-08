@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from . import QAbstractDataProxy
@@ -22,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
-  from . import QScatter3DSeries, QScatterDataItem, QScatterDataProxyPrivate
+  from . import QScatter3DSeries, QScatterDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QScatter3DSeries = WAIT['QtGraphs:QScatter3DSeries']
   QScatterDataItem = WAIT['QtGraphs:QScatterDataItem']
-  QScatterDataProxyPrivate = WAIT['QtGraphs:QScatterDataProxyPrivate']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,12 +47,12 @@ class QScatterDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QScatterDataProxy that has a ritual and that Python
-  can call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'series',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'series',
   'itemCount', 'itemAt', 'scaleAt', 'resetArray', 'resetScaleArray',
   'setItem', 'setItems', 'addItem', 'addItems', 'insertItem', 'insertItems',
   'removeItems', 'arrayReset', 'scaleArrayReset', 'itemsAdded',
   'itemsChanged', 'itemsRemoved', 'itemsInserted', 'itemCountChanged',
-  'seriesChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  'seriesChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,19 +61,14 @@ class QScatterDataProxy(QAbstractDataProxy):
     own inner workings.
   - Qt's 'int QScatterDataProxy::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScatterDataProxyPrivate *QScatterDataProxy::d_func() const':
-    takes in Python what 'QScatterDataProxyPrivate
-    *QScatterDataProxy::d_func()' takes.
-  - Qt's 'void QScatterDataProxy::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QScatterDataProxy::~QScatterDataProxy()': the destructor: Python
     never removes a C++ QScatterDataProxy.
 
   What has no ritual
   ------------------
 
-  6 of the 38 functions Qt declares: 2 not a gap; 2 forbidden; 2 the compiler
-  refuses its ritual as it would be written here.
+  10 of the 38 functions Qt declares: 6 not a gap; 2 forbidden; 2 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -92,18 +85,6 @@ class QScatterDataProxy(QAbstractDataProxy):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QScatterDataProxy, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QScatterDataProxy::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,43 +357,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  QScatterDataProxy::QScatterDataProxy(QObject *parent)
     self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QScatterDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QScatterDataProxyPrivate)
-  @overload(QScatterDataProxyPrivate, QObject)
-  @overload(QScatterDataProxyPrivate, NoneType)
-  def __init__(
-      self,
-      d: QScatterDataProxyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscatterdataproxy.html#QScatterDataProxy
-
-    Parameters
-    ----------
-
-    d : QScatterDataProxyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN17QScatterDataProxyC1ER24QScatterDataProxyPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,24 +379,6 @@ class QScatterDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScatterDataProxyPrivate]:
-    """
-    Calls Qt's 'QScatterDataProxyPrivate *QScatterDataProxy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscatterdataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScatterDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScatterDataProxyPrivate *QScatterDataProxy::d_func()
-    address = self.uglySide.call('ritual_ZN17QScatterDataProxy6d_funcEv')
-    from . import QScatterDataProxyPrivate
-    return QScatterDataProxyPrivate._cuteAt(address)
 
   @overload()
   def resetArray(self) -> None:

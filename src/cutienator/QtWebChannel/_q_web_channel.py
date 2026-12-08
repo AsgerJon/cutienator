@@ -21,13 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QBindable, QMetaObject
-  from . import QWebChannelAbstractTransport, QWebChannelPrivate
+  from . import QWebChannelAbstractTransport
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWebChannelAbstractTransport = WAIT['QWebChannelAbstractTransport']
-  QWebChannelPrivate = WAIT['QWebChannelPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -299,40 +298,7 @@ class QWebChannel(QObject):
     #  QWebChannel::QWebChannel(QObject *parent)
     self._noteCreation(QWebChannel, lambda: Rituals.callFrom(
         'QtWebChannel', 'ritual_ZN11QWebChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QWebChannelPrivate)
-  @overload(QWebChannelPrivate, QObject)
-  @overload(QWebChannelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QWebChannelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebchannel.html#QWebChannel
-
-    Parameters
-    ----------
-
-    dd : QWebChannelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)
-    self._noteCreation(QWebChannel, lambda: Rituals.callFrom(
-        'QtWebChannel',
-        'ritual_ZN11QWebChannelC1ER18QWebChannelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +367,7 @@ class QWebChannel(QObject):
     #  void QWebChannel::registerObject(const QString &id, QObject *object)
     self.uglySide.call(
         'ritual_ZN11QWebChannel14registerObjectERK7QStringP7QObject',
-        id, self._addressOf(object, 'QObject'),
+        id, self._addressOf(object),
     )
 
   @overload(QObject)
@@ -422,7 +388,7 @@ class QWebChannel(QObject):
     #  void QWebChannel::deregisterObject(QObject *object)
     self.uglySide.call(
         'ritual_ZN11QWebChannel16deregisterObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(bool)
@@ -495,24 +461,6 @@ class QWebChannel(QObject):
         'port',
         self._addressOf(transport),
     )
-
-  def d_func(self) -> Optional[QWebChannelPrivate]:
-    """
-    Calls Qt's 'QWebChannelPrivate *QWebChannel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebchannel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebChannelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebChannelPrivate *QWebChannel::d_func()
-    address = self.uglySide.call('ritual_ZN11QWebChannel6d_funcEv')
-    from . import QWebChannelPrivate
-    return QWebChannelPrivate._cuteAt(address)
 
   def bindableBlockUpdates(self) -> QBindable:
     """

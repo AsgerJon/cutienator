@@ -1158,46 +1158,12 @@
       "nothing", "address", "unsigned int", "unsigned int", "int",
       "unsigned int", "unsigned int", "address"
     ],
-    "ritual_ZN20QOpenGLFunctions_1_219isContextCompatibleEP14QOpenGLContext": [
-      "bool", "address"
-    ],
-    "ritual_ZN20QOpenGLFunctions_1_214versionProfileEv": ["address"],
     "ritual_take_QOpenGLFunctions_1_2": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QOpenGLFunctions_1_2": ["address"],
     "ritual_own_ZN20QOpenGLFunctions_1_225initializeOpenGLFunctionsEv": [
       "bool", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_210d_1_0_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_210d_1_0_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_210d_1_1_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_210d_1_1_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_210d_1_2_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_210d_1_2_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_216d_1_0_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_216d_1_0_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_216d_1_1_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_216d_1_1_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_216d_1_2_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_216d_1_2_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QOpenGLFunctions_1_2": ["address"]
+    ]
   }
 }

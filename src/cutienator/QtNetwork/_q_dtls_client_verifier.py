@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QDtlsClientVerifierPrivate, QHostAddress, QUdpSocket
+  from . import QHostAddress, QUdpSocket
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,10 +49,10 @@ class QDtlsClientVerifier(QObject):
   -----------
 
   Every function of Qt's QDtlsClientVerifier that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
   'setCookieGeneratorParameters', 'cookieGeneratorParameters',
-  'verifyClient', 'verifiedHello', 'dtlsError', 'dtlsErrorString', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'verifyClient', 'verifiedHello', 'dtlsError', 'dtlsErrorString'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +63,11 @@ class QDtlsClientVerifier(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDtlsClientVerifier::~QDtlsClientVerifier()': the destructor:
     Python never removes a C++ QDtlsClientVerifier.
-  - Qt's 'const QDtlsClientVerifierPrivate *QDtlsClientVerifier::d_func()
-    const': takes in Python what 'QDtlsClientVerifierPrivate
-    *QDtlsClientVerifier::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 18 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -608,7 +605,7 @@ class QDtlsClientVerifier(QObject):
     #  QDtlsClientVerifier::QDtlsClientVerifier(QObject *parent)
     self._noteCreation(QDtlsClientVerifier, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN19QDtlsClientVerifierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -673,21 +670,3 @@ class QDtlsClientVerifier(QObject):
         self._addressOf(socket), self._valueOf(dgram),
         self._valueOf(address), port,
     )
-
-  def d_func(self) -> Optional[QDtlsClientVerifierPrivate]:
-    """
-    Calls Qt's 'QDtlsClientVerifierPrivate *QDtlsClientVerifier::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdtlsclientverifier.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDtlsClientVerifierPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDtlsClientVerifierPrivate *QDtlsClientVerifier::d_func()
-    address = self.uglySide.call('ritual_ZN19QDtlsClientVerifier6d_funcEv')
-    from . import QDtlsClientVerifierPrivate
-    return QDtlsClientVerifierPrivate._cuteAt(address)

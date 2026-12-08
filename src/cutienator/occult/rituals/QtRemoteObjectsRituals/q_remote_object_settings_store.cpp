@@ -334,21 +334,6 @@ QList<QVariant> *ritual_ZN26QRemoteObjectSettingsStore17restorePropertiesERK7QSt
   return new QList<QVariant>(self->restoreProperties(*repName, *repSig));
 }
 
-//  QRemoteObjectSettingsStorePrivate *QRemoteObjectSettingsStore::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectSettingsStorePrivate *ritual_ZN26QRemoteObjectSettingsStore6d_funcEv(
-    QRemoteObjectSettingsStore *self) {
-  return self->d_func();
-}
-
-//  const QRemoteObjectSettingsStorePrivate
-//      *QRemoteObjectSettingsStore::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectSettingsStorePrivate *ritual_ZNK26QRemoteObjectSettingsStore6d_funcEv(
-    const QRemoteObjectSettingsStore *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQRemoteObjectSettingsStore, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -365,10 +350,6 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QRemoteObjectSettingsStore() {
   return &QRemoteObjectSettingsStore::staticMetaObject;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  void QRemoteObjectSettingsStore::saveProperties(const QString &repName,
 //      const QByteArray &repSig, const QVariantList &values)

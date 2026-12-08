@@ -30,14 +30,6 @@
     "ritual_ZN17QAudioBufferInput22readyToSendAudioBufferEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QAudioBufferInput17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK17QAudioBufferInput24platformAudioBufferInputEv": [
-      "address", "address"
-    ],
-    "ritual_ZN17QAudioBufferInput6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QAudioBufferInput6d_funcEv": ["address", "address"],
     "ritual_take_QAudioBufferInput": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAudioBufferInput": ["address"]
   }

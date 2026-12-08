@@ -51,6 +51,7 @@
     "ritual_ZneRK25QOpcUaRelativePathElementS1_": [
       "bool", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaRelativePathElement": ["address"],
     "ritual_list_make_QOpcUaRelativePathElement": ["address"],
     "ritual_list_add_QOpcUaRelativePathElement": [
       "nothing", "address", "address"
@@ -60,7 +61,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaRelativePathElement": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaRelativePathElement": ["address"],
     "ritual_list_meta_type_QOpcUaRelativePathElement": ["address"],
     "ritual_list_meta_sequence_QOpcUaRelativePathElement": ["address"]
   }

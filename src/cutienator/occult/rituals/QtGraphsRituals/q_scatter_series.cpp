@@ -107,10 +107,10 @@ public:
   //  QAbstractSeries::SeriesType QScatterSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScatterSeriesCall0 call = reinterpret_cast<CuteQScatterSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall0 cuteCall = reinterpret_cast<CuteQScatterSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
     return QScatterSeries::type();
   }
@@ -118,10 +118,10 @@ public:
   //  void QScatterSeries::componentComplete()
   void componentComplete() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQScatterSeriesCall1 call = reinterpret_cast<CuteQScatterSeriesCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall1 cuteCall = reinterpret_cast<CuteQScatterSeriesCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QScatterSeries::componentComplete();
   }
@@ -129,10 +129,10 @@ public:
   //  void QAbstractSeries::classBegin()
   void classBegin() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQScatterSeriesCall2 call = reinterpret_cast<CuteQScatterSeriesCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall2 cuteCall = reinterpret_cast<CuteQScatterSeriesCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSeries::classBegin();
   }
@@ -141,10 +141,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQScatterSeriesCall3 call = reinterpret_cast<CuteQScatterSeriesCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall3 cuteCall = reinterpret_cast<CuteQScatterSeriesCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -154,10 +154,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQScatterSeriesCall4 call = reinterpret_cast<CuteQScatterSeriesCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall4 cuteCall = reinterpret_cast<CuteQScatterSeriesCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -167,10 +167,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQScatterSeriesCall5 call = reinterpret_cast<CuteQScatterSeriesCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall5 cuteCall = reinterpret_cast<CuteQScatterSeriesCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -180,10 +180,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQScatterSeriesCall6 call = reinterpret_cast<CuteQScatterSeriesCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall6 cuteCall = reinterpret_cast<CuteQScatterSeriesCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -193,10 +193,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQScatterSeriesCall7 call = reinterpret_cast<CuteQScatterSeriesCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall7 cuteCall = reinterpret_cast<CuteQScatterSeriesCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -206,10 +206,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQScatterSeriesCall8 call = reinterpret_cast<CuteQScatterSeriesCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall8 cuteCall = reinterpret_cast<CuteQScatterSeriesCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -219,10 +219,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQScatterSeriesCall9 call = reinterpret_cast<CuteQScatterSeriesCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScatterSeriesCall9 cuteCall = reinterpret_cast<CuteQScatterSeriesCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -330,33 +330,10 @@ QAbstractSeries::SeriesType ritual_ZNK14QScatterSeries4typeEv(
   return self->type();
 }
 
-//  QScatterSeries::QScatterSeries(QScatterSeriesPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QScatterSeries *ritual_ZN14QScatterSeriesC1ER21QScatterSeriesPrivateP7QObject(
-    QScatterSeriesPrivate *dd,
-    QObject *parent) {
-  return new CuteQScatterSeries(*dd, parent);
-}
-
 //  void QScatterSeries::componentComplete()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QScatterSeries17componentCompleteEv(QScatterSeries *self) {
   self->componentComplete();
-}
-
-//  QScatterSeriesPrivate *QScatterSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QScatterSeriesPrivate *ritual_ZN14QScatterSeries6d_funcEv(
-    QScatterSeries *self) {
-  return self->d_func();
-}
-
-//  const QScatterSeriesPrivate *QScatterSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScatterSeriesPrivate *ritual_ZNK14QScatterSeries6d_funcEv(
-    const QScatterSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQScatterSeries, for the function named

@@ -8,6 +8,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslDiffieHellmanParameters
 //      QSslDiffieHellmanParameters::defaultParameters()
@@ -128,15 +129,6 @@ QString *ritual_ZNK27QSslDiffieHellmanParameters11errorStringEv(
   return new QString(self->errorString());
 }
 
-//  bool QSslDiffieHellmanParameters::isEqual(const
-//      QSslDiffieHellmanParameters &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK27QSslDiffieHellmanParameters7isEqualERKS_(
-    const QSslDiffieHellmanParameters *self,
-    const QSslDiffieHellmanParameters *other) {
-  return self->isEqual(*other);
-}
-
 //  bool operator==(const QSslDiffieHellmanParameters &lhs, const
 //      QSslDiffieHellmanParameters &rhs)
 extern "C" Q_DECL_EXPORT
@@ -165,45 +157,6 @@ QDebug *ritual_Zls6QDebugRK27QSslDiffieHellmanParameters(
   return new QDebug(operator<<(*debug, *dhparam));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
-
-#endif  // !defined(QT_NO_SSL)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(ssl)
-#if !defined(QT_NO_SSL)
-
-//  reads the data member QSslDiffieHellmanParametersPrivate *
-//      QSslDiffieHellmanParameters::d
-extern "C" Q_DECL_EXPORT
-QSslDiffieHellmanParametersPrivate *ritual_get_27QSslDiffieHellmanParameters1d(
-    QSslDiffieHellmanParameters *self) {
-  return self->d;
-}
-
-//  writes the data member QSslDiffieHellmanParametersPrivate *
-//      QSslDiffieHellmanParameters::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_27QSslDiffieHellmanParameters1d(
-    QSslDiffieHellmanParameters *self,
-    QSslDiffieHellmanParametersPrivate *value) {
-  self->d = value;
-}
-
-#endif  // !defined(QT_NO_SSL)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(ssl)
-#if !defined(QT_NO_SSL)
 
 //  the QMetaType of QSslDiffieHellmanParameters, as QMetaType::fromType
 //      gives it

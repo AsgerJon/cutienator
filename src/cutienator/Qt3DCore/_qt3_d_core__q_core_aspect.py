@@ -13,13 +13,13 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,10 +39,9 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
   -----------
 
   Every function of Qt's Qt3DCore::QCoreAspect that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'calculateBoundingVolumeJob', 'd_func', 'executeCommand', 'onRegistered',
-  'onUnregistered', 'onEngineStartup', 'frameDone'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'calculateBoundingVolumeJob'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,17 +52,11 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QCoreAspect::~QCoreAspect()': the destructor: Python
     never removes a C++ Qt3DCore::QCoreAspect.
-  - Qt's 'const QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func() const':
-    takes in Python what 'QCoreAspectPrivate
-    *Qt3DCore::QCoreAspect::d_func()' takes.
-  - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
-    Qt3DCore::QCoreAspect::jobsToExecute(qint64 time)': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  10 of the 17 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -239,7 +232,7 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DCore::QCoreAspect::QCoreAspect(QObject *parent)
     self._noteCreation(QCoreAspect, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore11QCoreAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,107 +254,3 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DCore.QCoreAspectPrivate]:
-    """
-    Calls Qt's 'QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QCoreAspectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore11QCoreAspect6d_funcEv')
-    return Qt3DCore.QCoreAspectPrivate._cuteAt(address)
-
-  @overload(QStringList)
-  def executeCommand(self, args: QStringList) -> QVariant:
-    """
-    Calls Qt's 'QVariant Qt3DCore::QCoreAspect::executeCommand(const
-    QStringList &args)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#executeCommand
-
-    Parameters
-    ----------
-
-    args : QStringList
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  QVariant Qt3DCore::QCoreAspect::executeCommand(const QStringList
-    #      &args)
-    ritual = (
-        'ritual_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QS'
-          'tringE')
-    address = self.uglySide.call(ritual, self._valueOf(args))
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
-
-  def onRegistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QCoreAspect::onRegistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#onRegistered
-    """
-    #  void Qt3DCore::QCoreAspect::onRegistered()
-    ritual = 'ritual_ZN8Qt3DCore11QCoreAspect12onRegisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore11QCoreAspect12onRegisteredEv'
-    self.uglySide.call(ritual)
-
-  def onUnregistered(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QCoreAspect::onUnregistered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#onUnregistered
-    """
-    #  void Qt3DCore::QCoreAspect::onUnregistered()
-    ritual = 'ritual_ZN8Qt3DCore11QCoreAspect14onUnregisteredEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore11QCoreAspect14onUnregisteredEv'
-    self.uglySide.call(ritual)
-
-  def onEngineStartup(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QCoreAspect::onEngineStartup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#onEngineStartup
-    """
-    #  void Qt3DCore::QCoreAspect::onEngineStartup()
-    ritual = 'ritual_ZN8Qt3DCore11QCoreAspect15onEngineStartupEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore11QCoreAspect15onEngineStartupEv'
-    self.uglySide.call(ritual)
-
-  def frameDone(self) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QCoreAspect::frameDone()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html#frameDone
-    """
-    #  void Qt3DCore::QCoreAspect::frameDone()
-    ritual = 'ritual_ZN8Qt3DCore11QCoreAspect9frameDoneEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN8Qt3DCore11QCoreAspect9frameDoneEv'
-    self.uglySide.call(ritual)

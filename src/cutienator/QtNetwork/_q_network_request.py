@@ -54,7 +54,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkRequest that has a ritual and that Python
-  can call so far, 42 names in all: 'swap', '__eq__', '__ne__', 'url',
+  can call so far, 40 names in all: 'swap', '__eq__', '__ne__', 'url',
   'setUrl', 'headers', 'setHeaders', 'header', 'setHeader', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'setRawHeader', 'attribute', 'setAttribute',
   'sslConfiguration', 'setSslConfiguration', 'setOriginatingObject',
@@ -66,8 +66,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   'setTcpKeepAliveIdleTimeBeforeProbes', 'tcpKeepAliveIntervalBetweenProbes',
   'setTcpKeepAliveIntervalBetweenProbes', 'tcpKeepAliveProbeCount',
   'setTcpKeepAliveProbeCount', 'transferTimeout', 'setTransferTimeout',
-  'transferTimeoutAsDuration', 'doSetIdleTimeBeforeProbes',
-  'doSetIntervalBetweenProbes'. It can be made from Python, in 3 ways; see
+  'transferTimeoutAsDuration'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -88,7 +87,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 53 functions Qt declares: 3 not a gap.
+  5 of the 53 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -809,7 +808,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     #  void QNetworkRequest::setOriginatingObject(QObject *object)
     self.uglySide.call(
         'ritual_ZN15QNetworkRequest20setOriginatingObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(Priority)
@@ -1213,56 +1212,6 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     #  void QNetworkRequest::swap(QNetworkRequest &other)
     self.uglySide.call(
         'ritual_ZN15QNetworkRequest4swapERS_', self._addressOf(other),
-    )
-
-  @overload(int)
-  def doSetIdleTimeBeforeProbes(self, idle: int) -> None:
-    """
-    Calls Qt's 'void
-    QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::duration<int>
-    idle)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnetworkrequest.html#doSetIdleTimeBeforeProbes
-
-    Parameters
-    ----------
-
-    idle : int
-      A span of time, as the number of its steps, each step as long as Qt's
-      'std::chrono::duration<int>' says. Passed on as it is.
-    """
-    #  void QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::
-    #      duration<int> idle)
-    self.uglySide.call(
-        'ritual_ZN15QNetworkRequest25doSetIdleTimeBeforeProbesENSt6chrono8d'
-        'urationIiSt5ratioILl1ELl1EEEE',
-        idle,
-    )
-
-  @overload(int)
-  def doSetIntervalBetweenProbes(self, interval: int) -> None:
-    """
-    Calls Qt's 'void
-    QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::duration<int>
-    interval)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnetworkrequest.html#doSetIntervalBetweenProbes
-
-    Parameters
-    ----------
-
-    interval : int
-      A span of time, as the number of its steps, each step as long as Qt's
-      'std::chrono::duration<int>' says. Passed on as it is.
-    """
-    #  void QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::
-    #      duration<int> interval)
-    self.uglySide.call(
-        'ritual_ZN15QNetworkRequest26doSetIntervalBetweenProbesENSt6chrono8'
-        'durationIiSt5ratioILl1ELl1EEEE',
-        interval,
     )
 
 

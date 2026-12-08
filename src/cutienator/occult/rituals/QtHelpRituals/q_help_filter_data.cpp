@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qversionnumber.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QHelpFilterData::QHelpFilterData()
 extern "C" Q_DECL_EXPORT
@@ -91,12 +92,6 @@ QList<QVersionNumber> *ritual_ZNK15QHelpFilterData8versionsEv(
     const QHelpFilterData *self) {
   return new QList<QVersionNumber>(self->versions());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QHelpFilterData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

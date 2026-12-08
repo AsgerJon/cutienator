@@ -44,6 +44,23 @@
     "ritual_ZNK27QDesignerWidgetBoxInterface6Widget6isNullEv": [
       "bool", "address"
     ],
-    "ritual_meta_type_QDesignerWidgetBoxInterface_Widget": ["address"]
+    "ritual_meta_type_QDesignerWidgetBoxInterface_Widget": ["address"],
+    "ritual_list_make_QDesignerWidgetBoxInterface__Widget": ["address"],
+    "ritual_list_add_QDesignerWidgetBoxInterface__Widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDesignerWidgetBoxInterface__Widget": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QDesignerWidgetBoxInterface__Widget": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDesignerWidgetBoxInterface__Widget": [
+      "nothing", "address"
+    ],
+    "ritual_list_meta_type_QDesignerWidgetBoxInterface__Widget": ["address"],
+    "ritual_list_meta_sequence_QDesignerWidgetBoxInterface__Widget": [
+      "address"
+    ]
   }
 }

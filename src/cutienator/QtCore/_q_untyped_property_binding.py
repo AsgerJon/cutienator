@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,9 +46,7 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QUntypedPropertyBinding that has a ritual and that
   Python can call so far, 3 names in all: 'isNull', 'error', 'valueMetaType'.
-  It can be made from Python, in 4 ways; see '__init__'. The data members of
-  Qt's QUntypedPropertyBinding that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +67,7 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 a template.
+  2 of the 12 functions Qt declares: 1 a template; 1 not a gap.
 
   What to expect
   --------------
@@ -109,32 +105,12 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QUntypedPropertyBinding, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> QPropertyBindingPrivatePtr:
-    """
-    Reads Qt's data member 'QPropertyBindingPrivatePtr
-    QUntypedPropertyBinding::d' in place: what it gives stands for the member
-    itself, and a change made through it changes this
-    QUntypedPropertyBinding. It keeps this object alive while it is held.
-    """
-    #  reads the data member QPropertyBindingPrivatePtr
-    #      QUntypedPropertyBinding::d
-    address = self.uglySide.call('ritual_get_23QUntypedPropertyBinding1d')
-    from . import QPropertyBindingPrivatePtr
-    return QPropertyBindingPrivatePtr._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -190,22 +166,6 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QPropertyBindingPrivatePtr) -> None:
-    """
-    Writes Qt's data member 'QPropertyBindingPrivatePtr
-    QUntypedPropertyBinding::d'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QPropertyBindingPrivatePtr
-    if not isinstance(value, QPropertyBindingPrivatePtr):
-      raise TypeException('d', value, QPropertyBindingPrivatePtr)
-    #  writes the data member QPropertyBindingPrivatePtr
-    #      QUntypedPropertyBinding::d
-    self.uglySide.call(
-        'ritual_set_23QUntypedPropertyBinding1d', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,32 +282,6 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
         'ingFunctionVTableEPvRK30QPropertyBindingSourceLocation',
         self._valueOf(metaType), vtable, function[0],
         self._valueOf(location),
-    ))
-
-  @overload(object)
-  def __init__(self, priv: object) -> None:
-    """
-    Notes what was given, for Qt's
-    'QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/quntypedpropertybinding.html
-
-    Parameters
-    ----------
-
-    priv : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-    """
-    #  QUntypedPropertyBinding::QUntypedPropertyBinding(void *priv)
-    priv = self._memoryOf(priv, None, True)
-    self._noteCreation(QUntypedPropertyBinding, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QUntypedPropertyBindingC1EPv', priv[0],
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

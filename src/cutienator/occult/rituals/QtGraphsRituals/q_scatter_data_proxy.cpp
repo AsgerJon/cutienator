@@ -258,26 +258,8 @@ QString *ritual_ZN17QScatterDataProxy2trEPKcS1_i(
   return new QString(QScatterDataProxy::tr(s, c, n));
 }
 
-//  QScatterDataProxyPrivate *QScatterDataProxy::d_func()
-extern "C" Q_DECL_EXPORT
-QScatterDataProxyPrivate *ritual_ZN17QScatterDataProxy6d_funcEv(
-    QScatterDataProxy *self) {
-  return self->d_func();
-}
 
-//  const QScatterDataProxyPrivate *QScatterDataProxy::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScatterDataProxyPrivate *ritual_ZNK17QScatterDataProxy6d_funcEv(
-    const QScatterDataProxy *self) {
-  return self->d_func();
-}
 
-//  void QScatterDataProxy::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QScatterDataProxy24qt_qmlMarker_uncreatableEv(
-    QScatterDataProxy *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QScatterDataProxy::QScatterDataProxy(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -454,14 +436,6 @@ void ritual_ZN17QScatterDataProxy13itemsInsertedExx(
   self->itemsInserted(startIndex, count);
 }
 
-//  QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QScatterDataProxy *ritual_ZN17QScatterDataProxyC1ER24QScatterDataProxyPrivateP7QObject(
-    QScatterDataProxyPrivate *d,
-    QObject *parent) {
-  return new CuteQScatterDataProxy(*d, parent);
-}
 
 //  a Python function taken by a CuteQScatterDataProxy, for the function
 //      named by the key

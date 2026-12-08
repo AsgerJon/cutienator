@@ -84,9 +84,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     QThread or the QCoreApplication the locker operates on.
   """
 
-  #  The enums Qt writes inside QEventLoopLocker, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
   class Type(CuteNum, scoped=True):
     """
     The enum 'QEventLoopLocker::Type' of Qt, with the 3 names Qt gives in it.
@@ -115,12 +112,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QEventLoopLocker, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  p = Field()
 
   #  Virtual Variables
 
@@ -128,62 +119,9 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @p.GET
-  def _getP(self) -> int:
-    """
-    Reads Qt's data member 'quintptr QEventLoopLocker::p'.
-    """
-    #  reads the data member quintptr QEventLoopLocker::p
-    return self.uglySide.call('ritual_get_16QEventLoopLocker1p')
-
-  def type(self) -> Type:
-    """
-    Calls Qt's 'Type QEventLoopLocker::type() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qeventlooplocker.html#type
-
-    Returns
-    -------
-
-    Type
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'Type(number)' gives.
-    """
-    #  Type QEventLoopLocker::type() const
-    return QEventLoopLocker.Type(self.uglySide.call(
-        'ritual_ZNK16QEventLoopLocker4typeEv',
-    ))
-
-  def pointer(self) -> Optional[int]:
-    """
-    Calls Qt's 'void *QEventLoopLocker::pointer() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qeventlooplocker.html#pointer
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
-    """
-    #  void *QEventLoopLocker::pointer() const
-    return self.uglySide.call('ritual_ZNK16QEventLoopLocker7pointerEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @p.SET
-  def _setP(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quintptr QEventLoopLocker::p'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('p', value, int)
-    #  writes the data member quintptr QEventLoopLocker::p
-    self.uglySide.call('ritual_set_16QEventLoopLocker1p', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -44,8 +44,8 @@ class QCanBus(QObject):
 
   Every function of Qt's QCanBus that has a ritual and that Python can call
   so far, 6 names in all: 'metaObject', 'tr', 'instance', 'plugins',
-  'availableDevices', 'createDevice'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'availableDevices', 'createDevice'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +58,7 @@ class QCanBus(QObject):
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 14 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -146,12 +146,6 @@ class QCanBus(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanBus'
-
-  #  What C++ makes a QCanBus of, unasked, where a QCanBus is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QCanBus is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -332,29 +326,6 @@ class QCanBus(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's 'QCanBus::QCanBus(QObject *parent)', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanbus.html#QCanBus
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QCanBus::QCanBus(QObject *parent)
-    self._noteCreation(QCanBus, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN7QCanBusC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -38,9 +38,9 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
   -----------
 
   Every function of Qt's Qt3DCore::QSkeleton that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'rootJoint',
-  'setRootJoint', 'rootJointChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'rootJoint',
+  'setRootJoint', 'rootJointChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,13 +51,11 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QSkeleton::~QSkeleton()': the destructor: Python never
     removes a C++ Qt3DCore::QSkeleton.
-  - Qt's 'const QSkeletonPrivate *Qt3DCore::QSkeleton::d_func() const': takes
-    in Python what 'QSkeletonPrivate *Qt3DCore::QSkeleton::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -299,20 +297,3 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
         'ritual_ZN8Qt3DCore9QSkeleton16rootJointChangedEPNS_6QJointE',
         self._addressOf(rootJoint),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QSkeletonPrivate]:
-    """
-    Calls Qt's 'QSkeletonPrivate *Qt3DCore::QSkeleton::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qskeleton.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QSkeletonPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSkeletonPrivate *Qt3DCore::QSkeleton::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore9QSkeleton6d_funcEv')
-    return Qt3DCore.QSkeletonPrivate._cuteAt(address)

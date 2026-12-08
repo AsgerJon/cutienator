@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QObject, QSet
+from ..QtCore import QObject
 from ..QtGui import QWindow
 from . import QSGRendererInterface
 
@@ -27,12 +27,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QRunnable
   from ..QtGui import QAccessibleInterface, QCloseEvent, QColor, QExposeEvent
   from ..QtGui import QFocusEvent, QHideEvent, QImage, QKeyEvent, QMouseEvent
-  from ..QtGui import QResizeEvent, QRhi, QRhiSwapChain, QRhiTexture, QScreen
-  from ..QtGui import QShowEvent, QTabletEvent, QWheelEvent
+  from ..QtGui import QResizeEvent, QShowEvent, QTabletEvent, QWheelEvent
   from ..QtQml import QQmlIncubationController
-  from . import QQuickCloseEvent, QQuickGraphicsConfiguration
-  from . import QQuickGraphicsDevice, QQuickItem, QQuickRenderControl
-  from . import QQuickRenderTarget, QQuickWindowPrivate, QSGImageNode
+  from . import QQuickGraphicsConfiguration, QQuickGraphicsDevice, QQuickItem
+  from . import QQuickRenderControl, QQuickRenderTarget, QSGImageNode
   from . import QSGNinePatchNode, QSGRectangleNode, QSGTextNode, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,16 +45,12 @@ else:
   QImage = WAIT['QImage']
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
-  QQuickCloseEvent = WAIT['QQuickCloseEvent']
   QQuickGraphicsConfiguration = WAIT['QQuickGraphicsConfiguration']
   QQuickGraphicsDevice = WAIT['QQuickGraphicsDevice']
   QQuickRenderControl = WAIT['QQuickRenderControl']
   QQuickRenderTarget = WAIT['QQuickRenderTarget']
-  QQuickWindowPrivate = WAIT['QQuickWindowPrivate']
   QResizeEvent = WAIT['QResizeEvent']
-  QRhiTexture = WAIT['QRhiTexture']
   QRunnable = WAIT['QRunnable']
-  QScreen = WAIT['QScreen']
   QShowEvent = WAIT['QShowEvent']
   QTabletEvent = WAIT['QTabletEvent']
   QWheelEvent = WAIT['QWheelEvent']
@@ -78,34 +72,31 @@ class QQuickWindow(QWindow):
   -----------
 
   Every function of Qt's QQuickWindow that has a ritual and that Python can
-  call so far, 90 names in all: 'metaObject', 'tr', 'd_func', 'contentItem',
+  call so far, 78 names in all: 'metaObject', 'tr', 'contentItem',
   'activeFocusItem', 'focusObject', 'mouseGrabberItem', 'grabWindow',
   'setRenderTarget', 'renderTarget', 'graphicsStateInfo',
   'beginExternalCommands', 'endExternalCommands', 'incubationController',
-  'accessibleRoot', 'createTextureFromImage', 'createTextureFromRhiTexture',
-  'setColor', 'color', 'hasDefaultAlphaBuffer', 'setDefaultAlphaBuffer',
-  'setPersistentGraphics', 'isPersistentGraphics', 'setPersistentSceneGraph',
+  'accessibleRoot', 'createTextureFromImage', 'setColor', 'color',
+  'hasDefaultAlphaBuffer', 'setDefaultAlphaBuffer', 'setPersistentGraphics',
+  'isPersistentGraphics', 'setPersistentSceneGraph',
   'isPersistentSceneGraph', 'isSceneGraphInitialized', 'scheduleRenderJob',
   'effectiveDevicePixelRatio', 'rendererInterface', 'setGraphicsApi',
   'graphicsApi', 'setSceneGraphBackend', 'sceneGraphBackend',
   'setGraphicsDevice', 'graphicsDevice', 'setGraphicsConfiguration',
   'graphicsConfiguration', 'createRectangleNode', 'createImageNode',
   'createNinePatchNode', 'createTextNode', 'textRenderType',
-  'setTextRenderType', 'rhi', 'swapChain', 'frameSwapped',
-  'sceneGraphInitialized', 'sceneGraphInvalidated', 'beforeSynchronizing',
-  'afterSynchronizing', 'beforeRendering', 'afterRendering',
-  'afterAnimating', 'sceneGraphAboutToStop', 'closing', 'colorChanged',
-  'activeFocusItemChanged', 'sceneGraphError', 'beforeRenderPassRecording',
-  'afterRenderPassRecording', 'paletteChanged', 'paletteCreated',
-  'beforeFrameBegin', 'afterFrameEnd', 'devicePixelRatioChanged', 'update',
-  'releaseResources', 'exposeEvent', 'resizeEvent', 'showEvent', 'hideEvent',
-  'closeEvent', 'focusInEvent', 'focusOutEvent', 'event', 'keyPressEvent',
-  'keyReleaseEvent', 'mousePressEvent', 'mouseReleaseEvent',
-  'mouseDoubleClickEvent', 'mouseMoveEvent', 'wheelEvent', 'tabletEvent',
-  'maybeUpdate', 'cleanupSceneGraph', 'physicalDpiChanged',
-  'handleScreenChanged', 'runJobsAfterSwap', 'handleApplicationStateChanged',
-  'handleFontDatabaseChanged'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  'setTextRenderType', 'frameSwapped', 'sceneGraphInitialized',
+  'sceneGraphInvalidated', 'beforeSynchronizing', 'afterSynchronizing',
+  'beforeRendering', 'afterRendering', 'afterAnimating',
+  'sceneGraphAboutToStop', 'colorChanged', 'activeFocusItemChanged',
+  'sceneGraphError', 'beforeRenderPassRecording', 'afterRenderPassRecording',
+  'paletteChanged', 'paletteCreated', 'beforeFrameBegin', 'afterFrameEnd',
+  'devicePixelRatioChanged', 'update', 'releaseResources', 'exposeEvent',
+  'resizeEvent', 'showEvent', 'hideEvent', 'closeEvent', 'focusInEvent',
+  'focusOutEvent', 'event', 'keyPressEvent', 'keyReleaseEvent',
+  'mousePressEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
+  'mouseMoveEvent', 'wheelEvent', 'tabletEvent'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,8 +105,6 @@ class QQuickWindow(QWindow):
     inner workings.
   - Qt's 'int QQuickWindow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuickWindowPrivate *QQuickWindow::d_func() const': takes in
-    Python what 'QQuickWindowPrivate *QQuickWindow::d_func()' takes.
   - Qt's 'QQuickWindow::~QQuickWindow()': the destructor: Python never
     removes a C++ QQuickWindow.
   - Qt's 'QQmlInfo operator<<(QQmlInfo info, const QQuickWindow *window)': an
@@ -124,7 +113,7 @@ class QQuickWindow(QWindow):
   What has no ritual
   ------------------
 
-  4 of the 104 functions Qt declares: 2 not a gap; 2 forbidden.
+  19 of the 104 functions Qt declares: 17 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -648,12 +637,6 @@ class QQuickWindow(QWindow):
       'afterFrameEnd', 'devicePixelRatioChanged',
   )
 
-  #  What C++ makes a QQuickWindow of, unasked, where a QQuickWindow is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QQuickWindow is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QQuickWindowPrivate',)
-
   #  A C++ QQuickWindow Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -900,51 +883,6 @@ class QQuickWindow(QWindow):
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
-  @overload(QRhiTexture)
-  @overload(NoneType)
-  @overload(QRhiTexture, CreateTextureOptions)
-  @overload(NoneType, CreateTextureOptions)
-  def createTextureFromRhiTexture(
-      self,
-      texture: Optional[QRhiTexture],
-      options: CreateTextureOptions = CreateTextureOptions(),
-  ) -> Optional[QSGTexture]:
-    """
-    Calls Qt's 'QSGTexture
-    *QQuickWindow::createTextureFromRhiTexture(QRhiTexture *texture,
-    CreateTextureOptions options) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#createTextureFromRhiTexture
-
-    Parameters
-    ----------
-
-    texture : Optional[QRhiTexture]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    options : CreateTextureOptions
-      Passed on as its number. May be left out, as in Qt: it is then
-      CreateTextureOptions().
-
-    Returns
-    -------
-
-    Optional[QSGTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
-    #      *texture, CreateTextureOptions options) const
-    address = self.uglySide.call(
-        'ritual_ZNK12QQuickWindow27createTextureFromRhiTextureEP11QRhiTextu'
-        're6QFlagsINS_19CreateTextureOptionEE',
-        self._addressOf(texture), options.value,
-    )
-    from . import QSGTexture
-    return QSGTexture._cuteAt(address)
-
   def color(self) -> QColor:
     """
     Calls Qt's 'QColor QQuickWindow::color() const'.
@@ -1156,42 +1094,6 @@ class QQuickWindow(QWindow):
     from . import QSGTextNode
     return QSGTextNode._cuteAt(address)
 
-  def rhi(self) -> Optional[QRhi]:
-    """
-    Calls Qt's 'QRhi *QQuickWindow::rhi() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#rhi
-
-    Returns
-    -------
-
-    Optional[QRhi]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhi *QQuickWindow::rhi() const
-    address = self.uglySide.call('ritual_ZNK12QQuickWindow3rhiEv')
-    from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
-
-  def swapChain(self) -> Optional[QRhiSwapChain]:
-    """
-    Calls Qt's 'QRhiSwapChain *QQuickWindow::swapChain() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#swapChain
-
-    Returns
-    -------
-
-    Optional[QRhiSwapChain]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiSwapChain *QQuickWindow::swapChain() const
-    address = self.uglySide.call('ritual_ZNK12QQuickWindow9swapChainEv')
-    from ..QtGui import QRhiSwapChain
-    return QRhiSwapChain._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1382,72 +1284,6 @@ class QQuickWindow(QWindow):
         self._addressOf(renderControl),
     ))
 
-  @overload(QQuickWindowPrivate)
-  @overload(QQuickWindowPrivate, QWindow)
-  @overload(QQuickWindowPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickWindowPrivate,
-      parent: Optional[QWindow] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
-
-    Parameters
-    ----------
-
-    dd : QQuickWindowPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)
-    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP7QWindow',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
-  @overload(QQuickWindowPrivate, QQuickRenderControl)
-  def __init__(
-      self,
-      dd: QQuickWindowPrivate,
-      control: Optional[QQuickRenderControl],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QQuickRenderControl
-    *control)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
-
-    Parameters
-    ----------
-
-    dd : QQuickWindowPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    control : Optional[QQuickRenderControl]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd,
-    #      QQuickRenderControl *control)
-    self._noteCreation(QQuickWindow, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP19QQuickRenderCon'
-        'trol',
-        self._addressOf(dd), self._addressOf(control),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1467,24 +1303,6 @@ class QQuickWindow(QWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQuickWindowPrivate]:
-    """
-    Calls Qt's 'QQuickWindowPrivate *QQuickWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickWindowPrivate *QQuickWindow::d_func()
-    address = self.uglySide.call('ritual_ZN12QQuickWindow6d_funcEv')
-    from . import QQuickWindowPrivate
-    return QQuickWindowPrivate._cuteAt(address)
 
   def grabWindow(self) -> QImage:
     """
@@ -1572,7 +1390,7 @@ class QQuickWindow(QWindow):
     self.uglySide.call(
         'ritual_ZN12QQuickWindow17scheduleRenderJobEP9QRunnableNS_11RenderS'
         'tageE',
-        self._addressOf(job, 'QRunnable'), schedule.value,
+        self._addressOf(job), schedule.value,
     )
 
   def frameSwapped(self) -> None:
@@ -1660,27 +1478,6 @@ class QQuickWindow(QWindow):
     """
     #  void QQuickWindow::sceneGraphAboutToStop()
     self.uglySide.call('ritual_ZN12QQuickWindow21sceneGraphAboutToStopEv')
-
-  @overload(QQuickCloseEvent)
-  @overload(NoneType)
-  def closing(self, close: Optional[QQuickCloseEvent]) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::closing(QQuickCloseEvent *close)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#closing
-
-    Parameters
-    ----------
-
-    close : Optional[QQuickCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickWindow::closing(QQuickCloseEvent *close)
-    self.uglySide.call(
-        'ritual_ZN12QQuickWindow7closingEP16QQuickCloseEvent',
-        self._addressOf(close),
-    )
 
   @overload(QColor)
   def colorChanged(self, a0: QColor) -> None:
@@ -2163,132 +1960,3 @@ class QQuickWindow(QWindow):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow11tabletEventEP12QTabletEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def maybeUpdate(self) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::maybeUpdate()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#maybeUpdate
-    """
-    #  void QQuickWindow::maybeUpdate()
-    self.uglySide.call('ritual_ZN12QQuickWindow11maybeUpdateEv')
-
-  def cleanupSceneGraph(self) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::cleanupSceneGraph()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#cleanupSceneGraph
-    """
-    #  void QQuickWindow::cleanupSceneGraph()
-    self.uglySide.call('ritual_ZN12QQuickWindow17cleanupSceneGraphEv')
-
-  def physicalDpiChanged(self) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::physicalDpiChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#physicalDpiChanged
-    """
-    #  void QQuickWindow::physicalDpiChanged()
-    self.uglySide.call('ritual_ZN12QQuickWindow18physicalDpiChangedEv')
-
-  @overload(QScreen)
-  @overload(NoneType)
-  def handleScreenChanged(self, screen: Optional[QScreen]) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::handleScreenChanged(QScreen *screen)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#handleScreenChanged
-
-    Parameters
-    ----------
-
-    screen : Optional[QScreen]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickWindow::handleScreenChanged(QScreen *screen)
-    self.uglySide.call(
-        'ritual_ZN12QQuickWindow19handleScreenChangedEP7QScreen',
-        self._addressOf(screen),
-    )
-
-  def runJobsAfterSwap(self) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::runJobsAfterSwap()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#runJobsAfterSwap
-    """
-    #  void QQuickWindow::runJobsAfterSwap()
-    self.uglySide.call('ritual_ZN12QQuickWindow16runJobsAfterSwapEv')
-
-  @overload(Qt.ApplicationState)
-  def handleApplicationStateChanged(
-      self,
-      state: Qt.ApplicationState,
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QQuickWindow::handleApplicationStateChanged(Qt::ApplicationState state)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#handleApplicationStateChanged
-
-    Parameters
-    ----------
-
-    state : Qt.ApplicationState
-      Passed on as its number.
-    """
-    #  void QQuickWindow::handleApplicationStateChanged(Qt::ApplicationState
-    #      state)
-    self.uglySide.call(
-        'ritual_ZN12QQuickWindow29handleApplicationStateChangedEN2Qt16Appli'
-        'cationStateE',
-        state.value,
-    )
-
-  def handleFontDatabaseChanged(self) -> None:
-    """
-    Calls Qt's 'void QQuickWindow::handleFontDatabaseChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwindow.html#handleFontDatabaseChanged
-    """
-    #  void QQuickWindow::handleFontDatabaseChanged()
-    self.uglySide.call(
-        'ritual_ZN12QQuickWindow25handleFontDatabaseChangedEv',
-    )
-
-
-#  Qt's 'QSet<QQuickWindow *>': the set of QQuickWindow, which
-#  'QSet[QQuickWindow]' gives. It is made here, so that there is one as soon
-#  as there can be a QQuickWindow.
-QSet.createSpecialization(
-    QQuickWindow, 'address',
-    make='ritual_qset_make_QQuickWindow_ptr',
-    add='ritual_qset_add_QQuickWindow_ptr',
-    size='ritual_qset_size_QQuickWindow_ptr',
-    at='ritual_qset_at_QQuickWindow_ptr',
-    drop='ritual_qset_drop_QQuickWindow_ptr',
-)
-
-
-#  Qt's 'QHash<QQuickWindow *, QBackingStore *>', which 'QHash[QQuickWindow,
-#  QBackingStore]' gives. It is completed here, in the file of the class
-#  whose rituals it has.
-from ..QtGui import QBackingStore
-QHash.createSpecialization(
-    QQuickWindow, QBackingStore, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    put='ritual_map_put_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    size='ritual_map_size_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    key='ritual_map_key_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    value='ritual_map_value_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    has='ritual_map_has_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    get='ritual_map_get_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-    drop='ritual_map_drop_QHash_QQuickWindow_ptr_QBackingStore_ptr',
-)

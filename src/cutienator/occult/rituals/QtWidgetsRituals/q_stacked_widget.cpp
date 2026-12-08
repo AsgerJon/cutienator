@@ -7,6 +7,7 @@
 #include <QtWidgets/qstackedwidget.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1098,20 +1099,6 @@ bool ritual_ZN14QStackedWidget5eventEP6QEvent(
     QStackedWidget *self,
     QEvent *e) {
   return self->event(e);
-}
-
-//  QStackedWidgetPrivate *QStackedWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QStackedWidgetPrivate *ritual_ZN14QStackedWidget6d_funcEv(
-    QStackedWidget *self) {
-  return self->d_func();
-}
-
-//  const QStackedWidgetPrivate *QStackedWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStackedWidgetPrivate *ritual_ZNK14QStackedWidget6d_funcEv(
-    const QStackedWidget *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQStackedWidget, for the function named

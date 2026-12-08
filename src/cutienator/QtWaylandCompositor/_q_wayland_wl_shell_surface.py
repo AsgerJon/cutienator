@@ -215,7 +215,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface14appendFunctionEP16QQmlListPrope'
         'rtyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -436,6 +436,16 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QWaylandWlShellSurface'
 
   #  The functions Qt calls itself that QWaylandWlShellSurface is the first
+  #  to declare and that cannot be handed to Python yet, each as Qt declares
+  #  it. A class of a program that writes one of them anew is refused, since
+  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'initialize': (
+          'void QWaylandWlShellSurface::initialize()',
+      ),
+  }
+
+  #  The functions Qt calls itself that QWaylandWlShellSurface is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -455,11 +465,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
                 'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
            )),
       ),
-      'initialize': (
-          ('_ZN22QWaylandWlShellSurface10initializeEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
   }
 
   #  Fallback Variables
@@ -467,34 +472,12 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandWlShellSurface, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *>
-    QWaylandWlShellSurface::m_children' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QWaylandWlShellSurface. It keeps this object alive while it is held.
-    """
-    #  reads the data member QList<QObject *>
-    #      QWaylandWlShellSurface::m_children
-    address = self.uglySide.call(
-        'ritual_get_22QWaylandWlShellSurface10m_children',
-    )
-    from ..QtCore import QObject
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -616,25 +599,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *>
-    QWaylandWlShellSurface::m_children'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    from ..QtCore import QObject
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *>
-    #      QWaylandWlShellSurface::m_children
-    self.uglySide.call(
-        'ritual_set_22QWaylandWlShellSurface10m_children',
-        self._valueOf(value),
-    )
 
   def setDefaultToplevel(self) -> None:
     """
@@ -877,23 +841,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandWlShellSurfacePrivate
-    *QWaylandWlShellSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandWlShellSurfacePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()
-    return self.uglySide.call('ritual_ZN22QWaylandWlShellSurface6d_funcEv')
-
   @overload(QWaylandWlShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandWlShell, NoneType, QWaylandResource)
   @overload(NoneType, QWaylandSurface, QWaylandResource)
@@ -935,20 +882,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         self._valueOf(resource),
     )
 
-  @overload()
-  def initialize(self) -> None:
-    """
-    Calls Qt's 'void QWaylandWlShellSurface::initialize()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#initialize
-    """
-    #  void QWaylandWlShellSurface::initialize()
-    ritual = 'ritual_ZN22QWaylandWlShellSurface10initializeEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN22QWaylandWlShellSurface10initializeEv'
-    self.uglySide.call(ritual)
-
   @overload(QSizeF, QPointF, ResizeEdge)
   def sizeForResize(
       self,
@@ -988,7 +921,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN22QWaylandWlShellSurface13sizeForResizeERK6QSizeFRK7QPoin'
         'tFNS_10ResizeEdgeE',
-        self._valueOf(size), self._valueOf(delta, 'QPointF'), edges.value,
+        self._valueOf(size), self._valueOf(delta), edges.value,
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)

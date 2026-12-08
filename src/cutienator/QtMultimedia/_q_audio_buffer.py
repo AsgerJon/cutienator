@@ -19,7 +19,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from . import QAudioFormat
@@ -179,63 +179,6 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  qint64 QAudioBuffer::startTime() const
     return self.uglySide.call('ritual_ZNK12QAudioBuffer9startTimeEv')
-
-  def constData(self) -> Optional[int]:
-    """
-    Calls Qt's 'const void *QAudioBuffer::constData() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#constData
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'const void *', as a number; None when Qt
-      gave back no address.
-    """
-    #  const void *QAudioBuffer::constData() const
-    return self.uglySide.call('ritual_ZNK12QAudioBuffer9constDataEv')
-
-  def data(self) -> memoryview:
-    """
-    Calls Qt's 'void *QAudioBuffer::data()', and gives the bytes of the
-    sound it points at as a 'memoryview', which Python can read and
-    write.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#data
-
-    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
-    writes no function that gives 'void *'; see
-    'bin/dev_tooling/by_hand.txt'.
-
-    It is Qt's 'data()', not 'data() const': as in C++ on a buffer that
-    is not const, the buffer first gets bytes of its own, where it shares
-    them with another QAudioBuffer, so what is written into the view
-    changes this buffer alone.
-
-    The view is 'byteCount' long: 'frameCount' frames, each of
-    'channelCount' samples of the 'sampleFormat' of its 'format', one
-    after the other. The view holds the buffer, so the buffer lives at
-    least as long as the view. As Qt's pointer, it shows the bytes the
-    buffer has at the call: once the buffer shares them again, as when
-    it is handed to Qt, take a new view before writing into it.
-
-    Returns
-    -------
-
-    memoryview
-      The bytes of the sound, of the format 'B'. Empty for a buffer that
-      is not valid, which has no bytes and for which Qt gives no pointer.
-    """
-    #  void *QAudioBuffer::data()
-    address = self.uglySide.call('ritual_ZN12QAudioBuffer4dataEv')
-    size = self.byteCount()
-    if not address or not size:
-      return memoryview(bytearray())
-    sound = (ctypes.c_ubyte * size).from_address(address)
-    #  The array over Qt's bytes holds the buffer, and the view the array.
-    sound.buffer = self
-    return memoryview(sound).cast('B')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,3 +360,55 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  void QAudioBuffer::detach()
     self.uglySide.call('ritual_ZN12QAudioBuffer6detachEv')
+
+  @staticmethod
+  def constData(*__, **_) -> Never:
+    """
+    Qt's 'QAudioBuffer::constData': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QAudioBuffer.constData' has no cute function yet. Qt's "
+        "'QAudioBuffer::constData': a template: a pattern and no single "
+        "function.")
+
+  def data(self) -> memoryview:
+    """
+    Calls Qt's 'void *QAudioBuffer::data()', and gives the bytes of the
+    sound it points at as a 'memoryview', which Python can read and
+    write.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#data
+
+    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
+    writes no function that gives 'void *'; see
+    'bin/dev_tooling/by_hand.txt'.
+
+    It is Qt's 'data()', not 'data() const': as in C++ on a buffer that
+    is not const, the buffer first gets bytes of its own, where it shares
+    them with another QAudioBuffer, so what is written into the view
+    changes this buffer alone.
+
+    The view is 'byteCount' long: 'frameCount' frames, each of
+    'channelCount' samples of the 'sampleFormat' of its 'format', one
+    after the other. The view holds the buffer, so the buffer lives at
+    least as long as the view. As Qt's pointer, it shows the bytes the
+    buffer has at the call: once the buffer shares them again, as when
+    it is handed to Qt, take a new view before writing into it.
+
+    Returns
+    -------
+
+    memoryview
+      The bytes of the sound, of the format 'B'. Empty for a buffer that
+      is not valid, which has no bytes and for which Qt gives no pointer.
+    """
+    #  void *QAudioBuffer::data()
+    address = self.uglySide.call('ritual_ZN12QAudioBuffer4dataEv')
+    size = self.byteCount()
+    if not address or not size:
+      return memoryview(bytearray())
+    sound = (ctypes.c_ubyte * size).from_address(address)
+    #  The array over Qt's bytes holds the buffer, and the view the array.
+    sound.buffer = self
+    return memoryview(sound).cast('B')

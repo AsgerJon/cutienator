@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,9 +40,7 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSemaphoreReleaser that has a ritual and that Python
   can call so far, 3 names in all: 'swap', 'semaphore', 'cancel'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSemaphoreReleaser that Python can read are attributes, 2 in all: 'm_sem',
-  'm_n'; see the section 'NAMESPACE'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,37 +83,12 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSemaphoreReleaser, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_sem = Field()
-  m_n = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_sem.GET
-  def _getM_sem(self) -> Optional[QSemaphore]:
-    """
-    Reads Qt's data member 'QSemaphore * QSemaphoreReleaser::m_sem'.
-    """
-    #  reads the data member QSemaphore * QSemaphoreReleaser::m_sem
-    address = self.uglySide.call('ritual_get_18QSemaphoreReleaser5m_sem')
-    from . import QSemaphore
-    return QSemaphore._cuteAt(address)
-
-  @m_n.GET
-  def _getM_n(self) -> int:
-    """
-    Reads Qt's data member 'int QSemaphoreReleaser::m_n'.
-    """
-    #  reads the data member int QSemaphoreReleaser::m_n
-    return self.uglySide.call('ritual_get_18QSemaphoreReleaser3m_n')
 
   def semaphore(self) -> Optional[QSemaphore]:
     """
@@ -142,31 +113,6 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_sem.SET
-  def _setM_sem(self, value: QSemaphore) -> None:
-    """
-    Writes Qt's data member 'QSemaphore * QSemaphoreReleaser::m_sem'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QSemaphore
-    if not isinstance(value, (QSemaphore, NoneType)):
-      raise TypeException('m_sem', value, QSemaphore, NoneType)
-    #  writes the data member QSemaphore * QSemaphoreReleaser::m_sem
-    self.uglySide.call(
-        'ritual_set_18QSemaphoreReleaser5m_sem', self._addressOf(value),
-    )
-
-  @m_n.SET
-  def _setM_n(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSemaphoreReleaser::m_n'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_n', value, int)
-    #  writes the data member int QSemaphoreReleaser::m_n
-    self.uglySide.call('ritual_set_18QSemaphoreReleaser3m_n', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

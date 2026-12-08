@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QModbusClient
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QModbusRtuSerialClientPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QModbusRtuSerialClientPrivate = WAIT['QModbusRtuSerialClientPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,10 +39,10 @@ class QModbusRtuSerialClient(QModbusClient):
   -----------
 
   Every function of Qt's QModbusRtuSerialClient that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
   'interFrameDelay', 'setInterFrameDelay', 'turnaroundDelay',
-  'setTurnaroundDelay', 'close', 'open'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setTurnaroundDelay', 'close', 'open'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,16 +51,13 @@ class QModbusRtuSerialClient(QModbusClient):
     Qt's own inner workings.
   - Qt's 'int QModbusRtuSerialClient::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QModbusRtuSerialClientPrivate
-    *QModbusRtuSerialClient::d_func() const': takes in Python what
-    'QModbusRtuSerialClientPrivate *QModbusRtuSerialClient::d_func()' takes.
   - Qt's 'QModbusRtuSerialClient::~QModbusRtuSerialClient()': the destructor:
     Python never removes a C++ QModbusRtuSerialClient.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -139,12 +130,6 @@ class QModbusRtuSerialClient(QModbusClient):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusRtuSerialClient'
-
-  #  What C++ makes a QModbusRtuSerialClient of, unasked, where a
-  #  QModbusRtuSerialClient is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QModbusRtuSerialClient is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QModbusRtuSerialClientPrivate',)
 
   #  A C++ QModbusRtuSerialClient Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -289,44 +274,7 @@ class QModbusRtuSerialClient(QModbusClient):
     #  QModbusRtuSerialClient::QModbusRtuSerialClient(QObject *parent)
     self._noteCreation(QModbusRtuSerialClient, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN22QModbusRtuSerialClientC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QModbusRtuSerialClientPrivate)
-  @overload(QModbusRtuSerialClientPrivate, QObject)
-  @overload(QModbusRtuSerialClientPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QModbusRtuSerialClientPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QModbusRtuSerialClient::QModbusRtuSerialClient(
-    QModbusRtuSerialClientPrivate &dd, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmodbusrtuserialclient.html#QModbusRtuSerialClient
-
-    Parameters
-    ----------
-
-    dd : QModbusRtuSerialClientPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QModbusRtuSerialClient::QModbusRtuSerialClient(
-    #      QModbusRtuSerialClientPrivate &dd, QObject *parent)
-    self._noteCreation(QModbusRtuSerialClient, lambda: Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN22QModbusRtuSerialClientC1ER29QModbusRtuSerialClientPriva'
-        'teP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,27 +296,6 @@ class QModbusRtuSerialClient(QModbusClient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QModbusRtuSerialClientPrivate]:
-    """
-    Calls Qt's 'QModbusRtuSerialClientPrivate
-    *QModbusRtuSerialClient::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbusrtuserialclient.html#d_func
-
-    Returns
-    -------
-
-    Optional[QModbusRtuSerialClientPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QModbusRtuSerialClientPrivate *QModbusRtuSerialClient::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QModbusRtuSerialClient6d_funcEv',
-    )
-    from . import QModbusRtuSerialClientPrivate
-    return QModbusRtuSerialClientPrivate._cuteAt(address)
 
   def close(self) -> None:
     """

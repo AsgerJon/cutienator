@@ -4,6 +4,10 @@
 #if QT_CONFIG(rangemodel)
 #if !defined(Q_QDOC)
 #include <QtCore/qrangemodel.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qset.h>
+#include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QRangeModelDetails::ConnectionStorage::~ConnectionStorage()
 extern "C" Q_DECL_EXPORT
@@ -12,20 +16,18 @@ void ritual_ZN18QRangeModelDetails17ConnectionStorageD1Ev(
   delete self;
 }
 
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
-
 //  QRangeModelDetails::ConnectionStorage::ConnectionStorage()
 extern "C" Q_DECL_EXPORT
 QRangeModelDetails::ConnectionStorage *ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev() {
   return new QRangeModelDetails::ConnectionStorage();
+}
+
+//  QRangeModelDetails::ConnectionStorage::ConnectionStorage(const
+//      QRangeModelDetails::ConnectionStorage &other)
+extern "C" Q_DECL_EXPORT
+QRangeModelDetails::ConnectionStorage *ritual_ZN18QRangeModelDetails17ConnectionStorageC1ERKS0_(
+    const QRangeModelDetails::ConnectionStorage *other) {
+  return new QRangeModelDetails::ConnectionStorage(*other);
 }
 
 //  reads the data member AutoConnectContext *
@@ -45,18 +47,6 @@ void ritual_set_18QRangeModelDetails17ConnectionStorage7context(
   self->context = value;
 }
 
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qlist.h>
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
-
 //  reads the data member QSet<Connection>
 //      QRangeModelDetails::ConnectionStorage::connections
 extern "C" Q_DECL_EXPORT
@@ -73,18 +63,6 @@ void ritual_set_18QRangeModelDetails17ConnectionStorage11connections(
     const QSet<QRangeModelDetails::ConnectionStorage::Connection> *value) {
   self->connections = *value;
 }
-
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
 
 //  the QMetaType of QRangeModelDetails::ConnectionStorage, as
 //      QMetaType::fromType gives it

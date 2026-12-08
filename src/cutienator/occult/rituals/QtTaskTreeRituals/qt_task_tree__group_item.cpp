@@ -169,12 +169,6 @@ QtTaskTree::GroupItem::TaskHandler *ritual_ZNK10QtTaskTree9GroupItem11taskHandle
   return new QtTaskTree::GroupItem::TaskHandler(self->taskHandler());
 }
 
-//  QtTaskTree::GroupItem::GroupItem(const StorageBase &storage)
-extern "C" Q_DECL_EXPORT
-QtTaskTree::GroupItem *ritual_ZN10QtTaskTree9GroupItemC1ERKNS_11StorageBaseE(
-    const QtTaskTree::StorageBase *storage) {
-  return new QtTaskTree::GroupItem(*storage);
-}
 
 //  a QtTaskTree::GroupItem::TaskHandler a ritual of QtTaskTree::GroupItem
 //      gave

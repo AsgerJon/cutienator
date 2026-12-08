@@ -11,19 +11,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
-from . import QPropertyObserverBase, QtPrivate
+from . import QPropertyObserverBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QUntypedPropertyData
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QUntypedPropertyData = WAIT['QUntypedPropertyData']
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,9 +33,8 @@ class QPropertyObserver(QPropertyObserverBase):
   What exists
   -----------
 
-  Every function of Qt's QPropertyObserver that has a ritual and that Python
-  can call so far, 2 names in all: 'setSource', 'aliasedProperty'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  No function of Qt's QPropertyObserver yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +49,7 @@ class QPropertyObserver(QPropertyObserverBase):
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 2 forbidden; 1 a template.
+  6 of the 11 functions Qt declares: 3 not a gap; 2 forbidden; 1 a template.
 
   What to expect
   --------------
@@ -71,6 +62,9 @@ class QPropertyObserver(QPropertyObserverBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPropertyObserver.
+  - Each name of Qt's QPropertyObserver that has no cute function yet,
+    'setSource', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,54 +91,9 @@ class QPropertyObserver(QPropertyObserverBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def aliasedProperty(self) -> Optional[QUntypedPropertyData]:
-    """
-    Calls Qt's 'QUntypedPropertyData *QPropertyObserver::aliasedProperty()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpropertyobserver.html#aliasedProperty
-
-    Returns
-    -------
-
-    Optional[QUntypedPropertyData]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QUntypedPropertyData *QPropertyObserver::aliasedProperty() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QPropertyObserver15aliasedPropertyEv',
-    )
-    from . import QUntypedPropertyData
-    return QUntypedPropertyData._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(WAIT['QtPrivate.QPropertyBindingData'])
-  def setSource(self, property: QtPrivate.QPropertyBindingData) -> None:
-    """
-    Calls Qt's 'void QPropertyObserver::setSource(const
-    QtPrivate::QPropertyBindingData &property)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpropertyobserver.html#setSource
-
-    Parameters
-    ----------
-
-    property : QtPrivate.QPropertyBindingData
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  void QPropertyObserver::setSource(const
-    #      QtPrivate::QPropertyBindingData &property)
-    self.uglySide.call(
-        'ritual_ZN17QPropertyObserver9setSourceERKN9QtPrivate20QPropertyBin'
-        'dingDataE',
-        self._addressOf(property),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,35 +121,8 @@ class QPropertyObserver(QPropertyObserverBase):
         'QtCore', 'ritual_ZN17QPropertyObserverC1Ev',
     ))
 
-  @overload(QUntypedPropertyData)
-  @overload(NoneType)
-  def __init__(
-      self,
-      aliasedPropertyPtr: Optional[QUntypedPropertyData],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPropertyObserver::QPropertyObserver(QUntypedPropertyData
-    *aliasedPropertyPtr)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpropertyobserver.html#QPropertyObserver
-
-    Parameters
-    ----------
-
-    aliasedPropertyPtr : Optional[QUntypedPropertyData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPropertyObserver::QPropertyObserver(QUntypedPropertyData
-    #      *aliasedPropertyPtr)
-    self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QPropertyObserverC1EP20QUntypedPropertyData',
-        self._addressOf(aliasedPropertyPtr),
-    ))
-
   @overload(int)
+  @overload(NoneType)
   def __init__(self, changeHandler: Optional[int]) -> None:
     """
     Notes what was given, for Qt's
@@ -244,3 +166,14 @@ class QPropertyObserver(QPropertyObserverBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def setSource(*__, **_) -> Never:
+    """
+    Qt's 'QPropertyObserver::setSource': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QPropertyObserver.setSource' has no cute function yet. Qt's "
+        "'QPropertyObserver::setSource': a template: a pattern and no "
+        "single function.")

@@ -272,62 +272,12 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOperatingSystemVersionBase, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_os = Field()
-  m_major = Field()
-  m_minor = Field()
-  m_micro = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_os.GET
-  def _getM_os(self) -> OSType:
-    """
-    Reads Qt's data member 'QOperatingSystemVersionBase::OSType
-    QOperatingSystemVersionBase::m_os'.
-    """
-    #  reads the data member OSType QOperatingSystemVersionBase::m_os
-    return QOperatingSystemVersionBase.OSType(self.uglySide.call(
-        'ritual_get_27QOperatingSystemVersionBase4m_os',
-    ))
-
-  @m_major.GET
-  def _getM_major(self) -> int:
-    """
-    Reads Qt's data member 'int QOperatingSystemVersionBase::m_major'.
-    """
-    #  reads the data member int QOperatingSystemVersionBase::m_major
-    return self.uglySide.call(
-        'ritual_get_27QOperatingSystemVersionBase7m_major',
-    )
-
-  @m_minor.GET
-  def _getM_minor(self) -> int:
-    """
-    Reads Qt's data member 'int QOperatingSystemVersionBase::m_minor'.
-    """
-    #  reads the data member int QOperatingSystemVersionBase::m_minor
-    return self.uglySide.call(
-        'ritual_get_27QOperatingSystemVersionBase7m_minor',
-    )
-
-  @m_micro.GET
-  def _getM_micro(self) -> int:
-    """
-    Reads Qt's data member 'int QOperatingSystemVersionBase::m_micro'.
-    """
-    #  reads the data member int QOperatingSystemVersionBase::m_micro
-    return self.uglySide.call(
-        'ritual_get_27QOperatingSystemVersionBase7m_micro',
-    )
 
   def version(self) -> QVersionNumber:
     """
@@ -416,63 +366,6 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK27QOperatingSystemVersionBase4typeEv',
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_os.SET
-  def _setM_os(self, value: OSType) -> None:
-    """
-    Writes Qt's data member 'QOperatingSystemVersionBase::OSType
-    QOperatingSystemVersionBase::m_os'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QOperatingSystemVersionBase.OSType):
-      raise TypeException('m_os', value, QOperatingSystemVersionBase.OSType)
-    #  writes the data member OSType QOperatingSystemVersionBase::m_os
-    self.uglySide.call(
-        'ritual_set_27QOperatingSystemVersionBase4m_os', value.value,
-    )
-
-  @m_major.SET
-  def _setM_major(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QOperatingSystemVersionBase::m_major'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_major', value, int)
-    #  writes the data member int QOperatingSystemVersionBase::m_major
-    self.uglySide.call(
-        'ritual_set_27QOperatingSystemVersionBase7m_major', value,
-    )
-
-  @m_minor.SET
-  def _setM_minor(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QOperatingSystemVersionBase::m_minor'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_minor', value, int)
-    #  writes the data member int QOperatingSystemVersionBase::m_minor
-    self.uglySide.call(
-        'ritual_set_27QOperatingSystemVersionBase7m_minor', value,
-    )
-
-  @m_micro.SET
-  def _setM_micro(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QOperatingSystemVersionBase::m_micro'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_micro', value, int)
-    #  writes the data member int QOperatingSystemVersionBase::m_micro
-    self.uglySide.call(
-        'ritual_set_27QOperatingSystemVersionBase7m_micro', value,
-    )
-
   @staticmethod
   def _osTypeNumber(name: str, item: OSType) -> int:
     """
@@ -499,6 +392,10 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
       %d."""
       raise OverflowError(' '.join((infoSpec % item.value).split()))
     return item.value
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,26 +628,6 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def current_impl() -> QOperatingSystemVersionBase:
     """
@@ -778,6 +655,26 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_cute_os_version_current_impl',
     )
     return QOperatingSystemVersionBase._cuteOwning(address)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
   @overload(object, OSType)

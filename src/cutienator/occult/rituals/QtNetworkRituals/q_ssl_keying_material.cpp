@@ -7,6 +7,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QSslKeyingMaterial::QSslKeyingMaterial()
 extern "C" Q_DECL_EXPORT
@@ -149,6 +150,12 @@ QDebug *ritual_Zls6QDebugRK18QSslKeyingMaterial(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
+//  the QMetaType of QSslKeyingMaterial, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslKeyingMaterial() {
+  return new QMetaType(QMetaType::fromType<QSslKeyingMaterial>());
+}
+
 //  QList<QSslKeyingMaterial>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QSslKeyingMaterial> *ritual_list_make_QSslKeyingMaterial() {
@@ -183,108 +190,6 @@ QSslKeyingMaterial *ritual_list_at_QSslKeyingMaterial(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSslKeyingMaterial(QList<QSslKeyingMaterial> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(ssl)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(ssl)
-#if QT_CONFIG(ssl)
-
-//  reads the data member QByteArray QSslKeyingMaterial::m_label
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_18QSslKeyingMaterial7m_label(
-    QSslKeyingMaterial *self) {
-  return &self->m_label;
-}
-
-//  writes the data member QByteArray QSslKeyingMaterial::m_label
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QSslKeyingMaterial7m_label(
-    QSslKeyingMaterial *self,
-    const QByteArray *value) {
-  self->m_label = *value;
-}
-
-//  reads the data member QByteArray QSslKeyingMaterial::m_context
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_18QSslKeyingMaterial9m_context(
-    QSslKeyingMaterial *self) {
-  return &self->m_context;
-}
-
-//  writes the data member QByteArray QSslKeyingMaterial::m_context
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QSslKeyingMaterial9m_context(
-    QSslKeyingMaterial *self,
-    const QByteArray *value) {
-  self->m_context = *value;
-}
-
-//  reads the data member QByteArray QSslKeyingMaterial::m_value
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_18QSslKeyingMaterial7m_value(
-    QSslKeyingMaterial *self) {
-  return &self->m_value;
-}
-
-//  writes the data member QByteArray QSslKeyingMaterial::m_value
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QSslKeyingMaterial7m_value(
-    QSslKeyingMaterial *self,
-    const QByteArray *value) {
-  self->m_value = *value;
-}
-
-//  reads the data member qsizetype QSslKeyingMaterial::m_requestedSize
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_18QSslKeyingMaterial15m_requestedSize(
-    QSslKeyingMaterial *self) {
-  return self->m_requestedSize;
-}
-
-//  writes the data member qsizetype QSslKeyingMaterial::m_requestedSize
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QSslKeyingMaterial15m_requestedSize(
-    QSslKeyingMaterial *self,
-    qsizetype value) {
-  self->m_requestedSize = value;
-}
-
-//  reads the data member void * QSslKeyingMaterial::m_reserved
-extern "C" Q_DECL_EXPORT
-void *ritual_get_18QSslKeyingMaterial10m_reserved(QSslKeyingMaterial *self) {
-  return self->m_reserved;
-}
-
-//  writes the data member void * QSslKeyingMaterial::m_reserved
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QSslKeyingMaterial10m_reserved(
-    QSslKeyingMaterial *self,
-    void *value) {
-  self->m_reserved = value;
-}
-
-#endif  // QT_CONFIG(ssl)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(ssl)
-#if QT_CONFIG(ssl)
-
-//  the QMetaType of QSslKeyingMaterial, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSslKeyingMaterial() {
-  return new QMetaType(QMetaType::fromType<QSslKeyingMaterial>());
 }
 
 //  the QMetaType of QList<QSslKeyingMaterial>, as QMetaType::fromType gives

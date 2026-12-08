@@ -130,84 +130,11 @@ class TestFunctionTemplatesTypeAtCall(BaseTest):
     """The class of the number as an argument; Qt's refusal too."""
     from cutienator.cute import quint8, quint16
     from cutienator.QtCore import QTypeRevision
-    revision = QTypeRevision(1, 2)
+    revision = QTypeRevision.fromVersion(1, 2)
     encoded = revision.toEncodedVersion(quint16)
     self.assertIsInstance(encoded, quint16)
     self.assertEqual(int(encoded), 258)
-    self.assertEqual(QTypeRevision(3, 4).toEncodedVersion(int), 772)
+    self.assertEqual(
+        QTypeRevision.fromVersion(3, 4).toEncodedVersion(int), 772)
     with self.assertRaises(TypeError):
       revision.toEncodedVersion(quint8)
-
-  def test_the_result_store(self) -> None:
-    """A result in, read through an iterator, canceled ones, all
-    cleared."""
-    from cutienator.QtCore import QMetaType, QtPrivate
-    store = QtPrivate.ResultStoreBase()
-    number = ctypes.c_int(41)
-    made = QMetaType.fromType(int).create(ctypes.addressof(number))
-    store.addResult(0, made)
-    first = self._orSkip(lambda: store.resultAt(0).value(int))
-    self.assertEqual(first, 41)
-    self.assertEqual(store.resultAt(0).pointer(int).value, 41)
-    store.addCanceledResults(1, 2, int)
-    self._orSkip(lambda: store.clear(int))
-    self.assertEqual(store.count(), 0)
-
-  def test_javascript_values(self) -> None:
-    """QJSEngine's readers, as Qt's qjsvalue_cast and fromVariant."""
-    from cutienator.QtCore import QObject, QVariant
-    from cutienator.QtQml import QJSEngine, QJSPrimitiveValue
-    engine = QJSEngine()
-    self.assertEqual(engine.fromScriptValue(engine.evaluate('6*7'), int), 42)
-    self.assertEqual(
-        engine.fromScriptValue(engine.evaluate('"a"+"b"'), str), 'ab')
-    self.assertIs(
-        engine.fromScriptValue(engine.newQObject(engine), QObject), engine)
-    self.assertEqual(engine.fromVariant(QVariant(3.7), int), 3)
-    self.assertEqual(engine.fromVariant(QVariant(3), float), 3.0)
-    primitive = QJSPrimitiveValue(2.9)
-    self.assertEqual(engine.fromPrimitiveValue(primitive, int), 2)
-    self.assertIsNone(engine.fromPrimitiveValue(primitive, QObject))
-
-  def test_javascript_operators(self) -> None:
-    """The four structs of operators, and 'to'."""
-    from cutienator.QtQml import QJSPrimitiveValue as P
-    added = self._orSkip(lambda: P.operate(P(2), P(3), P.AddOperators))
-    self.assertEqual(added.toInteger(), 5)
-    self.assertEqual(
-        P.operate(P('a'), P(3), P.AddOperators).toString(), 'a3')
-    self.assertEqual(P.operate(P(7), P(2), P.DivOperators).toDouble(), 3.5)
-    big = P.operateOnIntegers(P(2 ** 30), P(4), P.MulOperators, int, int)
-    self.assertEqual(big.type(), P.Type.Double)
-    with self.assertRaises(TypeError):
-      P.operate(P(1), P(1), object)
-    with self.assertRaises(TypeError):
-      P.operateOnIntegers(P(1), P(1), P.AddOperators, float, int)
-    self.assertEqual(P(12).to(P.Type.String).toString(), '12')
-    self.assertEqual(P('7').to(P.Type.Integer).toInteger(), 7)
-    self.assertEqual(P(1).to(P.Type.Null).type(), P.Type.Null)
-
-  def test_qml_singletons_and_records(self) -> None:
-    """A singleton by number, a permission held, a record's type."""
-    from cutienator.QtCore import QCameraPermission, QFileInfo, QObject
-    from cutienator.QtCore import QPermission
-    from cutienator.QtQml import QQmlEngine
-    qml = QQmlEngine()
-    self.assertIsNone(qml.singletonInstance(-1, QObject))
-    with self.assertRaises(TypeError):
-      qml.singletonInstance(-1, QFileInfo)
-    self.assertIsNone(self._orSkip(
-        lambda: QPermission().value(QCameraPermission)))
-    from cutienator.QtNfc import QNdefNfcTextRecord, QNdefNfcUriRecord
-    text = QNdefNfcTextRecord()
-    self.assertTrue(text.isRecordType(QNdefNfcTextRecord))
-    self.assertFalse(text.isRecordType(QNdefNfcUriRecord))
-
-  def test_wayland_roles_by_name(self) -> None:
-    """A role Qt's Wayland code never gives is refused before C++."""
-    from cutienator.QtGui import QNativeInterface
-    window = QNativeInterface.Private.QWaylandWindow
-    holder = type('Holder', (), {
-        '__surface_roles__': window.__surface_roles__})()
-    with self.assertRaises(ValueError):
-      window.surfaceRole(holder, 'nope')

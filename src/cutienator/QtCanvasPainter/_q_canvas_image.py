@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDebug, QSize
@@ -40,10 +39,10 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasImage that has a ritual and that Python can
-  call so far, 14 names in all: 'swap', 'id', 'width', 'height', 'size',
+  call so far, 13 names in all: 'swap', 'id', 'width', 'height', 'size',
   'sizeInBytes', 'devicePixelRatio', 'isNull', 'tintColor', 'setTintColor',
-  '__eq__', '__ne__', 'detach', '__rlshift__'. It can be made from Python, in
-  2 ways; see '__init__'.
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +61,7 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 3 not a gap.
+  4 of the 24 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -410,57 +409,3 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QCanvasImage4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCanvasImage::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvasimage.html#detach
-    """
-    #  void QCanvasImage::detach()
-    self.uglySide.call('ritual_ZN12QCanvasImage6detachEv')
-
-
-#  Qt's 'QList<QCanvasImage>': the list of QCanvasImage, which
-#  'QList[QCanvasImage]' gives. It is made here, so that there is one as soon
-#  as there can be a QCanvasImage.
-QList.createSpecialization(
-    QCanvasImage, 'value',
-    make='ritual_list_make_QCanvasImage',
-    add='ritual_list_add_QCanvasImage',
-    size='ritual_list_size_QCanvasImage',
-    at='ritual_list_at_QCanvasImage',
-    drop='ritual_list_drop_QCanvasImage',
-)
-
-
-#  Qt's 'QHash<qint64, QCanvasImage>', which 'QHash['qint64', QCanvasImage]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QHash.createSpecialization(
-    'qint64', QCanvasImage, 'value',
-    make='ritual_map_make_QHash_qint64_QCanvasImage',
-    put='ritual_map_put_QHash_qint64_QCanvasImage',
-    size='ritual_map_size_QHash_qint64_QCanvasImage',
-    key='ritual_map_key_QHash_qint64_QCanvasImage',
-    value='ritual_map_value_QHash_qint64_QCanvasImage',
-    has='ritual_map_has_QHash_qint64_QCanvasImage',
-    get='ritual_map_get_QHash_qint64_QCanvasImage',
-    drop='ritual_map_drop_QHash_qint64_QCanvasImage',
-)
-
-
-#  Qt's 'QHash<quint64, QCanvasImage>', which 'QHash['quint64',
-#  QCanvasImage]' gives. It is completed here, in the file of the class whose
-#  rituals it has.
-QHash.createSpecialization(
-    'quint64', QCanvasImage, 'value',
-    make='ritual_map_make_QHash_quint64_QCanvasImage',
-    put='ritual_map_put_QHash_quint64_QCanvasImage',
-    size='ritual_map_size_QHash_quint64_QCanvasImage',
-    key='ritual_map_key_QHash_quint64_QCanvasImage',
-    value='ritual_map_value_QHash_quint64_QCanvasImage',
-    has='ritual_map_has_QHash_quint64_QCanvasImage',
-    get='ritual_map_get_QHash_quint64_QCanvasImage',
-    drop='ritual_map_drop_QHash_quint64_QCanvasImage',
-)

@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QList, QObject
+from ..QtCore import QAbstractListModel, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,12 +47,12 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QVirtualKeyboardSelectionListModel that has a ritual
-  and that Python can call so far, 18 names in all: 'metaObject', 'tr',
-  'd_func', 'setDataSource', 'dataSource', 'rowCount', 'data', 'roleNames',
-  'count', 'selectItem', 'removeItem', 'dataAt', 'countChanged',
-  'activeItemChanged', 'itemSelected', 'selectionListChanged',
-  'selectionListActiveItemChanged', 'dataSourceDestroyed'. It can be made
-  from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 17 names in all: 'metaObject', 'tr',
+  'setDataSource', 'dataSource', 'rowCount', 'data', 'roleNames', 'count',
+  'selectItem', 'removeItem', 'dataAt', 'countChanged', 'activeItemChanged',
+  'itemSelected', 'selectionListChanged', 'selectionListActiveItemChanged',
+  'dataSourceDestroyed'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +62,6 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   - Qt's 'int
     QVirtualKeyboardSelectionListModel::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardSelectionListModelPrivate
-    *QVirtualKeyboardSelectionListModel::d_func() const': takes in Python
-    what 'QVirtualKeyboardSelectionListModelPrivate
-    *QVirtualKeyboardSelectionListModel::d_func()' takes.
-  - Qt's 'void
-    QVirtualKeyboardSelectionListModel::qt_qmlMarker_uncreatable()': one of
-    Qt's own inner workings.
   - Qt's
     'QVirtualKeyboardSelectionListModel::~QVirtualKeyboardSelectionListModel(
     )': the destructor: Python never removes a C++
@@ -77,7 +70,7 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  6 of the 26 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -108,15 +101,6 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
 
     Default = Kee[int](0)
     User = Kee[int](1)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QVirtualKeyboardSelectionListModel::QmlIsUncreatable' of Qt,
-    with the 1 names Qt gives in it. C++ keeps these names inside the enum,
-    so the class that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class Role(CuteNum, scoped=True):
     """
@@ -468,34 +452,6 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'QVirtualKeyboardSelectionListModel::QVirtualKeyboardSelectionListModel(
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardselectionlistmodel.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QVirtualKeyboardSelectionListModel::
-    #      QVirtualKeyboardSelectionListModel(QObject *parent)
-    self._noteCreation(
-        QVirtualKeyboardSelectionListModel, lambda: Rituals.callFrom(
-            'QtVirtualKeyboard',
-            'ritual_ZN34QVirtualKeyboardSelectionListModelC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
-        ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,27 +471,6 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QVirtualKeyboardSelectionListModelPrivate
-    *QVirtualKeyboardSelectionListModel::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardselectionlistmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QVirtualKeyboardSelectionListModelPrivate
-      *', as a number; None when Qt gave back no address.
-    """
-    #  QVirtualKeyboardSelectionListModelPrivate
-    #      *QVirtualKeyboardSelectionListModel::d_func()
-    return self.uglySide.call(
-        'ritual_ZN34QVirtualKeyboardSelectionListModel6d_funcEv',
-    )
 
   @overload(int)
   def selectItem(self, index: int) -> None:

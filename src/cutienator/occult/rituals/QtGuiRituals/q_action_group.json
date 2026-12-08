@@ -20,8 +20,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QActionGroup2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QActionGroup6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QActionGroup6d_funcEv": ["address", "address"],
     "ritual_ZN12QActionGroupC1EP7QObject": ["address", "address"],
     "ritual_ZN12QActionGroupD1Ev": ["nothing", "address"],
     "ritual_ZN12QActionGroup9addActionEP7QAction": [
@@ -56,12 +54,6 @@
     ],
     "ritual_ZN12QActionGroup7hoveredEP7QAction": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN12QActionGroup18_q_actionTriggeredEv": ["nothing", "address"],
-    "ritual_ZN12QActionGroup16_q_actionHoveredEv": ["nothing", "address"],
-    "ritual_ZN12QActionGroup16_q_actionChangedEv": ["nothing", "address"],
-    "ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QActionGroup": ["bool", "address", "chars", "address"],
     "ritual_method_list_QActionGroup": ["address"],

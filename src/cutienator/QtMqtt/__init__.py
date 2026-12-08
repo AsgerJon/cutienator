@@ -18,15 +18,8 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QMqttMessageStatusProperties',
     'QMqttUserProperties',
-    'QMqttConnectionPropertiesData',
-    'QMqttLastWillPropertiesData',
-    'QMqttMessagePrivate',
-    'QMqttMessageStatusPropertiesData',
-    'QMqttPublishPropertiesData',
-    'QMqttServerConnectionPropertiesData',
     'QMqttSubscriptionProperties',
     'QMqttUnsubscriptionProperties',
-    'QMqttControlPacket',
     'QMqttAuthenticationProperties',
     'QMqttConnectionProperties',
     'QMqttLastWillProperties',
@@ -35,12 +28,9 @@ __all__ = (
     'QMqttServerConnectionProperties',
     'QMqttTopicName',
     'QMqttMessage',
-    'QMqttSubscriptionPrivate',
     'QMqttTopicFilter',
     'QMqttClient',
-    'QMqttClientPrivate',
     'QMqttSubscription',
-    'QMqttConnection',
     'QMqtt',
 )
 
@@ -49,15 +39,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_mqtt_message_status_properties import QMqttMessageStatusProperties
   from ._q_mqtt_user_properties import QMqttUserProperties
-  from ._q_mqtt_connection_properties_data import QMqttConnectionPropertiesData
-  from ._q_mqtt_last_will_properties_data import QMqttLastWillPropertiesData
-  from ._q_mqtt_message_private import QMqttMessagePrivate
-  from ._q_mqtt_message_status_properties_data import QMqttMessageStatusPropertiesData
-  from ._q_mqtt_publish_properties_data import QMqttPublishPropertiesData
-  from ._q_mqtt_server_connection_properties_data import QMqttServerConnectionPropertiesData
   from ._q_mqtt_subscription_properties import QMqttSubscriptionProperties
   from ._q_mqtt_unsubscription_properties import QMqttUnsubscriptionProperties
-  from ._q_mqtt_control_packet import QMqttControlPacket
   from ._q_mqtt_authentication_properties import QMqttAuthenticationProperties
   from ._q_mqtt_connection_properties import QMqttConnectionProperties
   from ._q_mqtt_last_will_properties import QMqttLastWillProperties
@@ -66,12 +49,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_mqtt_server_connection_properties import QMqttServerConnectionProperties
   from ._q_mqtt_topic_name import QMqttTopicName
   from ._q_mqtt_message import QMqttMessage
-  from ._q_mqtt_subscription_private import QMqttSubscriptionPrivate
   from ._q_mqtt_topic_filter import QMqttTopicFilter
   from ._q_mqtt_client import QMqttClient
-  from ._q_mqtt_client_private import QMqttClientPrivate
   from ._q_mqtt_subscription import QMqttSubscription
-  from ._q_mqtt_connection import QMqttConnection
   from . import QMqtt
 else:
   #  Where each class is: the file that is brought in the first
@@ -79,15 +59,8 @@ else:
   __class_files__ = {
       'QMqttMessageStatusProperties': '_q_mqtt_message_status_properties',
       'QMqttUserProperties': '_q_mqtt_user_properties',
-      'QMqttConnectionPropertiesData': '_q_mqtt_connection_properties_data',
-      'QMqttLastWillPropertiesData': '_q_mqtt_last_will_properties_data',
-      'QMqttMessagePrivate': '_q_mqtt_message_private',
-      'QMqttMessageStatusPropertiesData': '_q_mqtt_message_status_properties_data',
-      'QMqttPublishPropertiesData': '_q_mqtt_publish_properties_data',
-      'QMqttServerConnectionPropertiesData': '_q_mqtt_server_connection_properties_data',
       'QMqttSubscriptionProperties': '_q_mqtt_subscription_properties',
       'QMqttUnsubscriptionProperties': '_q_mqtt_unsubscription_properties',
-      'QMqttControlPacket': '_q_mqtt_control_packet',
       'QMqttAuthenticationProperties': '_q_mqtt_authentication_properties',
       'QMqttConnectionProperties': '_q_mqtt_connection_properties',
       'QMqttLastWillProperties': '_q_mqtt_last_will_properties',
@@ -96,12 +69,9 @@ else:
       'QMqttServerConnectionProperties': '_q_mqtt_server_connection_properties',
       'QMqttTopicName': '_q_mqtt_topic_name',
       'QMqttMessage': '_q_mqtt_message',
-      'QMqttSubscriptionPrivate': '_q_mqtt_subscription_private',
       'QMqttTopicFilter': '_q_mqtt_topic_filter',
       'QMqttClient': '_q_mqtt_client',
-      'QMqttClientPrivate': '_q_mqtt_client_private',
       'QMqttSubscription': '_q_mqtt_subscription',
-      'QMqttConnection': '_q_mqtt_connection',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QMqtt',)
@@ -109,16 +79,13 @@ else:
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_mqtt_connection',
-       'QMqttConnection.PublishData'):
-          'QMqttConnection.PublishData',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtMqtt import QMqttConnection'. Python calls
+    as by 'from cutienator.QtMqtt import QMqttSubscription'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

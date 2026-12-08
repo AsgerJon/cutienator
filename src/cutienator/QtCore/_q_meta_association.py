@@ -13,19 +13,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-
 from ..cute import WAIT
+
 from ..occult import Rituals
-from . import QMetaContainer, QtMetaContainerPrivate
+from . import QMetaContainer
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QMetaType
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QMetaAssociation(QMetaContainer):
@@ -410,46 +409,6 @@ class QMetaAssociation(QMetaContainer):
         container[0], key[0],
     )
 
-  def iface(
-      self,
-  ) -> Optional[QtMetaContainerPrivate.QMetaAssociationInterface]:
-    """
-    Calls Qt's 'const QtMetaContainerPrivate::QMetaAssociationInterface
-    *QMetaAssociation::iface() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#iface
-
-    Returns
-    -------
-
-    Optional[QtMetaContainerPrivate.QMetaAssociationInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtMetaContainerPrivate::QMetaAssociationInterface
-    #      *QMetaAssociation::iface() const
-    address = self.uglySide.call('ritual_ZNK16QMetaAssociation5ifaceEv')
-    return QtMetaContainerPrivate.QMetaAssociationInterface._cuteAt(address)
-
-  def d(self) -> Optional[QtMetaContainerPrivate.QMetaAssociationInterface]:
-    """
-    Calls Qt's 'const QtMetaContainerPrivate::QMetaAssociationInterface
-    *QMetaAssociation::d() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetaassociation.html#d
-
-    Returns
-    -------
-
-    Optional[QtMetaContainerPrivate.QMetaAssociationInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtMetaContainerPrivate::QMetaAssociationInterface
-    #      *QMetaAssociation::d() const
-    address = self.uglySide.call('ritual_ZNK16QMetaAssociation1dEv')
-    return QtMetaContainerPrivate.QMetaAssociationInterface._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -631,36 +590,6 @@ class QMetaAssociation(QMetaContainer):
     #  QMetaAssociation::QMetaAssociation()
     self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QMetaAssociationC1Ev',
-    ))
-
-  @overload(WAIT['QtMetaContainerPrivate.QMetaAssociationInterface'])
-  @overload(NoneType)
-  def __init__(
-      self,
-      d: Optional[QtMetaContainerPrivate.QMetaAssociationInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QMetaAssociation::QMetaAssociation(const
-    QtMetaContainerPrivate::QMetaAssociationInterface *d)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmetaassociation.html#QMetaAssociation
-
-    Parameters
-    ----------
-
-    d : Optional[QtMetaContainerPrivate.QMetaAssociationInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QMetaAssociation::QMetaAssociation(const
-    #      QtMetaContainerPrivate::QMetaAssociationInterface *d)
-    self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAs'
-        'sociationInterfaceE',
-        self._addressOf(d),
     ))
 
   @overload(THIS)

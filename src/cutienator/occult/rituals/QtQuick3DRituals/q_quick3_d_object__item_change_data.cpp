@@ -1,18 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQuick3D/qquick3dobject.h>
+#include <QtCore/qmetatype.h>
 
 //  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DObject *v)
 extern "C" Q_DECL_EXPORT
 QQuick3DObject::ItemChangeData *ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_(
     QQuick3DObject *v) {
-  return new QQuick3DObject::ItemChangeData(v);
-}
-
-//  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DSceneManager *v)
-extern "C" Q_DECL_EXPORT
-QQuick3DObject::ItemChangeData *ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DSceneManager(
-    QQuick3DSceneManager *v) {
   return new QQuick3DObject::ItemChangeData(v);
 }
 
@@ -30,23 +24,19 @@ QQuick3DObject::ItemChangeData *ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb(
   return new QQuick3DObject::ItemChangeData(v);
 }
 
-//  QQuick3DObject::ItemChangeData::~ItemChangeData()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQuick3DObject14ItemChangeDataD1Ev(
-    QQuick3DObject::ItemChangeData *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QQuick3DObject::ItemChangeData::ItemChangeData(const
 //      QQuick3DObject::ItemChangeData &other)
 extern "C" Q_DECL_EXPORT
 QQuick3DObject::ItemChangeData *ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_(
     const QQuick3DObject::ItemChangeData *other) {
   return new QQuick3DObject::ItemChangeData(*other);
+}
+
+//  QQuick3DObject::ItemChangeData::~ItemChangeData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQuick3DObject14ItemChangeDataD1Ev(
+    QQuick3DObject::ItemChangeData *self) {
+  delete self;
 }
 
 //  reads the data member QQuick3DObject *
@@ -64,23 +54,6 @@ void ritual_set_14QQuick3DObject14ItemChangeData4item(
     QQuick3DObject::ItemChangeData *self,
     QQuick3DObject *value) {
   self->item = value;
-}
-
-//  reads the data member QQuick3DSceneManager *
-//      QQuick3DObject::ItemChangeData::sceneManager
-extern "C" Q_DECL_EXPORT
-QQuick3DSceneManager *ritual_get_14QQuick3DObject14ItemChangeData12sceneManager(
-    QQuick3DObject::ItemChangeData *self) {
-  return self->sceneManager;
-}
-
-//  writes the data member QQuick3DSceneManager *
-//      QQuick3DObject::ItemChangeData::sceneManager
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QQuick3DObject14ItemChangeData12sceneManager(
-    QQuick3DObject::ItemChangeData *self,
-    QQuick3DSceneManager *value) {
-  self->sceneManager = value;
 }
 
 //  reads the data member qreal QQuick3DObject::ItemChangeData::realValue
@@ -112,12 +85,6 @@ void ritual_set_14QQuick3DObject14ItemChangeData9boolValue(
     bool value) {
   self->boolValue = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQuick3DObject::ItemChangeData, as QMetaType::fromType
 //      gives it

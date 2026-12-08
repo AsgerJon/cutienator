@@ -612,19 +612,6 @@ QString *ritual_ZN12QLocalSocket2trEPKcS1_i(
   return new QString(QLocalSocket::tr(s, c, n));
 }
 
-//  QLocalSocketPrivate *QLocalSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QLocalSocketPrivate *ritual_ZN12QLocalSocket6d_funcEv(QLocalSocket *self) {
-  return self->d_func();
-}
-
-//  const QLocalSocketPrivate *QLocalSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLocalSocketPrivate *ritual_ZNK12QLocalSocket6d_funcEv(
-    const QLocalSocket *self) {
-  return self->d_func();
-}
-
 //  QLocalSocket::QLocalSocket(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QLocalSocket *ritual_ZN12QLocalSocketC1EP7QObject(QObject *parent) {
@@ -1015,23 +1002,6 @@ qint64 ritual_own_ZN12QLocalSocket8skipDataEx(
       maxSize);
 }
 
-//  a QBindable<QLocalSocket::SocketOptions> a ritual of QLocalSocket gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QLocalSocket__QBindable_QLocalSocket_SocketOptions(
-    QBindable<QLocalSocket::SocketOptions> *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(localserver)
-#endif  // QT_CONFIG(localserver)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(localserver)
-#if QT_CONFIG(localserver)
-
 //  qint64 QLocalSocket::writeData(const char *a0, qint64 a1)
 extern "C" Q_DECL_EXPORT
 qint64 ritual_own_ZN12QLocalSocket9writeDataEPKcx(
@@ -1041,6 +1011,13 @@ qint64 ritual_own_ZN12QLocalSocket9writeDataEPKcx(
   return static_cast<OwnQLocalSocket *>(self)->OwnQLocalSocket::writeData(
       a0,
       a1);
+}
+
+//  a QBindable<QLocalSocket::SocketOptions> a ritual of QLocalSocket gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLocalSocket__QBindable_QLocalSocket_SocketOptions(
+    QBindable<QLocalSocket::SocketOptions> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(localserver)

@@ -42,15 +42,6 @@ QString *ritual_ZN26QVirtualKeyboardDictionary2trEPKcS1_i(
   return new QString(QVirtualKeyboardDictionary::tr(s, c, n));
 }
 
-//  QVirtualKeyboardDictionary::QVirtualKeyboardDictionary(const QString
-//      &name, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardDictionary *ritual_ZN26QVirtualKeyboardDictionaryC1ERK7QStringP7QObject(
-    const QString *name,
-    QObject *parent) {
-  return new QVirtualKeyboardDictionary(*name, parent);
-}
-
 //  QString QVirtualKeyboardDictionary::name() const
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK26QVirtualKeyboardDictionary4nameEv(
@@ -85,30 +76,4 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN26QVirtualKeyboardDictionary15contentsChangedEv(
     QVirtualKeyboardDictionary *self) {
   self->contentsChanged();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member const QString QVirtualKeyboardDictionary::_name
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_26QVirtualKeyboardDictionary5_name(
-    QVirtualKeyboardDictionary *self) {
-  return new QString(self->_name);
-}
-
-//  reads the data member QStringList QVirtualKeyboardDictionary::_wordList
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_get_26QVirtualKeyboardDictionary9_wordList(
-    QVirtualKeyboardDictionary *self) {
-  return &self->_wordList;
-}
-
-//  writes the data member QStringList QVirtualKeyboardDictionary::_wordList
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QVirtualKeyboardDictionary9_wordList(
-    QVirtualKeyboardDictionary *self,
-    const QList<QString> *value) {
-  self->_wordList = *value;
 }

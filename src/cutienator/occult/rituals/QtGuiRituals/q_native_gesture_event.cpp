@@ -5,7 +5,9 @@
 #if QT_CONFIG(gestures)
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
+#include <QtGui/qvectornd.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeGestureEvent that Python can take functions over in. Every QNativeGestureEvent
 //  Python makes is one. Each function below asks the Python
@@ -58,10 +60,10 @@ public:
   //  QNativeGestureEvent *QNativeGestureEvent::clone() const
   QNativeGestureEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall0 call = reinterpret_cast<CuteQNativeGestureEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QNativeGestureEvent *>(given);
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall0 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QNativeGestureEvent *>(cuteGiven);
     }
     return QNativeGestureEvent::clone();
   }
@@ -70,10 +72,10 @@ public:
   //  bool QSinglePointEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall1 call = reinterpret_cast<CuteQNativeGestureEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall1 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isBeginEvent();
   }
@@ -81,10 +83,10 @@ public:
   //  bool QSinglePointEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall2 call = reinterpret_cast<CuteQNativeGestureEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall2 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isUpdateEvent();
   }
@@ -92,10 +94,10 @@ public:
   //  bool QSinglePointEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall3 call = reinterpret_cast<CuteQNativeGestureEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall3 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSinglePointEvent::isEndEvent();
   }
@@ -103,10 +105,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall4 call = reinterpret_cast<CuteQNativeGestureEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall4 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -114,10 +116,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNativeGestureEventCall5 call = reinterpret_cast<CuteQNativeGestureEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeGestureEventCall5 cuteCall = reinterpret_cast<CuteQNativeGestureEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -283,32 +285,6 @@ QPointF *ritual_ZNK19QNativeGestureEvent9screenPosEv(
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0)
 
-//  a Python function taken by a CuteQNativeGestureEvent, for the function
-//      named by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QNativeGestureEvent(
-    QNativeGestureEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQNativeGestureEvent *>(self)->take(key, call);
-}
-
-//  QNativeGestureEvent *QNativeGestureEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QNativeGestureEvent *ritual_own_ZNK19QNativeGestureEvent5cloneEv(
-    const QNativeGestureEvent *self) {
-  return self->QNativeGestureEvent::clone();
-}
-
-#endif  // QT_CONFIG(gestures)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(gestures)
-#include <QtGui/qvectornd.h>
-
 //  reads the data member quint64 QNativeGestureEvent::m_sequenceId
 extern "C" Q_DECL_EXPORT
 quint64 ritual_get_19QNativeGestureEvent12m_sequenceId(
@@ -405,20 +381,27 @@ void ritual_set_19QNativeGestureEvent10m_reserved(
   self->m_reserved = value;
 }
 
-#endif  // QT_CONFIG(gestures)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(gestures)
+//  a Python function taken by a CuteQNativeGestureEvent, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QNativeGestureEvent(
+    QNativeGestureEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQNativeGestureEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QNativeGestureEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QNativeGestureEvent() {
   return new QMetaType(QMetaType::fromType<QNativeGestureEvent>());
+}
+
+//  QNativeGestureEvent *QNativeGestureEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QNativeGestureEvent *ritual_own_ZNK19QNativeGestureEvent5cloneEv(
+    const QNativeGestureEvent *self) {
+  return self->QNativeGestureEvent::clone();
 }
 
 #endif  // QT_CONFIG(gestures)

@@ -29,9 +29,11 @@
     "ritual_ZN21QVulkanWindowRenderer17logicalDeviceLostEv": [
       "nothing", "address"
     ],
+    "ritual_ZN21QVulkanWindowRendererC1Ev": ["address"],
     "ritual_take_QVulkanWindowRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QVulkanWindowRenderer": ["address"],
     "ritual_own_ZN21QVulkanWindowRenderer16preInitResourcesEv": [
       "nothing", "address"
     ],
@@ -52,8 +54,6 @@
     ],
     "ritual_own_ZN21QVulkanWindowRenderer17logicalDeviceLostEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN21QVulkanWindowRendererC1Ev": ["address"],
-    "ritual_meta_type_QVulkanWindowRenderer": ["address"]
+    ]
   }
 }

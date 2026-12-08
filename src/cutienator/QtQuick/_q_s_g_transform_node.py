@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,9 +38,7 @@ class QSGTransformNode(QSGNode):
   Every function of Qt's QSGTransformNode that has a ritual and that Python
   can call so far, 4 names in all: 'setMatrix', 'matrix',
   'setCombinedMatrix', 'combinedMatrix'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QSGTransformNode that Python
-  can read are attributes, 2 in all: 'm_matrix', 'm_combined_matrix'; see the
-  section 'NAMESPACE'.
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,50 +81,12 @@ class QSGTransformNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGTransformNode, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_matrix = Field()
-  m_combined_matrix = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_matrix.GET
-  def _getM_matrix(self) -> QMatrix4x4:
-    """
-    Reads Qt's data member 'QMatrix4x4 QSGTransformNode::m_matrix' in place:
-    what it gives stands for the member itself, and a change made through it
-    changes this QSGTransformNode. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QMatrix4x4 QSGTransformNode::m_matrix
-    address = self._callAs(
-        'QSGTransformNode', 'ritual_get_16QSGTransformNode8m_matrix',
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
-
-  @m_combined_matrix.GET
-  def _getM_combined_matrix(self) -> QMatrix4x4:
-    """
-    Reads Qt's data member 'QMatrix4x4 QSGTransformNode::m_combined_matrix'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QSGTransformNode. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
-    address = self._callAs(
-        'QSGTransformNode',
-        'ritual_get_16QSGTransformNode17m_combined_matrix',
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteInside(address, self)
 
   def matrix(self) -> QMatrix4x4:
     """
@@ -143,9 +101,7 @@ class QSGTransformNode(QSGNode):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  const QMatrix4x4 &QSGTransformNode::matrix() const
-    address = self._callAs(
-        'QSGTransformNode', 'ritual_ZNK16QSGTransformNode6matrixEv',
-    )
+    address = self.uglySide.call('ritual_ZNK16QSGTransformNode6matrixEv')
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -163,8 +119,8 @@ class QSGTransformNode(QSGNode):
       A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
     """
     #  const QMatrix4x4 &QSGTransformNode::combinedMatrix() const
-    address = self._callAs(
-        'QSGTransformNode', 'ritual_ZNK16QSGTransformNode14combinedMatrixEv',
+    address = self.uglySide.call(
+        'ritual_ZNK16QSGTransformNode14combinedMatrixEv',
     )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
@@ -172,37 +128,6 @@ class QSGTransformNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_matrix.SET
-  def _setM_matrix(self, value: QMatrix4x4) -> None:
-    """
-    Writes Qt's data member 'QMatrix4x4 QSGTransformNode::m_matrix'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QMatrix4x4
-    if not isinstance(value, QMatrix4x4):
-      raise TypeException('m_matrix', value, QMatrix4x4)
-    #  writes the data member QMatrix4x4 QSGTransformNode::m_matrix
-    self._callAs(
-        'QSGTransformNode', 'ritual_set_16QSGTransformNode8m_matrix',
-        self._valueOf(value),
-    )
-
-  @m_combined_matrix.SET
-  def _setM_combined_matrix(self, value: QMatrix4x4) -> None:
-    """
-    Writes Qt's data member 'QMatrix4x4 QSGTransformNode::m_combined_matrix'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QMatrix4x4
-    if not isinstance(value, QMatrix4x4):
-      raise TypeException('m_combined_matrix', value, QMatrix4x4)
-    #  writes the data member QMatrix4x4 QSGTransformNode::m_combined_matrix
-    self._callAs(
-        'QSGTransformNode',
-        'ritual_set_16QSGTransformNode17m_combined_matrix',
-        self._valueOf(value),
-    )
 
   @overload(QMatrix4x4)
   def setMatrix(self, matrix: QMatrix4x4) -> None:
@@ -219,8 +144,7 @@ class QSGTransformNode(QSGNode):
       own.
     """
     #  void QSGTransformNode::setMatrix(const QMatrix4x4 &matrix)
-    self._callAs(
-        'QSGTransformNode',
+    self.uglySide.call(
         'ritual_ZN16QSGTransformNode9setMatrixERK10QMatrix4x4',
         self._valueOf(matrix),
     )
@@ -242,8 +166,7 @@ class QSGTransformNode(QSGNode):
       own.
     """
     #  void QSGTransformNode::setCombinedMatrix(const QMatrix4x4 &matrix)
-    self._callAs(
-        'QSGTransformNode',
+    self.uglySide.call(
         'ritual_ZN16QSGTransformNode17setCombinedMatrixERK10QMatrix4x4',
         self._valueOf(matrix),
     )

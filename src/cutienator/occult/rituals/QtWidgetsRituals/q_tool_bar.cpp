@@ -1293,17 +1293,7 @@ void ritual_ZNK8QToolBar15initStyleOptionEP19QStyleOptionToolBar(
   self->initStyleOption(option);
 }
 
-//  QToolBarPrivate *QToolBar::d_func()
-extern "C" Q_DECL_EXPORT
-QToolBarPrivate *ritual_ZN8QToolBar6d_funcEv(QToolBar *self) {
-  return self->d_func();
-}
 
-//  const QToolBarPrivate *QToolBar::d_func() const
-extern "C" Q_DECL_EXPORT
-const QToolBarPrivate *ritual_ZNK8QToolBar6d_funcEv(const QToolBar *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQToolBar, for the function named by the
 //      key

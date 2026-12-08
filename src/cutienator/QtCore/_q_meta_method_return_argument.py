@@ -7,6 +7,7 @@ QMetaMethodReturnArgument binding of the Qt C++
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -14,15 +15,11 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
@@ -39,8 +36,8 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QMetaMethodReturnArgument yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QMetaMethodReturnArgument that Python can read are attributes, 3 in all:
-  'metaType', 'name', 'data'; see the section 'NAMESPACE'.
+  QMetaMethodReturnArgument that Python can read are attributes, 2 in all:
+  'name', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,7 +89,6 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
-  metaType = Field()
   name = Field()
   data = Field()
 
@@ -101,19 +97,6 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @metaType.GET
-  def _getMetaType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
-    """
-    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
-    QMetaMethodReturnArgument::metaType'.
-    """
-    #  reads the data member const QtPrivate::QMetaTypeInterface *
-    #      QMetaMethodReturnArgument::metaType
-    address = self.uglySide.call(
-        'ritual_get_25QMetaMethodReturnArgument8metaType',
-    )
-    return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @name.GET
   def _getName(self) -> Optional[str]:
@@ -135,23 +118,6 @@ class QMetaMethodReturnArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @metaType.SET
-  def _setMetaType(self, value: QtPrivate.QMetaTypeInterface) -> None:
-    """
-    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
-    QMetaMethodReturnArgument::metaType'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
-      raise TypeException(
-          'metaType', value, QtPrivate.QMetaTypeInterface, NoneType)
-    #  writes the data member const QtPrivate::QMetaTypeInterface *
-    #      QMetaMethodReturnArgument::metaType
-    self.uglySide.call(
-        'ritual_set_25QMetaMethodReturnArgument8metaType',
-        self._addressOf(value),
-    )
 
   @name.SET
   def _setName(self, value: str) -> None:

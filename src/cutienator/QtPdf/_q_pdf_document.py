@@ -51,13 +51,12 @@ class QPdfDocument(QObject):
   -----------
 
   Every function of Qt's QPdfDocument that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'load', 'status',
+  call so far, 23 names in all: 'metaObject', 'tr', 'load', 'status',
   'setPassword', 'password', 'metaData', 'error', 'close', 'pageCount',
   'pagePointSize', 'pageLabel', 'pageIndexForLabel', 'pageModel', 'render',
   'getSelection', 'getSelectionAtIndex', 'getAllText', 'passwordChanged',
   'passwordRequired', 'statusChanged', 'pageCountChanged',
-  'pageModelChanged', 'fileName'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'pageModelChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +71,7 @@ class QPdfDocument(QObject):
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 not a gap.
+  3 of the 32 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -356,21 +355,6 @@ class QPdfDocument(QObject):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
-  def fileName(self) -> str:
-    """
-    Calls Qt's 'QString QPdfDocument::fileName() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfdocument.html#fileName
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QPdfDocument::fileName() const
-    return self.uglySide.call('ritual_ZNK12QPdfDocument8fileNameEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +421,7 @@ class QPdfDocument(QObject):
     #  QPdfDocument::QPdfDocument(QObject *parent)
     self._noteCreation(QPdfDocument, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN12QPdfDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,7 +659,7 @@ class QPdfDocument(QObject):
     #      QPointF end)
     address = self.uglySide.call(
         'ritual_ZN12QPdfDocument12getSelectionEi7QPointFS0_',
-        page, self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF'),
+        page, self._valueOf(start), self._valueOf(end),
     )
     from . import QPdfSelection
     return QPdfSelection._cuteOwning(address)

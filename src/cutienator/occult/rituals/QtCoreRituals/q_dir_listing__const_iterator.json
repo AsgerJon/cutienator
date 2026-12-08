@@ -21,10 +21,6 @@
       "address",
       "int"
     ],
-    "ritual_ZNK11QDirListing14const_iterator5atEndEv": [
-      "bool",
-      "address"
-    ],
     "ritual_ZeqRKN11QDirListing14const_iteratorENS_8sentinelE": [
       "bool",
       "address",
@@ -55,12 +51,6 @@
     "ritual_ZN11QDirListing14const_iteratorC1EOS0_": ["address", "address"],
     "ritual_ZN11QDirListing14const_iteratoraSEOS0_": [
       "address", "address", "address"
-    ],
-    "ritual_get_11QDirListing14const_iterator8dirEntry": [
-      "address", "address"
-    ],
-    "ritual_set_11QDirListing14const_iterator8dirEntry": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QDirListing_const_iterator": ["address"]
   }

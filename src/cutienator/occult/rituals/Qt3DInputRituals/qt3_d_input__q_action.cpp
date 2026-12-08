@@ -308,19 +308,7 @@ void ritual_ZN9Qt3DInput7QAction13activeChangedEb(
   self->activeChanged(isActive);
 }
 
-//  QActionPrivate *Qt3DInput::QAction::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QActionPrivate *ritual_ZN9Qt3DInput7QAction6d_funcEv(
-    Qt3DInput::QAction *self) {
-  return self->d_func();
-}
 
-//  const QActionPrivate *Qt3DInput::QAction::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QActionPrivate *ritual_ZNK9Qt3DInput7QAction6d_funcEv(
-    const Qt3DInput::QAction *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QAction, for the function
 //      named by the key

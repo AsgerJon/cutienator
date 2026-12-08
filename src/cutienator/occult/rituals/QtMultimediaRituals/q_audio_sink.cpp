@@ -441,13 +441,6 @@ void ritual_ZN10QAudioSink12stateChangedEN6QAudio5StateE(
 }
 #endif  // !(defined(Q_QDOC))
 
-//  void QAudioSink::startABIImpl(QtAudioPrivate::AudioSinkCallback &&a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QAudioSink12startABIImplEOSt7variantIJSt8functionIFv5QSpanIfLm18446744073709551615EEEES1_IFvS2_IhLm18446744073709551615EEEES1_IFvS2_IsLm18446744073709551615EEEES1_IFvS2_IiLm18446744073709551615EEEEEE(
-    QAudioSink *self,
-    QtAudioPrivate::AudioSinkCallback *a0) {
-  self->startABIImpl(std::move(*a0));
-}
 
 //  a Python function taken by a CuteQAudioSink, for the function named by
 //      the key
@@ -467,17 +460,7 @@ const QMetaObject *ritual_method_list_QAudioSink() {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QPlatformAudioSink * QAudioSink::d
-extern "C" Q_DECL_EXPORT
-QPlatformAudioSink *ritual_get_10QAudioSink1d(QAudioSink *self) {
-  return self->d;
-}
 
-//  writes the data member QPlatformAudioSink * QAudioSink::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QAudioSink1d(QAudioSink *self, QPlatformAudioSink *value) {
-  self->d = value;
-}
 
 //  QAudioSink::startImpl<T>(callback), written by hand on 2026-12-06, for
 //  QAudioSink.startImpl: Qt's template with a functor of C++ around two

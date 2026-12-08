@@ -17,12 +17,6 @@
     "ritual_ZN31QScxmlStaticScxmlServiceFactory2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN31QScxmlStaticScxmlServiceFactory6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK31QScxmlStaticScxmlServiceFactory6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN31QScxmlStaticScxmlServiceFactoryC1EPK11QMetaObjectRKN23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS7_INS3_13ParameterInfoEEP7QObject": [
       "address", "address", "address", "address", "address", "address"
     ],

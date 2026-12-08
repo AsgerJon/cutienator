@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -48,7 +47,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothServiceInfo that has a ritual and that
-  Python can call so far, 29 names in all: 'isValid', 'isComplete',
+  Python can call so far, 28 names in all: 'isValid', 'isComplete',
   'setDevice', 'device', 'setAttribute', 'attribute', 'attributes',
   'contains', 'removeAttribute', 'setServiceName', 'serviceName',
   'setServiceDescription', 'serviceDescription', 'setServiceProvider',
@@ -56,10 +55,8 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   'serverChannel', 'protocolDescriptor', 'setServiceAvailability',
   'serviceAvailability', 'setServiceUuid', 'serviceUuid',
   'serviceClassUuids', 'isRegistered', 'registerService',
-  'unregisterService', '__rlshift__', 'streamingOperator'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QBluetoothServiceInfo that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  'unregisterService', '__rlshift__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +67,11 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothServiceInfo &QBluetoothServiceInfo::operator=(const
     QBluetoothServiceInfo &other)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'writes the data member QSharedPointer<QBluetoothServiceInfoPrivate>
-    QBluetoothServiceInfo::d_ptr': a data member of a type Python has no way
-    to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 36 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -518,43 +517,6 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(QDebug, THIS)
-  def streamingOperator(dbg: QDebug, info: QBluetoothServiceInfo) -> QDebug:
-    """
-    Calls Qt's 'QDebug QBluetoothServiceInfo::streamingOperator(QDebug a0,
-    const QBluetoothServiceInfo &a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbluetoothserviceinfo.html#streamingOperator
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    info : QBluetoothServiceInfo
-      Passed on as a value: Qt reads the C++ QBluetoothServiceInfo, which
-      stays Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QBluetoothServiceInfo::streamingOperator(QDebug a0, const
-    #      QBluetoothServiceInfo &a1)
-    address = Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN21QBluetoothServiceInfo17streamingOperatorE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,33 +535,12 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothServiceInfo, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBluetoothServiceInfoPrivate]:
-    """
-    Reads Qt's data member 'QSharedPointer<QBluetoothServiceInfoPrivate>
-    QBluetoothServiceInfo::d_ptr'.
-    """
-    #  reads the data member QSharedPointer<QBluetoothServiceInfoPrivate>
-    #      QBluetoothServiceInfo::d_ptr
-    address = self.uglySide.call('ritual_get_21QBluetoothServiceInfo5d_ptr')
-    from . import QBluetoothServiceInfoPrivate
-    return QBluetoothServiceInfoPrivate._cuteShared(
-        address,
-        'QtBluetooth',
-        'QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate')
 
   def isValid(self) -> bool:
     """

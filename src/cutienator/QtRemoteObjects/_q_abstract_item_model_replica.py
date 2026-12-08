@@ -15,19 +15,16 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QAbstractItemModel, QHash, QList
-from . import QtRemoteObjects
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QItemSelectionModel, QMetaObject
   from ..QtCore import QModelIndex, QModelRoleDataSpan, QVariant
-  from . import QAbstractItemModelReplicaImplementation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModelReplicaImplementation = WAIT['QAbstractItemModelReplicaImplementation']
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
   QVariant = WAIT['QVariant']
@@ -54,8 +51,8 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   'selectionModel', 'data', 'multiData', 'setData', 'parent', 'index',
   'hasChildren', 'rowCount', 'columnCount', 'headerData', 'flags',
   'availableRoles', 'roleNames', 'isInitialized', 'hasData', 'rootCacheSize',
-  'setRootCacheSize', 'initialized'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'setRootCacheSize', 'initialized'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +67,7 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  3 of the 26 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -661,53 +658,6 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(
-      QAbstractItemModelReplicaImplementation, QtRemoteObjects.InitialAction,
-      QList[int],
-  )
-  @overload(NoneType, QtRemoteObjects.InitialAction, QList[int])
-  def __init__(
-      self,
-      rep: Optional[QAbstractItemModelReplicaImplementation],
-      action: QtRemoteObjects.InitialAction,
-      rolesHint: QList[int],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractItemModelReplica::QAbstractItemModelReplica(
-    QAbstractItemModelReplicaImplementation *rep,
-    QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractitemmodelreplica.html
-
-    Parameters
-    ----------
-
-    rep : Optional[QAbstractItemModelReplicaImplementation]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    action : QtRemoteObjects.InitialAction
-      Passed on as its number.
-
-    rolesHint : QList[int]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  QAbstractItemModelReplica::QAbstractItemModelReplica(
-    #      QAbstractItemModelReplicaImplementation *rep,
-    #      QtRemoteObjects::InitialAction action, const QList<int>
-    #      &rolesHint)
-    self._noteCreation(QAbstractItemModelReplica, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN25QAbstractItemModelReplicaC1EP39QAbstractItemModelReplic'
-        'aImplementationN15QtRemoteObjects13InitialActionERK5QListIiE',
-        self._addressOf(rep), action.value, self._valueOf(rolesHint),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

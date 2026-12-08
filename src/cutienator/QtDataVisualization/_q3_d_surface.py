@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QSurfaceFormat
-  from . import Q3DSurfacePrivate, QSurface3DSeries, QValue3DAxis
+  from . import QSurface3DSeries, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,13 +48,13 @@ class Q3DSurface(QAbstract3DGraph):
   -----------
 
   Every function of Qt's Q3DSurface that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'addSeries',
+  call so far, 22 names in all: 'metaObject', 'tr', 'addSeries',
   'removeSeries', 'seriesList', 'setAxisX', 'axisX', 'setAxisY', 'axisY',
   'setAxisZ', 'axisZ', 'addAxis', 'releaseAxis', 'axes', 'selectedSeries',
   'setFlipHorizontalGrid', 'flipHorizontalGrid', 'axisXChanged',
   'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
-  'flipHorizontalGridChanged', 'dptr', 'dptrc'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'flipHorizontalGridChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,7 +69,7 @@ class Q3DSurface(QAbstract3DGraph):
   What has no ritual
   ------------------
 
-  4 of the 32 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 32 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -295,24 +295,6 @@ class Q3DSurface(QAbstract3DGraph):
     """
     #  bool Q3DSurface::flipHorizontalGrid() const
     return self.uglySide.call('ritual_ZNK10Q3DSurface18flipHorizontalGridEv')
-
-  def dptrc(self) -> Optional[Q3DSurfacePrivate]:
-    """
-    Calls Qt's 'const Q3DSurfacePrivate *Q3DSurface::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dsurface.html#dptrc
-
-    Returns
-    -------
-
-    Optional[Q3DSurfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const Q3DSurfacePrivate *Q3DSurface::dptrc() const
-    address = self.uglySide.call('ritual_ZNK10Q3DSurface5dptrcEv')
-    from . import Q3DSurfacePrivate
-    return Q3DSurfacePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,21 +642,3 @@ class Q3DSurface(QAbstract3DGraph):
     self.uglySide.call(
         'ritual_ZN10Q3DSurface25flipHorizontalGridChangedEb', flip,
     )
-
-  def dptr(self) -> Optional[Q3DSurfacePrivate]:
-    """
-    Calls Qt's 'Q3DSurfacePrivate *Q3DSurface::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dsurface.html#dptr
-
-    Returns
-    -------
-
-    Optional[Q3DSurfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DSurfacePrivate *Q3DSurface::dptr()
-    address = self.uglySide.call('ritual_ZN10Q3DSurface4dptrEv')
-    from . import Q3DSurfacePrivate
-    return Q3DSurfacePrivate._cuteAt(address)

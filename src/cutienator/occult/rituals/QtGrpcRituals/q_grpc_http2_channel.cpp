@@ -35,45 +35,9 @@ QUrl *ritual_ZNK17QGrpcHttp2Channel7hostUriEv(
   return new QUrl(self->hostUri());
 }
 
-//  void QGrpcHttp2Channel::call(QGrpcOperationContext *operationContext,
-//      QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QGrpcHttp2Channel4callEP21QGrpcOperationContextO10QByteArray(
-    QGrpcHttp2Channel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->call(operationContext, std::move(*messageData));
-}
 
-//  void QGrpcHttp2Channel::serverStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QGrpcHttp2Channel12serverStreamEP21QGrpcOperationContextO10QByteArray(
-    QGrpcHttp2Channel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->serverStream(operationContext, std::move(*messageData));
-}
 
-//  void QGrpcHttp2Channel::clientStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QGrpcHttp2Channel12clientStreamEP21QGrpcOperationContextO10QByteArray(
-    QGrpcHttp2Channel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->clientStream(operationContext, std::move(*messageData));
-}
 
-//  void QGrpcHttp2Channel::bidiStream(QGrpcOperationContext
-//      *operationContext, QByteArray &&messageData)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QGrpcHttp2Channel10bidiStreamEP21QGrpcOperationContextO10QByteArray(
-    QGrpcHttp2Channel *self,
-    QGrpcOperationContext *operationContext,
-    QByteArray *messageData) {
-  self->bidiStream(operationContext, std::move(*messageData));
-}
 
 //  std::shared_ptr<QAbstractProtobufSerializer>
 //      QGrpcHttp2Channel::serializer() const

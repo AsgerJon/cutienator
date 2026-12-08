@@ -269,42 +269,10 @@ QString *ritual_ZN27QVirtualKeyboardInputEngine2trEPKcS1_i(
   return new QString(QVirtualKeyboardInputEngine::tr(s, c, n));
 }
 
-//  QVirtualKeyboardInputEnginePrivate *QVirtualKeyboardInputEngine::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardInputEnginePrivate *ritual_ZN27QVirtualKeyboardInputEngine6d_funcEv(
-    QVirtualKeyboardInputEngine *self) {
-  return self->d_func();
-}
 
-//  const QVirtualKeyboardInputEnginePrivate
-//      *QVirtualKeyboardInputEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardInputEnginePrivate *ritual_ZNK27QVirtualKeyboardInputEngine6d_funcEv(
-    const QVirtualKeyboardInputEngine *self) {
-  return self->d_func();
-}
 
-//  void QVirtualKeyboardInputEngine::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine24qt_qmlMarker_uncreatableEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
-//  QVirtualKeyboardInputEngine::QVirtualKeyboardInputEngine(QVirtualKeyboard
-//      InputContext *parent)
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardInputEngine *ritual_ZN27QVirtualKeyboardInputEngineC1EP28QVirtualKeyboardInputContext(
-    QVirtualKeyboardInputContext *parent) {
-  return new CuteQVirtualKeyboardInputEngine(parent);
-}
 
-//  void QVirtualKeyboardInputEngine::init()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine4initEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->init();
-}
 
 //  QVirtualKeyboardInputEngine::~QVirtualKeyboardInputEngine()
 extern "C" Q_DECL_EXPORT
@@ -579,40 +547,10 @@ void ritual_ZN27QVirtualKeyboardInputEngine35wordCandidateListVisibleHintChanged
   self->wordCandidateListVisibleHintChanged();
 }
 
-//  void QVirtualKeyboardInputEngine::reset()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine5resetEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->reset();
-}
 
-//  void QVirtualKeyboardInputEngine::update()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine6updateEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->update();
-}
 
-//  void QVirtualKeyboardInputEngine::shiftChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine12shiftChangedEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->shiftChanged();
-}
 
-//  void QVirtualKeyboardInputEngine::updateSelectionListModels()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine25updateSelectionListModelsEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->updateSelectionListModels();
-}
 
-//  void QVirtualKeyboardInputEngine::updateInputModes()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QVirtualKeyboardInputEngine16updateInputModesEv(
-    QVirtualKeyboardInputEngine *self) {
-  self->updateInputModes();
-}
 
 //  void QVirtualKeyboardInputEngine::timerEvent(QTimerEvent *timerEvent)
 extern "C" Q_DECL_EXPORT

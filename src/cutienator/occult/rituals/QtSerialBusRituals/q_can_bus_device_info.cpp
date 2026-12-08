@@ -105,12 +105,6 @@ bool ritual_ZNK17QCanBusDeviceInfo9isVirtualEv(
   return self->isVirtual();
 }
 
-//  QCanBusDeviceInfo::QCanBusDeviceInfo(QCanBusDeviceInfoPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QCanBusDeviceInfo *ritual_ZN17QCanBusDeviceInfoC1ER24QCanBusDeviceInfoPrivate(
-    QCanBusDeviceInfoPrivate *dd) {
-  return new QCanBusDeviceInfo(*dd);
-}
 
 //  QList<QCanBusDeviceInfo>::QList()
 extern "C" Q_DECL_EXPORT

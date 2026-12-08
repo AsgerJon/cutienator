@@ -12,15 +12,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,10 +39,8 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandOutputMode that has a ritual and that Python
-  can call so far, 6 names in all: '__eq__', '__ne__', 'isValid', 'size',
-  'refreshRate', 'setSize'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QWaylandOutputMode that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: '__eq__', '__ne__', 'isValid', 'size',
+  'refreshRate'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +50,11 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWaylandOutputMode &QWaylandOutputMode::operator=(const
     QWaylandOutputMode &other)': assignment: Python binds a name and has no
     operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -92,28 +92,12 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandOutputMode, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'class QWaylandOutputModePrivate *
-    QWaylandOutputMode::d'.
-    """
-    #  reads the data member class QWaylandOutputModePrivate *const
-    #      QWaylandOutputMode::d
-    return self.uglySide.call('ritual_get_18QWaylandOutputMode1d')
 
   def isValid(self) -> bool:
     """
@@ -156,25 +140,6 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QSize)
-  def setSize(self, size: QSize) -> None:
-    """
-    Calls Qt's 'void QWaylandOutputMode::setSize(const QSize &size)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutputmode.html#setSize
-
-    Parameters
-    ----------
-
-    size : QSize
-      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
-    """
-    #  void QWaylandOutputMode::setSize(const QSize &size)
-    self.uglySide.call(
-        'ritual_ZN18QWaylandOutputMode7setSizeERK5QSize',
-        self._valueOf(size),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

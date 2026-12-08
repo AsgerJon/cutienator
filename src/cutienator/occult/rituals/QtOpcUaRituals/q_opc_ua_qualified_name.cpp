@@ -5,6 +5,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaQualifiedName::QOpcUaQualifiedName()
 extern "C" Q_DECL_EXPORT
@@ -99,6 +100,12 @@ QDebug *ritual_Zls6QDebugRK19QOpcUaQualifiedName(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
+//  the QMetaType of QOpcUaQualifiedName, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaQualifiedName() {
+  return new QMetaType(QMetaType::fromType<QOpcUaQualifiedName>());
+}
+
 //  QList<QOpcUaQualifiedName>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaQualifiedName> *ritual_list_make_QOpcUaQualifiedName() {
@@ -133,18 +140,6 @@ QOpcUaQualifiedName *ritual_list_at_QOpcUaQualifiedName(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaQualifiedName(QList<QOpcUaQualifiedName> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaQualifiedName, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaQualifiedName() {
-  return new QMetaType(QMetaType::fromType<QOpcUaQualifiedName>());
 }
 
 //  the QMetaType of QList<QOpcUaQualifiedName>, as QMetaType::fromType gives

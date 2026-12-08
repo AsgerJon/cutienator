@@ -93,10 +93,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall0 call = reinterpret_cast<CuteQRestAccessManagerCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall0 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -106,10 +106,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall1 call = reinterpret_cast<CuteQRestAccessManagerCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall1 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -119,10 +119,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall2 call = reinterpret_cast<CuteQRestAccessManagerCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall2 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -132,10 +132,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall3 call = reinterpret_cast<CuteQRestAccessManagerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall3 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -145,10 +145,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall4 call = reinterpret_cast<CuteQRestAccessManagerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall4 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -158,10 +158,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall5 call = reinterpret_cast<CuteQRestAccessManagerCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall5 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -171,10 +171,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQRestAccessManagerCall6 call = reinterpret_cast<CuteQRestAccessManagerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRestAccessManagerCall6 cuteCall = reinterpret_cast<CuteQRestAccessManagerCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -295,18 +295,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager14deleteResourceERK15QNetworkRequest
   return self->deleteResource(*request);
 }
 
-//  QNetworkReply *QRestAccessManager::deleteResourceNoDataImpl(const
-//      QNetworkRequest &request, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager24deleteResourceNoDataImplERK15QNetworkRequestPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->deleteResourceNoDataImpl(*request, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::head(const QNetworkRequest &request)
 extern "C" Q_DECL_EXPORT
 QNetworkReply *ritual_ZN18QRestAccessManager4headERK15QNetworkRequest(
@@ -315,34 +303,12 @@ QNetworkReply *ritual_ZN18QRestAccessManager4headERK15QNetworkRequest(
   return self->head(*request);
 }
 
-//  QNetworkReply *QRestAccessManager::headNoDataImpl(const QNetworkRequest
-//      &request, const QObject *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager14headNoDataImplERK15QNetworkRequestPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->headNoDataImpl(*request, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::get(const QNetworkRequest &request)
 extern "C" Q_DECL_EXPORT
 QNetworkReply *ritual_ZN18QRestAccessManager3getERK15QNetworkRequest(
     QRestAccessManager *self,
     const QNetworkRequest *request) {
   return self->get(*request);
-}
-
-//  QNetworkReply *QRestAccessManager::getNoDataImpl(const QNetworkRequest
-//      &request, const QObject *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager13getNoDataImplERK15QNetworkRequestPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->getNoDataImpl(*request, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::get(const QNetworkRequest &request,
@@ -355,19 +321,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3getERK15QNetworkRequestRK10QByteArr
   return self->get(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::getWithDataImpl(const QNetworkRequest
-//      &request, const QByteArray &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequestRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->getWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::get(const QNetworkRequest &request,
 //      const QJsonDocument &data)
 extern "C" Q_DECL_EXPORT
@@ -376,19 +329,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3getERK15QNetworkRequestRK13QJsonDoc
     const QNetworkRequest *request,
     const QJsonDocument *data) {
   return self->get(*request, *data);
-}
-
-//  QNetworkReply *QRestAccessManager::getWithDataImpl(const QNetworkRequest
-//      &request, const QJsonDocument &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequestRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QJsonDocument *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->getWithDataImpl(*request, *data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::get(const QNetworkRequest &request,
@@ -401,19 +341,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3getERK15QNetworkRequestP9QIODevice(
   return self->get(*request, data);
 }
 
-//  QNetworkReply *QRestAccessManager::getWithDataImpl(const QNetworkRequest
-//      &request, QIODevice *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15getWithDataImplERK15QNetworkRequestP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QIODevice *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->getWithDataImpl(*request, data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::post(const QNetworkRequest &request,
 //      const QJsonDocument &data)
 extern "C" Q_DECL_EXPORT
@@ -422,19 +349,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager4postERK15QNetworkRequestRK13QJsonDo
     const QNetworkRequest *request,
     const QJsonDocument *data) {
   return self->post(*request, *data);
-}
-
-//  QNetworkReply *QRestAccessManager::postWithDataImpl(const QNetworkRequest
-//      &request, const QJsonDocument &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkRequestRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QJsonDocument *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->postWithDataImpl(*request, *data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::post(const QNetworkRequest &request,
@@ -447,19 +361,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager4postERK15QNetworkRequestRK4QMapI7QS
   return self->post(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::postWithDataImpl(const QNetworkRequest
-//      &request, const QVariantMap &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkRequestRK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QMap<QString, QVariant> *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->postWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::post(const QNetworkRequest &request,
 //      const QByteArray &data)
 extern "C" Q_DECL_EXPORT
@@ -468,19 +369,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager4postERK15QNetworkRequestRK10QByteAr
     const QNetworkRequest *request,
     const QByteArray *data) {
   return self->post(*request, *data);
-}
-
-//  QNetworkReply *QRestAccessManager::postWithDataImpl(const QNetworkRequest
-//      &request, const QByteArray &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkRequestRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->postWithDataImpl(*request, *data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::post(const QNetworkRequest &request,
@@ -493,19 +381,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager4postERK15QNetworkRequestP14QHttpMul
   return self->post(*request, data);
 }
 
-//  QNetworkReply *QRestAccessManager::postWithDataImpl(const QNetworkRequest
-//      &request, QHttpMultiPart *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkRequestP14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QHttpMultiPart *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->postWithDataImpl(*request, data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::post(const QNetworkRequest &request,
 //      QIODevice *data)
 extern "C" Q_DECL_EXPORT
@@ -514,19 +389,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager4postERK15QNetworkRequestP9QIODevice
     const QNetworkRequest *request,
     QIODevice *data) {
   return self->post(*request, data);
-}
-
-//  QNetworkReply *QRestAccessManager::postWithDataImpl(const QNetworkRequest
-//      &request, QIODevice *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager16postWithDataImplERK15QNetworkRequestP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QIODevice *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->postWithDataImpl(*request, data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::put(const QNetworkRequest &request,
@@ -539,19 +401,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3putERK15QNetworkRequestRK13QJsonDoc
   return self->put(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::putWithDataImpl(const QNetworkRequest
-//      &request, const QJsonDocument &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequestRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QJsonDocument *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->putWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::put(const QNetworkRequest &request,
 //      const QVariantMap &data)
 extern "C" Q_DECL_EXPORT
@@ -560,19 +409,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3putERK15QNetworkRequestRK4QMapI7QSt
     const QNetworkRequest *request,
     const QMap<QString, QVariant> *data) {
   return self->put(*request, *data);
-}
-
-//  QNetworkReply *QRestAccessManager::putWithDataImpl(const QNetworkRequest
-//      &request, const QVariantMap &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequestRK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QMap<QString, QVariant> *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->putWithDataImpl(*request, *data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::put(const QNetworkRequest &request,
@@ -585,19 +421,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3putERK15QNetworkRequestRK10QByteArr
   return self->put(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::putWithDataImpl(const QNetworkRequest
-//      &request, const QByteArray &data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequestRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->putWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::put(const QNetworkRequest &request,
 //      QHttpMultiPart *data)
 extern "C" Q_DECL_EXPORT
@@ -606,19 +429,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3putERK15QNetworkRequestP14QHttpMult
     const QNetworkRequest *request,
     QHttpMultiPart *data) {
   return self->put(*request, data);
-}
-
-//  QNetworkReply *QRestAccessManager::putWithDataImpl(const QNetworkRequest
-//      &request, QHttpMultiPart *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequestP14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QHttpMultiPart *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->putWithDataImpl(*request, data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::put(const QNetworkRequest &request,
@@ -631,19 +441,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager3putERK15QNetworkRequestP9QIODevice(
   return self->put(*request, data);
 }
 
-//  QNetworkReply *QRestAccessManager::putWithDataImpl(const QNetworkRequest
-//      &request, QIODevice *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager15putWithDataImplERK15QNetworkRequestP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QIODevice *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->putWithDataImpl(*request, data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::patch(const QNetworkRequest &request,
 //      const QJsonDocument &data)
 extern "C" Q_DECL_EXPORT
@@ -652,19 +449,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager5patchERK15QNetworkRequestRK13QJsonD
     const QNetworkRequest *request,
     const QJsonDocument *data) {
   return self->patch(*request, *data);
-}
-
-//  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-//      QNetworkRequest &request, const QJsonDocument &data, const QObject
-//      *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkRequestRK13QJsonDocumentPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QJsonDocument *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->patchWithDataImpl(*request, *data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::patch(const QNetworkRequest &request,
@@ -677,19 +461,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager5patchERK15QNetworkRequestRK4QMapI7Q
   return self->patch(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-//      QNetworkRequest &request, const QVariantMap &data, const QObject
-//      *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkRequestRK4QMapI7QString8QVariantEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QMap<QString, QVariant> *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->patchWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::patch(const QNetworkRequest &request,
 //      const QByteArray &data)
 extern "C" Q_DECL_EXPORT
@@ -700,19 +471,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager5patchERK15QNetworkRequestRK10QByteA
   return self->patch(*request, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-//      QNetworkRequest &request, const QByteArray &data, const QObject
-//      *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkRequestRK10QByteArrayPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->patchWithDataImpl(*request, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::patch(const QNetworkRequest &request,
 //      QIODevice *data)
 extern "C" Q_DECL_EXPORT
@@ -721,19 +479,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager5patchERK15QNetworkRequestP9QIODevic
     const QNetworkRequest *request,
     QIODevice *data) {
   return self->patch(*request, data);
-}
-
-//  QNetworkReply *QRestAccessManager::patchWithDataImpl(const
-//      QNetworkRequest &request, QIODevice *data, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager17patchWithDataImplERK15QNetworkRequestP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    QIODevice *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->patchWithDataImpl(*request, data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::sendCustomRequest(const
@@ -748,20 +493,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager17sendCustomRequestERK15QNetworkRequ
   return self->sendCustomRequest(*request, *method, *data);
 }
 
-//  QNetworkReply *QRestAccessManager::customWithDataImpl(const
-//      QNetworkRequest &request, const QByteArray &method, const QByteArray
-//      &data, const QObject *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequestRK10QByteArrayS5_PK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *method,
-    const QByteArray *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->customWithDataImpl(*request, *method, *data, context, slot);
-}
-
 //  QNetworkReply *QRestAccessManager::sendCustomRequest(const
 //      QNetworkRequest &request, const QByteArray &method, QIODevice *data)
 extern "C" Q_DECL_EXPORT
@@ -771,20 +502,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager17sendCustomRequestERK15QNetworkRequ
     const QByteArray *method,
     QIODevice *data) {
   return self->sendCustomRequest(*request, *method, data);
-}
-
-//  QNetworkReply *QRestAccessManager::customWithDataImpl(const
-//      QNetworkRequest &request, const QByteArray &method, QIODevice *data,
-//      const QObject *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequestRK10QByteArrayP9QIODevicePK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *method,
-    QIODevice *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->customWithDataImpl(*request, *method, data, context, slot);
 }
 
 //  QNetworkReply *QRestAccessManager::sendCustomRequest(const
@@ -797,34 +514,6 @@ QNetworkReply *ritual_ZN18QRestAccessManager17sendCustomRequestERK15QNetworkRequ
     const QByteArray *method,
     QHttpMultiPart *data) {
   return self->sendCustomRequest(*request, *method, data);
-}
-
-//  QNetworkReply *QRestAccessManager::customWithDataImpl(const
-//      QNetworkRequest &request, const QByteArray &method, QHttpMultiPart
-//      *data, const QObject *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN18QRestAccessManager18customWithDataImplERK15QNetworkRequestRK10QByteArrayP14QHttpMultiPartPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QRestAccessManager *self,
-    const QNetworkRequest *request,
-    const QByteArray *method,
-    QHttpMultiPart *data,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  return self->customWithDataImpl(*request, *method, data, context, slot);
-}
-
-//  QRestAccessManagerPrivate *QRestAccessManager::d_func()
-extern "C" Q_DECL_EXPORT
-QRestAccessManagerPrivate *ritual_ZN18QRestAccessManager6d_funcEv(
-    QRestAccessManager *self) {
-  return self->d_func();
-}
-
-//  const QRestAccessManagerPrivate *QRestAccessManager::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRestAccessManagerPrivate *ritual_ZNK18QRestAccessManager6d_funcEv(
-    const QRestAccessManager *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQRestAccessManager, for the function

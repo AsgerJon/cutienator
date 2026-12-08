@@ -18,8 +18,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN7QWidget2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN7QWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QWidget6d_funcEv": ["address", "address"],
     "ritual_ZN7QWidgetC1EPS_6QFlagsIN2Qt10WindowTypeEE": [
       "address", "address", "int"
     ],
@@ -601,16 +599,6 @@
     "ritual_ZN7QWidget18focusNextPrevChildEb": ["bool", "address", "bool"],
     "ritual_ZN7QWidget14focusNextChildEv": ["bool", "address"],
     "ritual_ZN7QWidget18focusPreviousChildEv": ["bool", "address"],
-    "ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE": [
-      "address", "address", "address", "int"
-    ],
-    "ritual_ZN7QWidget15setBackingStoreEP13QBackingStore": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK7QWidget20testAttribute_helperEN2Qt15WidgetAttributeE": [
-      "bool", "address", "int"
-    ],
-    "ritual_ZN7QWidget10takeLayoutEv": ["address", "address"],
     "ritual_cast_QWidget_QPaintDevice": ["address", "address"],
     "ritual_take_QWidget": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWidget": ["address"],
@@ -721,8 +709,6 @@
     "ritual_list_size_QWidget_ptr": ["long long", "address"],
     "ritual_list_at_QWidget_ptr": ["address", "address", "long long"],
     "ritual_list_drop_QWidget_ptr": ["nothing", "address"],
-    "ritual_get_7QWidget4data": ["address", "address"],
-    "ritual_set_7QWidget4data": ["nothing", "address", "address"],
     "ritual_qset_make_QWidget_ptr": ["address"],
     "ritual_qset_add_QWidget_ptr": ["nothing", "address", "address"],
     "ritual_qset_size_QWidget_ptr": ["long long", "address"],

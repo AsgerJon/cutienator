@@ -7,11 +7,10 @@
 #include <QtSql/qsqlrelationaltablemodel.h>
 #include <QtCore/qstring.h>
 #include <QtSql/qsqldatabase.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtSql/qsqlrecord.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1806,21 +1805,6 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK24QSqlRelationalTableModel13orderByClauseEv(
     const QSqlRelationalTableModel *self) {
   return new QString(self->orderByClause());
-}
-
-//  QSqlRelationalTableModelPrivate *QSqlRelationalTableModel::d_func()
-extern "C" Q_DECL_EXPORT
-QSqlRelationalTableModelPrivate *ritual_ZN24QSqlRelationalTableModel6d_funcEv(
-    QSqlRelationalTableModel *self) {
-  return self->d_func();
-}
-
-//  const QSqlRelationalTableModelPrivate *QSqlRelationalTableModel::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QSqlRelationalTableModelPrivate *ritual_ZNK24QSqlRelationalTableModel6d_funcEv(
-    const QSqlRelationalTableModel *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSqlRelationalTableModel, for the

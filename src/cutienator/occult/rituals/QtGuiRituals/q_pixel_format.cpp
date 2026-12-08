@@ -2,24 +2,7 @@
 //  QtGui/qpixelformat.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qpixelformat.h>
 #include <QtCore/qdebug.h>
-
-//  uchar QPixelFormat::get(Field offset, FieldWidth width) const
-extern "C" Q_DECL_EXPORT
-uchar ritual_ZNK12QPixelFormat3getENS_5FieldENS_10FieldWidthE(
-    const QPixelFormat *self,
-    QPixelFormat::Field offset,
-    QPixelFormat::FieldWidth width) {
-  return self->get(offset, width);
-}
-
-//  quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar value)
-extern "C" Q_DECL_EXPORT
-quint64 ritual_ZN12QPixelFormat3setENS_5FieldENS_10FieldWidthEh(
-    QPixelFormat::Field offset,
-    QPixelFormat::FieldWidth width,
-    uchar value) {
-  return QPixelFormat::set(offset, width, value);
-}
+#include <QtCore/qmetatype.h>
 
 //  QPixelFormat::QPixelFormat()
 extern "C" Q_DECL_EXPORT
@@ -202,22 +185,6 @@ uchar ritual_ZNK12QPixelFormat7subEnumEv(const QPixelFormat *self) {
   return self->subEnum();
 }
 
-//  ByteOrder QPixelFormat::resolveByteOrder(ByteOrder bo)
-extern "C" Q_DECL_EXPORT
-QPixelFormat::ByteOrder ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderE(
-    QPixelFormat::ByteOrder bo) {
-  return QPixelFormat::resolveByteOrder(bo);
-}
-
-//  ByteOrder QPixelFormat::resolveByteOrder(ByteOrder bo, TypeInterpretation
-//      ti)
-extern "C" Q_DECL_EXPORT
-QPixelFormat::ByteOrder ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderENS_18TypeInterpretationE(
-    QPixelFormat::ByteOrder bo,
-    QPixelFormat::TypeInterpretation ti) {
-  return QPixelFormat::resolveByteOrder(bo, ti);
-}
-
 //  bool operator==(QPixelFormat fmt1, QPixelFormat fmt2)
 extern "C" Q_DECL_EXPORT
 bool ritual_Zeq12QPixelFormatS_(
@@ -244,39 +211,17 @@ QDebug *ritual_Zls6QDebugRK12QPixelFormat(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QPixelFormat::~QPixelFormat()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPixelFormatD1Ev(QPixelFormat *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QPixelFormat::QPixelFormat(const QPixelFormat &other)
 extern "C" Q_DECL_EXPORT
 QPixelFormat *ritual_ZN12QPixelFormatC1ERKS_(const QPixelFormat *other) {
   return new QPixelFormat(*other);
 }
 
-//  reads the data member quint64 QPixelFormat::data
+//  QPixelFormat::~QPixelFormat()
 extern "C" Q_DECL_EXPORT
-quint64 ritual_get_12QPixelFormat4data(QPixelFormat *self) {
-  return self->data;
+void ritual_ZN12QPixelFormatD1Ev(QPixelFormat *self) {
+  delete self;
 }
-
-//  writes the data member quint64 QPixelFormat::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QPixelFormat4data(QPixelFormat *self, quint64 value) {
-  self->data = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPixelFormat, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

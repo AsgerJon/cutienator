@@ -274,7 +274,7 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
         QAccessibleAnnouncementEvent, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN28QAccessibleAnnouncementEventC1EP7QObjectRK7QString',
-            self._addressOf(object, 'QObject'), message,
+            self._addressOf(object), message,
         ))
 
   @overload(QAccessibleInterface, str)
@@ -309,7 +309,7 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
             'QtGui',
             'ritual_ZN28QAccessibleAnnouncementEventC1EP20QAccessibleInterf'
             'aceRK7QString',
-            self._addressOf(iface, 'QAccessibleInterface'), message,
+            self._addressOf(iface), message,
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

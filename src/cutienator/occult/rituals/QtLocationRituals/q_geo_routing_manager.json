@@ -58,14 +58,9 @@
     "ritual_ZN18QGeoRoutingManager13errorOccurredEP14QGeoRouteReplyNS0_5ErrorERK7QString": [
       "nothing", "address", "address", "int", "text"
     ],
-    "ritual_ZN18QGeoRoutingManagerC1EP24QGeoRoutingManagerEngineP7QObject": [
-      "address", "address", "address"
+    "ritual_take_QGeoRoutingManager": [
+      "bool", "address", "chars", "address"
     ],
-    "ritual_take_QGeoRoutingManager": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QGeoRoutingManager": ["address"],
-    "ritual_get_18QGeoRoutingManager5d_ptr": ["address", "address"],
-    "ritual_set_18QGeoRoutingManager5d_ptr": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QGeoRoutingManager": ["address"]
   }
 }

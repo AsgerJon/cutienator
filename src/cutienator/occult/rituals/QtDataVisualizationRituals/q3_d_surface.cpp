@@ -7,6 +7,7 @@
 #include <QtDataVisualization/qvalue3daxis.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -853,19 +854,6 @@ void ritual_ZN10Q3DSurface25flipHorizontalGridChangedEb(
     Q3DSurface *self,
     bool flip) {
   self->flipHorizontalGridChanged(flip);
-}
-
-//  Q3DSurfacePrivate *Q3DSurface::dptr()
-extern "C" Q_DECL_EXPORT
-Q3DSurfacePrivate *ritual_ZN10Q3DSurface4dptrEv(Q3DSurface *self) {
-  return self->dptr();
-}
-
-//  const Q3DSurfacePrivate *Q3DSurface::dptrc() const
-extern "C" Q_DECL_EXPORT
-const Q3DSurfacePrivate *ritual_ZNK10Q3DSurface5dptrcEv(
-    const Q3DSurface *self) {
-  return self->dptrc();
 }
 
 //  a Python function taken by a CuteQ3DSurface, for the function named by

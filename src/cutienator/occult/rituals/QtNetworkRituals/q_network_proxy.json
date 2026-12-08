@@ -68,13 +68,13 @@
     "ritual_ZN13QNetworkProxy12setRawHeaderERK10QByteArrayS2_": [
       "nothing", "address", "address", "address"
     ],
+    "ritual_meta_type_QNetworkProxy": ["address"],
+    "ritual_method_list_QNetworkProxy": ["address"],
     "ritual_list_make_QNetworkProxy": ["address"],
     "ritual_list_add_QNetworkProxy": ["nothing", "address", "address"],
     "ritual_list_size_QNetworkProxy": ["long long", "address"],
     "ritual_list_at_QNetworkProxy": ["address", "address", "long long"],
     "ritual_list_drop_QNetworkProxy": ["nothing", "address"],
-    "ritual_meta_type_QNetworkProxy": ["address"],
-    "ritual_method_list_QNetworkProxy": ["address"],
     "ritual_list_meta_type_QNetworkProxy": ["address"],
     "ritual_list_meta_sequence_QNetworkProxy": ["address"]
   }

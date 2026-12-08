@@ -18,15 +18,7 @@
     "ritual_take_QWindowStateChangeEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK23QWindowStateChangeEvent5cloneEv": ["address", "address"],
-    "ritual_get_23QWindowStateChangeEvent11m_oldStates": ["int", "address"],
-    "ritual_set_23QWindowStateChangeEvent11m_oldStates": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_23QWindowStateChangeEvent10m_override": ["bool", "address"],
-    "ritual_set_23QWindowStateChangeEvent10m_override": [
-      "nothing", "address", "bool"
-    ],
-    "ritual_meta_type_QWindowStateChangeEvent": ["address"]
+    "ritual_meta_type_QWindowStateChangeEvent": ["address"],
+    "ritual_own_ZNK23QWindowStateChangeEvent5cloneEv": ["address", "address"]
   }
 }

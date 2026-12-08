@@ -39,15 +39,6 @@
     "ritual_ZNK10Qt3DRender17QRenderPassFilter10parametersEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender17QRenderPassFilterC1ERNS_24QRenderPassFilterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender17QRenderPassFilter6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender17QRenderPassFilter6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderPassFilter": [
       "bool", "address", "chars", "address"
     ],

@@ -274,22 +274,7 @@ QByteArrayView *ritual_cute_mac_hash_into_parts(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QMessageAuthenticationCodePrivate *
-//      QMessageAuthenticationCode::d
-extern "C" Q_DECL_EXPORT
-QMessageAuthenticationCodePrivate *ritual_get_26QMessageAuthenticationCode1d(
-    QMessageAuthenticationCode *self) {
-  return self->d;
-}
 
-//  writes the data member QMessageAuthenticationCodePrivate *
-//      QMessageAuthenticationCode::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QMessageAuthenticationCode1d(
-    QMessageAuthenticationCode *self,
-    QMessageAuthenticationCodePrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

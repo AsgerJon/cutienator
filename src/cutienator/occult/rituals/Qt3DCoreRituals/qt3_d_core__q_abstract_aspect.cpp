@@ -432,14 +432,6 @@ QList<QString> *ritual_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv(
   return new QList<QString>(self->dependencies());
 }
 
-//  Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAbstractAspect *ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivateEP7QObject(
-    Qt3DCore::QAbstractAspectPrivate *dd,
-    QObject *parent) {
-  return new CuteQt3DCore_QAbstractAspect(*dd, parent);
-}
 
 //  QNodeId Qt3DCore::QAbstractAspect::rootEntityId() const
 extern "C" Q_DECL_EXPORT
@@ -467,79 +459,15 @@ void ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMetaObject(
   self->unregisterBackendType(*a0);
 }
 
-//  QVariant Qt3DCore::QAbstractAspect::executeCommand(const QStringList
-//      &args)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE(
-    Qt3DCore::QAbstractAspect *self,
-    const QList<QString> *args) {
-  return new QVariant(self->executeCommand(*args));
-}
 
-//  std::vector<QAspectJobPtr>
-//      Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN8Qt3DCore15QAbstractAspect13jobsToExecuteEx(
-    Qt3DCore::QAbstractAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  void Qt3DCore::QAbstractAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->onRegistered();
-}
 
-//  void Qt3DCore::QAbstractAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->onUnregistered();
-}
 
-//  void Qt3DCore::QAbstractAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->onEngineStartup();
-}
 
-//  void Qt3DCore::QAbstractAspect::onEngineShutdown()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->onEngineShutdown();
-}
 
-//  void Qt3DCore::QAbstractAspect::jobsDone()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->jobsDone();
-}
 
-//  void Qt3DCore::QAbstractAspect::frameDone()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore15QAbstractAspect9frameDoneEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->frameDone();
-}
 
-//  QAbstractAspectPrivate *Qt3DCore::QAbstractAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAbstractAspectPrivate *ritual_ZN8Qt3DCore15QAbstractAspect6d_funcEv(
-    Qt3DCore::QAbstractAspect *self) {
-  return self->d_func();
-}
 
-//  const QAbstractAspectPrivate *Qt3DCore::QAbstractAspect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QAbstractAspectPrivate *ritual_ZNK8Qt3DCore15QAbstractAspect6d_funcEv(
-    const Qt3DCore::QAbstractAspect *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QAbstractAspect, for the
 //      function named by the key

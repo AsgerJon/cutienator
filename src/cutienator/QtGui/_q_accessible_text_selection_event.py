@@ -257,7 +257,7 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
         QAccessibleTextSelectionEvent, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN29QAccessibleTextSelectionEventC1EP7QObjectii',
-            self._addressOf(obj, 'QObject'), start, end,
+            self._addressOf(obj), start, end,
         ))
 
   @overload(QAccessibleInterface, int, int)
@@ -296,7 +296,7 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
             'QtGui',
             'ritual_ZN29QAccessibleTextSelectionEventC1EP20QAccessibleInter'
             'faceii',
-            self._addressOf(iface, 'QAccessibleInterface'), start, end,
+            self._addressOf(iface), start, end,
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

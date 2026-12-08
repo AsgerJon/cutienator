@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -63,9 +61,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   'roleProperties', 'columnProperties', 'connectProperty',
   'connectPropertyConst', 'connectProperties', 'connectPropertiesConst',
   'sortRole', 'sortCollator', 'convertMatchValue', 'matchValue',
-  'dropDataOnItem'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QRangeModelImplBase that Python can read are
-  attributes, 1 in all: 'm_rangeModel'; see the section 'NAMESPACE'.
+  'dropDataOnItem'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -264,8 +260,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase22roleNamesForMetaObjectERK18QAbstra'
         'ctItemModelRK11QMetaObject',
-        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
-        'QMetaObject'),
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject),
     )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
@@ -329,8 +324,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase14rolePropertiesERK18QAbstractItemMo'
         'delRK11QMetaObject',
-        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
-        'QMetaObject'),
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject),
     )
     from . import QMetaProperty
     return QHash[int, QMetaProperty]._cuteOwning(address)
@@ -363,7 +357,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase16columnPropertiesERK11QMetaObject',
-        CuteMixin._valueOf(metaObject, 'QMetaObject'),
+        CuteMixin._valueOf(metaObject),
     )
     from . import QMetaProperty
     return QHash[int, QMetaProperty]._cuteOwning(address)
@@ -424,7 +418,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QRangeModelImplBase15connectPropertyERK11QModelIndexPK7'
         'QObjectPN18QRangeModelDetails18AutoConnectContextEiRK13QMetaProper'
         'ty',
-        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item),
         CuteMixin._addressOf(context), role, CuteMixin._valueOf(property),
     )
 
@@ -486,7 +480,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QRangeModelImplBase20connectPropertyConstERK11QModelInd'
         'exPK7QObjectPN18QRangeModelDetails18AutoConnectContextEiRK13QMetaP'
         'roperty',
-        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item),
         CuteMixin._addressOf(context), role, CuteMixin._valueOf(property),
     )
 
@@ -543,7 +537,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QRangeModelImplBase17connectPropertiesERK11QModelIndexP'
         'K7QObjectPN18QRangeModelDetails18AutoConnectContextERK5QHashIi13QM'
         'etaPropertyE',
-        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item),
         CuteMixin._addressOf(context), CuteMixin._valueOf(properties),
     )
 
@@ -602,7 +596,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QRangeModelImplBase22connectPropertiesConstERK11QModelI'
         'ndexPK7QObjectPN18QRangeModelDetails18AutoConnectContextERK5QHashI'
         'i13QMetaPropertyE',
-        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item),
         CuteMixin._addressOf(context), CuteMixin._valueOf(properties),
     )
 
@@ -729,30 +723,12 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QRangeModelImplBase, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_rangeModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_rangeModel.GET
-  def _getM_rangeModel(self) -> Optional[QRangeModel]:
-    """
-    Reads Qt's data member 'QRangeModel * QRangeModelImplBase::m_rangeModel'.
-    """
-    #  reads the data member QRangeModel * QRangeModelImplBase::m_rangeModel
-    address = self.uglySide.call(
-        'ritual_get_19QRangeModelImplBase12m_rangeModel',
-    )
-    from . import QRangeModel
-    return QRangeModel._cuteAt(address)
 
   def roleNames(self) -> QHash[int, QByteArray]:
     """
@@ -896,22 +872,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_rangeModel.SET
-  def _setM_rangeModel(self, value: QRangeModel) -> None:
-    """
-    Writes Qt's data member 'QRangeModel *
-    QRangeModelImplBase::m_rangeModel'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QRangeModel
-    if not isinstance(value, (QRangeModel, NoneType)):
-      raise TypeException('m_rangeModel', value, QRangeModel, NoneType)
-    #  writes the data member QRangeModel * QRangeModelImplBase::m_rangeModel
-    self.uglySide.call(
-        'ritual_set_19QRangeModelImplBase12m_rangeModel',
-        self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

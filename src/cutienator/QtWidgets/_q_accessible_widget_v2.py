@@ -132,7 +132,7 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
     ritual = 'ritual_ZNK19QAccessibleWidgetV213attributeKeysEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QAccessibleWidgetV213attributeKeysEv'
-    address = self._callAs('QAccessibleWidgetV2', ritual)
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
@@ -165,7 +165,7 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
       ritual = (
           'ritual_own_ZNK19QAccessibleWidgetV214attributeValueEN11QAccessib'
           'le9AttributeE')
-    address = self._callAs('QAccessibleWidgetV2', ritual, key.value)
+    address = self.uglySide.call(ritual, key.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -311,4 +311,4 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
       ritual = (
           'ritual_own_ZN19QAccessibleWidgetV214interface_castEN11QAccessibl'
           'e13InterfaceTypeE')
-    return self._callAs('QAccessibleWidgetV2', ritual, t.value)
+    return self.uglySide.call(ritual, t.value)

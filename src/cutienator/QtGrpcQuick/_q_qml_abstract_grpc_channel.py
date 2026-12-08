@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QQmlAbstractGrpcChannelPrivate
   from ..QtGrpc import QAbstractGrpcChannel
 
 #  The class of None, for a signature that takes None in the place of an
@@ -40,9 +39,9 @@ class QQmlAbstractGrpcChannel(QObject):
   -----------
 
   Every function of Qt's QQmlAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'channel',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'channel'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +52,11 @@ class QQmlAbstractGrpcChannel(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlAbstractGrpcChannel::~QQmlAbstractGrpcChannel()': the
     destructor: Python never removes a C++ QQmlAbstractGrpcChannel.
-  - Qt's 'const QQmlAbstractGrpcChannelPrivate
-    *QQmlAbstractGrpcChannel::d_func() const': takes in Python what
-    'QQmlAbstractGrpcChannelPrivate *QQmlAbstractGrpcChannel::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 12 functions Qt declares: 2 not a gap; 2 the class is abstract, so
+  6 of the 12 functions Qt declares: 5 not a gap; 1 the class is abstract, so
   C++ cannot make one, and the Cute++ class does not fill in every function
   it leaves open.
 
@@ -236,23 +231,15 @@ class QQmlAbstractGrpcChannel(QObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject
-      *parent)': the class is abstract, so C++ cannot make one, and the
-      Cute++ class does not fill in every function it leaves open.
-    - Qt's 'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(
-      QQmlAbstractGrpcChannelPrivate &dd, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the Cute++ class does not fill in
-      every function it leaves open.
+    Qt's 'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject *parent)':
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQmlAbstractGrpcChannel.__init__' has no cute function yet. Qt's "
         "'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open. Qt's "
-        "'QQmlAbstractGrpcChannel::QQmlAbstractGrpcChannel(QQmlAbstractGrpcC"
-        "hannelPrivate &dd, QObject *parent)': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,25 +260,3 @@ class QQmlAbstractGrpcChannel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlAbstractGrpcChannelPrivate]:
-    """
-    Calls Qt's 'QQmlAbstractGrpcChannelPrivate
-    *QQmlAbstractGrpcChannel::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlabstractgrpcchannel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlAbstractGrpcChannelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlAbstractGrpcChannelPrivate *QQmlAbstractGrpcChannel::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN23QQmlAbstractGrpcChannel6d_funcEv',
-    )
-    from . import QQmlAbstractGrpcChannelPrivate
-    return QQmlAbstractGrpcChannelPrivate._cuteAt(address)

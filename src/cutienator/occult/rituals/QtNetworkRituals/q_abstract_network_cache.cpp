@@ -125,87 +125,87 @@ public:
   //      &url)
   QNetworkCacheMetaData metaData(const QUrl &url) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall0 call = reinterpret_cast<CuteQAbstractNetworkCacheCall0>(taken[0]);
-      const QNetworkCacheMetaData * given = call(this, &url, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall0 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall0>(taken[0]);
+      const QNetworkCacheMetaData * cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QNetworkCacheMetaData();
   }
 
   //  void QAbstractNetworkCache::updateMetaData(const
   //      QNetworkCacheMetaData &metaData)
   void updateMetaData(const QNetworkCacheMetaData &metaData) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall1 call = reinterpret_cast<CuteQAbstractNetworkCacheCall1>(taken[1]);
-      call(this, &metaData, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall1 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall1>(taken[1]);
+      cuteCall(this, &metaData, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QIODevice *QAbstractNetworkCache::data(const QUrl &url)
   QIODevice *data(const QUrl &url) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall2 call = reinterpret_cast<CuteQAbstractNetworkCacheCall2>(taken[2]);
-      void * given = call(this, &url, &handled);
-      if (handled) return static_cast<QIODevice *>(given);
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall2 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled) return static_cast<QIODevice *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QAbstractNetworkCache::remove(const QUrl &url)
   bool remove(const QUrl &url) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall3 call = reinterpret_cast<CuteQAbstractNetworkCacheCall3>(taken[3]);
-      bool given = call(this, &url, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall3 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  qint64 QAbstractNetworkCache::cacheSize() const
   qint64 cacheSize() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall4 call = reinterpret_cast<CuteQAbstractNetworkCacheCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall4 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return qint64();
   }
 
   //  QIODevice *QAbstractNetworkCache::prepare(const QNetworkCacheMetaData
   //      &metaData)
   QIODevice *prepare(const QNetworkCacheMetaData &metaData) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall5 call = reinterpret_cast<CuteQAbstractNetworkCacheCall5>(taken[5]);
-      void * given = call(this, &metaData, &handled);
-      if (handled) return static_cast<QIODevice *>(given);
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall5 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &metaData, &cuteHandled);
+      if (cuteHandled) return static_cast<QIODevice *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QAbstractNetworkCache::insert(QIODevice *device)
   void insert(QIODevice *device) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall6 call = reinterpret_cast<CuteQAbstractNetworkCacheCall6>(taken[6]);
-      call(this, device, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall6 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall6>(taken[6]);
+      cuteCall(this, device, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QAbstractNetworkCache::clear()
   void clear() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall7 call = reinterpret_cast<CuteQAbstractNetworkCacheCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall7 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -213,10 +213,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall8 call = reinterpret_cast<CuteQAbstractNetworkCacheCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall8 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -226,10 +226,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall9 call = reinterpret_cast<CuteQAbstractNetworkCacheCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall9 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -239,10 +239,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall10 call = reinterpret_cast<CuteQAbstractNetworkCacheCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall10 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -252,10 +252,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall11 call = reinterpret_cast<CuteQAbstractNetworkCacheCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall11 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -265,10 +265,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall12 call = reinterpret_cast<CuteQAbstractNetworkCacheCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall12 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -278,10 +278,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall13 call = reinterpret_cast<CuteQAbstractNetworkCacheCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall13 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -291,10 +291,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQAbstractNetworkCacheCall14 call = reinterpret_cast<CuteQAbstractNetworkCacheCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractNetworkCacheCall14 cuteCall = reinterpret_cast<CuteQAbstractNetworkCacheCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -458,29 +458,6 @@ extern "C" Q_DECL_EXPORT
 QAbstractNetworkCache *ritual_ZN21QAbstractNetworkCacheC1EP7QObject(
     QObject *parent) {
   return new CuteQAbstractNetworkCache(parent);
-}
-
-//  QAbstractNetworkCache::QAbstractNetworkCache(QAbstractNetworkCachePrivate
-//      &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractNetworkCache *ritual_ZN21QAbstractNetworkCacheC1ER28QAbstractNetworkCachePrivateP7QObject(
-    QAbstractNetworkCachePrivate *dd,
-    QObject *parent) {
-  return new CuteQAbstractNetworkCache(*dd, parent);
-}
-
-//  QAbstractNetworkCachePrivate *QAbstractNetworkCache::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractNetworkCachePrivate *ritual_ZN21QAbstractNetworkCache6d_funcEv(
-    QAbstractNetworkCache *self) {
-  return self->d_func();
-}
-
-//  const QAbstractNetworkCachePrivate *QAbstractNetworkCache::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractNetworkCachePrivate *ritual_ZNK21QAbstractNetworkCache6d_funcEv(
-    const QAbstractNetworkCache *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQAbstractNetworkCache, for the function

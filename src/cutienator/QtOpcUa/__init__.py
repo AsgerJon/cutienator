@@ -26,8 +26,6 @@ __all__ = (
     'QOpcUaX509Extension',
     'QOpcUaXValue',
     'QOpcUaEventFilterResult',
-    'QOpcUaMonitoringParametersPrivate',
-    'QOpcUaNodeCreationAttributesPrivate',
     'QOpcUaX509ExtensionBasicConstraints',
     'QOpcUaX509ExtensionExtendedKeyUsage',
     'QOpcUaX509ExtensionKeyUsage',
@@ -84,19 +82,9 @@ __all__ = (
     'QOpcUaHistoryReadEventRequest',
     'QOpcUaMonitoringParameters',
     'QOpcUaClient',
-    'QOpcUaBackend',
-    'QOpcUaNodeImpl',
-    'QOpcUaClientImpl',
     'QOpcUaNode',
-    'QOpcUaGdsClientPrivate',
     'QOpcUaHistoryReadResponse',
-    'QOpcUaHistoryReadResponseImpl',
-    'QOpcUaClientPrivate',
     'QOpcUaGenericStructHandler',
-    'QOpcUaHistoryReadResponsePrivate',
-    'QOpcUaInternalDataTypeNode',
-    'QOpcUaNodePrivate',
-    'QOpcUaGenericStructHandlerPrivate',
     'QOpcUa',
 )
 
@@ -113,8 +101,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_opc_ua_x509_extension import QOpcUaX509Extension
   from ._q_opc_ua_x_value import QOpcUaXValue
   from ._q_opc_ua_event_filter_result import QOpcUaEventFilterResult
-  from ._q_opc_ua_monitoring_parameters_private import QOpcUaMonitoringParametersPrivate
-  from ._q_opc_ua_node_creation_attributes_private import QOpcUaNodeCreationAttributesPrivate
   from ._q_opc_ua_x509_extension_basic_constraints import QOpcUaX509ExtensionBasicConstraints
   from ._q_opc_ua_x509_extension_extended_key_usage import QOpcUaX509ExtensionExtendedKeyUsage
   from ._q_opc_ua_x509_extension_key_usage import QOpcUaX509ExtensionKeyUsage
@@ -171,19 +157,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_opc_ua_history_read_event_request import QOpcUaHistoryReadEventRequest
   from ._q_opc_ua_monitoring_parameters import QOpcUaMonitoringParameters
   from ._q_opc_ua_client import QOpcUaClient
-  from ._q_opc_ua_backend import QOpcUaBackend
-  from ._q_opc_ua_node_impl import QOpcUaNodeImpl
-  from ._q_opc_ua_client_impl import QOpcUaClientImpl
   from ._q_opc_ua_node import QOpcUaNode
-  from ._q_opc_ua_gds_client_private import QOpcUaGdsClientPrivate
   from ._q_opc_ua_history_read_response import QOpcUaHistoryReadResponse
-  from ._q_opc_ua_history_read_response_impl import QOpcUaHistoryReadResponseImpl
-  from ._q_opc_ua_client_private import QOpcUaClientPrivate
   from ._q_opc_ua_generic_struct_handler import QOpcUaGenericStructHandler
-  from ._q_opc_ua_history_read_response_private import QOpcUaHistoryReadResponsePrivate
-  from ._q_opc_ua_internal_data_type_node import QOpcUaInternalDataTypeNode
-  from ._q_opc_ua_node_private import QOpcUaNodePrivate
-  from ._q_opc_ua_generic_struct_handler_private import QOpcUaGenericStructHandlerPrivate
   from . import QOpcUa
 else:
   #  Where each class is: the file that is brought in the first
@@ -199,8 +175,6 @@ else:
       'QOpcUaX509Extension': '_q_opc_ua_x509_extension',
       'QOpcUaXValue': '_q_opc_ua_x_value',
       'QOpcUaEventFilterResult': '_q_opc_ua_event_filter_result',
-      'QOpcUaMonitoringParametersPrivate': '_q_opc_ua_monitoring_parameters_private',
-      'QOpcUaNodeCreationAttributesPrivate': '_q_opc_ua_node_creation_attributes_private',
       'QOpcUaX509ExtensionBasicConstraints': '_q_opc_ua_x509_extension_basic_constraints',
       'QOpcUaX509ExtensionExtendedKeyUsage': '_q_opc_ua_x509_extension_extended_key_usage',
       'QOpcUaX509ExtensionKeyUsage': '_q_opc_ua_x509_extension_key_usage',
@@ -257,19 +231,9 @@ else:
       'QOpcUaHistoryReadEventRequest': '_q_opc_ua_history_read_event_request',
       'QOpcUaMonitoringParameters': '_q_opc_ua_monitoring_parameters',
       'QOpcUaClient': '_q_opc_ua_client',
-      'QOpcUaBackend': '_q_opc_ua_backend',
-      'QOpcUaNodeImpl': '_q_opc_ua_node_impl',
-      'QOpcUaClientImpl': '_q_opc_ua_client_impl',
       'QOpcUaNode': '_q_opc_ua_node',
-      'QOpcUaGdsClientPrivate': '_q_opc_ua_gds_client_private',
       'QOpcUaHistoryReadResponse': '_q_opc_ua_history_read_response',
-      'QOpcUaHistoryReadResponseImpl': '_q_opc_ua_history_read_response_impl',
-      'QOpcUaClientPrivate': '_q_opc_ua_client_private',
       'QOpcUaGenericStructHandler': '_q_opc_ua_generic_struct_handler',
-      'QOpcUaHistoryReadResponsePrivate': '_q_opc_ua_history_read_response_private',
-      'QOpcUaInternalDataTypeNode': '_q_opc_ua_internal_data_type_node',
-      'QOpcUaNodePrivate': '_q_opc_ua_node_private',
-      'QOpcUaGenericStructHandlerPrivate': '_q_opc_ua_generic_struct_handler_private',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QOpcUa',)
@@ -277,12 +241,6 @@ else:
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_opc_ua_generic_struct_handler_private',
-       'QOpcUaGenericStructHandlerPrivate.EnumMapEntry'):
-          'QOpcUaGenericStructHandlerPrivate.EnumMapEntry',
-      ('_q_opc_ua_generic_struct_handler_private',
-       'QOpcUaGenericStructHandlerPrivate.StructMapEntry'):
-          'QOpcUaGenericStructHandlerPrivate.StructMapEntry',
       ('_q_opc_ua_monitoring_parameters',
        'QOpcUaMonitoringParameters.DataChangeFilter'):
           'QOpcUaMonitoringParameters.DataChangeFilter',
@@ -295,7 +253,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtOpcUa import QOpcUaGenericStructHandlerPrivate'. Python calls
+    as by 'from cutienator.QtOpcUa import QOpcUaGenericStructHandler'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

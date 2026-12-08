@@ -13,11 +13,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QWaylandSeat2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QWaylandSeat6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QWaylandSeat6d_funcEv": ["address", "address"],
-    "ritual_ZN12QWaylandSeat24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN12QWaylandSeatC1EP18QWaylandCompositor6QFlagsINS_14CapabilityFlagEE": [
       "address", "address", "int"
     ],
@@ -107,12 +102,6 @@
     ],
     "ritual_ZN12QWaylandSeat22cursorSurfaceRequestedEP15QWaylandSurfaceiiP14QWaylandClient": [
       "nothing", "address", "address", "int", "int", "address"
-    ],
-    "ritual_ZN12QWaylandSeat19sendUnicodeKeyEventEjN6QEvent4TypeE": [
-      "nothing", "address", "unsigned int", "int"
-    ],
-    "ritual_ZN12QWaylandSeat25handleMouseFocusDestroyedEv": [
-      "nothing", "address"
     ],
     "ritual_take_QWaylandSeat": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWaylandSeat": ["address"],

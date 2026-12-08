@@ -78,9 +78,6 @@
       "nothing", "address", "long long", "long long"
     ],
     "ritual_ZN13QNetworkReplyC1EP7QObject": ["address", "address"],
-    "ritual_ZN13QNetworkReplyC1ER20QNetworkReplyPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QNetworkReply9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],
@@ -126,8 +123,6 @@
     "ritual_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSslErrorE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13QNetworkReply6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QNetworkReply6d_funcEv": ["address", "address"],
     "ritual_take_QNetworkReply": ["bool", "address", "chars", "address"],
     "ritual_method_list_QNetworkReply": ["address"],
     "ritual_own_ZN13QNetworkReply5closeEv": ["nothing", "address"],

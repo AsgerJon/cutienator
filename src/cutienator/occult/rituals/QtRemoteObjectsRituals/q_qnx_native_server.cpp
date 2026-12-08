@@ -261,19 +261,7 @@ QString *ritual_ZN16QQnxNativeServer2trEPKcS1_i(
   return new QString(QQnxNativeServer::tr(s, c, n));
 }
 
-//  QQnxNativeServerPrivate *QQnxNativeServer::d_func()
-extern "C" Q_DECL_EXPORT
-QQnxNativeServerPrivate *ritual_ZN16QQnxNativeServer6d_funcEv(
-    QQnxNativeServer *self) {
-  return self->d_func();
-}
 
-//  const QQnxNativeServerPrivate *QQnxNativeServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQnxNativeServerPrivate *ritual_ZNK16QQnxNativeServer6d_funcEv(
-    const QQnxNativeServer *self) {
-  return self->d_func();
-}
 
 //  void QQnxNativeServer::newConnection()
 extern "C" Q_DECL_EXPORT
@@ -344,11 +332,6 @@ bool ritual_ZN16QQnxNativeServer20waitForNewConnectionEiPb(
   return self->waitForNewConnection(msec, timedOut);
 }
 
-//  void QQnxNativeServer::onSourceClosed()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QQnxNativeServer14onSourceClosedEv(QQnxNativeServer *self) {
-  self->onSourceClosed();
-}
 
 //  a Python function taken by a CuteQQnxNativeServer, for the function named
 //      by the key

@@ -586,7 +586,7 @@ class Q3DScene(QObject):
     #  Q3DScene::Q3DScene(QObject *parent)
     self._noteCreation(Q3DScene, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

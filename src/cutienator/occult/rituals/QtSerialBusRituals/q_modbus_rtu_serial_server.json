@@ -17,8 +17,6 @@
     "ritual_ZN22QModbusRtuSerialServer2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN22QModbusRtuSerialServer6d_funcEv": ["address", "address"],
-    "ritual_ZNK22QModbusRtuSerialServer6d_funcEv": ["address", "address"],
     "ritual_ZN22QModbusRtuSerialServerC1EP7QObject": ["address", "address"],
     "ritual_ZN22QModbusRtuSerialServerD1Ev": ["nothing", "address"],
     "ritual_ZNK22QModbusRtuSerialServer18processesBroadcastEv": [
@@ -29,9 +27,6 @@
     ],
     "ritual_ZN22QModbusRtuSerialServer18setInterFrameDelayEi": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN22QModbusRtuSerialServerC1ER29QModbusRtuSerialServerPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_ZN22QModbusRtuSerialServer4openEv": ["bool", "address"],
     "ritual_ZN22QModbusRtuSerialServer5closeEv": ["nothing", "address"],

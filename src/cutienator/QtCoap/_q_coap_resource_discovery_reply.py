@@ -15,20 +15,18 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList
 from . import QCoapReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QCoapRequest, QCoapResource
-  from . import QCoapResourceDiscoveryReplyPrivate
+  from . import QCoapResource
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCoapRequest = WAIT['QCoapRequest']
   QCoapResource = WAIT['QCoapResource']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,9 +46,9 @@ class QCoapResourceDiscoveryReply(QCoapReply):
   -----------
 
   Every function of Qt's QCoapResourceDiscoveryReply that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'resources', 'discovered', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  that Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'resources', 'discovered'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +57,11 @@ class QCoapResourceDiscoveryReply(QCoapReply):
     one of Qt's own inner workings.
   - Qt's 'int QCoapResourceDiscoveryReply::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCoapResourceDiscoveryReplyPrivate
-    *QCoapResourceDiscoveryReply::d_func() const': takes in Python what
-    'QCoapResourceDiscoveryReplyPrivate
-    *QCoapResourceDiscoveryReply::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  5 of the 11 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -216,42 +210,6 @@ class QCoapResourceDiscoveryReply(QCoapReply):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QCoapRequest)
-  @overload(QCoapRequest, QObject)
-  @overload(QCoapRequest, NoneType)
-  def __init__(
-      self,
-      request: QCoapRequest,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCoapResourceDiscoveryReply::QCoapResourceDiscoveryReply(const
-    QCoapRequest &request, QObject *parent)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoapresourcediscoveryreply.html
-
-    Parameters
-    ----------
-
-    request : QCoapRequest
-      Passed on as a value: Qt reads the C++ QCoapRequest, which stays
-      Python's own.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QCoapResourceDiscoveryReply::QCoapResourceDiscoveryReply(const
-    #      QCoapRequest &request, QObject *parent)
-    self._noteCreation(QCoapResourceDiscoveryReply, lambda: Rituals.callFrom(
-        'QtCoap',
-        'ritual_ZN27QCoapResourceDiscoveryReplyC1ERK12QCoapRequestP7QObject',
-        self._valueOf(request), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,26 +265,3 @@ class QCoapResourceDiscoveryReply(QCoapReply):
         'apResourceE',
         self._addressOf(reply), self._valueOf(resources),
     )
-
-  def d_func(self) -> Optional[QCoapResourceDiscoveryReplyPrivate]:
-    """
-    Calls Qt's 'QCoapResourceDiscoveryReplyPrivate
-    *QCoapResourceDiscoveryReply::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcoapresourcediscoveryreply.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapResourceDiscoveryReplyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapResourceDiscoveryReplyPrivate
-    #      *QCoapResourceDiscoveryReply::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QCoapResourceDiscoveryReply6d_funcEv',
-    )
-    from . import QCoapResourceDiscoveryReplyPrivate
-    return QCoapResourceDiscoveryReplyPrivate._cuteAt(address)

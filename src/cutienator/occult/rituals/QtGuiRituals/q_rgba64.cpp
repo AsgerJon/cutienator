@@ -2,11 +2,6 @@
 //  QtGui/qrgba64.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qrgba64.h>
 
-//  QRgba64::QRgba64(quint64 c)
-extern "C" Q_DECL_EXPORT
-QRgba64 *ritual_ZN7QRgba64C1Ey(quint64 c) {
-  return new QRgba64(c);
-}
 
 //  QRgba64::QRgba64()
 extern "C" Q_DECL_EXPORT
@@ -168,35 +163,10 @@ QRgba64 *ritual_ZN7QRgba64aSEy(QRgba64 *self, quint64 _rgba) {
   return &(self->operator=(_rgba));
 }
 
-//  quint64 QRgba64::alphaMask()
-extern "C" Q_DECL_EXPORT
-quint64 ritual_ZN7QRgba649alphaMaskEv() {
-  return QRgba64::alphaMask();
-}
 
-//  quint8 QRgba64::div_257_floor(uint x)
-extern "C" Q_DECL_EXPORT
-quint8 ritual_ZN7QRgba6413div_257_floorEj(uint x) {
-  return QRgba64::div_257_floor(x);
-}
 
-//  quint8 QRgba64::div_257(quint16 x)
-extern "C" Q_DECL_EXPORT
-quint8 ritual_ZN7QRgba647div_257Et(quint16 x) {
-  return QRgba64::div_257(x);
-}
 
-//  QRgba64 QRgba64::unpremultiplied_32bit() const
-extern "C" Q_DECL_EXPORT
-QRgba64 *ritual_ZNK7QRgba6421unpremultiplied_32bitEv(const QRgba64 *self) {
-  return new QRgba64(self->unpremultiplied_32bit());
-}
 
-//  QRgba64 QRgba64::unpremultiplied_64bit() const
-extern "C" Q_DECL_EXPORT
-QRgba64 *ritual_ZNK7QRgba6421unpremultiplied_64bitEv(const QRgba64 *self) {
-  return new QRgba64(self->unpremultiplied_64bit());
-}
 
 //  QRgba64::~QRgba64()
 extern "C" Q_DECL_EXPORT
@@ -214,17 +184,7 @@ QRgba64 *ritual_ZN7QRgba64C1ERKS_(const QRgba64 *other) {
   return new QRgba64(*other);
 }
 
-//  reads the data member quint64 QRgba64::rgba
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_7QRgba644rgba(QRgba64 *self) {
-  return self->rgba;
-}
 
-//  writes the data member quint64 QRgba64::rgba
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QRgba644rgba(QRgba64 *self, quint64 value) {
-  self->rgba = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

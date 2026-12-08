@@ -47,27 +47,6 @@ QString *ritual_ZN20QQuickItemGrabResult2trEPKcS1_i(
   return new QString(QQuickItemGrabResult::tr(s, c, n));
 }
 
-//  QQuickItemGrabResultPrivate *QQuickItemGrabResult::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickItemGrabResultPrivate *ritual_ZN20QQuickItemGrabResult6d_funcEv(
-    QQuickItemGrabResult *self) {
-  return self->d_func();
-}
-
-//  const QQuickItemGrabResultPrivate *QQuickItemGrabResult::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickItemGrabResultPrivate *ritual_ZNK20QQuickItemGrabResult6d_funcEv(
-    const QQuickItemGrabResult *self) {
-  return self->d_func();
-}
-
-//  void QQuickItemGrabResult::qt_qmlMarker_anonymous()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQuickItemGrabResult22qt_qmlMarker_anonymousEv(
-    QQuickItemGrabResult *self) {
-  self->qt_qmlMarker_anonymous();
-}
-
 //  QImage QQuickItemGrabResult::image() const
 extern "C" Q_DECL_EXPORT
 QImage *ritual_ZNK20QQuickItemGrabResult5imageEv(
@@ -110,25 +89,6 @@ bool ritual_ZN20QQuickItemGrabResult5eventEP6QEvent(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQuickItemGrabResult5readyEv(QQuickItemGrabResult *self) {
   self->ready();
-}
-
-//  void QQuickItemGrabResult::setup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQuickItemGrabResult5setupEv(QQuickItemGrabResult *self) {
-  self->setup();
-}
-
-//  void QQuickItemGrabResult::render()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQuickItemGrabResult6renderEv(QQuickItemGrabResult *self) {
-  self->render();
-}
-
-//  QQuickItemGrabResult::QQuickItemGrabResult(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQuickItemGrabResult *ritual_ZN20QQuickItemGrabResultC1EP7QObject(
-    QObject *parent) {
-  return new QQuickItemGrabResult(parent);
 }
 
 //  bool QQuickItemGrabResult::event(QEvent *a0)

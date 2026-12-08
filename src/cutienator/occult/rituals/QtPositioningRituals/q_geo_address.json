@@ -57,7 +57,6 @@
     "ritual_ZNK11QGeoAddress7isEmptyEv": ["bool", "address"],
     "ritual_ZN11QGeoAddress5clearEv": ["nothing", "address"],
     "ritual_ZNK11QGeoAddress15isTextGeneratedEv": ["bool", "address"],
-    "ritual_ZN11QGeoAddress6equalsERKS_S1_": ["bool", "address", "address"],
     "ritual_meta_type_QGeoAddress": ["address"]
   }
 }

@@ -34,12 +34,6 @@ QGeoPositionInfo *ritual_ZN16QGeoPositionInfoC1EOS_(
   return new QGeoPositionInfo(std::move(*other));
 }
 
-//  QGeoPositionInfo::QGeoPositionInfo(QGeoPositionInfoPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QGeoPositionInfo *ritual_ZN16QGeoPositionInfoC1ER23QGeoPositionInfoPrivate(
-    QGeoPositionInfoPrivate *dd) {
-  return new QGeoPositionInfo(*dd);
-}
 
 //  QGeoPositionInfo::~QGeoPositionInfo()
 extern "C" Q_DECL_EXPORT
@@ -163,14 +157,6 @@ void ritual_ZN16QGeoPositionInfo6detachEv(QGeoPositionInfo *self) {
   self->detach();
 }
 
-//  bool QGeoPositionInfo::equals(const QGeoPositionInfo &lhs, const
-//      QGeoPositionInfo &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN16QGeoPositionInfo6equalsERKS_S1_(
-    const QGeoPositionInfo *lhs,
-    const QGeoPositionInfo *rhs) {
-  return QGeoPositionInfo::equals(*lhs, *rhs);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QGeoPositionInfo &info)
@@ -183,14 +169,6 @@ QDebug *ritual_Zls6QDebugRK16QGeoPositionInfo(
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QGeoPositionInfo::debugStreaming(QDebug dbg, const
-//      QGeoPositionInfo &info)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN16QGeoPositionInfo14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QGeoPositionInfo *info) {
-  return new QDebug(QGeoPositionInfo::debugStreaming(*dbg, *info));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DATASTREAM)
@@ -215,25 +193,9 @@ QDataStream *ritual_ZrsR11QDataStreamR16QGeoPositionInfo(
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream, const
-//      QGeoPositionInfo &info)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamRKS_(
-    QDataStream *stream,
-    const QGeoPositionInfo *info) {
-  return &(QGeoPositionInfo::dataStreamOut(*stream, *info));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream &stream,
-//      QGeoPositionInfo &info)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRS_(
-    QDataStream *stream,
-    QGeoPositionInfo *info) {
-  return &(QGeoPositionInfo::dataStreamIn(*stream, *info));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
@@ -259,25 +221,9 @@ QDataStream *ritual_ZrsR11QDataStreamRN16QGeoPositionInfo9AttributeE(
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream,
-//      QGeoPositionInfo::Attribute attr)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamNS_9AttributeE(
-    QDataStream *stream,
-    QGeoPositionInfo::Attribute attr) {
-  return &(QGeoPositionInfo::dataStreamOut(*stream, attr));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream &stream,
-//      QGeoPositionInfo::Attribute &attr)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRNS_9AttributeE(
-    QDataStream *stream,
-    QGeoPositionInfo::Attribute *attr) {
-  return &(QGeoPositionInfo::dataStreamIn(*stream, *attr));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

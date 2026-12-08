@@ -4,9 +4,9 @@
     "QtCore/qtmochelpers.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QtMocHelpers6NoTypeD1Ev": ["nothing", "address"],
     "ritual_ZN12QtMocHelpers6NoTypeC1Ev": ["address"],
     "ritual_ZN12QtMocHelpers6NoTypeC1ERKS0_": ["address", "address"],
+    "ritual_ZN12QtMocHelpers6NoTypeD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtMocHelpers_NoType": ["address"]
   }
 }

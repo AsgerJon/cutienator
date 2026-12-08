@@ -4,10 +4,9 @@
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(shortcut)
 #include <QtGui/qevent.h>
-#if QT_CONFIG(shortcut)
 #include <QtGui/qkeysequence.h>
-#endif
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QShortcutEvent that Python can take functions over in. Every QShortcutEvent
 //  Python makes is one. Each function below asks the Python
@@ -40,10 +39,10 @@ public:
   //  QShortcutEvent *QShortcutEvent::clone() const
   QShortcutEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQShortcutEventCall0 call = reinterpret_cast<CuteQShortcutEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QShortcutEvent *>(given);
+      int cuteHandled = 0;
+      CuteQShortcutEventCall0 cuteCall = reinterpret_cast<CuteQShortcutEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QShortcutEvent *>(cuteGiven);
     }
     return QShortcutEvent::clone();
   }
@@ -52,10 +51,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQShortcutEventCall1 call = reinterpret_cast<CuteQShortcutEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQShortcutEventCall1 cuteCall = reinterpret_cast<CuteQShortcutEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -126,31 +125,6 @@ bool ritual_ZNK14QShortcutEvent11isAmbiguousEv(const QShortcutEvent *self) {
   return self->isAmbiguous();
 }
 
-//  a Python function taken by a CuteQShortcutEvent, for the function named
-//      by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QShortcutEvent(
-    QShortcutEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQShortcutEvent *>(self)->take(key, call);
-}
-
-//  QShortcutEvent *QShortcutEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QShortcutEvent *ritual_own_ZNK14QShortcutEvent5cloneEv(
-    const QShortcutEvent *self) {
-  return self->QShortcutEvent::clone();
-}
-
-#endif  // QT_CONFIG(shortcut)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(shortcut)
-
 //  reads the data member QKeySequence QShortcutEvent::m_sequence
 extern "C" Q_DECL_EXPORT
 QKeySequence *ritual_get_14QShortcutEvent10m_sequence(QShortcutEvent *self) {
@@ -193,20 +167,27 @@ void ritual_set_14QShortcutEvent11m_ambiguous(
   self->m_ambiguous = value;
 }
 
-#endif  // QT_CONFIG(shortcut)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(shortcut)
+//  a Python function taken by a CuteQShortcutEvent, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QShortcutEvent(
+    QShortcutEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQShortcutEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QShortcutEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QShortcutEvent() {
   return new QMetaType(QMetaType::fromType<QShortcutEvent>());
+}
+
+//  QShortcutEvent *QShortcutEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QShortcutEvent *ritual_own_ZNK14QShortcutEvent5cloneEv(
+    const QShortcutEvent *self) {
+  return self->QShortcutEvent::clone();
 }
 
 #endif  // QT_CONFIG(shortcut)

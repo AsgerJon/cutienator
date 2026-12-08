@@ -37,12 +37,6 @@
     "ritual_ZNK27QOAuthUriSchemeReplyHandler11isListeningEv": [
       "bool", "address"
     ],
-    "ritual_ZN27QOAuthUriSchemeReplyHandler6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QOAuthUriSchemeReplyHandler6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QOAuthUriSchemeReplyHandler": [
       "bool", "address", "chars", "address"
     ],

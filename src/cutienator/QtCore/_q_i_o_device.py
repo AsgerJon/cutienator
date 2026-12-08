@@ -22,13 +22,12 @@ from . import QHash, QIODeviceBase, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QIODevicePrivate, QMetaObject
+  from . import QByteArray, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QIODevicePrivate = WAIT['QIODevicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -1368,38 +1367,3 @@ class QIODevice(QObject, QIODeviceBase):
     return self.uglySide.call(
         'ritual_ZN9QIODevice9writeDataEPKcx', data, len(data),
     )
-
-  def d_func(self) -> Optional[QIODevicePrivate]:
-    """
-    Calls Qt's 'QIODevicePrivate *QIODevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QIODevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QIODevicePrivate *QIODevice::d_func()
-    address = self.uglySide.call('ritual_ZN9QIODevice6d_funcEv')
-    from . import QIODevicePrivate
-    return QIODevicePrivate._cuteAt(address)
-
-
-#  Qt's 'QHash<QIODevice *, quint32>', which 'QHash[QIODevice, 'quint32']'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QHash.createSpecialization(
-    QIODevice, 'quint32', 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QIODevice_ptr_quint32',
-    put='ritual_map_put_QHash_QIODevice_ptr_quint32',
-    size='ritual_map_size_QHash_QIODevice_ptr_quint32',
-    key='ritual_map_key_QHash_QIODevice_ptr_quint32',
-    value='ritual_map_value_QHash_QIODevice_ptr_quint32',
-    has='ritual_map_has_QHash_QIODevice_ptr_quint32',
-    get='ritual_map_get_QHash_QIODevice_ptr_quint32',
-    drop='ritual_map_drop_QHash_QIODevice_ptr_quint32',
-)

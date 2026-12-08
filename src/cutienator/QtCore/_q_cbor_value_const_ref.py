@@ -19,20 +19,22 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QCborSimpleType, QCborValue, Qt
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QCborArray, QCborContainerPrivate, QCborMap
-  from . import QCborStreamWriter, QDateTime, QJsonValue, QLatin1String
-  from . import QRegularExpression, QUrl, QUuid, QVariant
+  from . import QByteArray, QCborArray, QCborMap, QCborStreamWriter
+  from . import QDateTime, QJsonValue, QLatin1String, QRegularExpression
+  from . import QUrl, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QCborArray = WAIT['QCborArray']
-  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborMap = WAIT['QCborMap']
   QCborStreamWriter = WAIT['QCborStreamWriter']
   QDateTime = WAIT['QDateTime']
@@ -40,10 +42,6 @@ else:
   QRegularExpression = WAIT['QRegularExpression']
   QUrl = WAIT['QUrl']
   QUuid = WAIT['QUuid']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
@@ -525,7 +523,6 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  d = Field()
   i = Field()
 
   #  Virtual Variables
@@ -533,16 +530,6 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QCborContainerPrivate]:
-    """
-    Reads Qt's data member 'QCborContainerPrivate * QCborValueConstRef::d'.
-    """
-    #  reads the data member QCborContainerPrivate * QCborValueConstRef::d
-    address = self.uglySide.call('ritual_get_18QCborValueConstRef1d')
-    from . import QCborContainerPrivate
-    return QCborContainerPrivate._cuteAt(address)
 
   @i.GET
   def _getI(self) -> int:
@@ -1466,20 +1453,6 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QCborContainerPrivate) -> None:
-    """
-    Writes Qt's data member 'QCborContainerPrivate * QCborValueConstRef::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QCborContainerPrivate
-    if not isinstance(value, (QCborContainerPrivate, NoneType)):
-      raise TypeException('d', value, QCborContainerPrivate, NoneType)
-    #  writes the data member QCborContainerPrivate * QCborValueConstRef::d
-    self.uglySide.call(
-        'ritual_set_18QCborValueConstRef1d', self._addressOf(value),
-    )
-
   @i.SET
   def _setI(self, value: int) -> None:
     """
@@ -1942,35 +1915,6 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  QCborValueConstRef::QCborValueConstRef()
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRefC1Ev',
-    ))
-
-  @overload(QCborContainerPrivate, int)
-  @overload(NoneType, int)
-  def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCborValueConstRef::QCborValueConstRef(QCborContainerPrivate *dd,
-    qsizetype ii)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborvalueconstref.html#QCborValueConstRef
-
-    Parameters
-    ----------
-
-    dd : Optional[QCborContainerPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    ii : int
-      Passed on as it is.
-    """
-    #  QCborValueConstRef::QCborValueConstRef(QCborContainerPrivate *dd,
-    #      qsizetype ii)
-    self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN18QCborValueConstRefC1EP21QCborContainerPrivatex',
-        self._addressOf(dd), ii,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

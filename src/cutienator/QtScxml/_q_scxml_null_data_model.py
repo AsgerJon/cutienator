@@ -46,8 +46,8 @@ class QScxmlNullDataModel(QScxmlDataModel):
   -----------
 
   Every function of Qt's QScxmlNullDataModel that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'd_func',
-  'setup', 'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'setup',
+  'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
   'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization',
   'evaluateForeach', 'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
   'setScxmlProperty'. It can be made from Python, in 1 way; see '__init__'.
@@ -59,16 +59,13 @@ class QScxmlNullDataModel(QScxmlDataModel):
     Qt's own inner workings.
   - Qt's 'int QScxmlNullDataModel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlNullDataModelPrivate *QScxmlNullDataModel::d_func()
-    const': takes in Python what 'QScxmlNullDataModelPrivate
-    *QScxmlNullDataModel::d_func()' takes.
   - Qt's 'QScxmlNullDataModel::~QScxmlNullDataModel()': the destructor:
     Python never removes a C++ QScxmlNullDataModel.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -331,7 +328,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     #  QScxmlNullDataModel::QScxmlNullDataModel(QObject *parent)
     self._noteCreation(QScxmlNullDataModel, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN19QScxmlNullDataModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,22 +350,6 @@ class QScxmlNullDataModel(QScxmlDataModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QScxmlNullDataModelPrivate *QScxmlNullDataModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmlnulldatamodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QScxmlNullDataModelPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QScxmlNullDataModelPrivate *QScxmlNullDataModel::d_func()
-    return self.uglySide.call('ritual_ZN19QScxmlNullDataModel6d_funcEv')
 
   @overload(QMap[str, QVariant])
   def setup(self, initialDataValues: QMap[str, QVariant]) -> bool:

@@ -39,11 +39,11 @@ class QOpenGLDebugLogger(QObject):
   -----------
 
   Every function of Qt's QOpenGLDebugLogger that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'initialize',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'initialize',
   'isLogging', 'loggingMode', 'maximumMessageLength', 'pushGroup',
   'popGroup', 'enableMessages', 'disableMessages', 'loggedMessages',
-  'logMessage', 'startLogging', 'stopLogging', 'messageLogged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'logMessage', 'startLogging', 'stopLogging', 'messageLogged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +54,11 @@ class QOpenGLDebugLogger(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLDebugLogger::~QOpenGLDebugLogger()': the destructor: Python
     never removes a C++ QOpenGLDebugLogger.
-  - Qt's 'const QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()
-    const': takes in Python what 'QOpenGLDebugLoggerPrivate
-    *QOpenGLDebugLogger::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 27 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -285,7 +282,7 @@ class QOpenGLDebugLogger(QObject):
     #  QOpenGLDebugLogger::QOpenGLDebugLogger(QObject *parent)
     self._noteCreation(QOpenGLDebugLogger, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLDebugLoggerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,19 +629,3 @@ class QOpenGLDebugLogger(QObject):
         'ge',
         self._valueOf(debugMessage),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopengldebuglogger.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLDebugLoggerPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()
-    return self.uglySide.call('ritual_ZN18QOpenGLDebugLogger6d_funcEv')

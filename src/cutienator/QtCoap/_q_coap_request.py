@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QUrl
-  from . import QCoapRequestPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,9 +47,9 @@ class QCoapRequest(QCoapMessage):
   -----------
 
   Every function of Qt's QCoapRequest that has a ritual and that Python can
-  call so far, 8 names in all: 'url', 'proxyUrl', 'method', 'isObserve',
-  'setUrl', 'setProxyUrl', 'enableObserve', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  call so far, 7 names in all: 'url', 'proxyUrl', 'method', 'isObserve',
+  'setUrl', 'setProxyUrl', 'enableObserve'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +58,11 @@ class QCoapRequest(QCoapMessage):
     C++ QCoapRequest by it, and has no other use for it.
   - Qt's 'QCoapRequest &QCoapRequest::operator=(const QCoapRequest &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QCoapRequestPrivate *QCoapRequest::d_func() const': takes in
-    Python what 'QCoapRequestPrivate *QCoapRequest::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -355,21 +357,3 @@ class QCoapRequest(QCoapMessage):
     """
     #  void QCoapRequest::enableObserve()
     self.uglySide.call('ritual_ZN12QCoapRequest13enableObserveEv')
-
-  def d_func(self) -> Optional[QCoapRequestPrivate]:
-    """
-    Calls Qt's 'QCoapRequestPrivate *QCoapRequest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcoaprequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCoapRequestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCoapRequestPrivate *QCoapRequest::d_func()
-    address = self.uglySide.call('ritual_ZN12QCoapRequest6d_funcEv')
-    from . import QCoapRequestPrivate
-    return QCoapRequestPrivate._cuteAt(address)

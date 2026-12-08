@@ -2369,13 +2369,6 @@ void ritual_ZN10QQuickItem12updatePolishEv(QQuickItem *self) {
   self->updatePolish();
 }
 
-//  QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)
-extern "C" Q_DECL_EXPORT
-QQuickItem *ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_(
-    QQuickItemPrivate *dd,
-    QQuickItem *parent) {
-  return new CuteQQuickItem(*dd, parent);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug debug, QQuickItem *item)
@@ -2387,18 +2380,7 @@ QDebug *ritual_Zls6QDebugP10QQuickItem(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QQuickItemPrivate *QQuickItem::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickItemPrivate *ritual_ZN10QQuickItem6d_funcEv(QQuickItem *self) {
-  return self->d_func();
-}
 
-//  const QQuickItemPrivate *QQuickItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickItemPrivate *ritual_ZNK10QQuickItem6d_funcEv(
-    const QQuickItem *self) {
-  return self->d_func();
-}
 
 //  QQuickItem as the QQmlParserStatus it is built on
 extern "C" Q_DECL_EXPORT

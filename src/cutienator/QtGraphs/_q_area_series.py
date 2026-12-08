@@ -22,16 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QColor
   from . import QXYSeries
-  from ..QtCharts import QAreaSeriesPrivate
-  from ..QtQuickShapes import QQuickShapeGradient
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAreaSeriesPrivate = WAIT['QAreaSeriesPrivate']
   QColor = WAIT['QColor']
   QPoint = WAIT['QPoint']
-  QQuickShapeGradient = WAIT['QQuickShapeGradient']
   QXYSeries = WAIT['QtGraphs:QXYSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,17 +47,15 @@ class QAreaSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QAreaSeries that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'type', 'color',
+  call so far, 31 names in all: 'metaObject', 'tr', 'type', 'color',
   'setColor', 'selectedColor', 'setSelectedColor', 'borderColor',
   'setBorderColor', 'selectedBorderColor', 'setSelectedBorderColor',
   'borderWidth', 'setBorderWidth', 'isSelected', 'setSelected',
   'upperSeries', 'setUpperSeries', 'lowerSeries', 'setLowerSeries',
-  'gradient', 'setGradient', 'selectedGradient', 'setSelectedGradient',
   'colorChanged', 'selectedColorChanged', 'borderColorChanged',
   'selectedBorderColorChanged', 'borderWidthChanged', 'selectedChanged',
-  'upperSeriesChanged', 'lowerSeriesChanged', 'gradientChanged',
-  'selectedGradientChanged', 'clicked', 'doubleClicked', 'pressed',
-  'released', 'd_func'. It can be made from Python, in 2 ways; see
+  'upperSeriesChanged', 'lowerSeriesChanged', 'clicked', 'doubleClicked',
+  'pressed', 'released'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -73,13 +67,11 @@ class QAreaSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAreaSeries::~QAreaSeries()': the destructor: Python never removes
     a C++ QAreaSeries.
-  - Qt's 'const QAreaSeriesPrivate *QAreaSeries::d_func() const': takes in
-    Python what 'QAreaSeriesPrivate *QAreaSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 48 functions Qt declares: 2 not a gap; 2 forbidden.
+  13 of the 48 functions Qt declares: 11 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -162,12 +154,6 @@ class QAreaSeries(QAbstractSeries):
       'selectedGradientChanged', 'clicked', 'doubleClicked', 'pressed',
       'released',
   )
-
-  #  What C++ makes a QAreaSeries of, unasked, where a QAreaSeries is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QAreaSeries is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QAreaSeriesPrivate',)
 
   #  A C++ QAreaSeries Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -349,44 +335,6 @@ class QAreaSeries(QAbstractSeries):
     from . import QXYSeries
     return QXYSeries._cuteAt(address)
 
-  def gradient(self) -> Optional[QQuickShapeGradient]:
-    """
-    Calls Qt's 'QQuickShapeGradient *QAreaSeries::gradient() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#gradient
-
-    Returns
-    -------
-
-    Optional[QQuickShapeGradient]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickShapeGradient *QAreaSeries::gradient() const
-    address = self.uglySide.call('ritual_ZNK11QAreaSeries8gradientEv')
-    from ..QtQuickShapes import QQuickShapeGradient
-    return QQuickShapeGradient._cuteAt(address)
-
-  def selectedGradient(self) -> Optional[QQuickShapeGradient]:
-    """
-    Calls Qt's 'QQuickShapeGradient *QAreaSeries::selectedGradient() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#selectedGradient
-
-    Returns
-    -------
-
-    Optional[QQuickShapeGradient]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickShapeGradient *QAreaSeries::selectedGradient() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QAreaSeries16selectedGradientEv',
-    )
-    from ..QtQuickShapes import QQuickShapeGradient
-    return QQuickShapeGradient._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,55 +497,6 @@ class QAreaSeries(QAbstractSeries):
         self._addressOf(newLowerSeries),
     )
 
-  @overload(QQuickShapeGradient)
-  @overload(NoneType)
-  def setGradient(self, newGradient: Optional[QQuickShapeGradient]) -> None:
-    """
-    Calls Qt's 'void QAreaSeries::setGradient(QQuickShapeGradient
-    *newGradient)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#setGradient
-
-    Parameters
-    ----------
-
-    newGradient : Optional[QQuickShapeGradient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAreaSeries::setGradient(QQuickShapeGradient *newGradient)
-    self.uglySide.call(
-        'ritual_ZN11QAreaSeries11setGradientEP19QQuickShapeGradient',
-        self._addressOf(newGradient),
-    )
-
-  @overload(QQuickShapeGradient)
-  @overload(NoneType)
-  def setSelectedGradient(
-      self,
-      newSelectedGradient: Optional[QQuickShapeGradient],
-  ) -> None:
-    """
-    Calls Qt's 'void QAreaSeries::setSelectedGradient(QQuickShapeGradient
-    *newSelectedGradient)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qareaseries.html#setSelectedGradient
-
-    Parameters
-    ----------
-
-    newSelectedGradient : Optional[QQuickShapeGradient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAreaSeries::setSelectedGradient(QQuickShapeGradient
-    #      *newSelectedGradient)
-    self.uglySide.call(
-        'ritual_ZN11QAreaSeries19setSelectedGradientEP19QQuickShapeGradient',
-        self._addressOf(newSelectedGradient),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,39 +508,6 @@ class QAreaSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAreaSeriesPrivate)
-  @overload(QAreaSeriesPrivate, QObject)
-  @overload(QAreaSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAreaSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#QAreaSeries
-
-    Parameters
-    ----------
-
-    dd : QAreaSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN11QAreaSeriesC1ER18QAreaSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
 
   @overload()
   @overload(QObject)
@@ -663,7 +529,7 @@ class QAreaSeries(QAbstractSeries):
     #  QAreaSeries::QAreaSeries(QObject *parent)
     self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN11QAreaSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -814,59 +680,6 @@ class QAreaSeries(QAbstractSeries):
     #  void QAreaSeries::lowerSeriesChanged()
     self.uglySide.call('ritual_ZN11QAreaSeries18lowerSeriesChangedEv')
 
-  @overload(QQuickShapeGradient)
-  @overload(NoneType)
-  def gradientChanged(
-      self,
-      newGradient: Optional[QQuickShapeGradient],
-  ) -> None:
-    """
-    Calls Qt's 'void QAreaSeries::gradientChanged(QQuickShapeGradient
-    *newGradient)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#gradientChanged
-
-    Parameters
-    ----------
-
-    newGradient : Optional[QQuickShapeGradient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAreaSeries::gradientChanged(QQuickShapeGradient *newGradient)
-    self.uglySide.call(
-        'ritual_ZN11QAreaSeries15gradientChangedEP19QQuickShapeGradient',
-        self._addressOf(newGradient),
-    )
-
-  @overload(QQuickShapeGradient)
-  @overload(NoneType)
-  def selectedGradientChanged(
-      self,
-      newGradient: Optional[QQuickShapeGradient],
-  ) -> None:
-    """
-    Calls Qt's 'void QAreaSeries::selectedGradientChanged(QQuickShapeGradient
-    *newGradient)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qareaseries.html#selectedGradientChanged
-
-    Parameters
-    ----------
-
-    newGradient : Optional[QQuickShapeGradient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QAreaSeries::selectedGradientChanged(QQuickShapeGradient
-    #      *newGradient)
-    self.uglySide.call(
-        'ritual_ZN11QAreaSeries23selectedGradientChangedEP19QQuickShapeGrad'
-        'ient',
-        self._addressOf(newGradient),
-    )
-
   @overload(QPoint)
   def clicked(self, point: QPoint) -> None:
     """
@@ -943,21 +756,3 @@ class QAreaSeries(QAbstractSeries):
     self.uglySide.call(
         'ritual_ZN11QAreaSeries8releasedE6QPoint', self._valueOf(point),
     )
-
-  def d_func(self) -> Optional[QAreaSeriesPrivate]:
-    """
-    Calls Qt's 'QAreaSeriesPrivate *QAreaSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAreaSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAreaSeriesPrivate *QAreaSeries::d_func()
-    address = self.uglySide.call('ritual_ZN11QAreaSeries6d_funcEv')
-    from ..QtCharts import QAreaSeriesPrivate
-    return QAreaSeriesPrivate._cuteAt(address)

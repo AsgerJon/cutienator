@@ -22,12 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl, QVariant
-  from . import QJSValue, QQmlContextPrivate, QQmlEngine
+  from . import QJSValue, QQmlEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QQmlContextPrivate = WAIT['QQmlContextPrivate']
   QQmlEngine = WAIT['QQmlEngine']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
@@ -49,13 +48,12 @@ class QQmlContext(QObject):
   -----------
 
   Every function of Qt's QQmlContext that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'd_func', 'isValid',
-  'engine', 'parentContext', 'childContexts', 'contextObject',
-  'setContextObject', 'contextProperty', 'setContextProperty',
-  'setContextProperties', 'nameForObject', 'objectForName',
-  'findObjectRecursively', 'findObjectsRecursively', 'resolvedUrl',
-  'setBaseUrl', 'baseUrl', 'importedScript'. It can be made from Python, in 4
-  ways; see '__init__'.
+  call so far, 19 names in all: 'metaObject', 'tr', 'isValid', 'engine',
+  'parentContext', 'childContexts', 'contextObject', 'setContextObject',
+  'contextProperty', 'setContextProperty', 'setContextProperties',
+  'nameForObject', 'objectForName', 'findObjectRecursively',
+  'findObjectsRecursively', 'resolvedUrl', 'setBaseUrl', 'baseUrl',
+  'importedScript'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,15 +62,13 @@ class QQmlContext(QObject):
     inner workings.
   - Qt's 'int QQmlContext::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQmlContextPrivate *QQmlContext::d_func() const': takes in
-    Python what 'QQmlContextPrivate *QQmlContext::d_func()' takes.
   - Qt's 'QQmlContext::~QQmlContext()': the destructor: Python never removes
     a C++ QQmlContext.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 33 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -381,7 +377,7 @@ class QQmlContext(QObject):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QQmlContext is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('QQmlEngine', 'QQmlContextPrivate',)
+  __implicit_from__ = ('QQmlEngine',)
 
   #  A C++ QQmlContext Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -546,7 +542,7 @@ class QQmlContext(QObject):
     #  QString QQmlContext::nameForObject(const QObject *a0) const
     return self.uglySide.call(
         'ritual_ZNK11QQmlContext13nameForObjectEPK7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(str)
@@ -724,7 +720,7 @@ class QQmlContext(QObject):
     #  void QQmlContext::setContextObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN11QQmlContext16setContextObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
 
   @overload(str, QObject)
@@ -750,7 +746,7 @@ class QQmlContext(QObject):
     #  void QQmlContext::setContextProperty(const QString &a0, QObject *a1)
     self.uglySide.call(
         'ritual_ZN11QQmlContext18setContextPropertyERK7QStringP7QObject',
-        name, self._addressOf(value, 'QObject'),
+        name, self._addressOf(value),
     )
 
   @overload(str, QVariant)
@@ -865,7 +861,7 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlEngine *parent, QObject *objParent)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineP7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
+        self._addressOf(parent), self._addressOf(objParent),
     ))
 
   @overload(THIS)
@@ -896,64 +892,7 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlContext *parent, QObject *objParent)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1EPS_P7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
-    ))
-
-  @overload(QQmlContextPrivate)
-  @overload(QQmlContextPrivate, QObject)
-  @overload(QQmlContextPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQmlContextPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#QQmlContext
-
-    Parameters
-    ----------
-
-    dd : QQmlContextPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)
-    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQmlEngine, bool)
-  @overload(NoneType, bool)
-  def __init__(self, a0: Optional[QQmlEngine], parent: bool) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlContext::QQmlContext(QQmlEngine *a0,
-    bool a1)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#QQmlContext
-
-    Parameters
-    ----------
-
-    a0 : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : bool
-      Passed on as it is.
-    """
-    #  QQmlContext::QQmlContext(QQmlEngine *a0, bool a1)
-    self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineb',
-        self._addressOf(a0), parent,
+        self._addressOf(parent), self._addressOf(objParent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -975,24 +914,6 @@ class QQmlContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlContextPrivate]:
-    """
-    Calls Qt's 'QQmlContextPrivate *QQmlContext::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlContextPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlContextPrivate *QQmlContext::d_func()
-    address = self.uglySide.call('ritual_ZN11QQmlContext6d_funcEv')
-    from . import QQmlContextPrivate
-    return QQmlContextPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QQmlContext *>': the list of QQmlContext, which

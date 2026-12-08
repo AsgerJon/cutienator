@@ -57,13 +57,13 @@
     "ritual_ZN14QNetworkCookie12parseCookiesE14QByteArrayView": [
       "address", "address"
     ],
+    "ritual_meta_type_QNetworkCookie": ["address"],
+    "ritual_method_list_QNetworkCookie": ["address"],
     "ritual_list_make_QNetworkCookie": ["address"],
     "ritual_list_add_QNetworkCookie": ["nothing", "address", "address"],
     "ritual_list_size_QNetworkCookie": ["long long", "address"],
     "ritual_list_at_QNetworkCookie": ["address", "address", "long long"],
     "ritual_list_drop_QNetworkCookie": ["nothing", "address"],
-    "ritual_meta_type_QNetworkCookie": ["address"],
-    "ritual_method_list_QNetworkCookie": ["address"],
     "ritual_list_meta_type_QNetworkCookie": ["address"],
     "ritual_list_meta_sequence_QNetworkCookie": ["address"]
   }

@@ -17,14 +17,6 @@
     "ritual_ZN15QAbstractSeries2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QAbstractSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QAbstractSeries6d_funcEv": ["address", "address"],
-    "ritual_ZN15QAbstractSeries22qt_qmlMarker_anonymousEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN15QAbstractSeries10classBeginEv": ["nothing", "address"],
     "ritual_ZN15QAbstractSeries17componentCompleteEv": [
       "nothing", "address"
@@ -50,10 +42,6 @@
     "ritual_ZNK15QAbstractSeries16valuesMultiplierEv": ["double", "address"],
     "ritual_ZN15QAbstractSeries19setValuesMultiplierEd": [
       "nothing", "address", "double"
-    ],
-    "ritual_ZNK15QAbstractSeries5graphEv": ["address", "address"],
-    "ritual_ZN15QAbstractSeries8setGraphEP11QGraphsView": [
-      "nothing", "address", "address"
     ],
     "ritual_ZNK15QAbstractSeries10legendDataEv": ["address", "address"],
     "ritual_ZN15QAbstractSeries4showEv": ["nothing", "address"],

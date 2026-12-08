@@ -243,29 +243,9 @@ QPointF *ritual_ZN7QPointFC1ERKS_(const QPointF *other) {
   return new QPointF(*other);
 }
 
-//  reads the data member qreal QPointF::xp
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_7QPointF2xp(QPointF *self) {
-  return self->xp;
-}
 
-//  writes the data member qreal QPointF::xp
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QPointF2xp(QPointF *self, qreal value) {
-  self->xp = value;
-}
 
-//  reads the data member qreal QPointF::yp
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_7QPointF2yp(QPointF *self) {
-  return self->yp;
-}
 
-//  writes the data member qreal QPointF::yp
-extern "C" Q_DECL_EXPORT
-void ritual_set_7QPointF2yp(QPointF *self, qreal value) {
-  self->yp = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

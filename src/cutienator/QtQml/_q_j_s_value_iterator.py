@@ -15,9 +15,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QJSValue, QJSValueIteratorPrivate
+  from . import QJSValue
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,8 +32,8 @@ class QJSValueIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSValueIterator that has a ritual and that Python
-  can call so far, 5 names in all: 'hasNext', 'next', 'name', 'value',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'hasNext', 'next', 'name', 'value'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,14 +42,11 @@ class QJSValueIterator(CuteMixin, metaclass=MetaCute):
     never removes a C++ QJSValueIterator.
   - Qt's 'QJSValueIterator &QJSValueIterator::operator=(QJSValue &value)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QJSValueIteratorPrivate *QJSValueIterator::d_func() const':
-    takes in Python what 'QJSValueIteratorPrivate
-    *QJSValueIterator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 forbidden.
+  4 of the 11 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -203,21 +198,3 @@ class QJSValueIterator(CuteMixin, metaclass=MetaCute):
     """
     #  bool QJSValueIterator::next()
     return self.uglySide.call('ritual_ZN16QJSValueIterator4nextEv')
-
-  def d_func(self) -> Optional[QJSValueIteratorPrivate]:
-    """
-    Calls Qt's 'QJSValueIteratorPrivate *QJSValueIterator::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsvalueiterator.html#d_func
-
-    Returns
-    -------
-
-    Optional[QJSValueIteratorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QJSValueIteratorPrivate *QJSValueIterator::d_func()
-    address = self.uglySide.call('ritual_ZN16QJSValueIterator6d_funcEv')
-    from . import QJSValueIteratorPrivate
-    return QJSValueIteratorPrivate._cuteAt(address)

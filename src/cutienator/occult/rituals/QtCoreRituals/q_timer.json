@@ -55,24 +55,6 @@
     "ritual_ZN6QTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN6QTimer6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QTimer6d_funcEv": ["address", "address"],
-    "ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE": [
-      "long long", "long long"
-    ],
-    "ritual_ZN6QTimer10toDurationEi": ["long long", "int"],
-    "ritual_ZN6QTimer10toDurationENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE": [
-      "long long", "long long"
-    ],
-    "ritual_ZN6QTimer10startTimerEi": ["int", "address", "int"],
-    "ritual_ZN6QTimer9killTimerEi": ["nothing", "address", "int"],
-    "ritual_ZN6QTimer14defaultTypeForEi": ["int", "int"],
-    "ritual_ZN6QTimer14defaultTypeForENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE": [
-      "int", "long long"
-    ],
-    "ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "long long", "int", "address", "address"
-    ],
     "ritual_take_QTimer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTimer": ["address"],
     "ritual_own_ZN6QTimer10timerEventEP11QTimerEvent": [

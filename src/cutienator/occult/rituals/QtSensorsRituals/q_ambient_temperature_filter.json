@@ -11,9 +11,9 @@
     "ritual_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
+    "ritual_meta_type_QAmbientTemperatureFilter": ["address"],
     "ritual_own_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
-    ],
-    "ritual_meta_type_QAmbientTemperatureFilter": ["address"]
+    ]
   }
 }

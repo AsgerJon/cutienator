@@ -161,20 +161,8 @@ QAudioFormat::ChannelConfig ritual_ZNK12QAudioDevice20channelConfigurationEv(
 }
 
 #if QT_DEPRECATED_SINCE(6, 10)
-//  const QAudioDevicePrivate *QAudioDevice::handle() const
-extern "C" Q_DECL_EXPORT
-const QAudioDevicePrivate *ritual_ZNK12QAudioDevice6handleEv(
-    const QAudioDevice *self) {
-  return self->handle();
-}
 #endif  // QT_DEPRECATED_SINCE(6, 10)
 
-//  QAudioDevice::QAudioDevice(QAudioDevicePrivate *p)
-extern "C" Q_DECL_EXPORT
-QAudioDevice *ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate(
-    QAudioDevicePrivate *p) {
-  return new QAudioDevice(p);
-}
 
 //  QList<QAudioDevice>::QList()
 extern "C" Q_DECL_EXPORT

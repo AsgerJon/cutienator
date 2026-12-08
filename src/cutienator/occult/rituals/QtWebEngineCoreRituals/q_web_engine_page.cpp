@@ -1443,30 +1443,8 @@ bool ritual_ZN14QWebEnginePage23acceptNavigationRequestERK4QUrlNS_14NavigationTy
   return self->acceptNavigationRequest(*url, type, isMainFrame);
 }
 
-//  QWebEnginePagePrivate *QWebEnginePage::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEnginePagePrivate *ritual_ZN14QWebEnginePage6d_funcEv(
-    QWebEnginePage *self) {
-  return self->d_func();
-}
 
-//  const QWebEnginePagePrivate *QWebEnginePage::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEnginePagePrivate *ritual_ZNK14QWebEnginePage6d_funcEv(
-    const QWebEnginePage *self) {
-  return self->d_func();
-}
 
-//  void QWebEnginePage::runJavaScriptImpl(const QString &scriptSource,
-//      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QWebEnginePage17runJavaScriptImplERK7QStringjPN9QtPrivate15QSlotObjectBaseE(
-    QWebEnginePage *self,
-    const QString *scriptSource,
-    quint32 worldId,
-    QtPrivate::QSlotObjectBase *callback) {
-  self->runJavaScriptImpl(*scriptSource, worldId, callback);
-}
 
 //  a Python function taken by a CuteQWebEnginePage, for the function named
 //      by the key
@@ -1699,13 +1677,3 @@ void ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges(
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
 
-//  void QWebEnginePage::printToPdfImpl(QtPrivate::QSlotObjectBase *callback,
-//      const QPageLayout &layout, const QPageRanges &ranges)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjectBaseERK11QPageLayoutRK11QPageRanges(
-    QWebEnginePage *self,
-    QtPrivate::QSlotObjectBase *callback,
-    const QPageLayout *layout,
-    const QPageRanges *ranges) {
-  cutePrintToPdfImpl(self, callback, *layout, *ranges, 0);
-}

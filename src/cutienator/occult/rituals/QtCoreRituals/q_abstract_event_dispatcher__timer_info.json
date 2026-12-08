@@ -9,11 +9,11 @@
     "ritual_ZN24QAbstractEventDispatcher9TimerInfoC1EiiN2Qt9TimerTypeE": [
       "address", "int", "int", "int"
     ],
-    "ritual_ZN24QAbstractEventDispatcher9TimerInfoD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN24QAbstractEventDispatcher9TimerInfoD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_24QAbstractEventDispatcher9TimerInfo7timerId": [
       "int", "address"
@@ -33,6 +33,7 @@
     "ritual_set_24QAbstractEventDispatcher9TimerInfo9timerType": [
       "nothing", "address", "int"
     ],
+    "ritual_meta_type_QAbstractEventDispatcher_TimerInfo": ["address"],
     "ritual_list_make_QAbstractEventDispatcher__TimerInfo": ["address"],
     "ritual_list_add_QAbstractEventDispatcher__TimerInfo": [
       "nothing", "address", "address"
@@ -46,7 +47,6 @@
     "ritual_list_drop_QAbstractEventDispatcher__TimerInfo": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QAbstractEventDispatcher_TimerInfo": ["address"],
     "ritual_list_meta_type_QAbstractEventDispatcher__TimerInfo": ["address"],
     "ritual_list_meta_sequence_QAbstractEventDispatcher__TimerInfo": [
       "address"

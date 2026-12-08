@@ -3,20 +3,8 @@
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qstring.h>
 #include <QtQmlCompiler/qqmlsasourcelocation.h>
-
-//  BindingPrivate *QQmlSA::Binding::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::BindingPrivate *ritual_ZN6QQmlSA7Binding6d_funcEv(
-    QQmlSA::Binding *self) {
-  return self->d_func();
-}
-
-//  const BindingPrivate *QQmlSA::Binding::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::BindingPrivate *ritual_ZNK6QQmlSA7Binding6d_funcEv(
-    const QQmlSA::Binding *self) {
-  return self->d_func();
-}
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QQmlSA::Binding::Binding()
 extern "C" Q_DECL_EXPORT
@@ -187,20 +175,11 @@ bool ritual_ZN6QQmlSA7Binding16isLiteralBindingENS_11BindingTypeE(
   return QQmlSA::Binding::isLiteralBinding(a0);
 }
 
-//  bool QQmlSA::Binding::operatorEqualsImpl(const Binding &a0, const Binding
-//      &a1)
+//  the QMetaType of QQmlSA::Binding, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA7Binding18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::Binding *a0,
-    const QQmlSA::Binding *a1) {
-  return QQmlSA::Binding::operatorEqualsImpl(*a0, *a1);
+QMetaType *ritual_meta_type_QQmlSA_Binding() {
+  return new QMetaType(QMetaType::fromType<QQmlSA::Binding>());
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
 
 //  QList<QQmlSA::Binding>::QList()
 extern "C" Q_DECL_EXPORT
@@ -235,18 +214,6 @@ QQmlSA::Binding *ritual_list_at_QQmlSA__Binding(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlSA__Binding(QList<QQmlSA::Binding> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QQmlSA::Binding, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QQmlSA_Binding() {
-  return new QMetaType(QMetaType::fromType<QQmlSA::Binding>());
 }
 
 //  the QMetaType of QList<QQmlSA::Binding>, as QMetaType::fromType gives it

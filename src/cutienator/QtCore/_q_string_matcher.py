@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,12 +44,9 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringMatcher that has a ritual and that Python can
-  call so far, 7 names in all: 'updateSkipTable', 'setPattern',
-  'setCaseSensitivity', 'indexIn', 'pattern', 'patternView',
-  'caseSensitivity'. It can be made from Python, in 4 ways; see '__init__'.
-  The data members of Qt's QStringMatcher that Python can read are
-  attributes, 4 in all: 'd_ptr', 'q_cs', 'q_pattern', 'q_sv'; see the section
-  'NAMESPACE'.
+  call so far, 6 names in all: 'setPattern', 'setCaseSensitivity', 'indexIn',
+  'pattern', 'patternView', 'caseSensitivity'. It can be made from Python, in
+  4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +62,11 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   - Qt's 'qsizetype QStringMatcher::indexIn(QStringView str, qsizetype from)
     const': takes in Python what 'qsizetype QStringMatcher::indexIn(const
     QString &str, qsizetype from) const' takes.
-  - Qt's 'writes the data member QStringMatcherPrivate *
-    QStringMatcher::d_ptr': a data member of a type Python has no way to hand
-    over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 16 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -107,55 +104,12 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QStringMatcher, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
-  q_cs = Field()
-  q_pattern = Field()
-  q_sv = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QStringMatcherPrivate * QStringMatcher::d_ptr'.
-    """
-    #  reads the data member QStringMatcherPrivate * QStringMatcher::d_ptr
-    return self.uglySide.call('ritual_get_14QStringMatcher5d_ptr')
-
-  @q_cs.GET
-  def _getQ_cs(self) -> Qt.CaseSensitivity:
-    """
-    Reads Qt's data member 'Qt::CaseSensitivity QStringMatcher::q_cs'.
-    """
-    #  reads the data member Qt::CaseSensitivity QStringMatcher::q_cs
-    return Qt.CaseSensitivity(self.uglySide.call(
-        'ritual_get_14QStringMatcher4q_cs',
-    ))
-
-  @q_pattern.GET
-  def _getQ_pattern(self) -> str:
-    """
-    Reads Qt's data member 'QString QStringMatcher::q_pattern'.
-    """
-    #  reads the data member QString QStringMatcher::q_pattern
-    return self.uglySide.call('ritual_get_14QStringMatcher9q_pattern')
-
-  @q_sv.GET
-  def _getQ_sv(self) -> str:
-    """
-    Reads Qt's data member 'QStringView QStringMatcher::q_sv'.
-    """
-    #  reads the data member QStringView QStringMatcher::q_sv
-    return self.uglySide.call('ritual_get_14QStringMatcher4q_sv')
 
   @overload(str)
   @overload(str, int)
@@ -270,39 +224,6 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @q_cs.SET
-  def _setQ_cs(self, value: Qt.CaseSensitivity) -> None:
-    """
-    Writes Qt's data member 'Qt::CaseSensitivity QStringMatcher::q_cs'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.CaseSensitivity):
-      raise TypeException('q_cs', value, Qt.CaseSensitivity)
-    #  writes the data member Qt::CaseSensitivity QStringMatcher::q_cs
-    self.uglySide.call('ritual_set_14QStringMatcher4q_cs', value.value)
-
-  @q_pattern.SET
-  def _setQ_pattern(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QStringMatcher::q_pattern'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('q_pattern', value, str)
-    #  writes the data member QString QStringMatcher::q_pattern
-    self.uglySide.call('ritual_set_14QStringMatcher9q_pattern', value)
-
-  @q_sv.SET
-  def _setQ_sv(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QStringView QStringMatcher::q_sv'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('q_sv', value, str)
-    #  writes the data member QStringView QStringMatcher::q_sv
-    self.uglySide.call('ritual_set_14QStringMatcher4q_sv', value)
 
   @overload(str)
   def setPattern(self, pattern: str) -> None:
@@ -491,13 +412,3 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def updateSkipTable(self) -> None:
-    """
-    Calls Qt's 'void QStringMatcher::updateSkipTable()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringmatcher.html#updateSkipTable
-    """
-    #  void QStringMatcher::updateSkipTable()
-    self.uglySide.call('ritual_ZN14QStringMatcher15updateSkipTableEv')

@@ -41,12 +41,6 @@
     "ritual_ZN13Qt3DAnimation12QMorphTarget21attributeNamesChangedERK5QListI7QStringE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation12QMorphTarget6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation12QMorphTarget6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QMorphTarget__QList_Qt3DCore_QAttribute": [
       "nothing", "address"
     ],

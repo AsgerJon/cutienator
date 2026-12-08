@@ -27,8 +27,6 @@
     ],
     "ritual_ZNK10QDropEvent6sourceEv": ["address", "address"],
     "ritual_ZNK10QDropEvent8mimeDataEv": ["address", "address"],
-    "ritual_take_QDropEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK10QDropEvent5cloneEv": ["address", "address"],
     "ritual_get_10QDropEvent5m_pos": ["address", "address"],
     "ritual_set_10QDropEvent5m_pos": ["nothing", "address", "address"],
     "ritual_get_10QDropEvent12m_mouseState": ["int", "address"],
@@ -40,9 +38,13 @@
     "ritual_get_10QDropEvent12m_dropAction": ["int", "address"],
     "ritual_set_10QDropEvent12m_dropAction": ["nothing", "address", "int"],
     "ritual_get_10QDropEvent15m_defaultAction": ["int", "address"],
-    "ritual_set_10QDropEvent15m_defaultAction": ["nothing", "address", "int"],
+    "ritual_set_10QDropEvent15m_defaultAction": [
+      "nothing", "address", "int"
+    ],
     "ritual_get_10QDropEvent6m_data": ["address", "address"],
     "ritual_set_10QDropEvent6m_data": ["nothing", "address", "address"],
-    "ritual_meta_type_QDropEvent": ["address"]
+    "ritual_take_QDropEvent": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QDropEvent": ["address"],
+    "ritual_own_ZNK10QDropEvent5cloneEv": ["address", "address"]
   }
 }

@@ -316,27 +316,8 @@ void ritual_ZN8Qt3DCore10QComponent17removedFromEntityEPNS_7QEntityE(
   self->removedFromEntity(entity);
 }
 
-//  Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QComponent *ritual_ZN8Qt3DCore10QComponentC1ERNS_17QComponentPrivateEPNS_5QNodeE(
-    Qt3DCore::QComponentPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DCore_QComponent(*dd, parent);
-}
 
-//  QComponentPrivate *Qt3DCore::QComponent::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QComponentPrivate *ritual_ZN8Qt3DCore10QComponent6d_funcEv(
-    Qt3DCore::QComponent *self) {
-  return self->d_func();
-}
 
-//  const QComponentPrivate *Qt3DCore::QComponent::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QComponentPrivate *ritual_ZNK8Qt3DCore10QComponent6d_funcEv(
-    const Qt3DCore::QComponent *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QComponent, for the function
 //      named by the key

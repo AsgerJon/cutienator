@@ -1,6 +1,5 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplace.h, Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplace.h>
 #include <QtLocation/qplacecategory.h>
 #include <QtPositioning/qgeolocation.h>
@@ -16,31 +15,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/qplace.h>
-#include <QtLocation/private/qplace_p.h>
-#include <QtPositioning/QGeoLocation>
-#ifdef QPLACE_DEBUG
-#include <QtCore/QDebug>
-#endif
-#include <QtCore/QStringList>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtlocation/src/location/places/qplace.cpp, line 137, as _ZNK6QPlace6d_funcEv
-inline const QPlacePrivate *QPlace::d_func() const
-{
-    return static_cast<const QPlacePrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QPlace::QPlace()
 extern "C" Q_DECL_EXPORT
@@ -392,25 +367,10 @@ bool ritual_ZNK6QPlace7isEmptyEv(const QPlace *self) {
   return self->isEmpty();
 }
 
-//  QPlace::QPlace(const QSharedDataPointer<QPlacePrivate> &dd)
+//  the QMetaType of QPlace, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QPlace *ritual_ZN6QPlaceC1ERK18QSharedDataPointerI13QPlacePrivateE(
-    const QSharedDataPointer<QPlacePrivate> *dd) {
-  return new QPlace(*dd);
-}
-
-//  bool QPlace::isEqual(const QPlace &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK6QPlace7isEqualERKS_(
-    const QPlace *self,
-    const QPlace *other) {
-  return self->isEqual(*other);
-}
-
-//  const QPlacePrivate *QPlace::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlacePrivate *ritual_ZNK6QPlace6d_funcEv(const QPlace *self) {
-  return self->d_func();
+QMetaType *ritual_meta_type_QPlace() {
+  return new QMetaType(QMetaType::fromType<QPlace>());
 }
 
 //  QList<QPlace>::QList()
@@ -441,18 +401,6 @@ QPlace *ritual_list_at_QPlace(const QList<QPlace> *self, long long index) {
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlace(QList<QPlace> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QPlace, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QPlace() {
-  return new QMetaType(QMetaType::fromType<QPlace>());
 }
 
 //  the QMetaType of QList<QPlace>, as QMetaType::fromType gives it

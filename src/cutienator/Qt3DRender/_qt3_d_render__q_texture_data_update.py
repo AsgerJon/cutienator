@@ -468,27 +468,6 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  def d_func(self) -> Optional[Qt3DRender.QTextureDataUpdatePrivate]:
-    """
-    Calls Qt's 'QTextureDataUpdatePrivate
-    *Qt3DRender::QTextureDataUpdate::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QTextureDataUpdatePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextureDataUpdatePrivate *Qt3DRender::QTextureDataUpdate::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender18QTextureDataUpdate6d_funcEv',
-    )
-    return Qt3DRender.QTextureDataUpdatePrivate._cuteAt(address)
-
   @overload(Qt3DRender.QTextureImageData)
   @overload(type(None))
   def setData(self, data: Optional[Qt3DRender.QTextureImageData]) -> None:
@@ -530,17 +509,3 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     #  void Qt3DRender::QTextureDataUpdate::setData(const
     #      QTextureImageDataPtr &data)
     self.uglySide.call('ritual_cute_texture_data_update_set_data', held)
-
-
-#  Qt's 'QList<Qt3DRender::QTextureDataUpdate>': the list of
-#  Qt3DRender::QTextureDataUpdate, which 'QList[QTextureDataUpdate]' gives.
-#  It is made here, so that there is one as soon as there can be a
-#  Qt3DRender::QTextureDataUpdate.
-QList.createSpecialization(
-    QTextureDataUpdate, 'value',
-    make='ritual_list_make_Qt3DRender__QTextureDataUpdate',
-    add='ritual_list_add_Qt3DRender__QTextureDataUpdate',
-    size='ritual_list_size_Qt3DRender__QTextureDataUpdate',
-    at='ritual_list_at_Qt3DRender__QTextureDataUpdate',
-    drop='ritual_list_drop_Qt3DRender__QTextureDataUpdate',
-)

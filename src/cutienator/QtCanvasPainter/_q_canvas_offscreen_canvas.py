@@ -19,9 +19,8 @@ from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
-
   from ..QtCore import QSize
-  from ..QtGui import QColor, QRhiTexture
+  from ..QtGui import QColor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -212,27 +211,6 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
-
-  def texture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QCanvasOffscreenCanvas::texture() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasoffscreencanvas.html#texture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QCanvasOffscreenCanvas::texture() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QCanvasOffscreenCanvas7textureEv',
-    )
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

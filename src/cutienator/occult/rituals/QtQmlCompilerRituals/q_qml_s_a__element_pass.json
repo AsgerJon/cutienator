@@ -16,9 +16,9 @@
     "ritual_take_QQmlSA_ElementPass": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QQmlSA_ElementPass": ["address"],
     "ritual_own_ZN6QQmlSA11ElementPass9shouldRunERKNS_7ElementE": [
       "bool", "address", "address"
-    ],
-    "ritual_meta_type_QQmlSA_ElementPass": ["address"]
+    ]
   }
 }

@@ -210,10 +210,10 @@ public:
       QPainter *p,
       const QWidget *w) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCommonStyleCall0 call = reinterpret_cast<CuteQCommonStyleCall0>(taken[0]);
-      call(this, static_cast<int>(pe), opt, p, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall0 cuteCall = reinterpret_cast<CuteQCommonStyleCall0>(taken[0]);
+      cuteCall(this, static_cast<int>(pe), opt, p, w, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::drawPrimitive(pe, opt, p, w);
   }
@@ -226,10 +226,10 @@ public:
       QPainter *p,
       const QWidget *w) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQCommonStyleCall1 call = reinterpret_cast<CuteQCommonStyleCall1>(taken[1]);
-      call(this, static_cast<int>(element), opt, p, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall1 cuteCall = reinterpret_cast<CuteQCommonStyleCall1>(taken[1]);
+      cuteCall(this, static_cast<int>(element), opt, p, w, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::drawControl(element, opt, p, w);
   }
@@ -241,10 +241,10 @@ public:
       const QStyleOption *opt,
       const QWidget *widget) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQCommonStyleCall2 call = reinterpret_cast<CuteQCommonStyleCall2>(taken[2]);
-      const QRect * given = call(this, static_cast<int>(r), opt, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall2 cuteCall = reinterpret_cast<CuteQCommonStyleCall2>(taken[2]);
+      const QRect * cuteGiven = cuteCall(this, static_cast<int>(r), opt, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::subElementRect(r, opt, widget);
   }
@@ -257,10 +257,10 @@ public:
       QPainter *p,
       const QWidget *w) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQCommonStyleCall3 call = reinterpret_cast<CuteQCommonStyleCall3>(taken[3]);
-      call(this, static_cast<int>(cc), opt, p, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall3 cuteCall = reinterpret_cast<CuteQCommonStyleCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(cc), opt, p, w, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::drawComplexControl(cc, opt, p, w);
   }
@@ -274,10 +274,10 @@ public:
       const QPoint &pt,
       const QWidget *w) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQCommonStyleCall4 call = reinterpret_cast<CuteQCommonStyleCall4>(taken[4]);
-      int given = call(this, static_cast<int>(cc), opt, &pt, w, &handled);
-      if (handled) return static_cast<QStyle::SubControl>(given);
+      int cuteHandled = 0;
+      CuteQCommonStyleCall4 cuteCall = reinterpret_cast<CuteQCommonStyleCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, static_cast<int>(cc), opt, &pt, w, &cuteHandled);
+      if (cuteHandled) return static_cast<QStyle::SubControl>(cuteGiven);
     }
     return QCommonStyle::hitTestComplexControl(cc, opt, pt, w);
   }
@@ -290,10 +290,10 @@ public:
       QStyle::SubControl sc,
       const QWidget *w) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQCommonStyleCall5 call = reinterpret_cast<CuteQCommonStyleCall5>(taken[5]);
-      const QRect * given = call(this, static_cast<int>(cc), opt, static_cast<int>(sc), w, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall5 cuteCall = reinterpret_cast<CuteQCommonStyleCall5>(taken[5]);
+      const QRect * cuteGiven = cuteCall(this, static_cast<int>(cc), opt, static_cast<int>(sc), w, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::subControlRect(cc, opt, sc, w);
   }
@@ -307,10 +307,10 @@ public:
       const QSize &contentsSize,
       const QWidget *widget) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQCommonStyleCall6 call = reinterpret_cast<CuteQCommonStyleCall6>(taken[6]);
-      const QSize * given = call(this, static_cast<int>(ct), opt, &contentsSize, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall6 cuteCall = reinterpret_cast<CuteQCommonStyleCall6>(taken[6]);
+      const QSize * cuteGiven = cuteCall(this, static_cast<int>(ct), opt, &contentsSize, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::sizeFromContents(ct, opt, contentsSize, widget);
   }
@@ -322,10 +322,10 @@ public:
       const QStyleOption *opt,
       const QWidget *widget) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQCommonStyleCall7 call = reinterpret_cast<CuteQCommonStyleCall7>(taken[7]);
-      int given = call(this, static_cast<int>(m), opt, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall7 cuteCall = reinterpret_cast<CuteQCommonStyleCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, static_cast<int>(m), opt, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonStyle::pixelMetric(m, opt, widget);
   }
@@ -338,10 +338,10 @@ public:
       const QWidget *w,
       QStyleHintReturn *shret) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQCommonStyleCall8 call = reinterpret_cast<CuteQCommonStyleCall8>(taken[8]);
-      int given = call(this, static_cast<int>(sh), opt, w, shret, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall8 cuteCall = reinterpret_cast<CuteQCommonStyleCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, static_cast<int>(sh), opt, w, shret, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonStyle::styleHint(sh, opt, w, shret);
   }
@@ -353,10 +353,10 @@ public:
       const QStyleOption *opt,
       const QWidget *widget) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQCommonStyleCall9 call = reinterpret_cast<CuteQCommonStyleCall9>(taken[9]);
-      const QIcon * given = call(this, static_cast<int>(standardIcon), opt, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall9 cuteCall = reinterpret_cast<CuteQCommonStyleCall9>(taken[9]);
+      const QIcon * cuteGiven = cuteCall(this, static_cast<int>(standardIcon), opt, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::standardIcon(standardIcon, opt, widget);
   }
@@ -368,10 +368,10 @@ public:
       const QStyleOption *opt,
       const QWidget *widget) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQCommonStyleCall10 call = reinterpret_cast<CuteQCommonStyleCall10>(taken[10]);
-      const QPixmap * given = call(this, static_cast<int>(sp), opt, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall10 cuteCall = reinterpret_cast<CuteQCommonStyleCall10>(taken[10]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(sp), opt, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::standardPixmap(sp, opt, widget);
   }
@@ -383,10 +383,10 @@ public:
       const QPixmap &pixmap,
       const QStyleOption *opt) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQCommonStyleCall11 call = reinterpret_cast<CuteQCommonStyleCall11>(taken[11]);
-      const QPixmap * given = call(this, static_cast<int>(iconMode), &pixmap, opt, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall11 cuteCall = reinterpret_cast<CuteQCommonStyleCall11>(taken[11]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(iconMode), &pixmap, opt, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonStyle::generatedIconPixmap(iconMode, pixmap, opt);
   }
@@ -401,10 +401,10 @@ public:
       const QStyleOption *option,
       const QWidget *widget) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQCommonStyleCall12 call = reinterpret_cast<CuteQCommonStyleCall12>(taken[12]);
-      int given = call(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall12 cuteCall = reinterpret_cast<CuteQCommonStyleCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonStyle::layoutSpacing(control1, control2, orientation, option, widget);
   }
@@ -412,10 +412,10 @@ public:
   //  void QCommonStyle::polish(QPalette &a0)
   void polish(QPalette &a0) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQCommonStyleCall13 call = reinterpret_cast<CuteQCommonStyleCall13>(taken[13]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall13 cuteCall = reinterpret_cast<CuteQCommonStyleCall13>(taken[13]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::polish(a0);
   }
@@ -423,10 +423,10 @@ public:
   //  void QCommonStyle::polish(QApplication *app)
   void polish(QApplication *app) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQCommonStyleCall14 call = reinterpret_cast<CuteQCommonStyleCall14>(taken[14]);
-      call(this, app, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall14 cuteCall = reinterpret_cast<CuteQCommonStyleCall14>(taken[14]);
+      cuteCall(this, app, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::polish(app);
   }
@@ -434,10 +434,10 @@ public:
   //  void QCommonStyle::polish(QWidget *widget)
   void polish(QWidget *widget) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQCommonStyleCall15 call = reinterpret_cast<CuteQCommonStyleCall15>(taken[15]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall15 cuteCall = reinterpret_cast<CuteQCommonStyleCall15>(taken[15]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::polish(widget);
   }
@@ -445,10 +445,10 @@ public:
   //  void QCommonStyle::unpolish(QWidget *widget)
   void unpolish(QWidget *widget) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQCommonStyleCall16 call = reinterpret_cast<CuteQCommonStyleCall16>(taken[16]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall16 cuteCall = reinterpret_cast<CuteQCommonStyleCall16>(taken[16]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::unpolish(widget);
   }
@@ -456,10 +456,10 @@ public:
   //  void QCommonStyle::unpolish(QApplication *application)
   void unpolish(QApplication *application) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQCommonStyleCall17 call = reinterpret_cast<CuteQCommonStyleCall17>(taken[17]);
-      call(this, application, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall17 cuteCall = reinterpret_cast<CuteQCommonStyleCall17>(taken[17]);
+      cuteCall(this, application, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonStyle::unpolish(application);
   }
@@ -473,10 +473,10 @@ public:
       bool enabled,
       const QString &text) const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQCommonStyleCall18 call = reinterpret_cast<CuteQCommonStyleCall18>(taken[18]);
-      const QRect * given = call(this, &fm, &r, flags, enabled, &text, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall18 cuteCall = reinterpret_cast<CuteQCommonStyleCall18>(taken[18]);
+      const QRect * cuteGiven = cuteCall(this, &fm, &r, flags, enabled, &text, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QStyle::itemTextRect(fm, r, flags, enabled, text);
   }
@@ -488,10 +488,10 @@ public:
       int flags,
       const QPixmap &pixmap) const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQCommonStyleCall19 call = reinterpret_cast<CuteQCommonStyleCall19>(taken[19]);
-      const QRect * given = call(this, &r, flags, &pixmap, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall19 cuteCall = reinterpret_cast<CuteQCommonStyleCall19>(taken[19]);
+      const QRect * cuteGiven = cuteCall(this, &r, flags, &pixmap, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QStyle::itemPixmapRect(r, flags, pixmap);
   }
@@ -508,10 +508,10 @@ public:
       const QString &text,
       QPalette::ColorRole textRole) const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQCommonStyleCall20 call = reinterpret_cast<CuteQCommonStyleCall20>(taken[20]);
-      call(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall20 cuteCall = reinterpret_cast<CuteQCommonStyleCall20>(taken[20]);
+      cuteCall(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyle::drawItemText(painter, rect, flags, pal, enabled, text, textRole);
   }
@@ -524,10 +524,10 @@ public:
       int alignment,
       const QPixmap &pixmap) const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQCommonStyleCall21 call = reinterpret_cast<CuteQCommonStyleCall21>(taken[21]);
-      call(this, painter, &rect, alignment, &pixmap, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall21 cuteCall = reinterpret_cast<CuteQCommonStyleCall21>(taken[21]);
+      cuteCall(this, painter, &rect, alignment, &pixmap, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyle::drawItemPixmap(painter, rect, alignment, pixmap);
   }
@@ -535,10 +535,10 @@ public:
   //  QPalette QStyle::standardPalette() const
   QPalette standardPalette() const override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQCommonStyleCall22 call = reinterpret_cast<CuteQCommonStyleCall22>(taken[22]);
-      const QPalette * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall22 cuteCall = reinterpret_cast<CuteQCommonStyleCall22>(taken[22]);
+      const QPalette * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QStyle::standardPalette();
   }
@@ -547,10 +547,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQCommonStyleCall23 call = reinterpret_cast<CuteQCommonStyleCall23>(taken[23]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall23 cuteCall = reinterpret_cast<CuteQCommonStyleCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -560,10 +560,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQCommonStyleCall24 call = reinterpret_cast<CuteQCommonStyleCall24>(taken[24]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall24 cuteCall = reinterpret_cast<CuteQCommonStyleCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -573,10 +573,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQCommonStyleCall25 call = reinterpret_cast<CuteQCommonStyleCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall25 cuteCall = reinterpret_cast<CuteQCommonStyleCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -586,10 +586,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQCommonStyleCall26 call = reinterpret_cast<CuteQCommonStyleCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall26 cuteCall = reinterpret_cast<CuteQCommonStyleCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -599,10 +599,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQCommonStyleCall27 call = reinterpret_cast<CuteQCommonStyleCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall27 cuteCall = reinterpret_cast<CuteQCommonStyleCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -612,10 +612,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQCommonStyleCall28 call = reinterpret_cast<CuteQCommonStyleCall28>(taken[28]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall28 cuteCall = reinterpret_cast<CuteQCommonStyleCall28>(taken[28]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -625,10 +625,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQCommonStyleCall29 call = reinterpret_cast<CuteQCommonStyleCall29>(taken[29]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonStyleCall29 cuteCall = reinterpret_cast<CuteQCommonStyleCall29>(taken[29]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -927,26 +927,6 @@ void ritual_ZN12QCommonStyle8unpolishEP12QApplication(
   self->unpolish(application);
 }
 
-//  QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QCommonStyle *ritual_ZN12QCommonStyleC1ER19QCommonStylePrivate(
-    QCommonStylePrivate *dd) {
-  return new CuteQCommonStyle(*dd);
-}
-
-//  QCommonStylePrivate *QCommonStyle::d_func()
-extern "C" Q_DECL_EXPORT
-QCommonStylePrivate *ritual_ZN12QCommonStyle6d_funcEv(QCommonStyle *self) {
-  return self->d_func();
-}
-
-//  const QCommonStylePrivate *QCommonStyle::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCommonStylePrivate *ritual_ZNK12QCommonStyle6d_funcEv(
-    const QCommonStyle *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQCommonStyle, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1135,6 +1115,14 @@ int ritual_own_ZNK12QCommonStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N
       widget);
 }
 
+//  void QCommonStyle::polish(QPalette &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN12QCommonStyle6polishER8QPalette(
+    QCommonStyle *self,
+    QPalette *a0) {
+  self->QCommonStyle::polish(*a0);
+}
+
 //  void QCommonStyle::polish(QApplication *app)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN12QCommonStyle6polishEP12QApplication(
@@ -1165,16 +1153,4 @@ void ritual_own_ZN12QCommonStyle8unpolishEP12QApplication(
     QCommonStyle *self,
     QApplication *application) {
   self->QCommonStyle::unpolish(application);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  void QCommonStyle::polish(QPalette &a0)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN12QCommonStyle6polishER8QPalette(
-    QCommonStyle *self,
-    QPalette *a0) {
-  self->QCommonStyle::polish(*a0);
 }

@@ -19,12 +19,6 @@
     ],
     "ritual_ZN30QQuickWebEngineDownloadRequest24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
-    ],
-    "ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv": [
-      "address", "address"
-    ],
-    "ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownloadRequestPrivateP7QObject": [
-      "address", "address", "address"
     ]
   }
 }

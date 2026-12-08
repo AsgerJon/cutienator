@@ -711,7 +711,7 @@ class QTextToSpeechEngine(QObject):
     #  QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)
     self._noteCreation(QTextToSpeechEngine, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN19QTextToSpeechEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

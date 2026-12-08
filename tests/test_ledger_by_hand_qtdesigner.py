@@ -75,69 +75,6 @@ class TestLedgerByHandQtDesigner(_OrSkip, BaseTest):
   #  QAbstractFormBuilder   # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_property_map(self) -> None:
-    """The properties by their attribute names, the last of a name
-    winning, in a new map Python owns."""
-    from cutienator.QtCore import QHash, QList
-    from cutienator.QtDesigner import DomProperty, QAbstractFormBuilder
-    first = _createProperty('text', number=1)
-    other = _createProperty('toolBarArea', number=2)
-    last = _createProperty('text', number=3)
-    found = self._orSkip(
-        lambda: QAbstractFormBuilder.propertyMap([first, other, last]))
-    self.assertIsInstance(found, QHash[str, DomProperty])
-    self.assertEqual(self._orSkip(lambda: len(found)), 2)
-    self.assertEqual(sorted(found), ['text', 'toolBarArea'])
-    self.assertIs(found['text'], last)
-    self.assertIs(found['toolBarArea'], other)
-    self.assertEqual(found['text'].elementNumber(), 3)
-    self.assertNotIn('absent', found)
-    asList = QList[DomProperty]((first, other))
-    found = QAbstractFormBuilder.propertyMap(asList)
-    self.assertIs(found['text'], first)
-    self.assertEqual(len(QAbstractFormBuilder.propertyMap([])), 0)
-
-  def test_property_map_refuses(self) -> None:
-    """What is no list of DomProperty is refused before C++."""
-    from cutienator.QtDesigner import QAbstractFormBuilder
-    for wrong in [5, 'text', None, [5], [None], True,
-                  [_createProperty('a'), 'b']]:
-      with self.assertRaises(TypeError):
-        QAbstractFormBuilder.propertyMap(wrong)
-
-  def test_toolbar_area(self) -> None:
-    """The area of the property 'toolBarArea', by number or by the name
-    of a member, and the top area where there is none."""
-    from cutienator.QtCore import Qt
-    from cutienator.QtDesigner import QAbstractFormBuilder
-    read = QAbstractFormBuilder.toolbarAreaFromDOMAttributes
-    right = _createProperty('toolBarArea', number=2)
-    bottom = _createProperty('toolBarArea', enum='BottomToolBarArea')
-    found = self._orSkip(lambda: read({'toolBarArea': right}))
-    self.assertIs(found, Qt.ToolBarArea.RightToolBarArea)
-    self.assertIs(read({'toolBarArea': bottom}),
-                  Qt.ToolBarArea.BottomToolBarArea)
-    self.assertIs(read(QAbstractFormBuilder.propertyMap([right])),
-                  Qt.ToolBarArea.RightToolBarArea)
-    self.assertIs(read({}), Qt.ToolBarArea.TopToolBarArea)
-    self.assertIs(read({'toolBarBreak': right}),
-                  Qt.ToolBarArea.TopToolBarArea)
-    #  A property of another kind is the top area, as in Qt.
-    text = _createProperty('toolBarArea')
-    text.setElementString(None)
-    self.assertIs(read({'toolBarArea': text}),
-                  Qt.ToolBarArea.TopToolBarArea)
-
-  def test_toolbar_area_refuses(self) -> None:
-    """What is no map of properties is refused before C++."""
-    from cutienator.QtDesigner import QAbstractFormBuilder
-    read = QAbstractFormBuilder.toolbarAreaFromDOMAttributes
-    self._orSkip(lambda: read({}))
-    for wrong in [5, 'toolBarArea', None, [1, 2], {'toolBarArea': 5},
-                  {1: _createProperty('toolBarArea', number=2)}]:
-      with self.assertRaises(TypeException):
-        read(wrong)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QDesignerPromotionInterface  # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

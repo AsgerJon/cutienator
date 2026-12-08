@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,9 +40,9 @@ class QFrontFace(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QFrontFace that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'direction',
-  'setDirection', 'directionChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'direction',
+  'setDirection', 'directionChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QFrontFace(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QFrontFace::~QFrontFace()': the destructor: Python
     never removes a C++ Qt3DRender::QFrontFace.
-  - Qt's 'const QFrontFacePrivate *Qt3DRender::QFrontFace::d_func() const':
-    takes in Python what 'QFrontFacePrivate
-    *Qt3DRender::QFrontFace::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -314,22 +311,3 @@ class QFrontFace(Qt3DRender.QRenderState):
         'irectionE',
         direction.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QFrontFacePrivate]:
-    """
-    Calls Qt's 'QFrontFacePrivate *Qt3DRender::QFrontFace::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qfrontface.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QFrontFacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFrontFacePrivate *Qt3DRender::QFrontFace::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QFrontFace6d_funcEv',
-    )
-    return Qt3DRender.QFrontFacePrivate._cuteAt(address)

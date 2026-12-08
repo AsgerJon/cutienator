@@ -40,10 +40,9 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderPassFilter that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'matchAny', 'addMatch', 'removeMatch', 'addParameter', 'removeParameter',
-  'parameters', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'parameters'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,15 +53,11 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderPassFilter::~QRenderPassFilter()': the
     destructor: Python never removes a C++ Qt3DRender::QRenderPassFilter.
-  - Qt's 'const QRenderPassFilterPrivate
-    *Qt3DRender::QRenderPassFilter::d_func() const': takes in Python what
-    'QRenderPassFilterPrivate *Qt3DRender::QRenderPassFilter::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -259,43 +254,6 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QRenderPassFilterPrivate'])
-  @overload(WAIT['Qt3DRender.QRenderPassFilterPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderPassFilterPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderPassFilterPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderPassFilter::QRenderPassFilter(
-    QRenderPassFilterPrivate &dd, Qt3DCore::QNode *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderpassfilter.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderPassFilterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderPassFilter::QRenderPassFilter(
-    #      QRenderPassFilterPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderPassFilter, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender17QRenderPassFilterC1ERNS_24QRenderPassFilter'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,24 +374,3 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
         'arameterE',
         self._addressOf(parameter),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderPassFilterPrivate]:
-    """
-    Calls Qt's 'QRenderPassFilterPrivate
-    *Qt3DRender::QRenderPassFilter::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderpassfilter.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderPassFilterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderPassFilterPrivate *Qt3DRender::QRenderPassFilter::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender17QRenderPassFilter6d_funcEv',
-    )
-    return Qt3DRender.QRenderPassFilterPrivate._cuteAt(address)

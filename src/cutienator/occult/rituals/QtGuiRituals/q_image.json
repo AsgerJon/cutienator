@@ -303,8 +303,6 @@
     "ritual_drop_QImage__QList_QRgb": ["nothing", "address"],
     "ritual_ZN6QImage4bitsEv": ["address", "address"],
     "ritual_ZN6QImage8scanLineEi": ["address", "address", "int"],
-    "ritual_get_6QImage1d": ["address", "address"],
-    "ritual_set_6QImage1d": ["nothing", "address", "address"],
     "ritual_meta_type_QImage": ["address"],
     "ritual_method_list_QImage": ["address"],
     "ritual_list_meta_type_QImage": ["address"],

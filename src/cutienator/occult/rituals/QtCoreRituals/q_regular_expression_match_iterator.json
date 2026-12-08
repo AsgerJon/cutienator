@@ -43,9 +43,6 @@
     "ritual_ZNK31QRegularExpressionMatchIterator12matchOptionsEv": [
       "int", "address"
     ],
-    "ritual_ZN31QRegularExpressionMatchIteratorC1ER38QRegularExpressionMatchIteratorPrivate": [
-      "address", "address"
-    ],
     "ritual_meta_type_QRegularExpressionMatchIterator": ["address"]
   }
 }

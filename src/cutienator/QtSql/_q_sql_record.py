@@ -39,11 +39,11 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlRecord that has a ritual and that Python can
-  call so far, 23 names in all: 'swap', '__eq__', '__ne__', 'value',
+  call so far, 22 names in all: 'swap', '__eq__', '__ne__', 'value',
   'setValue', 'setNull', 'isNull', 'indexOf', 'fieldName', 'field',
   'isGenerated', 'setGenerated', 'append', 'replace', 'insert', 'remove',
-  'isEmpty', 'contains', 'clear', 'clearValues', 'count', 'keyValues',
-  'detach'. It can be made from Python, in 2 ways; see '__init__'.
+  'isEmpty', 'contains', 'clear', 'clearValues', 'count', 'keyValues'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +56,11 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlRecord::~QSqlRecord()': the destructor: Python removes its C++
     QSqlRecord by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 36 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -746,12 +751,3 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlRecord::clearValues()
     self.uglySide.call('ritual_ZN10QSqlRecord11clearValuesEv')
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QSqlRecord::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqlrecord.html#detach
-    """
-    #  void QSqlRecord::detach()
-    self.uglySide.call('ritual_ZN10QSqlRecord6detachEv')

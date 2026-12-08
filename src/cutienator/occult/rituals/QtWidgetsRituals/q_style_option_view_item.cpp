@@ -3,6 +3,14 @@
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(itemviews)
 #include <QtWidgets/qstyleoption.h>
+#include <QtCore/qsize.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qlocale.h>
+#include <QtCore/qabstractitemmodel.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qbrush.h>
+#include <QtCore/qmetatype.h>
 
 //  QStyleOptionViewItem::QStyleOptionViewItem()
 extern "C" Q_DECL_EXPORT
@@ -38,21 +46,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QStyleOptionViewItemD1Ev(QStyleOptionViewItem *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(itemviews)
-#include <QtCore/qsize.h>
-#include <QtGui/qfont.h>
-#include <QtCore/qlocale.h>
-#include <QtCore/qabstractitemmodel.h>
-#include <QtGui/qicon.h>
-#include <QtCore/qstring.h>
-#include <QtGui/qbrush.h>
 
 //  reads the data member Qt::Alignment
 //      QStyleOptionViewItem::displayAlignment
@@ -297,16 +290,6 @@ void ritual_set_20QStyleOptionViewItem15backgroundBrush(
     const QBrush *value) {
   self->backgroundBrush = *value;
 }
-
-#endif  // QT_CONFIG(itemviews)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(itemviews)
 
 //  the QMetaType of QStyleOptionViewItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

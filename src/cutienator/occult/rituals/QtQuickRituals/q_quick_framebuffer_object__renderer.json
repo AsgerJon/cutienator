@@ -30,18 +30,12 @@
     "ritual_take_QQuickFramebufferObject_Renderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QQuickFramebufferObject_Renderer": ["address"],
     "ritual_own_ZN23QQuickFramebufferObject8Renderer23createFramebufferObjectERK5QSize": [
       "address", "address", "address"
     ],
     "ritual_own_ZN23QQuickFramebufferObject8Renderer11synchronizeEPS_": [
       "nothing", "address", "address"
-    ],
-    "ritual_get_23QQuickFramebufferObject8Renderer4data": [
-      "address", "address"
-    ],
-    "ritual_set_23QQuickFramebufferObject8Renderer4data": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QQuickFramebufferObject_Renderer": ["address"]
+    ]
   }
 }

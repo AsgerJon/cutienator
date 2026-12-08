@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractDataProxyPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstractDataProxyPrivate = WAIT['QtDataVisualization:QAbstractDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +39,9 @@ class QAbstractDataProxy(QObject):
   -----------
 
   Every function of Qt's QAbstractDataProxy that has a ritual and that Python
-  can call so far, 3 names in all: 'metaObject', 'tr', 'type'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'type'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +56,7 @@ class QAbstractDataProxy(QObject):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 11 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -220,45 +215,6 @@ class QAbstractDataProxy(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstractDataProxyPrivate)
-  @overload(NoneType)
-  @overload(QAbstractDataProxyPrivate, QObject)
-  @overload(QAbstractDataProxyPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QAbstractDataProxyPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate *d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractdataproxy.html#QAbstractDataProxy
-
-    Parameters
-    ----------
-
-    d : Optional[QAbstractDataProxyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate *d,
-    #      QObject *parent)
-    self._noteCreation(QAbstractDataProxy, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN18QAbstractDataProxyC1EP25QAbstractDataProxyPrivateP7QObj'
-        'ect',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

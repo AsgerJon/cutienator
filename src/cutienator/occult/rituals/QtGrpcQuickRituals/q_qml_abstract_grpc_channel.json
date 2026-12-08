@@ -19,8 +19,6 @@
     ],
     "ritual_ZN23QQmlAbstractGrpcChannelD1Ev": ["nothing", "address"],
     "ritual_ZNK23QQmlAbstractGrpcChannel7channelEv": ["address", "address"],
-    "ritual_ZN23QQmlAbstractGrpcChannel6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QQmlAbstractGrpcChannel6d_funcEv": ["address", "address"],
     "ritual_take_QQmlAbstractGrpcChannel": [
       "bool", "address", "chars", "address"
     ],

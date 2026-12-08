@@ -1306,20 +1306,6 @@ void ritual_ZN15QPdfSearchModel10timerEventEP11QTimerEvent(
   self->timerEvent(event);
 }
 
-//  QPdfSearchModelPrivate *QPdfSearchModel::d_func()
-extern "C" Q_DECL_EXPORT
-QPdfSearchModelPrivate *ritual_ZN15QPdfSearchModel6d_funcEv(
-    QPdfSearchModel *self) {
-  return self->d_func();
-}
-
-//  const QPdfSearchModelPrivate *QPdfSearchModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPdfSearchModelPrivate *ritual_ZNK15QPdfSearchModel6d_funcEv(
-    const QPdfSearchModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQPdfSearchModel, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1335,6 +1321,13 @@ bool ritual_take_QPdfSearchModel(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QPdfSearchModel() {
   return &QPdfSearchModel::staticMetaObject;
+}
+
+//  QHash<int, QByteArray> QPdfSearchModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK15QPdfSearchModel9roleNamesEv(
+    const QPdfSearchModel *self) {
+  return new QHash<int, QByteArray>(self->QPdfSearchModel::roleNames());
 }
 
 //  int QPdfSearchModel::rowCount(const QModelIndex &parent) const
@@ -1361,35 +1354,4 @@ void ritual_own_ZN15QPdfSearchModel10timerEventEP11QTimerEvent(
     QTimerEvent *event) {
   static_cast<OwnQPdfSearchModel *>(self)->OwnQPdfSearchModel::timerEvent(
       event);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QHash<int, QByteArray> QPdfSearchModel::m_roleNames
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_get_15QPdfSearchModel11m_roleNames(
-    QPdfSearchModel *self) {
-  return &self->m_roleNames;
-}
-
-//  writes the data member QHash<int, QByteArray>
-//      QPdfSearchModel::m_roleNames
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QPdfSearchModel11m_roleNames(
-    QPdfSearchModel *self,
-    const QHash<int, QByteArray> *value) {
-  self->m_roleNames = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QHash<int, QByteArray> QPdfSearchModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK15QPdfSearchModel9roleNamesEv(
-    const QPdfSearchModel *self) {
-  return new QHash<int, QByteArray>(self->QPdfSearchModel::roleNames());
 }

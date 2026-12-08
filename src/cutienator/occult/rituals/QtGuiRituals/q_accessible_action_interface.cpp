@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleActionInterface that Python can take functions over in. Every QAccessibleActionInterface
 //  Python makes is one. Each function below asks the Python
@@ -155,6 +156,12 @@ QString *ritual_ZN26QAccessibleActionInterface2trEPKcS1_i(
           n));
 }
 
+//  QAccessibleActionInterface::QAccessibleActionInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleActionInterface *ritual_ZN26QAccessibleActionInterfaceC1Ev() {
+  return new CuteQAccessibleActionInterface();
+}
+
 //  QAccessibleActionInterface::~QAccessibleActionInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN26QAccessibleActionInterfaceD1Ev(
@@ -292,6 +299,13 @@ bool ritual_take_QAccessibleActionInterface(
   return static_cast<CuteQAccessibleActionInterface *>(self)->take(key, call);
 }
 
+//  the QMetaType of QAccessibleActionInterface, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleActionInterface() {
+  return new QMetaType(QMetaType::fromType<QAccessibleActionInterface>());
+}
+
 //  QString QAccessibleActionInterface::localizedActionName(const QString
 //      &name) const
 extern "C" Q_DECL_EXPORT
@@ -312,37 +326,6 @@ QString *ritual_own_ZNK26QAccessibleActionInterface26localizedActionDescriptionE
   return new QString(
       self->QAccessibleActionInterface::localizedActionDescription(
           *name));
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(accessibility)
-
-//  QAccessibleActionInterface::QAccessibleActionInterface()
-extern "C" Q_DECL_EXPORT
-QAccessibleActionInterface *ritual_ZN26QAccessibleActionInterfaceC1Ev() {
-  return new CuteQAccessibleActionInterface();
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
-
-//  the QMetaType of QAccessibleActionInterface, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAccessibleActionInterface() {
-  return new QMetaType(QMetaType::fromType<QAccessibleActionInterface>());
 }
 
 #endif  // QT_CONFIG(accessibility)

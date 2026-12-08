@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QList, QMetaObject, QRect
-  from . import QInputDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QInputDevicePrivate = WAIT['QInputDevicePrivate']
   QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -467,7 +465,7 @@ class QInputDevice(QObject):
     #  QInputDevice::QInputDevice(QObject *parent)
     self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QInputDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, int, DeviceType)
@@ -514,39 +512,7 @@ class QInputDevice(QObject):
     self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QInputDeviceC1ERK7QStringxNS_10DeviceTypeES2_P7QObject',
-        name, systemId, type.value, seatName, self._addressOf(parent,
-        'QObject'),
-    ))
-
-  @overload(QInputDevicePrivate, QObject)
-  @overload(QInputDevicePrivate, NoneType)
-  def __init__(
-      self,
-      d: QInputDevicePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#QInputDevice
-
-    Parameters
-    ----------
-
-    d : QInputDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)
-    self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QInputDeviceC1ER19QInputDevicePrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        name, systemId, type.value, seatName, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,24 +534,6 @@ class QInputDevice(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QInputDevicePrivate]:
-    """
-    Calls Qt's 'QInputDevicePrivate *QInputDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QInputDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputDevicePrivate *QInputDevice::d_func()
-    address = self.uglySide.call('ritual_ZN12QInputDevice6d_funcEv')
-    from . import QInputDevicePrivate
-    return QInputDevicePrivate._cuteAt(address)
 
   @overload(QRect)
   def availableVirtualGeometryChanged(self, area: QRect) -> None:

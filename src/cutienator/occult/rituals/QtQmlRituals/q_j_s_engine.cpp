@@ -414,11 +414,6 @@ bool ritual_ZNK9QJSEngine13isInterruptedEv(const QJSEngine *self) {
   return self->isInterrupted();
 }
 
-//  QV4::ExecutionEngine *QJSEngine::handle() const
-extern "C" Q_DECL_EXPORT
-QV4::ExecutionEngine *ritual_ZNK9QJSEngine6handleEv(const QJSEngine *self) {
-  return self->handle();
-}
 
 //  void QJSEngine::throwError(const QString &message)
 extern "C" Q_DECL_EXPORT
@@ -478,158 +473,22 @@ void ritual_ZN9QJSEngine17uiLanguageChangedEv(QJSEngine *self) {
   self->uiLanguageChanged();
 }
 
-//  QJSPrimitiveValue QJSEngine::createPrimitive(QMetaType type, const void
-//      *ptr)
-extern "C" Q_DECL_EXPORT
-QJSPrimitiveValue *ritual_ZN9QJSEngine15createPrimitiveE9QMetaTypePKv(
-    QJSEngine *self,
-    const QMetaType *type,
-    const void *ptr) {
-  return new QJSPrimitiveValue(self->createPrimitive(*type, ptr));
-}
 
-//  QJSManagedValue QJSEngine::createManaged(QMetaType type, const void *ptr)
-extern "C" Q_DECL_EXPORT
-QJSManagedValue *ritual_ZN9QJSEngine13createManagedE9QMetaTypePKv(
-    QJSEngine *self,
-    const QMetaType *type,
-    const void *ptr) {
-  return new QJSManagedValue(self->createManaged(*type, ptr));
-}
 
-//  QJSValue QJSEngine::create(QMetaType type, const void *ptr)
-extern "C" Q_DECL_EXPORT
-QJSValue *ritual_ZN9QJSEngine6createE9QMetaTypePKv(
-    QJSEngine *self,
-    const QMetaType *type,
-    const void *ptr) {
-  return new QJSValue(self->create(*type, ptr));
-}
 
-//  bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
-//      QMetaType type, void *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine16convertPrimitiveERK17QJSPrimitiveValue9QMetaTypePv(
-    const QJSPrimitiveValue *value,
-    const QMetaType *type,
-    void *ptr) {
-  return QJSEngine::convertPrimitive(*value, *type, ptr);
-}
 
-//  bool QJSEngine::convertManaged(const QJSManagedValue &value, int type,
-//      void *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValueiPv(
-    const QJSManagedValue *value,
-    int type,
-    void *ptr) {
-  return QJSEngine::convertManaged(*value, type, ptr);
-}
 
-//  bool QJSEngine::convertManaged(const QJSManagedValue &value, QMetaType
-//      type, void *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValue9QMetaTypePv(
-    const QJSManagedValue *value,
-    const QMetaType *type,
-    void *ptr) {
-  return QJSEngine::convertManaged(*value, *type, ptr);
-}
 
-//  bool QJSEngine::convertV2(const QJSValue &value, QMetaType metaType, void
-//      *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine9convertV2ERK8QJSValue9QMetaTypePv(
-    const QJSValue *value,
-    const QMetaType *metaType,
-    void *ptr) {
-  return QJSEngine::convertV2(*value, *metaType, ptr);
-}
 
-//  bool QJSEngine::convertString(const QString &string, QMetaType metaType,
-//      void *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine13convertStringERK7QString9QMetaTypePv(
-    const QString *string,
-    const QMetaType *metaType,
-    void *ptr) {
-  return QJSEngine::convertString(*string, *metaType, ptr);
-}
 
-//  bool QJSEngine::convertVariant(const QVariant &value, QMetaType metaType,
-//      void *ptr)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine14convertVariantERK8QVariant9QMetaTypePv(
-    QJSEngine *self,
-    const QVariant *value,
-    const QMetaType *metaType,
-    void *ptr) {
-  return self->convertVariant(*value, *metaType, ptr);
-}
 
-//  bool QJSEngine::convertMetaType(QMetaType fromType, const void *from,
-//      QMetaType toType, void *to)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN9QJSEngine15convertMetaTypeE9QMetaTypePKvS0_Pv(
-    QJSEngine *self,
-    const QMetaType *fromType,
-    const void *from,
-    const QMetaType *toType,
-    void *to) {
-  return self->convertMetaType(*fromType, from, *toType, to);
-}
 
-//  QString QJSEngine::convertQObjectToString(QObject *object)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN9QJSEngine22convertQObjectToStringEP7QObject(
-    QJSEngine *self,
-    QObject *object) {
-  return new QString(self->convertQObjectToString(object));
-}
 
-//  QString QJSEngine::convertDateTimeToString(const QDateTime &dateTime)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN9QJSEngine23convertDateTimeToStringERK9QDateTime(
-    QJSEngine *self,
-    const QDateTime *dateTime) {
-  return new QString(self->convertDateTimeToString(*dateTime));
-}
 
-//  double QJSEngine::convertDateTimeToNumber(const QDateTime &dateTime)
-extern "C" Q_DECL_EXPORT
-double ritual_ZN9QJSEngine23convertDateTimeToNumberERK9QDateTime(
-    QJSEngine *self,
-    const QDateTime *dateTime) {
-  return self->convertDateTimeToNumber(*dateTime);
-}
 
-//  QDate QJSEngine::convertDateTimeToDate(const QDateTime &dateTime)
-extern "C" Q_DECL_EXPORT
-QDate *ritual_ZN9QJSEngine21convertDateTimeToDateERK9QDateTime(
-    const QDateTime *dateTime) {
-  return new QDate(QJSEngine::convertDateTimeToDate(*dateTime));
-}
 
-//  QJSEngine::QJSEngine(QJSEnginePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QJSEngine *ritual_ZN9QJSEngineC1ER16QJSEnginePrivateP7QObject(
-    QJSEnginePrivate *dd,
-    QObject *parent) {
-  return new CuteQJSEngine(*dd, parent);
-}
 
-//  QJSEnginePrivate *QJSEngine::d_func()
-extern "C" Q_DECL_EXPORT
-QJSEnginePrivate *ritual_ZN9QJSEngine6d_funcEv(QJSEngine *self) {
-  return self->d_func();
-}
 
-//  const QJSEnginePrivate *QJSEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QJSEnginePrivate *ritual_ZNK9QJSEngine6d_funcEv(
-    const QJSEngine *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQJSEngine, for the function named by the
 //      key
@@ -998,16 +857,4 @@ QString * ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
-extern "C" Q_DECL_EXPORT
-QV4::ExecutionEngine *ritual_get_9QJSEngine10m_v4Engine(QJSEngine *self) {
-  return self->m_v4Engine;
-}
 
-//  writes the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QJSEngine10m_v4Engine(
-    QJSEngine *self,
-    QV4::ExecutionEngine *value) {
-  self->m_v4Engine = value;
-}

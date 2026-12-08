@@ -312,7 +312,7 @@ class QImageIOPlugin(QObject):
     #  QImageIOPlugin::QImageIOPlugin(QObject *parent)
     self._noteCreation(QImageIOPlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QImageIOPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

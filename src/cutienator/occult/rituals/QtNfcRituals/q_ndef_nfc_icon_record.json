@@ -13,14 +13,14 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK18QNdefNfcIconRecord4dataEv": ["address", "address"],
+    "ritual_ZN18QNdefNfcIconRecordC1ERKS_": ["address", "address"],
     "ritual_ZN18QNdefNfcIconRecordD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QNdefNfcIconRecord": ["address"],
     "ritual_list_make_QNdefNfcIconRecord": ["address"],
     "ritual_list_add_QNdefNfcIconRecord": ["nothing", "address", "address"],
     "ritual_list_size_QNdefNfcIconRecord": ["long long", "address"],
     "ritual_list_at_QNdefNfcIconRecord": ["address", "address", "long long"],
     "ritual_list_drop_QNdefNfcIconRecord": ["nothing", "address"],
-    "ritual_ZN18QNdefNfcIconRecordC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QNdefNfcIconRecord": ["address"],
     "ritual_list_meta_type_QNdefNfcIconRecord": ["address"],
     "ritual_list_meta_sequence_QNdefNfcIconRecord": ["address"]
   }

@@ -112,10 +112,10 @@ public:
   //  void QSctpServer::incomingConnection(qintptr handle)
   void incomingConnection(qintptr handle) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSctpServerCall0 call = reinterpret_cast<CuteQSctpServerCall0>(taken[0]);
-      call(this, handle, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall0 cuteCall = reinterpret_cast<CuteQSctpServerCall0>(taken[0]);
+      cuteCall(this, handle, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSctpServer::incomingConnection(handle);
   }
@@ -124,10 +124,10 @@ public:
   //  bool QTcpServer::hasPendingConnections() const
   bool hasPendingConnections() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSctpServerCall1 call = reinterpret_cast<CuteQSctpServerCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpServerCall1 cuteCall = reinterpret_cast<CuteQSctpServerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTcpServer::hasPendingConnections();
   }
@@ -135,10 +135,10 @@ public:
   //  QTcpSocket *QTcpServer::nextPendingConnection()
   QTcpSocket *nextPendingConnection() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSctpServerCall2 call = reinterpret_cast<CuteQSctpServerCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QTcpSocket *>(given);
+      int cuteHandled = 0;
+      CuteQSctpServerCall2 cuteCall = reinterpret_cast<CuteQSctpServerCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QTcpSocket *>(cuteGiven);
     }
     return QTcpServer::nextPendingConnection();
   }
@@ -147,10 +147,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSctpServerCall3 call = reinterpret_cast<CuteQSctpServerCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpServerCall3 cuteCall = reinterpret_cast<CuteQSctpServerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -160,10 +160,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSctpServerCall4 call = reinterpret_cast<CuteQSctpServerCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpServerCall4 cuteCall = reinterpret_cast<CuteQSctpServerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -173,10 +173,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSctpServerCall5 call = reinterpret_cast<CuteQSctpServerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall5 cuteCall = reinterpret_cast<CuteQSctpServerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -186,10 +186,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSctpServerCall6 call = reinterpret_cast<CuteQSctpServerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall6 cuteCall = reinterpret_cast<CuteQSctpServerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -199,10 +199,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSctpServerCall7 call = reinterpret_cast<CuteQSctpServerCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall7 cuteCall = reinterpret_cast<CuteQSctpServerCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -212,10 +212,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSctpServerCall8 call = reinterpret_cast<CuteQSctpServerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall8 cuteCall = reinterpret_cast<CuteQSctpServerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -225,10 +225,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSctpServerCall9 call = reinterpret_cast<CuteQSctpServerCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpServerCall9 cuteCall = reinterpret_cast<CuteQSctpServerCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -356,19 +356,6 @@ void ritual_ZN11QSctpServer18incomingConnectionEx(
     QSctpServer *self,
     qintptr handle) {
   self->incomingConnection(handle);
-}
-
-//  QSctpServerPrivate *QSctpServer::d_func()
-extern "C" Q_DECL_EXPORT
-QSctpServerPrivate *ritual_ZN11QSctpServer6d_funcEv(QSctpServer *self) {
-  return self->d_func();
-}
-
-//  const QSctpServerPrivate *QSctpServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSctpServerPrivate *ritual_ZNK11QSctpServer6d_funcEv(
-    const QSctpServer *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSctpServer, for the function named by

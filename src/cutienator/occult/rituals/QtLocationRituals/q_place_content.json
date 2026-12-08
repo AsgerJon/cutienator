@@ -34,8 +34,6 @@
     "ritual_ZN13QPlaceContent14setAttributionERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN13QPlaceContent6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QPlaceContent6d_funcEv": ["address", "address"],
     "ritual_map_make_QMap_int_QPlaceContent": ["address"],
     "ritual_map_put_QMap_int_QPlaceContent": [
       "nothing", "address", "int", "address"

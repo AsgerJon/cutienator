@@ -10,6 +10,7 @@
 #include <QtCore/qvariant.h>
 #include <QtGui/qtextcursor.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -1741,19 +1742,6 @@ void ritual_ZN12QTextBrowser11doSetSourceERK4QUrlN13QTextDocument12ResourceTypeE
     const QUrl *name,
     QTextDocument::ResourceType type) {
   self->doSetSource(*name, type);
-}
-
-//  QTextBrowserPrivate *QTextBrowser::d_func()
-extern "C" Q_DECL_EXPORT
-QTextBrowserPrivate *ritual_ZN12QTextBrowser6d_funcEv(QTextBrowser *self) {
-  return self->d_func();
-}
-
-//  const QTextBrowserPrivate *QTextBrowser::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextBrowserPrivate *ritual_ZNK12QTextBrowser6d_funcEv(
-    const QTextBrowser *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQTextBrowser, for the function named by

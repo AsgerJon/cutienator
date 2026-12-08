@@ -150,37 +150,9 @@ quintptr ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv(void *dd) {
   return QBasicReadWriteLock::describeLockInternal(dd);
 }
 
-//  uint QBasicReadWriteLock::describeLockForTSan(QReadWriteLockPrivate *d,
-//      uint flags)
-extern "C" Q_DECL_EXPORT
-uint ritual_ZN19QBasicReadWriteLock19describeLockForTSanEP21QReadWriteLockPrivatej(
-    QReadWriteLockPrivate *d,
-    uint flags) {
-  return QBasicReadWriteLock::describeLockForTSan(d, flags);
-}
 
-//  QBasicReadWriteLock::QBasicReadWriteLock(QReadWriteLockPrivate *d)
-extern "C" Q_DECL_EXPORT
-QBasicReadWriteLock *ritual_ZN19QBasicReadWriteLockC1EP21QReadWriteLockPrivate(
-    QReadWriteLockPrivate *d) {
-  return new QBasicReadWriteLock(d);
-}
 
-//  bool QBasicReadWriteLock::fastTryLockForRead(QReadWriteLockPrivate *&d)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN19QBasicReadWriteLock18fastTryLockForReadERP21QReadWriteLockPrivate(
-    QBasicReadWriteLock *self,
-    QReadWriteLockPrivate **d) {
-  return self->fastTryLockForRead(*d);
-}
 
-//  bool QBasicReadWriteLock::fastTryLockForWrite(QReadWriteLockPrivate *&d)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN19QBasicReadWriteLock19fastTryLockForWriteERP21QReadWriteLockPrivate(
-    QBasicReadWriteLock *self,
-    QReadWriteLockPrivate **d) {
-  return self->fastTryLockForWrite(*d);
-}
 
 #endif  // QT_CONFIG(thread)
 

@@ -28,15 +28,14 @@
     ],
     "ritual_ZNK11QHstsPolicy18includesSubDomainsEv": ["bool", "address"],
     "ritual_ZNK11QHstsPolicy9isExpiredEv": ["bool", "address"],
-    "ritual_ZNK11QHstsPolicy7isEqualERKS_": ["bool", "address", "address"],
     "ritual_ZeqRK11QHstsPolicyS1_": ["bool", "address", "address"],
     "ritual_ZneRK11QHstsPolicyS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QHstsPolicy": ["address"],
     "ritual_list_make_QHstsPolicy": ["address"],
     "ritual_list_add_QHstsPolicy": ["nothing", "address", "address"],
     "ritual_list_size_QHstsPolicy": ["long long", "address"],
     "ritual_list_at_QHstsPolicy": ["address", "address", "long long"],
     "ritual_list_drop_QHstsPolicy": ["nothing", "address"],
-    "ritual_meta_type_QHstsPolicy": ["address"],
     "ritual_list_meta_type_QHstsPolicy": ["address"],
     "ritual_list_meta_sequence_QHstsPolicy": ["address"]
   }

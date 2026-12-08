@@ -941,13 +941,6 @@ QNetworkReply *ritual_ZN13QNetworkReplyC1EP7QObject(QObject *parent) {
   return new CuteQNetworkReply(parent);
 }
 
-//  QNetworkReply::QNetworkReply(QNetworkReplyPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QNetworkReply *ritual_ZN13QNetworkReplyC1ER20QNetworkReplyPrivateP7QObject(
-    QNetworkReplyPrivate *dd,
-    QObject *parent) {
-  return new CuteQNetworkReply(*dd, parent);
-}
 
 //  qint64 QNetworkReply::writeData(const char *data, qint64 len)
 extern "C" Q_DECL_EXPORT
@@ -1088,19 +1081,7 @@ void ritual_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSslError
 }
 #endif  // QT_CONFIG(ssl)
 
-//  QNetworkReplyPrivate *QNetworkReply::d_func()
-extern "C" Q_DECL_EXPORT
-QNetworkReplyPrivate *ritual_ZN13QNetworkReply6d_funcEv(
-    QNetworkReply *self) {
-  return self->d_func();
-}
 
-//  const QNetworkReplyPrivate *QNetworkReply::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNetworkReplyPrivate *ritual_ZNK13QNetworkReply6d_funcEv(
-    const QNetworkReply *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQNetworkReply, for the function named by
 //      the key

@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1449,20 +1450,6 @@ void ritual_ZN14QDoubleSpinBox11textChangedERK7QString(
   self->textChanged(*a0);
 }
 
-//  QDoubleSpinBoxPrivate *QDoubleSpinBox::d_func()
-extern "C" Q_DECL_EXPORT
-QDoubleSpinBoxPrivate *ritual_ZN14QDoubleSpinBox6d_funcEv(
-    QDoubleSpinBox *self) {
-  return self->d_func();
-}
-
-//  const QDoubleSpinBoxPrivate *QDoubleSpinBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDoubleSpinBoxPrivate *ritual_ZNK14QDoubleSpinBox6d_funcEv(
-    const QDoubleSpinBox *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQDoubleSpinBox, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1480,6 +1467,16 @@ const QMetaObject *ritual_method_list_QDoubleSpinBox() {
   return &QDoubleSpinBox::staticMetaObject;
 }
 
+//  QValidator::State QDoubleSpinBox::validate(QString &input, int &pos)
+//      const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK14QDoubleSpinBox8validateER7QStringRi(
+    const QDoubleSpinBox *self,
+    QString *input,
+    int *pos) {
+  return self->QDoubleSpinBox::validate(*input, *pos);
+}
+
 //  double QDoubleSpinBox::valueFromText(const QString &text) const
 extern "C" Q_DECL_EXPORT
 double ritual_own_ZNK14QDoubleSpinBox13valueFromTextERK7QString(
@@ -1494,26 +1491,6 @@ QString *ritual_own_ZNK14QDoubleSpinBox13textFromValueEd(
     const QDoubleSpinBox *self,
     double val) {
   return new QString(self->QDoubleSpinBox::textFromValue(val));
-}
-
-#endif  // QT_CONFIG(spinbox)
-#endif  // QT_CONFIG(spinbox)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-
-//  QValidator::State QDoubleSpinBox::validate(QString &input, int &pos)
-//      const
-extern "C" Q_DECL_EXPORT
-QValidator::State ritual_own_ZNK14QDoubleSpinBox8validateER7QStringRi(
-    const QDoubleSpinBox *self,
-    QString *input,
-    int *pos) {
-  return self->QDoubleSpinBox::validate(*input, *pos);
 }
 
 //  void QDoubleSpinBox::fixup(QString &str) const

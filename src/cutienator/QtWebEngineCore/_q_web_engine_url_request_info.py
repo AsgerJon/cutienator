@@ -14,25 +14,18 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QUrl
-  from . import QWebEngineUrlRequestInfoPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QUrl = WAIT['QUrl']
-  QWebEngineUrlRequestInfoPrivate = WAIT['QWebEngineUrlRequestInfoPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
@@ -44,32 +37,16 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineUrlRequestInfo that has a ritual and that
-  Python can call so far, 15 names in all: 'resourceType', 'navigationType',
+  Python can call so far, 13 names in all: 'resourceType', 'navigationType',
   'requestUrl', 'firstPartyUrl', 'initiator', 'requestMethod', 'requestBody',
   'changed', 'isDownload', 'block', 'redirect', 'setHttpHeader',
-  'httpHeaders', 'd_func', 'resetChanged'. It can be made from Python, in 2
-  ways; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QWebEngineUrlRequestInfoPrivate
-    *QWebEngineUrlRequestInfo::d_func() const': takes in Python what
-    'QWebEngineUrlRequestInfoPrivate *QWebEngineUrlRequestInfo::d_func()'
-    takes.
-  - Qt's 'QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(
-    QWebEngineUrlRequestInfo &&p)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QWebEngineUrlRequestInfo
-    &QWebEngineUrlRequestInfo::operator=(QWebEngineUrlRequestInfo &&p)':
-    assignment: Python binds a name and has no operator for it.
-  - Qt's 'QWebEngineUrlRequestInfo::~QWebEngineUrlRequestInfo()': the
-    destructor: Python never removes a C++ QWebEngineUrlRequestInfo.
+  'httpHeaders'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 forbidden.
+  10 of the 23 functions Qt declares: 8 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -144,12 +121,6 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineUrlRequestInfo'
-
-  #  What C++ makes a QWebEngineUrlRequestInfo of, unasked, where a
-  #  QWebEngineUrlRequestInfo is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QWebEngineUrlRequestInfo is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWebEngineUrlRequestInfoPrivate',)
 
   #  Fallback Variables
 
@@ -395,48 +366,6 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo()', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html
-    """
-    #  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo()
-    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN24QWebEngineUrlRequestInfoC1Ev',
-    ))
-
-  @overload(QWebEngineUrlRequestInfoPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QWebEngineUrlRequestInfoPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(
-    QWebEngineUrlRequestInfoPrivate *p)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html
-
-    Parameters
-    ----------
-
-    p : Optional[QWebEngineUrlRequestInfoPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo(
-    #      QWebEngineUrlRequestInfoPrivate *p)
-    self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN24QWebEngineUrlRequestInfoC1EP31QWebEngineUrlRequestInfoP'
-        'rivate',
-        self._addressOf(p),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,35 +424,3 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QWebEngineUrlRequestInfo8redirectERK4QUrl',
         self._valueOf(url),
     )
-
-  def d_func(self) -> Optional[QWebEngineUrlRequestInfoPrivate]:
-    """
-    Calls Qt's 'QWebEngineUrlRequestInfoPrivate
-    *QWebEngineUrlRequestInfo::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebEngineUrlRequestInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebEngineUrlRequestInfoPrivate *QWebEngineUrlRequestInfo::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN24QWebEngineUrlRequestInfo6d_funcEv',
-    )
-    from . import QWebEngineUrlRequestInfoPrivate
-    return QWebEngineUrlRequestInfoPrivate._cuteAt(address)
-
-  def resetChanged(self) -> None:
-    """
-    Calls Qt's 'void QWebEngineUrlRequestInfo::resetChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html#resetChanged
-    """
-    #  void QWebEngineUrlRequestInfo::resetChanged()
-    self.uglySide.call('ritual_ZN24QWebEngineUrlRequestInfo12resetChangedEv')

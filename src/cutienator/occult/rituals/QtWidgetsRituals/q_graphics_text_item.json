@@ -229,16 +229,14 @@
     "ritual_own_ZNK17QGraphicsTextItem16inputMethodQueryEN2Qt16InputMethodQueryE": [
       "address", "address", "int"
     ],
-    "ritual_own_ZNK17QGraphicsTextItem9extensionERK8QVariant": [
-      "address", "address", "address"
-    ],
-    "ritual_get_17QGraphicsTextItem2dd": ["address", "address"],
-    "ritual_set_17QGraphicsTextItem2dd": ["nothing", "address", "address"],
     "ritual_own_ZNK17QGraphicsTextItem17supportsExtensionEN13QGraphicsItem9ExtensionE": [
       "bool", "address", "int"
     ],
     "ritual_own_ZN17QGraphicsTextItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZNK17QGraphicsTextItem9extensionERK8QVariant": [
+      "address", "address", "address"
     ]
   }
 }

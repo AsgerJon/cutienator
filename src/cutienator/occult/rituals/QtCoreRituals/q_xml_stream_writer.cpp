@@ -7,6 +7,7 @@
 #include <QtCore/qxmlstream.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlStreamWriter::QXmlStreamWriter()
 extern "C" Q_DECL_EXPORT
@@ -357,34 +358,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK16QXmlStreamWriter8hasErrorEv(const QXmlStreamWriter *self) {
   return self->hasError();
 }
-
-//  QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()
-extern "C" Q_DECL_EXPORT
-QXmlStreamWriterPrivate *ritual_ZN16QXmlStreamWriter6d_funcEv(
-    QXmlStreamWriter *self) {
-  return self->d_func();
-}
-
-//  const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QXmlStreamWriterPrivate *ritual_ZNK16QXmlStreamWriter6d_funcEv(
-    const QXmlStreamWriter *self) {
-  return self->d_func();
-}
-
-#endif  // QT_CONFIG(xmlstreamwriter)
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstreamwriter)
 
 //  the QMetaType of QXmlStreamWriter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

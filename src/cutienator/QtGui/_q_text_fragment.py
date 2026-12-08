@@ -11,26 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QGlyphRun, QTextCharFormat, QTextDocumentPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from . import QGlyphRun, QTextCharFormat
 
 
 class QTextFragment(CuteMixin, metaclass=MetaCute):
@@ -48,9 +35,7 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextFragment that has a ritual and that Python can
   call so far, 11 names in all: 'isValid', '__eq__', '__ne__', '__lt__',
   'position', 'length', 'contains', 'charFormat', 'charFormatIndex', 'text',
-  'glyphRuns'. It can be made from Python, in 3 ways; see '__init__'. The
-  data members of Qt's QTextFragment that Python can read are attributes, 3
-  in all: 'p', 'n', 'ne'; see the section 'NAMESPACE'.
+  'glyphRuns'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +44,11 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextFragment::~QTextFragment()': the destructor: Python removes
     its C++ QTextFragment by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 16 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -96,46 +86,12 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextFragment, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  p = Field()
-  n = Field()
-  ne = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @p.GET
-  def _getP(self) -> Optional[QTextDocumentPrivate]:
-    """
-    Reads Qt's data member 'const QTextDocumentPrivate * QTextFragment::p'.
-    """
-    #  reads the data member const QTextDocumentPrivate * QTextFragment::p
-    address = self.uglySide.call('ritual_get_13QTextFragment1p')
-    from . import QTextDocumentPrivate
-    return QTextDocumentPrivate._cuteAt(address)
-
-  @n.GET
-  def _getN(self) -> int:
-    """
-    Reads Qt's data member 'int QTextFragment::n'.
-    """
-    #  reads the data member int QTextFragment::n
-    return self.uglySide.call('ritual_get_13QTextFragment1n')
-
-  @ne.GET
-  def _getNe(self) -> int:
-    """
-    Reads Qt's data member 'int QTextFragment::ne'.
-    """
-    #  reads the data member int QTextFragment::ne
-    return self.uglySide.call('ritual_get_13QTextFragment2ne')
 
   def isValid(self) -> bool:
     """
@@ -260,42 +216,6 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @p.SET
-  def _setP(self, value: QTextDocumentPrivate) -> None:
-    """
-    Writes Qt's data member 'const QTextDocumentPrivate * QTextFragment::p'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTextDocumentPrivate
-    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
-      raise TypeException('p', value, QTextDocumentPrivate, NoneType)
-    #  writes the data member const QTextDocumentPrivate * QTextFragment::p
-    self.uglySide.call(
-        'ritual_set_13QTextFragment1p', self._addressOf(value),
-    )
-
-  @n.SET
-  def _setN(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextFragment::n'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('n', value, int)
-    #  writes the data member int QTextFragment::n
-    self.uglySide.call('ritual_set_13QTextFragment1n', value)
-
-  @ne.SET
-  def _setNe(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextFragment::ne'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('ne', value, int)
-    #  writes the data member int QTextFragment::ne
-    self.uglySide.call('ritual_set_13QTextFragment2ne', value)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,41 +324,6 @@ class QTextFragment(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QTextDocumentPrivate, int, int)
-  @overload(NoneType, int, int)
-  def __init__(
-      self,
-      priv: Optional[QTextDocumentPrivate],
-      f: int,
-      fe: int,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QTextFragment::QTextFragment(const
-    QTextDocumentPrivate *priv, int f, int fe)', which is called at the first
-    use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextfragment.html#QTextFragment
-
-    Parameters
-    ----------
-
-    priv : Optional[QTextDocumentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    f : int
-      Passed on as it is.
-
-    fe : int
-      Passed on as it is.
-    """
-    #  QTextFragment::QTextFragment(const QTextDocumentPrivate *priv, int f,
-    #      int fe)
-    self._noteCreation(QTextFragment, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QTextFragmentC1EPK20QTextDocumentPrivateii',
-        self._addressOf(priv), f, fe,
-    ))
 
   @overload()
   def __init__(self) -> None:

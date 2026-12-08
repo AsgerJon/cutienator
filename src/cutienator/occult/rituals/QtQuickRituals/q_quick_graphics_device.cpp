@@ -106,49 +106,14 @@ QQuickGraphicsDevice *ritual_ZN20QQuickGraphicsDevice17fromDeviceObjectsEP18VkPh
 }
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
-//  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhi(QRhi *rhi)
-extern "C" Q_DECL_EXPORT
-QQuickGraphicsDevice *ritual_ZN20QQuickGraphicsDevice7fromRhiEP4QRhi(
-    QRhi *rhi) {
-  return new QQuickGraphicsDevice(QQuickGraphicsDevice::fromRhi(rhi));
-}
 
-//  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter
-//      *adapter)
-extern "C" Q_DECL_EXPORT
-QQuickGraphicsDevice *ritual_ZN20QQuickGraphicsDevice14fromRhiAdapterEP11QRhiAdapter(
-    QRhiAdapter *adapter) {
-  return new QQuickGraphicsDevice(
-      QQuickGraphicsDevice::fromRhiAdapter(
-          adapter));
-}
 
-//  void QQuickGraphicsDevice::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QQuickGraphicsDevice6detachEv(QQuickGraphicsDevice *self) {
-  self->detach();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QQuickGraphicsDevicePrivate *
-//      QQuickGraphicsDevice::d
-extern "C" Q_DECL_EXPORT
-QQuickGraphicsDevicePrivate *ritual_get_20QQuickGraphicsDevice1d(
-    QQuickGraphicsDevice *self) {
-  return self->d;
-}
 
-//  writes the data member QQuickGraphicsDevicePrivate *
-//      QQuickGraphicsDevice::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QQuickGraphicsDevice1d(
-    QQuickGraphicsDevice *self,
-    QQuickGraphicsDevicePrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -10,8 +10,8 @@ QGrpcCallReply binding of the Qt C++
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import THIS
+
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -85,167 +85,6 @@ class QGrpcCallReply(QGrpcOperation):
     QLatin1String, whose text Qt keeps the views of. An argument of
     another class is refused there with worktoy's 'TypeException'.
   """
-
-  #  The classes Qt writes inside QGrpcCallReply, each a class in here as in
-  #  C++.
-
-  class PrivateConstructor(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QGrpcCallReply::PrivateConstructor: a plain Python
-    object standing in front of one C++ QGrpcCallReply::PrivateConstructor.
-
-    C++ hands a QGrpcCallReply::PrivateConstructor around as a copy, so every
-    C++ QGrpcCallReply::PrivateConstructor behind a cute one is Python's own:
-    it is removed, by the ritual named in '__delete_ritual__', when the cute
-    object goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QGrpcCallReply::PrivateConstructor yet. It can be
-    made from Python, in 2 ways; see '__init__'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QGrpcCallReply::PrivateConstructor::~PrivateConstructor()': the
-      destructor: Python removes its C++ QGrpcCallReply::PrivateConstructor
-      by it, and has no other use for it.
-
-    What to expect
-    --------------
-
-    - The C++ QGrpcCallReply::PrivateConstructor is created at the first use,
-      not by 'QGrpcCallReply::PrivateConstructor(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QGrpcCallReply::PrivateConstructor back gives a
-      copy the ritual made for Python, in a new cute
-      QGrpcCallReply::PrivateConstructor.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QGrpcCallReply::PrivateConstructor'
-
-    #  Qt's '~QGrpcCallReply::PrivateConstructor()'. Naming it makes this a
-    #  value class: Python owns every C++ QGrpcCallReply::PrivateConstructor
-    #  behind a cute one, and removes it by this ritual.
-    __delete_ritual__ = 'ritual_ZN14QGrpcCallReply18PrivateConstructorD1Ev'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> PrivateConstructor:
-      """
-      Gives a new QGrpcCallReply::PrivateConstructor made by Qt's copy
-      constructor: a C++ QGrpcCallReply::PrivateConstructor of its own, which
-      Python owns, holding what this one holds.
-      """
-      return QGrpcCallReply.PrivateConstructor(self)
-
-    def __deepcopy__(self, memo: dict) -> PrivateConstructor:
-      """As '__copy__': C++ copies a QGrpcCallReply::PrivateConstructor whole."""
-      return QGrpcCallReply.PrivateConstructor(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QGrpcCallReply::PrivateConstructor::PrivateConstructor()', which is
-      called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qgrpccallreply-privateconstructor.html
-      """
-      #  QGrpcCallReply::PrivateConstructor::PrivateConstructor()
-      self._noteCreation(
-          QGrpcCallReply.PrivateConstructor, lambda: Rituals.callFrom(
-              'QtGrpc', 'ritual_ZN14QGrpcCallReply18PrivateConstructorC1Ev',
-          ))
-
-    @overload(THIS)
-    def __init__(self, other: QGrpcCallReply.PrivateConstructor) -> None:
-      """
-      Notes what was given, for Qt's
-      'QGrpcCallReply::PrivateConstructor::PrivateConstructor(const
-      QGrpcCallReply::PrivateConstructor &other)', which is called at the
-      first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qgrpccallreply-privateconstructor.html
-
-      Parameters
-      ----------
-
-      other : QGrpcCallReply.PrivateConstructor
-        Passed on as a value: Qt reads the C++
-        QGrpcCallReply::PrivateConstructor, which stays Python's own.
-      """
-      #  QGrpcCallReply::PrivateConstructor::PrivateConstructor(const
-      #      QGrpcCallReply::PrivateConstructor &other)
-      self._noteCreation(
-          QGrpcCallReply.PrivateConstructor, lambda: Rituals.callFrom(
-              'QtGrpc',
-              'ritual_ZN14QGrpcCallReply18PrivateConstructorC1ERKS0_',
-              self._valueOf(other),
-          ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,22 +170,6 @@ class QGrpcCallReply(QGrpcOperation):
     address = self.uglySide.call('ritual_ZNK14QGrpcCallReply10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(
       self,
@@ -443,6 +266,22 @@ class QGrpcCallReply(QGrpcOperation):
     #  Qt keeps the views of the two texts, which the two cute
     #  QLatin1String hold: they are held as long as this object lives.
     self.__kept_bytes__ = (*(self.__kept_bytes__ or ()), service, method)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

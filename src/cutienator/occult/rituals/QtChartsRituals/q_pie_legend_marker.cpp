@@ -95,10 +95,10 @@ public:
   //  LegendMarkerType QPieLegendMarker::type()
   QLegendMarker::LegendMarkerType type() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall0 call = reinterpret_cast<CuteQPieLegendMarkerCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QLegendMarker::LegendMarkerType>(given);
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall0 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLegendMarker::LegendMarkerType>(cuteGiven);
     }
     return QPieLegendMarker::type();
   }
@@ -106,10 +106,10 @@ public:
   //  QPieSeries *QPieLegendMarker::series()
   QPieSeries *series() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall1 call = reinterpret_cast<CuteQPieLegendMarkerCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPieSeries *>(given);
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall1 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPieSeries *>(cuteGiven);
     }
     return QPieLegendMarker::series();
   }
@@ -118,10 +118,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall2 call = reinterpret_cast<CuteQPieLegendMarkerCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall2 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -131,10 +131,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall3 call = reinterpret_cast<CuteQPieLegendMarkerCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall3 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -144,10 +144,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall4 call = reinterpret_cast<CuteQPieLegendMarkerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall4 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -157,10 +157,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall5 call = reinterpret_cast<CuteQPieLegendMarkerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall5 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -170,10 +170,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall6 call = reinterpret_cast<CuteQPieLegendMarkerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall6 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -183,10 +183,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall7 call = reinterpret_cast<CuteQPieLegendMarkerCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall7 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -196,10 +196,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPieLegendMarkerCall8 call = reinterpret_cast<CuteQPieLegendMarkerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPieLegendMarkerCall8 cuteCall = reinterpret_cast<CuteQPieLegendMarkerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -323,29 +323,6 @@ QPieSeries *ritual_ZN16QPieLegendMarker6seriesEv(QPieLegendMarker *self) {
 extern "C" Q_DECL_EXPORT
 QPieSlice *ritual_ZN16QPieLegendMarker5sliceEv(QPieLegendMarker *self) {
   return self->slice();
-}
-
-//  QPieLegendMarker::QPieLegendMarker(QPieLegendMarkerPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QPieLegendMarker *ritual_ZN16QPieLegendMarkerC1ER23QPieLegendMarkerPrivateP7QObject(
-    QPieLegendMarkerPrivate *d,
-    QObject *parent) {
-  return new CuteQPieLegendMarker(*d, parent);
-}
-
-//  QPieLegendMarkerPrivate *QPieLegendMarker::d_func()
-extern "C" Q_DECL_EXPORT
-QPieLegendMarkerPrivate *ritual_ZN16QPieLegendMarker6d_funcEv(
-    QPieLegendMarker *self) {
-  return self->d_func();
-}
-
-//  const QPieLegendMarkerPrivate *QPieLegendMarker::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPieLegendMarkerPrivate *ritual_ZNK16QPieLegendMarker6d_funcEv(
-    const QPieLegendMarker *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPieLegendMarker, for the function named

@@ -12,9 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QAbstractAxis2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QAbstractAxisD1Ev": ["nothing", "address"],
     "ritual_ZNK13QAbstractAxis4typeEv": ["int", "address"],
     "ritual_ZNK13QAbstractAxis9isVisibleEv": ["bool", "address"],

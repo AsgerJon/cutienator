@@ -12,9 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -25,14 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QPointF, QRectF
-  from . import QGlyphRun, QPainter, QTextEngine
+  from . import QGlyphRun, QPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
-  QTextEngine = WAIT['QTextEngine']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,20 +49,23 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextLine that has a ritual and that Python can call
-  so far, 27 names in all: 'isValid', 'rect', 'x', 'y', 'width', 'ascent',
+  so far, 25 names in all: 'isValid', 'rect', 'x', 'y', 'width', 'ascent',
   'descent', 'height', 'leading', 'setLeadingIncluded', 'leadingIncluded',
   'naturalTextWidth', 'horizontalAdvance', 'naturalTextRect', 'cursorToX',
   'xToCursor', 'setLineWidth', 'setNumColumns', 'setPosition', 'position',
-  'textStart', 'textLength', 'lineNumber', 'draw', 'glyphRuns',
-  'layout_helper', 'draw_internal'. It can be made from Python, in 3 ways;
-  see '__init__'. The data members of Qt's QTextLine that Python can read are
-  attributes, 2 in all: 'index', 'eng'; see the section 'NAMESPACE'.
+  'textStart', 'textLength', 'lineNumber', 'draw', 'glyphRuns'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextLine::~QTextLine()': the destructor: Python removes its C++
     QTextLine by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  3 of the 34 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -119,37 +119,12 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextLine, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  index = Field()
-  eng = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @index.GET
-  def _getIndex(self) -> int:
-    """
-    Reads Qt's data member 'int QTextLine::index'.
-    """
-    #  reads the data member int QTextLine::index
-    return self.uglySide.call('ritual_get_9QTextLine5index')
-
-  @eng.GET
-  def _getEng(self) -> Optional[QTextEngine]:
-    """
-    Reads Qt's data member 'QTextEngine * QTextLine::eng'.
-    """
-    #  reads the data member QTextEngine * QTextLine::eng
-    address = self.uglySide.call('ritual_get_9QTextLine3eng')
-    from . import QTextEngine
-    return QTextEngine._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -485,29 +460,6 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @index.SET
-  def _setIndex(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextLine::index'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('index', value, int)
-    #  writes the data member int QTextLine::index
-    self.uglySide.call('ritual_set_9QTextLine5index', value)
-
-  @eng.SET
-  def _setEng(self, value: QTextEngine) -> None:
-    """
-    Writes Qt's data member 'QTextEngine * QTextLine::eng'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QTextEngine
-    if not isinstance(value, (QTextEngine, NoneType)):
-      raise TypeException('eng', value, QTextEngine, NoneType)
-    #  writes the data member QTextEngine * QTextLine::eng
-    self.uglySide.call('ritual_set_9QTextLine3eng', self._addressOf(value))
-
   @overload(bool)
   def setLeadingIncluded(self, included: bool) -> None:
     """
@@ -594,8 +546,7 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextLine::setPosition(const QPointF &pos)
     self.uglySide.call(
-        'ritual_ZN9QTextLine11setPositionERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZN9QTextLine11setPositionERK7QPointF', self._valueOf(pos),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,31 +583,6 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     #  QTextLine::QTextLine()
     self._noteCreation(QTextLine, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QTextLineC1Ev',
-    ))
-
-  @overload(int, QTextEngine)
-  @overload(int, NoneType)
-  def __init__(self, line: int, e: Optional[QTextEngine]) -> None:
-    """
-    Notes what was given, for Qt's 'QTextLine::QTextLine(int line,
-    QTextEngine *e)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#QTextLine
-
-    Parameters
-    ----------
-
-    line : int
-      Passed on as it is.
-
-    e : Optional[QTextEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTextLine::QTextLine(int line, QTextEngine *e)
-    self._noteCreation(QTextLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QTextLineC1EiP11QTextEngine',
-        line, self._addressOf(e),
     ))
 
   @overload(THIS)
@@ -722,61 +648,5 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     #  void QTextLine::draw(QPainter *painter, const QPointF &position) const
     self.uglySide.call(
         'ritual_ZNK9QTextLine4drawEP8QPainterRK7QPointF',
-        self._addressOf(painter), self._valueOf(position, 'QPointF'),
-    )
-
-  @overload(int)
-  def layout_helper(self, numGlyphs: int) -> None:
-    """
-    Calls Qt's 'void QTextLine::layout_helper(int numGlyphs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#layout_helper
-
-    Parameters
-    ----------
-
-    numGlyphs : int
-      Passed on as it is.
-    """
-    #  void QTextLine::layout_helper(int numGlyphs)
-    self.uglySide.call('ritual_ZN9QTextLine13layout_helperEi', numGlyphs)
-
-  @overload(QPainter, QPointF, QTextLayout.FormatRange)
-  @overload(QPainter, QPointF, NoneType)
-  @overload(NoneType, QPointF, QTextLayout.FormatRange)
-  @overload(NoneType, QPointF, NoneType)
-  def draw_internal(
-      self,
-      p: Optional[QPainter],
-      pos: QPointF,
-      selection: Optional[QTextLayout.FormatRange],
-  ) -> None:
-    """
-    Calls Qt's 'void QTextLine::draw_internal(QPainter *p, const QPointF
-    &pos, const QTextLayout::FormatRange *selection) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#draw_internal
-
-    Parameters
-    ----------
-
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pos : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    selection : Optional[QTextLayout.FormatRange]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QTextLine::draw_internal(QPainter *p, const QPointF &pos, const
-    #      QTextLayout::FormatRange *selection) const
-    self.uglySide.call(
-        'ritual_ZNK9QTextLine13draw_internalEP8QPainterRK7QPointFPKN11QText'
-        'Layout11FormatRangeE',
-        self._addressOf(p), self._valueOf(pos, 'QPointF'),
-        self._addressOf(selection),
+        self._addressOf(painter), self._valueOf(position),
     )

@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QSizePolicy
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QGraphicsAnchorLayout, QGraphicsAnchorPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QGraphicsAnchorLayout = WAIT['QGraphicsAnchorLayout']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,9 +38,10 @@ class QGraphicsAnchor(QObject):
   -----------
 
   Every function of Qt's QGraphicsAnchor that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'setSpacing',
-  'unsetSpacing', 'spacing', 'setSizePolicy', 'sizePolicy', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'setSpacing',
+  'unsetSpacing', 'spacing', 'setSizePolicy', 'sizePolicy'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,14 +52,11 @@ class QGraphicsAnchor(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsAnchor::~QGraphicsAnchor()': the destructor: Python never
     removes a C++ QGraphicsAnchor.
-  - Qt's 'const QGraphicsAnchorPrivate *QGraphicsAnchor::d_func() const':
-    takes in Python what 'QGraphicsAnchorPrivate *QGraphicsAnchor::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  5 of the 15 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -136,12 +128,6 @@ class QGraphicsAnchor(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsAnchor'
-
-  #  What C++ makes a QGraphicsAnchor of, unasked, where a QGraphicsAnchor is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QGraphicsAnchor is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QGraphicsAnchorLayout',)
 
   #  A C++ QGraphicsAnchor Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -258,30 +244,6 @@ class QGraphicsAnchor(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QGraphicsAnchorLayout)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QGraphicsAnchorLayout]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsAnchor::QGraphicsAnchor(QGraphicsAnchorLayout *parent)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsanchor.html#QGraphicsAnchor
-
-    Parameters
-    ----------
-
-    parent : Optional[QGraphicsAnchorLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGraphicsAnchor::QGraphicsAnchor(QGraphicsAnchorLayout *parent)
-    self._noteCreation(QGraphicsAnchor, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QGraphicsAnchorC1EP21QGraphicsAnchorLayout',
-        self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,21 +272,3 @@ class QGraphicsAnchor(QObject):
     """
     #  void QGraphicsAnchor::unsetSpacing()
     self.uglySide.call('ritual_ZN15QGraphicsAnchor12unsetSpacingEv')
-
-  def d_func(self) -> Optional[QGraphicsAnchorPrivate]:
-    """
-    Calls Qt's 'QGraphicsAnchorPrivate *QGraphicsAnchor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsanchor.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsAnchorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsAnchorPrivate *QGraphicsAnchor::d_func()
-    address = self.uglySide.call('ritual_ZN15QGraphicsAnchor6d_funcEv')
-    from . import QGraphicsAnchorPrivate
-    return QGraphicsAnchorPrivate._cuteAt(address)

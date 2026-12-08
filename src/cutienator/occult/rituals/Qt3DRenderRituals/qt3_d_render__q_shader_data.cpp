@@ -285,28 +285,8 @@ bool ritual_ZN10Qt3DRender11QShaderData5eventEP6QEvent(
   return self->event(event);
 }
 
-//  Qt3DRender::QShaderData::QShaderData(QShaderDataPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QShaderData *ritual_ZN10Qt3DRender11QShaderDataC1ERNS_18QShaderDataPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QShaderDataPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QShaderData(*dd, parent);
-}
 
-//  QShaderDataPrivate *Qt3DRender::QShaderData::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QShaderDataPrivate *ritual_ZN10Qt3DRender11QShaderData6d_funcEv(
-    Qt3DRender::QShaderData *self) {
-  return self->d_func();
-}
 
-//  const QShaderDataPrivate *Qt3DRender::QShaderData::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QShaderDataPrivate *ritual_ZNK10Qt3DRender11QShaderData6d_funcEv(
-    const Qt3DRender::QShaderData *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QShaderData, for the function
 //      named by the key

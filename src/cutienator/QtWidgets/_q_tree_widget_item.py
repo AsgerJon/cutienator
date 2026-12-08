@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QDataStream, QSize, QVariant
   from ..QtGui import QBrush, QFont, QIcon
-  from . import QTreeModel, QTreeWidget
+  from . import QTreeWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -207,98 +207,12 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTreeWidgetItem, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  rtti = Field()
-  values = Field()
-  view = Field()
-  d = Field()
-  par = Field()
-  children = Field()
-  itemFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rtti.GET
-  def _getRtti(self) -> int:
-    """
-    Reads Qt's data member 'int QTreeWidgetItem::rtti'.
-    """
-    #  reads the data member int QTreeWidgetItem::rtti
-    return self.uglySide.call('ritual_get_15QTreeWidgetItem4rtti')
-
-  @values.GET
-  def _getValues(self) -> QList[QList[QWidgetItemData]]:
-    """
-    Reads Qt's data member 'QList<QList<QWidgetItemData>>
-    QTreeWidgetItem::values' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTreeWidgetItem. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QList<QList<QWidgetItemData>>
-    #      QTreeWidgetItem::values
-    address = self.uglySide.call('ritual_get_15QTreeWidgetItem6values')
-    from . import QWidgetItemData
-    return QList[QList[QWidgetItemData]]._cuteInside(address, self)
-
-  @view.GET
-  def _getView(self) -> Optional[QTreeWidget]:
-    """
-    Reads Qt's data member 'QTreeWidget * QTreeWidgetItem::view'.
-    """
-    #  reads the data member QTreeWidget * QTreeWidgetItem::view
-    address = self.uglySide.call('ritual_get_15QTreeWidgetItem4view')
-    from . import QTreeWidget
-    return QTreeWidget._cuteAt(address)
-
-  @d.GET
-  def _getD(self) -> Optional[QTreeWidgetItemPrivate]:
-    """
-    Reads Qt's data member 'QTreeWidgetItemPrivate * QTreeWidgetItem::d'.
-    """
-    #  reads the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
-    address = self.uglySide.call('ritual_get_15QTreeWidgetItem1d')
-    from . import QTreeWidgetItemPrivate
-    return QTreeWidgetItemPrivate._cuteAt(address)
-
-  @par.GET
-  def _getPar(self) -> Optional[QTreeWidgetItem]:
-    """
-    Reads Qt's data member 'QTreeWidgetItem * QTreeWidgetItem::par'.
-    """
-    #  reads the data member QTreeWidgetItem * QTreeWidgetItem::par
-    address = self.uglySide.call('ritual_get_15QTreeWidgetItem3par')
-    return QTreeWidgetItem._cuteAt(address)
-
-  @children.GET
-  def _getChildren(self) -> QList[QTreeWidgetItem]:
-    """
-    Reads Qt's data member 'QList<QTreeWidgetItem *>
-    QTreeWidgetItem::children' in place: what it gives stands for the member
-    itself, and a change made through it changes this QTreeWidgetItem. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QList<QTreeWidgetItem *>
-    #      QTreeWidgetItem::children
-    address = self.uglySide.call('ritual_get_15QTreeWidgetItem8children')
-    return QList[QTreeWidgetItem]._cuteInside(address, self)
-
-  @itemFlags.GET
-  def _getItemFlags(self) -> Qt.ItemFlags:
-    """
-    Reads Qt's data member 'Qt::ItemFlags QTreeWidgetItem::itemFlags'.
-    """
-    #  reads the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
-    return Qt.ItemFlags(self.uglySide.call(
-        'ritual_get_15QTreeWidgetItem9itemFlags',
-    ))
 
   def clone(self) -> Optional[QTreeWidgetItem]:
     """
@@ -867,170 +781,9 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  int QTreeWidgetItem::type() const
     return self.uglySide.call('ritual_ZNK15QTreeWidgetItem4typeEv')
 
-  @overload(int)
-  def childrenCheckState(self, column: int) -> QVariant:
-    """
-    Calls Qt's 'QVariant QTreeWidgetItem::childrenCheckState(int column)
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtreewidgetitem.html#childrenCheckState
-
-    Parameters
-    ----------
-
-    column : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  QVariant QTreeWidgetItem::childrenCheckState(int column) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QTreeWidgetItem18childrenCheckStateEi', column,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
-
-  @overload()
-  @overload(QTreeWidget)
-  @overload(NoneType)
-  def treeModel(
-      self,
-      v: Optional[QTreeWidget] = None,
-  ) -> Optional[QTreeModel]:
-    """
-    Calls Qt's 'QTreeModel *QTreeWidgetItem::treeModel(QTreeWidget *v)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#treeModel
-
-    Parameters
-    ----------
-
-    v : Optional[QTreeWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-
-    Returns
-    -------
-
-    Optional[QTreeModel]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTreeModel *QTreeWidgetItem::treeModel(QTreeWidget *v) const
-    address = self.uglySide.call(
-        'ritual_ZNK15QTreeWidgetItem9treeModelEP11QTreeWidget',
-        self._addressOf(v),
-    )
-    from . import QTreeModel
-    return QTreeModel._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @rtti.SET
-  def _setRtti(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTreeWidgetItem::rtti'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('rtti', value, int)
-    #  writes the data member int QTreeWidgetItem::rtti
-    self.uglySide.call('ritual_set_15QTreeWidgetItem4rtti', value)
-
-  @values.SET
-  def _setValues(self, value: QList[QList[QWidgetItemData]]) -> None:
-    """
-    Writes Qt's data member 'QList<QList<QWidgetItemData>>
-    QTreeWidgetItem::values'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QWidgetItemData
-    if isinstance(value, (list, tuple)):
-      value = QList[QList[QWidgetItemData]](value)
-    if not isinstance(value, QList[QList[QWidgetItemData]]):
-      raise TypeException('values', value, QList[QList[QWidgetItemData]])
-    #  writes the data member QList<QList<QWidgetItemData>>
-    #      QTreeWidgetItem::values
-    self.uglySide.call(
-        'ritual_set_15QTreeWidgetItem6values', self._valueOf(value),
-    )
-
-  @view.SET
-  def _setView(self, value: QTreeWidget) -> None:
-    """
-    Writes Qt's data member 'QTreeWidget * QTreeWidgetItem::view'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTreeWidget
-    if not isinstance(value, (QTreeWidget, NoneType)):
-      raise TypeException('view', value, QTreeWidget, NoneType)
-    #  writes the data member QTreeWidget * QTreeWidgetItem::view
-    self.uglySide.call(
-        'ritual_set_15QTreeWidgetItem4view', self._addressOf(value),
-    )
-
-  @d.SET
-  def _setD(self, value: QTreeWidgetItemPrivate) -> None:
-    """
-    Writes Qt's data member 'QTreeWidgetItemPrivate * QTreeWidgetItem::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QTreeWidgetItemPrivate
-    if not isinstance(value, (QTreeWidgetItemPrivate, NoneType)):
-      raise TypeException('d', value, QTreeWidgetItemPrivate, NoneType)
-    #  writes the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
-    self.uglySide.call(
-        'ritual_set_15QTreeWidgetItem1d', self._addressOf(value),
-    )
-
-  @par.SET
-  def _setPar(self, value: QTreeWidgetItem) -> None:
-    """
-    Writes Qt's data member 'QTreeWidgetItem * QTreeWidgetItem::par'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QTreeWidgetItem, NoneType)):
-      raise TypeException('par', value, QTreeWidgetItem, NoneType)
-    #  writes the data member QTreeWidgetItem * QTreeWidgetItem::par
-    self.uglySide.call(
-        'ritual_set_15QTreeWidgetItem3par', self._addressOf(value),
-    )
-
-  @children.SET
-  def _setChildren(self, value: QList[QTreeWidgetItem]) -> None:
-    """
-    Writes Qt's data member 'QList<QTreeWidgetItem *>
-    QTreeWidgetItem::children'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QTreeWidgetItem](value)
-    if not isinstance(value, QList[QTreeWidgetItem]):
-      raise TypeException('children', value, QList[QTreeWidgetItem])
-    #  writes the data member QList<QTreeWidgetItem *>
-    #      QTreeWidgetItem::children
-    self.uglySide.call(
-        'ritual_set_15QTreeWidgetItem8children', self._valueOf(value),
-    )
-
-  @itemFlags.SET
-  def _setItemFlags(self, value: Qt.ItemFlags) -> None:
-    """
-    Writes Qt's data member 'Qt::ItemFlags QTreeWidgetItem::itemFlags'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.ItemFlags):
-      raise TypeException('itemFlags', value, Qt.ItemFlags)
-    #  writes the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
-    self.uglySide.call('ritual_set_15QTreeWidgetItem9itemFlags', value.value)
 
   @overload(bool)
   def setSelected(self, select: bool) -> None:
@@ -2134,38 +1887,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         column, order.value,
     )
 
-  @overload(int, Qt.SortOrder, bool)
-  def sortChildren(
-      self,
-      column: int,
-      order: Qt.SortOrder,
-      climb: bool,
-  ) -> None:
-    """
-    Calls Qt's 'void QTreeWidgetItem::sortChildren(int column, Qt::SortOrder
-    order, bool climb)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#sortChildren
-
-    Parameters
-    ----------
-
-    column : int
-      Passed on as it is.
-
-    order : Qt.SortOrder
-      Passed on as its number.
-
-    climb : bool
-      Passed on as it is.
-    """
-    #  void QTreeWidgetItem::sortChildren(int column, Qt::SortOrder order,
-    #      bool climb)
-    self.uglySide.call(
-        'ritual_ZN15QTreeWidgetItem12sortChildrenEiN2Qt9SortOrderEb',
-        column, order.value, climb,
-    )
-
   def emitDataChanged(self) -> None:
     """
     Calls Qt's 'void QTreeWidgetItem::emitDataChanged()'.
@@ -2175,25 +1896,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QTreeWidgetItem::emitDataChanged()
     self.uglySide.call('ritual_ZN15QTreeWidgetItem15emitDataChangedEv')
-
-  def itemChanged(self) -> None:
-    """
-    Calls Qt's 'void QTreeWidgetItem::itemChanged()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#itemChanged
-    """
-    #  void QTreeWidgetItem::itemChanged()
-    self.uglySide.call('ritual_ZN15QTreeWidgetItem11itemChangedEv')
-
-  def executePendingSort(self) -> None:
-    """
-    Calls Qt's 'void QTreeWidgetItem::executePendingSort() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtreewidgetitem.html#executePendingSort
-    """
-    #  void QTreeWidgetItem::executePendingSort() const
-    self.uglySide.call('ritual_ZNK15QTreeWidgetItem18executePendingSortEv')
 
 
 #  Qt's 'QList<QTreeWidgetItem *>': the list of QTreeWidgetItem, which

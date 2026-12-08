@@ -3,20 +3,7 @@
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qstring.h>
 #include <QtQmlCompiler/qqmlsasourcelocation.h>
-
-//  MethodPrivate *QQmlSA::Method::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::MethodPrivate *ritual_ZN6QQmlSA6Method6d_funcEv(
-    QQmlSA::Method *self) {
-  return self->d_func();
-}
-
-//  const MethodPrivate *QQmlSA::Method::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::MethodPrivate *ritual_ZNK6QQmlSA6Method6d_funcEv(
-    const QQmlSA::Method *self) {
-  return self->d_func();
-}
+#include <QtCore/qmetatype.h>
 
 //  QQmlSA::Method::Method()
 extern "C" Q_DECL_EXPORT
@@ -93,21 +80,6 @@ bool ritual_ZN6QQmlSAneERKNS_6MethodES2_(
     const QQmlSA::Method *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-//  bool QQmlSA::Method::operatorEqualsImpl(const Method &a0, const Method
-//      &a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA6Method18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::Method *a0,
-    const QQmlSA::Method *a1) {
-  return QQmlSA::Method::operatorEqualsImpl(*a0, *a1);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlSA::Method, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

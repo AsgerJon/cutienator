@@ -22,13 +22,9 @@
     "ritual_take_QQmlIncubationController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QQmlIncubationController": ["address"],
     "ritual_own_ZN24QQmlIncubationController28incubatingObjectCountChangedEi": [
       "nothing", "address", "int"
-    ],
-    "ritual_get_24QQmlIncubationController1d": ["address", "address"],
-    "ritual_set_24QQmlIncubationController1d": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QQmlIncubationController": ["address"]
+    ]
   }
 }

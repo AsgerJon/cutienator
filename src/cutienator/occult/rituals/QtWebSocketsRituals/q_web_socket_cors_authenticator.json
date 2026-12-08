@@ -5,12 +5,6 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QWebSocketCorsAuthenticator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK27QWebSocketCorsAuthenticator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN27QWebSocketCorsAuthenticatorC1ERK7QString": [
       "address", "text"
     ],

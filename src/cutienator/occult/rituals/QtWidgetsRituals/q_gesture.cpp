@@ -254,17 +254,7 @@ QString *ritual_ZN8QGesture2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QGesture::tr(s, c, n));
 }
 
-//  QGesturePrivate *QGesture::d_func()
-extern "C" Q_DECL_EXPORT
-QGesturePrivate *ritual_ZN8QGesture6d_funcEv(QGesture *self) {
-  return self->d_func();
-}
 
-//  const QGesturePrivate *QGesture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGesturePrivate *ritual_ZNK8QGesture6d_funcEv(const QGesture *self) {
-  return self->d_func();
-}
 
 //  QGesture::QGesture(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -331,13 +321,6 @@ QGesture::GestureCancelPolicy ritual_ZNK8QGesture19gestureCancelPolicyEv(
   return self->gestureCancelPolicy();
 }
 
-//  QGesture::QGesture(QGesturePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGesture *ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject(
-    QGesturePrivate *dd,
-    QObject *parent) {
-  return new CuteQGesture(*dd, parent);
-}
 
 //  a Python function taken by a CuteQGesture, for the function named by the
 //      key

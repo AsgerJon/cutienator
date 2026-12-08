@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -32,10 +30,6 @@ else:
   QColor = WAIT['QColor']
   QDataStream = WAIT['QDataStream']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QPalette(CuteMixin, metaclass=MetaCute):
   """
@@ -50,17 +44,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPalette that has a ritual and that Python can call
-  so far, 41 names in all: 'swap', 'currentColorGroup',
+  so far, 39 names in all: 'swap', 'currentColorGroup',
   'setCurrentColorGroup', 'color', 'brush', 'setColor', 'setBrush',
   'isBrushSet', 'setColorGroup', 'isEqual', 'windowText', 'button', 'light',
   'dark', 'mid', 'text', 'base', 'alternateBase', 'toolTipBase',
   'toolTipText', 'window', 'midlight', 'brightText', 'buttonText', 'shadow',
   'highlight', 'highlightedText', 'link', 'linkVisited', 'placeholderText',
   'accent', '__eq__', '__ne__', 'isCopyOf', 'cacheKey', 'resolve',
-  'resolveMask', 'setResolveMask', 'init', 'detach', '__rlshift__'. It can be
-  made from Python, in 7 ways; see '__init__'. The data members of Qt's
-  QPalette that Python can read are attributes, 2 in all: 'd',
-  'currentGroup'; see the section 'NAMESPACE'.
+  'resolveMask', 'setResolveMask', '__rlshift__'. It can be made from Python,
+  in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +71,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 62 functions Qt declares: 3 not a gap.
+  7 of the 62 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -166,39 +158,12 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPalette, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
-  currentGroup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPalettePrivate]:
-    """
-    Reads Qt's data member 'QPalettePrivate * QPalette::d'.
-    """
-    #  reads the data member QPalettePrivate * QPalette::d
-    address = self.uglySide.call('ritual_get_8QPalette1d')
-    from . import QPalettePrivate
-    return QPalettePrivate._cuteAt(address)
-
-  @currentGroup.GET
-  def _getCurrentGroup(self) -> ColorGroup:
-    """
-    Reads Qt's data member 'QPalette::ColorGroup QPalette::currentGroup'.
-    """
-    #  reads the data member ColorGroup QPalette::currentGroup
-    return QPalette.ColorGroup(self.uglySide.call(
-        'ritual_get_8QPalette12currentGroup',
-    ))
 
   def currentColorGroup(self) -> ColorGroup:
     """
@@ -803,29 +768,6 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QPalettePrivate) -> None:
-    """
-    Writes Qt's data member 'QPalettePrivate * QPalette::d'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QPalettePrivate
-    if not isinstance(value, (QPalettePrivate, NoneType)):
-      raise TypeException('d', value, QPalettePrivate, NoneType)
-    #  writes the data member QPalettePrivate * QPalette::d
-    self.uglySide.call('ritual_set_8QPalette1d', self._addressOf(value))
-
-  @currentGroup.SET
-  def _setCurrentGroup(self, value: ColorGroup) -> None:
-    """
-    Writes Qt's data member 'QPalette::ColorGroup QPalette::currentGroup'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QPalette.ColorGroup):
-      raise TypeException('currentGroup', value, QPalette.ColorGroup)
-    #  writes the data member ColorGroup QPalette::currentGroup
-    self.uglySide.call('ritual_set_8QPalette12currentGroup', value.value)
-
   @overload(ColorGroup)
   def setCurrentColorGroup(self, cg: ColorGroup) -> None:
     """
@@ -1027,281 +969,6 @@ class QPalette(CuteMixin, metaclass=MetaCute):
         self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
         self._valueOf(text), self._valueOf(bright_text), self._valueOf(base),
         self._valueOf(window),
-    )
-
-  @overload(
-      ColorGroup, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
-      QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
-      QBrush,
-  )
-  def setColorGroup(
-      self,
-      cr: ColorGroup,
-      windowText: QBrush,
-      button: QBrush,
-      light: QBrush,
-      dark: QBrush,
-      mid: QBrush,
-      text: QBrush,
-      bright_text: QBrush,
-      base: QBrush,
-      alternate_base: QBrush,
-      window: QBrush,
-      midlight: QBrush,
-      button_text: QBrush,
-      shadow: QBrush,
-      highlight: QBrush,
-      highlighted_text: QBrush,
-      link: QBrush,
-      link_visited: QBrush,
-  ) -> None:
-    """
-    Calls Qt's 'void QPalette::setColorGroup(ColorGroup cr, const QBrush
-    &windowText, const QBrush &button, const QBrush &light, const QBrush
-    &dark, const QBrush &mid, const QBrush &text, const QBrush &bright_text,
-    const QBrush &base, const QBrush &alternate_base, const QBrush &window,
-    const QBrush &midlight, const QBrush &button_text, const QBrush &shadow,
-    const QBrush &highlight, const QBrush &highlighted_text, const QBrush
-    &link, const QBrush &link_visited)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#setColorGroup
-
-    Parameters
-    ----------
-
-    cr : ColorGroup
-      Passed on as its number.
-
-    windowText : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    button : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    light : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    dark : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    mid : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    bright_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    base : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    alternate_base : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    window : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    midlight : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    button_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    shadow : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    highlight : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    highlighted_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    link : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    link_visited : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-    """
-    #  void QPalette::setColorGroup(ColorGroup cr, const QBrush &windowText,
-    #      const QBrush &button, const QBrush &light, const QBrush &dark,
-    #      const QBrush &mid, const QBrush &text, const QBrush &bright_text,
-    #      const QBrush &base, const QBrush &alternate_base, const QBrush
-    #      &window, const QBrush &midlight, const QBrush &button_text, const
-    #      QBrush &shadow, const QBrush &highlight, const QBrush
-    #      &highlighted_text, const QBrush &link, const QBrush &link_visited)
-    self.uglySide.call(
-        'ritual_ZN8QPalette13setColorGroupENS_10ColorGroupERK6QBrushS3_S3_S'
-        '3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_',
-        cr.value, self._valueOf(windowText), self._valueOf(button),
-        self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
-        self._valueOf(text), self._valueOf(bright_text), self._valueOf(base),
-        self._valueOf(alternate_base), self._valueOf(window),
-        self._valueOf(midlight), self._valueOf(button_text),
-        self._valueOf(shadow), self._valueOf(highlight),
-        self._valueOf(highlighted_text), self._valueOf(link),
-        self._valueOf(link_visited),
-    )
-
-  @overload(
-      ColorGroup, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
-      QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush, QBrush,
-      QBrush, QBrush, QBrush,
-  )
-  def setColorGroup(
-      self,
-      cr: ColorGroup,
-      windowText: QBrush,
-      button: QBrush,
-      light: QBrush,
-      dark: QBrush,
-      mid: QBrush,
-      text: QBrush,
-      bright_text: QBrush,
-      base: QBrush,
-      alternate_base: QBrush,
-      window: QBrush,
-      midlight: QBrush,
-      button_text: QBrush,
-      shadow: QBrush,
-      highlight: QBrush,
-      highlighted_text: QBrush,
-      link: QBrush,
-      link_visited: QBrush,
-      toolTipBase: QBrush,
-      toolTipText: QBrush,
-  ) -> None:
-    """
-    Calls Qt's 'void QPalette::setColorGroup(ColorGroup cr, const QBrush
-    &windowText, const QBrush &button, const QBrush &light, const QBrush
-    &dark, const QBrush &mid, const QBrush &text, const QBrush &bright_text,
-    const QBrush &base, const QBrush &alternate_base, const QBrush &window,
-    const QBrush &midlight, const QBrush &button_text, const QBrush &shadow,
-    const QBrush &highlight, const QBrush &highlighted_text, const QBrush
-    &link, const QBrush &link_visited, const QBrush &toolTipBase, const
-    QBrush &toolTipText)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#setColorGroup
-
-    Parameters
-    ----------
-
-    cr : ColorGroup
-      Passed on as its number.
-
-    windowText : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    button : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    light : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    dark : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    mid : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    bright_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    base : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    alternate_base : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    window : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    midlight : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    button_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    shadow : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    highlight : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    highlighted_text : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    link : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    link_visited : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    toolTipBase : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-
-    toolTipText : QBrush
-      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
-      own.
-    """
-    #  void QPalette::setColorGroup(ColorGroup cr, const QBrush &windowText,
-    #      const QBrush &button, const QBrush &light, const QBrush &dark,
-    #      const QBrush &mid, const QBrush &text, const QBrush &bright_text,
-    #      const QBrush &base, const QBrush &alternate_base, const QBrush
-    #      &window, const QBrush &midlight, const QBrush &button_text, const
-    #      QBrush &shadow, const QBrush &highlight, const QBrush
-    #      &highlighted_text, const QBrush &link, const QBrush &link_visited,
-    #      const QBrush &toolTipBase, const QBrush &toolTipText)
-    self.uglySide.call(
-        'ritual_ZN8QPalette13setColorGroupENS_10ColorGroupERK6QBrushS3_S3_S'
-        '3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_',
-        cr.value, self._valueOf(windowText), self._valueOf(button),
-        self._valueOf(light), self._valueOf(dark), self._valueOf(mid),
-        self._valueOf(text), self._valueOf(bright_text), self._valueOf(base),
-        self._valueOf(alternate_base), self._valueOf(window),
-        self._valueOf(midlight), self._valueOf(button_text),
-        self._valueOf(shadow), self._valueOf(highlight),
-        self._valueOf(highlighted_text), self._valueOf(link),
-        self._valueOf(link_visited), self._valueOf(toolTipBase),
-        self._valueOf(toolTipText),
     )
 
   @overload(int)
@@ -1701,21 +1368,3 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     """
     #  void QPalette::swap(QPalette &other)
     self.uglySide.call('ritual_ZN8QPalette4swapERS_', self._addressOf(other))
-
-  def init(self) -> None:
-    """
-    Calls Qt's 'void QPalette::init()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#init
-    """
-    #  void QPalette::init()
-    self.uglySide.call('ritual_ZN8QPalette4initEv')
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QPalette::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#detach
-    """
-    #  void QPalette::detach()
-    self.uglySide.call('ritual_ZN8QPalette6detachEv')

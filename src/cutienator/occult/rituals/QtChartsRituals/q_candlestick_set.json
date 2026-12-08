@@ -55,8 +55,6 @@
     "ritual_ZN15QCandlestickSet12closeChangedEv": ["nothing", "address"],
     "ritual_ZN15QCandlestickSet12brushChangedEv": ["nothing", "address"],
     "ritual_ZN15QCandlestickSet10penChangedEv": ["nothing", "address"],
-    "ritual_ZN15QCandlestickSet6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QCandlestickSet6d_funcEv": ["address", "address"],
     "ritual_take_QCandlestickSet": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCandlestickSet": ["address"],
     "ritual_list_make_QCandlestickSet_ptr": ["address"],

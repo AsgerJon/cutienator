@@ -12,23 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomDocumentTypePrivate, QDomNamedNodeMap
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomDocumentTypePrivate = WAIT['QDomDocumentTypePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from . import QDomNamedNodeMap
 
 
 class QDomDocumentType(QDomNode):
@@ -49,7 +37,7 @@ class QDomDocumentType(QDomNode):
   Every function of Qt's QDomDocumentType that has a ritual and that Python
   can call so far, 7 names in all: 'name', 'entities', 'notations',
   'publicId', 'systemId', 'internalSubset', 'nodeType'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +47,11 @@ class QDomDocumentType(QDomNode):
     operator for it.
   - Qt's 'QDomDocumentType::~QDomDocumentType()': the destructor: Python
     removes its C++ QDomDocumentType by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 12 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -85,12 +78,6 @@ class QDomDocumentType(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomDocumentType'
-
-  #  What C++ makes a QDomDocumentType of, unasked, where a QDomDocumentType
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDomDocumentType is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomDocumentTypePrivate',)
 
   #  Qt's '~QDomDocumentType()'. Naming it makes this a value class: Python
   #  owns every C++ QDomDocumentType behind a cute one, and removes it by
@@ -290,30 +277,6 @@ class QDomDocumentType(QDomNode):
     self._noteCreation(QDomDocumentType, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN16QDomDocumentTypeC1ERKS_',
         self._valueOf(documentType),
-    ))
-
-  @overload(QDomDocumentTypePrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomDocumentTypePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomDocumentType::QDomDocumentType(QDomDocumentTypePrivate *a0)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomdocumenttype.html#QDomDocumentType
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomDocumentTypePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomDocumentType::QDomDocumentType(QDomDocumentTypePrivate *a0)
-    self._noteCreation(QDomDocumentType, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN16QDomDocumentTypeC1EP23QDomDocumentTypePrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

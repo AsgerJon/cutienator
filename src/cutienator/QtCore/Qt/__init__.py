@@ -27,7 +27,6 @@ globals().update({
 
 __all__ = (
     'Disambiguated_t',
-    'OrderedUniqueRange_t',
     'partial_ordering',
     'strong_ordering',
     'weak_ordering',
@@ -37,7 +36,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from .._qt__disambiguated_t import Disambiguated_t
-  from .._qt__ordered_unique_range_t import OrderedUniqueRange_t
   from .._qt__partial_ordering import partial_ordering
   from .._qt__strong_ordering import strong_ordering
   from .._qt__weak_ordering import weak_ordering
@@ -46,7 +44,6 @@ else:
   #  that is brought in the first time the class is asked for.
   __class_files__ = {
       'Disambiguated_t': '_qt__disambiguated_t',
-      'OrderedUniqueRange_t': '_qt__ordered_unique_range_t',
       'partial_ordering': '_qt__partial_ordering',
       'strong_ordering': '_qt__strong_ordering',
       'weak_ordering': '_qt__weak_ordering',

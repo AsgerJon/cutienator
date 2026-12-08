@@ -1189,19 +1189,7 @@ QString *ritual_ZNK7QLocale19createSeparatedListERK5QListI7QStringE(
   return new QString(self->createSeparatedList(*strl));
 }
 
-//  QLocale::QLocale(QLocalePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QLocale *ritual_ZN7QLocaleC1ER14QLocalePrivate(QLocalePrivate *dd) {
-  return new QLocale(*dd);
-}
 
-//  bool QLocale::equals(const QLocale &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK7QLocale6equalsERKS_(
-    const QLocale *self,
-    const QLocale *other) {
-  return self->equals(*other);
-}
 
 //  bool operator==(const QLocale &lhs, const QLocale &rhs)
 extern "C" Q_DECL_EXPORT

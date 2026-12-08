@@ -5,6 +5,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDropEvent that Python can take functions over in. Every QDropEvent
 //  Python makes is one. Each function below asks the Python
@@ -37,10 +38,10 @@ public:
   //  QDropEvent *QDropEvent::clone() const
   QDropEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDropEventCall0 call = reinterpret_cast<CuteQDropEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QDropEvent *>(given);
+      int cuteHandled = 0;
+      CuteQDropEventCall0 cuteCall = reinterpret_cast<CuteQDropEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDropEvent *>(cuteGiven);
     }
     return QDropEvent::clone();
   }
@@ -49,10 +50,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDropEventCall1 call = reinterpret_cast<CuteQDropEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDropEventCall1 cuteCall = reinterpret_cast<CuteQDropEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -199,27 +200,6 @@ const QMimeData *ritual_ZNK10QDropEvent8mimeDataEv(const QDropEvent *self) {
   return self->mimeData();
 }
 
-//  a Python function taken by a CuteQDropEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QDropEvent(QDropEvent *self, const char *key, void *call) {
-  return static_cast<CuteQDropEvent *>(self)->take(key, call);
-}
-
-//  QDropEvent *QDropEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QDropEvent *ritual_own_ZNK10QDropEvent5cloneEv(const QDropEvent *self) {
-  return self->QDropEvent::clone();
-}
-
-#endif  // QT_CONFIG(draganddrop)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(draganddrop)
-
 //  reads the data member QPointF QDropEvent::m_pos
 extern "C" Q_DECL_EXPORT
 QPointF *ritual_get_10QDropEvent5m_pos(QDropEvent *self) {
@@ -310,20 +290,23 @@ void ritual_set_10QDropEvent6m_data(
   self->m_data = value;
 }
 
-#endif  // QT_CONFIG(draganddrop)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(draganddrop)
+//  a Python function taken by a CuteQDropEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QDropEvent(QDropEvent *self, const char *key, void *call) {
+  return static_cast<CuteQDropEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QDropEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDropEvent() {
   return new QMetaType(QMetaType::fromType<QDropEvent>());
+}
+
+//  QDropEvent *QDropEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QDropEvent *ritual_own_ZNK10QDropEvent5cloneEv(const QDropEvent *self) {
+  return self->QDropEvent::clone();
 }
 
 #endif  // QT_CONFIG(draganddrop)

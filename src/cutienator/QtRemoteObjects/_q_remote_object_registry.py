@@ -252,74 +252,6 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectRegistry::QRemoteObjectRegistry(QObject *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectregistry.html#QRemoteObjectRegistry
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QRemoteObjectRegistry::QRemoteObjectRegistry(QObject *parent)
-    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN21QRemoteObjectRegistryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QRemoteObjectNode, str)
-  @overload(NoneType, str)
-  @overload(QRemoteObjectNode, str, QObject)
-  @overload(QRemoteObjectNode, str, NoneType)
-  @overload(NoneType, str, QObject)
-  @overload(NoneType, str, NoneType)
-  def __init__(
-      self,
-      node: Optional[QRemoteObjectNode],
-      name: str,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectRegistry::QRemoteObjectRegistry(QRemoteObjectNode *node,
-    const QString &name, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectregistry.html#QRemoteObjectRegistry
-
-    Parameters
-    ----------
-
-    node : Optional[QRemoteObjectNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QRemoteObjectRegistry::QRemoteObjectRegistry(QRemoteObjectNode *node,
-    #      const QString &name, QObject *parent)
-    self._noteCreation(QRemoteObjectRegistry, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN21QRemoteObjectRegistryC1EP17QRemoteObjectNodeRK7QStringP'
-        '7QObject',
-        self._addressOf(node), name, self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,35 +296,6 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QRemoteObjectRegistry10initializeEv'
     self.uglySide.call(ritual)
-
-  def notifySourceLocationsChanged(self) -> None:
-    """
-    Calls Qt's 'void QRemoteObjectRegistry::notifySourceLocationsChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectregistry.html
-    """
-    #  void QRemoteObjectRegistry::notifySourceLocationsChanged()
-    self.uglySide.call(
-        'ritual_ZN21QRemoteObjectRegistry28notifySourceLocationsChangedEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRemoteObjectRegistryPrivate
-    *QRemoteObjectRegistry::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qremoteobjectregistry.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRemoteObjectRegistryPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QRemoteObjectRegistryPrivate *QRemoteObjectRegistry::d_func()
-    return self.uglySide.call('ritual_ZN21QRemoteObjectRegistry6d_funcEv')
 
   @staticmethod
   def addSource(*__, **_) -> Never:

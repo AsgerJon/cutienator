@@ -280,7 +280,7 @@ class QAccelerometerReading(QSensorReading):
     #  QAccelerometerReading::QAccelerometerReading(QObject *parent)
     self._noteCreation(QAccelerometerReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN21QAccelerometerReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

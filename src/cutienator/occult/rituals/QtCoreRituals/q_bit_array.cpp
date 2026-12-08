@@ -108,12 +108,6 @@ QBitArray *ritual_Zco9QBitArray(const QBitArray *a) {
   return new QBitArray(operator~(*a));
 }
 
-//  QBitArray::QBitArray(QByteArrayData &&dd)
-extern "C" Q_DECL_EXPORT
-QBitArray *ritual_ZN9QBitArrayC1EO17QArrayDataPointerIcE(
-    QByteArrayData *dd) {
-  return new QBitArray(std::move(*dd));
-}
 
 //  QBitArray::QBitArray()
 extern "C" Q_DECL_EXPORT
@@ -384,12 +378,6 @@ void ritual_ZN9QBitArrayD1Ev(QBitArray *self) {
   delete self;
 }
 
-//  QBitArray QBitArray::inverted_inplace() &&
-extern "C" Q_DECL_EXPORT
-QBitArray *ritual_ZNO9QBitArray16inverted_inplaceEv(
-    QBitArray *self) {
-  return new QBitArray(std::move(*self).inverted_inplace());
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
@@ -397,17 +385,7 @@ QBitArray *ritual_ZNO9QBitArray16inverted_inplaceEv(
 
 #include <QtCore/qbytearray.h>
 
-//  reads the data member QByteArray QBitArray::d
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_9QBitArray1d(QBitArray *self) {
-  return &self->d;
-}
 
-//  writes the data member QByteArray QBitArray::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QBitArray1d(QBitArray *self, const QByteArray *value) {
-  self->d = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

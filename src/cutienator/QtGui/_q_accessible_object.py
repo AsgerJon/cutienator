@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,18 +43,13 @@ class QAccessibleObject(QAccessibleInterface):
 
   Every function of Qt's QAccessibleObject that has a ritual and that Python
   can call so far, 5 names in all: 'isValid', 'object', 'rect', 'setText',
-  'childAt'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QAccessibleObject that Python can read are attributes, 1 in
-  all: 'd'; see the section 'NAMESPACE'.
+  'childAt'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleObject::~QAccessibleObject()': the destructor: Python
     never removes a C++ QAccessibleObject.
-  - Qt's 'writes the data member QAccessibleObjectPrivate *
-    QAccessibleObject::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -97,28 +91,12 @@ class QAccessibleObject(QAccessibleInterface):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAccessibleObject, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QAccessibleObjectPrivate * QAccessibleObject::d'.
-    """
-    #  reads the data member QAccessibleObjectPrivate * QAccessibleObject::d
-    return self._callAs(
-        'QAccessibleObject', 'ritual_get_17QAccessibleObject1d',
-    )
 
   def isValid(self) -> bool:
     """
@@ -130,7 +108,7 @@ class QAccessibleObject(QAccessibleInterface):
     ritual = 'ritual_ZNK17QAccessibleObject7isValidEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleObject7isValidEv'
-    return self._callAs('QAccessibleObject', ritual)
+    return self.uglySide.call(ritual)
 
   def object(self) -> Optional[QObject]:
     """
@@ -149,7 +127,7 @@ class QAccessibleObject(QAccessibleInterface):
     ritual = 'ritual_ZNK17QAccessibleObject6objectEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleObject6objectEv'
-    address = self._callAs('QAccessibleObject', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -169,7 +147,7 @@ class QAccessibleObject(QAccessibleInterface):
     ritual = 'ritual_ZNK17QAccessibleObject4rectEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleObject4rectEv'
-    address = self._callAs('QAccessibleObject', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -201,7 +179,7 @@ class QAccessibleObject(QAccessibleInterface):
     ritual = 'ritual_ZNK17QAccessibleObject7childAtEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleObject7childAtEii'
-    address = self._callAs('QAccessibleObject', ritual, x, y)
+    address = self.uglySide.call(ritual, x, y)
     return QAccessibleInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +212,7 @@ class QAccessibleObject(QAccessibleInterface):
       ritual = (
           'ritual_own_ZN17QAccessibleObject7setTextEN11QAccessible4TextERK7'
           'QString')
-    self._callAs('QAccessibleObject', ritual, t.value, text)
+    self.uglySide.call(ritual, t.value, text)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +247,7 @@ class QAccessibleObject(QAccessibleInterface):
     #  QAccessibleObject::QAccessibleObject(QObject *object)
     self._noteCreation(QAccessibleObject, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QAccessibleObjectC1EP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

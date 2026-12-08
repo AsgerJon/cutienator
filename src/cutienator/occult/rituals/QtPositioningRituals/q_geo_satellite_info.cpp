@@ -17,12 +17,6 @@ QGeoSatelliteInfo *ritual_ZN17QGeoSatelliteInfoC1ERKS_(
   return new QGeoSatelliteInfo(*other);
 }
 
-//  QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfoPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QGeoSatelliteInfo *ritual_ZN17QGeoSatelliteInfoC1ER24QGeoSatelliteInfoPrivate(
-    QGeoSatelliteInfoPrivate *dd) {
-  return new QGeoSatelliteInfo(*dd);
-}
 
 //  QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfo &&other)
 extern "C" Q_DECL_EXPORT
@@ -165,14 +159,6 @@ void ritual_ZN17QGeoSatelliteInfo6detachEv(QGeoSatelliteInfo *self) {
   self->detach();
 }
 
-//  bool QGeoSatelliteInfo::equals(const QGeoSatelliteInfo &lhs, const
-//      QGeoSatelliteInfo &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN17QGeoSatelliteInfo6equalsERKS_S1_(
-    const QGeoSatelliteInfo *lhs,
-    const QGeoSatelliteInfo *rhs) {
-  return QGeoSatelliteInfo::equals(*lhs, *rhs);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QGeoSatelliteInfo &info)
@@ -185,14 +171,6 @@ QDebug *ritual_Zls6QDebugRK17QGeoSatelliteInfo(
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QGeoSatelliteInfo::debugStreaming(QDebug dbg, const
-//      QGeoSatelliteInfo &info)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN17QGeoSatelliteInfo14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QGeoSatelliteInfo *info) {
-  return new QDebug(QGeoSatelliteInfo::debugStreaming(*dbg, *info));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DATASTREAM)
@@ -217,25 +195,9 @@ QDataStream *ritual_ZrsR11QDataStreamR17QGeoSatelliteInfo(
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream &stream, const
-//      QGeoSatelliteInfo &info)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN17QGeoSatelliteInfo13dataStreamOutER11QDataStreamRKS_(
-    QDataStream *stream,
-    const QGeoSatelliteInfo *info) {
-  return &(QGeoSatelliteInfo::dataStreamOut(*stream, *info));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream,
-//      QGeoSatelliteInfo &info)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN17QGeoSatelliteInfo12dataStreamInER11QDataStreamRS_(
-    QDataStream *stream,
-    QGeoSatelliteInfo *info) {
-  return &(QGeoSatelliteInfo::dataStreamIn(*stream, *info));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 //  QList<QGeoSatelliteInfo>::QList()

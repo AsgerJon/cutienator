@@ -340,7 +340,7 @@ class QMediaDevices(QObject):
     #  QMediaDevices::QMediaDevices(QObject *parent)
     self._noteCreation(QMediaDevices, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QMediaDevicesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

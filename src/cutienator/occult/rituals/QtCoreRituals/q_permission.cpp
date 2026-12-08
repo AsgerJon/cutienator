@@ -38,13 +38,6 @@ QDebug *ritual_Zls6QDebugRK11QPermission(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  const void *QPermission::data(QMetaType id) const
-extern "C" Q_DECL_EXPORT
-const void *ritual_ZNK11QPermission4dataE9QMetaType(
-    const QPermission *self,
-    const QMetaType *id) {
-  return self->data(*id);
-}
 
 //  QPermission::~QPermission()
 extern "C" Q_DECL_EXPORT
@@ -108,33 +101,9 @@ QPermission *ritual_ZN11QPermissionC1ERKS_(const QPermission *other) {
   return new QPermission(*other);
 }
 
-//  reads the data member Qt::PermissionStatus QPermission::m_status
-extern "C" Q_DECL_EXPORT
-Qt::PermissionStatus ritual_get_11QPermission8m_status(QPermission *self) {
-  return self->m_status;
-}
 
-//  writes the data member Qt::PermissionStatus QPermission::m_status
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QPermission8m_status(
-    QPermission *self,
-    Qt::PermissionStatus value) {
-  self->m_status = value;
-}
 
-//  reads the data member QVariant QPermission::m_data
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_get_11QPermission6m_data(QPermission *self) {
-  return &self->m_data;
-}
 
-//  writes the data member QVariant QPermission::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QPermission6m_data(
-    QPermission *self,
-    const QVariant *value) {
-  self->m_data = *value;
-}
 
 #endif  // QT_CONFIG(permissions)
 #endif  // QT_CONFIG(permissions)

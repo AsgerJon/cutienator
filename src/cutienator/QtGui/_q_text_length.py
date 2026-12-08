@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,9 +43,7 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextLength that has a ritual and that Python can
   call so far, 6 names in all: 'type', 'value', 'rawValue', '__eq__',
   '__ne__', '__rlshift__'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QTextLength that Python can read are
-  attributes, 2 in all: 'lengthType', 'fixedValueOrPercentage'; see the
-  section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,39 +102,12 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextLength, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  lengthType = Field()
-  fixedValueOrPercentage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @lengthType.GET
-  def _getLengthType(self) -> Type:
-    """
-    Reads Qt's data member 'QTextLength::Type QTextLength::lengthType'.
-    """
-    #  reads the data member Type QTextLength::lengthType
-    return QTextLength.Type(self.uglySide.call(
-        'ritual_get_11QTextLength10lengthType',
-    ))
-
-  @fixedValueOrPercentage.GET
-  def _getFixedValueOrPercentage(self) -> float:
-    """
-    Reads Qt's data member 'qreal QTextLength::fixedValueOrPercentage'.
-    """
-    #  reads the data member qreal QTextLength::fixedValueOrPercentage
-    return self.uglySide.call(
-        'ritual_get_11QTextLength22fixedValueOrPercentage',
-    )
 
   def type(self) -> Type:
     """
@@ -188,30 +157,6 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @lengthType.SET
-  def _setLengthType(self, value: Type) -> None:
-    """
-    Writes Qt's data member 'QTextLength::Type QTextLength::lengthType'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QTextLength.Type):
-      raise TypeException('lengthType', value, QTextLength.Type)
-    #  writes the data member Type QTextLength::lengthType
-    self.uglySide.call('ritual_set_11QTextLength10lengthType', value.value)
-
-  @fixedValueOrPercentage.SET
-  def _setFixedValueOrPercentage(self, value: float) -> None:
-    """
-    Writes Qt's data member 'qreal QTextLength::fixedValueOrPercentage'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('fixedValueOrPercentage', value, int, float)
-    #  writes the data member qreal QTextLength::fixedValueOrPercentage
-    self.uglySide.call(
-        'ritual_set_11QTextLength22fixedValueOrPercentage', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

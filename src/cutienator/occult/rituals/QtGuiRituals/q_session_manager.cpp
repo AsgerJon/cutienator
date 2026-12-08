@@ -40,36 +40,6 @@ QString *ritual_ZN15QSessionManager2trEPKcS1_i(
   return new QString(QSessionManager::tr(s, c, n));
 }
 
-//  QSessionManagerPrivate *QSessionManager::d_func()
-extern "C" Q_DECL_EXPORT
-QSessionManagerPrivate *ritual_ZN15QSessionManager6d_funcEv(
-    QSessionManager *self) {
-  return self->d_func();
-}
-
-//  const QSessionManagerPrivate *QSessionManager::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSessionManagerPrivate *ritual_ZNK15QSessionManager6d_funcEv(
-    const QSessionManager *self) {
-  return self->d_func();
-}
-
-//  QSessionManager::QSessionManager(QGuiApplication *app, QString &id,
-//      QString &key)
-extern "C" Q_DECL_EXPORT
-QSessionManager *ritual_ZN15QSessionManagerC1EP15QGuiApplicationR7QStringS3_(
-    QGuiApplication *app,
-    QString *id,
-    QString *key) {
-  return new QSessionManager(app, *id, *key);
-}
-
-//  QSessionManager::~QSessionManager()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QSessionManagerD1Ev(QSessionManager *self) {
-  delete self;
-}
-
 //  QString QSessionManager::sessionId() const
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK15QSessionManager9sessionIdEv(

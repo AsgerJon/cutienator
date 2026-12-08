@@ -29,10 +29,6 @@
     "ritual_own_ZN10QModbusPdu15setFunctionCodeENS_12FunctionCodeE": [
       "nothing", "address", "int"
     ],
-    "ritual_get_10QModbusPdu6m_code": ["int", "address"],
-    "ritual_set_10QModbusPdu6m_code": ["nothing", "address", "int"],
-    "ritual_get_10QModbusPdu6m_data": ["address", "address"],
-    "ritual_set_10QModbusPdu6m_data": ["nothing", "address", "address"],
     "ritual_cute_modbus_pdu_encode_quint8": [
       "nothing", "address", "address", "unsigned char"
     ],

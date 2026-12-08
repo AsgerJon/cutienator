@@ -347,9 +347,8 @@ class QEnterEvent(QSinglePointEvent):
     self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QEnterEventC1ERK7QPointFS2_S2_PK15QPointingDevice',
-        self._valueOf(localPos, 'QPointF'), self._valueOf(scenePos,
-        'QPointF'), self._valueOf(globalPos, 'QPointF'),
-        self._addressOf(device),
+        self._valueOf(localPos), self._valueOf(scenePos),
+        self._valueOf(globalPos), self._addressOf(device),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

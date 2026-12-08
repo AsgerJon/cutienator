@@ -124,7 +124,7 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK26QDesignerTaskMenuExtension19preferredEditActionE'
           'v')
-    address = self._callAs('QDesignerTaskMenuExtension', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 

@@ -5,13 +5,6 @@
 #include <QtCore/qcompare.h>
 #include <QtCore/QCborMap>
 
-//  QCborMap::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype ii)
-extern "C" Q_DECL_EXPORT
-QCborMap::Iterator *ritual_ZN8QCborMap8IteratorC1EP21QCborContainerPrivatex(
-    QCborContainerPrivate *dd,
-    qsizetype ii) {
-  return new QCborMap::Iterator(dd, ii);
-}
 
 //  QCborMap::Iterator::Iterator()
 extern "C" Q_DECL_EXPORT
@@ -155,47 +148,9 @@ qsizetype ritual_ZNK8QCborMap8IteratormiES0_(
   return self->operator-(*j);
 }
 
-//  bool QCborMap::Iterator::comparesEqual_helper(const Iterator &lhs, const
-//      Iterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_S2_(
-    const QCborMap::Iterator *lhs,
-    const QCborMap::Iterator *rhs) {
-  return QCborMap::Iterator::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  bool QCborMap::Iterator::comparesEqual_helper(const Iterator &lhs, const
-//      ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_RKNS_13ConstIteratorE(
-    const QCborMap::Iterator *lhs,
-    const QCborMap::ConstIterator *rhs) {
-  return QCborMap::Iterator::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  Qt::strong_ordering QCborMap::Iterator::compareThreeWay_helper(const
-//      Iterator &lhs, const Iterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_S2_(
-    const QCborMap::Iterator *lhs,
-    const QCborMap::Iterator *rhs) {
-  return new Qt::strong_ordering(
-      QCborMap::Iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
-//  Qt::strong_ordering QCborMap::Iterator::compareThreeWay_helper(const
-//      Iterator &lhs, const ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_RKNS_13ConstIteratorE(
-    const QCborMap::Iterator *lhs,
-    const QCborMap::ConstIterator *rhs) {
-  return new Qt::strong_ordering(
-      QCborMap::Iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
 //  bool operator==(const Iterator &lhs, const Iterator &rhs)
 extern "C" Q_DECL_EXPORT
@@ -352,19 +307,7 @@ void ritual_drop_QCborMap_Iterator__QCborMap_Iterator_value_type(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QCborValueRef QCborMap::Iterator::item
-extern "C" Q_DECL_EXPORT
-QCborValueRef *ritual_get_8QCborMap8Iterator4item(QCborMap::Iterator *self) {
-  return &self->item;
-}
 
-//  writes the data member QCborValueRef QCborMap::Iterator::item
-extern "C" Q_DECL_EXPORT
-void ritual_set_8QCborMap8Iterator4item(
-    QCborMap::Iterator *self,
-    const QCborValueRef *value) {
-  self->item = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

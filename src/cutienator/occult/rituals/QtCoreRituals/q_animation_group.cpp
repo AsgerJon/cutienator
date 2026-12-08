@@ -134,10 +134,10 @@ public:
   //  bool QAnimationGroup::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAnimationGroupCall0 call = reinterpret_cast<CuteQAnimationGroupCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall0 cuteCall = reinterpret_cast<CuteQAnimationGroupCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAnimationGroup::event(event);
   }
@@ -148,12 +148,12 @@ public:
   //  int QAbstractAnimation::duration() const
   int duration() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAnimationGroupCall1 call = reinterpret_cast<CuteQAnimationGroupCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall1 cuteCall = reinterpret_cast<CuteQAnimationGroupCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(animation)
 
@@ -161,10 +161,10 @@ public:
   //  void QAbstractAnimation::updateCurrentTime(int currentTime)
   void updateCurrentTime(int currentTime) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAnimationGroupCall2 call = reinterpret_cast<CuteQAnimationGroupCall2>(taken[2]);
-      call(this, currentTime, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall2 cuteCall = reinterpret_cast<CuteQAnimationGroupCall2>(taken[2]);
+      cuteCall(this, currentTime, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(animation)
@@ -176,10 +176,10 @@ public:
       QAbstractAnimation::State newState,
       QAbstractAnimation::State oldState) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAnimationGroupCall3 call = reinterpret_cast<CuteQAnimationGroupCall3>(taken[3]);
-      call(this, static_cast<int>(newState), static_cast<int>(oldState), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall3 cuteCall = reinterpret_cast<CuteQAnimationGroupCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(newState), static_cast<int>(oldState), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractAnimation::updateState(newState, oldState);
   }
@@ -191,10 +191,10 @@ public:
   //      direction)
   void updateDirection(QAbstractAnimation::Direction direction) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAnimationGroupCall4 call = reinterpret_cast<CuteQAnimationGroupCall4>(taken[4]);
-      call(this, static_cast<int>(direction), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall4 cuteCall = reinterpret_cast<CuteQAnimationGroupCall4>(taken[4]);
+      cuteCall(this, static_cast<int>(direction), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractAnimation::updateDirection(direction);
   }
@@ -204,10 +204,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAnimationGroupCall5 call = reinterpret_cast<CuteQAnimationGroupCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall5 cuteCall = reinterpret_cast<CuteQAnimationGroupCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -217,10 +217,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAnimationGroupCall6 call = reinterpret_cast<CuteQAnimationGroupCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall6 cuteCall = reinterpret_cast<CuteQAnimationGroupCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -230,10 +230,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAnimationGroupCall7 call = reinterpret_cast<CuteQAnimationGroupCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall7 cuteCall = reinterpret_cast<CuteQAnimationGroupCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -243,10 +243,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAnimationGroupCall8 call = reinterpret_cast<CuteQAnimationGroupCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall8 cuteCall = reinterpret_cast<CuteQAnimationGroupCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -256,10 +256,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQAnimationGroupCall9 call = reinterpret_cast<CuteQAnimationGroupCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall9 cuteCall = reinterpret_cast<CuteQAnimationGroupCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -269,10 +269,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQAnimationGroupCall10 call = reinterpret_cast<CuteQAnimationGroupCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAnimationGroupCall10 cuteCall = reinterpret_cast<CuteQAnimationGroupCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -437,35 +437,12 @@ void ritual_ZN15QAnimationGroup5clearEv(QAnimationGroup *self) {
   self->clear();
 }
 
-//  QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAnimationGroup *ritual_ZN15QAnimationGroupC1ER22QAnimationGroupPrivateP7QObject(
-    QAnimationGroupPrivate *dd,
-    QObject *parent) {
-  return new CuteQAnimationGroup(*dd, parent);
-}
-
 //  bool QAnimationGroup::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN15QAnimationGroup5eventEP6QEvent(
     QAnimationGroup *self,
     QEvent *event) {
   return self->event(event);
-}
-
-//  QAnimationGroupPrivate *QAnimationGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QAnimationGroupPrivate *ritual_ZN15QAnimationGroup6d_funcEv(
-    QAnimationGroup *self) {
-  return self->d_func();
-}
-
-//  const QAnimationGroupPrivate *QAnimationGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAnimationGroupPrivate *ritual_ZNK15QAnimationGroup6d_funcEv(
-    const QAnimationGroup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQAnimationGroup, for the function named

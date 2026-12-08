@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QVariant
-  from . import QGeoCoordinate, QGeoPolygonPrivate
+  from . import QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,12 +47,11 @@ class QGeoPolygon(QGeoShape):
   -----------
 
   Every function of Qt's QGeoPolygon that has a ritual and that Python can
-  call so far, 20 names in all: 'setPerimeter', 'perimeter', 'addHole',
+  call so far, 19 names in all: 'setPerimeter', 'perimeter', 'addHole',
   'hole', 'holePath', 'removeHole', 'holesCount', 'translate', 'translated',
   'length', 'size', 'addCoordinate', 'insertCoordinate', 'replaceCoordinate',
   'coordinateAt', 'containsCoordinate', 'removeCoordinate', 'toString',
-  'd_func', '__rlshift__'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +60,13 @@ class QGeoPolygon(QGeoShape):
     C++ QGeoPolygon by it, and has no other use for it.
   - Qt's 'QGeoPolygon &QGeoPolygon::operator=(const QGeoPolygon &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QGeoPolygonPrivate *QGeoPolygon::d_func() const': takes in
-    Python what 'QGeoPolygonPrivate *QGeoPolygon::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoPolygon
     &polygon)': an operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  3 of the 33 functions Qt declares: 3 not a gap.
+  5 of the 33 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -713,21 +710,3 @@ class QGeoPolygon(QGeoShape):
     """
     #  void QGeoPolygon::removeCoordinate(qsizetype index)
     self.uglySide.call('ritual_ZN11QGeoPolygon16removeCoordinateEx', index)
-
-  def d_func(self) -> Optional[QGeoPolygonPrivate]:
-    """
-    Calls Qt's 'QGeoPolygonPrivate *QGeoPolygon::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeopolygon.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoPolygonPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoPolygonPrivate *QGeoPolygon::d_func()
-    address = self.uglySide.call('ritual_ZN11QGeoPolygon6d_funcEv')
-    from . import QGeoPolygonPrivate
-    return QGeoPolygonPrivate._cuteAt(address)

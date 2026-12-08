@@ -10,9 +10,6 @@
       "address", "address", "address"
     ],
     "ritual_ZNK20QDomDocumentFragment8nodeTypeEv": ["int", "address"],
-    "ritual_ZN20QDomDocumentFragmentC1EP27QDomDocumentFragmentPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN20QDomDocumentFragmentD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDomDocumentFragment": ["address"]
   }

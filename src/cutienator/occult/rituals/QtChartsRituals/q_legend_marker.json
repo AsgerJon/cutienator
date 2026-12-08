@@ -50,9 +50,6 @@
     "ritual_ZN13QLegendMarker12brushChangedEv": ["nothing", "address"],
     "ritual_ZN13QLegendMarker14visibleChangedEv": ["nothing", "address"],
     "ritual_ZN13QLegendMarker12shapeChangedEv": ["nothing", "address"],
-    "ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QLegendMarker": ["bool", "address", "chars", "address"],
     "ritual_method_list_QLegendMarker": ["address"],
     "ritual_list_make_QLegendMarker_ptr": ["address"],

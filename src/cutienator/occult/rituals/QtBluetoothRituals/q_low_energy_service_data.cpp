@@ -6,6 +6,7 @@
 #include <QtBluetooth/qlowenergyservice.h>
 #include <QtBluetooth/qlowenergycharacteristicdata.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLowEnergyServiceData::QLowEnergyServiceData()
 extern "C" Q_DECL_EXPORT
@@ -150,21 +151,6 @@ void ritual_ZN21QLowEnergyServiceData4swapERS_(
     QLowEnergyServiceData *other) {
   self->swap(*other);
 }
-
-//  bool QLowEnergyServiceData::equals(const QLowEnergyServiceData &a, const
-//      QLowEnergyServiceData &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN21QLowEnergyServiceData6equalsERKS_S1_(
-    const QLowEnergyServiceData *a,
-    const QLowEnergyServiceData *b) {
-  return QLowEnergyServiceData::equals(*a, *b);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QLowEnergyServiceData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

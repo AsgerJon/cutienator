@@ -111,22 +111,22 @@ public:
   QWaylandQuickShellIntegration *createIntegration(
       QWaylandQuickShellSurfaceItem *item) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall0 call = reinterpret_cast<CuteQWaylandShellSurfaceCall0>(taken[0]);
-      void * given = call(this, item, &handled);
-      if (handled) return static_cast<QWaylandQuickShellIntegration *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandQuickShellIntegration *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
   //  Qt::WindowType QWaylandShellSurface::windowType() const
   Qt::WindowType windowType() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall1 call = reinterpret_cast<CuteQWaylandShellSurfaceCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::WindowType>(given);
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowType>(cuteGiven);
     }
     return QWaylandShellSurface::windowType();
   }
@@ -134,10 +134,10 @@ public:
   //  void QWaylandCompositorExtension::initialize()
   void initialize() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall2 call = reinterpret_cast<CuteQWaylandShellSurfaceCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall2 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandCompositorExtension::initialize();
   }
@@ -146,22 +146,22 @@ public:
   //      *QWaylandCompositorExtension::extensionInterface() const
   const struct wl_interface *extensionInterface() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall3 call = reinterpret_cast<CuteQWaylandShellSurfaceCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const struct wl_interface *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall3 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QWaylandCompositorExtension::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall4 call = reinterpret_cast<CuteQWaylandShellSurfaceCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall4 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaylandCompositorExtension::event(event);
   }
@@ -171,10 +171,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall5 call = reinterpret_cast<CuteQWaylandShellSurfaceCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall5 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -184,10 +184,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall6 call = reinterpret_cast<CuteQWaylandShellSurfaceCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall6 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -197,10 +197,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall7 call = reinterpret_cast<CuteQWaylandShellSurfaceCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall7 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -210,10 +210,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall8 call = reinterpret_cast<CuteQWaylandShellSurfaceCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall8 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -223,10 +223,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall9 call = reinterpret_cast<CuteQWaylandShellSurfaceCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall9 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -236,10 +236,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWaylandShellSurfaceCall10 call = reinterpret_cast<CuteQWaylandShellSurfaceCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandShellSurfaceCall10 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -329,27 +329,6 @@ QString *ritual_ZN20QWaylandShellSurface2trEPKcS1_i(
   return new QString(QWaylandShellSurface::tr(s, c, n));
 }
 
-//  QWaylandShellSurfacePrivate *QWaylandShellSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandShellSurfacePrivate *ritual_ZN20QWaylandShellSurface6d_funcEv(
-    QWaylandShellSurface *self) {
-  return self->d_func();
-}
-
-//  const QWaylandShellSurfacePrivate *QWaylandShellSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandShellSurfacePrivate *ritual_ZNK20QWaylandShellSurface6d_funcEv(
-    const QWaylandShellSurface *self) {
-  return self->d_func();
-}
-
-//  void QWaylandShellSurface::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QWaylandShellSurface24qt_qmlMarker_uncreatableEv(
-    QWaylandShellSurface *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
 #if QT_CONFIG(wayland_compositor_quick)
 //  QWaylandQuickShellIntegration
 //      *QWaylandShellSurface::createIntegration(QWaylandQuickShellSurfaceIte
@@ -381,23 +360,6 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK20QWaylandShellSurface7isModalEv(
     const QWaylandShellSurface *self) {
   return self->isModal();
-}
-
-//  QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
-//      &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandShellSurface *ritual_ZN20QWaylandShellSurfaceC1ER27QWaylandShellSurfacePrivate(
-    QWaylandShellSurfacePrivate *dd) {
-  return new CuteQWaylandShellSurface(*dd);
-}
-
-//  QWaylandShellSurface::QWaylandShellSurface(QWaylandObject *container,
-//      QWaylandShellSurfacePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandShellSurface *ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObjectR27QWaylandShellSurfacePrivate(
-    QWaylandObject *container,
-    QWaylandShellSurfacePrivate *dd) {
-  return new CuteQWaylandShellSurface(container, *dd);
 }
 
 //  void QWaylandShellSurface::setModal(bool newModal)

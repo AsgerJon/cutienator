@@ -58,8 +58,6 @@
     "ritual_ZN21QMouseEventTransition20bindableModifierMaskEv": [
       "address", "address"
     ],
-    "ritual_ZN21QMouseEventTransition6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QMouseEventTransition6d_funcEv": ["address", "address"],
     "ritual_drop_QMouseEventTransition__QBindable_Qt_MouseButton": [
       "nothing", "address"
     ],

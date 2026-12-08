@@ -9,6 +9,7 @@
 #include <QtGui/qpixmap.h>
 #include <QtGui/qcolor.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1104,20 +1105,6 @@ void ritual_ZN13QSplashScreen15mousePressEventEP11QMouseEvent(
     QSplashScreen *self,
     QMouseEvent *a0) {
   self->mousePressEvent(a0);
-}
-
-//  QSplashScreenPrivate *QSplashScreen::d_func()
-extern "C" Q_DECL_EXPORT
-QSplashScreenPrivate *ritual_ZN13QSplashScreen6d_funcEv(
-    QSplashScreen *self) {
-  return self->d_func();
-}
-
-//  const QSplashScreenPrivate *QSplashScreen::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSplashScreenPrivate *ritual_ZNK13QSplashScreen6d_funcEv(
-    const QSplashScreen *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSplashScreen, for the function named by

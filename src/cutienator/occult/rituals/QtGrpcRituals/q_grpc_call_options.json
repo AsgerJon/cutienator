@@ -63,8 +63,6 @@
     "ritual_Zls6QDebugRK16QGrpcCallOptions": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QGrpcCallOptions6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QGrpcCallOptions6d_funcEv": ["address", "address"],
     "ritual_drop_QGrpcCallOptions__std_optional_std_chrono_milliseconds": [
       "nothing", "address"
     ],

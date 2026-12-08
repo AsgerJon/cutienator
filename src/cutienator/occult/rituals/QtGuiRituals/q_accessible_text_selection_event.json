@@ -20,9 +20,6 @@
     "ritual_ZNK29QAccessibleTextSelectionEvent12selectionEndEv": [
       "int", "address"
     ],
-    "ritual_take_QAccessibleTextSelectionEvent": [
-      "bool", "address", "chars", "address"
-    ],
     "ritual_get_29QAccessibleTextSelectionEvent16m_selectionStart": [
       "int", "address"
     ],
@@ -34,6 +31,9 @@
     ],
     "ritual_set_29QAccessibleTextSelectionEvent14m_selectionEnd": [
       "nothing", "address", "int"
+    ],
+    "ritual_take_QAccessibleTextSelectionEvent": [
+      "bool", "address", "chars", "address"
     ],
     "ritual_meta_type_QAccessibleTextSelectionEvent": ["address"]
   }

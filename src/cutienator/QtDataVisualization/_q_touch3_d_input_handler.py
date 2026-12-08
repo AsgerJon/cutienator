@@ -210,7 +210,7 @@ class QTouch3DInputHandler(Q3DInputHandler):
     #  QTouch3DInputHandler::QTouch3DInputHandler(QObject *parent)
     self._noteCreation(QTouch3DInputHandler, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN20QTouch3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,7 @@
 #include <QtCore/qurl.h>
 #include <QtNfc/qndefnfcurirecord.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QNdefNfcSmartPosterRecord::QNdefNfcSmartPosterRecord()
 extern "C" Q_DECL_EXPORT
@@ -318,44 +319,6 @@ void ritual_ZN25QNdefNfcSmartPosterRecord11setTypeInfoERK7QString(
     const QString *type) {
   self->setTypeInfo(*type);
 }
-
-//  void QNdefNfcSmartPosterRecord::cleanup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QNdefNfcSmartPosterRecord7cleanupEv(
-    QNdefNfcSmartPosterRecord *self) {
-  self->cleanup();
-}
-
-//  void QNdefNfcSmartPosterRecord::convertToPayload()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QNdefNfcSmartPosterRecord16convertToPayloadEv(
-    QNdefNfcSmartPosterRecord *self) {
-  self->convertToPayload();
-}
-
-//  bool QNdefNfcSmartPosterRecord::addTitleInternal(const QNdefNfcTextRecord
-//      &text)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN25QNdefNfcSmartPosterRecord16addTitleInternalERK18QNdefNfcTextRecord(
-    QNdefNfcSmartPosterRecord *self,
-    const QNdefNfcTextRecord *text) {
-  return self->addTitleInternal(*text);
-}
-
-//  void QNdefNfcSmartPosterRecord::addIconInternal(const QNdefNfcIconRecord
-//      &icon)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QNdefNfcSmartPosterRecord15addIconInternalERK18QNdefNfcIconRecord(
-    QNdefNfcSmartPosterRecord *self,
-    const QNdefNfcIconRecord *icon) {
-  self->addIconInternal(*icon);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QNdefNfcSmartPosterRecord, as QMetaType::fromType gives
 //      it

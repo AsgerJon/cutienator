@@ -4,7 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qjsonvalue.h>
-#include <QtCore/qcompare.h>
+#include <QtCore/qmetatype.h>
 
 //  QJsonObject::iterator::iterator()
 extern "C" Q_DECL_EXPORT
@@ -153,48 +153,6 @@ qsizetype ritual_ZNK11QJsonObject8iteratormiES0_(
     const QJsonObject::iterator *self,
     const QJsonObject::iterator *j) {
   return self->operator-(*j);
-}
-
-//  bool QJsonObject::iterator::comparesEqual_helper(const iterator &lhs,
-//      const iterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_S2_(
-    const QJsonObject::iterator *lhs,
-    const QJsonObject::iterator *rhs) {
-  return QJsonObject::iterator::comparesEqual_helper(*lhs, *rhs);
-}
-
-//  bool QJsonObject::iterator::comparesEqual_helper(const iterator &lhs,
-//      const const_iterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_RKNS_14const_iteratorE(
-    const QJsonObject::iterator *lhs,
-    const QJsonObject::const_iterator *rhs) {
-  return QJsonObject::iterator::comparesEqual_helper(*lhs, *rhs);
-}
-
-//  Qt::strong_ordering QJsonObject::iterator::compareThreeWay_helper(const
-//      iterator &lhs, const iterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_S2_(
-    const QJsonObject::iterator *lhs,
-    const QJsonObject::iterator *rhs) {
-  return new Qt::strong_ordering(
-      QJsonObject::iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
-
-//  Qt::strong_ordering QJsonObject::iterator::compareThreeWay_helper(const
-//      iterator &lhs, const const_iterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_RKNS_14const_iteratorE(
-    const QJsonObject::iterator *lhs,
-    const QJsonObject::const_iterator *rhs) {
-  return new Qt::strong_ordering(
-      QJsonObject::iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
 }
 
 //  bool operator==(const iterator &lhs, const iterator &rhs)
@@ -346,31 +304,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QJsonObject8iteratorD1Ev(QJsonObject::iterator *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QJsonValueRef QJsonObject::iterator::item
-extern "C" Q_DECL_EXPORT
-QJsonValueRef *ritual_get_11QJsonObject8iterator4item(
-    QJsonObject::iterator *self) {
-  return &self->item;
-}
-
-//  writes the data member QJsonValueRef QJsonObject::iterator::item
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QJsonObject8iterator4item(
-    QJsonObject::iterator *self,
-    const QJsonValueRef *value) {
-  self->item = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QJsonObject::iterator, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

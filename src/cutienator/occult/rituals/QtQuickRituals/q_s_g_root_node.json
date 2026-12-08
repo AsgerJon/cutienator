@@ -6,14 +6,7 @@
   "sigils": {
     "ritual_ZN11QSGRootNodeC1Ev": ["address"],
     "ritual_ZN11QSGRootNodeD1Ev": ["nothing", "address"],
-    "ritual_ZN11QSGRootNode16notifyNodeChangeEP7QSGNode6QFlagsINS0_13DirtyStateBitEE": [
-      "nothing", "address", "address", "int"
-    ],
     "ritual_take_QSGRootNode": ["bool", "address", "chars", "address"],
-    "ritual_get_11QSGRootNode11m_renderers": ["address", "address"],
-    "ritual_set_11QSGRootNode11m_renderers": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QSGRootNode": ["address"]
   }
 }

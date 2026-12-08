@@ -10,12 +10,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QMultiHash, QObject, QStringList
+from ..QtCore import QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,9 +44,7 @@ class QOpcUaProvider(QObject):
 
   Every function of Qt's QOpcUaProvider that has a ritual and that Python can
   call so far, 4 names in all: 'metaObject', 'tr', 'availableBackends',
-  'createClient'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QOpcUaProvider that Python can read are attributes, 1
-  in all: 'm_plugins'; see the section 'NAMESPACE'.
+  'createClient'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,32 +162,12 @@ class QOpcUaProvider(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpcUaProvider, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_plugins = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_plugins.GET
-  def _getM_plugins(self) -> QMultiHash[str, QOpcUaPlugin]:
-    """
-    Reads Qt's data member 'QMultiHash<QString, QOpcUaPlugin *>
-    QOpcUaProvider::m_plugins' in place: what it gives stands for the member
-    itself, and a change made through it changes this QOpcUaProvider. It
-    keeps this object alive while it is held.
-    """
-    #  reads the data member QMultiHash<QString, QOpcUaPlugin *>
-    #      QOpcUaProvider::m_plugins
-    address = self.uglySide.call('ritual_get_14QOpcUaProvider9m_plugins')
-    from . import QOpcUaPlugin
-    return QMultiHash[str, QOpcUaPlugin]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,24 +190,6 @@ class QOpcUaProvider(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_plugins.SET
-  def _setM_plugins(self, value: QMultiHash[str, QOpcUaPlugin]) -> None:
-    """
-    Writes Qt's data member 'QMultiHash<QString, QOpcUaPlugin *>
-    QOpcUaProvider::m_plugins'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QOpcUaPlugin
-    if isinstance(value, (list, tuple)):
-      value = QMultiHash[str, QOpcUaPlugin](value)
-    if not isinstance(value, QMultiHash[str, QOpcUaPlugin]):
-      raise TypeException('m_plugins', value, QMultiHash[str, QOpcUaPlugin])
-    #  writes the data member QMultiHash<QString, QOpcUaPlugin *>
-    #      QOpcUaProvider::m_plugins
-    self.uglySide.call(
-        'ritual_set_14QOpcUaProvider9m_plugins', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +223,7 @@ class QOpcUaProvider(QObject):
     #  QOpcUaProvider::QOpcUaProvider(QObject *parent)
     self._noteCreation(QOpcUaProvider, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN14QOpcUaProviderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

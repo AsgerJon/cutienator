@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -46,14 +45,12 @@ class QBluetoothLocalDevice(QObject):
   -----------
 
   Every function of Qt's QBluetoothLocalDevice that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'isValid',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'isValid',
   'requestPairing', 'pairingStatus', 'setHostMode', 'hostMode',
   'connectedDevices', 'powerOn', 'name', 'address', 'allDevices',
   'hostModeStateChanged', 'deviceConnected', 'deviceDisconnected',
-  'pairingFinished', 'errorOccurred', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QBluetoothLocalDevice
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'pairingFinished', 'errorOccurred'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,17 +61,11 @@ class QBluetoothLocalDevice(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QBluetoothLocalDevice::~QBluetoothLocalDevice()': the destructor:
     Python never removes a C++ QBluetoothLocalDevice.
-  - Qt's 'const QBluetoothLocalDevicePrivate *QBluetoothLocalDevice::d_func()
-    const': takes in Python what 'QBluetoothLocalDevicePrivate
-    *QBluetoothLocalDevice::d_func()' takes.
-  - Qt's 'writes the data member QBluetoothLocalDevicePrivate *
-    QBluetoothLocalDevice::d_ptr': a data member of a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  4 of the 26 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -220,28 +211,12 @@ class QBluetoothLocalDevice(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothLocalDevice, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QBluetoothLocalDevicePrivate *
-    QBluetoothLocalDevice::d_ptr'.
-    """
-    #  reads the data member QBluetoothLocalDevicePrivate *
-    #      QBluetoothLocalDevice::d_ptr
-    return self.uglySide.call('ritual_get_21QBluetoothLocalDevice5d_ptr')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -443,7 +418,7 @@ class QBluetoothLocalDevice(QObject):
     #  QBluetoothLocalDevice::QBluetoothLocalDevice(QObject *parent)
     self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN21QBluetoothLocalDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QBluetoothAddress)
@@ -478,7 +453,7 @@ class QBluetoothLocalDevice(QObject):
     self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN21QBluetoothLocalDeviceC1ERK17QBluetoothAddressP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject'),
+        self._valueOf(address), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,20 +641,3 @@ class QBluetoothLocalDevice(QObject):
         'ritual_ZN21QBluetoothLocalDevice13errorOccurredENS_5ErrorE',
         error.value,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QBluetoothLocalDevicePrivate
-    *QBluetoothLocalDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothlocaldevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QBluetoothLocalDevicePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QBluetoothLocalDevicePrivate *QBluetoothLocalDevice::d_func()
-    return self.uglySide.call('ritual_ZN21QBluetoothLocalDevice6d_funcEv')

@@ -340,21 +340,7 @@ void ritual_ZN11QAudioInput12mutedChangedEb(QAudioInput *self, bool muted) {
   self->mutedChanged(muted);
 }
 
-//  QPlatformAudioInput *QAudioInput::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformAudioInput *ritual_ZNK11QAudioInput6handleEv(
-    const QAudioInput *self) {
-  return self->handle();
-}
 
-//  void QAudioInput::setDisconnectFunction(std::function<void ()>
-//      disconnectFunction)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE(
-    QAudioInput *self,
-    const std::function<void ()> *disconnectFunction) {
-  self->setDisconnectFunction(*disconnectFunction);
-}
 
 //  a Python function taken by a CuteQAudioInput, for the function named by
 //      the key
@@ -390,19 +376,7 @@ void ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QPlatformAudioInput * QAudioInput::d
-extern "C" Q_DECL_EXPORT
-QPlatformAudioInput *ritual_get_11QAudioInput1d(QAudioInput *self) {
-  return self->d;
-}
 
-//  writes the data member QPlatformAudioInput * QAudioInput::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QAudioInput1d(
-    QAudioInput *self,
-    QPlatformAudioInput *value) {
-  self->d = value;
-}
 
 //  void QAudioInput::setDisconnectFunction(std::function<void ()>
 //      disconnectFunction), written by hand on 2026-12-06, for

@@ -398,35 +398,9 @@ void ritual_ZN14QWindowCapture23maximumFrameRateChangedEv(
   self->maximumFrameRateChanged();
 }
 
-//  void QWindowCapture::setCaptureSession(QMediaCaptureSession
-//      *captureSession)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QWindowCapture17setCaptureSessionEP20QMediaCaptureSession(
-    QWindowCapture *self,
-    QMediaCaptureSession *captureSession) {
-  self->setCaptureSession(captureSession);
-}
 
-//  QPlatformSurfaceCapture *QWindowCapture::platformWindowCapture() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurfaceCapture *ritual_ZNK14QWindowCapture21platformWindowCaptureEv(
-    const QWindowCapture *self) {
-  return self->platformWindowCapture();
-}
 
-//  QWindowCapturePrivate *QWindowCapture::d_func()
-extern "C" Q_DECL_EXPORT
-QWindowCapturePrivate *ritual_ZN14QWindowCapture6d_funcEv(
-    QWindowCapture *self) {
-  return self->d_func();
-}
 
-//  const QWindowCapturePrivate *QWindowCapture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWindowCapturePrivate *ritual_ZNK14QWindowCapture6d_funcEv(
-    const QWindowCapture *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQWindowCapture, for the function named
 //      by the key

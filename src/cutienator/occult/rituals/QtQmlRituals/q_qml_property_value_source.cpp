@@ -4,6 +4,7 @@
 #include <QtQml/qqmlpropertyvaluesource.h>
 #include <QtQml/qqmlproperty.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlPropertyValueSource that Python can take functions over in. Every QQmlPropertyValueSource
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QQmlPropertyValueSource::setTarget(const QQmlProperty &a0)
   void setTarget(const QQmlProperty &a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlPropertyValueSourceCall0 call = reinterpret_cast<CuteQQmlPropertyValueSourceCall0>(taken[0]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlPropertyValueSourceCall0 cuteCall = reinterpret_cast<CuteQQmlPropertyValueSourceCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -62,12 +63,6 @@ bool ritual_take_QQmlPropertyValueSource(
     void *call) {
   return static_cast<CuteQQmlPropertyValueSource *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlPropertyValueSource, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

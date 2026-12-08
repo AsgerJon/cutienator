@@ -199,16 +199,6 @@ QMargins *ritual_ZorRK8QMarginsS1_(const QMargins *m1, const QMargins *m2) {
   return new QMargins(operator|(*m1, *m2));
 }
 
-//  QMargins::QMargins(Representation left, Representation top,
-//      Representation right, Representation bottom)
-extern "C" Q_DECL_EXPORT
-QMargins *ritual_ZN8QMarginsC1EN9QtPrivate16QCheckedIntegers11QCheckedIntIiNS1_13SafeCheckImplIiEENS1_18AssertReportPolicyEEES6_S6_S6_(
-    const QMargins::Representation *left,
-    const QMargins::Representation *top,
-    const QMargins::Representation *right,
-    const QMargins::Representation *bottom) {
-  return new QMargins(*left, *top, *right, *bottom);
-}
 
 //  bool operator==(const QMargins &lhs, const QMargins &rhs)
 extern "C" Q_DECL_EXPORT

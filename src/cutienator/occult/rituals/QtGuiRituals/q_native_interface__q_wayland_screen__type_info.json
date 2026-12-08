@@ -5,6 +5,9 @@
   ],
   "sigils": {
     "ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoC1Ev": ["address"],
+    "ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoC1ERKS1_": [
+      "address", "address"
+    ],
     "ritual_ZN16QNativeInterface14QWaylandScreen8TypeInfoD1Ev": [
       "nothing", "address"
     ],

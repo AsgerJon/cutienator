@@ -9,11 +9,11 @@
     "ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERK5QListI8QVariantE": [
       "address", "address"
     ],
-    "ritual_ZN21QBluetoothServiceInfo11AlternativeD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN21QBluetoothServiceInfo11AlternativeD1Ev": [
+      "nothing", "address"
     ],
     "ritual_meta_type_QBluetoothServiceInfo_Alternative": ["address"]
   }

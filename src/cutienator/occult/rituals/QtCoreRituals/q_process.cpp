@@ -1210,26 +1210,9 @@ qint64 ritual_ZN8QProcess9writeDataEPKcx(
   return self->writeData(data, len);
 }
 
-//  QProcessPrivate *QProcess::d_func()
-extern "C" Q_DECL_EXPORT
-QProcessPrivate *ritual_ZN8QProcess6d_funcEv(QProcess *self) {
-  return self->d_func();
-}
 
-//  const QProcessPrivate *QProcess::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProcessPrivate *ritual_ZNK8QProcess6d_funcEv(const QProcess *self) {
-  return self->d_func();
-}
 
 #if QT_VERSION < QT_VERSION_CHECK(7,0,0)
-//  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
-extern "C" Q_DECL_EXPORT
-QProcess::Use_setChildProcessModifier_Instead *ritual_ZN8QProcess17setupChildProcessEv(
-    QProcess *self) {
-  return new QProcess::Use_setChildProcessModifier_Instead(
-      self->setupChildProcess());
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 
 //  a Python function taken by a CuteQProcess, for the function named by the

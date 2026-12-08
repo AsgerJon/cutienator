@@ -88,11 +88,6 @@ bool ritual_ZneRK12QDomNodeListS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  int QDomNodeList::noexceptLength() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK12QDomNodeList14noexceptLengthEv(const QDomNodeList *self) {
-  return self->noexceptLength();
-}
 
 //  const_iterator QDomNodeList::begin() const
 extern "C" Q_DECL_EXPORT
@@ -164,12 +159,6 @@ QDomNodeList::const_iterator *ritual_ZNK12QDomNodeList8constEndEv(
   return new QDomNodeList::const_iterator(self->constEnd());
 }
 
-//  QDomNodeList::QDomNodeList(QDomNodeListPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomNodeList *ritual_ZN12QDomNodeListC1EP19QDomNodeListPrivate(
-    QDomNodeListPrivate *a0) {
-  return new QDomNodeList(a0);
-}
 
 //  a QDomNodeList::const_iterator a ritual of QDomNodeList gave
 extern "C" Q_DECL_EXPORT
@@ -195,19 +184,7 @@ void ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator(
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
 
-//  reads the data member QDomNodeListPrivate * QDomNodeList::impl
-extern "C" Q_DECL_EXPORT
-QDomNodeListPrivate *ritual_get_12QDomNodeList4impl(QDomNodeList *self) {
-  return self->impl;
-}
 
-//  writes the data member QDomNodeListPrivate * QDomNodeList::impl
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QDomNodeList4impl(
-    QDomNodeList *self,
-    QDomNodeListPrivate *value) {
-  self->impl = value;
-}
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)

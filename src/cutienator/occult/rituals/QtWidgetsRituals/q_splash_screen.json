@@ -44,8 +44,6 @@
     "ritual_ZN13QSplashScreen15mousePressEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13QSplashScreen6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QSplashScreen6d_funcEv": ["address", "address"],
     "ritual_take_QSplashScreen": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSplashScreen": ["address"],
     "ritual_own_ZN13QSplashScreen5eventEP6QEvent": [

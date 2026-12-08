@@ -18,8 +18,6 @@
     "ritual_ZN20QHorizontalBarSeriesC1EP7QObject": ["address", "address"],
     "ritual_ZN20QHorizontalBarSeriesD1Ev": ["nothing", "address"],
     "ritual_ZNK20QHorizontalBarSeries4typeEv": ["int", "address"],
-    "ritual_ZN20QHorizontalBarSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QHorizontalBarSeries6d_funcEv": ["address", "address"],
     "ritual_take_QHorizontalBarSeries": [
       "bool", "address", "chars", "address"
     ],

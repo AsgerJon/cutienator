@@ -82,10 +82,6 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     never reaches C++.
   """
 
-  #  The enums Qt writes inside QProtobufRepeatedIterator, each a class in
-  #  here as in C++, and the names Qt has for the combinations of its flags
-  #  enums.
-
   class Operation(CuteNum, scoped=True):
     """
     The enum 'QProtobufRepeatedIterator::Operation' of Qt, with the 5 names
@@ -116,29 +112,12 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QProtobufRepeatedIterator, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_impl.GET
-  def _getM_impl(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QProtobufRepeatedIterator::ImplFn
-    QProtobufRepeatedIterator::m_impl'.
-    """
-    #  reads the data member ImplFn QProtobufRepeatedIterator::m_impl
-    return self.uglySide.call(
-        'ritual_get_25QProtobufRepeatedIterator6m_impl',
-    )
 
   def isValid(self) -> bool:
     """

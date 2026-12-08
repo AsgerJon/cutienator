@@ -21,8 +21,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QDtlsPrivate, QHostAddress, QSslCipher, QSslConfiguration
-  from . import QSslError, QSslPreSharedKeyAuthenticator, QUdpSocket
+  from . import QHostAddress, QSslCipher, QSslConfiguration, QSslError
+  from . import QSslPreSharedKeyAuthenticator, QUdpSocket
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +51,7 @@ class QDtls(QObject):
   -----------
 
   Every function of Qt's QDtls that has a ritual and that Python can call so
-  far, 34 names in all: 'metaObject', 'tr', 'setPeer',
+  far, 31 names in all: 'metaObject', 'tr', 'setPeer',
   'setPeerVerificationName', 'peerAddress', 'peerPort',
   'peerVerificationName', 'sslMode', 'setMtuHint', 'mtuHint',
   'setCookieGeneratorParameters', 'cookieGeneratorParameters',
@@ -60,8 +60,8 @@ class QDtls(QObject):
   'shutdown', 'isConnectionEncrypted', 'sessionCipher', 'sessionProtocol',
   'writeDatagramEncrypted', 'decryptDatagram', 'dtlsError',
   'dtlsErrorString', 'peerVerificationErrors', 'ignoreVerificationErrors',
-  'pskRequired', 'handshakeTimeout', 'startHandshake', 'continueHandshake',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'pskRequired', 'handshakeTimeout'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,13 +71,11 @@ class QDtls(QObject):
   - Qt's 'int QDtls::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
   - Qt's 'QDtls::~QDtls()': the destructor: Python never removes a C++ QDtls.
-  - Qt's 'const QDtlsPrivate *QDtls::d_func() const': takes in Python what
-    'QDtlsPrivate *QDtls::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 45 functions Qt declares: 4 forbidden; 2 not a gap.
+  10 of the 45 functions Qt declares: 6 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -584,7 +582,7 @@ class QDtls(QObject):
     #  QDtls::QDtls(QSslSocket::SslMode mode, QObject *parent)
     self._noteCreation(QDtls, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5QDtlsC1EN10QSslSocket7SslModeEP7QObject',
-        mode.value, self._addressOf(parent, 'QObject'),
+        mode.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,83 +854,3 @@ class QDtls(QObject):
     """
     #  void QDtls::handshakeTimeout()
     self.uglySide.call('ritual_ZN5QDtls16handshakeTimeoutEv')
-
-  @overload(QUdpSocket, QByteArray)
-  @overload(NoneType, QByteArray)
-  def startHandshake(
-      self,
-      socket: Optional[QUdpSocket],
-      dgram: QByteArray,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QDtls::startHandshake(QUdpSocket *socket, const
-    QByteArray &dgram)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdtls.html#startHandshake
-
-    Parameters
-    ----------
-
-    socket : Optional[QUdpSocket]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    dgram : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-    """
-    #  bool QDtls::startHandshake(QUdpSocket *socket, const QByteArray
-    #      &dgram)
-    return self.uglySide.call(
-        'ritual_ZN5QDtls14startHandshakeEP10QUdpSocketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
-
-  @overload(QUdpSocket, QByteArray)
-  @overload(NoneType, QByteArray)
-  def continueHandshake(
-      self,
-      socket: Optional[QUdpSocket],
-      dgram: QByteArray,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QDtls::continueHandshake(QUdpSocket *socket, const
-    QByteArray &dgram)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdtls.html#continueHandshake
-
-    Parameters
-    ----------
-
-    socket : Optional[QUdpSocket]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    dgram : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-    """
-    #  bool QDtls::continueHandshake(QUdpSocket *socket, const QByteArray
-    #      &dgram)
-    return self.uglySide.call(
-        'ritual_ZN5QDtls17continueHandshakeEP10QUdpSocketRK10QByteArray',
-        self._addressOf(socket), self._valueOf(dgram),
-    )
-
-  def d_func(self) -> Optional[QDtlsPrivate]:
-    """
-    Calls Qt's 'QDtlsPrivate *QDtls::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdtls.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDtlsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDtlsPrivate *QDtls::d_func()
-    address = self.uglySide.call('ritual_ZN5QDtls6d_funcEv')
-    from . import QDtlsPrivate
-    return QDtlsPrivate._cuteAt(address)

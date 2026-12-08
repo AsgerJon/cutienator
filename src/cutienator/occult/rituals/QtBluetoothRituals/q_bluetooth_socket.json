@@ -15,8 +15,6 @@
     "ritual_ZN16QBluetoothSocket2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QBluetoothSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QBluetoothSocket6d_funcEv": ["address", "address"],
     "ritual_ZN16QBluetoothSocketC1EN21QBluetoothServiceInfo8ProtocolEP7QObject": [
       "address", "int", "address"
     ],
@@ -90,15 +88,6 @@
     "ritual_ZN16QBluetoothSocket17doDeviceDiscoveryERK21QBluetoothServiceInfo6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN16QBluetoothSocket17serviceDiscoveredERK21QBluetoothServiceInfo": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN16QBluetoothSocket17discoveryFinishedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN16QBluetoothSocketC1EP27QBluetoothSocketBasePrivateN21QBluetoothServiceInfo8ProtocolEP7QObject": [
-      "address", "address", "int", "address"
-    ],
     "ritual_take_QBluetoothSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBluetoothSocket": ["address"],
     "ritual_own_ZN16QBluetoothSocket5closeEv": ["nothing", "address"],
@@ -113,8 +102,6 @@
     "ritual_own_ZN16QBluetoothSocket8readDataEPcx": [
       "long long", "address", "address", "long long"
     ],
-    "ritual_get_16QBluetoothSocket5d_ptr": ["address", "address"],
-    "ritual_set_16QBluetoothSocket5d_ptr": ["nothing", "address", "address"],
     "ritual_own_ZN16QBluetoothSocket9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ]

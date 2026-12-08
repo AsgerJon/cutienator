@@ -15,8 +15,6 @@
     "ritual_ZN19QPrintPreviewWidget2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QPrintPreviewWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QPrintPreviewWidget6d_funcEv": ["address", "address"],
     "ritual_ZN19QPrintPreviewWidgetC1EP8QPrinterP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
       "address", "address", "address", "int"
     ],

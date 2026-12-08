@@ -103,11 +103,6 @@
     "ritual_ZN8Qt3DCore10QTransform18worldMatrixChangedERK10QMatrix4x4": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore10QTransformC1ERNS_17QTransformPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore10QTransform6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore10QTransform6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QTransform": [
       "bool", "address", "chars", "address"
     ],

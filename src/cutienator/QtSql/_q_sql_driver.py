@@ -21,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QSqlDriverPrivate, QSqlError, QSqlField, QSqlIndex
-  from . import QSqlRecord, QSqlResult
+  from . import QSqlError, QSqlField, QSqlIndex, QSqlRecord, QSqlResult
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QSqlDriverPrivate = WAIT['QSqlDriverPrivate']
   QSqlError = WAIT['QSqlError']
   QSqlField = WAIT['QSqlField']
   QSqlRecord = WAIT['QSqlRecord']
@@ -50,16 +48,16 @@ class QSqlDriver(QObject):
   -----------
 
   Every function of Qt's QSqlDriver that has a ritual and that Python can
-  call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'isOpen',
-  'isOpenError', 'beginTransaction', 'commitTransaction',
-  'rollbackTransaction', 'tables', 'primaryIndex', 'record', 'formatValue',
-  'escapeIdentifier', 'sqlStatement', 'lastError', 'handle', 'hasFeature',
-  'close', 'createResult', 'open', 'subscribeToNotification',
+  call so far, 34 names in all: 'metaObject', 'tr', 'isOpen', 'isOpenError',
+  'beginTransaction', 'commitTransaction', 'rollbackTransaction', 'tables',
+  'primaryIndex', 'record', 'formatValue', 'escapeIdentifier',
+  'sqlStatement', 'lastError', 'handle', 'hasFeature', 'close',
+  'createResult', 'open', 'subscribeToNotification',
   'unsubscribeFromNotification', 'subscribedToNotifications',
   'isIdentifierEscaped', 'stripDelimiters', 'setNumericalPrecisionPolicy',
   'numericalPrecisionPolicy', 'dbmsType', 'maximumIdentifierLength',
   'connectionName', 'cancelQuery', 'notification', 'setOpen', 'setOpenError',
-  'setLastError'. It can be made from Python, in 2 ways; see '__init__'.
+  'setLastError'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +66,13 @@ class QSqlDriver(QObject):
     inner workings.
   - Qt's 'int QSqlDriver::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSqlDriverPrivate *QSqlDriver::d_func() const': takes in
-    Python what 'QSqlDriverPrivate *QSqlDriver::d_func()' takes.
   - Qt's 'QSqlDriver::~QSqlDriver()': the destructor: Python never removes a
     C++ QSqlDriver.
 
   What has no ritual
   ------------------
 
-  4 of the 45 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 45 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -221,12 +217,6 @@ class QSqlDriver(QObject):
   #  The signals Qt declares in QSqlDriver, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('notification',)
-
-  #  What C++ makes a QSqlDriver of, unasked, where a QSqlDriver is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QSqlDriver is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QSqlDriverPrivate',)
 
   #  A C++ QSqlDriver Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -1024,38 +1014,7 @@ class QSqlDriver(QObject):
     #  QSqlDriver::QSqlDriver(QObject *parent)
     self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN10QSqlDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSqlDriverPrivate)
-  @overload(QSqlDriverPrivate, QObject)
-  @overload(QSqlDriverPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QSqlDriverPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QSqlDriver::QSqlDriver(QSqlDriverPrivate
-    &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#QSqlDriver
-
-    Parameters
-    ----------
-
-    dd : QSqlDriverPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSqlDriver::QSqlDriver(QSqlDriverPrivate &dd, QObject *parent)
-    self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1077,24 +1036,6 @@ class QSqlDriver(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSqlDriverPrivate]:
-    """
-    Calls Qt's 'QSqlDriverPrivate *QSqlDriver::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqldriver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSqlDriverPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSqlDriverPrivate *QSqlDriver::d_func()
-    address = self.uglySide.call('ritual_ZN10QSqlDriver6d_funcEv')
-    from . import QSqlDriverPrivate
-    return QSqlDriverPrivate._cuteAt(address)
 
   def beginTransaction(self) -> bool:
     """

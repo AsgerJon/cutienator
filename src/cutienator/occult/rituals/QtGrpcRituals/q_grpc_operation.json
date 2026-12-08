@@ -45,8 +45,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN14QGrpcOperation10writesDoneEv": ["nothing", "address"],
-    "ritual_ZN14QGrpcOperation6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QGrpcOperation6d_funcEv": ["address", "address"],
     "ritual_ZN14QGrpcOperation5eventEP6QEvent": [
       "bool", "address", "address"
     ],

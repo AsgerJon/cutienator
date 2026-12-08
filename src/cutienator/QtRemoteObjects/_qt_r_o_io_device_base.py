@@ -14,19 +14,17 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject, QSet
+from ..QtCore import QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
-  from . import QtROIoDeviceBasePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QtROIoDeviceBasePrivate = WAIT['QtROIoDeviceBasePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,11 +43,11 @@ class QtROIoDeviceBase(QObject):
   -----------
 
   Every function of Qt's QtROIoDeviceBase that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'write', 'isOpen',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'write', 'isOpen',
   'close', 'bytesAvailable', 'connection', 'initializeDataStream',
   'isClosing', 'addSource', 'removeSource', 'remoteObjects', 'readyRead',
-  'disconnected', 'deviceType', 'doClose', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'disconnected', 'deviceType', 'doClose'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +62,11 @@ class QtROIoDeviceBase(QObject):
     QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
     QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
     which has no cute class yet.
-  - Qt's 'const QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func() const':
-    takes in Python what 'QtROIoDeviceBasePrivate
-    *QtROIoDeviceBase::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 29 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -363,41 +358,7 @@ class QtROIoDeviceBase(QObject):
     #  QtROIoDeviceBase::QtROIoDeviceBase(QObject *parent)
     self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16QtROIoDeviceBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QtROIoDeviceBasePrivate, QObject)
-  @overload(QtROIoDeviceBasePrivate, NoneType)
-  def __init__(
-      self,
-      dptr: QtROIoDeviceBasePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtroiodevicebase.html#QtROIoDeviceBase
-
-    Parameters
-    ----------
-
-    dptr : QtROIoDeviceBasePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0,
-    #      QObject *parent)
-    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject',
-        self._addressOf(dptr), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,24 +512,6 @@ class QtROIoDeviceBase(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#doClose
     """
 
-  def d_func(self) -> Optional[QtROIoDeviceBasePrivate]:
-    """
-    Calls Qt's 'QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtroiodevicebase.html#d_func
-
-    Returns
-    -------
-
-    Optional[QtROIoDeviceBasePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func()
-    address = self.uglySide.call('ritual_ZN16QtROIoDeviceBase6d_funcEv')
-    from . import QtROIoDeviceBasePrivate
-    return QtROIoDeviceBasePrivate._cuteAt(address)
-
   @staticmethod
   def read(*__, **_) -> Never:
     """
@@ -583,47 +526,3 @@ class QtROIoDeviceBase(QObject):
         " &a0, QString &a1)': names "
         "'QtRemoteObjects::QRemoteObjectPacketTypeEnum', which has no cute "
         "class yet.")
-
-
-#  Qt's 'QSet<QtROIoDeviceBase *>': the set of QtROIoDeviceBase, which
-#  'QSet[QtROIoDeviceBase]' gives. It is made here, so that there is one as
-#  soon as there can be a QtROIoDeviceBase.
-QSet.createSpecialization(
-    QtROIoDeviceBase, 'address',
-    make='ritual_qset_make_QtROIoDeviceBase_ptr',
-    add='ritual_qset_add_QtROIoDeviceBase_ptr',
-    size='ritual_qset_size_QtROIoDeviceBase_ptr',
-    at='ritual_qset_at_QtROIoDeviceBase_ptr',
-    drop='ritual_qset_drop_QtROIoDeviceBase_ptr',
-)
-
-
-#  Qt's 'QList<QtROIoDeviceBase *>': the list of QtROIoDeviceBase, which
-#  'QList[QtROIoDeviceBase]' gives. It is made here, so that there is one as
-#  soon as there can be a QtROIoDeviceBase.
-QList.createSpecialization(
-    QtROIoDeviceBase, 'address',
-    make='ritual_list_make_QtROIoDeviceBase_ptr',
-    add='ritual_list_add_QtROIoDeviceBase_ptr',
-    size='ritual_list_size_QtROIoDeviceBase_ptr',
-    at='ritual_list_at_QtROIoDeviceBase_ptr',
-    drop='ritual_list_drop_QtROIoDeviceBase_ptr',
-)
-
-
-#  Qt's 'QHash<QtROIoDeviceBase *, QUrl>', which 'QHash[QtROIoDeviceBase,
-#  QUrl]' gives. It is completed here, in the file of the class whose rituals
-#  it has.
-from ..QtCore import QUrl
-QHash.createSpecialization(
-    QtROIoDeviceBase, QUrl, 'value',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QtROIoDeviceBase_ptr_QUrl',
-    put='ritual_map_put_QHash_QtROIoDeviceBase_ptr_QUrl',
-    size='ritual_map_size_QHash_QtROIoDeviceBase_ptr_QUrl',
-    key='ritual_map_key_QHash_QtROIoDeviceBase_ptr_QUrl',
-    value='ritual_map_value_QHash_QtROIoDeviceBase_ptr_QUrl',
-    has='ritual_map_has_QHash_QtROIoDeviceBase_ptr_QUrl',
-    get='ritual_map_get_QHash_QtROIoDeviceBase_ptr_QUrl',
-    drop='ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl',
-)

@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList
+from ..QtCore import QList
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,12 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QPoint, QSize, QTimerEvent
   from ..QtGui import QFocusEvent, QIcon, QKeyEvent, QKeySequence
   from ..QtGui import QMouseEvent, QPaintEvent
-  from . import QAbstractButtonPrivate, QButtonGroup
+  from . import QButtonGroup
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractButtonPrivate = WAIT['QAbstractButtonPrivate']
   QEvent = WAIT['QEvent']
   QFocusEvent = WAIT['QFocusEvent']
   QIcon = WAIT['QIcon']
@@ -56,7 +55,7 @@ class QAbstractButton(QWidget):
   -----------
 
   Every function of Qt's QAbstractButton that has a ritual and that Python
-  can call so far, 47 names in all: 'metaObject', 'tr', 'setText', 'text',
+  can call so far, 46 names in all: 'metaObject', 'tr', 'setText', 'text',
   'setIcon', 'icon', 'iconSize', 'setShortcut', 'shortcut', 'setCheckable',
   'isCheckable', 'isChecked', 'setDown', 'isDown', 'setAutoRepeat',
   'autoRepeat', 'setAutoRepeatDelay', 'autoRepeatDelay',
@@ -66,8 +65,7 @@ class QAbstractButton(QWidget):
   'hitButton', 'checkStateSet', 'nextCheckState', 'event', 'keyPressEvent',
   'keyReleaseEvent', 'mousePressEvent', 'mouseReleaseEvent',
   'mouseMoveEvent', 'focusInEvent', 'focusOutEvent', 'changeEvent',
-  'timerEvent', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'timerEvent'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,14 +76,11 @@ class QAbstractButton(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractButton::~QAbstractButton()': the destructor: Python never
     removes a C++ QAbstractButton.
-  - Qt's 'const QAbstractButtonPrivate *QAbstractButton::d_func() const':
-    takes in Python what 'QAbstractButtonPrivate *QAbstractButton::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 57 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 57 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -160,12 +155,6 @@ class QAbstractButton(QWidget):
   #  The signals Qt declares in QAbstractButton, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = ('pressed', 'released', 'clicked', 'toggled')
-
-  #  What C++ makes a QAbstractButton of, unasked, where a QAbstractButton is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QAbstractButton is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractButtonPrivate',)
 
   #  A C++ QAbstractButton Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -638,41 +627,6 @@ class QAbstractButton(QWidget):
         self._addressOf(parent),
     ))
 
-  @overload(QAbstractButtonPrivate)
-  @overload(QAbstractButtonPrivate, QWidget)
-  @overload(QAbstractButtonPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractButtonPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractbutton.html#QAbstractButton
-
-    Parameters
-    ----------
-
-    dd : QAbstractButtonPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
-    #      *parent)
-    self._noteCreation(QAbstractButton, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1034,24 +988,6 @@ class QAbstractButton(QWidget):
       ritual = 'ritual_own_ZN15QAbstractButton10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
-  def d_func(self) -> Optional[QAbstractButtonPrivate]:
-    """
-    Calls Qt's 'QAbstractButtonPrivate *QAbstractButton::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractbutton.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractButtonPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractButtonPrivate *QAbstractButton::d_func()
-    address = self.uglySide.call('ritual_ZN15QAbstractButton6d_funcEv')
-    from . import QAbstractButtonPrivate
-    return QAbstractButtonPrivate._cuteAt(address)
-
 
 #  Qt's 'QList<QAbstractButton *>': the list of QAbstractButton, which
 #  'QList[QAbstractButton]' gives. It is made here, so that there is one as
@@ -1063,21 +999,4 @@ QList.createSpecialization(
     size='ritual_list_size_QAbstractButton_ptr',
     at='ritual_list_at_QAbstractButton_ptr',
     drop='ritual_list_drop_QAbstractButton_ptr',
-)
-
-
-#  Qt's 'QHash<QAbstractButton *, int>', which 'QHash[QAbstractButton, int]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QHash.createSpecialization(
-    QAbstractButton, int, 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QAbstractButton_ptr_int',
-    put='ritual_map_put_QHash_QAbstractButton_ptr_int',
-    size='ritual_map_size_QHash_QAbstractButton_ptr_int',
-    key='ritual_map_key_QHash_QAbstractButton_ptr_int',
-    value='ritual_map_value_QHash_QAbstractButton_ptr_int',
-    has='ritual_map_has_QHash_QAbstractButton_ptr_int',
-    get='ritual_map_get_QHash_QAbstractButton_ptr_int',
-    drop='ritual_map_drop_QHash_QAbstractButton_ptr_int',
 )

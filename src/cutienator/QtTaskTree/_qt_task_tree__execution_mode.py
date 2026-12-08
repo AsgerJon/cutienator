@@ -33,7 +33,7 @@ class ExecutionMode(QtTaskTree.GroupItem):
   -----------
 
   No function of Qt's QtTaskTree::ExecutionMode yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +41,11 @@ class ExecutionMode(QtTaskTree.GroupItem):
   - Qt's 'QtTaskTree::ExecutionMode::~ExecutionMode()': the destructor:
     Python removes its C++ QtTaskTree::ExecutionMode by it, and has no other
     use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -112,27 +117,6 @@ class ExecutionMode(QtTaskTree.GroupItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  def __init__(self, limit: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QtTaskTree::ExecutionMode::ExecutionMode(int limit)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-executionmode.html#ExecutionMode
-
-    Parameters
-    ----------
-
-    limit : int
-      Passed on as it is.
-    """
-    #  QtTaskTree::ExecutionMode::ExecutionMode(int limit)
-    self._noteCreation(ExecutionMode, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree13ExecutionModeC1Ei', limit,
-    ))
 
   @overload(THIS)
   def __init__(self, other: ExecutionMode) -> None:

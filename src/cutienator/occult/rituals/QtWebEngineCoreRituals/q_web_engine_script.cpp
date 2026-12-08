@@ -147,12 +147,6 @@ void ritual_ZN16QWebEngineScript4swapERS_(
   self->swap(*other);
 }
 
-//  QWebEngineScript::QWebEngineScript(const QtWebEngineCore::UserScript &a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineScript *ritual_ZN16QWebEngineScriptC1ERKN15QtWebEngineCore10UserScriptE(
-    const QtWebEngineCore::UserScript *a0) {
-  return new QWebEngineScript(*a0);
-}
 
 //  QList<QWebEngineScript>::QList()
 extern "C" Q_DECL_EXPORT

@@ -21,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QDebug
   from ..QtGui import QWindow
-  from . import QCapturableWindowPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCapturableWindowPrivate = WAIT['QCapturableWindowPrivate']
   QDebug = WAIT['QDebug']
   QWindow = WAIT['QWindow']
 
@@ -49,7 +47,7 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCapturableWindow that has a ritual and that Python
   can call so far, 6 names in all: 'swap', '__eq__', '__ne__', 'isValid',
-  'description', '__rlshift__'. It can be made from Python, in 4 ways; see
+  'description', '__rlshift__'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -68,7 +66,7 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  4 of the 17 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -323,34 +321,6 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN17QCapturableWindowC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QCapturableWindowPrivate)
-  def __init__(
-      self,
-      capturablePrivate: Optional[QCapturableWindowPrivate],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCapturableWindow::QCapturableWindow(QCapturableWindowPrivate
-    *capturablePrivate)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcapturablewindow.html#QCapturableWindow
-
-    Parameters
-    ----------
-
-    capturablePrivate : Optional[QCapturableWindowPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCapturableWindow::QCapturableWindow(QCapturableWindowPrivate
-    #      *capturablePrivate)
-    self._noteCreation(QCapturableWindow, lambda: Rituals.callFrom(
-        'QtMultimedia',
-        'ritual_ZN17QCapturableWindowC1EP24QCapturableWindowPrivate',
-        self._addressOf(capturablePrivate),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

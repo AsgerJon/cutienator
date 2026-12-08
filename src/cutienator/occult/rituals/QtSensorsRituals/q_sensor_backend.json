@@ -48,11 +48,6 @@
     "ritual_ZN14QSensorBackend11sensorErrorEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN14QSensorBackend11setReadingsEP14QSensorReadingS1_S1_": [
-      "nothing", "address", "address", "address", "address"
-    ],
-    "ritual_ZN14QSensorBackend6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QSensorBackend6d_funcEv": ["address", "address"],
     "ritual_take_QSensorBackend": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSensorBackend": ["address"],
     "ritual_own_ZNK14QSensorBackend18isFeatureSupportedEN7QSensor7FeatureE": [

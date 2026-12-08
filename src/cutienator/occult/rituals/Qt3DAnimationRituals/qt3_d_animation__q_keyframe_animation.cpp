@@ -237,28 +237,8 @@ void ritual_ZN13Qt3DAnimation18QKeyframeAnimation14endModeChangedENS0_10RepeatMo
   self->endModeChanged(endMode);
 }
 
-//  void Qt3DAnimation::QKeyframeAnimation::updateAnimation(float position)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13Qt3DAnimation18QKeyframeAnimation15updateAnimationEf(
-    Qt3DAnimation::QKeyframeAnimation *self,
-    float position) {
-  self->updateAnimation(position);
-}
 
-//  QKeyframeAnimationPrivate *Qt3DAnimation::QKeyframeAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QKeyframeAnimationPrivate *ritual_ZN13Qt3DAnimation18QKeyframeAnimation6d_funcEv(
-    Qt3DAnimation::QKeyframeAnimation *self) {
-  return self->d_func();
-}
 
-//  const QKeyframeAnimationPrivate
-//      *Qt3DAnimation::QKeyframeAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QKeyframeAnimationPrivate *ritual_ZNK13Qt3DAnimation18QKeyframeAnimation6d_funcEv(
-    const Qt3DAnimation::QKeyframeAnimation *self) {
-  return self->d_func();
-}
 
 //  a QList<float> a ritual of Qt3DAnimation::QKeyframeAnimation gave
 extern "C" Q_DECL_EXPORT

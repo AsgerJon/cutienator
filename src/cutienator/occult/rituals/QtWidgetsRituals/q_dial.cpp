@@ -7,6 +7,7 @@
 #include <QtWidgets/qdial.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1209,18 +1210,6 @@ void ritual_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider(
   self->initStyleOption(option);
 }
 
-//  QDialPrivate *QDial::d_func()
-extern "C" Q_DECL_EXPORT
-QDialPrivate *ritual_ZN5QDial6d_funcEv(QDial *self) {
-  return self->d_func();
-}
-
-//  const QDialPrivate *QDial::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDialPrivate *ritual_ZNK5QDial6d_funcEv(const QDial *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQDial, for the function named by the key
 extern "C" Q_DECL_EXPORT
 bool ritual_take_QDial(QDial *self, const char *key, void *call) {
@@ -1292,29 +1281,20 @@ void ritual_own_ZN5QDial14mouseMoveEventEP11QMouseEvent(
   static_cast<OwnQDial *>(self)->OwnQDial::mouseMoveEvent(me);
 }
 
-//  void QDial::initStyleOption(QStyleOptionSlider *option) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider(
-    const QDial *self,
-    QStyleOptionSlider *option) {
-  static_cast<const OwnQDial *>(self)->OwnQDial::initStyleOption(option);
-}
-
-#endif  // QT_CONFIG(dial)
-#endif  // QT_CONFIG(dial)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(dial)
-#if QT_CONFIG(dial)
-
 //  void QDial::sliderChange(SliderChange change)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN5QDial12sliderChangeEN15QAbstractSlider12SliderChangeE(
     QDial *self,
     QAbstractSlider::SliderChange change) {
   static_cast<OwnQDial *>(self)->OwnQDial::sliderChange(change);
+}
+
+//  void QDial::initStyleOption(QStyleOptionSlider *option) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK5QDial15initStyleOptionEP18QStyleOptionSlider(
+    const QDial *self,
+    QStyleOptionSlider *option) {
+  static_cast<const OwnQDial *>(self)->OwnQDial::initStyleOption(option);
 }
 
 #endif  // QT_CONFIG(dial)

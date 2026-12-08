@@ -14,8 +14,6 @@
     "ritual_ZN14QStackedLayout2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QStackedLayout6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QStackedLayout6d_funcEv": ["address", "address"],
     "ritual_ZN14QStackedLayoutC1Ev": ["address"],
     "ritual_ZN14QStackedLayoutC1EP7QWidget": ["address", "address"],
     "ritual_ZN14QStackedLayoutC1EP7QLayout": ["address", "address"],

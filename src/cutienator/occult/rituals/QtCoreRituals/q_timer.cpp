@@ -94,10 +94,10 @@ public:
   //  void QTimer::timerEvent(QTimerEvent *a0)
   void timerEvent(QTimerEvent *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTimerCall0 call = reinterpret_cast<CuteQTimerCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimerCall0 cuteCall = reinterpret_cast<CuteQTimerCall0>(taken[0]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTimer::timerEvent(a0);
   }
@@ -107,10 +107,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTimerCall1 call = reinterpret_cast<CuteQTimerCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTimerCall1 cuteCall = reinterpret_cast<CuteQTimerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -120,10 +120,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTimerCall2 call = reinterpret_cast<CuteQTimerCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTimerCall2 cuteCall = reinterpret_cast<CuteQTimerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -133,10 +133,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTimerCall3 call = reinterpret_cast<CuteQTimerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimerCall3 cuteCall = reinterpret_cast<CuteQTimerCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -146,10 +146,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTimerCall4 call = reinterpret_cast<CuteQTimerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimerCall4 cuteCall = reinterpret_cast<CuteQTimerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -159,10 +159,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTimerCall5 call = reinterpret_cast<CuteQTimerCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimerCall5 cuteCall = reinterpret_cast<CuteQTimerCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -172,10 +172,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTimerCall6 call = reinterpret_cast<CuteQTimerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTimerCall6 cuteCall = reinterpret_cast<CuteQTimerCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -461,83 +461,6 @@ void ritual_ZN6QTimer10timerEventEP11QTimerEvent(
     QTimer *self,
     QTimerEvent *a0) {
   self->timerEvent(a0);
-}
-
-//  QTimerPrivate *QTimer::d_func()
-extern "C" Q_DECL_EXPORT
-QTimerPrivate *ritual_ZN6QTimer6d_funcEv(QTimer *self) {
-  return self->d_func();
-}
-
-//  const QTimerPrivate *QTimer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTimerPrivate *ritual_ZNK6QTimer6d_funcEv(const QTimer *self) {
-  return self->d_func();
-}
-
-//  std::chrono::nanoseconds QTimer::from_msecs(std::chrono::milliseconds a0)
-extern "C" Q_DECL_EXPORT
-long long ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE(
-    long long a0) {
-  return static_cast<long long>(
-      QTimer::from_msecs(
-          std::chrono::milliseconds(a0)).count());
-}
-
-//  std::chrono::nanoseconds QTimer::toDuration(int msecs)
-extern "C" Q_DECL_EXPORT
-long long ritual_ZN6QTimer10toDurationEi(int msecs) {
-  return static_cast<long long>(QTimer::toDuration(msecs).count());
-}
-
-//  std::chrono::nanoseconds QTimer::toDuration(std::chrono::nanoseconds ns)
-extern "C" Q_DECL_EXPORT
-long long ritual_ZN6QTimer10toDurationENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE(
-    long long ns) {
-  return static_cast<long long>(
-      QTimer::toDuration(
-          std::chrono::nanoseconds(ns)).count());
-}
-
-//  int QTimer::startTimer(int a0)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN6QTimer10startTimerEi(QTimer *self, int a0) {
-  return self->startTimer(a0);
-}
-
-//  void QTimer::killTimer(int a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QTimer9killTimerEi(QTimer *self, int a0) {
-  self->killTimer(a0);
-}
-
-//  Qt::TimerType QTimer::defaultTypeFor(int msecs)
-extern "C" Q_DECL_EXPORT
-Qt::TimerType ritual_ZN6QTimer14defaultTypeForEi(int msecs) {
-  return QTimer::defaultTypeFor(msecs);
-}
-
-//  Qt::TimerType QTimer::defaultTypeFor(std::chrono::nanoseconds interval)
-extern "C" Q_DECL_EXPORT
-Qt::TimerType ritual_ZN6QTimer14defaultTypeForENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE(
-    long long interval) {
-  return QTimer::defaultTypeFor(std::chrono::nanoseconds(interval));
-}
-
-//  void QTimer::singleShotImpl(std::chrono::nanoseconds interval,
-//      Qt::TimerType timerType, const QObject *receiver,
-//      QtPrivate::QSlotObjectBase *slotObj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    long long interval,
-    Qt::TimerType timerType,
-    const QObject *receiver,
-    QtPrivate::QSlotObjectBase *slotObj) {
-  QTimer::singleShotImpl(
-      std::chrono::nanoseconds(interval),
-      timerType,
-      receiver,
-      slotObj);
 }
 
 //  a Python function taken by a CuteQTimer, for the function named by the

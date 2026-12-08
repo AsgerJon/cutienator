@@ -94,8 +94,6 @@
     "ritual_ZNK8QToolBar15initStyleOptionEP19QStyleOptionToolBar": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8QToolBar6d_funcEv": ["address", "address"],
-    "ritual_ZNK8QToolBar6d_funcEv": ["address", "address"],
     "ritual_take_QToolBar": ["bool", "address", "chars", "address"],
     "ritual_method_list_QToolBar": ["address"],
     "ritual_own_ZN8QToolBar11actionEventEP12QActionEvent": [

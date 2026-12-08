@@ -21,13 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QVariant
   from ..QtGui import QColor
-  from . import QCanvasPainterItemPrivate, QCanvasPainterItemRenderer
+  from . import QCanvasPainterItemRenderer
   from ..QtQuick import QQuickItem, QQuickRhiItemRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasPainterItemPrivate = WAIT['QCanvasPainterItemPrivate']
   QColor = WAIT['QColor']
   QEvent = WAIT['QEvent']
   QQuickItem = WAIT['QQuickItem']
@@ -46,10 +45,10 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterItem that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'fillColor',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'fillColor',
   'setFillColor', 'debug', 'createItemRenderer', 'createRenderer', 'event',
-  'fillColorChanged', 'debugChanged', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'fillColorChanged', 'debugChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QCanvasPainterItem::~QCanvasPainterItem()': the destructor: Python
     never removes a C++ QCanvasPainterItem.
-  - Qt's 'const QCanvasPainterItemPrivate *QCanvasPainterItem::d_func()
-    const': takes in Python what 'QCanvasPainterItemPrivate
-    *QCanvasPainterItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -294,42 +290,6 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(parent),
     ))
 
-  @overload(QCanvasPainterItemPrivate)
-  @overload(QCanvasPainterItemPrivate, QQuickItem)
-  @overload(QCanvasPainterItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QCanvasPainterItemPrivate,
-      parent: Optional[QQuickItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate &dd,
-    QQuickItem *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainteritem.html#QCanvasPainterItem
-
-    Parameters
-    ----------
-
-    dd : QCanvasPainterItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate &dd,
-    #      QQuickItem *parent)
-    self._noteCreation(QCanvasPainterItem, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN18QCanvasPainterItemC1ER25QCanvasPainterItemPrivateP10QQu'
-        'ickItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,21 +388,3 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainterItem::debugChanged()
     self.uglySide.call('ritual_ZN18QCanvasPainterItem12debugChangedEv')
-
-  def d_func(self) -> Optional[QCanvasPainterItemPrivate]:
-    """
-    Calls Qt's 'QCanvasPainterItemPrivate *QCanvasPainterItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainteritem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCanvasPainterItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCanvasPainterItemPrivate *QCanvasPainterItem::d_func()
-    address = self.uglySide.call('ritual_ZN18QCanvasPainterItem6d_funcEv')
-    from . import QCanvasPainterItemPrivate
-    return QCanvasPainterItemPrivate._cuteAt(address)

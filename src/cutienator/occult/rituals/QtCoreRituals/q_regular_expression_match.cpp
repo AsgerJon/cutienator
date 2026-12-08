@@ -219,13 +219,6 @@ qsizetype ritual_ZNK23QRegularExpressionMatch11capturedEndE14QAnyStringView(
   return self->capturedEnd(QAnyStringView(*name));
 }
 
-//  QRegularExpressionMatch::QRegularExpressionMatch(QRegularExpressionMatchP
-//      rivate &dd)
-extern "C" Q_DECL_EXPORT
-QRegularExpressionMatch *ritual_ZN23QRegularExpressionMatchC1ER30QRegularExpressionMatchPrivate(
-    QRegularExpressionMatchPrivate *dd) {
-  return new QRegularExpressionMatch(*dd);
-}
 
 #endif  // QT_CONFIG(regularexpression)
 #endif  // QT_CONFIG(regularexpression)

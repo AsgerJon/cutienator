@@ -18,18 +18,6 @@
     "ritual_ZNK20QLowEnergyDescriptor4uuidEv": ["address", "address"],
     "ritual_ZNK20QLowEnergyDescriptor4nameEv": ["text", "address"],
     "ritual_ZNK20QLowEnergyDescriptor4typeEv": ["int", "address"],
-    "ritual_ZNK20QLowEnergyDescriptor6handleEv": [
-      "unsigned short", "address"
-    ],
-    "ritual_ZNK20QLowEnergyDescriptor20characteristicHandleEv": [
-      "unsigned short", "address"
-    ],
-    "ritual_ZN20QLowEnergyDescriptorC1E14QSharedPointerI24QLowEnergyServicePrivateEtt": [
-      "address", "address", "unsigned short", "unsigned short"
-    ],
-    "ritual_ZN20QLowEnergyDescriptor6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
     "ritual_list_make_QLowEnergyDescriptor": ["address"],
     "ritual_list_add_QLowEnergyDescriptor": [
       "nothing", "address", "address"
@@ -39,14 +27,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QLowEnergyDescriptor": ["nothing", "address"],
-    "ritual_get_20QLowEnergyDescriptor4data": ["address", "address"],
-    "ritual_set_20QLowEnergyDescriptor4data": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QLowEnergyDescriptor5d_ptr": ["address", "address"],
-    "ritual_set_20QLowEnergyDescriptor5d_ptr": [
-      "nothing", "address", "address"
-    ],
     "ritual_get_QLowEnergyDescriptor__qsp_QLowEnergyServicePrivate": [
       "address", "address"
     ],

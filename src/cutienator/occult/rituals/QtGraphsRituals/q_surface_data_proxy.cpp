@@ -250,26 +250,8 @@ QString *ritual_ZN17QSurfaceDataProxy2trEPKcS1_i(
   return new QString(QSurfaceDataProxy::tr(s, c, n));
 }
 
-//  QSurfaceDataProxyPrivate *QSurfaceDataProxy::d_func()
-extern "C" Q_DECL_EXPORT
-QSurfaceDataProxyPrivate *ritual_ZN17QSurfaceDataProxy6d_funcEv(
-    QSurfaceDataProxy *self) {
-  return self->d_func();
-}
 
-//  const QSurfaceDataProxyPrivate *QSurfaceDataProxy::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSurfaceDataProxyPrivate *ritual_ZNK17QSurfaceDataProxy6d_funcEv(
-    const QSurfaceDataProxy *self) {
-  return self->d_func();
-}
 
-//  void QSurfaceDataProxy::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSurfaceDataProxy24qt_qmlMarker_uncreatableEv(
-    QSurfaceDataProxy *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -441,14 +423,6 @@ void ritual_ZN17QSurfaceDataProxy11itemChangedExx(
   self->itemChanged(rowIndex, columnIndex);
 }
 
-//  QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QSurfaceDataProxy *ritual_ZN17QSurfaceDataProxyC1ER24QSurfaceDataProxyPrivateP7QObject(
-    QSurfaceDataProxyPrivate *d,
-    QObject *parent) {
-  return new CuteQSurfaceDataProxy(*d, parent);
-}
 
 //  a Python function taken by a CuteQSurfaceDataProxy, for the function
 //      named by the key

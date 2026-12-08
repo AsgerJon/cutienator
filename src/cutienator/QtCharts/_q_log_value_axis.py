@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAbstractAxis
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QLogValueAxisPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QLogValueAxisPrivate = WAIT['QtCharts:QLogValueAxisPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,12 +38,12 @@ class QLogValueAxis(QAbstractAxis):
   -----------
 
   Every function of Qt's QLogValueAxis that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
+  call so far, 22 names in all: 'metaObject', 'tr', 'type', 'setMin', 'min',
   'setMax', 'max', 'setRange', 'setLabelFormat', 'labelFormat', 'setBase',
   'base', 'tickCount', 'setMinorTickCount', 'minorTickCount', 'minChanged',
   'maxChanged', 'rangeChanged', 'labelFormatChanged', 'baseChanged',
-  'tickCountChanged', 'minorTickCountChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'tickCountChanged', 'minorTickCountChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +54,11 @@ class QLogValueAxis(QAbstractAxis):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLogValueAxis::~QLogValueAxis()': the destructor: Python never
     removes a C++ QLogValueAxis.
-  - Qt's 'const QLogValueAxisPrivate *QLogValueAxis::d_func() const': takes
-    in Python what 'QLogValueAxisPrivate *QLogValueAxis::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 33 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -146,12 +138,6 @@ class QLogValueAxis(QAbstractAxis):
       'minChanged', 'maxChanged', 'rangeChanged', 'labelFormatChanged',
       'baseChanged', 'tickCountChanged', 'minorTickCountChanged',
   )
-
-  #  What C++ makes a QLogValueAxis of, unasked, where a QLogValueAxis is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QLogValueAxis is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QLogValueAxisPrivate',)
 
   #  A C++ QLogValueAxis Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -388,39 +374,6 @@ class QLogValueAxis(QAbstractAxis):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QLogValueAxisPrivate)
-  @overload(QLogValueAxisPrivate, QObject)
-  @overload(QLogValueAxisPrivate, NoneType)
-  def __init__(
-      self,
-      d: QLogValueAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLogValueAxis::QLogValueAxis(QLogValueAxisPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlogvalueaxis.html#QLogValueAxis
-
-    Parameters
-    ----------
-
-    d : QLogValueAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLogValueAxis::QLogValueAxis(QLogValueAxisPrivate &d, QObject *parent)
-    self._noteCreation(QLogValueAxis, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN13QLogValueAxisC1ER20QLogValueAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -441,7 +394,7 @@ class QLogValueAxis(QAbstractAxis):
     #  QLogValueAxis::QLogValueAxis(QObject *parent)
     self._noteCreation(QLogValueAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QLogValueAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,21 +542,3 @@ class QLogValueAxis(QAbstractAxis):
     self.uglySide.call(
         'ritual_ZN13QLogValueAxis21minorTickCountChangedEi', minorTickCount,
     )
-
-  def d_func(self) -> Optional[QLogValueAxisPrivate]:
-    """
-    Calls Qt's 'QLogValueAxisPrivate *QLogValueAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlogvalueaxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLogValueAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLogValueAxisPrivate *QLogValueAxis::d_func()
-    address = self.uglySide.call('ritual_ZN13QLogValueAxis6d_funcEv')
-    from . import QLogValueAxisPrivate
-    return QLogValueAxisPrivate._cuteAt(address)

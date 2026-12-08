@@ -11,23 +11,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList, QStringList, Qt
+from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator, Optional
 
-  from . import QCborContainerPrivate, QDebug, QJsonValue, QJsonValueConstRef
-  from . import QJsonValueRef, QVariant
+  from . import QDebug, QJsonValue, QJsonValueConstRef, QJsonValueRef
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QDebug = WAIT['QDebug']
   QJsonValue = WAIT['QJsonValue']
   QVariant = WAIT['QVariant']
@@ -50,14 +47,14 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonArray that has a ritual and that Python can
-  call so far, 39 names in all: 'fromStringList', 'fromVariantList',
+  call so far, 38 names in all: 'fromStringList', 'fromVariantList',
   'toVariantList', 'size', 'count', 'isEmpty', 'at', 'first', 'last',
   'prepend', 'append', 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
   'insert', 'replace', 'contains', '__getitem__', 'swap', 'begin',
   'constBegin', 'cbegin', 'end', 'constEnd', 'cend', 'erase', '__add__',
   '__iadd__', '__lshift__', 'push_back', 'push_front', 'pop_front',
-  'pop_back', 'empty', '__rlshift__', '__eq__', '__ne__', 'detach'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'pop_back', 'empty', '__rlshift__', '__eq__', '__ne__'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +81,11 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator!=(const QJsonValue &lhs, const QJsonArray &rhs)':
     takes in Python what 'bool operator!=(const QJsonArray &lhs, const
     QJsonValue &rhs)' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 55 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -114,13 +116,10 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QJsonArray::const_iterator that has a ritual and
-    that Python can call so far, 13 names in all: '__getitem__', '__iadd__',
-    '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
+    that Python can call so far, 11 names in all: '__getitem__', '__iadd__',
+    '__isub__', '__add__', '__sub__', '__eq__', '__ne__', '__lt__', '__gt__',
     '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's QJsonArray::const_iterator that
-    Python can read are attributes, 1 in all: 'item'; see the section
-    'NAMESPACE'.
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -148,6 +147,11 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       Python removes its C++ QJsonArray::const_iterator by it, and has no
       other use for it.
 
+    What has no ritual
+    ------------------
+
+    2 of the 26 functions Qt declares: 2 not a gap.
+
     What to expect
     --------------
 
@@ -172,82 +176,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QJsonArray.const_iterator,
-        rhs: QJsonArray.const_iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QJsonArray::const_iterator::comparesEqual_helper(const
-      const_iterator &lhs, const const_iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonarray-const_iterator.html
-
-      Parameters
-      ----------
-
-      lhs : QJsonArray.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::const_iterator,
-        which stays Python's own.
-
-      rhs : QJsonArray.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::const_iterator,
-        which stays Python's own.
-      """
-      #  bool QJsonArray::const_iterator::comparesEqual_helper(const
-      #      const_iterator &lhs, const const_iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QJsonArray14const_iterator20comparesEqual_helperERKS0'
-          '_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QJsonArray.const_iterator,
-        rhs: QJsonArray.const_iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QJsonArray::const_iterator::compareThreeWay_helper(const const_iterator
-      &lhs, const const_iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonarray-const_iterator.html
-
-      Parameters
-      ----------
-
-      lhs : QJsonArray.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::const_iterator,
-        which stays Python's own.
-
-      rhs : QJsonArray.const_iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::const_iterator,
-        which stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QJsonArray::const_iterator::compareThreeWay_helper(const
-      #      const_iterator &lhs, const const_iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QJsonArray14const_iterator22compareThreeWay_helperERK'
-          'S0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,36 +194,12 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QJsonArray::const_iterator, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @item.GET
-    def _getItem(self) -> QJsonValueConstRef:
-      """
-      Reads Qt's data member 'QJsonValueConstRef
-      QJsonArray::const_iterator::item' in place: what it gives stands for
-      the member itself, and a change made through it changes this
-      QJsonArray::const_iterator. It keeps this object alive while it is
-      held.
-      """
-      #  reads the data member QJsonValueConstRef
-      #      QJsonArray::const_iterator::item
-      address = self.uglySide.call(
-          'ritual_get_10QJsonArray14const_iterator4item',
-      )
-      from . import QJsonValueConstRef
-      return QJsonValueConstRef._cuteInside(address, self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,12 +703,10 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QJsonArray::iterator that has a ritual and that
-    Python can call so far, 13 names in all: '__getitem__', '__iadd__',
-    '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
+    Python can call so far, 11 names in all: '__getitem__', '__iadd__',
+    '__isub__', '__add__', '__sub__', '__eq__', '__ne__', '__lt__', '__gt__',
     '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's QJsonArray::iterator that Python can
-    read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -825,14 +727,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       has no name for.
     - Qt's 'iterator QJsonArray::iterator::operator--(int a0)': an operator
       Python has no name for.
-    - Qt's 'bool QJsonArray::iterator::comparesEqual_helper(const iterator
-      &lhs, const const_iterator &rhs)': names 'QJsonArray::const_iterator',
-      which stands beside this class inside 'QJsonArray' and cannot be named
-      from here.
-    - Qt's 'Qt::strong_ordering
-      QJsonArray::iterator::compareThreeWay_helper(const iterator &lhs, const
-      const_iterator &rhs)': names 'QJsonArray::const_iterator', which stands
-      beside this class inside 'QJsonArray' and cannot be named from here.
     - Qt's 'bool operator==(const iterator &lhs, const const_iterator &rhs)':
       names 'QJsonArray::const_iterator', which stands beside this class
       inside 'QJsonArray' and cannot be named from here.
@@ -873,6 +767,11 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
       removes its C++ QJsonArray::iterator by it, and has no other use for
       it.
 
+    What has no ritual
+    ------------------
+
+    4 of the 40 functions Qt declares: 4 not a gap.
+
     What to expect
     --------------
 
@@ -897,80 +796,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    @overload(THIS, THIS)
-    def comparesEqual_helper(
-        lhs: QJsonArray.iterator,
-        rhs: QJsonArray.iterator,
-    ) -> bool:
-      """
-      Calls Qt's 'bool QJsonArray::iterator::comparesEqual_helper(const
-      iterator &lhs, const iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonarray-iterator.html#comparesEqual_helper
-
-      Parameters
-      ----------
-
-      lhs : QJsonArray.iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::iterator, which
-        stays Python's own.
-
-      rhs : QJsonArray.iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::iterator, which
-        stays Python's own.
-      """
-      #  bool QJsonArray::iterator::comparesEqual_helper(const iterator &lhs,
-      #      const iterator &rhs)
-      return Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QJsonArray8iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-
-    @staticmethod
-    @overload(THIS, THIS)
-    def compareThreeWay_helper(
-        lhs: QJsonArray.iterator,
-        rhs: QJsonArray.iterator,
-    ) -> Qt.strong_ordering:
-      """
-      Calls Qt's 'Qt::strong_ordering
-      QJsonArray::iterator::compareThreeWay_helper(const iterator &lhs, const
-      iterator &rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qjsonarray-iterator.html#compareThreeWay_helper
-
-      Parameters
-      ----------
-
-      lhs : QJsonArray.iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::iterator, which
-        stays Python's own.
-
-      rhs : QJsonArray.iterator
-        Passed on as a value: Qt reads the C++ QJsonArray::iterator, which
-        stays Python's own.
-
-      Returns
-      -------
-
-      Qt.strong_ordering
-        A new cute Qt::strong_ordering around the copy Qt gave back. Python
-        owns it.
-      """
-      #  Qt::strong_ordering
-      #      QJsonArray::iterator::compareThreeWay_helper(const iterator
-      #      &lhs, const iterator &rhs)
-      address = Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QJsonArray8iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-      )
-      return Qt.strong_ordering._cuteOwning(address)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -989,12 +814,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QJsonArray::iterator, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    item = Field()
 
     #  Virtual Variables
 
@@ -1002,36 +821,9 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @item.GET
-    def _getItem(self) -> QJsonValueRef:
-      """
-      Reads Qt's data member 'QJsonValueRef QJsonArray::iterator::item' in
-      place: what it gives stands for the member itself, and a change made
-      through it changes this QJsonArray::iterator. It keeps this object
-      alive while it is held.
-      """
-      #  reads the data member QJsonValueRef QJsonArray::iterator::item
-      address = self.uglySide.call('ritual_get_10QJsonArray8iterator4item')
-      from . import QJsonValueRef
-      return QJsonValueRef._cuteInside(address, self)
-
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @item.SET
-    def _setItem(self, value: QJsonValueRef) -> None:
-      """
-      Writes Qt's data member 'QJsonValueRef QJsonArray::iterator::item'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      from . import QJsonValueRef
-      if not isinstance(value, QJsonValueRef):
-        raise TypeException('item', value, QJsonValueRef)
-      #  writes the data member QJsonValueRef QJsonArray::iterator::item
-      self.uglySide.call(
-          'ritual_set_10QJsonArray8iterator4item', self._valueOf(value),
-      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1564,12 +1356,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonArray'
-
-  #  What C++ makes a QJsonArray of, unasked, where a QJsonArray is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QJsonArray is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QCborContainerPrivate',)
 
   #  Qt's '~QJsonArray()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonArray behind a cute one, and removes it by this ritual.
@@ -2118,29 +1904,6 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN10QJsonArrayC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QCborContainerPrivate)
-  @overload(NoneType)
-  def __init__(self, array: Optional[QCborContainerPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QJsonArray::QJsonArray(QCborContainerPrivate *array)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsonarray.html#QJsonArray
-
-    Parameters
-    ----------
-
-    array : Optional[QCborContainerPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QJsonArray::QJsonArray(QCborContainerPrivate *array)
-    self._noteCreation(QJsonArray, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonArrayC1EP21QCborContainerPrivate',
-        self._addressOf(array),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2473,20 +2236,3 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QJsonArray::pop_back()
     self.uglySide.call('ritual_ZN10QJsonArray8pop_backEv')
-
-  @overload()
-  @overload(int)
-  def detach(self, reserve: int = 0) -> bool:
-    """
-    Calls Qt's 'bool QJsonArray::detach(qsizetype reserve)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsonarray.html#detach
-
-    Parameters
-    ----------
-
-    reserve : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  bool QJsonArray::detach(qsizetype reserve)
-    return self.uglySide.call('ritual_ZN10QJsonArray6detachEx', reserve)

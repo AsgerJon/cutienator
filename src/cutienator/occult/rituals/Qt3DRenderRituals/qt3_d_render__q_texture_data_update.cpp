@@ -171,20 +171,7 @@ bool ritual_ZN10Qt3DRendereqERKNS_18QTextureDataUpdateES2_(
   return operator==(*lhs, *rhs);
 }
 
-//  QTextureDataUpdatePrivate *Qt3DRender::QTextureDataUpdate::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureDataUpdatePrivate *ritual_ZN10Qt3DRender18QTextureDataUpdate6d_funcEv(
-    Qt3DRender::QTextureDataUpdate *self) {
-  return self->d_func();
-}
 
-//  const QTextureDataUpdatePrivate *Qt3DRender::QTextureDataUpdate::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTextureDataUpdatePrivate *ritual_ZNK10Qt3DRender18QTextureDataUpdate6d_funcEv(
-    const Qt3DRender::QTextureDataUpdate *self) {
-  return self->d_func();
-}
 
 //  a Qt3DRender::QTextureImageDataPtr a ritual of
 //      Qt3DRender::QTextureDataUpdate gave

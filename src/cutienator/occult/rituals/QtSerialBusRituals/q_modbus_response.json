@@ -15,8 +15,8 @@
     "ritual_ZN15QModbusResponse26registerDataSizeCalculatorEN10QModbusPdu12FunctionCodeEPFiRKS_E": [
       "nothing", "int", "address"
     ],
-    "ritual_take_QModbusResponse": ["bool", "address", "chars", "address"],
     "ritual_ZN15QModbusResponseC1ERKS_": ["address", "address"],
+    "ritual_take_QModbusResponse": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QModbusResponse": ["address"]
   }
 }

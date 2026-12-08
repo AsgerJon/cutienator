@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -53,17 +52,13 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
   'setTransformation', 'setText', 'canWrite', 'write', 'error',
   'errorString', 'supportsOption', 'supportedImageFormats',
   'supportedMimeTypes', 'imageFormatsForMimeType'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QImageWriter
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QImageWriter::~QImageWriter()': the destructor: Python never
     removes a C++ QImageWriter.
-  - Qt's 'writes the data member QImageWriterPrivate * QImageWriter::d': a
-    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -238,26 +233,12 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QImageWriter, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QImageWriterPrivate * QImageWriter::d'.
-    """
-    #  reads the data member QImageWriterPrivate * QImageWriter::d
-    return self.uglySide.call('ritual_get_12QImageWriter1d')
 
   def format(self) -> QByteArray:
     """

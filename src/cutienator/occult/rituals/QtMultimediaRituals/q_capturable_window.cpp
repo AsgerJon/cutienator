@@ -105,13 +105,6 @@ QDebug *ritual_Zls6QDebugRK17QCapturableWindow(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QCapturableWindow::QCapturableWindow(QCapturableWindowPrivate
-//      *capturablePrivate)
-extern "C" Q_DECL_EXPORT
-QCapturableWindow *ritual_ZN17QCapturableWindowC1EP24QCapturableWindowPrivate(
-    QCapturableWindowPrivate *capturablePrivate) {
-  return new QCapturableWindow(capturablePrivate);
-}
 
 //  QList<QCapturableWindow>::QList()
 extern "C" Q_DECL_EXPORT

@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -23,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QLocale, QMetaObject
   from ..QtPositioning import QGeoAddress, QGeoCoordinate, QGeoShape
-  from . import QGeoCodingManagerEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoAddress = WAIT['QGeoAddress']
-  QGeoCodingManagerEngine = WAIT['QGeoCodingManagerEngine']
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QGeoShape = WAIT['QGeoShape']
   QLocale = WAIT['QLocale']
@@ -53,9 +49,8 @@ class QGeoCodingManager(QObject):
   Every function of Qt's QGeoCodingManager that has a ritual and that Python
   can call so far, 10 names in all: 'metaObject', 'tr', 'managerName',
   'managerVersion', 'geocode', 'reverseGeocode', 'setLocale', 'locale',
-  'finished', 'errorOccurred'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QGeoCodingManager that Python can read
-  are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'finished', 'errorOccurred'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +65,7 @@ class QGeoCodingManager(QObject):
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 19 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -156,30 +151,12 @@ class QGeoCodingManager(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGeoCodingManager, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QGeoCodingManagerPrivate]:
-    """
-    Reads Qt's data member 'QGeoCodingManagerPrivate *
-    QGeoCodingManager::d_ptr'.
-    """
-    #  reads the data member QGeoCodingManagerPrivate *
-    #      QGeoCodingManager::d_ptr
-    address = self.uglySide.call('ritual_get_17QGeoCodingManager5d_ptr')
-    from . import QGeoCodingManagerPrivate
-    return QGeoCodingManagerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,22 +226,6 @@ class QGeoCodingManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QGeoCodingManagerPrivate) -> None:
-    """
-    Writes Qt's data member 'QGeoCodingManagerPrivate *
-    QGeoCodingManager::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QGeoCodingManagerPrivate
-    if not isinstance(value, (QGeoCodingManagerPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QGeoCodingManagerPrivate, NoneType)
-    #  writes the data member QGeoCodingManagerPrivate *
-    #      QGeoCodingManager::d_ptr
-    self.uglySide.call(
-        'ritual_set_17QGeoCodingManager5d_ptr', self._addressOf(value),
-    )
-
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:
     """
@@ -296,44 +257,6 @@ class QGeoCodingManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QGeoCodingManagerEngine)
-  @overload(NoneType)
-  @overload(QGeoCodingManagerEngine, QObject)
-  @overload(QGeoCodingManagerEngine, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      engine: Optional[QGeoCodingManagerEngine],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoCodingManager::QGeoCodingManager(QGeoCodingManagerEngine *engine,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeocodingmanager.html#QGeoCodingManager
-
-    Parameters
-    ----------
-
-    engine : Optional[QGeoCodingManagerEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QGeoCodingManager::QGeoCodingManager(QGeoCodingManagerEngine *engine,
-    #      QObject *parent)
-    self._noteCreation(QGeoCodingManager, lambda: Rituals.callFrom(
-        'QtLocation',
-        'ritual_ZN17QGeoCodingManagerC1EP23QGeoCodingManagerEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

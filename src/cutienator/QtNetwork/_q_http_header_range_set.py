@@ -308,22 +308,6 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpheaderrangeset.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QHttpHeaderRangeSetPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
-    return self.uglySide.call('ritual_ZN19QHttpHeaderRangeSet6d_funcEv')
-
   @overload(THIS)
   def swap(self, other: QHttpHeaderRangeSet) -> None:
     """

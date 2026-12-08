@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -23,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QIODevice, QMetaObject, QSize, QUrl
   from . import QMediaCaptureSession, QMediaFormat, QMediaMetaData
-  from . import QMediaRecorderPrivate, QPlatformMediaRecorder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QIODevice = WAIT['QIODevice']
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
   QMediaFormat = WAIT['QMediaFormat']
   QMediaMetaData = WAIT['QMediaMetaData']
   QSize = WAIT['QSize']
@@ -52,7 +48,7 @@ class QMediaRecorder(QObject):
   -----------
 
   Every function of Qt's QMediaRecorder that has a ritual and that Python can
-  call so far, 59 names in all: 'metaObject', 'tr', 'isAvailable',
+  call so far, 56 names in all: 'metaObject', 'tr', 'isAvailable',
   'outputLocation', 'setOutputLocation', 'setOutputDevice', 'outputDevice',
   'actualLocation', 'recorderState', 'error', 'errorString', 'duration',
   'mediaFormat', 'setMediaFormat', 'encodingMode', 'setEncodingMode',
@@ -61,16 +57,13 @@ class QMediaRecorder(QObject):
   'audioBitRate', 'setAudioBitRate', 'audioChannelCount',
   'setAudioChannelCount', 'audioSampleRate', 'setAudioSampleRate',
   'metaData', 'setMetaData', 'addMetaData', 'autoStop', 'setAutoStop',
-  'captureSession', 'platformRecoder', 'record', 'pause', 'stop',
-  'recorderStateChanged', 'durationChanged', 'actualLocationChanged',
-  'encoderSettingsChanged', 'errorOccurred', 'errorChanged',
-  'metaDataChanged', 'mediaFormatChanged', 'encodingModeChanged',
-  'qualityChanged', 'videoResolutionChanged', 'videoFrameRateChanged',
-  'videoBitRateChanged', 'audioBitRateChanged', 'audioChannelCountChanged',
-  'audioSampleRateChanged', 'autoStopChanged', 'setCaptureSession', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QMediaRecorder that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  'captureSession', 'record', 'pause', 'stop', 'recorderStateChanged',
+  'durationChanged', 'actualLocationChanged', 'encoderSettingsChanged',
+  'errorOccurred', 'errorChanged', 'metaDataChanged', 'mediaFormatChanged',
+  'encodingModeChanged', 'qualityChanged', 'videoResolutionChanged',
+  'videoFrameRateChanged', 'videoBitRateChanged', 'audioBitRateChanged',
+  'audioChannelCountChanged', 'audioSampleRateChanged', 'autoStopChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,13 +74,11 @@ class QMediaRecorder(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMediaRecorder::~QMediaRecorder()': the destructor: Python never
     removes a C++ QMediaRecorder.
-  - Qt's 'const QMediaRecorderPrivate *QMediaRecorder::d_func() const': takes
-    in Python what 'QMediaRecorderPrivate *QMediaRecorder::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 69 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -234,28 +225,12 @@ class QMediaRecorder(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMediaRecorder, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QMediaRecorderPrivate]:
-    """
-    Reads Qt's data member 'QMediaRecorderPrivate * QMediaRecorder::d_ptr'.
-    """
-    #  reads the data member QMediaRecorderPrivate * QMediaRecorder::d_ptr
-    address = self.uglySide.call('ritual_get_14QMediaRecorder5d_ptr')
-    from . import QMediaRecorderPrivate
-    return QMediaRecorderPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -575,45 +550,9 @@ class QMediaRecorder(QObject):
     from . import QMediaCaptureSession
     return QMediaCaptureSession._cuteAt(address)
 
-  def platformRecoder(self) -> Optional[QPlatformMediaRecorder]:
-    """
-    Calls Qt's 'QPlatformMediaRecorder *QMediaRecorder::platformRecoder()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmediarecorder.html#platformRecoder
-
-    Returns
-    -------
-
-    Optional[QPlatformMediaRecorder]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformMediaRecorder *QMediaRecorder::platformRecoder() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QMediaRecorder15platformRecoderEv',
-    )
-    from . import QPlatformMediaRecorder
-    return QPlatformMediaRecorder._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QMediaRecorderPrivate) -> None:
-    """
-    Writes Qt's data member 'QMediaRecorderPrivate * QMediaRecorder::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QMediaRecorderPrivate
-    if not isinstance(value, (QMediaRecorderPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QMediaRecorderPrivate, NoneType)
-    #  writes the data member QMediaRecorderPrivate * QMediaRecorder::d_ptr
-    self.uglySide.call(
-        'ritual_set_14QMediaRecorder5d_ptr', self._addressOf(value),
-    )
 
   @overload(QUrl)
   def setOutputLocation(self, location: QUrl) -> None:
@@ -892,33 +831,6 @@ class QMediaRecorder(QObject):
     #  void QMediaRecorder::setAutoStop(bool autoStop)
     self.uglySide.call('ritual_ZN14QMediaRecorder11setAutoStopEb', autoStop)
 
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      session: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void QMediaRecorder::setCaptureSession(QMediaCaptureSession
-    *session)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmediarecorder.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    session : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QMediaRecorder::setCaptureSession(QMediaCaptureSession *session)
-    self.uglySide.call(
-        'ritual_ZN14QMediaRecorder17setCaptureSessionEP20QMediaCaptureSessi'
-        'on',
-        self._addressOf(session),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -951,7 +863,7 @@ class QMediaRecorder(QObject):
     #  QMediaRecorder::QMediaRecorder(QObject *parent)
     self._noteCreation(QMediaRecorder, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QMediaRecorderC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1240,21 +1152,3 @@ class QMediaRecorder(QObject):
     """
     #  void QMediaRecorder::autoStopChanged()
     self.uglySide.call('ritual_ZN14QMediaRecorder15autoStopChangedEv')
-
-  def d_func(self) -> Optional[QMediaRecorderPrivate]:
-    """
-    Calls Qt's 'QMediaRecorderPrivate *QMediaRecorder::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmediarecorder.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMediaRecorderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMediaRecorderPrivate *QMediaRecorder::d_func()
-    address = self.uglySide.call('ritual_ZN14QMediaRecorder6d_funcEv')
-    from . import QMediaRecorderPrivate
-    return QMediaRecorderPrivate._cuteAt(address)

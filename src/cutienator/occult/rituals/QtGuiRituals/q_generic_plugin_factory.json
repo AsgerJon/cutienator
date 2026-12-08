@@ -9,9 +9,9 @@
     "ritual_ZN21QGenericPluginFactory6createERK7QStringS2_": [
       "address", "text", "text"
     ],
-    "ritual_ZN21QGenericPluginFactoryD1Ev": ["nothing", "address"],
     "ritual_ZN21QGenericPluginFactoryC1Ev": ["address"],
     "ritual_ZN21QGenericPluginFactoryC1ERKS_": ["address", "address"],
+    "ritual_ZN21QGenericPluginFactoryD1Ev": ["nothing", "address"],
     "ritual_meta_type_QGenericPluginFactory": ["address"]
   }
 }

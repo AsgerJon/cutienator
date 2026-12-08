@@ -379,14 +379,6 @@ QRemoteObjectReplica *ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE(
   return new CuteQRemoteObjectReplica(t);
 }
 
-//  QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectReplica *ritual_ZN20QRemoteObjectReplicaC1ER14QObjectPrivateP7QObject(
-    QObjectPrivate *dptr,
-    QObject *parent) {
-  return new CuteQRemoteObjectReplica(*dptr, parent);
-}
 
 //  void QRemoteObjectReplica::initialize()
 extern "C" Q_DECL_EXPORT
@@ -559,22 +551,7 @@ void ritual_list_drop_QRemoteObjectReplica_ptr(
 #include <QtRemoteObjects/QtRemoteObjects>
 #include <QtRemoteObjects/private/qremoteobjectreplica_p.h>
 
-//  reads the data member QSharedPointer<QReplicaImplementationInterface>
-//      QRemoteObjectReplica::d_impl
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QReplicaImplementationInterface> *ritual_get_20QRemoteObjectReplica6d_impl(
-    QRemoteObjectReplica *self) {
-  return new QSharedPointer<QReplicaImplementationInterface>(self->d_impl);
-}
 
-//  writes the data member QSharedPointer<QReplicaImplementationInterface>
-//      QRemoteObjectReplica::d_impl
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QRemoteObjectReplica6d_impl(
-    QRemoteObjectReplica *self,
-    const QSharedPointer<QReplicaImplementationInterface> *value) {
-  self->d_impl = value ? *value : QSharedPointer<QReplicaImplementationInterface>();
-}
 
 //  a QSharedPointer<QReplicaImplementationInterface> Python holds (get)
 extern "C" Q_DECL_EXPORT

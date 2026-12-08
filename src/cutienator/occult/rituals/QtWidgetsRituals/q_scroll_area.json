@@ -37,9 +37,6 @@
     "ritual_ZN11QScrollArea19ensureWidgetVisibleEP7QWidgetii": [
       "nothing", "address", "address", "int", "int"
     ],
-    "ritual_ZN11QScrollAreaC1ER18QScrollAreaPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
     "ritual_ZN11QScrollArea5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_ZN11QScrollArea11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
@@ -51,8 +48,6 @@
       "nothing", "address", "int", "int"
     ],
     "ritual_ZNK11QScrollArea16viewportSizeHintEv": ["address", "address"],
-    "ritual_ZN11QScrollArea6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QScrollArea6d_funcEv": ["address", "address"],
     "ritual_take_QScrollArea": ["bool", "address", "chars", "address"],
     "ritual_method_list_QScrollArea": ["address"],
     "ritual_own_ZNK11QScrollArea8sizeHintEv": ["address", "address"],

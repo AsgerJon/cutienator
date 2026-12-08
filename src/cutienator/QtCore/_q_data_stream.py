@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import ctypes
 from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import THIS
+
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
@@ -238,52 +238,6 @@ class QDataStream(QIODeviceBase):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS)
-  def readQSizeType(s: QDataStream) -> int:
-    """
-    Calls Qt's 'qint64 QDataStream::readQSizeType(QDataStream &s)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readQSizeType
-
-    Parameters
-    ----------
-
-    s : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  qint64 QDataStream::readQSizeType(QDataStream &s)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QDataStream13readQSizeTypeERS_',
-        CuteMixin._addressOf(s),
-    )
-
-  @staticmethod
-  @overload(THIS, int)
-  def writeQSizeType(s: QDataStream, value: int) -> bool:
-    """
-    Calls Qt's 'bool QDataStream::writeQSizeType(QDataStream &s, qint64
-    value)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#writeQSizeType
-
-    Parameters
-    ----------
-
-    s : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    value : int
-      Passed on as it is.
-    """
-    #  bool QDataStream::writeQSizeType(QDataStream &s, qint64 value)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QDataStream14writeQSizeTypeERS_x',
-        CuteMixin._addressOf(s), value,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,102 +257,12 @@ class QDataStream(QIODeviceBase):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDataStream, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
-  dev = Field()
-  owndev = Field()
-  noswap = Field()
-  fpPrecision = Field()
-  q_status = Field()
-  byteorder = Field()
-  ver = Field()
-  transactionDepth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QDataStream::d'.
-    """
-    #  reads the data member void *const QDataStream::d
-    return self.uglySide.call('ritual_get_11QDataStream1d')
-
-  @dev.GET
-  def _getDev(self) -> Optional[QIODevice]:
-    """
-    Reads Qt's data member 'QIODevice * QDataStream::dev'.
-    """
-    #  reads the data member QIODevice * QDataStream::dev
-    address = self.uglySide.call('ritual_get_11QDataStream3dev')
-    from . import QIODevice
-    return QIODevice._cuteAt(address)
-
-  @owndev.GET
-  def _getOwndev(self) -> bool:
-    """
-    Reads Qt's data member 'bool QDataStream::owndev'.
-    """
-    #  reads the data member bool QDataStream::owndev
-    return self.uglySide.call('ritual_get_11QDataStream6owndev')
-
-  @noswap.GET
-  def _getNoswap(self) -> bool:
-    """
-    Reads Qt's data member 'bool QDataStream::noswap'.
-    """
-    #  reads the data member bool QDataStream::noswap
-    return self.uglySide.call('ritual_get_11QDataStream6noswap')
-
-  @fpPrecision.GET
-  def _getFpPrecision(self) -> int:
-    """
-    Reads Qt's data member 'quint8 QDataStream::fpPrecision'.
-    """
-    #  reads the data member quint8 QDataStream::fpPrecision
-    return self.uglySide.call('ritual_get_11QDataStream11fpPrecision')
-
-  @q_status.GET
-  def _getQ_status(self) -> int:
-    """
-    Reads Qt's data member 'quint8 QDataStream::q_status'.
-    """
-    #  reads the data member quint8 QDataStream::q_status
-    return self.uglySide.call('ritual_get_11QDataStream8q_status')
-
-  @byteorder.GET
-  def _getByteorder(self) -> ByteOrder:
-    """
-    Reads Qt's data member 'QDataStream::ByteOrder QDataStream::byteorder'.
-    """
-    #  reads the data member ByteOrder QDataStream::byteorder
-    return QDataStream.ByteOrder(self.uglySide.call(
-        'ritual_get_11QDataStream9byteorder',
-    ))
-
-  @ver.GET
-  def _getVer(self) -> int:
-    """
-    Reads Qt's data member 'int QDataStream::ver'.
-    """
-    #  reads the data member int QDataStream::ver
-    return self.uglySide.call('ritual_get_11QDataStream3ver')
-
-  @transactionDepth.GET
-  def _getTransactionDepth(self) -> int:
-    """
-    Reads Qt's data member 'quint16 QDataStream::transactionDepth'.
-    """
-    #  reads the data member quint16 QDataStream::transactionDepth
-    return self.uglySide.call('ritual_get_11QDataStream16transactionDepth')
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -508,97 +372,6 @@ class QDataStream(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @dev.SET
-  def _setDev(self, value: QIODevice) -> None:
-    """
-    Writes Qt's data member 'QIODevice * QDataStream::dev'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    from . import QIODevice
-    if not isinstance(value, (QIODevice, NoneType)):
-      raise TypeException('dev', value, QIODevice, NoneType)
-    #  writes the data member QIODevice * QDataStream::dev
-    self.uglySide.call(
-        'ritual_set_11QDataStream3dev', self._addressOf(value),
-    )
-
-  @owndev.SET
-  def _setOwndev(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QDataStream::owndev'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('owndev', value, bool)
-    #  writes the data member bool QDataStream::owndev
-    self.uglySide.call('ritual_set_11QDataStream6owndev', value)
-
-  @noswap.SET
-  def _setNoswap(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QDataStream::noswap'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('noswap', value, bool)
-    #  writes the data member bool QDataStream::noswap
-    self.uglySide.call('ritual_set_11QDataStream6noswap', value)
-
-  @fpPrecision.SET
-  def _setFpPrecision(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint8 QDataStream::fpPrecision'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('fpPrecision', value, int)
-    #  writes the data member quint8 QDataStream::fpPrecision
-    self.uglySide.call('ritual_set_11QDataStream11fpPrecision', value)
-
-  @q_status.SET
-  def _setQ_status(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint8 QDataStream::q_status'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('q_status', value, int)
-    #  writes the data member quint8 QDataStream::q_status
-    self.uglySide.call('ritual_set_11QDataStream8q_status', value)
-
-  @byteorder.SET
-  def _setByteorder(self, value: ByteOrder) -> None:
-    """
-    Writes Qt's data member 'QDataStream::ByteOrder QDataStream::byteorder'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QDataStream.ByteOrder):
-      raise TypeException('byteorder', value, QDataStream.ByteOrder)
-    #  writes the data member ByteOrder QDataStream::byteorder
-    self.uglySide.call('ritual_set_11QDataStream9byteorder', value.value)
-
-  @ver.SET
-  def _setVer(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QDataStream::ver'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('ver', value, int)
-    #  writes the data member int QDataStream::ver
-    self.uglySide.call('ritual_set_11QDataStream3ver', value)
-
-  @transactionDepth.SET
-  def _setTransactionDepth(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint16 QDataStream::transactionDepth'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('transactionDepth', value, int)
-    #  writes the data member quint16 QDataStream::transactionDepth
-    self.uglySide.call('ritual_set_11QDataStream16transactionDepth', value)
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -1072,32 +845,6 @@ class QDataStream(QIODeviceBase):
     """
     #  void QDataStream::abortTransaction()
     self.uglySide.call('ritual_ZN11QDataStream16abortTransactionEv')
-
-  @overload(object, int)
-  def readBlock(self, data: object, len: int) -> int:
-    """
-    Calls Qt's 'qint64 QDataStream::readBlock(char *data, qint64 len)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readBlock
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    len : int
-      Passed on as it is.
-    """
-    #  qint64 QDataStream::readBlock(char *data, qint64 len)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN11QDataStream9readBlockEPcx', data[0], len,
-    )
 
   @overload()
   def readBytes(self) -> tuple:

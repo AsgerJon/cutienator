@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtextlayout.h>
+#include <QtGui/qtextformat.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  bool operator==(const FormatRange &lhs, const FormatRange &rhs)
 extern "C" Q_DECL_EXPORT
@@ -18,20 +21,6 @@ bool ritual_ZneRKN11QTextLayout11FormatRangeES2_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QTextLayout::FormatRange::~FormatRange()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QTextLayout11FormatRangeD1Ev(
-    QTextLayout::FormatRange *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtGui/qtextformat.h>
-#include <QtCore/qlist.h>
-
 //  QTextLayout::FormatRange::FormatRange()
 extern "C" Q_DECL_EXPORT
 QTextLayout::FormatRange *ritual_ZN11QTextLayout11FormatRangeC1Ev() {
@@ -44,6 +33,13 @@ extern "C" Q_DECL_EXPORT
 QTextLayout::FormatRange *ritual_ZN11QTextLayout11FormatRangeC1ERKS0_(
     const QTextLayout::FormatRange *other) {
   return new QTextLayout::FormatRange(*other);
+}
+
+//  QTextLayout::FormatRange::~FormatRange()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QTextLayout11FormatRangeD1Ev(
+    QTextLayout::FormatRange *self) {
+  delete self;
 }
 
 //  reads the data member int QTextLayout::FormatRange::start
@@ -91,6 +87,13 @@ void ritual_set_11QTextLayout11FormatRange6format(
   self->format = *value;
 }
 
+//  the QMetaType of QTextLayout::FormatRange, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextLayout_FormatRange() {
+  return new QMetaType(QMetaType::fromType<QTextLayout::FormatRange>());
+}
+
 //  QList<QTextLayout::FormatRange>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QTextLayout::FormatRange> *ritual_list_make_QTextLayout__FormatRange() {
@@ -127,19 +130,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextLayout__FormatRange(
     QList<QTextLayout::FormatRange> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QTextLayout::FormatRange, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTextLayout_FormatRange() {
-  return new QMetaType(QMetaType::fromType<QTextLayout::FormatRange>());
 }
 
 //  the QMetaType of QList<QTextLayout::FormatRange>, as QMetaType::fromType

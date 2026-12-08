@@ -1,5 +1,5 @@
 """
-The 4 enums Qt writes at the top of QtNetwork, inside no class and no
+The 3 enums Qt writes at the top of QtNetwork, inside no class and no
 namespace, each a class here.
 """
 #  Apache-2.0 license
@@ -11,24 +11,6 @@ from __future__ import annotations
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum
-
-
-class AddressClassification(CuteNum):
-  """
-  The enum 'AddressClassification' of Qt, with the 11 names Qt gives in it.
-  """
-
-  LoopbackAddress = Kee[int](1)
-  LocalNetAddress = Kee[int](2)
-  LinkLocalAddress = Kee[int](3)
-  MulticastAddress = Kee[int](4)
-  BroadcastAddress = Kee[int](5)
-  GlobalAddress = Kee[int](16)
-  TestNetworkAddress = Kee[int](17)
-  PrivateNetworkAddress = Kee[int](18)
-  UniqueLocalAddress = Kee[int](19)
-  SiteLocalAddress = Kee[int](20)
-  UnknownAddress = Kee[int](0)
 
 
 class QDtlsError(CuteNum, scoped=True):

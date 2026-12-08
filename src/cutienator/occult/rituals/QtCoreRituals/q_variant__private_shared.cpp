@@ -6,11 +6,6 @@
 #include <QtCore/private/qvariant_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
-//  QVariant::PrivateShared::PrivateShared()
-extern "C" Q_DECL_EXPORT
-QVariant::PrivateShared *ritual_ZN8QVariant13PrivateSharedC1Ev() {
-  return new QVariant::PrivateShared();
-}
 
 //  int QVariant::PrivateShared::computeOffset(PrivateShared *ps, size_t
 //      align)

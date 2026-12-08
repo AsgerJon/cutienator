@@ -17,10 +17,6 @@
     "ritual_ZN26QAbstractEventDispatcherV22trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN26QAbstractEventDispatcherV26d_funcEv": ["address", "address"],
-    "ritual_ZNK26QAbstractEventDispatcherV26d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN26QAbstractEventDispatcherV2D1Ev": ["nothing", "address"],
     "ritual_ZN26QAbstractEventDispatcherV213registerTimerEN2Qt7TimerIdENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject": [
       "nothing", "address", "int", "long long", "int", "address"

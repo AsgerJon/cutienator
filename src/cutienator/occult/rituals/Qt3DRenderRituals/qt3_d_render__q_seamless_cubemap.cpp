@@ -248,20 +248,7 @@ QString *ritual_ZN10Qt3DRender16QSeamlessCubemap2trEPKcS2_i(
   return new QString(Qt3DRender::QSeamlessCubemap::tr(s, c, n));
 }
 
-//  Qt3DRender::QSeamlessCubemapPrivate *Qt3DRender::QSeamlessCubemap::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QSeamlessCubemapPrivate *ritual_ZN10Qt3DRender16QSeamlessCubemap6d_funcEv(
-    Qt3DRender::QSeamlessCubemap *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QSeamlessCubemapPrivate *Qt3DRender::QSeamlessCubemap::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QSeamlessCubemapPrivate *ritual_ZNK10Qt3DRender16QSeamlessCubemap6d_funcEv(
-    const Qt3DRender::QSeamlessCubemap *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QSeamlessCubemap, for the
 //      function named by the key

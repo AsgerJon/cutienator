@@ -2,16 +2,6 @@
 //  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtextobject.h>
 
-//  QTextFrame::iterator::iterator(QTextFrame *frame, int block, int begin,
-//      int end)
-extern "C" Q_DECL_EXPORT
-QTextFrame::iterator *ritual_ZN10QTextFrame8iteratorC1EPS_iii(
-    QTextFrame *frame,
-    int block,
-    int begin,
-    int end) {
-  return new QTextFrame::iterator(frame, block, begin, end);
-}
 
 //  QTextFrame::iterator::iterator()
 extern "C" Q_DECL_EXPORT
@@ -110,75 +100,15 @@ QTextFrame::iterator *ritual_ZN10QTextFrame8iteratorC1ERKS0_(
   return new QTextFrame::iterator(*other);
 }
 
-//  reads the data member QTextFrame * QTextFrame::iterator::f
-extern "C" Q_DECL_EXPORT
-QTextFrame *ritual_get_10QTextFrame8iterator1f(QTextFrame::iterator *self) {
-  return self->f;
-}
 
-//  writes the data member QTextFrame * QTextFrame::iterator::f
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextFrame8iterator1f(
-    QTextFrame::iterator *self,
-    QTextFrame *value) {
-  self->f = value;
-}
 
-//  reads the data member int QTextFrame::iterator::b
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextFrame8iterator1b(QTextFrame::iterator *self) {
-  return self->b;
-}
 
-//  writes the data member int QTextFrame::iterator::b
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextFrame8iterator1b(
-    QTextFrame::iterator *self,
-    int value) {
-  self->b = value;
-}
 
-//  reads the data member int QTextFrame::iterator::e
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextFrame8iterator1e(QTextFrame::iterator *self) {
-  return self->e;
-}
 
-//  writes the data member int QTextFrame::iterator::e
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextFrame8iterator1e(
-    QTextFrame::iterator *self,
-    int value) {
-  self->e = value;
-}
 
-//  reads the data member QTextFrame * QTextFrame::iterator::cf
-extern "C" Q_DECL_EXPORT
-QTextFrame *ritual_get_10QTextFrame8iterator2cf(QTextFrame::iterator *self) {
-  return self->cf;
-}
 
-//  writes the data member QTextFrame * QTextFrame::iterator::cf
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextFrame8iterator2cf(
-    QTextFrame::iterator *self,
-    QTextFrame *value) {
-  self->cf = value;
-}
 
-//  reads the data member int QTextFrame::iterator::cb
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextFrame8iterator2cb(QTextFrame::iterator *self) {
-  return self->cb;
-}
 
-//  writes the data member int QTextFrame::iterator::cb
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextFrame8iterator2cb(
-    QTextFrame::iterator *self,
-    int value) {
-  self->cb = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -21,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QRect, QRectF, QSize
   from ..QtGui import QColor, QPainter
-  from . import QQuickPaintedItemPrivate, QSGNode, QSGTextureProvider
+  from . import QSGNode, QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QPainter = WAIT['QPainter']
-  QQuickPaintedItemPrivate = WAIT['QQuickPaintedItemPrivate']
   QRect = WAIT['QRect']
   QSGNode = WAIT['QSGNode']
   QSize = WAIT['QSize']
@@ -50,7 +49,7 @@ class QQuickPaintedItem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickPaintedItem that has a ritual and that Python
-  can call so far, 37 names in all: 'metaObject', 'tr', 'update',
+  can call so far, 35 names in all: 'metaObject', 'tr', 'update',
   'opaquePainting', 'setOpaquePainting', 'antialiasing', 'setAntialiasing',
   'mipmap', 'setMipmap', 'performanceHints', 'setPerformanceHint',
   'setPerformanceHints', 'contentsBoundingRect', 'contentsSize',
@@ -59,9 +58,8 @@ class QQuickPaintedItem(QQuickItem):
   'setFillColor', 'renderTarget', 'setRenderTarget', 'paint',
   'isTextureProvider', 'textureProvider', 'fillColorChanged',
   'contentsSizeChanged', 'contentsScaleChanged', 'renderTargetChanged',
-  'textureSizeChanged', 'updatePaintNode', 'releaseResources', 'itemChange',
-  'invalidateSceneGraph', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'textureSizeChanged', 'updatePaintNode', 'releaseResources', 'itemChange'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,18 +68,13 @@ class QQuickPaintedItem(QQuickItem):
     own inner workings.
   - Qt's 'int QQuickPaintedItem::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPaintedItem::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QQuickPaintedItem::~QQuickPaintedItem()': the destructor: Python
     never removes a C++ QQuickPaintedItem.
-  - Qt's 'const QQuickPaintedItemPrivate *QQuickPaintedItem::d_func() const':
-    takes in Python what 'QQuickPaintedItemPrivate
-    *QQuickPaintedItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 48 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 48 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -112,15 +105,6 @@ class QQuickPaintedItem(QQuickItem):
     FastFBOResizing = 0x1
 
   PerformanceHints = PerformanceHint
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuickPaintedItem::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class RenderTarget(CuteNum):
     """
@@ -192,12 +176,6 @@ class QQuickPaintedItem(QQuickItem):
       'fillColorChanged', 'contentsSizeChanged', 'contentsScaleChanged',
       'renderTargetChanged', 'textureSizeChanged',
   )
-
-  #  What C++ makes a QQuickPaintedItem of, unasked, where a
-  #  QQuickPaintedItem is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QQuickPaintedItem is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QQuickPaintedItemPrivate',)
 
   #  A C++ QQuickPaintedItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -695,42 +673,6 @@ class QQuickPaintedItem(QQuickItem):
         self._addressOf(parent),
     ))
 
-  @overload(QQuickPaintedItemPrivate)
-  @overload(QQuickPaintedItemPrivate, QQuickItem)
-  @overload(QQuickPaintedItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickPaintedItemPrivate,
-      parent: Optional[QQuickItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
-    QQuickItem *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickpainteditem.html#QQuickPaintedItem
-
-    Parameters
-    ----------
-
-    dd : QQuickPaintedItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
-    #      QQuickItem *parent)
-    self._noteCreation(QQuickPaintedItem, lambda: Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN17QQuickPaintedItemC1ER24QQuickPaintedItemPrivateP10QQuic'
-        'kItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -900,7 +842,7 @@ class QQuickPaintedItem(QQuickItem):
           'ritual_own_ZN17QQuickPaintedItem15updatePaintNodeEP7QSGNodePN10Q'
           'QuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
+        ritual, self._addressOf(oldNode), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -950,33 +892,3 @@ class QQuickPaintedItem(QQuickItem):
           'ritual_own_ZN17QQuickPaintedItem10itemChangeEN10QQuickItem10Item'
           'ChangeERKNS0_14ItemChangeDataE')
     self.uglySide.call(ritual, change.value, self._valueOf(value))
-
-  def invalidateSceneGraph(self) -> None:
-    """
-    Calls Qt's 'void QQuickPaintedItem::invalidateSceneGraph()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickpainteditem.html#invalidateSceneGraph
-    """
-    #  void QQuickPaintedItem::invalidateSceneGraph()
-    self.uglySide.call(
-        'ritual_ZN17QQuickPaintedItem20invalidateSceneGraphEv',
-    )
-
-  def d_func(self) -> Optional[QQuickPaintedItemPrivate]:
-    """
-    Calls Qt's 'QQuickPaintedItemPrivate *QQuickPaintedItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickpainteditem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickPaintedItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickPaintedItemPrivate *QQuickPaintedItem::d_func()
-    address = self.uglySide.call('ritual_ZN17QQuickPaintedItem6d_funcEv')
-    from . import QQuickPaintedItemPrivate
-    return QQuickPaintedItemPrivate._cuteAt(address)

@@ -51,6 +51,7 @@
     "ritual_ZNK26QOpcUaReferenceDescription14typeDefinitionEv": [
       "address", "address"
     ],
+    "ritual_meta_type_QOpcUaReferenceDescription": ["address"],
     "ritual_list_make_QOpcUaReferenceDescription": ["address"],
     "ritual_list_add_QOpcUaReferenceDescription": [
       "nothing", "address", "address"
@@ -60,7 +61,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaReferenceDescription": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaReferenceDescription": ["address"],
     "ritual_list_meta_type_QOpcUaReferenceDescription": ["address"],
     "ritual_list_meta_sequence_QOpcUaReferenceDescription": ["address"]
   }

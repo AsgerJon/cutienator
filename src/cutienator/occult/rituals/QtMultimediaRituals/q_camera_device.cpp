@@ -101,12 +101,6 @@ QtVideo::Rotation ritual_ZNK13QCameraDevice15correctionAngleEv(
   return self->correctionAngle();
 }
 
-//  QCameraDevice::QCameraDevice(QCameraDevicePrivate *p)
-extern "C" Q_DECL_EXPORT
-QCameraDevice *ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate(
-    QCameraDevicePrivate *p) {
-  return new QCameraDevice(p);
-}
 
 //  QList<QCameraDevice>::QList()
 extern "C" Q_DECL_EXPORT

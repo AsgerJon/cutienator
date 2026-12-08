@@ -486,20 +486,7 @@ QString *ritual_ZN24QAbstractEventDispatcher2trEPKcS1_i(
   return new QString(QAbstractEventDispatcher::tr(s, c, n));
 }
 
-//  QAbstractEventDispatcherPrivate *QAbstractEventDispatcher::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractEventDispatcherPrivate *ritual_ZN24QAbstractEventDispatcher6d_funcEv(
-    QAbstractEventDispatcher *self) {
-  return self->d_func();
-}
 
-//  const QAbstractEventDispatcherPrivate *QAbstractEventDispatcher::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QAbstractEventDispatcherPrivate *ritual_ZNK24QAbstractEventDispatcher6d_funcEv(
-    const QAbstractEventDispatcher *self) {
-  return self->d_func();
-}
 
 //  QAbstractEventDispatcher::~QAbstractEventDispatcher()
 extern "C" Q_DECL_EXPORT
@@ -810,11 +797,3 @@ QAbstractEventDispatcher *ritual_ZN24QAbstractEventDispatcherC1EP7QObject(
   return new CuteQAbstractEventDispatcher(parent);
 }
 
-//  QAbstractEventDispatcher::QAbstractEventDispatcher(QAbstractEventDispatch
-//      erPrivate &a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractEventDispatcher *ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherPrivateP7QObject(
-    QAbstractEventDispatcherPrivate *a0,
-    QObject *parent) {
-  return new CuteQAbstractEventDispatcher(*a0, parent);
-}

@@ -23,8 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF, QSize
-  from . import QImage, QPaintDevice, QPaintEnginePrivate, QPaintEngineState
-  from . import QPainter, QPainterPath, QPixmap, QRegion, QTextItem
+  from . import QImage, QPaintDevice, QPaintEngineState, QPainter
+  from . import QPainterPath, QPixmap, QRegion, QTextItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +33,6 @@ else:
   QLine = WAIT['QLine']
   QLineF = WAIT['QLineF']
   QPaintDevice = WAIT['QPaintDevice']
-  QPaintEnginePrivate = WAIT['QPaintEnginePrivate']
   QPaintEngineState = WAIT['QPaintEngineState']
   QPainterPath = WAIT['QPainterPath']
   QPixmap = WAIT['QPixmap']
@@ -59,31 +58,28 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPaintEngine that has a ritual and that Python can
-  call so far, 36 names in all: 'd_func', 'isActive', 'setActive', 'begin',
-  'end', 'updateState', 'drawRects', 'drawLines', 'drawEllipse', 'drawPath',
+  call so far, 33 names in all: 'isActive', 'setActive', 'begin', 'end',
+  'updateState', 'drawRects', 'drawLines', 'drawEllipse', 'drawPath',
   'drawPoints', 'drawPolygon', 'drawPixmap', 'drawTextItem',
   'drawTiledPixmap', 'drawImage', 'setPaintDevice', 'paintDevice',
   'setSystemClip', 'systemClip', 'setSystemRect', 'systemRect',
   'coordinateOffset', 'type', 'fix_neg_rect', 'testDirty', 'setDirty',
   'clearDirty', 'hasFeature', 'painter', 'syncState', 'isExtended',
-  'createPixmap', 'createPixmapFromImage', 'setAutoDestruct', 'autoDestruct'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QPaintEngine that Python can read are attributes, 5 in all: 'state',
-  'gccaps', 'active', 'selfDestruct', 'extended'; see the section
-  'NAMESPACE'.
+  'createPixmap', 'createPixmapFromImage'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QPaintEngine that Python can
+  read are attributes, 5 in all: 'state', 'gccaps', 'active', 'selfDestruct',
+  'extended'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QPaintEnginePrivate *QPaintEngine::d_func() const': takes in
-    Python what 'QPaintEnginePrivate *QPaintEngine::d_func()' takes.
   - Qt's 'QPaintEngine::~QPaintEngine()': the destructor: Python never
     removes a C++ QPaintEngine.
 
   What has no ritual
   ------------------
 
-  2 of the 47 functions Qt declares: 2 forbidden.
+  7 of the 47 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -202,12 +198,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngine'
-
-  #  What C++ makes a QPaintEngine of, unasked, where a QPaintEngine is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QPaintEngine is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QPaintEnginePrivate',)
 
   #  A C++ QPaintEngine Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -594,15 +584,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     #  bool QPaintEngine::isExtended() const
     return self.uglySide.call('ritual_ZNK12QPaintEngine10isExtendedEv')
 
-  def autoDestruct(self) -> bool:
-    """
-    Calls Qt's 'bool QPaintEngine::autoDestruct() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#autoDestruct
-    """
-    #  bool QPaintEngine::autoDestruct() const
-    return self.uglySide.call('ritual_ZNK12QPaintEngine12autoDestructEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,24 +741,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QPaintEngine8setDirtyE6QFlagsINS_9DirtyFlagEE', df.value,
     )
 
-  @overload(bool)
-  def setAutoDestruct(self, autoDestr: bool) -> None:
-    """
-    Calls Qt's 'void QPaintEngine::setAutoDestruct(bool autoDestr)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#setAutoDestruct
-
-    Parameters
-    ----------
-
-    autoDestr : bool
-      Passed on as it is.
-    """
-    #  void QPaintEngine::setAutoDestruct(bool autoDestr)
-    self.uglySide.call(
-        'ritual_ZN12QPaintEngine15setAutoDestructEb', autoDestr,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,40 +780,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
         features.value,
     ))
 
-  @overload(QPaintEnginePrivate)
-  @overload(QPaintEnginePrivate, PaintEngineFeatures)
-  def __init__(
-      self,
-      data: QPaintEnginePrivate,
-      devcaps: PaintEngineFeatures = PaintEngineFeatures(),
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
-    PaintEngineFeatures devcaps)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#QPaintEngine
-
-    Parameters
-    ----------
-
-    data : QPaintEnginePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    devcaps : PaintEngineFeatures
-      Passed on as its number. May be left out, as in Qt: it is then
-      PaintEngineFeatures().
-    """
-    #  QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
-    #      PaintEngineFeatures devcaps)
-    self._noteCreation(QPaintEngine, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN12QPaintEngineC1ER19QPaintEnginePrivate6QFlagsINS_18Paint'
-        'EngineFeatureEE',
-        self._addressOf(data), devcaps.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -870,24 +799,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPaintEnginePrivate]:
-    """
-    Calls Qt's 'QPaintEnginePrivate *QPaintEngine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPaintEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPaintEnginePrivate *QPaintEngine::d_func()
-    address = self.uglySide.call('ritual_ZN12QPaintEngine6d_funcEv')
-    from . import QPaintEnginePrivate
-    return QPaintEnginePrivate._cuteAt(address)
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -1243,7 +1154,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     #  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine10drawPointsEPK7QPointFi',
-        self._addressOf(points, 'QPointF'), pointCount,
+        self._addressOf(points), pointCount,
     )
 
   @overload(QPoint, int)
@@ -1364,7 +1275,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDr'
         'awModeE',
-        self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        self._addressOf(points), pointCount, mode.value,
     )
 
   @overload(QPoint, int, PolygonDrawMode)
@@ -1453,9 +1364,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN12QPaintEngine12drawTextItemERK7QPointFRK9QTextItem')
-    self.uglySide.call(
-        ritual, self._valueOf(p, 'QPointF'), self._valueOf(textItem),
-    )
+    self.uglySide.call(ritual, self._valueOf(p), self._valueOf(textItem))
 
   @overload(QRectF, QPixmap, QPointF)
   def drawTiledPixmap(self, r: QRectF, pixmap: QPixmap, s: QPointF) -> None:
@@ -1490,8 +1399,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN12QPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmap'
           'RK7QPointF')
     self.uglySide.call(
-        ritual,
-        self._valueOf(r), self._valueOf(pixmap), self._valueOf(s, 'QPointF'),
+        ritual, self._valueOf(r), self._valueOf(pixmap), self._valueOf(s),
     )
 
   @overload(QRectF, QImage, QRectF)

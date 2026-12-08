@@ -155,62 +155,12 @@ QDebug *ritual_Zls6QDebugRK18QHttpServerRequest(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QHttpServerRequest QHttpServerRequest::create(const QHttpServerParser
-//      &parser)
-extern "C" Q_DECL_EXPORT
-QHttpServerRequest *ritual_ZN18QHttpServerRequest6createERK17QHttpServerParser(
-    const QHttpServerParser *parser) {
-  return new QHttpServerRequest(QHttpServerRequest::create(*parser));
-}
 
 #if QT_CONFIG(ssl)
-//  QHttpServerRequest QHttpServerRequest::create(const QHttpServerParser
-//      &parser, const QSslConfiguration &configuration)
-extern "C" Q_DECL_EXPORT
-QHttpServerRequest *ritual_ZN18QHttpServerRequest6createERK17QHttpServerParserRK17QSslConfiguration(
-    const QHttpServerParser *parser,
-    const QSslConfiguration *configuration) {
-  return new QHttpServerRequest(
-      QHttpServerRequest::create(
-          *parser,
-          *configuration));
-}
 #endif  // QT_CONFIG(ssl)
 
-//  QHttpServerRequest::QHttpServerRequest(const QHostAddress &remoteAddress,
-//      quint16 remotePort, const QHostAddress &localAddress, quint16
-//      localPort)
-extern "C" Q_DECL_EXPORT
-QHttpServerRequest *ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_t(
-    const QHostAddress *remoteAddress,
-    quint16 remotePort,
-    const QHostAddress *localAddress,
-    quint16 localPort) {
-  return new QHttpServerRequest(
-      *remoteAddress,
-      remotePort,
-      *localAddress,
-      localPort);
-}
 
 #if QT_CONFIG(ssl)
-//  QHttpServerRequest::QHttpServerRequest(const QHostAddress &remoteAddress,
-//      quint16 remotePort, const QHostAddress &localAddress, quint16
-//      localPort, const QSslConfiguration &sslConfiguration)
-extern "C" Q_DECL_EXPORT
-QHttpServerRequest *ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_tRK17QSslConfiguration(
-    const QHostAddress *remoteAddress,
-    quint16 remotePort,
-    const QHostAddress *localAddress,
-    quint16 localPort,
-    const QSslConfiguration *sslConfiguration) {
-  return new QHttpServerRequest(
-      *remoteAddress,
-      remotePort,
-      *localAddress,
-      localPort,
-      *sslConfiguration);
-}
 #endif  // QT_CONFIG(ssl)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum
+from ..cute import CuteMixin, CuteFlags
 from ..occult import Rituals
 from . import QObject
 
@@ -92,15 +91,6 @@ class QLibrary(QObject):
     DeepBindHint = 0x10
 
   LoadHints = LoadHint
-
-  class LoadStatusTag(CuteNum):
-    """
-    The enum 'QLibrary::LoadStatusTag' of Qt, with the 2 names Qt gives in
-    it.
-    """
-
-    NotLoaded = Kee[int](0)
-    Loaded = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,8 +378,7 @@ class QLibrary(QObject):
     """
     #  QLibrary::QLibrary(QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibraryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtCore', 'ritual_ZN8QLibraryC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str)
@@ -419,7 +408,7 @@ class QLibrary(QObject):
     #  QLibrary::QLibrary(const QString &fileName, QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringP7QObject',
-        fileName, self._addressOf(parent, 'QObject'),
+        fileName, self._addressOf(parent),
     ))
 
   @overload(str, int)
@@ -455,7 +444,7 @@ class QLibrary(QObject):
     #      *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringiP7QObject',
-        fileName, verNum, self._addressOf(parent, 'QObject'),
+        fileName, verNum, self._addressOf(parent),
     ))
 
   @overload(str, str)
@@ -491,7 +480,7 @@ class QLibrary(QObject):
     #      QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringS2_P7QObject',
-        fileName, version, self._addressOf(parent, 'QObject'),
+        fileName, version, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

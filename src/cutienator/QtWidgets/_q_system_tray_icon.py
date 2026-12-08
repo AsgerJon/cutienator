@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject, QRect
   from ..QtGui import QIcon
-  from . import QMenu, QSystemTrayIconPrivate
+  from . import QMenu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,11 +47,11 @@ class QSystemTrayIcon(QObject):
   -----------
 
   Every function of Qt's QSystemTrayIcon that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'setContextMenu',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'setContextMenu',
   'contextMenu', 'icon', 'setIcon', 'toolTip', 'setToolTip',
   'isSystemTrayAvailable', 'supportsMessages', 'geometry', 'isVisible',
   'setVisible', 'show', 'hide', 'showMessage', 'activated', 'messageClicked',
-  'event', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'event'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +62,11 @@ class QSystemTrayIcon(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSystemTrayIcon::~QSystemTrayIcon()': the destructor: Python never
     removes a C++ QSystemTrayIcon.
-  - Qt's 'const QSystemTrayIconPrivate *QSystemTrayIcon::d_func() const':
-    takes in Python what 'QSystemTrayIconPrivate *QSystemTrayIcon::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 31 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -427,7 +424,7 @@ class QSystemTrayIcon(QObject):
     #  QSystemTrayIcon::QSystemTrayIcon(QObject *parent)
     self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSystemTrayIconC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QIcon)
@@ -454,7 +451,7 @@ class QSystemTrayIcon(QObject):
     #  QSystemTrayIcon::QSystemTrayIcon(const QIcon &icon, QObject *parent)
     self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSystemTrayIconC1ERK5QIconP7QObject',
-        self._valueOf(icon), self._addressOf(parent, 'QObject'),
+        self._valueOf(icon), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,21 +620,3 @@ class QSystemTrayIcon(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSystemTrayIcon5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QSystemTrayIconPrivate]:
-    """
-    Calls Qt's 'QSystemTrayIconPrivate *QSystemTrayIcon::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsystemtrayicon.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSystemTrayIconPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSystemTrayIconPrivate *QSystemTrayIcon::d_func()
-    address = self.uglySide.call('ritual_ZN15QSystemTrayIcon6d_funcEv')
-    from . import QSystemTrayIconPrivate
-    return QSystemTrayIconPrivate._cuteAt(address)

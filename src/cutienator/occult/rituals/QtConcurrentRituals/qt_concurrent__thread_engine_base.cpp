@@ -301,33 +301,9 @@ bool ritual_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv(
   return self->shouldThrottleThread();
 }
 
-//  bool QtConcurrent::ThreadEngineBase::startThreadInternal()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QtConcurrent16ThreadEngineBase19startThreadInternalEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  return self->startThreadInternal();
-}
 
-//  void QtConcurrent::ThreadEngineBase::startThreads()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QtConcurrent16ThreadEngineBase12startThreadsEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  self->startThreads();
-}
 
-//  void QtConcurrent::ThreadEngineBase::threadExit()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QtConcurrent16ThreadEngineBase10threadExitEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  self->threadExit();
-}
 
-//  bool QtConcurrent::ThreadEngineBase::threadThrottleExit()
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN12QtConcurrent16ThreadEngineBase18threadThrottleExitEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  return self->threadThrottleExit();
-}
 
 //  void QtConcurrent::ThreadEngineBase::run()
 extern "C" Q_DECL_EXPORT
@@ -336,22 +312,8 @@ void ritual_ZN12QtConcurrent16ThreadEngineBase3runEv(
   self->run();
 }
 
-//  void QtConcurrent::ThreadEngineBase::asynchronousFinish()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QtConcurrent16ThreadEngineBase18asynchronousFinishEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  self->asynchronousFinish();
-}
 
 #if !defined(QT_NO_EXCEPTIONS)
-//  void QtConcurrent::ThreadEngineBase::handleException(const QException
-//      &exception)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QtConcurrent16ThreadEngineBase15handleExceptionERK10QException(
-    QtConcurrent::ThreadEngineBase *self,
-    const QException *exception) {
-  self->handleException(*exception);
-}
 #endif  // !defined(QT_NO_EXCEPTIONS)
 
 //  a Python function taken by a CuteQtConcurrent_ThreadEngineBase, for the
@@ -448,22 +410,7 @@ void ritual_set_12QtConcurrent16ThreadEngineBase10threadPool(
   self->threadPool = value;
 }
 
-//  reads the data member QtPrivate::ExceptionStore
-//      QtConcurrent::ThreadEngineBase::exceptionStore
-extern "C" Q_DECL_EXPORT
-QtPrivate::ExceptionStore *ritual_get_12QtConcurrent16ThreadEngineBase14exceptionStore(
-    QtConcurrent::ThreadEngineBase *self) {
-  return &self->exceptionStore;
-}
 
-//  writes the data member QtPrivate::ExceptionStore
-//      QtConcurrent::ThreadEngineBase::exceptionStore
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore(
-    QtConcurrent::ThreadEngineBase *self,
-    const QtPrivate::ExceptionStore *value) {
-  self->exceptionStore = *value;
-}
 
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 

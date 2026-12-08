@@ -39,13 +39,12 @@ class QObjectPicker(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QObjectPicker that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr',
+  Python can call so far, 21 names in all: 'metaObject', 'tr',
   'isHoverEnabled', 'isDragEnabled', 'containsMouse', 'isPressed',
   'priority', 'setHoverEnabled', 'setDragEnabled', 'setPriority', 'pressed',
   'released', 'clicked', 'moved', 'entered', 'exited', 'hoverEnabledChanged',
   'dragEnabledChanged', 'pressedChanged', 'containsMouseChanged',
-  'priorityChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'priorityChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,14 +55,11 @@ class QObjectPicker(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QObjectPicker::~QObjectPicker()': the destructor:
     Python never removes a C++ Qt3DRender::QObjectPicker.
-  - Qt's 'const QObjectPickerPrivate *Qt3DRender::QObjectPicker::d_func()
-    const': takes in Python what 'QObjectPickerPrivate
-    *Qt3DRender::QObjectPicker::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  4 of the 29 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -581,23 +577,3 @@ class QObjectPicker(Qt3DCore.QComponent):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender13QObjectPicker15priorityChangedEi', priority,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QObjectPickerPrivate]:
-    """
-    Calls Qt's 'QObjectPickerPrivate *Qt3DRender::QObjectPicker::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qobjectpicker.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QObjectPickerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QObjectPickerPrivate *Qt3DRender::QObjectPicker::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender13QObjectPicker6d_funcEv',
-    )
-    return Qt3DRender.QObjectPickerPrivate._cuteAt(address)

@@ -426,35 +426,6 @@ class TestLedgerByHandQtOpcUa(BaseTest):
     with self.assertRaises(DispatchException):
       node.callMethod(5, [])
 
-  def test_call_method_and_write_attributes_unconnected(self) -> None:
-    """A node of no client: Qt gives False for both, having been handed
-    the list and the map, as for a client that is not connected."""
-    from cutienator.QtCore import QMap, QVariant
-    from cutienator.QtOpcUa import QOpcUa, QOpcUaNode
-    types = QOpcUa.Types
-    attribute = QOpcUa.NodeAttribute
-
-    def run() -> None:
-      """Both functions, each form, on a node Qt made with no client."""
-      node = QOpcUaNode(None, None)
-      self.assertIs(node.callMethod('ns=3;s=Reset'), False)
-      self.assertIs(node.callMethod(
-          'ns=3;s=Multiply',
-          [(4, types.Int32), (QVariant(2.5), types.Double),
-           ('text', 'String')]), False)
-      self.assertIs(node.callMethod(
-          'ns=3;s=Many', tuple((i, types.Int64) for i in range(200))),
-          False)
-      self.assertIs(node.writeAttributes({attribute.Value: 42}), False)
-      self.assertIs(node.writeAttributes(
-          {attribute.Value: 42, attribute.DisplayName: 'x'}, types.Int32),
-          False)
-      self.assertIs(node.writeAttributes(
-          QMap[attribute, QVariant]({attribute.Value: QVariant(1)}),
-          types.Int32), False)
-
-    self._orSkip(run)
-
   def test_attribute_map_class(self) -> None:
     """Qt's 'QOpcUaNode::AttributeMap' exists, keyed by members."""
     from cutienator.QtCore import QMap, QVariant

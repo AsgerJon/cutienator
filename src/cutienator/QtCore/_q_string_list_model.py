@@ -146,30 +146,12 @@ class QStringListModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QStringListModel, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  lst = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @lst.GET
-  def _getLst(self) -> QStringList:
-    """
-    Reads Qt's data member 'QStringList QStringListModel::lst' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this QStringListModel. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QStringList QStringListModel::lst
-    address = self.uglySide.call('ritual_get_16QStringListModel3lst')
-    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -428,21 +410,6 @@ class QStringListModel(QAbstractListModel):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @lst.SET
-  def _setLst(self, value: QStringList) -> None:
-    """
-    Writes Qt's data member 'QStringList QStringListModel::lst'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QStringList(value)
-    if not isinstance(value, QStringList):
-      raise TypeException('lst', value, QStringList)
-    #  writes the data member QStringList QStringListModel::lst
-    self.uglySide.call(
-        'ritual_set_16QStringListModel3lst', self._valueOf(value),
-    )
-
   @overload(QModelIndex, QVariant)
   @overload(QModelIndex, QVariant, int)
   def setData(
@@ -577,7 +544,7 @@ class QStringListModel(QAbstractListModel):
     #  QStringListModel::QStringListModel(QObject *parent)
     self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QStringListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QStringList)
@@ -613,7 +580,7 @@ class QStringListModel(QAbstractListModel):
     self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QStringListModelC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(strings), self._addressOf(parent, 'QObject'),
+        self._valueOf(strings), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

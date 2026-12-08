@@ -12,8 +12,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -40,17 +38,13 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGenericArgument that has a ritual and that Python
   can call so far, 2 names in all: 'data', 'name'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGenericArgument that Python can read are attributes, 2 in all: '_data',
-  '_name'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGenericArgument::~QGenericArgument()': the destructor: Python
     removes its C++ QGenericArgument by it, and has no other use for it.
-  - Qt's 'writes the data member const void * QGenericArgument::_data': a
-    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -88,36 +82,12 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGenericArgument, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  _data = Field()
-  _name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @_data.GET
-  def _getData(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'const void * QGenericArgument::_data'.
-    """
-    #  reads the data member const void * QGenericArgument::_data
-    return self.uglySide.call('ritual_get_16QGenericArgument5_data')
-
-  @_name.GET
-  def _getName(self) -> Optional[str]:
-    """
-    Reads Qt's data member 'const char * QGenericArgument::_name'.
-    """
-    #  reads the data member const char * QGenericArgument::_name
-    chars = self.uglySide.call('ritual_get_16QGenericArgument5_name')
-    return None if not chars else ctypes.string_at(chars).decode()
 
   def data(self) -> Optional[int]:
     """
@@ -154,19 +124,6 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @_name.SET
-  def _setName(self, value: str) -> None:
-    """
-    Writes Qt's data member 'const char * QGenericArgument::_name'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('_name', value, str)
-    #  writes the data member const char * QGenericArgument::_name
-    self.uglySide.call(
-        'ritual_set_16QGenericArgument5_name', self._bytesOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

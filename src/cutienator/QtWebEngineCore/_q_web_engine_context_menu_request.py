@@ -13,21 +13,14 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
-from . import QtWebEngineCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QUrl
-  from . import QWebEngineContextMenuRequestPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWebEngineContextMenuRequestPrivate = WAIT['QWebEngineContextMenuRequestPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,12 +39,12 @@ class QWebEngineContextMenuRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineContextMenuRequest that has a ritual and
-  that Python can call so far, 22 names in all: 'metaObject', 'tr',
+  that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'position', 'selectedText', 'linkText', 'linkUrl', 'mediaUrl', 'mediaType',
   'isContentEditable', 'misspelledWord', 'spellCheckerSuggestions',
-  'isAccepted', 'setAccepted', 'mediaFlags', 'editFlags', 'filteredLinkUrl',
-  'altText', 'titleText', 'referrerUrl', 'referrerPolicy', 'hasImageContent',
-  'suggestedFileName'. It can be made from Python, in 1 way; see '__init__'.
+  'isAccepted', 'setAccepted', 'mediaFlags', 'editFlags'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +59,7 @@ class QWebEngineContextMenuRequest(QObject):
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 not a gap.
+  10 of the 28 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -198,13 +191,6 @@ class QWebEngineContextMenuRequest(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineContextMenuRequest'
-
-  #  What C++ makes a QWebEngineContextMenuRequest of, unasked, where a
-  #  QWebEngineContextMenuRequest is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a QWebEngineContextMenuRequest is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QWebEngineContextMenuRequestPrivate',)
 
   #  A C++ QWebEngineContextMenuRequest Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -462,135 +448,6 @@ class QWebEngineContextMenuRequest(QObject):
         'ritual_ZNK28QWebEngineContextMenuRequest9editFlagsEv',
     ))
 
-  def filteredLinkUrl(self) -> QUrl:
-    """
-    Calls Qt's 'QUrl QWebEngineContextMenuRequest::filteredLinkUrl() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#filteredLinkUrl
-
-    Returns
-    -------
-
-    QUrl
-      A new cute QUrl around the copy Qt gave back. Python owns it.
-    """
-    #  QUrl QWebEngineContextMenuRequest::filteredLinkUrl() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest15filteredLinkUrlEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
-
-  def altText(self) -> str:
-    """
-    Calls Qt's 'QString QWebEngineContextMenuRequest::altText() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#altText
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QWebEngineContextMenuRequest::altText() const
-    return self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest7altTextEv',
-    )
-
-  def titleText(self) -> str:
-    """
-    Calls Qt's 'QString QWebEngineContextMenuRequest::titleText() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#titleText
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QWebEngineContextMenuRequest::titleText() const
-    return self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest9titleTextEv',
-    )
-
-  def referrerUrl(self) -> QUrl:
-    """
-    Calls Qt's 'QUrl QWebEngineContextMenuRequest::referrerUrl() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#referrerUrl
-
-    Returns
-    -------
-
-    QUrl
-      A new cute QUrl around the copy Qt gave back. Python owns it.
-    """
-    #  QUrl QWebEngineContextMenuRequest::referrerUrl() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest11referrerUrlEv',
-    )
-    from ..QtCore import QUrl
-    return QUrl._cuteOwning(address)
-
-  def referrerPolicy(self) -> QtWebEngineCore.ReferrerPolicy:
-    """
-    Calls Qt's 'QtWebEngineCore::ReferrerPolicy
-    QWebEngineContextMenuRequest::referrerPolicy() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#referrerPolicy
-
-    Returns
-    -------
-
-    QtWebEngineCore.ReferrerPolicy
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that
-      'QtWebEngineCore.ReferrerPolicy(number)' gives.
-    """
-    #  QtWebEngineCore::ReferrerPolicy
-    #      QWebEngineContextMenuRequest::referrerPolicy() const
-    return QtWebEngineCore.ReferrerPolicy(self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest14referrerPolicyEv',
-    ))
-
-  def hasImageContent(self) -> bool:
-    """
-    Calls Qt's 'bool QWebEngineContextMenuRequest::hasImageContent() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html#hasImageContent
-    """
-    #  bool QWebEngineContextMenuRequest::hasImageContent() const
-    return self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest15hasImageContentEv',
-    )
-
-  def suggestedFileName(self) -> str:
-    """
-    Calls Qt's 'QString QWebEngineContextMenuRequest::suggestedFileName()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QWebEngineContextMenuRequest::suggestedFileName() const
-    return self.uglySide.call(
-        'ritual_ZNK28QWebEngineContextMenuRequest17suggestedFileNameEv',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,38 +483,6 @@ class QWebEngineContextMenuRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QWebEngineContextMenuRequestPrivate)
-  @overload(NoneType)
-  def __init__(
-      self,
-      d: Optional[QWebEngineContextMenuRequestPrivate],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineContextMenuRequest::QWebEngineContextMenuRequest(
-    QWebEngineContextMenuRequestPrivate *d)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginecontextmenurequest.html
-
-    Parameters
-    ----------
-
-    d : Optional[QWebEngineContextMenuRequestPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEngineContextMenuRequest::QWebEngineContextMenuRequest(
-    #      QWebEngineContextMenuRequestPrivate *d)
-    self._noteCreation(
-        QWebEngineContextMenuRequest, lambda: Rituals.callFrom(
-            'QtWebEngineCore',
-            'ritual_ZN28QWebEngineContextMenuRequestC1EP35QWebEngineContext'
-            'MenuRequestPrivate',
-            self._addressOf(d),
-        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

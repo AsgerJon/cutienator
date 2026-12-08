@@ -4,9 +4,9 @@
     "QtQuick/qsggeometry.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QSGGeometry12AttributeSetD1Ev": ["nothing", "address"],
     "ritual_ZN11QSGGeometry12AttributeSetC1Ev": ["address"],
     "ritual_ZN11QSGGeometry12AttributeSetC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QSGGeometry12AttributeSetD1Ev": ["nothing", "address"],
     "ritual_get_11QSGGeometry12AttributeSet5count": ["int", "address"],
     "ritual_set_11QSGGeometry12AttributeSet5count": [
       "nothing", "address", "int"

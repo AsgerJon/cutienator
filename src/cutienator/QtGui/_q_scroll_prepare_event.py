@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,10 +48,7 @@ class QScrollPrepareEvent(QEvent):
   Python can call so far, 8 names in all: 'clone', 'startPos',
   'viewportSize', 'contentPosRange', 'contentPos', 'setViewportSize',
   'setContentPosRange', 'setContentPos'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QScrollPrepareEvent that
-  Python can read are attributes, 4 in all: 'm_contentPosRange',
-  'm_viewportSize', 'm_startPos', 'm_contentPos'; see the section
-  'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,81 +106,12 @@ class QScrollPrepareEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QScrollPrepareEvent, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_contentPosRange = Field()
-  m_viewportSize = Field()
-  m_startPos = Field()
-  m_contentPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_contentPosRange.GET
-  def _getM_contentPosRange(self) -> QRectF:
-    """
-    Reads Qt's data member 'QRectF QScrollPrepareEvent::m_contentPosRange' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QScrollPrepareEvent. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QRectF QScrollPrepareEvent::m_contentPosRange
-    address = self.uglySide.call(
-        'ritual_get_19QScrollPrepareEvent17m_contentPosRange',
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteInside(address, self)
-
-  @m_viewportSize.GET
-  def _getM_viewportSize(self) -> QSizeF:
-    """
-    Reads Qt's data member 'QSizeF QScrollPrepareEvent::m_viewportSize' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QScrollPrepareEvent. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QSizeF QScrollPrepareEvent::m_viewportSize
-    address = self.uglySide.call(
-        'ritual_get_19QScrollPrepareEvent14m_viewportSize',
-    )
-    from ..QtCore import QSizeF
-    return QSizeF._cuteInside(address, self)
-
-  @m_startPos.GET
-  def _getM_startPos(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QScrollPrepareEvent::m_startPos' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QScrollPrepareEvent. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QPointF QScrollPrepareEvent::m_startPos
-    address = self.uglySide.call(
-        'ritual_get_19QScrollPrepareEvent10m_startPos',
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteInside(address, self)
-
-  @m_contentPos.GET
-  def _getM_contentPos(self) -> QPointF:
-    """
-    Reads Qt's data member 'QPointF QScrollPrepareEvent::m_contentPos' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QScrollPrepareEvent. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QPointF QScrollPrepareEvent::m_contentPos
-    address = self.uglySide.call(
-        'ritual_get_19QScrollPrepareEvent12m_contentPos',
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteInside(address, self)
 
   def clone(self) -> Optional[QScrollPrepareEvent]:
     """
@@ -290,66 +216,6 @@ class QScrollPrepareEvent(QEvent):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_contentPosRange.SET
-  def _setM_contentPosRange(self, value: QRectF) -> None:
-    """
-    Writes Qt's data member 'QRectF QScrollPrepareEvent::m_contentPosRange'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QRectF
-    if not isinstance(value, QRectF):
-      raise TypeException('m_contentPosRange', value, QRectF)
-    #  writes the data member QRectF QScrollPrepareEvent::m_contentPosRange
-    self.uglySide.call(
-        'ritual_set_19QScrollPrepareEvent17m_contentPosRange',
-        self._valueOf(value),
-    )
-
-  @m_viewportSize.SET
-  def _setM_viewportSize(self, value: QSizeF) -> None:
-    """
-    Writes Qt's data member 'QSizeF QScrollPrepareEvent::m_viewportSize'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QSizeF
-    if not isinstance(value, QSizeF):
-      raise TypeException('m_viewportSize', value, QSizeF)
-    #  writes the data member QSizeF QScrollPrepareEvent::m_viewportSize
-    self.uglySide.call(
-        'ritual_set_19QScrollPrepareEvent14m_viewportSize',
-        self._valueOf(value),
-    )
-
-  @m_startPos.SET
-  def _setM_startPos(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QScrollPrepareEvent::m_startPos'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('m_startPos', value, QPointF)
-    #  writes the data member QPointF QScrollPrepareEvent::m_startPos
-    self.uglySide.call(
-        'ritual_set_19QScrollPrepareEvent10m_startPos',
-        self._valueOf(value, 'QPointF'),
-    )
-
-  @m_contentPos.SET
-  def _setM_contentPos(self, value: QPointF) -> None:
-    """
-    Writes Qt's data member 'QPointF QScrollPrepareEvent::m_contentPos'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QPointF
-    if not isinstance(value, QPointF):
-      raise TypeException('m_contentPos', value, QPointF)
-    #  writes the data member QPointF QScrollPrepareEvent::m_contentPos
-    self.uglySide.call(
-        'ritual_set_19QScrollPrepareEvent12m_contentPos',
-        self._valueOf(value, 'QPointF'),
-    )
-
   @overload(QSizeF)
   def setViewportSize(self, size: QSizeF) -> None:
     """
@@ -412,7 +278,7 @@ class QScrollPrepareEvent(QEvent):
     #  void QScrollPrepareEvent::setContentPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN19QScrollPrepareEvent13setContentPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,7 +349,7 @@ class QScrollPrepareEvent(QEvent):
     #  QScrollPrepareEvent::QScrollPrepareEvent(const QPointF &startPos)
     self._noteCreation(QScrollPrepareEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QScrollPrepareEventC1ERK7QPointF',
-        self._valueOf(startPos, 'QPointF'),
+        self._valueOf(startPos),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,9 +23,6 @@
       "nothing", "address", "text"
     ],
     "ritual_ZNK15QPlaceAttribute7isEmptyEv": ["bool", "address"],
-    "ritual_ZNK15QPlaceAttribute7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_map_make_QMap_QString_QPlaceAttribute": ["address"],
     "ritual_map_put_QMap_QString_QPlaceAttribute": [
       "nothing", "address", "text", "address"

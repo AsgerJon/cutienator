@@ -32,15 +32,6 @@
     "ritual_ZN10Qt3DRender21QRenderTargetSelector13targetChangedEPNS_13QRenderTargetE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender21QRenderTargetSelectorC1ERNS_28QRenderTargetSelectorPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender21QRenderTargetSelector6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender21QRenderTargetSelector6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderTargetSelector": [
       "bool", "address", "chars", "address"
     ],

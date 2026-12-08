@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgvertexcolormaterial.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QSGVertexColorMaterial may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -41,10 +42,10 @@ public:
   //  int QSGVertexColorMaterial::compare(const QSGMaterial *other) const
   int compare(const QSGMaterial *other) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGVertexColorMaterialCall0 call = reinterpret_cast<CuteQSGVertexColorMaterialCall0>(taken[0]);
-      int given = call(this, other, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGVertexColorMaterialCall0 cuteCall = reinterpret_cast<CuteQSGVertexColorMaterialCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGVertexColorMaterial::compare(other);
   }
@@ -52,10 +53,10 @@ public:
   //  QSGMaterialType *QSGVertexColorMaterial::type() const
   QSGMaterialType *type() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGVertexColorMaterialCall1 call = reinterpret_cast<CuteQSGVertexColorMaterialCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGMaterialType *>(given);
+      int cuteHandled = 0;
+      CuteQSGVertexColorMaterialCall1 cuteCall = reinterpret_cast<CuteQSGVertexColorMaterialCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGMaterialType *>(cuteGiven);
     }
     return QSGVertexColorMaterial::type();
   }
@@ -65,10 +66,10 @@ public:
   QSGMaterialShader *createShader(
       QSGRendererInterface::RenderMode renderMode) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGVertexColorMaterialCall2 call = reinterpret_cast<CuteQSGVertexColorMaterialCall2>(taken[2]);
-      void * given = call(this, static_cast<int>(renderMode), &handled);
-      if (handled) return static_cast<QSGMaterialShader *>(given);
+      int cuteHandled = 0;
+      CuteQSGVertexColorMaterialCall2 cuteCall = reinterpret_cast<CuteQSGVertexColorMaterialCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(renderMode), &cuteHandled);
+      if (cuteHandled) return static_cast<QSGMaterialShader *>(cuteGiven);
     }
     return QSGVertexColorMaterial::createShader(renderMode);
   }
@@ -115,6 +116,12 @@ bool ritual_take_QSGVertexColorMaterial(
   return static_cast<CuteQSGVertexColorMaterial *>(self)->take(key, call);
 }
 
+//  the QMetaType of QSGVertexColorMaterial, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGVertexColorMaterial() {
+  return new QMetaType(QMetaType::fromType<QSGVertexColorMaterial>());
+}
+
 //  int QSGVertexColorMaterial::compare(const QSGMaterial *other) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK22QSGVertexColorMaterial7compareEPK11QSGMaterial(
@@ -139,16 +146,4 @@ QSGMaterialShader *ritual_own_ZNK22QSGVertexColorMaterial12createShaderEN20QSGRe
     QSGRendererInterface::RenderMode renderMode) {
   return static_cast<const OwnQSGVertexColorMaterial *>(self)->OwnQSGVertexColorMaterial::createShader(
       renderMode);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSGVertexColorMaterial, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSGVertexColorMaterial() {
-  return new QMetaType(QMetaType::fromType<QSGVertexColorMaterial>());
 }

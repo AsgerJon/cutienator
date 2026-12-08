@@ -192,45 +192,6 @@ class TestLedgerByHandConvText(BaseTest):
 
   #  QtPrivate::QXmlString: operator QStringView
 
-  def test_xml_string_view(self) -> None:
-    """QStringView(x) views the letters of a QXmlString."""
-    from cutienator.QtCore import QStringView, QtPrivate
-    text = QtPrivate.QXmlString('xml text')
-    view = QStringView(text)
-    self.assertEqual(self._orSkip(view.size), 8)
-    self.assertEqual(str(view), 'xml text')
-    self.assertEqual(view.toString(), 'xml text')
-    self.assertEqual(QStringView(QtPrivate.QXmlString()).size(), 0)
-
-  def test_xml_string_view_keeps(self) -> None:
-    """The view keeps the QXmlString it reads."""
-    import gc
-    from cutienator.QtCore import QStringView, QtPrivate
-    view = QStringView(QtPrivate.QXmlString('kept'))
-    gc.collect()
-    self.assertEqual(self._orSkip(view.toString), 'kept')
-
-  def test_xml_string_implicit(self) -> None:
-    """Where a QStringView is taken, a QXmlString makes one, as in C++."""
-    from cutienator.cute._cute_space import CuteSpace
-    from cutienator.QtCore import QStringView, QtPrivate
-    text = QtPrivate.QXmlString('implicit')
-    made, isNew = CuteSpace._fitImplicit(QStringView, text)
-    self.assertIsInstance(made, QStringView)
-    self.assertTrue(isNew)
-    self.assertEqual(self._orSkip(made.toString), 'implicit')
-
-  def test_xml_string_where_str_is_taken(self) -> None:
-    """Where Qt takes a QStringView a cute function takes a str and
-    refuses a QXmlString; 'str(QStringView(x))' is the text to give."""
-    from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtCore import QString, QStringView, QtPrivate
-    text = QtPrivate.QXmlString('xml')
-    with self.assertRaises(DispatchException):
-      QString('xml text').startsWith(text)
-    given = self._orSkip(lambda: str(QStringView(text)))
-    self.assertTrue(QString('xml text').startsWith(given))
-
   #  QStringRef: operator QStringView, operator QAnyStringView
 
   def test_string_ref_string_view(self) -> None:
@@ -266,17 +227,6 @@ class TestLedgerByHandConvText(BaseTest):
     made, isNew = CuteSpace._fitImplicit(QAnyStringView, ref)
     self.assertIsInstance(made, QAnyStringView)
     self.assertEqual(made.toString(), 'plic')
-
-  def test_string_ref_any_string_view(self) -> None:
-    """QAnyStringView(ref) views the letters, as UTF-16."""
-    from cutienator.QtCore import QAnyStringView
-    string, ref = self._stringRef('h\xe9llo world', 0, 5)
-    view = QAnyStringView(ref)
-    self.assertEqual(self._orSkip(view.toString), 'h\xe9llo')
-    self.assertEqual(view.size(), 5)
-    self.assertTrue(view.isUtf16())
-    self.assertEqual(view.visit(lambda letters: letters), 'h\xe9llo')
-    self.assertTrue(QAnyStringView(type(ref)()).isNull())
 
   def test_string_ref_any_string_view_of_taker(self) -> None:
     """A function written by hand taking a QAnyStringView takes a

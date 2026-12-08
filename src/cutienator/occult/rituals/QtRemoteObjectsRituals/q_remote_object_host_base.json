@@ -43,14 +43,6 @@
     "ritual_ZN21QRemoteObjectHostBase10setHostUrlERK4QUrlNS_14AllowedSchemasE": [
       "bool", "address", "address", "int"
     ],
-    "ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectPK12SourceApiMapS1_": [
-      "bool", "address", "address", "address", "address"
-    ],
-    "ritual_ZN21QRemoteObjectHostBase6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QRemoteObjectHostBase6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectHostBase": [
       "bool", "address", "chars", "address"
     ],

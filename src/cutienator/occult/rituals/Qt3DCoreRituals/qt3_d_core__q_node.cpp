@@ -348,27 +348,8 @@ void ritual_ZN8Qt3DCore5QNode13nodeDestroyedEv(Qt3DCore::QNode *self) {
   self->nodeDestroyed();
 }
 
-//  Qt3DCore::QNode::QNode(QNodePrivate &dd, QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QNode *ritual_ZN8Qt3DCore5QNodeC1ERNS_12QNodePrivateEPS0_(
-    Qt3DCore::QNodePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DCore_QNode(*dd, parent);
-}
 
-//  QNodePrivate *Qt3DCore::QNode::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QNodePrivate *ritual_ZN8Qt3DCore5QNode6d_funcEv(
-    Qt3DCore::QNode *self) {
-  return self->d_func();
-}
 
-//  const QNodePrivate *Qt3DCore::QNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QNodePrivate *ritual_ZNK8Qt3DCore5QNode6d_funcEv(
-    const Qt3DCore::QNode *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QNode, for the function named
 //      by the key

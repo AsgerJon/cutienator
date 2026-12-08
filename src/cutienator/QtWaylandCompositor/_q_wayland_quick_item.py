@@ -21,11 +21,11 @@ from ..QtQuick import QQuickItem
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QObject, QPoint, QPointF, QVariant
+  from ..QtCore import QMetaObject, QObject, QPointF, QVariant
   from ..QtGui import QHoverEvent, QInputMethodEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QTouchEvent, QWheelEvent
-  from . import QWaylandCompositor, QWaylandDrag, QWaylandOutput
-  from . import QWaylandQuickItemPrivate, QWaylandSeat, QWaylandView
+  from . import QWaylandCompositor, QWaylandOutput, QWaylandSeat
+  from . import QWaylandView
   from ..QtQuick import QSGNode, QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,14 +36,11 @@ else:
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
   QObject = WAIT['QObject']
-  QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QSGNode = WAIT['QSGNode']
   QTouchEvent = WAIT['QTouchEvent']
   QVariant = WAIT['QVariant']
-  QWaylandDrag = WAIT['QWaylandDrag']
   QWaylandOutput = WAIT['QWaylandOutput']
-  QWaylandQuickItemPrivate = WAIT['QWaylandQuickItemPrivate']
   QWaylandSeat = WAIT['QWaylandSeat']
   QWheelEvent = WAIT['QWheelEvent']
 
@@ -61,12 +58,11 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQuickItem that has a ritual and that Python
-  can call so far, 79 names in all: 'metaObject', 'tr', 'd_func',
-  'compositor', 'view', 'surface', 'setSurface', 'origin',
-  'isTextureProvider', 'textureProvider', 'isPaintEnabled',
-  'touchEventsEnabled', 'setTouchEventsEnabled', 'inputEventsEnabled',
-  'setInputEventsEnabled', 'focusOnClick', 'setFocusOnClick',
-  'inputRegionContains', 'mapToSurface', 'mapFromSurface',
+  can call so far, 62 names in all: 'metaObject', 'tr', 'compositor', 'view',
+  'surface', 'setSurface', 'origin', 'isTextureProvider', 'textureProvider',
+  'isPaintEnabled', 'touchEventsEnabled', 'setTouchEventsEnabled',
+  'inputEventsEnabled', 'setInputEventsEnabled', 'focusOnClick',
+  'setFocusOnClick', 'inputRegionContains', 'mapToSurface', 'mapFromSurface',
   'inputMethodQuery', 'subsurfaceHandler', 'setSubsurfaceHandler', 'output',
   'setOutput', 'isBufferLocked', 'setBufferLocked',
   'allowDiscardFrontBuffer', 'setAllowDiscardFrontBuffer', 'setPrimary',
@@ -74,17 +70,13 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'wheelEvent',
   'keyPressEvent', 'keyReleaseEvent', 'touchEvent', 'touchUngrabEvent',
   'inputMethodEvent', 'surfaceChangedEvent', 'takeFocus', 'setPaintEnabled',
-  'raise_', 'lower', 'sendMouseMoveEvent', 'surfaceMappedChanged',
-  'handleSurfaceChanged', 'handleBufferLockedChanged', 'parentChanged',
-  'updateSize', 'updateBuffer', 'updateWindow', 'updateOutput', 'beforeSync',
-  'handleSubsurfaceAdded', 'handleSubsurfacePosition', 'handlePlaceAbove',
-  'handlePlaceBelow', 'handleDragStarted', 'updateInputMethod',
-  'updateFocus', 'surfaceChanged', 'compositorChanged',
-  'paintEnabledChanged', 'touchEventsEnabledChanged', 'originChanged',
-  'surfaceDestroyed', 'inputEventsEnabledChanged', 'focusOnClickChanged',
-  'mouseMove', 'mouseRelease', 'subsurfaceHandlerChanged', 'outputChanged',
-  'bufferLockedChanged', 'allowDiscardFrontBufferChanged', 'updatePaintNode'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'raise_', 'lower', 'sendMouseMoveEvent', 'surfaceChanged',
+  'compositorChanged', 'paintEnabledChanged', 'touchEventsEnabledChanged',
+  'originChanged', 'surfaceDestroyed', 'inputEventsEnabledChanged',
+  'focusOnClickChanged', 'mouseMove', 'mouseRelease',
+  'subsurfaceHandlerChanged', 'outputChanged', 'bufferLockedChanged',
+  'allowDiscardFrontBufferChanged', 'updatePaintNode'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,16 +85,13 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandQuickItem::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandQuickItemPrivate *QWaylandQuickItem::d_func() const':
-    takes in Python what 'QWaylandQuickItemPrivate
-    *QWaylandQuickItem::d_func()' takes.
   - Qt's 'QWaylandQuickItem::~QWaylandQuickItem()': the destructor: Python
     never removes a C++ QWaylandQuickItem.
 
   What has no ritual
   ------------------
 
-  2 of the 88 functions Qt declares: 2 not a gap.
+  21 of the 88 functions Qt declares: 21 not a gap.
 
   What to expect
   --------------
@@ -188,7 +177,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   #  QWaylandQuickItem is taken: the one argument of each constructor Qt does
   #  not declare 'explicit'. A call given one of these where a
   #  QWaylandQuickItem is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QQuickItem', 'QWaylandQuickItemPrivate',)
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QWaylandQuickItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -428,7 +417,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #      &localPosition) const
     return self.uglySide.call(
         'ritual_ZNK17QWaylandQuickItem19inputRegionContainsERK7QPointF',
-        self._valueOf(localPosition, 'QPointF'),
+        self._valueOf(localPosition),
     )
 
   @overload(QPointF)
@@ -456,7 +445,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #  QPointF QWaylandQuickItem::mapToSurface(const QPointF &point) const
     address = self.uglySide.call(
         'ritual_ZNK17QWaylandQuickItem12mapToSurfaceERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -486,7 +475,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #  QPointF QWaylandQuickItem::mapFromSurface(const QPointF &point) const
     address = self.uglySide.call(
         'ritual_ZNK17QWaylandQuickItem14mapFromSurfaceERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -730,7 +719,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #  void QWaylandQuickItem::setSubsurfaceHandler(QObject *a0)
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem20setSubsurfaceHandlerEP7QObject',
-        self._addressOf(handler, 'QObject'),
+        self._addressOf(handler),
     )
 
   @overload(QWaylandOutput)
@@ -860,42 +849,6 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(parent),
     ))
 
-  @overload(QWaylandQuickItemPrivate)
-  @overload(QWaylandQuickItemPrivate, QQuickItem)
-  @overload(QWaylandQuickItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QWaylandQuickItemPrivate,
-      parent: Optional[QQuickItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
-    QQuickItem *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#QWaylandQuickItem
-
-    Parameters
-    ----------
-
-    dd : QWaylandQuickItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
-    #      QQuickItem *parent)
-    self._noteCreation(QWaylandQuickItem, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN17QWaylandQuickItemC1ER24QWaylandQuickItemPrivateP10QQuic'
-        'kItem',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,24 +868,6 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandQuickItemPrivate]:
-    """
-    Calls Qt's 'QWaylandQuickItemPrivate *QWaylandQuickItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandQuickItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandQuickItemPrivate *QWaylandQuickItem::d_func()
-    address = self.uglySide.call('ritual_ZN17QWaylandQuickItem6d_funcEv')
-    from . import QWaylandQuickItemPrivate
-    return QWaylandQuickItemPrivate._cuteAt(address)
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -1312,294 +1247,8 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem18sendMouseMoveEventERK7QPointFP12QWay'
         'landSeat',
-        self._valueOf(position, 'QPointF'), self._addressOf(seat),
+        self._valueOf(position), self._addressOf(seat),
     )
-
-  def surfaceMappedChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::surfaceMappedChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#surfaceMappedChanged
-    """
-    #  void QWaylandQuickItem::surfaceMappedChanged()
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem20surfaceMappedChangedEv',
-    )
-
-  def handleSurfaceChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handleSurfaceChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handleSurfaceChanged
-    """
-    #  void QWaylandQuickItem::handleSurfaceChanged()
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem20handleSurfaceChangedEv',
-    )
-
-  def handleBufferLockedChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handleBufferLockedChanged()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handleBufferLockedChanged
-    """
-    #  void QWaylandQuickItem::handleBufferLockedChanged()
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem25handleBufferLockedChangedEv',
-    )
-
-  @overload(QWaylandSurface, QWaylandSurface)
-  @overload(QWaylandSurface, NoneType)
-  @overload(NoneType, QWaylandSurface)
-  @overload(NoneType, NoneType)
-  def parentChanged(
-      self,
-      newParent: Optional[QWaylandSurface],
-      oldParent: Optional[QWaylandSurface],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::parentChanged(QWaylandSurface
-    *newParent, QWaylandSurface *oldParent)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#parentChanged
-
-    Parameters
-    ----------
-
-    newParent : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    oldParent : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandQuickItem::parentChanged(QWaylandSurface *newParent,
-    #      QWaylandSurface *oldParent)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem13parentChangedEP15QWaylandSurfaceS1_',
-        self._addressOf(newParent), self._addressOf(oldParent),
-    )
-
-  def updateSize(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::updateSize()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#updateSize
-    """
-    #  void QWaylandQuickItem::updateSize()
-    self.uglySide.call('ritual_ZN17QWaylandQuickItem10updateSizeEv')
-
-  @overload(bool)
-  def updateBuffer(self, hasBuffer: bool) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::updateBuffer(bool hasBuffer)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#updateBuffer
-
-    Parameters
-    ----------
-
-    hasBuffer : bool
-      Passed on as it is.
-    """
-    #  void QWaylandQuickItem::updateBuffer(bool hasBuffer)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem12updateBufferEb', hasBuffer,
-    )
-
-  def updateWindow(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::updateWindow()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#updateWindow
-    """
-    #  void QWaylandQuickItem::updateWindow()
-    self.uglySide.call('ritual_ZN17QWaylandQuickItem12updateWindowEv')
-
-  def updateOutput(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::updateOutput()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#updateOutput
-    """
-    #  void QWaylandQuickItem::updateOutput()
-    self.uglySide.call('ritual_ZN17QWaylandQuickItem12updateOutputEv')
-
-  def beforeSync(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::beforeSync()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#beforeSync
-    """
-    #  void QWaylandQuickItem::beforeSync()
-    self.uglySide.call('ritual_ZN17QWaylandQuickItem10beforeSyncEv')
-
-  @overload(QWaylandSurface)
-  @overload(NoneType)
-  def handleSubsurfaceAdded(
-      self,
-      childSurface: Optional[QWaylandSurface],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handleSubsurfaceAdded(QWaylandSurface
-    *childSurface)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handleSubsurfaceAdded
-
-    Parameters
-    ----------
-
-    childSurface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandQuickItem::handleSubsurfaceAdded(QWaylandSurface
-    #      *childSurface)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem21handleSubsurfaceAddedEP15QWaylandSur'
-        'face',
-        self._addressOf(childSurface),
-    )
-
-  @overload(QPoint)
-  def handleSubsurfacePosition(self, pos: QPoint) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handleSubsurfacePosition(const QPoint
-    &pos)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handleSubsurfacePosition
-
-    Parameters
-    ----------
-
-    pos : QPoint
-      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
-      own.
-    """
-    #  void QWaylandQuickItem::handleSubsurfacePosition(const QPoint &pos)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem24handleSubsurfacePositionERK6QPoint',
-        self._valueOf(pos),
-    )
-
-  @overload(QWaylandSurface)
-  @overload(NoneType)
-  def handlePlaceAbove(
-      self,
-      referenceSurface: Optional[QWaylandSurface],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handlePlaceAbove(QWaylandSurface
-    *referenceSurface)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handlePlaceAbove
-
-    Parameters
-    ----------
-
-    referenceSurface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandQuickItem::handlePlaceAbove(QWaylandSurface
-    #      *referenceSurface)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem16handlePlaceAboveEP15QWaylandSurface',
-        self._addressOf(referenceSurface),
-    )
-
-  @overload(QWaylandSurface)
-  @overload(NoneType)
-  def handlePlaceBelow(
-      self,
-      referenceSurface: Optional[QWaylandSurface],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handlePlaceBelow(QWaylandSurface
-    *referenceSurface)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handlePlaceBelow
-
-    Parameters
-    ----------
-
-    referenceSurface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandQuickItem::handlePlaceBelow(QWaylandSurface
-    #      *referenceSurface)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem16handlePlaceBelowEP15QWaylandSurface',
-        self._addressOf(referenceSurface),
-    )
-
-  @overload(QWaylandDrag)
-  @overload(NoneType)
-  def handleDragStarted(self, drag: Optional[QWaylandDrag]) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::handleDragStarted(QWaylandDrag
-    *drag)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#handleDragStarted
-
-    Parameters
-    ----------
-
-    drag : Optional[QWaylandDrag]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandQuickItem::handleDragStarted(QWaylandDrag *drag)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem17handleDragStartedEP12QWaylandDrag',
-        self._addressOf(drag),
-    )
-
-  @overload(Qt.InputMethodQueries)
-  def updateInputMethod(self, queries: Qt.InputMethodQueries) -> None:
-    """
-    Calls Qt's 'void
-    QWaylandQuickItem::updateInputMethod(Qt::InputMethodQueries queries)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickitem.html#updateInputMethod
-
-    Parameters
-    ----------
-
-    queries : Qt.InputMethodQueries
-      Passed on as its number.
-    """
-    #  void QWaylandQuickItem::updateInputMethod(Qt::InputMethodQueries
-    #      queries)
-    self.uglySide.call(
-        'ritual_ZN17QWaylandQuickItem17updateInputMethodE6QFlagsIN2Qt16Inpu'
-        'tMethodQueryEE',
-        queries.value,
-    )
-
-  def updateFocus(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickItem::updateFocus()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#updateFocus
-    """
-    #  void QWaylandQuickItem::updateFocus()
-    self.uglySide.call('ritual_ZN17QWaylandQuickItem11updateFocusEv')
 
   def surfaceChanged(self) -> None:
     """
@@ -1703,7 +1352,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #  void QWaylandQuickItem::mouseMove(const QPointF &windowPosition)
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem9mouseMoveERK7QPointF',
-        self._valueOf(windowPosition, 'QPointF'),
+        self._valueOf(windowPosition),
     )
 
   def mouseRelease(self) -> None:
@@ -1804,7 +1453,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN17QWaylandQuickItem15updatePaintNodeEP7QSGNodePN10Q'
           'QuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
+        ritual, self._addressOf(oldNode), self._addressOf(data),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)

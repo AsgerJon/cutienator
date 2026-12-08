@@ -96,43 +96,6 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, msg: QCanMessageDescription) -> QDebug:
-    """
-    Calls Qt's 'QDebug QCanMessageDescription::debugStreaming(QDebug dbg,
-    const QCanMessageDescription &msg)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanmessagedescription.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    msg : QCanMessageDescription
-      Passed on as a value: Qt reads the C++ QCanMessageDescription, which
-      stays Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QCanMessageDescription::debugStreaming(QDebug dbg, const
-    #      QCanMessageDescription &msg)
-    address = Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN22QCanMessageDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(msg),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

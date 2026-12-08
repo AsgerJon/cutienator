@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QVersionNumber
-  from . import QPlatformVulkanInstance, QWindow
+  from . import QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -267,24 +267,6 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK15QVulkanInstance10apiVersionEv')
     from ..QtCore import QVersionNumber
     return QVersionNumber._cuteOwning(address)
-
-  def handle(self) -> Optional[QPlatformVulkanInstance]:
-    """
-    Calls Qt's 'QPlatformVulkanInstance *QVulkanInstance::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformVulkanInstance]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformVulkanInstance *QVulkanInstance::handle() const
-    address = self.uglySide.call('ritual_ZNK15QVulkanInstance6handleEv')
-    from . import QPlatformVulkanInstance
-    return QPlatformVulkanInstance._cuteAt(address)
 
   def functions(self) -> Optional[int]:
     """

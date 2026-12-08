@@ -29,11 +29,6 @@
     "ritual_ZN9Qt3DInput14QInputSettings18eventSourceChangedEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9Qt3DInput14QInputSettings6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput14QInputSettings6d_funcEv": ["address", "address"],
-    "ritual_ZN9Qt3DInput14QInputSettings20eventSourceDestroyedEv": [
-      "nothing", "address"
-    ],
     "ritual_take_Qt3DInput_QInputSettings": [
       "bool", "address", "chars", "address"
     ],

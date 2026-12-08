@@ -39,7 +39,7 @@ class QAttribute(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QAttribute that has a ritual and that
-  Python can call so far, 41 names in all: 'metaObject', 'tr', 'buffer',
+  Python can call so far, 40 names in all: 'metaObject', 'tr', 'buffer',
   'name', 'vertexBaseType', 'vertexSize', 'count', 'byteStride',
   'byteOffset', 'divisor', 'attributeType', 'defaultPositionAttributeName',
   'defaultNormalAttributeName', 'defaultColorAttributeName',
@@ -51,8 +51,8 @@ class QAttribute(Qt3DCore.QNode):
   'setByteOffset', 'setDivisor', 'setAttributeType', 'bufferChanged',
   'nameChanged', 'vertexBaseTypeChanged', 'vertexSizeChanged',
   'dataTypeChanged', 'dataSizeChanged', 'countChanged', 'byteStrideChanged',
-  'byteOffsetChanged', 'divisorChanged', 'attributeTypeChanged', 'd_func'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'byteOffsetChanged', 'divisorChanged', 'attributeTypeChanged'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +63,11 @@ class QAttribute(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAttribute::~QAttribute()': the destructor: Python never
     removes a C++ Qt3DCore::QAttribute.
-  - Qt's 'const QAttributePrivate *Qt3DCore::QAttribute::d_func() const':
-    takes in Python what 'QAttributePrivate *Qt3DCore::QAttribute::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 50 functions Qt declares: 2 not a gap.
+  4 of the 50 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -1146,23 +1143,6 @@ class QAttribute(Qt3DCore.QNode):
         'teTypeE',
         attributeType.value,
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QAttributePrivate]:
-    """
-    Calls Qt's 'QAttributePrivate *Qt3DCore::QAttribute::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qattribute.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QAttributePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAttributePrivate *Qt3DCore::QAttribute::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore10QAttribute6d_funcEv')
-    return Qt3DCore.QAttributePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DCore::QAttribute *>': the list of Qt3DCore::QAttribute,

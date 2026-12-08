@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QCategory3DAxisPrivate
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +39,8 @@ class QCategory3DAxis(QAbstract3DAxis):
   -----------
 
   Every function of Qt's QCategory3DAxis that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'tr', 'setLabels', 'labels',
-  'labelsChanged', 'dptr'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 5 names in all: 'metaObject', 'tr', 'setLabels', 'labels',
+  'labelsChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +55,7 @@ class QCategory3DAxis(QAbstract3DAxis):
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 14 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -244,7 +242,7 @@ class QCategory3DAxis(QAbstract3DAxis):
     #  QCategory3DAxis::QCategory3DAxis(QObject *parent)
     self._noteCreation(QCategory3DAxis, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15QCategory3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,21 +273,3 @@ class QCategory3DAxis(QAbstract3DAxis):
     """
     #  void QCategory3DAxis::labelsChanged()
     self.uglySide.call('ritual_ZN15QCategory3DAxis13labelsChangedEv')
-
-  def dptr(self) -> Optional[QCategory3DAxisPrivate]:
-    """
-    Calls Qt's 'QCategory3DAxisPrivate *QCategory3DAxis::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcategory3daxis.html#dptr
-
-    Returns
-    -------
-
-    Optional[QCategory3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCategory3DAxisPrivate *QCategory3DAxis::dptr()
-    address = self.uglySide.call('ritual_ZN15QCategory3DAxis4dptrEv')
-    from . import QCategory3DAxisPrivate
-    return QCategory3DAxisPrivate._cuteAt(address)

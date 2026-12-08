@@ -29,9 +29,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QGraphicsPolygonItem, QGraphicsProxyWidget, QGraphicsRectItem
   from . import QGraphicsSceneContextMenuEvent, QGraphicsSceneDragDropEvent
   from . import QGraphicsSceneHelpEvent, QGraphicsSceneMouseEvent
-  from . import QGraphicsScenePrivate, QGraphicsSceneWheelEvent
-  from . import QGraphicsSimpleTextItem, QGraphicsTextItem, QGraphicsView
-  from . import QGraphicsWidget, QStyle, QStyleOptionGraphicsItem, QWidget
+  from . import QGraphicsSceneWheelEvent, QGraphicsSimpleTextItem
+  from . import QGraphicsTextItem, QGraphicsView, QGraphicsWidget, QStyle
+  from . import QStyleOptionGraphicsItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -81,7 +81,7 @@ class QGraphicsScene(QObject):
   -----------
 
   Every function of Qt's QGraphicsScene that has a ritual and that Python can
-  call so far, 93 names in all: 'metaObject', 'tr', 'sceneRect', 'width',
+  call so far, 92 names in all: 'metaObject', 'tr', 'sceneRect', 'width',
   'height', 'setSceneRect', 'render', 'itemIndexMethod',
   'setItemIndexMethod', 'bspTreeDepth', 'setBspTreeDepth',
   'itemsBoundingRect', 'items', 'collidingItems', 'itemAt', 'selectedItems',
@@ -102,8 +102,8 @@ class QGraphicsScene(QObject):
   'mouseMoveEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
   'wheelEvent', 'inputMethodEvent', 'drawBackground', 'drawForeground',
   'drawItems', 'focusNextPrevChild', 'changed', 'sceneRectChanged',
-  'selectionChanged', 'focusItemChanged', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'selectionChanged', 'focusItemChanged'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,13 +114,11 @@ class QGraphicsScene(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsScene::~QGraphicsScene()': the destructor: Python never
     removes a C++ QGraphicsScene.
-  - Qt's 'const QGraphicsScenePrivate *QGraphicsScene::d_func() const': takes
-    in Python what 'QGraphicsScenePrivate *QGraphicsScene::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 117 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 117 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -613,7 +611,7 @@ class QGraphicsScene(QObject):
     address = self.uglySide.call(
         'ritual_ZNK14QGraphicsScene5itemsERK7QPointFN2Qt17ItemSelectionMode'
         'ENS3_9SortOrderERK10QTransform',
-        self._valueOf(pos, 'QPointF'), mode.value, order.value,
+        self._valueOf(pos), mode.value, order.value,
         self._valueOf(deviceTransform),
     )
     from . import QGraphicsItem
@@ -936,7 +934,7 @@ class QGraphicsScene(QObject):
     #      QTransform &deviceTransform) const
     address = self.uglySide.call(
         'ritual_ZNK14QGraphicsScene6itemAtERK7QPointFRK10QTransform',
-        self._valueOf(pos, 'QPointF'), self._valueOf(deviceTransform),
+        self._valueOf(pos), self._valueOf(deviceTransform),
     )
     from . import QGraphicsItem
     return QGraphicsItem._cuteAt(address)
@@ -1761,7 +1759,7 @@ class QGraphicsScene(QObject):
     #  QGraphicsScene::QGraphicsScene(QObject *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QRectF)
@@ -1793,7 +1791,7 @@ class QGraphicsScene(QObject):
     #      *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsSceneC1ERK6QRectFP7QObject',
-        self._valueOf(sceneRect), self._addressOf(parent, 'QObject'),
+        self._valueOf(sceneRect), self._addressOf(parent),
     ))
 
   @overload(float, float, float, float)
@@ -1837,7 +1835,7 @@ class QGraphicsScene(QObject):
     #      height, QObject *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EddddP7QObject',
-        x, y, width, height, self._addressOf(parent, 'QObject'),
+        x, y, width, height, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2854,7 +2852,7 @@ class QGraphicsScene(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QGraphicsScene11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(watched, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(watched), self._addressOf(event),
     )
 
   @overload(QGraphicsSceneContextMenuEvent)
@@ -3529,34 +3527,3 @@ class QGraphicsScene(QObject):
         self._addressOf(newFocus, 'QGraphicsItem'), self._addressOf(oldFocus,
         'QGraphicsItem'), reason.value,
     )
-
-  def d_func(self) -> Optional[QGraphicsScenePrivate]:
-    """
-    Calls Qt's 'QGraphicsScenePrivate *QGraphicsScene::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsscene.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsScenePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsScenePrivate *QGraphicsScene::d_func()
-    address = self.uglySide.call('ritual_ZN14QGraphicsScene6d_funcEv')
-    from . import QGraphicsScenePrivate
-    return QGraphicsScenePrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QGraphicsScene *>': the list of QGraphicsScene, which
-#  'QList[QGraphicsScene]' gives. It is made here, so that there is one as
-#  soon as there can be a QGraphicsScene.
-QList.createSpecialization(
-    QGraphicsScene, 'address',
-    make='ritual_list_make_QGraphicsScene_ptr',
-    add='ritual_list_add_QGraphicsScene_ptr',
-    size='ritual_list_size_QGraphicsScene_ptr',
-    at='ritual_list_at_QGraphicsScene_ptr',
-    drop='ritual_list_drop_QGraphicsScene_ptr',
-)

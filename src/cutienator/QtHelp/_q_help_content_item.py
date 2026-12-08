@@ -11,20 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QUrl
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,23 +34,19 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHelpContentItem that has a ritual and that Python
   can call so far, 7 names in all: 'child', 'childCount', 'title', 'url',
-  'row', 'parent', 'childPosition'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QHelpContentItem that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'row', 'parent', 'childPosition'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHelpContentItem::~QHelpContentItem()': the destructor: Python
     never removes a C++ QHelpContentItem.
-  - Qt's 'writes the data member QHelpContentItemPrivate *
-    QHelpContentItem::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 13 functions Qt declares: 4 forbidden.
+  5 of the 13 functions Qt declares: 4 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -89,26 +78,12 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpContentItem, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpContentItemPrivate * QHelpContentItem::d'.
-    """
-    #  reads the data member QHelpContentItemPrivate * QHelpContentItem::d
-    return self.uglySide.call('ritual_get_16QHelpContentItem1d')
 
   @overload(int)
   def child(self, row: int) -> Optional[QHelpContentItem]:
@@ -239,43 +214,6 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(str, QUrl)
-  @overload(str, QUrl, THIS)
-  @overload(str, QUrl, NoneType)
-  def __init__(
-      self,
-      name: str,
-      link: QUrl,
-      parent: Optional[QHelpContentItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QHelpContentItem::QHelpContentItem(const
-    QString &name, const QUrl &link, QHelpContentItem *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpcontentitem.html#QHelpContentItem
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-
-    link : QUrl
-      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
-
-    parent : Optional[QHelpContentItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QHelpContentItem::QHelpContentItem(const QString &name, const QUrl
-    #      &link, QHelpContentItem *parent)
-    self._noteCreation(QHelpContentItem, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN16QHelpContentItemC1ERK7QStringRK4QUrlPS_',
-        name, self._valueOf(link), self._addressOf(parent),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -48,8 +48,6 @@
     "ritual_ZN7QBuffer9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],
-    "ritual_ZN7QBuffer6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QBuffer6d_funcEv": ["address", "address"],
     "ritual_take_QBuffer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBuffer": ["address"],
     "ritual_own_ZN7QBuffer4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [

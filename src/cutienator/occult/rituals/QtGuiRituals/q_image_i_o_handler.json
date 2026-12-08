@@ -4,8 +4,6 @@
     "QtGui/qimageiohandler.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QImageIOHandler6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QImageIOHandler6d_funcEv": ["address", "address"],
     "ritual_ZN15QImageIOHandlerC1Ev": ["address"],
     "ritual_ZN15QImageIOHandlerD1Ev": ["nothing", "address"],
     "ritual_ZN15QImageIOHandler9setDeviceEP9QIODevice": [
@@ -51,6 +49,7 @@
       "address", "address"
     ],
     "ritual_take_QImageIOHandler": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QImageIOHandler": ["address"],
     "ritual_own_ZN15QImageIOHandler5writeERK6QImage": [
       "bool", "address", "address"
     ],
@@ -75,7 +74,6 @@
     ],
     "ritual_own_ZNK15QImageIOHandler16currentImageRectEv": [
       "address", "address"
-    ],
-    "ritual_meta_type_QImageIOHandler": ["address"]
+    ]
   }
 }

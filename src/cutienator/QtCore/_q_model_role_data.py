@@ -96,39 +96,12 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModelRoleData, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_role = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_role.GET
-  def _getM_role(self) -> int:
-    """
-    Reads Qt's data member 'int QModelRoleData::m_role'.
-    """
-    #  reads the data member int QModelRoleData::m_role
-    return self.uglySide.call('ritual_get_14QModelRoleData6m_role')
-
-  @m_data.GET
-  def _getM_data(self) -> QVariant:
-    """
-    Reads Qt's data member 'QVariant QModelRoleData::m_data' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this QModelRoleData. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVariant QModelRoleData::m_data
-    address = self.uglySide.call('ritual_get_14QModelRoleData6m_data')
-    from . import QVariant
-    return QVariant._cuteInside(address, self)
 
   def role(self) -> int:
     """
@@ -142,31 +115,6 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_role.SET
-  def _setM_role(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QModelRoleData::m_role'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_role', value, int)
-    #  writes the data member int QModelRoleData::m_role
-    self.uglySide.call('ritual_set_14QModelRoleData6m_role', value)
-
-  @m_data.SET
-  def _setM_data(self, value: QVariant) -> None:
-    """
-    Writes Qt's data member 'QVariant QModelRoleData::m_data'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QVariant
-    if not isinstance(value, QVariant):
-      raise TypeException('m_data', value, QVariant)
-    #  writes the data member QVariant QModelRoleData::m_data
-    self.uglySide.call(
-        'ritual_set_14QModelRoleData6m_data', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

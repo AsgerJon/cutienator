@@ -27,9 +27,6 @@
     "ritual_ZNK27QWebEngineFullScreenRequest6originEv": [
       "address", "address"
     ],
-    "ritual_ZN27QWebEngineFullScreenRequestC1ERK4QUrlbRKSt8functionIFvbEE": [
-      "address", "address", "bool", "address"
-    ],
     "ritual_meta_type_QWebEngineFullScreenRequest": ["address"],
     "ritual_method_list_QWebEngineFullScreenRequest": ["address"]
   }

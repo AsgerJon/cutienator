@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,10 +40,9 @@ class QRasterMode(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QRasterMode that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'rasterMode',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'rasterMode',
   'faceMode', 'setRasterMode', 'setFaceMode', 'rasterModeChanged',
-  'faceModeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'faceModeChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QRasterMode(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRasterMode::~QRasterMode()': the destructor: Python
     never removes a C++ Qt3DRender::QRasterMode.
-  - Qt's 'const QRasterModePrivate *Qt3DRender::QRasterMode::d_func() const':
-    takes in Python what 'QRasterModePrivate
-    *Qt3DRender::QRasterMode::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -386,22 +382,3 @@ class QRasterMode(Qt3DRender.QRenderState):
         'ritual_ZN10Qt3DRender11QRasterMode15faceModeChangedENS0_8FaceModeE',
         faceMode.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRasterModePrivate]:
-    """
-    Calls Qt's 'QRasterModePrivate *Qt3DRender::QRasterMode::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qrastermode.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRasterModePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRasterModePrivate *Qt3DRender::QRasterMode::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender11QRasterMode6d_funcEv',
-    )
-    return Qt3DRender.QRasterModePrivate._cuteAt(address)

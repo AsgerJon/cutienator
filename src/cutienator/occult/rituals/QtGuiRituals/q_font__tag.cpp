@@ -157,17 +157,7 @@ QFont::Tag *ritual_ZN5QFont3TagC1ERKS0_(const QFont::Tag *other) {
   return new QFont::Tag(*other);
 }
 
-//  reads the data member quint32 QFont::Tag::m_value
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_5QFont3Tag7m_value(QFont::Tag *self) {
-  return self->m_value;
-}
 
-//  writes the data member quint32 QFont::Tag::m_value
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QFont3Tag7m_value(QFont::Tag *self, quint32 value) {
-  self->m_value = value;
-}
 
 //  QList<QFont::Tag>::QList()
 extern "C" Q_DECL_EXPORT

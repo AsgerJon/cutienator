@@ -28,12 +28,6 @@
     "ritual_ZN10QtTaskTreeooERKNS_14ExecutableItemENS_10DoneResultE": [
       "address", "address", "int"
     ],
-    "ritual_ZNK10QtTaskTree14ExecutableItem14withCancelImplERKSt8functionIFvP7QObjectRKS1_IFvvEEEERK5QListINS_9GroupItemEE": [
-      "address", "address", "address", "address"
-    ],
-    "ritual_ZNK10QtTaskTree14ExecutableItem14withAcceptImplERKSt8functionIFvP7QObjectRKS1_IFvvEEEE": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10QtTaskTree14ExecutableItemD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_": ["address", "address"],
     "ritual_cute_with_cancel": [

@@ -49,11 +49,10 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   -----------
 
   Every function of Qt's QPlainTextDocumentLayout that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
-  'draw', 'hitTest', 'pageCount', 'documentSize', 'frameBoundingRect',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'draw',
+  'hitTest', 'pageCount', 'documentSize', 'frameBoundingRect',
   'blockBoundingRect', 'ensureBlockLayout', 'setCursorWidth', 'cursorWidth',
-  'requestUpdate', 'documentChanged', 'setTextWidth', 'textWidth',
-  'layoutBlock', 'blockWidth', 'priv'. It can be made from Python, in 1 way;
+  'requestUpdate', 'documentChanged'. It can be made from Python, in 1 way;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -63,17 +62,13 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     of Qt's own inner workings.
   - Qt's 'int QPlainTextDocumentLayout::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPlainTextDocumentLayoutPrivate
-    *QPlainTextDocumentLayout::d_func() const': takes in Python what
-    'QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()'
-    takes.
   - Qt's 'QPlainTextDocumentLayout::~QPlainTextDocumentLayout()': the
     destructor: Python never removes a C++ QPlainTextDocumentLayout.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  9 of the 26 functions Qt declares: 9 not a gap.
 
   What to expect
   --------------
@@ -221,7 +216,7 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
           'ritual_own_ZNK24QPlainTextDocumentLayout7hitTestERK7QPointFN2Qt1'
           '5HitTestAccuracyE')
     return self.uglySide.call(
-        ritual, self._valueOf(a0, 'QPointF'), HitTestAccuracy.value,
+        ritual, self._valueOf(a0), HitTestAccuracy.value,
     )
 
   def pageCount(self) -> int:
@@ -341,36 +336,6 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
         'ritual_ZNK24QPlainTextDocumentLayout11cursorWidthEv',
     )
 
-  def textWidth(self) -> float:
-    """
-    Calls Qt's 'qreal QPlainTextDocumentLayout::textWidth() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#textWidth
-    """
-    #  qreal QPlainTextDocumentLayout::textWidth() const
-    return self.uglySide.call(
-        'ritual_ZNK24QPlainTextDocumentLayout9textWidthEv',
-    )
-
-  def priv(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPlainTextDocumentLayoutPrivate
-    *QPlainTextDocumentLayout::priv() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#priv
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPlainTextDocumentLayoutPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::priv()
-    #      const
-    return self.uglySide.call('ritual_ZNK24QPlainTextDocumentLayout4privEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,25 +357,6 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     #  void QPlainTextDocumentLayout::setCursorWidth(int width)
     self.uglySide.call(
         'ritual_ZN24QPlainTextDocumentLayout14setCursorWidthEi', width,
-    )
-
-  @overload(float)
-  def setTextWidth(self, newWidth: float) -> None:
-    """
-    Calls Qt's 'void QPlainTextDocumentLayout::setTextWidth(qreal newWidth)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#setTextWidth
-
-    Parameters
-    ----------
-
-    newWidth : float
-      Passed on as it is.
-    """
-    #  void QPlainTextDocumentLayout::setTextWidth(qreal newWidth)
-    self.uglySide.call(
-        'ritual_ZN24QPlainTextDocumentLayout12setTextWidthEd', newWidth,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,24 +416,6 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPlainTextDocumentLayoutPrivate
-    *QPlainTextDocumentLayout::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPlainTextDocumentLayoutPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QPlainTextDocumentLayoutPrivate *QPlainTextDocumentLayout::d_func()
-    return self.uglySide.call('ritual_ZN24QPlainTextDocumentLayout6d_funcEv')
 
   @overload(QPainter, QAbstractTextDocumentLayout.PaintContext)
   @overload(NoneType, QAbstractTextDocumentLayout.PaintContext)
@@ -592,47 +520,3 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN24QPlainTextDocumentLayout15documentChangedEiii'
     self.uglySide.call(ritual, from_, charsRemoved, charsAdded)
-
-  @overload(QTextBlock)
-  def layoutBlock(self, block: QTextBlock) -> None:
-    """
-    Calls Qt's 'void QPlainTextDocumentLayout::layoutBlock(const QTextBlock
-    &block)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#layoutBlock
-
-    Parameters
-    ----------
-
-    block : QTextBlock
-      Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
-      own.
-    """
-    #  void QPlainTextDocumentLayout::layoutBlock(const QTextBlock &block)
-    self.uglySide.call(
-        'ritual_ZN24QPlainTextDocumentLayout11layoutBlockERK10QTextBlock',
-        self._valueOf(block),
-    )
-
-  @overload(QTextBlock)
-  def blockWidth(self, block: QTextBlock) -> float:
-    """
-    Calls Qt's 'qreal QPlainTextDocumentLayout::blockWidth(const QTextBlock
-    &block)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qplaintextdocumentlayout.html#blockWidth
-
-    Parameters
-    ----------
-
-    block : QTextBlock
-      Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
-      own.
-    """
-    #  qreal QPlainTextDocumentLayout::blockWidth(const QTextBlock &block)
-    return self.uglySide.call(
-        'ritual_ZN24QPlainTextDocumentLayout10blockWidthERK10QTextBlock',
-        self._valueOf(block),
-    )

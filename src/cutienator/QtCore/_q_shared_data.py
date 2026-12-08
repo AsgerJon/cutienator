@@ -101,7 +101,7 @@ class QSharedData(CuteMixin, metaclass=MetaCute):
     this QSharedData. It keeps this object alive while it is held.
     """
     #  reads the data member QAtomicInt QSharedData::ref
-    address = self._callAs('QSharedData', 'ritual_get_11QSharedData3ref')
+    address = self.uglySide.call('ritual_get_11QSharedData3ref')
     from . import QAtomicInt
     return QAtomicInt._cuteInside(address, self)
 
@@ -119,9 +119,7 @@ class QSharedData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, QAtomicInt):
       raise TypeException('ref', value, QAtomicInt)
     #  writes the data member QAtomicInt QSharedData::ref
-    self._callAs(
-        'QSharedData', 'ritual_set_11QSharedData3ref', self._valueOf(value),
-    )
+    self.uglySide.call('ritual_set_11QSharedData3ref', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,8 +174,7 @@ class QSharedData(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedData::QSharedData(const QSharedData &a0)
     self._noteCreation(QSharedData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QSharedDataC1ERKS_',
-        self._valueOf(a0, 'QSharedData'),
+        'QtCore', 'ritual_ZN11QSharedDataC1ERKS_', self._valueOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

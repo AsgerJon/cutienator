@@ -25,7 +25,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDataStream, QModelIndex, QModelRoleDataSpan, QSize
   from ..QtCore import QVariant
   from . import QBrush, QFont, QIcon, QStandardItemModel
-  from . import QStandardItemPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +35,6 @@ else:
   QIcon = WAIT['QIcon']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
   QSize = WAIT['QSize']
-  QStandardItemPrivate = WAIT['QStandardItemPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -1472,28 +1470,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN13QStandardItemC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QStandardItemPrivate)
-  def __init__(self, dd: QStandardItemPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QStandardItem::QStandardItem(QStandardItemPrivate &dd)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#QStandardItem
-
-    Parameters
-    ----------
-
-    dd : QStandardItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QStandardItem::QStandardItem(QStandardItemPrivate &dd)
-    self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QStandardItemC1ER20QStandardItemPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2001,24 +1977,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QStandardItem::emitDataChanged()
     self.uglySide.call('ritual_ZN13QStandardItem15emitDataChangedEv')
-
-  def d_func(self) -> Optional[QStandardItemPrivate]:
-    """
-    Calls Qt's 'QStandardItemPrivate *QStandardItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QStandardItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStandardItemPrivate *QStandardItem::d_func()
-    address = self.uglySide.call('ritual_ZN13QStandardItem6d_funcEv')
-    from . import QStandardItemPrivate
-    return QStandardItemPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QStandardItem *>': the list of QStandardItem, which

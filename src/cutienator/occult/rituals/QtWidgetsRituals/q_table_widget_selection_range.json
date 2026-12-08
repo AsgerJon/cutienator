@@ -26,7 +26,9 @@
     "ritual_ZNK26QTableWidgetSelectionRange11columnCountEv": [
       "int", "address"
     ],
+    "ritual_ZN26QTableWidgetSelectionRangeC1ERKS_": ["address", "address"],
     "ritual_ZN26QTableWidgetSelectionRangeD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QTableWidgetSelectionRange": ["address"],
     "ritual_list_make_QTableWidgetSelectionRange": ["address"],
     "ritual_list_add_QTableWidgetSelectionRange": [
       "nothing", "address", "address"
@@ -36,24 +38,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QTableWidgetSelectionRange": ["nothing", "address"],
-    "ritual_ZN26QTableWidgetSelectionRangeC1ERKS_": ["address", "address"],
-    "ritual_get_26QTableWidgetSelectionRange5m_top": ["int", "address"],
-    "ritual_set_26QTableWidgetSelectionRange5m_top": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_26QTableWidgetSelectionRange6m_left": ["int", "address"],
-    "ritual_set_26QTableWidgetSelectionRange6m_left": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_26QTableWidgetSelectionRange8m_bottom": ["int", "address"],
-    "ritual_set_26QTableWidgetSelectionRange8m_bottom": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_26QTableWidgetSelectionRange7m_right": ["int", "address"],
-    "ritual_set_26QTableWidgetSelectionRange7m_right": [
-      "nothing", "address", "int"
-    ],
-    "ritual_meta_type_QTableWidgetSelectionRange": ["address"],
     "ritual_list_meta_type_QTableWidgetSelectionRange": ["address"],
     "ritual_list_meta_sequence_QTableWidgetSelectionRange": ["address"]
   }

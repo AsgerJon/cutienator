@@ -212,8 +212,6 @@
     "ritual_ZN22QItemModelBarDataProxy25multiMatchBehaviorChangedENS_18MultiMatchBehaviorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN22QItemModelBarDataProxy4dptrEv": ["address", "address"],
-    "ritual_ZNK22QItemModelBarDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QItemModelBarDataProxy": [
       "bool", "address", "chars", "address"
     ],

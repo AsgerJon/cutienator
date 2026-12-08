@@ -9,7 +9,6 @@
     "ritual_ZN9QMimeTypeaSERKS_": ["address", "address", "address"],
     "ritual_ZN9QMimeTypeaSEOS_": ["address", "address", "address"],
     "ritual_ZN9QMimeType4swapERS_": ["nothing", "address", "address"],
-    "ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate": ["address", "address"],
     "ritual_ZN9QMimeTypeD1Ev": ["nothing", "address"],
     "ritual_ZNK9QMimeType7isValidEv": ["bool", "address"],
     "ritual_ZNK9QMimeType9isDefaultEv": ["bool", "address"],
@@ -27,13 +26,13 @@
     "ritual_ZNK9QMimeType12filterStringEv": ["text", "address"],
     "ritual_ZeqRK9QMimeTypeS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QMimeTypeS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QMimeType": ["address"],
+    "ritual_method_list_QMimeType": ["address"],
     "ritual_list_make_QMimeType": ["address"],
     "ritual_list_add_QMimeType": ["nothing", "address", "address"],
     "ritual_list_size_QMimeType": ["long long", "address"],
     "ritual_list_at_QMimeType": ["address", "address", "long long"],
     "ritual_list_drop_QMimeType": ["nothing", "address"],
-    "ritual_meta_type_QMimeType": ["address"],
-    "ritual_method_list_QMimeType": ["address"],
     "ritual_list_meta_type_QMimeType": ["address"],
     "ritual_list_meta_sequence_QMimeType": ["address"]
   }

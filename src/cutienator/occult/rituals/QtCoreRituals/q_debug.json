@@ -4,21 +4,6 @@
     "QtCore/qdebug.h, Qt 6.12.0. Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN6QDebug7putUcs4Ej": ["nothing", "address", "unsigned int"],
-    "ritual_ZN6QDebug9putStringEPK5QCharm": [
-      "nothing", "address", "address", "size_t"
-    ],
-    "ritual_ZN6QDebug12putByteArrayEPKcmNS_13Latin1ContentE": [
-      "nothing", "address", "chars", "size_t", "int"
-    ],
-    "ritual_ZN6QDebug11putTimeUnitExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN6QDebug9putInt128EPKv": ["nothing", "address", "address"],
-    "ritual_ZN6QDebug10putUInt128EPKv": ["nothing", "address", "address"],
-    "ritual_ZN6QDebug13putQtOrderingE6QFlagsIN17QtOrderingPrivate14QtOrderingTypeEEN2Qt16partial_orderingE": [
-      "nothing", "address", "int", "address"
-    ],
     "ritual_ZN6QDebugC1EP9QIODevice": ["address", "address"],
     "ritual_ZN6QDebugC1EP7QString": ["address", "address"],
     "ritual_ZN6QDebugC1EP10QByteArray": ["address", "address"],
@@ -80,15 +65,6 @@
     "ritual_ZN6QDebuglsE22QTextStreamManipulator": [
       "address", "address", "address"
     ],
-    "ritual_ZN6QDebug12toStringImplEPFvRS_PKvES2_": [
-      "text", "address", "address"
-    ],
-    "ritual_ZN6QDebug11toBytesImplEPFvRS_PKvES2_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN6QDebug20putTupleLikeImplImplEPKcS1_mPPFvRS_PKvEPS4_": [
-      "address", "address", "chars", "chars", "size_t", "address", "address"
-    ],
     "ritual_ZN6QDebug8toStringIiEE7QStringRKT_": ["text", "address"],
     "ritual_ZN6QDebug8toStringIdEE7QStringRKT_": ["text", "address"],
     "ritual_ZN6QDebug8toStringIbEE7QStringRKT_": ["text", "address"],
@@ -132,8 +108,6 @@
     "ritual_ZlsIN2Qt15strong_orderingELb1EE6QDebugS2_T_": [
       "address", "address", "address"
     ],
-    "ritual_get_6QDebug6stream": ["address", "address"],
-    "ritual_set_6QDebug6stream": ["nothing", "address", "address"],
     "ritual_cute_debug_to_string": ["text", "address", "address"],
     "ritual_cute_debug_to_bytes": ["address", "address", "address"],
     "ritual_cute_debug_stream_erased": [

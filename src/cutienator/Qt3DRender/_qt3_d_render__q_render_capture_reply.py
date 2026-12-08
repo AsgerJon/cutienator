@@ -11,10 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList, QObject
-from . import Qt3DRender
+from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,9 +38,10 @@ class QRenderCaptureReply(QObject):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderCaptureReply that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'image', 'captureId', 'isComplete', 'saveImage', 'completed', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'image', 'captureId', 'isComplete', 'saveImage', 'completed'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,15 +50,11 @@ class QRenderCaptureReply(QObject):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int Qt3DRender::QRenderCaptureReply::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QRenderCaptureReplyPrivate
-    *Qt3DRender::QRenderCaptureReply::d_func() const': takes in Python what
-    'QRenderCaptureReplyPrivate *Qt3DRender::QRenderCaptureReply::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -136,13 +132,6 @@ class QRenderCaptureReply(QObject):
   #  The signals Qt declares in Qt3DRender::QRenderCaptureReply, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('completed',)
-
-  #  What C++ makes a Qt3DRender::QRenderCaptureReply of, unasked, where a
-  #  Qt3DRender::QRenderCaptureReply is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DRender::QRenderCaptureReply is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -260,32 +249,6 @@ class QRenderCaptureReply(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderCaptureReply::QRenderCaptureReply(QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendercapturereply.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderCaptureReply::QRenderCaptureReply(QObject *parent)
-    self._noteCreation(QRenderCaptureReply, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,38 +280,3 @@ class QRenderCaptureReply(QObject):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender19QRenderCaptureReply9completedEv',
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderCaptureReplyPrivate]:
-    """
-    Calls Qt's 'QRenderCaptureReplyPrivate
-    *Qt3DRender::QRenderCaptureReply::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendercapturereply.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderCaptureReplyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderCaptureReplyPrivate *Qt3DRender::QRenderCaptureReply::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender19QRenderCaptureReply6d_funcEv',
-    )
-    return Qt3DRender.QRenderCaptureReplyPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<Qt3DRender::QRenderCaptureReply *>': the list of
-#  Qt3DRender::QRenderCaptureReply, which 'QList[QRenderCaptureReply]' gives.
-#  It is made here, so that there is one as soon as there can be a
-#  Qt3DRender::QRenderCaptureReply.
-QList.createSpecialization(
-    QRenderCaptureReply, 'address',
-    make='ritual_list_make_Qt3DRender__QRenderCaptureReply_ptr',
-    add='ritual_list_add_Qt3DRender__QRenderCaptureReply_ptr',
-    size='ritual_list_size_Qt3DRender__QRenderCaptureReply_ptr',
-    at='ritual_list_at_Qt3DRender__QRenderCaptureReply_ptr',
-    drop='ritual_list_drop_Qt3DRender__QRenderCaptureReply_ptr',
-)

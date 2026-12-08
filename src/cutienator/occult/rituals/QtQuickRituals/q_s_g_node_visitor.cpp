@@ -3,6 +3,7 @@
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QSGNodeVisitor may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -85,10 +86,10 @@ public:
   //  void QSGNodeVisitor::enterTransformNode(QSGTransformNode *a0)
   void enterTransformNode(QSGTransformNode *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall0 call = reinterpret_cast<CuteQSGNodeVisitorCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall0 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall0>(taken[0]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::enterTransformNode(a0);
   }
@@ -96,10 +97,10 @@ public:
   //  void QSGNodeVisitor::leaveTransformNode(QSGTransformNode *a0)
   void leaveTransformNode(QSGTransformNode *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall1 call = reinterpret_cast<CuteQSGNodeVisitorCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall1 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall1>(taken[1]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::leaveTransformNode(a0);
   }
@@ -107,10 +108,10 @@ public:
   //  void QSGNodeVisitor::enterClipNode(QSGClipNode *a0)
   void enterClipNode(QSGClipNode *a0) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall2 call = reinterpret_cast<CuteQSGNodeVisitorCall2>(taken[2]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall2 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::enterClipNode(a0);
   }
@@ -118,10 +119,10 @@ public:
   //  void QSGNodeVisitor::leaveClipNode(QSGClipNode *a0)
   void leaveClipNode(QSGClipNode *a0) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall3 call = reinterpret_cast<CuteQSGNodeVisitorCall3>(taken[3]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall3 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall3>(taken[3]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::leaveClipNode(a0);
   }
@@ -129,10 +130,10 @@ public:
   //  void QSGNodeVisitor::enterGeometryNode(QSGGeometryNode *a0)
   void enterGeometryNode(QSGGeometryNode *a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall4 call = reinterpret_cast<CuteQSGNodeVisitorCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall4 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::enterGeometryNode(a0);
   }
@@ -140,10 +141,10 @@ public:
   //  void QSGNodeVisitor::leaveGeometryNode(QSGGeometryNode *a0)
   void leaveGeometryNode(QSGGeometryNode *a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall5 call = reinterpret_cast<CuteQSGNodeVisitorCall5>(taken[5]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall5 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::leaveGeometryNode(a0);
   }
@@ -151,10 +152,10 @@ public:
   //  void QSGNodeVisitor::enterOpacityNode(QSGOpacityNode *a0)
   void enterOpacityNode(QSGOpacityNode *a0) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall6 call = reinterpret_cast<CuteQSGNodeVisitorCall6>(taken[6]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall6 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall6>(taken[6]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::enterOpacityNode(a0);
   }
@@ -162,10 +163,10 @@ public:
   //  void QSGNodeVisitor::leaveOpacityNode(QSGOpacityNode *a0)
   void leaveOpacityNode(QSGOpacityNode *a0) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall7 call = reinterpret_cast<CuteQSGNodeVisitorCall7>(taken[7]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall7 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall7>(taken[7]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::leaveOpacityNode(a0);
   }
@@ -173,10 +174,10 @@ public:
   //  void QSGNodeVisitor::visitNode(QSGNode *n)
   void visitNode(QSGNode *n) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall8 call = reinterpret_cast<CuteQSGNodeVisitorCall8>(taken[8]);
-      call(this, n, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall8 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall8>(taken[8]);
+      cuteCall(this, n, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::visitNode(n);
   }
@@ -184,10 +185,10 @@ public:
   //  void QSGNodeVisitor::visitChildren(QSGNode *n)
   void visitChildren(QSGNode *n) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSGNodeVisitorCall9 call = reinterpret_cast<CuteQSGNodeVisitorCall9>(taken[9]);
-      call(this, n, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGNodeVisitorCall9 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall9>(taken[9]);
+      cuteCall(this, n, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNodeVisitor::visitChildren(n);
   }
@@ -279,6 +280,19 @@ void ritual_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode(
   self->visitChildren(n);
 }
 
+//  QSGNodeVisitor::QSGNodeVisitor()
+extern "C" Q_DECL_EXPORT
+QSGNodeVisitor *ritual_ZN14QSGNodeVisitorC1Ev() {
+  return new CuteQSGNodeVisitor();
+}
+
+//  QSGNodeVisitor::QSGNodeVisitor(const QSGNodeVisitor &other)
+extern "C" Q_DECL_EXPORT
+QSGNodeVisitor *ritual_ZN14QSGNodeVisitorC1ERKS_(
+    const QSGNodeVisitor *other) {
+  return new CuteQSGNodeVisitor(*other);
+}
+
 //  a Python function taken by a CuteQSGNodeVisitor, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -287,6 +301,12 @@ bool ritual_take_QSGNodeVisitor(
     const char *key,
     void *call) {
   return static_cast<CuteQSGNodeVisitor *>(self)->take(key, call);
+}
+
+//  the QMetaType of QSGNodeVisitor, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGNodeVisitor() {
+  return new QMetaType(QMetaType::fromType<QSGNodeVisitor>());
 }
 
 //  void QSGNodeVisitor::enterTransformNode(QSGTransformNode *a0)
@@ -376,33 +396,4 @@ void ritual_own_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode(
     QSGNode *n) {
   static_cast<OwnQSGNodeVisitor *>(self)->OwnQSGNodeVisitor::visitChildren(
       n);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QSGNodeVisitor::QSGNodeVisitor()
-extern "C" Q_DECL_EXPORT
-QSGNodeVisitor *ritual_ZN14QSGNodeVisitorC1Ev() {
-  return new CuteQSGNodeVisitor();
-}
-
-//  QSGNodeVisitor::QSGNodeVisitor(const QSGNodeVisitor &other)
-extern "C" Q_DECL_EXPORT
-QSGNodeVisitor *ritual_ZN14QSGNodeVisitorC1ERKS_(
-    const QSGNodeVisitor *other) {
-  return new CuteQSGNodeVisitor(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSGNodeVisitor, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSGNodeVisitor() {
-  return new QMetaType(QMetaType::fromType<QSGNodeVisitor>());
 }

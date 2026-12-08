@@ -28,36 +28,8 @@
     ],
     "ritual_ZNK13QNativeIpcKey8toStringEv": ["text", "address"],
     "ritual_ZN13QNativeIpcKey10fromStringERK7QString": ["address", "text"],
-    "ritual_ZNK13QNativeIpcKey10isSlowPathEv": ["bool", "address"],
-    "ritual_ZN13QNativeIpcKey13copy_internalERKS_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN13QNativeIpcKey13move_internalEOS_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN13QNativeIpcKey15assign_internalERKS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13QNativeIpcKey16destroy_internalEv": ["nothing", "address"],
-    "ritual_ZN13QNativeIpcKey16setType_internalENS_4TypeE": [
-      "nothing", "address", "unsigned short"
-    ],
-    "ritual_ZN13QNativeIpcKey21setNativeKey_internalERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN13QNativeIpcKey16compare_internalERKS_S1_": [
-      "int", "address", "address"
-    ],
     "ritual_ZeqRK13QNativeIpcKeyS1_": ["bool", "address", "address"],
     "ritual_ZneRK13QNativeIpcKeyS1_": ["bool", "address", "address"],
-    "ritual_get_13QNativeIpcKey1d": ["address", "address"],
-    "ritual_set_13QNativeIpcKey1d": ["nothing", "address", "address"],
-    "ritual_get_13QNativeIpcKey3key": ["text", "address"],
-    "ritual_set_13QNativeIpcKey3key": ["nothing", "address", "text"],
-    "ritual_get_13QNativeIpcKey12typeAndFlags": ["address", "address"],
-    "ritual_set_13QNativeIpcKey12typeAndFlags": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QNativeIpcKey": ["address"],
     "ritual_method_list_QNativeIpcKey": ["address"]
   }

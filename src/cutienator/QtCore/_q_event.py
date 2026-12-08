@@ -35,13 +35,11 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QEvent that has a ritual and that Python can call so
-  far, 12 names in all: 'type', 'spontaneous', 'setAccepted', 'isAccepted',
+  far, 11 names in all: 'type', 'spontaneous', 'setAccepted', 'isAccepted',
   'accept', 'ignore', 'isInputEvent', 'isPointerEvent', 'isSinglePointEvent',
-  'registerEventType', 'clone', 'setSpontaneous'. It can be made from Python,
-  in 5 ways; see '__init__'. The data members of Qt's QEvent that Python can
-  read are attributes, 9 in all: 't', 'm_posted', 'm_spont', 'm_accept',
-  'm_unused', 'm_reserved', 'm_inputEvent', 'm_pointerEvent',
-  'm_singlePointEvent'; see the section 'NAMESPACE'.
+  'registerEventType', 'clone'. It can be made from Python, in 5 ways; see
+  '__init__'. The data members of Qt's QEvent that Python can read are
+  attributes, 1 in all: 't'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +52,7 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 24 functions Qt declares: 3 not a gap; 2 forbidden.
+  6 of the 24 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -786,14 +784,6 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   #  changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   t = Field()
-  m_posted = Field()
-  m_spont = Field()
-  m_accept = Field()
-  m_unused = Field()
-  m_reserved = Field()
-  m_inputEvent = Field()
-  m_pointerEvent = Field()
-  m_singlePointEvent = Field()
 
   #  Virtual Variables
 
@@ -808,70 +798,6 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint16 QEvent::t
     return self.uglySide.call('ritual_get_6QEvent1t')
-
-  @m_posted.GET
-  def _getM_posted(self) -> bool:
-    """
-    Reads Qt's data member 'bool QEvent::m_posted'.
-    """
-    #  reads the data member bool QEvent::m_posted
-    return self.uglySide.call('ritual_get_6QEvent8m_posted')
-
-  @m_spont.GET
-  def _getM_spont(self) -> bool:
-    """
-    Reads Qt's data member 'bool QEvent::m_spont'.
-    """
-    #  reads the data member bool QEvent::m_spont
-    return self.uglySide.call('ritual_get_6QEvent7m_spont')
-
-  @m_accept.GET
-  def _getM_accept(self) -> bool:
-    """
-    Reads Qt's data member 'bool QEvent::m_accept'.
-    """
-    #  reads the data member bool QEvent::m_accept
-    return self.uglySide.call('ritual_get_6QEvent8m_accept')
-
-  @m_unused.GET
-  def _getM_unused(self) -> bool:
-    """
-    Reads Qt's data member 'bool QEvent::m_unused'.
-    """
-    #  reads the data member bool QEvent::m_unused
-    return self.uglySide.call('ritual_get_6QEvent8m_unused')
-
-  @m_reserved.GET
-  def _getM_reserved(self) -> int:
-    """
-    Reads Qt's data member 'quint16 QEvent::m_reserved'.
-    """
-    #  reads the data member quint16 QEvent::m_reserved
-    return self.uglySide.call('ritual_get_6QEvent10m_reserved')
-
-  @m_inputEvent.GET
-  def _getM_inputEvent(self) -> int:
-    """
-    Reads Qt's data member 'quint16 QEvent::m_inputEvent'.
-    """
-    #  reads the data member quint16 QEvent::m_inputEvent
-    return self.uglySide.call('ritual_get_6QEvent12m_inputEvent')
-
-  @m_pointerEvent.GET
-  def _getM_pointerEvent(self) -> int:
-    """
-    Reads Qt's data member 'quint16 QEvent::m_pointerEvent'.
-    """
-    #  reads the data member quint16 QEvent::m_pointerEvent
-    return self.uglySide.call('ritual_get_6QEvent14m_pointerEvent')
-
-  @m_singlePointEvent.GET
-  def _getM_singlePointEvent(self) -> int:
-    """
-    Reads Qt's data member 'quint16 QEvent::m_singlePointEvent'.
-    """
-    #  reads the data member quint16 QEvent::m_singlePointEvent
-    return self.uglySide.call('ritual_get_6QEvent18m_singlePointEvent')
 
   def type(self) -> Type:
     """
@@ -969,94 +895,6 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     #  writes the data member quint16 QEvent::t
     self.uglySide.call('ritual_set_6QEvent1t', value)
 
-  @m_posted.SET
-  def _setM_posted(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QEvent::m_posted'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_posted', value, bool)
-    #  writes the data member bool QEvent::m_posted
-    self.uglySide.call('ritual_set_6QEvent8m_posted', value)
-
-  @m_spont.SET
-  def _setM_spont(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QEvent::m_spont'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_spont', value, bool)
-    #  writes the data member bool QEvent::m_spont
-    self.uglySide.call('ritual_set_6QEvent7m_spont', value)
-
-  @m_accept.SET
-  def _setM_accept(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QEvent::m_accept'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_accept', value, bool)
-    #  writes the data member bool QEvent::m_accept
-    self.uglySide.call('ritual_set_6QEvent8m_accept', value)
-
-  @m_unused.SET
-  def _setM_unused(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QEvent::m_unused'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_unused', value, bool)
-    #  writes the data member bool QEvent::m_unused
-    self.uglySide.call('ritual_set_6QEvent8m_unused', value)
-
-  @m_reserved.SET
-  def _setM_reserved(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint16 QEvent::m_reserved'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_reserved', value, int)
-    #  writes the data member quint16 QEvent::m_reserved
-    self.uglySide.call('ritual_set_6QEvent10m_reserved', value)
-
-  @m_inputEvent.SET
-  def _setM_inputEvent(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint16 QEvent::m_inputEvent'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_inputEvent', value, int)
-    #  writes the data member quint16 QEvent::m_inputEvent
-    self.uglySide.call('ritual_set_6QEvent12m_inputEvent', value)
-
-  @m_pointerEvent.SET
-  def _setM_pointerEvent(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint16 QEvent::m_pointerEvent'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_pointerEvent', value, int)
-    #  writes the data member quint16 QEvent::m_pointerEvent
-    self.uglySide.call('ritual_set_6QEvent14m_pointerEvent', value)
-
-  @m_singlePointEvent.SET
-  def _setM_singlePointEvent(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint16 QEvent::m_singlePointEvent'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_singlePointEvent', value, int)
-    #  writes the data member quint16 QEvent::m_singlePointEvent
-    self.uglySide.call('ritual_set_6QEvent18m_singlePointEvent', value)
-
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:
     """
@@ -1075,15 +913,6 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QEvent11setAcceptedEb'
     self.uglySide.call(ritual, accepted)
-
-  def setSpontaneous(self) -> None:
-    """
-    Calls Qt's 'void QEvent::setSpontaneous()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qevent.html#setSpontaneous
-    """
-    #  void QEvent::setSpontaneous()
-    self.uglySide.call('ritual_ZN6QEvent14setSpontaneousEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

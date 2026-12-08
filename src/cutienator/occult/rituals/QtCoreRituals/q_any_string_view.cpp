@@ -13,34 +13,9 @@
 #include <QtCore/qutf8stringview.h>
 #include <QtCore/qvarlengtharray.h>
 
-//  QChar QAnyStringView::toQChar(char ch)
-extern "C" Q_DECL_EXPORT
-QChar *ritual_ZN14QAnyStringView7toQCharEc(char ch) {
-  return new QChar(QAnyStringView::toQChar(ch));
-}
 
-//  QChar QAnyStringView::toQChar(QChar ch)
-extern "C" Q_DECL_EXPORT
-QChar *ritual_ZN14QAnyStringView7toQCharE5QChar(const QChar *ch) {
-  return new QChar(QAnyStringView::toQChar(*ch));
-}
 
-//  QChar QAnyStringView::toQChar(QLatin1Char ch)
-extern "C" Q_DECL_EXPORT
-QChar *ritual_ZN14QAnyStringView7toQCharE11QLatin1Char(
-    const QLatin1Char *ch) {
-  return new QChar(QAnyStringView::toQChar(*ch));
-}
 
-//  QAnyStringView::QAnyStringView(const void *d, qsizetype n, std::size_t
-//      sizeAndType)
-extern "C" Q_DECL_EXPORT
-QAnyStringView *ritual_ZN14QAnyStringViewC1EPKvxm(
-    const void *d,
-    qsizetype n,
-    std::size_t sizeAndType) {
-  return new QAnyStringView(d, n, sizeAndType);
-}
 
 //  QAnyStringView::QAnyStringView()
 extern "C" Q_DECL_EXPORT
@@ -323,90 +298,17 @@ QDebug *ritual_Zls6QDebug14QAnyStringView(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  Tag QAnyStringView::tag() const
-extern "C" Q_DECL_EXPORT
-QAnyStringView::Tag ritual_ZNK14QAnyStringView3tagEv(
-    const QAnyStringView *self) {
-  return self->tag();
-}
 
-//  bool QAnyStringView::isUtf16() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QAnyStringView7isUtf16Ev(const QAnyStringView *self) {
-  return self->isUtf16();
-}
 
-//  bool QAnyStringView::isUtf8() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QAnyStringView6isUtf8Ev(const QAnyStringView *self) {
-  return self->isUtf8();
-}
 
-//  bool QAnyStringView::isLatin1() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QAnyStringView8isLatin1Ev(const QAnyStringView *self) {
-  return self->isLatin1();
-}
 
-//  QStringView QAnyStringView::asStringView() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK14QAnyStringView12asStringViewEv(
-    const QAnyStringView *self) {
-  return new QString(self->asStringView().toString());
-}
 
-//  q_no_char8_t::QUtf8StringView QAnyStringView::asUtf8StringView() const
-extern "C" Q_DECL_EXPORT
-q_no_char8_t::QUtf8StringView *ritual_ZNK14QAnyStringView16asUtf8StringViewEv(
-    const QAnyStringView *self) {
-  return new q_no_char8_t::QUtf8StringView(self->asUtf8StringView());
-}
 
-//  QLatin1StringView QAnyStringView::asLatin1StringView() const
-extern "C" Q_DECL_EXPORT
-QLatin1String *ritual_ZNK14QAnyStringView18asLatin1StringViewEv(
-    const QAnyStringView *self) {
-  return new QLatin1String(self->asLatin1StringView());
-}
 
-//  size_t QAnyStringView::charSize() const
-extern "C" Q_DECL_EXPORT
-size_t ritual_ZNK14QAnyStringView8charSizeEv(const QAnyStringView *self) {
-  return self->charSize();
-}
 
-//  void QAnyStringView::setSize(qsizetype sz)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QAnyStringView7setSizeEx(
-    QAnyStringView *self,
-    qsizetype sz) {
-  self->setSize(sz);
-}
 
-//  void QAnyStringView::decreaseSize(qsizetype delta)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QAnyStringView12decreaseSizeEx(
-    QAnyStringView *self,
-    qsizetype delta) {
-  self->decreaseSize(delta);
-}
 
-//  void QAnyStringView::advanceData(qsizetype delta)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QAnyStringView11advanceDataEx(
-    QAnyStringView *self,
-    qsizetype delta) {
-  self->advanceData(delta);
-}
 
-//  void QAnyStringView::verify(qsizetype pos, qsizetype n) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK14QAnyStringView6verifyExx(
-    const QAnyStringView *self,
-    qsizetype pos,
-    qsizetype n) {
-  self->verify(pos, n);
-}
 
 //  QAnyStringView::~QAnyStringView()
 extern "C" Q_DECL_EXPORT
@@ -472,17 +374,7 @@ QAnyStringView *ritual_ZN14QAnyStringViewC1ERKS_(const QString *other) {
   return new QAnyStringView(QAnyStringView(*other));
 }
 
-//  reads the data member size_t QAnyStringView::m_size
-extern "C" Q_DECL_EXPORT
-size_t ritual_get_14QAnyStringView6m_size(QAnyStringView *self) {
-  return self->m_size;
-}
 
-//  writes the data member size_t QAnyStringView::m_size
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QAnyStringView6m_size(QAnyStringView *self, size_t value) {
-  self->m_size = value;
-}
 
 //  QString QAnyStringView::arg<Args...>(Args &&...args) const, written by
 //  hand on 2026-12-06, for QAnyStringView.arg, and for the 'arg' of

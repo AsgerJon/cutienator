@@ -15,8 +15,7 @@
     "ritual_ZN18QScxmlCppDataModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QScxmlCppDataModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QScxmlCppDataModel6d_funcEv": ["address", "address"],
+    "ritual_ZN18QScxmlCppDataModelC1EP7QObject": ["address", "address"],
     "ritual_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE": [
       "bool", "address", "address"
     ],
@@ -49,19 +48,9 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QScxmlCppDataModel": ["address"],
-    "ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString": [
-      "address", "address", "text"
-    ],
-    "ritual_own_ZNK18QScxmlCppDataModel16hasScxmlPropertyERK7QString": [
-      "bool", "address", "text"
-    ],
-    "ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_": [
-      "bool", "address", "text", "address", "text"
-    ],
     "ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QScxmlCppDataModelC1EP7QObject": ["address", "address"],
     "ritual_own_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb": [
       "nothing", "address", "int", "address"
     ],
@@ -70,6 +59,15 @@
     ],
     "ritual_own_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxmlDataModel15ForeachLoopBodyE": [
       "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZNK18QScxmlCppDataModel16hasScxmlPropertyERK7QString": [
+      "bool", "address", "text"
+    ],
+    "ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_": [
+      "bool", "address", "text", "address", "text"
     ]
   }
 }

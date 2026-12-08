@@ -9,6 +9,7 @@
 #include <QtGui/qicon.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1301,27 +1302,6 @@ bool ritual_ZNK11QPushButton9hitButtonERK6QPoint(
     const QPushButton *self,
     const QPoint *pos) {
   return self->hitButton(*pos);
-}
-
-//  QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QPushButton *ritual_ZN11QPushButtonC1ER18QPushButtonPrivateP7QWidget(
-    QPushButtonPrivate *dd,
-    QWidget *parent) {
-  return new CuteQPushButton(*dd, parent);
-}
-
-//  QPushButtonPrivate *QPushButton::d_func()
-extern "C" Q_DECL_EXPORT
-QPushButtonPrivate *ritual_ZN11QPushButton6d_funcEv(QPushButton *self) {
-  return self->d_func();
-}
-
-//  const QPushButtonPrivate *QPushButton::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPushButtonPrivate *ritual_ZNK11QPushButton6d_funcEv(
-    const QPushButton *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPushButton, for the function named by

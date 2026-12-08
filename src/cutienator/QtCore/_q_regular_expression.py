@@ -75,8 +75,11 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QRegularExpression::anchoredPattern(QStringView
     expression)': takes in Python what 'QString
     QRegularExpression::anchoredPattern(const QString &expression)' takes.
-  - Qt's 'QRegularExpression::QRegularExpression(QRegularExpressionPrivate
-    &dd)': names 'QRegularExpressionPrivate', which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 34 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------

@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QNetworkCookie, QNetworkCookieJarPrivate
+  from . import QNetworkCookie
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +44,10 @@ class QNetworkCookieJar(QObject):
   -----------
 
   Every function of Qt's QNetworkCookieJar that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'cookiesForUrl',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'cookiesForUrl',
   'setCookiesFromUrl', 'insertCookie', 'updateCookie', 'deleteCookie',
-  'allCookies', 'setAllCookies', 'validateCookie', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'allCookies', 'setAllCookies', 'validateCookie'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +58,11 @@ class QNetworkCookieJar(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkCookieJar::~QNetworkCookieJar()': the destructor: Python
     never removes a C++ QNetworkCookieJar.
-  - Qt's 'const QNetworkCookieJarPrivate *QNetworkCookieJar::d_func() const':
-    takes in Python what 'QNetworkCookieJarPrivate
-    *QNetworkCookieJar::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 20 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -409,7 +406,7 @@ class QNetworkCookieJar(QObject):
     #  QNetworkCookieJar::QNetworkCookieJar(QObject *parent)
     self._noteCreation(QNetworkCookieJar, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QNetworkCookieJarC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,21 +500,3 @@ class QNetworkCookieJar(QObject):
           'ritual_own_ZN17QNetworkCookieJar12deleteCookieERK14QNetworkCooki'
           'e')
     return self.uglySide.call(ritual, self._valueOf(cookie))
-
-  def d_func(self) -> Optional[QNetworkCookieJarPrivate]:
-    """
-    Calls Qt's 'QNetworkCookieJarPrivate *QNetworkCookieJar::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnetworkcookiejar.html#d_func
-
-    Returns
-    -------
-
-    Optional[QNetworkCookieJarPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNetworkCookieJarPrivate *QNetworkCookieJar::d_func()
-    address = self.uglySide.call('ritual_ZN17QNetworkCookieJar6d_funcEv')
-    from . import QNetworkCookieJarPrivate
-    return QNetworkCookieJarPrivate._cuteAt(address)

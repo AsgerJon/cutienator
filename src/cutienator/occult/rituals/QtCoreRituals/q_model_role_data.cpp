@@ -101,31 +101,9 @@ QModelRoleData *ritual_ZN14QModelRoleDataC1ERKS_(
   return new QModelRoleData(*other);
 }
 
-//  reads the data member int QModelRoleData::m_role
-extern "C" Q_DECL_EXPORT
-int ritual_get_14QModelRoleData6m_role(QModelRoleData *self) {
-  return self->m_role;
-}
 
-//  writes the data member int QModelRoleData::m_role
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QModelRoleData6m_role(QModelRoleData *self, int value) {
-  self->m_role = value;
-}
 
-//  reads the data member QVariant QModelRoleData::m_data
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_get_14QModelRoleData6m_data(QModelRoleData *self) {
-  return &self->m_data;
-}
 
-//  writes the data member QVariant QModelRoleData::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QModelRoleData6m_data(
-    QModelRoleData *self,
-    const QVariant *value) {
-  self->m_data = *value;
-}
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)

@@ -121,13 +121,9 @@
     "ritual_ZN19QRangeModelImplBase14dropDataOnItemEPK9QMimeDataRK11QModelIndex": [
       "bool", "address", "address", "address"
     ],
+    "ritual_meta_type_QRangeModelImplBase": ["address"],
     "ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool": [
       "nothing", "address"
-    ],
-    "ritual_get_19QRangeModelImplBase12m_rangeModel": ["address", "address"],
-    "ritual_set_19QRangeModelImplBase12m_rangeModel": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QRangeModelImplBase": ["address"]
+    ]
   }
 }

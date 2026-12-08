@@ -40,9 +40,10 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractAxisInput that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'sourceDevice', 'setSourceDevice', 'sourceDeviceChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'sourceDevice', 'setSourceDevice', 'sourceDeviceChanged'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +54,11 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAbstractAxisInput::~QAbstractAxisInput()': the
     destructor: Python never removes a C++ Qt3DInput::QAbstractAxisInput.
-  - Qt's 'const QAbstractAxisInputPrivate
-    *Qt3DInput::QAbstractAxisInput::d_func() const': takes in Python what
-    'QAbstractAxisInputPrivate *Qt3DInput::QAbstractAxisInput::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  5 of the 13 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -138,13 +135,6 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   #  The signals Qt declares in Qt3DInput::QAbstractAxisInput, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('sourceDeviceChanged',)
-
-  #  What C++ makes a Qt3DInput::QAbstractAxisInput of, unasked, where a
-  #  Qt3DInput::QAbstractAxisInput is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DInput::QAbstractAxisInput is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DInput.QAbstractAxisInputPrivate',)
 
   #  A C++ Qt3DInput::QAbstractAxisInput Python makes is of a Cute++ class,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -252,43 +242,6 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'])
-  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DInput.QAbstractAxisInputPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
-    QAbstractAxisInputPrivate &dd, QNode *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinput.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DInput.QAbstractAxisInputPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
-    #      QAbstractAxisInputPrivate &dd, QNode *parent)
-    self._noteCreation(QAbstractAxisInput, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput18QAbstractAxisInputC1ERNS_25QAbstractAxisInput'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,27 +289,6 @@ class QAbstractAxisInput(Qt3DCore.QNode):
         '3QAbstractPhysicalDeviceE',
         self._addressOf(sourceDevice),
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QAbstractAxisInputPrivate]:
-    """
-    Calls Qt's 'QAbstractAxisInputPrivate
-    *Qt3DInput::QAbstractAxisInput::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinput.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QAbstractAxisInputPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractAxisInputPrivate *Qt3DInput::QAbstractAxisInput::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput18QAbstractAxisInput6d_funcEv',
-    )
-    return Qt3DInput.QAbstractAxisInputPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DInput::QAbstractAxisInput *>': the list of

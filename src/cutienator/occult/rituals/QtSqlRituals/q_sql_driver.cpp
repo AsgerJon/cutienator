@@ -709,19 +709,6 @@ QString *ritual_ZN10QSqlDriver2trEPKcS1_i(
   return new QString(QSqlDriver::tr(s, c, n));
 }
 
-//  QSqlDriverPrivate *QSqlDriver::d_func()
-extern "C" Q_DECL_EXPORT
-QSqlDriverPrivate *ritual_ZN10QSqlDriver6d_funcEv(QSqlDriver *self) {
-  return self->d_func();
-}
-
-//  const QSqlDriverPrivate *QSqlDriver::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSqlDriverPrivate *ritual_ZNK10QSqlDriver6d_funcEv(
-    const QSqlDriver *self) {
-  return self->d_func();
-}
-
 //  QSqlDriver::QSqlDriver(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QSqlDriver *ritual_ZN10QSqlDriverC1EP7QObject(QObject *parent) {
@@ -971,14 +958,6 @@ void ritual_ZN10QSqlDriver12notificationERK7QStringNS_18NotificationSourceERK8QV
   self->notification(*name, source, *payload);
 }
 
-//  QSqlDriver::QSqlDriver(QSqlDriverPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QSqlDriver *ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject(
-    QSqlDriverPrivate *dd,
-    QObject *parent) {
-  return new CuteQSqlDriver(*dd, parent);
-}
-
 //  void QSqlDriver::setOpen(bool o)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QSqlDriver7setOpenEb(QSqlDriver *self, bool o) {
@@ -1035,6 +1014,14 @@ bool ritual_own_ZN10QSqlDriver17commitTransactionEv(QSqlDriver *self) {
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN10QSqlDriver19rollbackTransactionEv(QSqlDriver *self) {
   return self->QSqlDriver::rollbackTransaction();
+}
+
+//  QStringList QSqlDriver::tables(QSql::TableType tableType) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK10QSqlDriver6tablesEN4QSql9TableTypeE(
+    const QSqlDriver *self,
+    QSql::TableType tableType) {
+  return new QList<QString>(self->QSqlDriver::tables(tableType));
 }
 
 //  QSqlIndex QSqlDriver::primaryIndex(const QString &tableName) const
@@ -1112,6 +1099,13 @@ bool ritual_own_ZN10QSqlDriver27unsubscribeFromNotificationERK7QString(
   return self->QSqlDriver::unsubscribeFromNotification(*name);
 }
 
+//  QStringList QSqlDriver::subscribedToNotifications() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK10QSqlDriver25subscribedToNotificationsEv(
+    const QSqlDriver *self) {
+  return new QList<QString>(self->QSqlDriver::subscribedToNotifications());
+}
+
 //  bool QSqlDriver::isIdentifierEscaped(const QString &identifier,
 //      IdentifierType type) const
 extern "C" Q_DECL_EXPORT
@@ -1164,23 +1158,4 @@ void ritual_own_ZN10QSqlDriver12setLastErrorERK9QSqlError(
     QSqlDriver *self,
     const QSqlError *e) {
   static_cast<OwnQSqlDriver *>(self)->OwnQSqlDriver::setLastError(*e);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QStringList QSqlDriver::tables(QSql::TableType tableType) const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK10QSqlDriver6tablesEN4QSql9TableTypeE(
-    const QSqlDriver *self,
-    QSql::TableType tableType) {
-  return new QList<QString>(self->QSqlDriver::tables(tableType));
-}
-
-//  QStringList QSqlDriver::subscribedToNotifications() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK10QSqlDriver25subscribedToNotificationsEv(
-    const QSqlDriver *self) {
-  return new QList<QString>(self->QSqlDriver::subscribedToNotifications());
 }

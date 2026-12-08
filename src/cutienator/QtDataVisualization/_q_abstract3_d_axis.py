@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstract3DAxisPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstract3DAxisPrivate = WAIT['QtDataVisualization:QAbstract3DAxisPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,8 +46,8 @@ class QAbstract3DAxis(QObject):
   'isTitleVisible', 'setTitleFixed', 'isTitleFixed', 'titleChanged',
   'labelsChanged', 'orientationChanged', 'minChanged', 'maxChanged',
   'rangeChanged', 'autoAdjustRangeChanged', 'labelAutoRotationChanged',
-  'titleVisibilityChanged', 'titleFixedChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'titleVisibilityChanged', 'titleFixedChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +62,7 @@ class QAbstract3DAxis(QObject):
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 39 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -519,44 +513,6 @@ class QAbstract3DAxis(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstract3DAxisPrivate)
-  @overload(NoneType)
-  @overload(QAbstract3DAxisPrivate, QObject)
-  @overload(QAbstract3DAxisPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QAbstract3DAxisPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate *d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstract3daxis.html#QAbstract3DAxis
-
-    Parameters
-    ----------
-
-    d : Optional[QAbstract3DAxisPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate *d, QObject
-    #      *parent)
-    self._noteCreation(QAbstract3DAxis, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN15QAbstract3DAxisC1EP22QAbstract3DAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -34,11 +34,6 @@
     "ritual_ZN10Qt3DRender12QLayerFilter17filterModeChangedENS0_10FilterModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender12QLayerFilterC1ERNS_19QLayerFilterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender12QLayerFilter6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender12QLayerFilter6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QLayerFilter": [
       "bool", "address", "chars", "address"
     ],

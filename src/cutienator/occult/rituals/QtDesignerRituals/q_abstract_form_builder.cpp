@@ -798,77 +798,12 @@ QString *ritual_ZNK20QAbstractFormBuilder11errorStringEv(
   return new QString(self->errorString());
 }
 
-//  void QAbstractFormBuilder::loadExtraInfo(DomWidget *ui_widget, QWidget
-//      *widget, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder13loadExtraInfoEP9DomWidgetP7QWidgetS3_(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QWidget *widget,
-    QWidget *parentWidget) {
-  self->loadExtraInfo(ui_widget, widget, parentWidget);
-}
 
-//  QWidget *QAbstractFormBuilder::create(DomUI *ui, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-QWidget *ritual_ZN20QAbstractFormBuilder6createEP5DomUIP7QWidget(
-    QAbstractFormBuilder *self,
-    DomUI *ui,
-    QWidget *parentWidget) {
-  return self->create(ui, parentWidget);
-}
 
-//  QWidget *QAbstractFormBuilder::create(DomWidget *ui_widget, QWidget
-//      *parentWidget)
-extern "C" Q_DECL_EXPORT
-QWidget *ritual_ZN20QAbstractFormBuilder6createEP9DomWidgetP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QWidget *parentWidget) {
-  return self->create(ui_widget, parentWidget);
-}
 
-//  QLayout *QAbstractFormBuilder::create(DomLayout *ui_layout, QLayout
-//      *layout, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-QLayout *ritual_ZN20QAbstractFormBuilder6createEP9DomLayoutP7QLayoutP7QWidget(
-    QAbstractFormBuilder *self,
-    DomLayout *ui_layout,
-    QLayout *layout,
-    QWidget *parentWidget) {
-  return self->create(ui_layout, layout, parentWidget);
-}
 
-//  QLayoutItem *QAbstractFormBuilder::create(DomLayoutItem *ui_layoutItem,
-//      QLayout *layout, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-QLayoutItem *ritual_ZN20QAbstractFormBuilder6createEP13DomLayoutItemP7QLayoutP7QWidget(
-    QAbstractFormBuilder *self,
-    DomLayoutItem *ui_layoutItem,
-    QLayout *layout,
-    QWidget *parentWidget) {
-  return self->create(ui_layoutItem, layout, parentWidget);
-}
 
-//  QAction *QAbstractFormBuilder::create(DomAction *ui_action, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAction *ritual_ZN20QAbstractFormBuilder6createEP9DomActionP7QObject(
-    QAbstractFormBuilder *self,
-    DomAction *ui_action,
-    QObject *parent) {
-  return self->create(ui_action, parent);
-}
 
-//  QActionGroup *QAbstractFormBuilder::create(DomActionGroup
-//      *ui_action_group, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QActionGroup *ritual_ZN20QAbstractFormBuilder6createEP14DomActionGroupP7QObject(
-    QAbstractFormBuilder *self,
-    DomActionGroup *ui_action_group,
-    QObject *parent) {
-  return self->create(ui_action_group, parent);
-}
 
 //  void QAbstractFormBuilder::addMenuAction(QAction *action)
 extern "C" Q_DECL_EXPORT
@@ -878,15 +813,6 @@ void ritual_ZN20QAbstractFormBuilder13addMenuActionEP7QAction(
   self->addMenuAction(action);
 }
 
-//  void QAbstractFormBuilder::applyProperties(QObject *o, const
-//      QList<DomProperty *> &properties)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE(
-    QAbstractFormBuilder *self,
-    QObject *o,
-    const QList<DomProperty *> *properties) {
-  self->applyProperties(o, *properties);
-}
 
 //  bool QAbstractFormBuilder::applyPropertyInternally(QObject *o, const
 //      QString &propertyName, const QVariant &value)
@@ -899,15 +825,6 @@ bool ritual_ZN20QAbstractFormBuilder23applyPropertyInternallyEP7QObjectRK7QStrin
   return self->applyPropertyInternally(o, *propertyName, *value);
 }
 
-//  void QAbstractFormBuilder::applyTabStops(QWidget *widget, DomTabStops
-//      *tabStops)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder13applyTabStopsEP7QWidgetP11DomTabStops(
-    QAbstractFormBuilder *self,
-    QWidget *widget,
-    DomTabStops *tabStops) {
-  self->applyTabStops(widget, tabStops);
-}
 
 //  QWidget *QAbstractFormBuilder::createWidget(const QString &widgetName,
 //      QWidget *parentWidget, const QString &name)
@@ -951,197 +868,26 @@ QActionGroup *ritual_ZN20QAbstractFormBuilder17createActionGroupEP7QObjectRK7QSt
   return self->createActionGroup(parent, *name);
 }
 
-//  void QAbstractFormBuilder::createCustomWidgets(DomCustomWidgets *a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder19createCustomWidgetsEP16DomCustomWidgets(
-    QAbstractFormBuilder *self,
-    DomCustomWidgets *a0) {
-  self->createCustomWidgets(a0);
-}
 
-//  void QAbstractFormBuilder::createConnections(DomConnections *a0, QWidget
-//      *a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder17createConnectionsEP14DomConnectionsP7QWidget(
-    QAbstractFormBuilder *self,
-    DomConnections *a0,
-    QWidget *a1) {
-  self->createConnections(a0, a1);
-}
 
-//  void QAbstractFormBuilder::createResources(DomResources *a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder15createResourcesEP12DomResources(
-    QAbstractFormBuilder *self,
-    DomResources *a0) {
-  self->createResources(a0);
-}
 
-//  bool QAbstractFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem
-//      *item, QLayout *layout)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QAbstractFormBuilder7addItemEP13DomLayoutItemP11QLayoutItemP7QLayout(
-    QAbstractFormBuilder *self,
-    DomLayoutItem *ui_item,
-    QLayoutItem *item,
-    QLayout *layout) {
-  return self->addItem(ui_item, item, layout);
-}
 
-//  bool QAbstractFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
-//      QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN20QAbstractFormBuilder7addItemEP9DomWidgetP7QWidgetS3_(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QWidget *widget,
-    QWidget *parentWidget) {
-  return self->addItem(ui_widget, widget, parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveExtraInfo(QWidget *widget, DomWidget
-//      *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder13saveExtraInfoEP7QWidgetP9DomWidgetS3_(
-    QAbstractFormBuilder *self,
-    QWidget *widget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveExtraInfo(widget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveDom(DomUI *ui, QWidget *widget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget(
-    QAbstractFormBuilder *self,
-    DomUI *ui,
-    QWidget *widget) {
-  self->saveDom(ui, widget);
-}
 
-//  DomActionRef *QAbstractFormBuilder::createActionRefDom(QAction *action)
-extern "C" Q_DECL_EXPORT
-DomActionRef *ritual_ZN20QAbstractFormBuilder18createActionRefDomEP7QAction(
-    QAbstractFormBuilder *self,
-    QAction *action) {
-  return self->createActionRefDom(action);
-}
 
-//  DomWidget *QAbstractFormBuilder::createDom(QWidget *widget, DomWidget
-//      *ui_parentWidget, bool recursive)
-extern "C" Q_DECL_EXPORT
-DomWidget *ritual_ZN20QAbstractFormBuilder9createDomEP7QWidgetP9DomWidgetb(
-    QAbstractFormBuilder *self,
-    QWidget *widget,
-    DomWidget *ui_parentWidget,
-    bool recursive) {
-  return self->createDom(widget, ui_parentWidget, recursive);
-}
 
-//  DomLayout *QAbstractFormBuilder::createDom(QLayout *layout, DomLayout
-//      *ui_layout, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-DomLayout *ritual_ZN20QAbstractFormBuilder9createDomEP7QLayoutP9DomLayoutP9DomWidget(
-    QAbstractFormBuilder *self,
-    QLayout *layout,
-    DomLayout *ui_layout,
-    DomWidget *ui_parentWidget) {
-  return self->createDom(layout, ui_layout, ui_parentWidget);
-}
 
-//  DomLayoutItem *QAbstractFormBuilder::createDom(QLayoutItem *item,
-//      DomLayout *ui_parentLayout, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-DomLayoutItem *ritual_ZN20QAbstractFormBuilder9createDomEP11QLayoutItemP9DomLayoutP9DomWidget(
-    QAbstractFormBuilder *self,
-    QLayoutItem *item,
-    DomLayout *ui_parentLayout,
-    DomWidget *ui_parentWidget) {
-  return self->createDom(item, ui_parentLayout, ui_parentWidget);
-}
 
-//  DomSpacer *QAbstractFormBuilder::createDom(QSpacerItem *spacer, DomLayout
-//      *ui_parentLayout, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-DomSpacer *ritual_ZN20QAbstractFormBuilder9createDomEP11QSpacerItemP9DomLayoutP9DomWidget(
-    QAbstractFormBuilder *self,
-    QSpacerItem *spacer,
-    DomLayout *ui_parentLayout,
-    DomWidget *ui_parentWidget) {
-  return self->createDom(spacer, ui_parentLayout, ui_parentWidget);
-}
 
-//  DomAction *QAbstractFormBuilder::createDom(QAction *action)
-extern "C" Q_DECL_EXPORT
-DomAction *ritual_ZN20QAbstractFormBuilder9createDomEP7QAction(
-    QAbstractFormBuilder *self,
-    QAction *action) {
-  return self->createDom(action);
-}
 
-//  DomActionGroup *QAbstractFormBuilder::createDom(QActionGroup
-//      *actionGroup)
-extern "C" Q_DECL_EXPORT
-DomActionGroup *ritual_ZN20QAbstractFormBuilder9createDomEP12QActionGroup(
-    QAbstractFormBuilder *self,
-    QActionGroup *actionGroup) {
-  return self->createDom(actionGroup);
-}
 
-//  DomButtonGroup *QAbstractFormBuilder::createDom(QButtonGroup
-//      *buttonGroup)
-extern "C" Q_DECL_EXPORT
-DomButtonGroup *ritual_ZN20QAbstractFormBuilder9createDomEP12QButtonGroup(
-    QAbstractFormBuilder *self,
-    QButtonGroup *buttonGroup) {
-  return self->createDom(buttonGroup);
-}
 
-//  DomConnections *QAbstractFormBuilder::saveConnections()
-extern "C" Q_DECL_EXPORT
-DomConnections *ritual_ZN20QAbstractFormBuilder15saveConnectionsEv(
-    QAbstractFormBuilder *self) {
-  return self->saveConnections();
-}
 
-//  DomCustomWidgets *QAbstractFormBuilder::saveCustomWidgets()
-extern "C" Q_DECL_EXPORT
-DomCustomWidgets *ritual_ZN20QAbstractFormBuilder17saveCustomWidgetsEv(
-    QAbstractFormBuilder *self) {
-  return self->saveCustomWidgets();
-}
 
-//  DomTabStops *QAbstractFormBuilder::saveTabStops()
-extern "C" Q_DECL_EXPORT
-DomTabStops *ritual_ZN20QAbstractFormBuilder12saveTabStopsEv(
-    QAbstractFormBuilder *self) {
-  return self->saveTabStops();
-}
 
-//  DomResources *QAbstractFormBuilder::saveResources()
-extern "C" Q_DECL_EXPORT
-DomResources *ritual_ZN20QAbstractFormBuilder13saveResourcesEv(
-    QAbstractFormBuilder *self) {
-  return self->saveResources();
-}
 
-//  DomButtonGroups *QAbstractFormBuilder::saveButtonGroups(const QWidget
-//      *mainContainer)
-extern "C" Q_DECL_EXPORT
-DomButtonGroups *ritual_ZN20QAbstractFormBuilder16saveButtonGroupsEPK7QWidget(
-    QAbstractFormBuilder *self,
-    const QWidget *mainContainer) {
-  return self->saveButtonGroups(mainContainer);
-}
 
-//  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
-//      *obj)
-extern "C" Q_DECL_EXPORT
-QList<DomProperty *> *ritual_ZN20QAbstractFormBuilder17computePropertiesEP7QObject(
-    QAbstractFormBuilder *self,
-    QObject *obj) {
-  return new QList<DomProperty *>(self->computeProperties(obj));
-}
 
 //  bool QAbstractFormBuilder::checkProperty(QObject *obj, const QString
 //      &prop) const
@@ -1153,271 +899,32 @@ bool ritual_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString(
   return self->checkProperty(obj, *prop);
 }
 
-//  DomProperty *QAbstractFormBuilder::createProperty(QObject *object, const
-//      QString &propertyName, const QVariant &value)
-extern "C" Q_DECL_EXPORT
-DomProperty *ritual_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant(
-    QAbstractFormBuilder *self,
-    QObject *object,
-    const QString *propertyName,
-    const QVariant *value) {
-  return self->createProperty(object, *propertyName, *value);
-}
 
-//  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject *parent,
-//      int *margin, int *spacing)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_(
-    QAbstractFormBuilder *self,
-    DomLayout *layout,
-    QObject *parent,
-    int *margin,
-    int *spacing) {
-  self->layoutInfo(layout, parent, margin, spacing);
-}
 
-//  void QAbstractFormBuilder::loadListWidgetExtraInfo(DomWidget *ui_widget,
-//      QListWidget *listWidget, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder23loadListWidgetExtraInfoEP9DomWidgetP11QListWidgetP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QListWidget *listWidget,
-    QWidget *parentWidget) {
-  self->loadListWidgetExtraInfo(ui_widget, listWidget, parentWidget);
-}
 
-//  void QAbstractFormBuilder::loadTreeWidgetExtraInfo(DomWidget *ui_widget,
-//      QTreeWidget *treeWidget, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder23loadTreeWidgetExtraInfoEP9DomWidgetP11QTreeWidgetP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QTreeWidget *treeWidget,
-    QWidget *parentWidget) {
-  self->loadTreeWidgetExtraInfo(ui_widget, treeWidget, parentWidget);
-}
 
-//  void QAbstractFormBuilder::loadTableWidgetExtraInfo(DomWidget *ui_widget,
-//      QTableWidget *tableWidget, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder24loadTableWidgetExtraInfoEP9DomWidgetP12QTableWidgetP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QTableWidget *tableWidget,
-    QWidget *parentWidget) {
-  self->loadTableWidgetExtraInfo(ui_widget, tableWidget, parentWidget);
-}
 
-//  void QAbstractFormBuilder::loadComboBoxExtraInfo(DomWidget *ui_widget,
-//      QComboBox *comboBox, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder21loadComboBoxExtraInfoEP9DomWidgetP9QComboBoxP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QComboBox *comboBox,
-    QWidget *parentWidget) {
-  self->loadComboBoxExtraInfo(ui_widget, comboBox, parentWidget);
-}
 
-//  void QAbstractFormBuilder::loadButtonExtraInfo(const DomWidget
-//      *ui_widget, QAbstractButton *button, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder19loadButtonExtraInfoEPK9DomWidgetP15QAbstractButtonP7QWidget(
-    QAbstractFormBuilder *self,
-    const DomWidget *ui_widget,
-    QAbstractButton *button,
-    QWidget *parentWidget) {
-  self->loadButtonExtraInfo(ui_widget, button, parentWidget);
-}
 
-//  void QAbstractFormBuilder::loadItemViewExtraInfo(DomWidget *ui_widget,
-//      QAbstractItemView *itemView, QWidget *parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder21loadItemViewExtraInfoEP9DomWidgetP17QAbstractItemViewP7QWidget(
-    QAbstractFormBuilder *self,
-    DomWidget *ui_widget,
-    QAbstractItemView *itemView,
-    QWidget *parentWidget) {
-  self->loadItemViewExtraInfo(ui_widget, itemView, parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveListWidgetExtraInfo(QListWidget *widget,
-//      DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder23saveListWidgetExtraInfoEP11QListWidgetP9DomWidgetS3_(
-    QAbstractFormBuilder *self,
-    QListWidget *widget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveListWidgetExtraInfo(widget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveTreeWidgetExtraInfo(QTreeWidget
-//      *treeWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder23saveTreeWidgetExtraInfoEP11QTreeWidgetP9DomWidgetS3_(
-    QAbstractFormBuilder *self,
-    QTreeWidget *treeWidget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveTreeWidgetExtraInfo(treeWidget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveTableWidgetExtraInfo(QTableWidget
-//      *tablWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder24saveTableWidgetExtraInfoEP12QTableWidgetP9DomWidgetS3_(
-    QAbstractFormBuilder *self,
-    QTableWidget *tablWidget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveTableWidgetExtraInfo(tablWidget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveComboBoxExtraInfo(QComboBox *widget,
-//      DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder21saveComboBoxExtraInfoEP9QComboBoxP9DomWidgetS3_(
-    QAbstractFormBuilder *self,
-    QComboBox *widget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveComboBoxExtraInfo(widget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveButtonExtraInfo(const QAbstractButton
-//      *widget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder19saveButtonExtraInfoEPK15QAbstractButtonP9DomWidgetS4_(
-    QAbstractFormBuilder *self,
-    const QAbstractButton *widget,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveButtonExtraInfo(widget, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::saveItemViewExtraInfo(const QAbstractItemView
-//      *itemView, DomWidget *ui_widget, DomWidget *ui_parentWidget)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder21saveItemViewExtraInfoEPK17QAbstractItemViewP9DomWidgetS4_(
-    QAbstractFormBuilder *self,
-    const QAbstractItemView *itemView,
-    DomWidget *ui_widget,
-    DomWidget *ui_parentWidget) {
-  self->saveItemViewExtraInfo(itemView, ui_widget, ui_parentWidget);
-}
 
-//  void QAbstractFormBuilder::setResourceBuilder(QResourceBuilder *builder)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder18setResourceBuilderEP16QResourceBuilder(
-    QAbstractFormBuilder *self,
-    QResourceBuilder *builder) {
-  self->setResourceBuilder(builder);
-}
 
-//  QResourceBuilder *QAbstractFormBuilder::resourceBuilder() const
-extern "C" Q_DECL_EXPORT
-QResourceBuilder *ritual_ZNK20QAbstractFormBuilder15resourceBuilderEv(
-    const QAbstractFormBuilder *self) {
-  return self->resourceBuilder();
-}
 
-//  DomProperty *QAbstractFormBuilder::saveResource(const QVariant &v) const
-extern "C" Q_DECL_EXPORT
-DomProperty *ritual_ZNK20QAbstractFormBuilder12saveResourceERK8QVariant(
-    const QAbstractFormBuilder *self,
-    const QVariant *v) {
-  return self->saveResource(*v);
-}
 
-//  void QAbstractFormBuilder::setTextBuilder(QTextBuilder *builder)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder14setTextBuilderEP12QTextBuilder(
-    QAbstractFormBuilder *self,
-    QTextBuilder *builder) {
-  self->setTextBuilder(builder);
-}
 
-//  QTextBuilder *QAbstractFormBuilder::textBuilder() const
-extern "C" Q_DECL_EXPORT
-QTextBuilder *ritual_ZNK20QAbstractFormBuilder11textBuilderEv(
-    const QAbstractFormBuilder *self) {
-  return self->textBuilder();
-}
 
-//  DomProperty *QAbstractFormBuilder::saveText(const QString &attributeName,
-//      const QVariant &v) const
-extern "C" Q_DECL_EXPORT
-DomProperty *ritual_ZNK20QAbstractFormBuilder8saveTextERK7QStringRK8QVariant(
-    const QAbstractFormBuilder *self,
-    const QString *attributeName,
-    const QVariant *v) {
-  return self->saveText(*attributeName, *v);
-}
 
-//  QVariant QAbstractFormBuilder::toVariant(const QMetaObject *meta,
-//      DomProperty *property)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN20QAbstractFormBuilder9toVariantEPK11QMetaObjectP11DomProperty(
-    QAbstractFormBuilder *self,
-    const QMetaObject *meta,
-    DomProperty *property) {
-  return new QVariant(self->toVariant(meta, property));
-}
 
-//  QString QAbstractFormBuilder::toString(const DomString *str)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN20QAbstractFormBuilder8toStringEPK9DomString(
-    const DomString *str) {
-  return new QString(QAbstractFormBuilder::toString(str));
-}
 
-//  DomPropertyHash QAbstractFormBuilder::propertyMap(const QList<DomProperty
-//      *> &properties)
-extern "C" Q_DECL_EXPORT
-QHash<QString, DomProperty *> *ritual_ZN20QAbstractFormBuilder11propertyMapERK5QListIP11DomPropertyE(
-    const QList<DomProperty *> *properties) {
-  return new QHash<QString, DomProperty *>(
-      QAbstractFormBuilder::propertyMap(
-          *properties));
-}
 
-//  void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
-//      QPalette::ColorGroup colorGroup, DomColorGroup *group)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder15setupColorGroupER8QPaletteNS0_10ColorGroupEP13DomColorGroup(
-    QAbstractFormBuilder *self,
-    QPalette *palette,
-    QPalette::ColorGroup colorGroup,
-    DomColorGroup *group) {
-  self->setupColorGroup(*palette, colorGroup, group);
-}
 
-//  DomColorGroup *QAbstractFormBuilder::saveColorGroup(const QPalette
-//      &palette)
-extern "C" Q_DECL_EXPORT
-DomColorGroup *ritual_ZN20QAbstractFormBuilder14saveColorGroupERK8QPalette(
-    QAbstractFormBuilder *self,
-    const QPalette *palette) {
-  return self->saveColorGroup(*palette);
-}
 
-//  QBrush QAbstractFormBuilder::setupBrush(DomBrush *brush)
-extern "C" Q_DECL_EXPORT
-QBrush *ritual_ZN20QAbstractFormBuilder10setupBrushEP8DomBrush(
-    QAbstractFormBuilder *self,
-    DomBrush *brush) {
-  return new QBrush(self->setupBrush(brush));
-}
 
-//  DomBrush *QAbstractFormBuilder::saveBrush(const QBrush &brush)
-extern "C" Q_DECL_EXPORT
-DomBrush *ritual_ZN20QAbstractFormBuilder9saveBrushERK6QBrush(
-    QAbstractFormBuilder *self,
-    const QBrush *brush) {
-  return self->saveBrush(*brush);
-}
 
 //  void QAbstractFormBuilder::reset()
 extern "C" Q_DECL_EXPORT
@@ -1425,13 +932,6 @@ void ritual_ZN20QAbstractFormBuilder5resetEv(QAbstractFormBuilder *self) {
   self->reset();
 }
 
-//  void QAbstractFormBuilder::initialize(const DomUI *ui)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QAbstractFormBuilder10initializeEPK5DomUI(
-    QAbstractFormBuilder *self,
-    const DomUI *ui) {
-  self->initialize(ui);
-}
 
 //  QMetaEnum QAbstractFormBuilder::toolBarAreaMetaEnum()
 extern "C" Q_DECL_EXPORT
@@ -1439,41 +939,9 @@ QMetaEnum *ritual_ZN20QAbstractFormBuilder19toolBarAreaMetaEnumEv() {
   return new QMetaEnum(QAbstractFormBuilder::toolBarAreaMetaEnum());
 }
 
-//  void QAbstractFormBuilder::setIconProperty(DomProperty &a0, const
-//      IconPaths &a1) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK20QAbstractFormBuilder15setIconPropertyER11DomPropertyRKSt4pairI7QStringS3_E(
-    const QAbstractFormBuilder *self,
-    DomProperty *a0,
-    const QAbstractFormBuilder::IconPaths *a1) {
-  self->setIconProperty(*a0, *a1);
-}
 
-//  void QAbstractFormBuilder::setPixmapProperty(DomProperty &a0, const
-//      IconPaths &a1) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK20QAbstractFormBuilder17setPixmapPropertyER11DomPropertyRKSt4pairI7QStringS3_E(
-    const QAbstractFormBuilder *self,
-    DomProperty *a0,
-    const QAbstractFormBuilder::IconPaths *a1) {
-  self->setPixmapProperty(*a0, *a1);
-}
 
-//  const DomResourcePixmap *QAbstractFormBuilder::domPixmap(const
-//      DomProperty *p)
-extern "C" Q_DECL_EXPORT
-const DomResourcePixmap *ritual_ZN20QAbstractFormBuilder9domPixmapEPK11DomProperty(
-    const DomProperty *p) {
-  return QAbstractFormBuilder::domPixmap(p);
-}
 
-//  Qt::ToolBarArea QAbstractFormBuilder::toolbarAreaFromDOMAttributes(const
-//      DomPropertyHash &attributeMap)
-extern "C" Q_DECL_EXPORT
-Qt::ToolBarArea ritual_ZN20QAbstractFormBuilder28toolbarAreaFromDOMAttributesERK5QHashI7QStringP11DomPropertyE(
-    const QHash<QString, DomProperty *> *attributeMap) {
-  return QAbstractFormBuilder::toolbarAreaFromDOMAttributes(*attributeMap);
-}
 
 //  a Python function taken by a CuteQAbstractFormBuilder, for the function
 //      named by the key

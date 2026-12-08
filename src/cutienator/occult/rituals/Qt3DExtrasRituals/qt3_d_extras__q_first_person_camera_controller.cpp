@@ -295,15 +295,6 @@ void ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerD1Ev(
   delete self;
 }
 
-//  void Qt3DExtras::QFirstPersonCameraController::moveCamera(const
-//      QAbstractCameraController::InputState &state, float dt)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras28QFirstPersonCameraController10moveCameraERKNS_25QAbstractCameraController10InputStateEf(
-    Qt3DExtras::QFirstPersonCameraController *self,
-    const Qt3DExtras::QAbstractCameraController::InputState *state,
-    float dt) {
-  self->moveCamera(*state, dt);
-}
 
 //  a Python function taken by a CuteQt3DExtras_QFirstPersonCameraController,
 //      for the function named by the key

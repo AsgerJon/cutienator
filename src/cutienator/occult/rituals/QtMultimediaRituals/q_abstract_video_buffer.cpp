@@ -4,6 +4,7 @@
 #include <QtMultimedia/qabstractvideobuffer.h>
 #include <QtMultimedia/qvideoframeformat.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAbstractVideoBuffer that Python can take functions over in. Every QAbstractVideoBuffer
 //  Python makes is one. Each function below asks the Python
@@ -35,21 +36,21 @@ public:
   //  MapData QAbstractVideoBuffer::map(QVideoFrame::MapMode mode)
   QAbstractVideoBuffer::MapData map(QVideoFrame::MapMode mode) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractVideoBufferCall0 call = reinterpret_cast<CuteQAbstractVideoBufferCall0>(taken[0]);
-      const QAbstractVideoBuffer::MapData * given = call(this, static_cast<int>(mode), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractVideoBufferCall0 cuteCall = reinterpret_cast<CuteQAbstractVideoBufferCall0>(taken[0]);
+      const QAbstractVideoBuffer::MapData * cuteGiven = cuteCall(this, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QAbstractVideoBuffer::MapData();
   }
 
   //  void QAbstractVideoBuffer::unmap()
   void unmap() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractVideoBufferCall1 call = reinterpret_cast<CuteQAbstractVideoBufferCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractVideoBufferCall1 cuteCall = reinterpret_cast<CuteQAbstractVideoBufferCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractVideoBuffer::unmap();
   }
@@ -57,12 +58,12 @@ public:
   //  QVideoFrameFormat QAbstractVideoBuffer::format() const
   QVideoFrameFormat format() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractVideoBufferCall2 call = reinterpret_cast<CuteQAbstractVideoBufferCall2>(taken[2]);
-      const QVideoFrameFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractVideoBufferCall2 cuteCall = reinterpret_cast<CuteQAbstractVideoBufferCall2>(taken[2]);
+      const QVideoFrameFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVideoFrameFormat();
   }
 };
 
@@ -93,6 +94,12 @@ QVideoFrameFormat *ritual_ZNK20QAbstractVideoBuffer6formatEv(
   return new QVideoFrameFormat(self->format());
 }
 
+//  QAbstractVideoBuffer::QAbstractVideoBuffer()
+extern "C" Q_DECL_EXPORT
+QAbstractVideoBuffer *ritual_ZN20QAbstractVideoBufferC1Ev() {
+  return new CuteQAbstractVideoBuffer();
+}
+
 //  a Python function taken by a CuteQAbstractVideoBuffer, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -103,31 +110,15 @@ bool ritual_take_QAbstractVideoBuffer(
   return static_cast<CuteQAbstractVideoBuffer *>(self)->take(key, call);
 }
 
+//  the QMetaType of QAbstractVideoBuffer, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractVideoBuffer() {
+  return new QMetaType(QMetaType::fromType<QAbstractVideoBuffer>());
+}
+
 //  void QAbstractVideoBuffer::unmap()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN20QAbstractVideoBuffer5unmapEv(
     QAbstractVideoBuffer *self) {
   self->QAbstractVideoBuffer::unmap();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QAbstractVideoBuffer::QAbstractVideoBuffer()
-extern "C" Q_DECL_EXPORT
-QAbstractVideoBuffer *ritual_ZN20QAbstractVideoBufferC1Ev() {
-  return new CuteQAbstractVideoBuffer();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QAbstractVideoBuffer, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAbstractVideoBuffer() {
-  return new QMetaType(QMetaType::fromType<QAbstractVideoBuffer>());
 }

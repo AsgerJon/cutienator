@@ -15,13 +15,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QObject
   from typing import Callable, Never, Optional
 
-  from ..QtCore import QObject
-  from ..QtGui import QColor, QRhiCommandBuffer
+  from ..QtGui import QColor
   from . import QCanvasOffscreenCanvas, QCanvasPainter, QCanvasPainterItem
   from ..QtQuick import QQuickRhiItem
 else:
@@ -33,7 +32,6 @@ else:
   QCanvasPainterItem = WAIT['QCanvasPainterItem']
   QObject = WAIT['QObject']
   QQuickRhiItem = WAIT['QQuickRhiItem']
-  QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -417,59 +415,6 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
           'anvasPainterItem')
     self.uglySide.call(ritual, self._addressOf(item))
 
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  def initialize(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Calls Qt's 'void QCanvasPainterItemRenderer::initialize(QRhiCommandBuffer
-    *cb)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#initialize
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QCanvasPainterItemRenderer::initialize(QRhiCommandBuffer *cb)
-    ritual = (
-        'ritual_ZN26QCanvasPainterItemRenderer10initializeEP17QRhiCommandBu'
-        'ffer')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN26QCanvasPainterItemRenderer10initializeEP17QRhiCom'
-          'mandBuffer')
-    self.uglySide.call(ritual, self._addressOf(cb))
-
-  @overload(QRhiCommandBuffer)
-  @overload(NoneType)
-  def render(self, cb: Optional[QRhiCommandBuffer]) -> None:
-    """
-    Calls Qt's 'void QCanvasPainterItemRenderer::render(QRhiCommandBuffer
-    *cb)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#render
-
-    Parameters
-    ----------
-
-    cb : Optional[QRhiCommandBuffer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QCanvasPainterItemRenderer::render(QRhiCommandBuffer *cb)
-    ritual = (
-        'ritual_ZN26QCanvasPainterItemRenderer6renderEP17QRhiCommandBuffer')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN26QCanvasPainterItemRenderer6renderEP17QRhiCommandB'
-          'uffer')
-    self.uglySide.call(ritual, self._addressOf(cb))
-
   @overload(QQuickRhiItem)
   @overload(NoneType)
   def synchronize(self, item: Optional[QQuickRhiItem]) -> None:
@@ -532,74 +477,6 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
     #  void QCanvasPainterItemRenderer::endCanvasPainting()
     self.uglySide.call(
         'ritual_ZN26QCanvasPainterItemRenderer17endCanvasPaintingEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QCanvasPainterItemRendererPrivate
-    *QCanvasPainterItemRenderer::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QCanvasPainterItemRendererPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QCanvasPainterItemRendererPrivate
-    #      *QCanvasPainterItemRenderer::d_func()
-    return self.uglySide.call(
-        'ritual_ZN26QCanvasPainterItemRenderer6d_funcEv',
-    )
-
-  @overload(
-      QCanvasOffscreenCanvas, QObject, WAIT['QtPrivate.QSlotObjectBase'],
-  )
-  @overload(QCanvasOffscreenCanvas, QObject, NoneType)
-  @overload(
-      QCanvasOffscreenCanvas, NoneType, WAIT['QtPrivate.QSlotObjectBase'],
-  )
-  @overload(QCanvasOffscreenCanvas, NoneType, NoneType)
-  def grabCanvasImpl(
-      self,
-      canvas: QCanvasOffscreenCanvas,
-      context: Optional[QObject],
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QCanvasPainterItemRenderer::grabCanvasImpl(const
-    QCanvasOffscreenCanvas &canvas, const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObj)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html#grabCanvasImpl
-
-    Parameters
-    ----------
-
-    canvas : QCanvasOffscreenCanvas
-      Passed on as a value: Qt reads the C++ QCanvasOffscreenCanvas, which
-      stays Python's own.
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QCanvasPainterItemRenderer::grabCanvasImpl(const
-    #      QCanvasOffscreenCanvas &canvas, const QObject *context,
-    #      QtPrivate::QSlotObjectBase *slotObj)
-    self.uglySide.call(
-        'ritual_ZN26QCanvasPainterItemRenderer14grabCanvasImplERK22QCanvasO'
-        'ffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE',
-        self._valueOf(canvas), self._addressOf(context, 'QObject'),
-        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
     )
 
   @overload(QCanvasOffscreenCanvas, QObject, object)

@@ -56,8 +56,6 @@
     "ritual_ZNK8Qt3DCore13QAspectEngine11lookupNodesERK5QListINS_7QNodeIdEE": [
       "address", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore13QAspectEngine6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore13QAspectEngine6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QAspectEngine": [
       "bool", "address", "chars", "address"
     ],

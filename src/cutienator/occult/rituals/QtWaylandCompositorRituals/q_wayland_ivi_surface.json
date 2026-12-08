@@ -15,8 +15,6 @@
     "ritual_ZN18QWaylandIviSurface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN18QWaylandIviSurface6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QWaylandIviSurface6d_funcEv": ["address", "address"],
     "ritual_ZN18QWaylandIviSurface4dataEv": ["address", "address"],
     "ritual_ZN18QWaylandIviSurface14appendFunctionEP16QQmlListPropertyI7QObjectEPS1_": [
       "nothing", "address", "address"
@@ -55,7 +53,6 @@
       "nothing", "address"
     ],
     "ritual_ZN18QWaylandIviSurface12iviIdChangedEv": ["nothing", "address"],
-    "ritual_ZN18QWaylandIviSurface10initializeEv": ["nothing", "address"],
     "ritual_own_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
       "address", "address", "address"
     ],
@@ -64,10 +61,6 @@
     ],
     "ritual_drop_QWaylandIviSurface__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_get_18QWaylandIviSurface10m_children": ["address", "address"],
-    "ritual_set_18QWaylandIviSurface10m_children": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QWaylandIviSurface": ["address"],
     "ritual_method_list_QWaylandIviSurface": ["address"]

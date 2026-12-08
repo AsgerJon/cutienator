@@ -84,10 +84,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall0 call = reinterpret_cast<CuteQt3DRender_QPointLightCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -97,10 +97,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall1 call = reinterpret_cast<CuteQt3DRender_QPointLightCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall1 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -110,10 +110,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall2 call = reinterpret_cast<CuteQt3DRender_QPointLightCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall2 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -123,10 +123,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall3 call = reinterpret_cast<CuteQt3DRender_QPointLightCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall3 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -136,10 +136,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall4 call = reinterpret_cast<CuteQt3DRender_QPointLightCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall4 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -149,10 +149,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall5 call = reinterpret_cast<CuteQt3DRender_QPointLightCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall5 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -162,10 +162,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_QPointLightCall6 call = reinterpret_cast<CuteQt3DRender_QPointLightCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QPointLightCall6 cuteCall = reinterpret_cast<CuteQt3DRender_QPointLightCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -338,29 +338,6 @@ void ritual_ZN10Qt3DRender11QPointLight27quadraticAttenuationChangedEf(
     Qt3DRender::QPointLight *self,
     float quadraticAttenuation) {
   self->quadraticAttenuationChanged(quadraticAttenuation);
-}
-
-//  QPointLightPrivate *Qt3DRender::QPointLight::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QPointLightPrivate *ritual_ZN10Qt3DRender11QPointLight6d_funcEv(
-    Qt3DRender::QPointLight *self) {
-  return self->d_func();
-}
-
-//  const QPointLightPrivate *Qt3DRender::QPointLight::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QPointLightPrivate *ritual_ZNK10Qt3DRender11QPointLight6d_funcEv(
-    const Qt3DRender::QPointLight *self) {
-  return self->d_func();
-}
-
-//  Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QPointLight *ritual_ZN10Qt3DRender11QPointLightC1ERNS_18QPointLightPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QPointLightPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QPointLight(*dd, parent);
 }
 
 //  a Python function taken by a CuteQt3DRender_QPointLight, for the function

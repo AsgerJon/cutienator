@@ -15,24 +15,20 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject
-from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
-  from . import QQmlComponentAttached, QQmlComponentPrivate, QQmlContext
-  from . import QQmlEngine, QQmlError, QQmlIncubator, QQmlV4Function
+  from . import QQmlContext, QQmlEngine, QQmlError, QQmlIncubator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QQmlComponentPrivate = WAIT['QQmlComponentPrivate']
   QQmlContext = WAIT['QQmlContext']
   QQmlEngine = WAIT['QQmlEngine']
   QQmlIncubator = WAIT['QQmlIncubator']
-  QQmlV4Function = WAIT['QQmlV4Function']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
 
@@ -53,13 +49,13 @@ class QQmlComponent(QObject):
   -----------
 
   Every function of Qt's QQmlComponent that has a ritual and that Python can
-  call so far, 28 names in all: 'metaObject', 'tr', 'd_func', 'status',
-  'isNull', 'isReady', 'isError', 'isLoading', 'isBound', 'errors',
-  'errorString', 'progress', 'url', 'create', 'createWithInitialProperties',
+  call so far, 25 names in all: 'metaObject', 'tr', 'status', 'isNull',
+  'isReady', 'isError', 'isLoading', 'isBound', 'errors', 'errorString',
+  'progress', 'url', 'create', 'createWithInitialProperties',
   'setInitialProperties', 'beginCreate', 'completeCreate', 'creationContext',
-  'engine', 'qmlAttachedProperties', 'loadUrl', 'loadFromModule', 'setData',
-  'statusChanged', 'progressChanged', 'createObject', 'incubateObject'. It
-  can be made from Python, in 10 ways; see '__init__'.
+  'engine', 'loadUrl', 'loadFromModule', 'setData', 'statusChanged',
+  'progressChanged', 'createObject'. It can be made from Python, in 8 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +64,19 @@ class QQmlComponent(QObject):
     inner workings.
   - Qt's 'int QQmlComponent::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQmlComponentPrivate *QQmlComponent::d_func() const': takes
-    in Python what 'QQmlComponentPrivate *QQmlComponent::d_func()' takes.
   - Qt's 'QQmlComponent::~QQmlComponent()': the destructor: Python never
     removes a C++ QQmlComponent.
+  - Qt's 'void QQmlComponent::createObject(QQmlV4FunctionPtr a0)': not a gap:
+    names 'QQmlV4Function', which Qt keeps out of its public API, and
+    cutienator covers that alone.
+  - Qt's 'void QQmlComponent::incubateObject(QQmlV4FunctionPtr a0)': not a
+    gap: names 'QQmlV4Function', which Qt keeps out of its public API, and
+    cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  4 of the 49 functions Qt declares: 2 not a gap; 2 forbidden.
+  9 of the 49 functions Qt declares: 7 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -162,42 +162,6 @@ class QQmlComponent(QObject):
         'QtQml', 'ritual_ZN13QQmlComponent2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
-
-  @staticmethod
-  @overload(QObject)
-  @overload(NoneType)
-  def qmlAttachedProperties(
-      obj: Optional[QObject],
-  ) -> Optional[QQmlComponentAttached]:
-    """
-    Calls Qt's 'QQmlComponentAttached
-    *QQmlComponent::qmlAttachedProperties(QObject *a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlcomponent.html#qmlAttachedProperties
-
-    Parameters
-    ----------
-
-    obj : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QQmlComponentAttached]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlComponentAttached *QQmlComponent::qmlAttachedProperties(QObject
-    #      *a0)
-    address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlComponent21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'),
-    )
-    from . import QQmlComponentAttached
-    return QQmlComponentAttached._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,7 +435,7 @@ class QQmlComponent(QObject):
     self.uglySide.call(
         'ritual_ZN13QQmlComponent20setInitialPropertiesEP7QObjectRK4QMapI7Q'
         'String8QVariantE',
-        self._addressOf(component, 'QObject'), self._valueOf(properties),
+        self._addressOf(component), self._valueOf(properties),
     )
 
   @overload(QByteArray, QUrl)
@@ -541,7 +505,7 @@ class QQmlComponent(QObject):
     #  QQmlComponent::QQmlComponent(QQmlEngine *a0, QObject *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._addressOf(a0), self._addressOf(parent),
     ))
 
   @overload()
@@ -564,7 +528,7 @@ class QQmlComponent(QObject):
     #  QQmlComponent::QQmlComponent(QObject *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str)
@@ -605,8 +569,7 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringP7QObject',
-        self._addressOf(engine), fileName, self._addressOf(parent,
-        'QObject'),
+        self._addressOf(engine), fileName, self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str, CompilationMode)
@@ -653,7 +616,7 @@ class QQmlComponent(QObject):
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringNS_15Compilation'
         'ModeEP7QObject',
         self._addressOf(engine), fileName, mode.value,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, QUrl)
@@ -693,8 +656,7 @@ class QQmlComponent(QObject):
     #      *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlP7QObject',
-        self._addressOf(engine), self._valueOf(url), self._addressOf(parent,
-        'QObject'),
+        self._addressOf(engine), self._valueOf(url), self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, QUrl, CompilationMode)
@@ -741,7 +703,7 @@ class QQmlComponent(QObject):
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlNS_15CompilationMod'
         'eEP7QObject',
         self._addressOf(engine), self._valueOf(url), mode.value,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str, str)
@@ -787,8 +749,7 @@ class QQmlComponent(QObject):
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_P7QObje'
         'ct',
-        self._addressOf(engine), uri, typeName, self._addressOf(parent,
-        'QObject'),
+        self._addressOf(engine), uri, typeName, self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str, str, CompilationMode)
@@ -839,91 +800,7 @@ class QQmlComponent(QObject):
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_NS_15Co'
         'mpilationModeEP7QObject',
         self._addressOf(engine), uri, typeName, mode.value,
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQmlComponentPrivate, QObject)
-  @overload(QQmlComponentPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQmlComponentPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQmlComponent::QQmlComponent(QQmlComponentPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcomponent.html#QQmlComponent
-
-    Parameters
-    ----------
-
-    dd : QQmlComponentPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQmlComponent::QQmlComponent(QQmlComponentPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
-        'QtQml',
-        'ritual_ZN13QQmlComponentC1ER20QQmlComponentPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQmlEngine, WAIT['QV4.ExecutableCompilationUnit'], int, QObject)
-  @overload(QQmlEngine, WAIT['QV4.ExecutableCompilationUnit'], int, NoneType)
-  @overload(QQmlEngine, NoneType, int, QObject)
-  @overload(QQmlEngine, NoneType, int, NoneType)
-  @overload(NoneType, WAIT['QV4.ExecutableCompilationUnit'], int, QObject)
-  @overload(NoneType, WAIT['QV4.ExecutableCompilationUnit'], int, NoneType)
-  @overload(NoneType, NoneType, int, QObject)
-  @overload(NoneType, NoneType, int, NoneType)
-  def __init__(
-      self,
-      engine: Optional[QQmlEngine],
-      compilationUnit: Optional[QV4.ExecutableCompilationUnit],
-      a2: int,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlComponent::QQmlComponent(QQmlEngine
-    *a0, QV4::ExecutableCompilationUnit *compilationUnit, int a2, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcomponent.html#QQmlComponent
-
-    Parameters
-    ----------
-
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    compilationUnit : Optional[QV4.ExecutableCompilationUnit]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    a2 : int
-      Passed on as it is.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQmlComponent::QQmlComponent(QQmlEngine *a0,
-    #      QV4::ExecutableCompilationUnit *compilationUnit, int a2, QObject
-    #      *parent)
-    self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
-        'QtQml',
-        'ritual_ZN13QQmlComponentC1EP10QQmlEnginePN3QV425ExecutableCompilat'
-        'ionUnitEiP7QObject',
-        self._addressOf(engine), self._addressOf(compilationUnit), a2,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -945,24 +822,6 @@ class QQmlComponent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlComponentPrivate]:
-    """
-    Calls Qt's 'QQmlComponentPrivate *QQmlComponent::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcomponent.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlComponentPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlComponentPrivate *QQmlComponent::d_func()
-    address = self.uglySide.call('ritual_ZN13QQmlComponent6d_funcEv')
-    from . import QQmlComponentPrivate
-    return QQmlComponentPrivate._cuteAt(address)
 
   @overload()
   @overload(QQmlContext)
@@ -1233,29 +1092,9 @@ class QQmlComponent(QObject):
     #  void QQmlComponent::progressChanged(qreal a0)
     self.uglySide.call('ritual_ZN13QQmlComponent15progressChangedEd', a0)
 
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def createObject(self, args: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQmlComponent::createObject(QQmlV4FunctionPtr a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcomponent.html#createObject
-
-    Parameters
-    ----------
-
-    args : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQmlComponent::createObject(QQmlV4FunctionPtr a0)
-    self.uglySide.call(
-        'ritual_ZN13QQmlComponent12createObjectEP14QQmlV4Function',
-        self._addressOf(args),
-    )
-
   @overload()
   @overload(QObject)
+  @overload(NoneType)
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
   def createObject(
@@ -1297,27 +1136,6 @@ class QQmlComponent(QObject):
     address = self.uglySide.call(
         'ritual_ZN13QQmlComponent12createObjectEP7QObjectRK4QMapI7QString8Q'
         'VariantE',
-        self._addressOf(parent, 'QObject'), self._valueOf(properties),
+        self._addressOf(parent), self._valueOf(properties),
     )
     return QObject._cuteAt(address)
-
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def incubateObject(self, args: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQmlComponent::incubateObject(QQmlV4FunctionPtr a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlcomponent.html#incubateObject
-
-    Parameters
-    ----------
-
-    args : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQmlComponent::incubateObject(QQmlV4FunctionPtr a0)
-    self.uglySide.call(
-        'ritual_ZN13QQmlComponent14incubateObjectEP14QQmlV4Function',
-        self._addressOf(args),
-    )

@@ -7,6 +7,7 @@
 #include <QtGui/qtextoption.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qmetatype.h>
 
 //  QFontMetricsF::QFontMetricsF(const QFont &font)
 extern "C" Q_DECL_EXPORT
@@ -340,12 +341,6 @@ bool ritual_ZNK13QFontMetricsFneERKS_(
     const QFontMetricsF *other) {
   return self->operator!=(*other);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QFontMetricsF, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

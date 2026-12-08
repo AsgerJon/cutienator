@@ -10,8 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -23,14 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtPositioning import QGeoCoordinate
-  from . import QGeoRoute, QGeoRoutingManagerEngine
+  from . import QGeoRoute
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QGeoRoute = WAIT['QGeoRoute']
-  QGeoRoutingManagerEngine = WAIT['QGeoRoutingManagerEngine']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,10 +51,8 @@ class QGeoRoutingManager(QObject):
   'supportedFeatureTypes', 'supportedFeatureWeights',
   'supportedRouteOptimizations', 'supportedSegmentDetails',
   'supportedManeuverDetails', 'setLocale', 'locale', 'setMeasurementSystem',
-  'measurementSystem', 'finished', 'errorOccurred'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QGeoRoutingManager that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  'measurementSystem', 'finished', 'errorOccurred'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +67,7 @@ class QGeoRoutingManager(QObject):
   What has no ritual
   ------------------
 
-  4 of the 26 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 26 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -158,30 +153,12 @@ class QGeoRoutingManager(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGeoRoutingManager, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QGeoRoutingManagerPrivate]:
-    """
-    Reads Qt's data member 'QGeoRoutingManagerPrivate *
-    QGeoRoutingManager::d_ptr'.
-    """
-    #  reads the data member QGeoRoutingManagerPrivate *
-    #      QGeoRoutingManager::d_ptr
-    address = self.uglySide.call('ritual_get_18QGeoRoutingManager5d_ptr')
-    from . import QGeoRoutingManagerPrivate
-    return QGeoRoutingManagerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -397,23 +374,6 @@ class QGeoRoutingManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QGeoRoutingManagerPrivate) -> None:
-    """
-    Writes Qt's data member 'QGeoRoutingManagerPrivate *
-    QGeoRoutingManager::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QGeoRoutingManagerPrivate
-    if not isinstance(value, (QGeoRoutingManagerPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QGeoRoutingManagerPrivate, NoneType)
-    #  writes the data member QGeoRoutingManagerPrivate *
-    #      QGeoRoutingManager::d_ptr
-    self.uglySide.call(
-        'ritual_set_18QGeoRoutingManager5d_ptr', self._addressOf(value),
-    )
-
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:
     """
@@ -469,45 +429,6 @@ class QGeoRoutingManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QGeoRoutingManagerEngine)
-  @overload(NoneType)
-  @overload(QGeoRoutingManagerEngine, QObject)
-  @overload(QGeoRoutingManagerEngine, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      engine: Optional[QGeoRoutingManagerEngine],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoRoutingManager::QGeoRoutingManager(QGeoRoutingManagerEngine *engine,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeoroutingmanager.html#QGeoRoutingManager
-
-    Parameters
-    ----------
-
-    engine : Optional[QGeoRoutingManagerEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QGeoRoutingManager::QGeoRoutingManager(QGeoRoutingManagerEngine
-    #      *engine, QObject *parent)
-    self._noteCreation(QGeoRoutingManager, lambda: Rituals.callFrom(
-        'QtLocation',
-        'ritual_ZN18QGeoRoutingManagerC1EP24QGeoRoutingManagerEngineP7QObje'
-        'ct',
-        self._addressOf(engine), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

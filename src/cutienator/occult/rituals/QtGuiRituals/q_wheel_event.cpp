@@ -5,6 +5,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWheelEvent that Python can take functions over in. Every QWheelEvent
 //  Python makes is one. Each function below asks the Python
@@ -69,10 +70,10 @@ public:
   //  QWheelEvent *QWheelEvent::clone() const
   QWheelEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWheelEventCall0 call = reinterpret_cast<CuteQWheelEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWheelEvent *>(given);
+      int cuteHandled = 0;
+      CuteQWheelEventCall0 cuteCall = reinterpret_cast<CuteQWheelEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWheelEvent *>(cuteGiven);
     }
     return QWheelEvent::clone();
   }
@@ -82,10 +83,10 @@ public:
   //  bool QWheelEvent::isBeginEvent() const
   bool isBeginEvent() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWheelEventCall1 call = reinterpret_cast<CuteQWheelEventCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWheelEventCall1 cuteCall = reinterpret_cast<CuteQWheelEventCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWheelEvent::isBeginEvent();
   }
@@ -95,10 +96,10 @@ public:
   //  bool QWheelEvent::isUpdateEvent() const
   bool isUpdateEvent() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWheelEventCall2 call = reinterpret_cast<CuteQWheelEventCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWheelEventCall2 cuteCall = reinterpret_cast<CuteQWheelEventCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWheelEvent::isUpdateEvent();
   }
@@ -108,10 +109,10 @@ public:
   //  bool QWheelEvent::isEndEvent() const
   bool isEndEvent() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWheelEventCall3 call = reinterpret_cast<CuteQWheelEventCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWheelEventCall3 cuteCall = reinterpret_cast<CuteQWheelEventCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWheelEvent::isEndEvent();
   }
@@ -120,10 +121,10 @@ public:
   //  void QPointerEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWheelEventCall4 call = reinterpret_cast<CuteQWheelEventCall4>(taken[4]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWheelEventCall4 cuteCall = reinterpret_cast<CuteQWheelEventCall4>(taken[4]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setTimestamp(timestamp);
   }
@@ -131,10 +132,10 @@ public:
   //  void QPointerEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWheelEventCall5 call = reinterpret_cast<CuteQWheelEventCall5>(taken[5]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWheelEventCall5 cuteCall = reinterpret_cast<CuteQWheelEventCall5>(taken[5]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPointerEvent::setAccepted(accepted);
   }
@@ -256,48 +257,6 @@ Qt::MouseEventSource ritual_ZNK11QWheelEvent6sourceEv(
   return self->source();
 }
 
-//  a Python function taken by a CuteQWheelEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QWheelEvent(
-    QWheelEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQWheelEvent *>(self)->take(key, call);
-}
-
-//  QWheelEvent *QWheelEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QWheelEvent *ritual_own_ZNK11QWheelEvent5cloneEv(const QWheelEvent *self) {
-  return self->QWheelEvent::clone();
-}
-
-//  bool QWheelEvent::isBeginEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QWheelEvent12isBeginEventEv(const QWheelEvent *self) {
-  return self->QWheelEvent::isBeginEvent();
-}
-
-//  bool QWheelEvent::isUpdateEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QWheelEvent13isUpdateEventEv(const QWheelEvent *self) {
-  return self->QWheelEvent::isUpdateEvent();
-}
-
-//  bool QWheelEvent::isEndEvent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK11QWheelEvent10isEndEventEv(const QWheelEvent *self) {
-  return self->QWheelEvent::isEndEvent();
-}
-
-#endif  // QT_CONFIG(wheelevent)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(wheelevent)
-
 //  reads the data member QPoint QWheelEvent::m_pixelDelta
 extern "C" Q_DECL_EXPORT
 QPoint *ritual_get_11QWheelEvent12m_pixelDelta(QWheelEvent *self) {
@@ -326,15 +285,15 @@ void ritual_set_11QWheelEvent12m_angleDelta(
   self->m_angleDelta = *value;
 }
 
-#endif  // QT_CONFIG(wheelevent)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(wheelevent)
+//  a Python function taken by a CuteQWheelEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QWheelEvent(
+    QWheelEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQWheelEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QWheelEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
@@ -346,6 +305,30 @@ QMetaType *ritual_meta_type_QWheelEvent() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWheelEvent() {
   return &QWheelEvent::staticMetaObject;
+}
+
+//  QWheelEvent *QWheelEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QWheelEvent *ritual_own_ZNK11QWheelEvent5cloneEv(const QWheelEvent *self) {
+  return self->QWheelEvent::clone();
+}
+
+//  bool QWheelEvent::isBeginEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QWheelEvent12isBeginEventEv(const QWheelEvent *self) {
+  return self->QWheelEvent::isBeginEvent();
+}
+
+//  bool QWheelEvent::isUpdateEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QWheelEvent13isUpdateEventEv(const QWheelEvent *self) {
+  return self->QWheelEvent::isUpdateEvent();
+}
+
+//  bool QWheelEvent::isEndEvent() const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK11QWheelEvent10isEndEventEv(const QWheelEvent *self) {
+  return self->QWheelEvent::isEndEvent();
 }
 
 #endif  // QT_CONFIG(wheelevent)

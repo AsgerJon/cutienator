@@ -5,9 +5,9 @@
   ],
   "sigils": {
     "ritual_ZNK12QDomDocument11ParseResultcvbEv": ["bool", "address"],
-    "ritual_ZN12QDomDocument11ParseResultD1Ev": ["nothing", "address"],
     "ritual_ZN12QDomDocument11ParseResultC1Ev": ["address"],
     "ritual_ZN12QDomDocument11ParseResultC1ERKS0_": ["address", "address"],
+    "ritual_ZN12QDomDocument11ParseResultD1Ev": ["nothing", "address"],
     "ritual_get_12QDomDocument11ParseResult12errorMessage": [
       "text", "address"
     ],

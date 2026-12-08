@@ -86,27 +86,12 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSocketDescriptor, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  sockfd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @sockfd.GET
-  def _getSockfd(self) -> int:
-    """
-    Reads Qt's data member 'QSocketDescriptor::DescriptorType
-    QSocketDescriptor::sockfd'.
-    """
-    #  reads the data member DescriptorType QSocketDescriptor::sockfd
-    return self.uglySide.call('ritual_get_17QSocketDescriptor6sockfd')
 
   def isValid(self) -> bool:
     """
@@ -120,18 +105,6 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @sockfd.SET
-  def _setSockfd(self, value: int) -> None:
-    """
-    Writes Qt's data member 'QSocketDescriptor::DescriptorType
-    QSocketDescriptor::sockfd'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('sockfd', value, int)
-    #  writes the data member DescriptorType QSocketDescriptor::sockfd
-    self.uglySide.call('ritual_set_17QSocketDescriptor6sockfd', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

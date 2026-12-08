@@ -287,7 +287,7 @@ class QTapReading(QSensorReading):
     #  QTapReading::QTapReading(QObject *parent)
     self._noteCreation(QTapReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN11QTapReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

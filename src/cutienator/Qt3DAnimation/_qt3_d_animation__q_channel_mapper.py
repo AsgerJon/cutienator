@@ -40,9 +40,9 @@ class QChannelMapper(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QChannelMapper that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'addMapping', 'removeMapping', 'mappings', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'addMapping', 'removeMapping', 'mappings'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QChannelMapper(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QChannelMapper::~QChannelMapper()': the destructor:
     Python never removes a C++ Qt3DAnimation::QChannelMapper.
-  - Qt's 'const QChannelMapperPrivate
-    *Qt3DAnimation::QChannelMapper::d_func() const': takes in Python what
-    'QChannelMapperPrivate *Qt3DAnimation::QChannelMapper::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -238,42 +235,6 @@ class QChannelMapper(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QChannelMapperPrivate'])
-  @overload(WAIT['Qt3DAnimation.QChannelMapperPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DAnimation.QChannelMapperPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QChannelMapperPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QChannelMapper::QChannelMapper(QChannelMapperPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qchannelmapper.html#QChannelMapper
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QChannelMapperPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QChannelMapper::QChannelMapper(QChannelMapperPrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QChannelMapper, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation14QChannelMapperC1ERNS_21QChannelMapperPri'
-        'vateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,24 +312,3 @@ class QChannelMapper(Qt3DCore.QNode):
         'tractChannelMappingE',
         self._addressOf(mapping),
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QChannelMapperPrivate]:
-    """
-    Calls Qt's 'QChannelMapperPrivate
-    *Qt3DAnimation::QChannelMapper::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qchannelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QChannelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QChannelMapperPrivate *Qt3DAnimation::QChannelMapper::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation14QChannelMapper6d_funcEv',
-    )
-    return Qt3DAnimation.QChannelMapperPrivate._cuteAt(address)

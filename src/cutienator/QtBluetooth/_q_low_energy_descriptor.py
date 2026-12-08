@@ -11,27 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QBluetoothUuid
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray
-  from . import QLowEnergyServicePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
@@ -47,11 +34,9 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyDescriptor that has a ritual and that
-  Python can call so far, 10 names in all: '__eq__', '__ne__', 'isValid',
-  'value', 'uuid', 'name', 'type', 'handle', 'characteristicHandle',
-  'equals'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QLowEnergyDescriptor that Python can read are attributes, 2
-  in all: 'd_ptr', 'data'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: '__eq__', '__ne__', 'isValid',
+  'value', 'uuid', 'name', 'type'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +47,11 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyDescriptor &QLowEnergyDescriptor::operator=(const
     QLowEnergyDescriptor &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'writes the data member QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyDescriptor::d_ptr': a data member of a type Python has no way
-    to hand over yet.
-  - Qt's 'writes the data member QLowEnergyDescriptorPrivate *
-    QLowEnergyDescriptor::data': a data member of a type Python has no way to
-    hand over yet.
+
+  What has no ritual
+  ------------------
+
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -87,33 +71,6 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(a: QLowEnergyDescriptor, b: QLowEnergyDescriptor) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyDescriptor::equals(const QLowEnergyDescriptor
-    &a, const QLowEnergyDescriptor &b)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlowenergydescriptor.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyDescriptor
-      Passed on as a value: Qt reads the C++ QLowEnergyDescriptor, which
-      stays Python's own.
-
-    b : QLowEnergyDescriptor
-      Passed on as a value: Qt reads the C++ QLowEnergyDescriptor, which
-      stays Python's own.
-    """
-    #  bool QLowEnergyDescriptor::equals(const QLowEnergyDescriptor &a, const
-    #      QLowEnergyDescriptor &b)
-    return Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptor6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,44 +89,12 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLowEnergyDescriptor, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
-  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QLowEnergyServicePrivate]:
-    """
-    Reads Qt's data member 'QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyDescriptor::d_ptr'.
-    """
-    #  reads the data member QSharedPointer<QLowEnergyServicePrivate>
-    #      QLowEnergyDescriptor::d_ptr
-    address = self.uglySide.call('ritual_get_20QLowEnergyDescriptor5d_ptr')
-    from . import QLowEnergyServicePrivate
-    return QLowEnergyServicePrivate._cuteShared(
-        address,
-        'QtBluetooth',
-        'QLowEnergyDescriptor__qsp_QLowEnergyServicePrivate')
-
-  @data.GET
-  def _getData(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QLowEnergyDescriptorPrivate *
-    QLowEnergyDescriptor::data'.
-    """
-    #  reads the data member QLowEnergyDescriptorPrivate *
-    #      QLowEnergyDescriptor::data
-    return self.uglySide.call('ritual_get_20QLowEnergyDescriptor4data')
 
   def isValid(self) -> bool:
     """
@@ -247,28 +172,6 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     return QBluetoothUuid.DescriptorType(self.uglySide.call(
         'ritual_ZNK20QLowEnergyDescriptor4typeEv',
     ))
-
-  def handle(self) -> int:
-    """
-    Calls Qt's 'QLowEnergyHandle QLowEnergyDescriptor::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlowenergydescriptor.html#handle
-    """
-    #  QLowEnergyHandle QLowEnergyDescriptor::handle() const
-    return self.uglySide.call('ritual_ZNK20QLowEnergyDescriptor6handleEv')
-
-  def characteristicHandle(self) -> int:
-    """
-    Calls Qt's 'QLowEnergyHandle QLowEnergyDescriptor::characteristicHandle()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergydescriptor.html#characteristicHandle
-    """
-    #  QLowEnergyHandle QLowEnergyDescriptor::characteristicHandle() const
-    return self.uglySide.call(
-        'ritual_ZNK20QLowEnergyDescriptor20characteristicHandleEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,50 +302,6 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLowEnergyDescriptor, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptorC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QLowEnergyServicePrivate, int, int)
-  @overload(NoneType, int, int)
-  def __init__(
-      self,
-      p: Optional[QLowEnergyServicePrivate],
-      charHandle: int,
-      descHandle: int,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLowEnergyDescriptor::QLowEnergyDescriptor(
-    QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle charHandle,
-    QLowEnergyHandle descHandle)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergydescriptor.html#QLowEnergyDescriptor
-
-    Parameters
-    ----------
-
-    p : Optional[QLowEnergyServicePrivate]
-      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
-      object by: the one the object holds, or, for an object Python owned
-      alone, a first one, which takes the object over. None is passed on as
-      no object.
-
-    charHandle : int
-      Passed on as it is.
-
-    descHandle : int
-      Passed on as it is.
-    """
-    #  QLowEnergyDescriptor::QLowEnergyDescriptor(
-    #      QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle
-    #      charHandle, QLowEnergyHandle descHandle)
-    self._noteCreation(QLowEnergyDescriptor, lambda: Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN20QLowEnergyDescriptorC1E14QSharedPointerI24QLowEnergySer'
-        'vicePrivateEtt',
-        self._sharedOf(p, 'QtBluetooth',
-        'QLowEnergyDescriptor__qsp_QLowEnergyServicePrivate'), charHandle,
-        descHandle,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

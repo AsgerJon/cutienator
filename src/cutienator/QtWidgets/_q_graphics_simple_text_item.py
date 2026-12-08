@@ -50,25 +50,21 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
   -----------
 
   Every function of Qt's QGraphicsSimpleTextItem that has a ritual and that
-  Python can call so far, 15 names in all: 'setText', 'text', 'setFont',
+  Python can call so far, 14 names in all: 'setText', 'text', 'setFont',
   'font', 'boundingRect', 'shape', 'contains', 'paint', 'isObscuredBy',
-  'opaqueArea', 'type', 'supportsExtension', 'setExtension', 'extension',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'opaqueArea', 'type', 'supportsExtension', 'setExtension', 'extension'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsSimpleTextItem::~QGraphicsSimpleTextItem()': the
     destructor: Python never removes a C++ QGraphicsSimpleTextItem.
-  - Qt's 'const QGraphicsSimpleTextItemPrivate
-    *QGraphicsSimpleTextItem::d_func() const': takes in Python what
-    'QGraphicsSimpleTextItemPrivate *QGraphicsSimpleTextItem::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 forbidden.
+  4 of the 21 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -207,7 +203,7 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     ritual = 'ritual_ZNK23QGraphicsSimpleTextItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK23QGraphicsSimpleTextItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -546,21 +542,3 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSimpleTextItemPrivate
-    *QGraphicsSimpleTextItem::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicssimpletextitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSimpleTextItemPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsSimpleTextItemPrivate *QGraphicsSimpleTextItem::d_func()
-    return self.uglySide.call('ritual_ZN23QGraphicsSimpleTextItem6d_funcEv')

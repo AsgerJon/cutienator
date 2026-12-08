@@ -49,11 +49,11 @@ class QGraphicsSvgItem(QGraphicsObject):
   -----------
 
   Every function of Qt's QGraphicsSvgItem that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'setSharedRenderer',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'setSharedRenderer',
   'renderer', 'setElementId', 'elementId', 'setCachingEnabled',
   'isCachingEnabled', 'setMaximumCacheSize', 'maximumCacheSize',
-  'boundingRect', 'paint', 'type', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'boundingRect', 'paint', 'type'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +64,11 @@ class QGraphicsSvgItem(QGraphicsObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsSvgItem::~QGraphicsSvgItem()': the destructor: Python
     never removes a C++ QGraphicsSvgItem.
-  - Qt's 'const QGraphicsSvgItemPrivate *QGraphicsSvgItem::d_func() const':
-    takes in Python what 'QGraphicsSvgItemPrivate
-    *QGraphicsSvgItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 24 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -513,19 +510,3 @@ class QGraphicsSvgItem(QGraphicsObject):
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSvgItemPrivate *QGraphicsSvgItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicssvgitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSvgItemPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QGraphicsSvgItemPrivate *QGraphicsSvgItem::d_func()
-    return self.uglySide.call('ritual_ZN16QGraphicsSvgItem6d_funcEv')

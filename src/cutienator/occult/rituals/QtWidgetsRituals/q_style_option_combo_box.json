@@ -20,7 +20,9 @@
       "nothing", "address", "address"
     ],
     "ritual_get_20QStyleOptionComboBox5frame": ["bool", "address"],
-    "ritual_set_20QStyleOptionComboBox5frame": ["nothing", "address", "bool"],
+    "ritual_set_20QStyleOptionComboBox5frame": [
+      "nothing", "address", "bool"
+    ],
     "ritual_get_20QStyleOptionComboBox11currentText": ["text", "address"],
     "ritual_set_20QStyleOptionComboBox11currentText": [
       "nothing", "address", "text"

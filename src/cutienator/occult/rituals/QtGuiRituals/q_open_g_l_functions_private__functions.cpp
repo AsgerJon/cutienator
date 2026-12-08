@@ -3,21 +3,7 @@
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglfunctions.h>
-
-//  QOpenGLFunctionsPrivate::Functions::~Functions()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QOpenGLFunctionsPrivate9FunctionsD1Ev(
-    QOpenGLFunctionsPrivate::Functions *self) {
-  delete self;
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLFunctionsPrivate::Functions::Functions()
 extern "C" Q_DECL_EXPORT
@@ -31,6 +17,13 @@ extern "C" Q_DECL_EXPORT
 QOpenGLFunctionsPrivate::Functions *ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1ERKS0_(
     const QOpenGLFunctionsPrivate::Functions *other) {
   return new QOpenGLFunctionsPrivate::Functions(*other);
+}
+
+//  QOpenGLFunctionsPrivate::Functions::~Functions()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QOpenGLFunctionsPrivate9FunctionsD1Ev(
+    QOpenGLFunctionsPrivate::Functions *self) {
+  delete self;
 }
 
 //  reads the data member void (*)(GLenum, GLuint)
@@ -2492,16 +2485,6 @@ void ritual_set_23QOpenGLFunctionsPrivate9Functions10DepthRange(
     void *value) {
   self->DepthRange = reinterpret_cast<void (*)(GLdouble, GLdouble)>(value);
 }
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
 
 //  the QMetaType of QOpenGLFunctionsPrivate::Functions, as
 //      QMetaType::fromType gives it

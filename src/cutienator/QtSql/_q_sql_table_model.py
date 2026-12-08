@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QModelIndex, QVariant
-  from . import QSqlDatabase, QSqlIndex, QSqlRecord, QSqlTableModelPrivate
+  from . import QSqlDatabase, QSqlIndex, QSqlRecord
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +32,6 @@ else:
   QSqlDatabase = WAIT['QSqlDatabase']
   QSqlIndex = WAIT['QSqlIndex']
   QSqlRecord = WAIT['QSqlRecord']
-  QSqlTableModelPrivate = WAIT['QSqlTableModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -966,54 +965,7 @@ class QSqlTableModel(QSqlQueryModel):
       db = QSqlDatabase()
     self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlTableModelC1EP7QObjectRK12QSqlDatabase',
-        self._addressOf(parent, 'QObject'), self._valueOf(db),
-    ))
-
-  @overload(QSqlTableModelPrivate)
-  @overload(QSqlTableModelPrivate, QObject)
-  @overload(QSqlTableModelPrivate, NoneType)
-  @overload(QSqlTableModelPrivate, QObject, QSqlDatabase)
-  @overload(QSqlTableModelPrivate, NoneType, QSqlDatabase)
-  def __init__(
-      self,
-      dd: QSqlTableModelPrivate,
-      parent: Optional[QObject] = None,
-      db: Optional[QSqlDatabase] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
-    *parent, const QSqlDatabase &db)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#QSqlTableModel
-
-    Parameters
-    ----------
-
-    dd : QSqlTableModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-
-    db : Optional[QSqlDatabase]
-      Passed on as a value: Qt reads the C++ QSqlDatabase, which stays
-      Python's own. May be left out, as in Qt: a new 'QSqlDatabase()' is then
-      passed on.
-    """
-    #  QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
-    #      *parent, const QSqlDatabase &db)
-    if db is None:
-      from . import QSqlDatabase
-      db = QSqlDatabase()
-    self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
-        'QtSql',
-        'ritual_ZN14QSqlTableModelC1ER21QSqlTableModelPrivateP7QObjectRK12Q'
-        'SqlDatabase',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-        self._valueOf(db),
+        self._addressOf(parent), self._valueOf(db),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1035,24 +987,6 @@ class QSqlTableModel(QSqlQueryModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSqlTableModelPrivate]:
-    """
-    Calls Qt's 'QSqlTableModelPrivate *QSqlTableModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSqlTableModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSqlTableModelPrivate *QSqlTableModel::d_func()
-    address = self.uglySide.call('ritual_ZN14QSqlTableModel6d_funcEv')
-    from . import QSqlTableModelPrivate
-    return QSqlTableModelPrivate._cuteAt(address)
 
   @overload(QModelIndex)
   def clearItemData(self, index: QModelIndex) -> bool:

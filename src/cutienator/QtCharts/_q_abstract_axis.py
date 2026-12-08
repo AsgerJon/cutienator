@@ -20,12 +20,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QBrush, QColor, QFont, QPen
-  from . import QAbstractAxisPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractAxisPrivate = WAIT['QtCharts:QAbstractAxisPrivate']
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
@@ -74,8 +72,8 @@ class QAbstractAxis(QObject):
   'titleVisibleChanged', 'titleFontChanged', 'shadesVisibleChanged',
   'shadesColorChanged', 'shadesBorderColorChanged', 'shadesPenChanged',
   'shadesBrushChanged', 'reverseChanged', 'labelsEditableChanged',
-  'labelsTruncatedChanged', 'truncateLabelsChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'labelsTruncatedChanged', 'truncateLabelsChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,7 +88,7 @@ class QAbstractAxis(QObject):
   What has no ritual
   ------------------
 
-  4 of the 101 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 101 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1253,39 +1251,6 @@ class QAbstractAxis(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstractAxisPrivate)
-  @overload(QAbstractAxisPrivate, QObject)
-  @overload(QAbstractAxisPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstractAxisPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#QAbstractAxis
-
-    Parameters
-    ----------
-
-    d : QAbstractAxisPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject *parent)
-    self._noteCreation(QAbstractAxis, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

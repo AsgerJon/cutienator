@@ -997,8 +997,7 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QPointF point)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'QtGui', 'ritual_ZN9QVector4DC1E7QPointF', self._valueOf(point),
     ))
 
   @overload(QVector2D)

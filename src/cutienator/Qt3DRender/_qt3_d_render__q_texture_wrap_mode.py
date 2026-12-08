@@ -55,8 +55,7 @@ class QTextureWrapMode(QObject):
   What has no ritual
   ------------------
 
-  4 of the 20 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -351,7 +350,7 @@ class QTextureWrapMode(QObject):
     self._noteCreation(QTextureWrapMode, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeEP7QObject',
-        wrapMode.value, self._addressOf(parent, 'QObject'),
+        wrapMode.value, self._addressOf(parent),
     ))
 
   @overload(WrapMode, WrapMode, WrapMode)
@@ -394,7 +393,7 @@ class QTextureWrapMode(QObject):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeES1_S1_P7QO'
         'bject',
-        x.value, y.value, z.value, self._addressOf(parent, 'QObject'),
+        x.value, y.value, z.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

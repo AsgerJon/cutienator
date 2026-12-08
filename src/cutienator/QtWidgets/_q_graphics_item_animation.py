@@ -192,28 +192,12 @@ class QGraphicsItemAnimation(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGraphicsItemAnimation, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QGraphicsItemAnimationPrivate *
-    QGraphicsItemAnimation::d'.
-    """
-    #  reads the data member QGraphicsItemAnimationPrivate *
-    #      QGraphicsItemAnimation::d
-    return self.uglySide.call('ritual_get_22QGraphicsItemAnimation1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -540,7 +524,7 @@ class QGraphicsItemAnimation(QObject):
     #  void QGraphicsItemAnimation::setPosAt(qreal step, const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN22QGraphicsItemAnimation8setPosAtEdRK7QPointF',
-        step, self._valueOf(pos, 'QPointF'),
+        step, self._valueOf(pos),
     )
 
   @overload(float, float)
@@ -732,7 +716,7 @@ class QGraphicsItemAnimation(QObject):
     #  QGraphicsItemAnimation::QGraphicsItemAnimation(QObject *parent)
     self._noteCreation(QGraphicsItemAnimation, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsItemAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

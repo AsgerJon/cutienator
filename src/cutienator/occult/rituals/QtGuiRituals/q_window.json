@@ -10,8 +10,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN7QWindow2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN7QWindow6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QWindow6d_funcEv": ["address", "address"],
     "ritual_ZN7QWindowC1EP7QScreen": ["address", "address"],
     "ritual_ZN7QWindowC1EPS_": ["address", "address"],
     "ritual_ZN7QWindowD1Ev": ["nothing", "address"],
@@ -130,7 +128,6 @@
     "ritual_ZN7QWindow7setIconERK5QIcon": ["nothing", "address", "address"],
     "ritual_ZNK7QWindow4iconEv": ["address", "address"],
     "ritual_ZN7QWindow7destroyEv": ["nothing", "address"],
-    "ritual_ZNK7QWindow6handleEv": ["address", "address"],
     "ritual_ZN7QWindow22setKeyboardGrabEnabledEb": [
       "bool", "address", "bool"
     ],
@@ -305,10 +302,6 @@
     "ritual_ZN7QWindow11nativeEventERK10QByteArrayPvPx": [
       "bool", "address", "address", "address", "address"
     ],
-    "ritual_ZN7QWindowC1ER14QWindowPrivatePS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK7QWindow13surfaceHandleEv": ["address", "address"],
     "ritual_cast_QWindow_QSurface": ["address", "address"],
     "ritual_take_QWindow": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWindow": ["address"],

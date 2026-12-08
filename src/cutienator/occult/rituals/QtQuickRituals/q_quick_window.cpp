@@ -710,18 +710,7 @@ QString *ritual_ZN12QQuickWindow2trEPKcS1_i(
   return new QString(QQuickWindow::tr(s, c, n));
 }
 
-//  QQuickWindowPrivate *QQuickWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickWindowPrivate *ritual_ZN12QQuickWindow6d_funcEv(QQuickWindow *self) {
-  return self->d_func();
-}
 
-//  const QQuickWindowPrivate *QQuickWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickWindowPrivate *ritual_ZNK12QQuickWindow6d_funcEv(
-    const QQuickWindow *self) {
-  return self->d_func();
-}
 
 //  QQuickWindow::QQuickWindow(QWindow *parent)
 extern "C" Q_DECL_EXPORT
@@ -846,17 +835,6 @@ QSGTexture *ritual_ZNK12QQuickWindow22createTextureFromImageERK6QImage6QFlagsINS
       QFlags<QQuickWindow::CreateTextureOption>::fromInt(options));
 }
 
-//  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
-//      *texture, CreateTextureOptions options) const
-extern "C" Q_DECL_EXPORT
-QSGTexture *ritual_ZNK12QQuickWindow27createTextureFromRhiTextureEP11QRhiTexture6QFlagsINS_19CreateTextureOptionEE(
-    const QQuickWindow *self,
-    QRhiTexture *texture,
-    int options) {
-  return self->createTextureFromRhiTexture(
-      texture,
-      QFlags<QQuickWindow::CreateTextureOption>::fromInt(options));
-}
 
 //  void QQuickWindow::setColor(const QColor &color)
 extern "C" Q_DECL_EXPORT
@@ -1043,18 +1021,7 @@ void ritual_ZN12QQuickWindow17setTextRenderTypeENS_14TextRenderTypeE(
   QQuickWindow::setTextRenderType(renderType);
 }
 
-//  QRhi *QQuickWindow::rhi() const
-extern "C" Q_DECL_EXPORT
-QRhi *ritual_ZNK12QQuickWindow3rhiEv(const QQuickWindow *self) {
-  return self->rhi();
-}
 
-//  QRhiSwapChain *QQuickWindow::swapChain() const
-extern "C" Q_DECL_EXPORT
-QRhiSwapChain *ritual_ZNK12QQuickWindow9swapChainEv(
-    const QQuickWindow *self) {
-  return self->swapChain();
-}
 
 //  void QQuickWindow::frameSwapped()
 extern "C" Q_DECL_EXPORT
@@ -1110,13 +1077,6 @@ void ritual_ZN12QQuickWindow21sceneGraphAboutToStopEv(QQuickWindow *self) {
   self->sceneGraphAboutToStop();
 }
 
-//  void QQuickWindow::closing(QQuickCloseEvent *close)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow7closingEP16QQuickCloseEvent(
-    QQuickWindow *self,
-    QQuickCloseEvent *close) {
-  self->closing(close);
-}
 
 //  void QQuickWindow::colorChanged(const QColor &a0)
 extern "C" Q_DECL_EXPORT
@@ -1198,22 +1158,7 @@ void ritual_ZN12QQuickWindow16releaseResourcesEv(QQuickWindow *self) {
   self->releaseResources();
 }
 
-//  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)
-extern "C" Q_DECL_EXPORT
-QQuickWindow *ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP7QWindow(
-    QQuickWindowPrivate *dd,
-    QWindow *parent) {
-  return new CuteQQuickWindow(*dd, parent);
-}
 
-//  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QQuickRenderControl
-//      *control)
-extern "C" Q_DECL_EXPORT
-QQuickWindow *ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP19QQuickRenderControl(
-    QQuickWindowPrivate *dd,
-    QQuickRenderControl *control) {
-  return new CuteQQuickWindow(*dd, control);
-}
 
 //  void QQuickWindow::exposeEvent(QExposeEvent *a0)
 extern "C" Q_DECL_EXPORT
@@ -1345,53 +1290,12 @@ void ritual_ZN12QQuickWindow11tabletEventEP12QTabletEvent(
 }
 #endif  // QT_CONFIG(tabletevent)
 
-//  void QQuickWindow::maybeUpdate()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow11maybeUpdateEv(QQuickWindow *self) {
-  self->maybeUpdate();
-}
 
-//  void QQuickWindow::cleanupSceneGraph()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow17cleanupSceneGraphEv(QQuickWindow *self) {
-  self->cleanupSceneGraph();
-}
 
-//  void QQuickWindow::physicalDpiChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow18physicalDpiChangedEv(QQuickWindow *self) {
-  self->physicalDpiChanged();
-}
 
-//  void QQuickWindow::handleScreenChanged(QScreen *screen)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow19handleScreenChangedEP7QScreen(
-    QQuickWindow *self,
-    QScreen *screen) {
-  self->handleScreenChanged(screen);
-}
 
-//  void QQuickWindow::runJobsAfterSwap()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow16runJobsAfterSwapEv(QQuickWindow *self) {
-  self->runJobsAfterSwap();
-}
 
-//  void QQuickWindow::handleApplicationStateChanged(Qt::ApplicationState
-//      state)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow29handleApplicationStateChangedEN2Qt16ApplicationStateE(
-    QQuickWindow *self,
-    Qt::ApplicationState state) {
-  self->handleApplicationStateChanged(state);
-}
 
-//  void QQuickWindow::handleFontDatabaseChanged()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QQuickWindow25handleFontDatabaseChangedEv(
-    QQuickWindow *self) {
-  self->handleFontDatabaseChanged();
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QQmlInfo operator<<(QQmlInfo info, const QQuickWindow *window)

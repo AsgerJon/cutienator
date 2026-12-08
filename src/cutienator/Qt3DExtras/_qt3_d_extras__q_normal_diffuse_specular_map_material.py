@@ -16,7 +16,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,12 +47,12 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QNormalDiffuseSpecularMapMaterial that
-  has a ritual and that Python can call so far, 21 names in all:
+  has a ritual and that Python can call so far, 20 names in all:
   'metaObject', 'tr', 'ambient', 'diffuse', 'normal', 'specular',
   'shininess', 'textureScale', 'setAmbient', 'setDiffuse', 'setNormal',
   'setSpecular', 'setShininess', 'setTextureScale', 'ambientChanged',
   'diffuseChanged', 'normalChanged', 'specularChanged', 'shininessChanged',
-  'textureScaleChanged', 'd_func'. It can be made from Python, in 2 ways; see
+  'textureScaleChanged'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -68,15 +67,11 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   - Qt's 'Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
     ~QNormalDiffuseSpecularMapMaterial()': the destructor: Python never
     removes a C++ Qt3DExtras::QNormalDiffuseSpecularMapMaterial.
-  - Qt's 'const QNormalDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseSpecularMapMaterial::d_func() const': takes in
-    Python what 'QNormalDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseSpecularMapMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  5 of the 29 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -161,16 +156,6 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   __qt_signals__ = (
       'ambientChanged', 'diffuseChanged', 'normalChanged', 'specularChanged',
       'shininessChanged', 'textureScaleChanged',
-  )
-
-  #  What C++ makes a Qt3DExtras::QNormalDiffuseSpecularMapMaterial of,
-  #  unasked, where a Qt3DExtras::QNormalDiffuseSpecularMapMaterial is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a
-  #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = (
-      'Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate',
   )
 
   #  A C++ Qt3DExtras::QNormalDiffuseSpecularMapMaterial Python makes is of a
@@ -536,52 +521,6 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
             self._addressOf(parent),
         ))
 
-  @overload(WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'])
-  @overload(
-      WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'],
-      Qt3DCore.QNode,
-  )
-  @overload(
-      WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'], NoneType,
-  )
-  def __init__(
-      self,
-      dd: Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
-    QNormalDiffuseSpecularMapMaterial(
-    QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode *parent)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusespecularmapmaterial.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
-    #      QNormalDiffuseSpecularMapMaterial(
-    #      QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(
-        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.callFrom(
-            'Qt3DExtras',
-            'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1ERNS'
-            '_40QNormalDiffuseSpecularMapMaterialPrivateEPN8Qt3DCore5QNodeE',
-            self._addressOf(dd), self._addressOf(parent),
-        ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,27 +700,3 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
         'caleChangedEf',
         textureScale,
     )
-
-  def d_func(
-      self,
-  ) -> Optional[Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate]:
-    """
-    Calls Qt's 'QNormalDiffuseSpecularMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseSpecularMapMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusespecularmapmaterial.html
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNormalDiffuseSpecularMapMaterialPrivate
-    #      *Qt3DExtras::QNormalDiffuseSpecularMapMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate._cuteAt(address)

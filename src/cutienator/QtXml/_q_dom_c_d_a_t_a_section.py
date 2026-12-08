@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode, QDomText
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomCDATASectionPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomCDATASectionPrivate = WAIT['QDomCDATASectionPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomCDATASection(QDomText):
@@ -48,7 +33,7 @@ class QDomCDATASection(QDomText):
 
   Every function of Qt's QDomCDATASection that has a ritual and that Python
   can call so far, 1 name in all: 'nodeType'. It can be made from Python, in
-  3 ways; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +43,11 @@ class QDomCDATASection(QDomText):
     operator for it.
   - Qt's 'QDomCDATASection::~QDomCDATASection()': the destructor: Python
     removes its C++ QDomCDATASection by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -84,12 +74,6 @@ class QDomCDATASection(QDomText):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomCDATASection'
-
-  #  What C++ makes a QDomCDATASection of, unasked, where a QDomCDATASection
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDomCDATASection is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomCDATASectionPrivate',)
 
   #  Qt's '~QDomCDATASection()'. Naming it makes this a value class: Python
   #  owns every C++ QDomCDATASection behind a cute one, and removes it by
@@ -190,30 +174,6 @@ class QDomCDATASection(QDomText):
     self._noteCreation(QDomCDATASection, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN16QDomCDATASectionC1ERKS_',
         self._valueOf(cdataSection),
-    ))
-
-  @overload(QDomCDATASectionPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomCDATASectionPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomCDATASection::QDomCDATASection(QDomCDATASectionPrivate *a0)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomcdatasection.html#QDomCDATASection
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomCDATASectionPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomCDATASection::QDomCDATASection(QDomCDATASectionPrivate *a0)
-    self._noteCreation(QDomCDATASection, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN16QDomCDATASectionC1EP23QDomCDATASectionPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

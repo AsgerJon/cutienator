@@ -165,75 +165,15 @@ QGradient *ritual_ZN9QGradientC1ERKS_(const QGradient *other) {
   return new QGradient(*other);
 }
 
-//  reads the data member Type QGradient::m_type
-extern "C" Q_DECL_EXPORT
-QGradient::Type ritual_get_9QGradient6m_type(QGradient *self) {
-  return self->m_type;
-}
 
-//  writes the data member Type QGradient::m_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QGradient6m_type(QGradient *self, QGradient::Type value) {
-  self->m_type = value;
-}
 
-//  reads the data member Spread QGradient::m_spread
-extern "C" Q_DECL_EXPORT
-QGradient::Spread ritual_get_9QGradient8m_spread(QGradient *self) {
-  return self->m_spread;
-}
 
-//  writes the data member Spread QGradient::m_spread
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QGradient8m_spread(
-    QGradient *self,
-    QGradient::Spread value) {
-  self->m_spread = value;
-}
 
-//  reads the data member QGradientData QGradient::m_data
-extern "C" Q_DECL_EXPORT
-QGradient::QGradientData *ritual_get_9QGradient6m_data(QGradient *self) {
-  return &self->m_data;
-}
 
-//  writes the data member QGradientData QGradient::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QGradient6m_data(
-    QGradient *self,
-    const QGradient::QGradientData *value) {
-  self->m_data = *value;
-}
 
-//  reads the data member CoordinateMode QGradient::m_coordinateMode
-extern "C" Q_DECL_EXPORT
-QGradient::CoordinateMode ritual_get_9QGradient16m_coordinateMode(
-    QGradient *self) {
-  return self->m_coordinateMode;
-}
 
-//  writes the data member CoordinateMode QGradient::m_coordinateMode
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QGradient16m_coordinateMode(
-    QGradient *self,
-    QGradient::CoordinateMode value) {
-  self->m_coordinateMode = value;
-}
 
-//  reads the data member InterpolationMode QGradient::m_interpolationMode
-extern "C" Q_DECL_EXPORT
-QGradient::InterpolationMode ritual_get_9QGradient19m_interpolationMode(
-    QGradient *self) {
-  return self->m_interpolationMode;
-}
 
-//  writes the data member InterpolationMode QGradient::m_interpolationMode
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QGradient19m_interpolationMode(
-    QGradient *self,
-    QGradient::InterpolationMode value) {
-  self->m_interpolationMode = value;
-}
 
 //  Written by hand on 2026-12-07, for QGradient.stops: the stops Qt's
 //  'QGradientStops QGradient::stops() const' gives, laid out in two

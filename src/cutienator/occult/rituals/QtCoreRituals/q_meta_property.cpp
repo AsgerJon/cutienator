@@ -293,33 +293,9 @@ const QMetaObject *ritual_ZNK13QMetaProperty19enclosingMetaObjectEv(
 }
 
 #if QT_DEPRECATED_SINCE(6, 4)
-//  int QMetaProperty::registerPropertyType() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK13QMetaProperty20registerPropertyTypeEv(
-    const QMetaProperty *self) {
-  return self->registerPropertyType();
-}
 #endif  // QT_DEPRECATED_SINCE(6, 4)
 
-//  QMetaProperty::QMetaProperty(const QMetaObject *mobj, int index)
-extern "C" Q_DECL_EXPORT
-QMetaProperty *ritual_ZN13QMetaPropertyC1EPK11QMetaObjecti(
-    const QMetaObject *mobj,
-    int index) {
-  return new QMetaProperty(mobj, index);
-}
 
-//  Data QMetaProperty::getMetaPropertyData(const QMetaObject *mobj, int
-//      index)
-extern "C" Q_DECL_EXPORT
-QMetaProperty::Data *ritual_ZN13QMetaProperty19getMetaPropertyDataEPK11QMetaObjecti(
-    const QMetaObject *mobj,
-    int index) {
-  return new QMetaProperty::Data(
-      QMetaProperty::getMetaPropertyData(
-          mobj,
-          index));
-}
 
 //  QMetaProperty::~QMetaProperty()
 extern "C" Q_DECL_EXPORT
@@ -405,51 +381,15 @@ QMetaProperty *ritual_ZN13QMetaPropertyC1ERKS_(const QMetaProperty *other) {
   return new QMetaProperty(*other);
 }
 
-//  reads the data member const QMetaObject * QMetaProperty::mobj
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_get_13QMetaProperty4mobj(QMetaProperty *self) {
-  return self->mobj;
-}
 
-//  writes the data member const QMetaObject * QMetaProperty::mobj
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QMetaProperty4mobj(
-    QMetaProperty *self,
-    const QMetaObject *value) {
-  self->mobj = value;
-}
 
-//  reads the data member QMetaEnum QMetaProperty::menum
-extern "C" Q_DECL_EXPORT
-QMetaEnum *ritual_get_13QMetaProperty5menum(QMetaProperty *self) {
-  return &self->menum;
-}
 
-//  writes the data member QMetaEnum QMetaProperty::menum
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QMetaProperty5menum(
-    QMetaProperty *self,
-    const QMetaEnum *value) {
-  self->menum = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  reads the data member Data QMetaProperty::data
-extern "C" Q_DECL_EXPORT
-QMetaProperty::Data *ritual_get_13QMetaProperty4data(QMetaProperty *self) {
-  return &self->data;
-}
 
-//  writes the data member Data QMetaProperty::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QMetaProperty4data(
-    QMetaProperty *self,
-    const QMetaProperty::Data *value) {
-  self->data = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

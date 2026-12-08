@@ -10,26 +10,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
-
-from ..cute import WAIT
-from ..occult import Rituals
 from . import QRemoteObjectReplica
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QRemoteObjectNode
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QRemoteObjectNode = WAIT['QRemoteObjectNode']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
@@ -45,8 +31,9 @@ class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
   -----------
 
   Every function of Qt's QRemoteObjectDynamicReplica that has a ritual and
-  that Python can call so far, 1 name in all: 'metaObject'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 1 name in all: 'metaObject'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +44,11 @@ class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
     one of Qt's own inner workings.
   - Qt's 'int QRemoteObjectDynamicReplica::qt_metacall(QMetaObject::Call
     call, int id, void **argv)': one of Qt's own inner workings.
+
+  What has no ritual
+  ------------------
+
+  2 of the 6 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -140,52 +132,6 @@ class QRemoteObjectDynamicReplica(QRemoteObjectReplica):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica()', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectdynamicreplica.html
-    """
-    #  QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica()
-    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN27QRemoteObjectDynamicReplicaC1Ev',
-    ))
-
-  @overload(QRemoteObjectNode, str)
-  @overload(NoneType, str)
-  def __init__(self, node: Optional[QRemoteObjectNode], name: str) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica(
-    QRemoteObjectNode *node, const QString &name)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectdynamicreplica.html
-
-    Parameters
-    ----------
-
-    node : Optional[QRemoteObjectNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  QRemoteObjectDynamicReplica::QRemoteObjectDynamicReplica(
-    #      QRemoteObjectNode *node, const QString &name)
-    self._noteCreation(QRemoteObjectDynamicReplica, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN27QRemoteObjectDynamicReplicaC1EP17QRemoteObjectNodeRK7QS'
-        'tring',
-        self._addressOf(node), name,
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

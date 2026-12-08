@@ -48,14 +48,14 @@ class QProgressBar(QWidget):
   -----------
 
   Every function of Qt's QProgressBar that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'minimum', 'maximum',
+  call so far, 30 names in all: 'metaObject', 'tr', 'minimum', 'maximum',
   'value', 'text', 'setTextVisible', 'isTextVisible', 'alignment',
   'setAlignment', 'sizeHint', 'minimumSizeHint', 'orientation',
   'setInvertedAppearance', 'invertedAppearance', 'setTextDirection',
   'textDirection', 'setFormat', 'resetFormat', 'format', 'reset', 'setRange',
   'setMinimum', 'setMaximum', 'setValue', 'setOrientation', 'valueChanged',
-  'event', 'paintEvent', 'initStyleOption', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'event', 'paintEvent', 'initStyleOption'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,13 +66,11 @@ class QProgressBar(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QProgressBar::~QProgressBar()': the destructor: Python never
     removes a C++ QProgressBar.
-  - Qt's 'const QProgressBarPrivate *QProgressBar::d_func() const': takes in
-    Python what 'QProgressBarPrivate *QProgressBar::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 40 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 40 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -735,19 +733,3 @@ class QProgressBar(QWidget):
           'ritual_own_ZNK12QProgressBar15initStyleOptionEP23QStyleOptionPro'
           'gressBar')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QProgressBarPrivate *QProgressBar::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprogressbar.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QProgressBarPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QProgressBarPrivate *QProgressBar::d_func()
-    return self.uglySide.call('ritual_ZN12QProgressBar6d_funcEv')

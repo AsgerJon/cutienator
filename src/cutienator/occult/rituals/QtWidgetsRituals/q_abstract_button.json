@@ -105,11 +105,6 @@
     "ritual_ZN15QAbstractButton10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN15QAbstractButton6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QAbstractButton6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractButton": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAbstractButton": ["address"],
     "ritual_own_ZNK15QAbstractButton9hitButtonERK6QPoint": [

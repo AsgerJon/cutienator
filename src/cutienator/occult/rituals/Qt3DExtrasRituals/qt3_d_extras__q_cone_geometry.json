@@ -95,11 +95,6 @@
     "ritual_ZN10Qt3DExtras13QConeGeometry13lengthChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras13QConeGeometryC1ERNS_20QConeGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras13QConeGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DExtras13QConeGeometry6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DExtras_QConeGeometry": [
       "bool", "address", "chars", "address"
     ],

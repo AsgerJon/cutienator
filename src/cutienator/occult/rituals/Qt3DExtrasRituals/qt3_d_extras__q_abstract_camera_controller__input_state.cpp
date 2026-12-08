@@ -2,17 +2,7 @@
 //  Qt3DExtras/qabstractcameracontroller.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <Qt3DExtras/qabstractcameracontroller.h>
-
-//  Qt3DExtras::QAbstractCameraController::InputState::~InputState()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateD1Ev(
-    Qt3DExtras::QAbstractCameraController::InputState *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
+#include <QtCore/qmetatype.h>
 
 //  Qt3DExtras::QAbstractCameraController::InputState::InputState()
 extern "C" Q_DECL_EXPORT
@@ -26,6 +16,13 @@ extern "C" Q_DECL_EXPORT
 Qt3DExtras::QAbstractCameraController::InputState *ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateC1ERKS1_(
     const Qt3DExtras::QAbstractCameraController::InputState *other) {
   return new Qt3DExtras::QAbstractCameraController::InputState(*other);
+}
+
+//  Qt3DExtras::QAbstractCameraController::InputState::~InputState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateD1Ev(
+    Qt3DExtras::QAbstractCameraController::InputState *self) {
+  delete self;
 }
 
 //  reads the data member float
@@ -201,12 +198,6 @@ void ritual_set_10Qt3DExtras25QAbstractCameraController10InputState14shiftKeyAct
     bool value) {
   self->shiftKeyActive = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DExtras::QAbstractCameraController::InputState, as
 //      QMetaType::fromType gives it

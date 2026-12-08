@@ -5,8 +5,6 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN15QSerialPortInfo6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QSerialPortInfo6d_funcEv": ["address", "address"],
     "ritual_ZN15QSerialPortInfoC1Ev": ["address"],
     "ritual_ZN15QSerialPortInfoC1ERK11QSerialPort": ["address", "address"],
     "ritual_ZN15QSerialPortInfoC1ERK7QString": ["address", "text"],
@@ -34,9 +32,6 @@
     "ritual_ZNK15QSerialPortInfo6isNullEv": ["bool", "address"],
     "ritual_ZN15QSerialPortInfo17standardBaudRatesEv": ["address"],
     "ritual_ZN15QSerialPortInfo14availablePortsEv": ["address"],
-    "ritual_ZN15QSerialPortInfoC1ERK22QSerialPortInfoPrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QSerialPortInfo": ["address"],
     "ritual_list_add_QSerialPortInfo": ["nothing", "address", "address"],
     "ritual_list_size_QSerialPortInfo": ["long long", "address"],

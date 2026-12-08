@@ -23,14 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF, QSizeF
-  from . import QAbstractTextDocumentLayoutPrivate, QPaintDevice, QPainter
-  from . import QTextBlock, QTextCharFormat, QTextDocument, QTextFormat
-  from . import QTextFrame, QTextInlineObject, QTextObjectInterface
+  from . import QPaintDevice, QPainter, QTextBlock, QTextCharFormat
+  from . import QTextDocument, QTextFormat, QTextFrame, QTextInlineObject
+  from . import QTextObjectInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractTextDocumentLayoutPrivate = WAIT['QAbstractTextDocumentLayoutPrivate']
   QPaintDevice = WAIT['QPaintDevice']
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
@@ -59,14 +58,14 @@ class QAbstractTextDocumentLayout(QObject):
   -----------
 
   Every function of Qt's QAbstractTextDocumentLayout that has a ritual and
-  that Python can call so far, 29 names in all: 'metaObject', 'tr', 'd_func',
-  'draw', 'hitTest', 'anchorAt', 'imageAt', 'formatAt', 'blockWithMarkerAt',
+  that Python can call so far, 28 names in all: 'metaObject', 'tr', 'draw',
+  'hitTest', 'anchorAt', 'imageAt', 'formatAt', 'blockWithMarkerAt',
   'pageCount', 'documentSize', 'frameBoundingRect', 'blockBoundingRect',
   'setPaintDevice', 'paintDevice', 'document', 'registerHandler',
   'unregisterHandler', 'handlerForObject', 'update', 'updateBlock',
   'documentSizeChanged', 'pageCountChanged', 'documentChanged',
   'resizeInlineObject', 'positionInlineObject', 'drawInlineObject',
-  'formatIndex', 'format'. It can be made from Python, in 2 ways; see
+  'formatIndex', 'format'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -76,17 +75,13 @@ class QAbstractTextDocumentLayout(QObject):
     one of Qt's own inner workings.
   - Qt's 'int QAbstractTextDocumentLayout::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractTextDocumentLayoutPrivate
-    *QAbstractTextDocumentLayout::d_func() const': takes in Python what
-    'QAbstractTextDocumentLayoutPrivate
-    *QAbstractTextDocumentLayout::d_func()' takes.
   - Qt's 'QAbstractTextDocumentLayout::~QAbstractTextDocumentLayout()': the
     destructor: Python never removes a C++ QAbstractTextDocumentLayout.
 
   What has no ritual
   ------------------
 
-  2 of the 37 functions Qt declares: 2 not a gap.
+  5 of the 37 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -887,7 +882,7 @@ class QAbstractTextDocumentLayout(QObject):
     #      const
     return self.uglySide.call(
         'ritual_ZNK27QAbstractTextDocumentLayout8anchorAtERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -915,7 +910,7 @@ class QAbstractTextDocumentLayout(QObject):
     #  QString QAbstractTextDocumentLayout::imageAt(const QPointF &pos) const
     return self.uglySide.call(
         'ritual_ZNK27QAbstractTextDocumentLayout7imageAtERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -944,7 +939,7 @@ class QAbstractTextDocumentLayout(QObject):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK27QAbstractTextDocumentLayout8formatAtERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
     from . import QTextFormat
     return QTextFormat._cuteOwning(address)
@@ -977,7 +972,7 @@ class QAbstractTextDocumentLayout(QObject):
     address = self.uglySide.call(
         'ritual_ZNK27QAbstractTextDocumentLayout17blockWithMarkerAtERK7QPoi'
         'ntF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
     from . import QTextBlock
     return QTextBlock._cuteOwning(address)
@@ -1211,42 +1206,6 @@ class QAbstractTextDocumentLayout(QObject):
         self._addressOf(doc),
     ))
 
-  @overload(QAbstractTextDocumentLayoutPrivate, QTextDocument)
-  @overload(QAbstractTextDocumentLayoutPrivate, NoneType)
-  def __init__(
-      self,
-      p: QAbstractTextDocumentLayoutPrivate,
-      document: Optional[QTextDocument],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
-    QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html
-
-    Parameters
-    ----------
-
-    p : QAbstractTextDocumentLayoutPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    document : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
-    #      QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)
-    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN27QAbstractTextDocumentLayoutC1ER34QAbstractTextDocumentL'
-        'ayoutPrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(document),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1266,29 +1225,6 @@ class QAbstractTextDocumentLayout(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractTextDocumentLayoutPrivate]:
-    """
-    Calls Qt's 'QAbstractTextDocumentLayoutPrivate
-    *QAbstractTextDocumentLayout::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractTextDocumentLayoutPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractTextDocumentLayoutPrivate
-    #      *QAbstractTextDocumentLayout::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QAbstractTextDocumentLayout6d_funcEv',
-    )
-    from . import QAbstractTextDocumentLayoutPrivate
-    return QAbstractTextDocumentLayoutPrivate._cuteAt(address)
 
   @overload(QPainter, PaintContext)
   @overload(NoneType, PaintContext)
@@ -1344,7 +1280,7 @@ class QAbstractTextDocumentLayout(QObject):
     #      QObject *component)
     self.uglySide.call(
         'ritual_ZN27QAbstractTextDocumentLayout15registerHandlerEiP7QObject',
-        objectType, self._addressOf(component, 'QObject'),
+        objectType, self._addressOf(component),
     )
 
   @overload(int)
@@ -1377,7 +1313,7 @@ class QAbstractTextDocumentLayout(QObject):
     self.uglySide.call(
         'ritual_ZN27QAbstractTextDocumentLayout17unregisterHandlerEiP7QObje'
         'ct',
-        objectType, self._addressOf(component, 'QObject'),
+        objectType, self._addressOf(component),
     )
 
   @overload()

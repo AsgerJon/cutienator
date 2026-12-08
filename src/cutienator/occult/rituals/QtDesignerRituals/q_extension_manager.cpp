@@ -101,10 +101,10 @@ public:
       QAbstractExtensionFactory *factory,
       const QString &iid) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQExtensionManagerCall0 call = reinterpret_cast<CuteQExtensionManagerCall0>(taken[0]);
-      call(this, factory, &iid, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall0 cuteCall = reinterpret_cast<CuteQExtensionManagerCall0>(taken[0]);
+      cuteCall(this, factory, &iid, &cuteHandled);
+      if (cuteHandled) return;
     }
     QExtensionManager::registerExtensions(factory, iid);
   }
@@ -116,10 +116,10 @@ public:
       QAbstractExtensionFactory *factory,
       const QString &iid) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQExtensionManagerCall1 call = reinterpret_cast<CuteQExtensionManagerCall1>(taken[1]);
-      call(this, factory, &iid, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall1 cuteCall = reinterpret_cast<CuteQExtensionManagerCall1>(taken[1]);
+      cuteCall(this, factory, &iid, &cuteHandled);
+      if (cuteHandled) return;
     }
     QExtensionManager::unregisterExtensions(factory, iid);
   }
@@ -128,10 +128,10 @@ public:
   //      &iid) const
   QObject *extension(QObject *object, const QString &iid) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQExtensionManagerCall2 call = reinterpret_cast<CuteQExtensionManagerCall2>(taken[2]);
-      void * given = call(this, object, &iid, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall2 cuteCall = reinterpret_cast<CuteQExtensionManagerCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, object, &iid, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QExtensionManager::extension(object, iid);
   }
@@ -140,10 +140,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQExtensionManagerCall3 call = reinterpret_cast<CuteQExtensionManagerCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall3 cuteCall = reinterpret_cast<CuteQExtensionManagerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -153,10 +153,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQExtensionManagerCall4 call = reinterpret_cast<CuteQExtensionManagerCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall4 cuteCall = reinterpret_cast<CuteQExtensionManagerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQExtensionManagerCall5 call = reinterpret_cast<CuteQExtensionManagerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall5 cuteCall = reinterpret_cast<CuteQExtensionManagerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -179,10 +179,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQExtensionManagerCall6 call = reinterpret_cast<CuteQExtensionManagerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall6 cuteCall = reinterpret_cast<CuteQExtensionManagerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -192,10 +192,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQExtensionManagerCall7 call = reinterpret_cast<CuteQExtensionManagerCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall7 cuteCall = reinterpret_cast<CuteQExtensionManagerCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -205,10 +205,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQExtensionManagerCall8 call = reinterpret_cast<CuteQExtensionManagerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall8 cuteCall = reinterpret_cast<CuteQExtensionManagerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -218,10 +218,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQExtensionManagerCall9 call = reinterpret_cast<CuteQExtensionManagerCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQExtensionManagerCall9 cuteCall = reinterpret_cast<CuteQExtensionManagerCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -406,26 +406,4 @@ QObject *ritual_own_ZNK17QExtensionManager9extensionEP7QObjectRK7QString(
     QObject *object,
     const QString *iid) {
   return self->QExtensionManager::extension(object, *iid);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtDesigner/extension.h>
-#include <QtCore/qlist.h>
-
-//  reads the data member FactoryList QExtensionManager::m_globalExtension
-extern "C" Q_DECL_EXPORT
-QList<QAbstractExtensionFactory *> *ritual_get_17QExtensionManager17m_globalExtension(
-    QExtensionManager *self) {
-  return &self->m_globalExtension;
-}
-
-//  writes the data member FactoryList QExtensionManager::m_globalExtension
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QExtensionManager17m_globalExtension(
-    QExtensionManager *self,
-    const QList<QAbstractExtensionFactory *> *value) {
-  self->m_globalExtension = *value;
 }

@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QBrush, QColor, QFont, QPen
-  from . import QAreaSeriesPrivate, QLineSeries
+  from . import QLineSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +50,7 @@ class QAreaSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QAreaSeries that has a ritual and that Python can
-  call so far, 41 names in all: 'metaObject', 'tr', 'type', 'setUpperSeries',
+  call so far, 40 names in all: 'metaObject', 'tr', 'type', 'setUpperSeries',
   'upperSeries', 'setLowerSeries', 'lowerSeries', 'setPen', 'pen',
   'setBrush', 'brush', 'setColor', 'color', 'setBorderColor', 'borderColor',
   'setPointsVisible', 'pointsVisible', 'setPointLabelsFormat',
@@ -60,8 +60,8 @@ class QAreaSeries(QAbstractSeries):
   'clicked', 'hovered', 'pressed', 'released', 'doubleClicked', 'selected',
   'colorChanged', 'borderColorChanged', 'pointLabelsFormatChanged',
   'pointLabelsVisibilityChanged', 'pointLabelsFontChanged',
-  'pointLabelsColorChanged', 'pointLabelsClippingChanged', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'pointLabelsColorChanged', 'pointLabelsClippingChanged'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,13 +72,11 @@ class QAreaSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAreaSeries::~QAreaSeries()': the destructor: Python never removes
     a C++ QAreaSeries.
-  - Qt's 'const QAreaSeriesPrivate *QAreaSeries::d_func() const': takes in
-    Python what 'QAreaSeriesPrivate *QAreaSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 51 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 51 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -714,7 +712,7 @@ class QAreaSeries(QAbstractSeries):
     #  QAreaSeries::QAreaSeries(QObject *parent)
     self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QAreaSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -753,8 +751,7 @@ class QAreaSeries(QAbstractSeries):
     """
     #  void QAreaSeries::clicked(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN11QAreaSeries7clickedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN11QAreaSeries7clickedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF, bool)
@@ -777,7 +774,7 @@ class QAreaSeries(QAbstractSeries):
     #  void QAreaSeries::hovered(const QPointF &point, bool state)
     self.uglySide.call(
         'ritual_ZN11QAreaSeries7hoveredERK7QPointFb',
-        self._valueOf(point, 'QPointF'), state,
+        self._valueOf(point), state,
     )
 
   @overload(QPointF)
@@ -796,8 +793,7 @@ class QAreaSeries(QAbstractSeries):
     """
     #  void QAreaSeries::pressed(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN11QAreaSeries7pressedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN11QAreaSeries7pressedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF)
@@ -816,8 +812,7 @@ class QAreaSeries(QAbstractSeries):
     """
     #  void QAreaSeries::released(const QPointF &point)
     self.uglySide.call(
-        'ritual_ZN11QAreaSeries8releasedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN11QAreaSeries8releasedERK7QPointF', self._valueOf(point),
     )
 
   @overload(QPointF)
@@ -837,7 +832,7 @@ class QAreaSeries(QAbstractSeries):
     #  void QAreaSeries::doubleClicked(const QPointF &point)
     self.uglySide.call(
         'ritual_ZN11QAreaSeries13doubleClickedERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   def selected(self) -> None:
@@ -990,21 +985,3 @@ class QAreaSeries(QAbstractSeries):
     self.uglySide.call(
         'ritual_ZN11QAreaSeries26pointLabelsClippingChangedEb', clipping,
     )
-
-  def d_func(self) -> Optional[QAreaSeriesPrivate]:
-    """
-    Calls Qt's 'QAreaSeriesPrivate *QAreaSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAreaSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAreaSeriesPrivate *QAreaSeries::d_func()
-    address = self.uglySide.call('ritual_ZN11QAreaSeries6d_funcEv')
-    from . import QAreaSeriesPrivate
-    return QAreaSeriesPrivate._cuteAt(address)

@@ -9,10 +9,10 @@
     "ritual_ZN28QModbusTcpConnectionObserver19acceptNewConnectionEP10QTcpSocket": [
       "bool", "address", "address"
     ],
+    "ritual_ZN28QModbusTcpConnectionObserverC1Ev": ["address"],
     "ritual_take_QModbusTcpConnectionObserver": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN28QModbusTcpConnectionObserverC1Ev": ["address"],
     "ritual_meta_type_QModbusTcpConnectionObserver": ["address"]
   }
 }

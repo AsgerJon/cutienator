@@ -110,30 +110,6 @@ bool ritual_ZNK21QWebEngineLoadingInfo10isDownloadEv(
   return self->isDownload();
 }
 
-//  QWebEngineLoadingInfo::QWebEngineLoadingInfo(const QUrl &url, LoadStatus
-//      status, bool isErrorPage, const QString &errorString, int errorCode,
-//      ErrorDomain errorDomain, const QMultiMap<QByteArray, QByteArray>
-//      &responseHeaders, bool isDownload)
-extern "C" Q_DECL_EXPORT
-QWebEngineLoadingInfo *ritual_ZN21QWebEngineLoadingInfoC1ERK4QUrlNS_10LoadStatusEbRK7QStringiNS_11ErrorDomainERK9QMultiMapI10QByteArrayS9_Eb(
-    const QUrl *url,
-    QWebEngineLoadingInfo::LoadStatus status,
-    bool isErrorPage,
-    const QString *errorString,
-    int errorCode,
-    QWebEngineLoadingInfo::ErrorDomain errorDomain,
-    const QMultiMap<QByteArray, QByteArray> *responseHeaders,
-    bool isDownload) {
-  return new QWebEngineLoadingInfo(
-      *url,
-      status,
-      isErrorPage,
-      *errorString,
-      errorCode,
-      errorDomain,
-      *responseHeaders,
-      isDownload);
-}
 
 //  a QMultiMap<QByteArray, QByteArray> a ritual of QWebEngineLoadingInfo
 //      gave

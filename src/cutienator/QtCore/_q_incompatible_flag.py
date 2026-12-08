@@ -83,12 +83,6 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QIncompatibleFlag, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  i = Field()
 
   #  Virtual Variables
 
@@ -96,28 +90,9 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @i.GET
-  def _getI(self) -> int:
-    """
-    Reads Qt's data member 'int QIncompatibleFlag::i'.
-    """
-    #  reads the data member int QIncompatibleFlag::i
-    return self.uglySide.call('ritual_get_17QIncompatibleFlag1i')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @i.SET
-  def _setI(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QIncompatibleFlag::i'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('i', value, int)
-    #  writes the data member int QIncompatibleFlag::i
-    self.uglySide.call('ritual_set_17QIncompatibleFlag1i', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

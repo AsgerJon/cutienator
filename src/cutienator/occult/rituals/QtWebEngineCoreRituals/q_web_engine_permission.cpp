@@ -4,6 +4,7 @@
 #include <QtWebEngineCore/qwebenginepermission.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QWebEnginePermission::QWebEnginePermission()
 extern "C" Q_DECL_EXPORT
@@ -134,21 +135,17 @@ bool ritual_ZneRK20QWebEnginePermissionS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  bool QWebEnginePermission::equals(const QWebEnginePermission &other)
-//      const
+//  the QMetaType of QWebEnginePermission, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZNK20QWebEnginePermission6equalsERKS_(
-    const QWebEnginePermission *self,
-    const QWebEnginePermission *other) {
-  return self->equals(*other);
+QMetaType *ritual_meta_type_QWebEnginePermission() {
+  return new QMetaType(QMetaType::fromType<QWebEnginePermission>());
 }
 
-//  QWebEnginePermission::QWebEnginePermission(QWebEnginePermissionPrivate
-//      *pvt)
+//  the meta-object moc wrote for QWebEnginePermission, which Qt marks
+//      Q_GADGET
 extern "C" Q_DECL_EXPORT
-QWebEnginePermission *ritual_ZN20QWebEnginePermissionC1EP27QWebEnginePermissionPrivate(
-    QWebEnginePermissionPrivate *pvt) {
-  return new QWebEnginePermission(pvt);
+const QMetaObject *ritual_method_list_QWebEnginePermission() {
+  return &QWebEnginePermission::staticMetaObject;
 }
 
 //  QList<QWebEnginePermission>::QList()
@@ -187,25 +184,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWebEnginePermission(
     QList<QWebEnginePermission> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QWebEnginePermission, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWebEnginePermission() {
-  return new QMetaType(QMetaType::fromType<QWebEnginePermission>());
-}
-
-//  the meta-object moc wrote for QWebEnginePermission, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QWebEnginePermission() {
-  return &QWebEnginePermission::staticMetaObject;
 }
 
 //  the QMetaType of QList<QWebEnginePermission>, as QMetaType::fromType

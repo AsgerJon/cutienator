@@ -6,7 +6,8 @@ QPartialOrdering binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost, save '__doc__',
 #  the class docstring, written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  bin/dev_tooling/by_hand.txt. The public constants below the class, with
+#  _createConstant, are written by hand on 2026-12-08.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QtPrivate, Qt
+from . import Qt
 
 
 class QPartialOrdering(CuteMixin, metaclass=MetaCute):
@@ -78,6 +79,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
+  - Qt's public constants of QPartialOrdering, 'Less', 'Equivalent',
+    'Greater', 'Unordered', 'less', 'equivalent', 'greater', 'unordered', are
+    class values, as C++ names them: 'QPartialOrdering.Less'. Each is made in
+    C++ at its first use, as a copy of Qt's constant that Python owns.
   - The C++ QPartialOrdering is created at the first use, not by
     'QPartialOrdering(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
@@ -123,12 +128,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPartialOrdering, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_order = Field()
 
   #  Virtual Variables
 
@@ -136,41 +135,9 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_order.GET
-  def _getM_order(self) -> int:
-    """
-    Reads Qt's data member 'QtPrivate::CompareUnderlyingType
-    QPartialOrdering::m_order'.
-    """
-    #  reads the data member QtPrivate::CompareUnderlyingType
-    #      QPartialOrdering::m_order
-    return self.uglySide.call('ritual_get_16QPartialOrdering7m_order')
-
-  def isOrdered(self) -> bool:
-    """
-    Calls Qt's 'bool QPartialOrdering::isOrdered() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#isOrdered
-    """
-    #  bool QPartialOrdering::isOrdered() const
-    return self.uglySide.call('ritual_ZNK16QPartialOrdering9isOrderedEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_order.SET
-  def _setM_order(self, value: int) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::CompareUnderlyingType
-    QPartialOrdering::m_order'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_order', value, int)
-    #  writes the data member QtPrivate::CompareUnderlyingType
-    #      QPartialOrdering::m_order
-    self.uglySide.call('ritual_set_16QPartialOrdering7m_order', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,30 +158,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QPartialOrdering:
     """As '__copy__': C++ copies a QPartialOrdering whole."""
     return QPartialOrdering(self)
-
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __eq__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator==(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator==
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator==(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zeq16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
 
   @overload(THIS)
   def __eq__(self, rhs: QPartialOrdering) -> bool:
@@ -266,30 +209,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __ne__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator!=(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator!=
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator!=(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zne16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
-
   @overload(THIS)
   def __ne__(self, rhs: QPartialOrdering) -> bool:
     """
@@ -333,138 +252,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
-
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __lt__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator<(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator<
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator<(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zlt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
-
-  @overload.fallback
-  def __lt__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
-
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __le__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator<=(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator<=
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator<=(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zle16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
-
-  @overload.fallback
-  def __le__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
-
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __gt__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator>(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator>
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator>(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zgt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
-
-  @overload.fallback
-  def __gt__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
-
-  @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
-  def __ge__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
-    """
-    Calls Qt's 'bool operator>=(QPartialOrdering lhs,
-    QtPrivate::CompareAgainstLiteralZero a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpartialordering.html#operator>=
-
-    Parameters
-    ----------
-
-    a1 : QtPrivate.CompareAgainstLiteralZero
-      Passed on as a value: Qt reads the C++
-      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
-    """
-    #  bool operator>=(QPartialOrdering lhs,
-    #      QtPrivate::CompareAgainstLiteralZero a1)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_Zge16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZero'
-        'E',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
-    )
-
-  @overload.fallback
-  def __ge__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the
@@ -545,52 +332,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
         self._valueOf(stdorder),
     ))
 
-  @overload(QtPrivate.Ordering)
-  def __init__(self, order: QtPrivate.Ordering) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPartialOrdering::QPartialOrdering(QtPrivate::Ordering order)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
-
-    Parameters
-    ----------
-
-    order : QtPrivate.Ordering
-      Passed on as its number.
-    """
-    #  QPartialOrdering::QPartialOrdering(QtPrivate::Ordering order)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QPartialOrderingC1EN9QtPrivate8OrderingE',
-        order.value,
-    ))
-
-  @overload(QtPrivate.LegacyUncomparable)
-  def __init__(self, order: QtPrivate.LegacyUncomparable) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPartialOrdering::QPartialOrdering(QtPrivate::LegacyUncomparable
-    order)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpartialordering.html#QPartialOrdering
-
-    Parameters
-    ----------
-
-    order : QtPrivate.LegacyUncomparable
-      Passed on as its number.
-    """
-    #  QPartialOrdering::QPartialOrdering(QtPrivate::LegacyUncomparable
-    #      order)
-    self._noteCreation(QPartialOrdering, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QPartialOrderingC1EN9QtPrivate18LegacyUncomparableE',
-        order.value,
-    ))
-
   @overload(THIS)
   def __init__(self, other: QPartialOrdering) -> None:
     """
@@ -631,3 +372,29 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's public constants of QPartialOrdering, 'Less', 'Equivalent',
+#  'Greater', 'Unordered', 'less', 'equivalent', 'greater', 'unordered', as
+#  C++ names them, written by hand on 2026-12-08 (his decision of the day:
+#  Qt's public API alone; the constructor Qt makes them with is its private
+#  one). Each is a QPartialOrdering whose C++ object, a copy of Qt's constant
+#  made by the ritual 'ritual_cute_q_partial_ordering_<name>' written by
+#  hand, is made at the first use and is Python's own; nothing reaches C++
+#  before.
+def _createConstant(constant: str) -> QPartialOrdering:
+  """Gives the cute object of one public constant of Qt, as
+  'QPartialOrdering.Less'; see the comment above."""
+  ritual = 'ritual_cute_q_partial_ordering_%s' % constant
+  value = QPartialOrdering.__new__(QPartialOrdering)
+  value._noteCreation(
+      QPartialOrdering, lambda: Rituals.callFrom('QtCore', ritual))
+  return value
+
+
+#  The constants, set by hand on 2026-12-08; see '_createConstant'.
+for _constant in (
+    'Less', 'Equivalent', 'Greater', 'Unordered', 'less', 'equivalent',
+    'greater', 'unordered'):
+  setattr(QPartialOrdering, _constant, _createConstant(_constant))
+del _constant

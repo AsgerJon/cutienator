@@ -494,13 +494,6 @@ void ritual_ZN11QLineSeries18dashPatternChangedERK5QListIdE(
   self->dashPatternChanged(*newDashPattern);
 }
 
-//  QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QLineSeries *ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject(
-    QLineSeriesPrivate *dd,
-    QObject *parent) {
-  return new CuteQLineSeries(*dd, parent);
-}
 
 //  void QLineSeries::componentComplete()
 extern "C" Q_DECL_EXPORT
@@ -508,18 +501,7 @@ void ritual_ZN11QLineSeries17componentCompleteEv(QLineSeries *self) {
   self->componentComplete();
 }
 
-//  QLineSeriesPrivate *QLineSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QLineSeriesPrivate *ritual_ZN11QLineSeries6d_funcEv(QLineSeries *self) {
-  return self->d_func();
-}
 
-//  const QLineSeriesPrivate *QLineSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLineSeriesPrivate *ritual_ZNK11QLineSeries6d_funcEv(
-    const QLineSeries *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQLineSeries, for the function named by
 //      the key

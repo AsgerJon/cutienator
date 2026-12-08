@@ -116,9 +116,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCanSignalDescription::MultiplexValueRange that
-    has a ritual and that Python can call so far, 4 names in all: '__eq__',
-    '__ne__', '__rlshift__', 'debugStreaming'. It can be made from Python, in
-    2 ways; see '__init__'. The data members of Qt's
+    has a ritual and that Python can call so far, 3 names in all: '__eq__',
+    '__ne__', '__rlshift__'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
     QCanSignalDescription::MultiplexValueRange that Python can read are
     attributes, 2 in all: 'minimum', 'maximum'; see the section 'NAMESPACE'.
 
@@ -130,6 +130,11 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QCanSignalDescription::MultiplexValueRange by it, and has no other use
       for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 7 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -145,16 +150,6 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       gives a copy the ritual made for Python, in a new cute
       QCanSignalDescription::MultiplexValueRange.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QDebug = WAIT['QDebug']
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
     @overload(QDebug, THIS)
@@ -197,6 +192,16 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QDebug = WAIT['QDebug']
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,43 +528,6 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, sig: QCanSignalDescription) -> QDebug:
-    """
-    Calls Qt's 'QDebug QCanSignalDescription::debugStreaming(QDebug dbg,
-    const QCanSignalDescription &sig)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcansignaldescription.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    sig : QCanSignalDescription
-      Passed on as a value: Qt reads the C++ QCanSignalDescription, which
-      stays Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QCanSignalDescription::debugStreaming(QDebug dbg, const
-    #      QCanSignalDescription &sig)
-    address = Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN21QCanSignalDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(sig),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1434,22 +1402,6 @@ QList.createSpecialization(
     size='ritual_list_size_QCanSignalDescription',
     at='ritual_list_at_QCanSignalDescription',
     drop='ritual_list_drop_QCanSignalDescription',
-)
-
-
-#  Qt's 'QHash<QString, QCanSignalDescription>', which 'QHash[str,
-#  QCanSignalDescription]' gives. It is completed here, in the file of the
-#  class whose rituals it has.
-QHash.createSpecialization(
-    str, QCanSignalDescription, 'value',
-    make='ritual_map_make_QHash_QString_QCanSignalDescription',
-    put='ritual_map_put_QHash_QString_QCanSignalDescription',
-    size='ritual_map_size_QHash_QString_QCanSignalDescription',
-    key='ritual_map_key_QHash_QString_QCanSignalDescription',
-    value='ritual_map_value_QHash_QString_QCanSignalDescription',
-    has='ritual_map_has_QHash_QString_QCanSignalDescription',
-    get='ritual_map_get_QHash_QString_QCanSignalDescription',
-    drop='ritual_map_drop_QHash_QString_QCanSignalDescription',
 )
 
 

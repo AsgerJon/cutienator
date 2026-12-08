@@ -592,43 +592,11 @@ bool ritual_ZgeRKDnRK5QChar(const QChar *rhs) {
   return operator>=(nullptr, *rhs);
 }
 
-//  bool QChar::isSpace_helper(char32_t ucs4)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN5QChar14isSpace_helperEDi(char32_t ucs4) {
-  return QChar::isSpace_helper(ucs4);
-}
 
-//  bool QChar::isLetter_helper(char32_t ucs4)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN5QChar15isLetter_helperEDi(char32_t ucs4) {
-  return QChar::isLetter_helper(ucs4);
-}
 
-//  bool QChar::isNumber_helper(char32_t ucs4)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN5QChar15isNumber_helperEDi(char32_t ucs4) {
-  return QChar::isNumber_helper(ucs4);
-}
 
-//  bool QChar::isLetterOrNumber_helper(char32_t ucs4)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN5QChar23isLetterOrNumber_helperEDi(char32_t ucs4) {
-  return QChar::isLetterOrNumber_helper(ucs4);
-}
 
-//  bool QChar::equal_helper(QChar lhs, const char *rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN5QChar12equal_helperES_PKc(const QChar *lhs, const char *rhs) {
-  return QChar::equal_helper(*lhs, rhs);
-}
 
-//  int QChar::compare_helper(QChar lhs, const char *rhs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN5QChar14compare_helperES_PKc(
-    const QChar *lhs,
-    const char *rhs) {
-  return QChar::compare_helper(*lhs, rhs);
-}
 
 //  QChar::~QChar()
 extern "C" Q_DECL_EXPORT
@@ -683,17 +651,7 @@ QChar *ritual_ZN5QCharC1ERKS_(const QChar *other) {
   return new QChar(*other);
 }
 
-//  reads the data member char16_t QChar::ucs
-extern "C" Q_DECL_EXPORT
-char16_t ritual_get_5QChar3ucs(QChar *self) {
-  return self->ucs;
-}
 
-//  writes the data member char16_t QChar::ucs
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QChar3ucs(QChar *self, char16_t value) {
-  self->ucs = value;
-}
 
 //  Added by hand on 2026-12-06, for QChar.fromUcs4: Qt's 'R
 //  QChar::fromUcs4(char32_t c)'. R is a struct Qt declares inside the

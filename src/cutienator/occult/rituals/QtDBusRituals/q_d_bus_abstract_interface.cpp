@@ -108,10 +108,10 @@ public:
   //  void QDBusAbstractInterface::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall0 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall0>(taken[0]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall0 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall0>(taken[0]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDBusAbstractInterface::connectNotify(signal);
   }
@@ -124,10 +124,10 @@ public:
   //      &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall1 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall1>(taken[1]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall1 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall1>(taken[1]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDBusAbstractInterface::disconnectNotify(signal);
   }
@@ -138,10 +138,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall2 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall2 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -151,10 +151,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall3 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall3 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -164,10 +164,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall4 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall4 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -177,10 +177,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall5 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall5 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -190,10 +190,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDBusAbstractInterfaceCall6 call = reinterpret_cast<CuteQDBusAbstractInterfaceCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDBusAbstractInterfaceCall6 cuteCall = reinterpret_cast<CuteQDBusAbstractInterfaceCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -456,15 +456,6 @@ QDBusAbstractInterface *ritual_ZN22QDBusAbstractInterfaceC1ERK7QStringS2_PKcRK15
       parent);
 }
 
-//  QDBusAbstractInterface::QDBusAbstractInterface(QDBusAbstractInterfacePriv
-//      ate &a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QDBusAbstractInterface *ritual_ZN22QDBusAbstractInterfaceC1ER29QDBusAbstractInterfacePrivateP7QObject(
-    QDBusAbstractInterfacePrivate *a0,
-    QObject *parent) {
-  return new CuteQDBusAbstractInterface(*a0, parent);
-}
-
 //  void QDBusAbstractInterface::connectNotify(const QMetaMethod &signal)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN22QDBusAbstractInterface13connectNotifyERK11QMetaMethod(
@@ -509,44 +500,6 @@ QDBusMessage *ritual_ZNK22QDBusAbstractInterface17internalConstCallEN5QDBus8Call
     const QString *method,
     const QList<QVariant> *args) {
   return new QDBusMessage(self->internalConstCall(mode, *method, *args));
-}
-
-//  QDBusMessage QDBusAbstractInterface::doCall(QDBus::CallMode mode, const
-//      QString &method, const QVariant *args, size_t numArgs)
-extern "C" Q_DECL_EXPORT
-QDBusMessage *ritual_ZN22QDBusAbstractInterface6doCallEN5QDBus8CallModeERK7QStringPK8QVariantm(
-    QDBusAbstractInterface *self,
-    QDBus::CallMode mode,
-    const QString *method,
-    const QVariant *args,
-    size_t numArgs) {
-  return new QDBusMessage(self->doCall(mode, *method, args, numArgs));
-}
-
-//  QDBusPendingCall QDBusAbstractInterface::doAsyncCall(const QString
-//      &method, const QVariant *args, size_t numArgs)
-extern "C" Q_DECL_EXPORT
-QDBusPendingCall *ritual_ZN22QDBusAbstractInterface11doAsyncCallERK7QStringPK8QVariantm(
-    QDBusAbstractInterface *self,
-    const QString *method,
-    const QVariant *args,
-    size_t numArgs) {
-  return new QDBusPendingCall(self->doAsyncCall(*method, args, numArgs));
-}
-
-//  QDBusAbstractInterfacePrivate *QDBusAbstractInterface::d_func()
-extern "C" Q_DECL_EXPORT
-QDBusAbstractInterfacePrivate *ritual_ZN22QDBusAbstractInterface6d_funcEv(
-    QDBusAbstractInterface *self) {
-  return self->d_func();
-}
-
-//  const QDBusAbstractInterfacePrivate *QDBusAbstractInterface::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QDBusAbstractInterfacePrivate *ritual_ZNK22QDBusAbstractInterface6d_funcEv(
-    const QDBusAbstractInterface *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQDBusAbstractInterface, for the function

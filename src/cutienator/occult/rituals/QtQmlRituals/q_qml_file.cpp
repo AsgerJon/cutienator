@@ -5,6 +5,7 @@
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 #if QT_DEPRECATED_SINCE(6, 11)
 //  QQmlFile::QQmlFile()
@@ -248,32 +249,6 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK4QUrl(const QUrl *a0) {
   return new QString(QQmlFile::urlToLocalFileOrQrc(*a0));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_DEPRECATED_SINCE(6, 11)
-//  reads the data member QQmlFilePrivate * QQmlFile::d
-extern "C" Q_DECL_EXPORT
-QQmlFilePrivate *ritual_get_8QQmlFile1d(QQmlFile *self) {
-  return self->d;
-}
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-
-#if QT_DEPRECATED_SINCE(6, 11)
-//  writes the data member QQmlFilePrivate * QQmlFile::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_8QQmlFile1d(QQmlFile *self, QQmlFilePrivate *value) {
-  self->d = value;
-}
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlFile, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -14,19 +14,18 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractBarSeriesPrivate, QBarSet
+  from . import QBarSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractBarSeriesPrivate = WAIT['QAbstractBarSeriesPrivate']
   QBarSet = WAIT['QtCharts:QBarSet']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,7 +45,7 @@ class QAbstractBarSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QAbstractBarSeries that has a ritual and that Python
-  can call so far, 35 names in all: 'metaObject', 'tr', 'setBarWidth',
+  can call so far, 34 names in all: 'metaObject', 'tr', 'setBarWidth',
   'barWidth', 'append', 'remove', 'take', 'insert', 'count', 'barSets',
   'clear', 'setLabelsVisible', 'isLabelsVisible', 'setLabelsFormat',
   'labelsFormat', 'setLabelsAngle', 'labelsAngle', 'setLabelsPosition',
@@ -54,8 +53,8 @@ class QAbstractBarSeries(QAbstractSeries):
   'hovered', 'pressed', 'released', 'doubleClicked', 'countChanged',
   'labelsVisibleChanged', 'labelsFormatChanged', 'labelsPositionChanged',
   'labelsAngleChanged', 'labelsPrecisionChanged', 'barsetsAdded',
-  'barsetsRemoved', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'barsetsRemoved'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,14 +65,11 @@ class QAbstractBarSeries(QAbstractSeries):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractBarSeries::~QAbstractBarSeries()': the destructor: Python
     never removes a C++ QAbstractBarSeries.
-  - Qt's 'const QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func()
-    const': takes in Python what 'QAbstractBarSeriesPrivate
-    *QAbstractBarSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 43 functions Qt declares: 2 not a gap.
+  5 of the 43 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -450,42 +446,6 @@ class QAbstractBarSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstractBarSeriesPrivate)
-  @overload(QAbstractBarSeriesPrivate, QObject)
-  @overload(QAbstractBarSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstractBarSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractbarseries.html#QAbstractBarSeries
-
-    Parameters
-    ----------
-
-    d : QAbstractBarSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QAbstractBarSeries, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN18QAbstractBarSeriesC1ER25QAbstractBarSeriesPrivateP7QObj'
-        'ect',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -910,21 +870,3 @@ class QAbstractBarSeries(QAbstractSeries):
         'ritual_ZN18QAbstractBarSeries14barsetsRemovedERK5QListIP7QBarSetE',
         self._valueOf(sets),
     )
-
-  def d_func(self) -> Optional[QAbstractBarSeriesPrivate]:
-    """
-    Calls Qt's 'QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractbarseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractBarSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func()
-    address = self.uglySide.call('ritual_ZN18QAbstractBarSeries6d_funcEv')
-    from . import QAbstractBarSeriesPrivate
-    return QAbstractBarSeriesPrivate._cuteAt(address)

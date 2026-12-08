@@ -16,7 +16,7 @@ from ..occult import Rituals
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,8 +47,7 @@ class GenericPass(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 20 functions Qt declares: 4 forbidden; 2 the compiler refuses its
-  ritual as it would be written here.
+  6 of the 20 functions Qt declares: 4 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -61,9 +60,6 @@ class GenericPass(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlSA::GenericPass.
-  - Each name of Qt's QQmlSA::GenericPass that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,24 +565,3 @@ class GenericPass(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlSA11GenericPass10sourceCodeENS_14SourceLocationE',
         self._valueOf(location),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'GenericPassPrivate *QQmlSA::GenericPass::d_func()': the compiler
-      refuses its ritual as it would be written here: unknown type name
-      'GenericPassPrivate'; did you mean 'QQmlSA::GenericPassPrivate'?.
-    - Qt's 'const GenericPassPrivate *QQmlSA::GenericPass::d_func() const':
-      the compiler refuses its ritual as it would be written here: unknown
-      type name 'GenericPassPrivate'; did you mean
-      'QQmlSA::GenericPassPrivate'?.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.GenericPass.d_func' has no cute function yet. Qt's "
-        "'GenericPassPrivate *QQmlSA::GenericPass::d_func()': the compiler "
-        "refuses its ritual as it would be written here: unknown type name "
-        "'GenericPassPrivate'; did you mean 'QQmlSA::GenericPassPrivate'?. "
-        "Qt's 'const GenericPassPrivate *QQmlSA::GenericPass::d_func() "
-        "const': the compiler refuses its ritual as it would be written "
-        "here: unknown type name 'GenericPassPrivate'; did you mean "
-        "'QQmlSA::GenericPassPrivate'?.")

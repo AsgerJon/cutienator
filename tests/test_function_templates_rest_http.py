@@ -110,7 +110,7 @@ class TestFunctionTemplatesRestHttp(BaseTest):
   def _held() -> int:
     """Gives how many handlers of Python Qt keeps right now."""
     import cutienator.QtHttpServer._q_http_server as module
-    state = getattr(module, '__callable_objects__', None)
+    state = getattr(module, '__callable_functors__', None)
     return 0 if state is None else len(state[0])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,15 +566,7 @@ class TestFunctionTemplatesRestHttp(BaseTest):
       return 'rule %d' % number
 
     handler = server.createRouteHandler(server, page, (int,))
-    slot = server._createCallableObject(
-        None, handler, ('match', 'request', 'responder'))
-    rule = QHttpServerRouterRule('/rule/<arg>', Get, server, slot)
-    with self.assertRaises(IndexError):
-      router.addRuleHelper(rule, (3,), (int,))
-    with self.assertRaises(TypeError):
-      router.addRuleHelper(rule, 'x', (int,))
-    with self.assertRaises(ValueError):
-      router.addRuleHelper(rule, range(65), (int,) * 65)
+    rule = QHttpServerRouterRule('/rule/<arg>', Get, server, handler)
     added = self._orSkip(lambda: router.addRule(rule, page))
     self.assertIsInstance(added, QHttpServerRouterRule)
     self.assertTrue(_ask(self.app, port, '/rule/5').endswith(b'rule 5'))
@@ -582,11 +574,8 @@ class TestFunctionTemplatesRestHttp(BaseTest):
     with self.assertRaises(RuntimeError):
       router.addRule(rule, page)
     handler = server.createRouteHandler(server, page, (int,))
-    slot = server._createCallableObject(
-        None, handler, ('match', 'request', 'responder'))
-    other = QHttpServerRouterRule('/other/<arg>', Get, server, slot)
-    self.assertIsInstance(
-        router.addRuleHelper(other, range(1), (int,)), QHttpServerRouterRule)
+    other = QHttpServerRouterRule('/other/<arg>', Get, server, handler)
+    self.assertIsInstance(router.addRule(other, page), QHttpServerRouterRule)
     self.assertTrue(_ask(self.app, port, '/other/6').endswith(b'rule 6'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

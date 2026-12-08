@@ -161,28 +161,12 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMessageAuthenticationCode, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QMessageAuthenticationCodePrivate *
-    QMessageAuthenticationCode::d'.
-    """
-    #  reads the data member QMessageAuthenticationCodePrivate *
-    #      QMessageAuthenticationCode::d
-    return self.uglySide.call('ritual_get_26QMessageAuthenticationCode1d')
 
   def resultView(self) -> QByteArrayView:
     """

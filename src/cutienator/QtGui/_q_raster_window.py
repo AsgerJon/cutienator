@@ -44,9 +44,8 @@ class QRasterWindow(QPaintDeviceWindow):
   -----------
 
   Every function of Qt's QRasterWindow that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'metric',
-  'redirected', 'resizeEvent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 5 names in all: 'metaObject', 'tr', 'metric', 'redirected',
+  'resizeEvent'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,15 +54,13 @@ class QRasterWindow(QPaintDeviceWindow):
     inner workings.
   - Qt's 'int QRasterWindow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QRasterWindowPrivate *QRasterWindow::d_func() const': takes
-    in Python what 'QRasterWindowPrivate *QRasterWindow::d_func()' takes.
   - Qt's 'QRasterWindow::~QRasterWindow()': the destructor: Python never
     removes a C++ QRasterWindow.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 15 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -281,22 +278,6 @@ class QRasterWindow(QPaintDeviceWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRasterWindowPrivate *QRasterWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrasterwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRasterWindowPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QRasterWindowPrivate *QRasterWindow::d_func()
-    return self.uglySide.call('ritual_ZN13QRasterWindow6d_funcEv')
 
   @overload(QResizeEvent)
   @overload(NoneType)

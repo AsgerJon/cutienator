@@ -15,8 +15,6 @@
     "ritual_ZN14QWaylandKeymap2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QWaylandKeymap6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWaylandKeymap6d_funcEv": ["address", "address"],
     "ritual_ZN14QWaylandKeymap4dataEv": ["address", "address"],
     "ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QObjectEPS1_": [
       "nothing", "address", "address"
@@ -62,10 +60,6 @@
     "ritual_method_list_QWaylandKeymap": ["address"],
     "ritual_drop_QWaylandKeymap__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_get_14QWaylandKeymap10m_children": ["address", "address"],
-    "ritual_set_14QWaylandKeymap10m_children": [
-      "nothing", "address", "address"
     ]
   }
 }

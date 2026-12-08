@@ -31,10 +31,10 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyConnectionParameters that has a ritual and
-  that Python can call so far, 11 names in all: '__eq__', '__ne__',
+  that Python can call so far, 10 names in all: '__eq__', '__ne__',
   'setIntervalRange', 'minimumInterval', 'maximumInterval', 'setLatency',
-  'latency', 'setSupervisionTimeout', 'supervisionTimeout', 'swap', 'equals'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'latency', 'setSupervisionTimeout', 'supervisionTimeout', 'swap'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +46,11 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     &QLowEnergyConnectionParameters::operator=(const
     QLowEnergyConnectionParameters &other)': assignment: Python binds a name
     and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 15 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -64,40 +69,6 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(
-      a: QLowEnergyConnectionParameters,
-      b: QLowEnergyConnectionParameters,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyConnectionParameters::equals(const
-    QLowEnergyConnectionParameters &a, const QLowEnergyConnectionParameters
-    &b)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergyconnectionparameters.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyConnectionParameters
-      Passed on as a value: Qt reads the C++ QLowEnergyConnectionParameters,
-      which stays Python's own.
-
-    b : QLowEnergyConnectionParameters
-      Passed on as a value: Qt reads the C++ QLowEnergyConnectionParameters,
-      which stays Python's own.
-    """
-    #  bool QLowEnergyConnectionParameters::equals(const
-    #      QLowEnergyConnectionParameters &a, const
-    #      QLowEnergyConnectionParameters &b)
-    return Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN30QLowEnergyConnectionParameters6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

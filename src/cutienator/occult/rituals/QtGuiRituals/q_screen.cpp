@@ -259,17 +259,7 @@ QString *ritual_ZN7QScreen2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QScreen::tr(s, c, n));
 }
 
-//  QScreenPrivate *QScreen::d_func()
-extern "C" Q_DECL_EXPORT
-QScreenPrivate *ritual_ZN7QScreen6d_funcEv(QScreen *self) {
-  return self->d_func();
-}
 
-//  const QScreenPrivate *QScreen::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScreenPrivate *ritual_ZNK7QScreen6d_funcEv(const QScreen *self) {
-  return self->d_func();
-}
 
 //  QScreen::~QScreen()
 extern "C" Q_DECL_EXPORT
@@ -277,11 +267,6 @@ void ritual_ZN7QScreenD1Ev(QScreen *self) {
   delete self;
 }
 
-//  QPlatformScreen *QScreen::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformScreen *ritual_ZNK7QScreen6handleEv(const QScreen *self) {
-  return self->handle();
-}
 
 //  QString QScreen::name() const
 extern "C" Q_DECL_EXPORT
@@ -593,11 +578,6 @@ void ritual_ZN7QScreen18refreshRateChangedEd(
   self->refreshRateChanged(refreshRate);
 }
 
-//  QScreen::QScreen(QPlatformScreen *screen)
-extern "C" Q_DECL_EXPORT
-QScreen *ritual_ZN7QScreenC1EP15QPlatformScreen(QPlatformScreen *screen) {
-  return new CuteQScreen(screen);
-}
 
 //  a Python function taken by a CuteQScreen, for the function named by the
 //      key

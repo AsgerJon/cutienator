@@ -74,13 +74,6 @@ QRemoteObjectPendingCall *ritual_ZN24QRemoteObjectPendingCall17fromCompletedCall
           *returnValue));
 }
 
-//  QRemoteObjectPendingCall::QRemoteObjectPendingCall(QRemoteObjectPendingCa
-//      llData *dd)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectPendingCall *ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObjectPendingCallData(
-    QRemoteObjectPendingCallData *dd) {
-  return new QRemoteObjectPendingCall(dd);
-}
 
 //  Added by hand on 2026-11-30: the rituals of QHash<int,
 //  QRemoteObjectPendingCall>, which the cute class calls; written as the

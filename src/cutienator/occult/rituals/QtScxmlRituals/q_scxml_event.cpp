@@ -181,19 +181,7 @@ void ritual_ZN11QScxmlEvent15setErrorMessageERK7QString(
 
 #include <QtCore/qlist.h>
 
-//  reads the data member QScxmlEventPrivate * QScxmlEvent::d
-extern "C" Q_DECL_EXPORT
-QScxmlEventPrivate *ritual_get_11QScxmlEvent1d(QScxmlEvent *self) {
-  return self->d;
-}
 
-//  writes the data member QScxmlEventPrivate * QScxmlEvent::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QScxmlEvent1d(
-    QScxmlEvent *self,
-    QScxmlEventPrivate *value) {
-  self->d = value;
-}
 
 //  QList<QScxmlEvent *>::QList()
 extern "C" Q_DECL_EXPORT

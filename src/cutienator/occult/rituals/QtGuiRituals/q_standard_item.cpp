@@ -7,14 +7,13 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>
 #include <QtCore/qvariant.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qsize.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qbrush.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QStandardItem that Python can take functions over in. Every QStandardItem
 //  Python makes is one. Each function below asks the Python
@@ -104,10 +103,10 @@ public:
   //  QVariant QStandardItem::data(int role) const
   QVariant data(int role) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQStandardItemCall0 call = reinterpret_cast<CuteQStandardItemCall0>(taken[0]);
-      const QVariant * given = call(this, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQStandardItemCall0 cuteCall = reinterpret_cast<CuteQStandardItemCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QStandardItem::data(role);
   }
@@ -117,10 +116,10 @@ public:
   //  void QStandardItem::multiData(QModelRoleDataSpan roleDataSpan) const
   void multiData(QModelRoleDataSpan roleDataSpan) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQStandardItemCall1 call = reinterpret_cast<CuteQStandardItemCall1>(taken[1]);
-      call(this, &roleDataSpan, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStandardItemCall1 cuteCall = reinterpret_cast<CuteQStandardItemCall1>(taken[1]);
+      cuteCall(this, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStandardItem::multiData(roleDataSpan);
   }
@@ -130,10 +129,10 @@ public:
   //  void QStandardItem::setData(const QVariant &value, int role)
   void setData(const QVariant &value, int role) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQStandardItemCall2 call = reinterpret_cast<CuteQStandardItemCall2>(taken[2]);
-      call(this, &value, role, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStandardItemCall2 cuteCall = reinterpret_cast<CuteQStandardItemCall2>(taken[2]);
+      cuteCall(this, &value, role, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStandardItem::setData(value, role);
   }
@@ -143,10 +142,10 @@ public:
   //  QStandardItem *QStandardItem::clone() const
   QStandardItem *clone() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQStandardItemCall3 call = reinterpret_cast<CuteQStandardItemCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QStandardItem *>(given);
+      int cuteHandled = 0;
+      CuteQStandardItemCall3 cuteCall = reinterpret_cast<CuteQStandardItemCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QStandardItem *>(cuteGiven);
     }
     return QStandardItem::clone();
   }
@@ -156,10 +155,10 @@ public:
   //  int QStandardItem::type() const
   int type() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQStandardItemCall4 call = reinterpret_cast<CuteQStandardItemCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQStandardItemCall4 cuteCall = reinterpret_cast<CuteQStandardItemCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QStandardItem::type();
   }
@@ -170,10 +169,10 @@ public:
   //  void QStandardItem::read(QDataStream &in)
   void read(QDataStream &in) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQStandardItemCall5 call = reinterpret_cast<CuteQStandardItemCall5>(taken[5]);
-      call(this, &in, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStandardItemCall5 cuteCall = reinterpret_cast<CuteQStandardItemCall5>(taken[5]);
+      cuteCall(this, &in, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStandardItem::read(in);
   }
@@ -185,10 +184,10 @@ public:
   //  void QStandardItem::write(QDataStream &out) const
   void write(QDataStream &out) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQStandardItemCall6 call = reinterpret_cast<CuteQStandardItemCall6>(taken[6]);
-      call(this, &out, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQStandardItemCall6 cuteCall = reinterpret_cast<CuteQStandardItemCall6>(taken[6]);
+      cuteCall(this, &out, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStandardItem::write(out);
   }
@@ -880,13 +879,6 @@ QStandardItem *ritual_ZN13QStandardItemC1ERKS_(const QStandardItem *other) {
   return new CuteQStandardItem(*other);
 }
 
-//  QStandardItem::QStandardItem(QStandardItemPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QStandardItem *ritual_ZN13QStandardItemC1ER20QStandardItemPrivate(
-    QStandardItemPrivate *dd) {
-  return new CuteQStandardItem(*dd);
-}
-
 //  QStandardItem &QStandardItem::operator=(const QStandardItem &other)
 extern "C" Q_DECL_EXPORT
 QStandardItem *ritual_ZN13QStandardItemaSERKS_(
@@ -901,20 +893,6 @@ void ritual_ZN13QStandardItem15emitDataChangedEv(QStandardItem *self) {
   self->emitDataChanged();
 }
 
-//  QStandardItemPrivate *QStandardItem::d_func()
-extern "C" Q_DECL_EXPORT
-QStandardItemPrivate *ritual_ZN13QStandardItem6d_funcEv(
-    QStandardItem *self) {
-  return self->d_func();
-}
-
-//  const QStandardItemPrivate *QStandardItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStandardItemPrivate *ritual_ZNK13QStandardItem6d_funcEv(
-    const QStandardItem *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQStandardItem, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -923,6 +901,12 @@ bool ritual_take_QStandardItem(
     const char *key,
     void *call) {
   return static_cast<CuteQStandardItem *>(self)->take(key, call);
+}
+
+//  the QMetaType of QStandardItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStandardItem() {
+  return new QMetaType(QMetaType::fromType<QStandardItem>());
 }
 
 //  QVariant QStandardItem::data(int role) const
@@ -963,6 +947,26 @@ int ritual_own_ZNK13QStandardItem4typeEv(const QStandardItem *self) {
   return self->QStandardItem::type();
 }
 
+#if !defined(QT_NO_DATASTREAM)
+//  void QStandardItem::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN13QStandardItem4readER11QDataStream(
+    QStandardItem *self,
+    QDataStream *in) {
+  self->QStandardItem::read(*in);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QStandardItem::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK13QStandardItem5writeER11QDataStream(
+    const QStandardItem *self,
+    QDataStream *out) {
+  self->QStandardItem::write(*out);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
 //  QList<QStandardItem *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QStandardItem *> *ritual_list_make_QStandardItem_ptr() {
@@ -996,54 +1000,6 @@ QStandardItem *ritual_list_at_QStandardItem_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QStandardItem_ptr(QList<QStandardItem *> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(standarditemmodel)
-#endif  // QT_CONFIG(standarditemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(standarditemmodel)
-#if QT_CONFIG(standarditemmodel)
-
-#if !defined(QT_NO_DATASTREAM)
-//  void QStandardItem::read(QDataStream &in)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN13QStandardItem4readER11QDataStream(
-    QStandardItem *self,
-    QDataStream *in) {
-  self->QStandardItem::read(*in);
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
-#if !defined(QT_NO_DATASTREAM)
-//  void QStandardItem::write(QDataStream &out) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK13QStandardItem5writeER11QDataStream(
-    const QStandardItem *self,
-    QDataStream *out) {
-  self->QStandardItem::write(*out);
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
-#endif  // QT_CONFIG(standarditemmodel)
-#endif  // QT_CONFIG(standarditemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(standarditemmodel)
-#if QT_CONFIG(standarditemmodel)
-
-//  the QMetaType of QStandardItem, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QStandardItem() {
-  return new QMetaType(QMetaType::fromType<QStandardItem>());
 }
 
 //  the QMetaType of QList<QStandardItem *>, as QMetaType::fromType gives it

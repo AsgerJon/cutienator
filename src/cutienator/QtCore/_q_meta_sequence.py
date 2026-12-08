@@ -13,19 +13,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-
 from ..cute import WAIT
+
 from ..occult import Rituals
-from . import QMetaContainer, QtMetaContainerPrivate
+from . import QMetaContainer
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QMetaType
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QMetaSequence(QMetaContainer):
@@ -304,44 +303,6 @@ class QMetaSequence(QMetaContainer):
         'ritual_ZNK13QMetaSequence26canGetValueAtConstIteratorEv',
     )
 
-  def iface(self) -> Optional[QtMetaContainerPrivate.QMetaSequenceInterface]:
-    """
-    Calls Qt's 'const QtMetaContainerPrivate::QMetaSequenceInterface
-    *QMetaSequence::iface() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#iface
-
-    Returns
-    -------
-
-    Optional[QtMetaContainerPrivate.QMetaSequenceInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtMetaContainerPrivate::QMetaSequenceInterface
-    #      *QMetaSequence::iface() const
-    address = self.uglySide.call('ritual_ZNK13QMetaSequence5ifaceEv')
-    return QtMetaContainerPrivate.QMetaSequenceInterface._cuteAt(address)
-
-  def d(self) -> Optional[QtMetaContainerPrivate.QMetaSequenceInterface]:
-    """
-    Calls Qt's 'const QtMetaContainerPrivate::QMetaSequenceInterface
-    *QMetaSequence::d() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#d
-
-    Returns
-    -------
-
-    Optional[QtMetaContainerPrivate.QMetaSequenceInterface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QtMetaContainerPrivate::QMetaSequenceInterface
-    #      *QMetaSequence::d() const
-    address = self.uglySide.call('ritual_ZNK13QMetaSequence1dEv')
-    return QtMetaContainerPrivate.QMetaSequenceInterface._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,35 +475,6 @@ class QMetaSequence(QMetaContainer):
     #  QMetaSequence::QMetaSequence()
     self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QMetaSequenceC1Ev',
-    ))
-
-  @overload(WAIT['QtMetaContainerPrivate.QMetaSequenceInterface'])
-  @overload(NoneType)
-  def __init__(
-      self,
-      d: Optional[QtMetaContainerPrivate.QMetaSequenceInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QMetaSequence::QMetaSequence(const
-    QtMetaContainerPrivate::QMetaSequenceInterface *d)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#QMetaSequence
-
-    Parameters
-    ----------
-
-    d : Optional[QtMetaContainerPrivate.QMetaSequenceInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QMetaSequence::QMetaSequence(const
-    #      QtMetaContainerPrivate::QMetaSequenceInterface *d)
-    self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN13QMetaSequenceC1EPKN22QtMetaContainerPrivate22QMetaSeque'
-        'nceInterfaceE',
-        self._addressOf(d),
     ))
 
   @overload(THIS)

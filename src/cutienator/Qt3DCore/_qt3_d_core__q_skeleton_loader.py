@@ -44,11 +44,11 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
   -----------
 
   Every function of Qt's Qt3DCore::QSkeletonLoader that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'source',
   'status', 'isCreateJointsEnabled', 'rootJoint', 'setSource',
   'setCreateJointsEnabled', 'sourceChanged', 'statusChanged',
-  'createJointsEnabledChanged', 'rootJointChanged', 'd_func', 'setRootJoint'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  'createJointsEnabledChanged', 'rootJointChanged'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +59,11 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QSkeletonLoader::~QSkeletonLoader()': the destructor:
     Python never removes a C++ Qt3DCore::QSkeletonLoader.
-  - Qt's 'const QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func()
-    const': takes in Python what 'QSkeletonLoaderPrivate
-    *Qt3DCore::QSkeletonLoader::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  6 of the 23 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -318,29 +315,6 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
         enabled,
     )
 
-  @overload(WAIT['Qt3DCore.QJoint'])
-  @overload(NoneType)
-  def setRootJoint(self, rootJoint: Optional[Qt3DCore.QJoint]) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QSkeletonLoader::setRootJoint(QJoint
-    *rootJoint)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qskeletonloader.html#setRootJoint
-
-    Parameters
-    ----------
-
-    rootJoint : Optional[Qt3DCore.QJoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DCore::QSkeletonLoader::setRootJoint(QJoint *rootJoint)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QSkeletonLoader12setRootJointEPNS_6QJointE',
-        self._addressOf(rootJoint),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,42 +384,6 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERK4QUrlPNS_5QNodeE',
         self._valueOf(source), self._addressOf(parent),
-    ))
-
-  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'])
-  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QSkeletonLoaderPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qskeletonloader.html#QSkeletonLoader
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QSkeletonLoaderPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivate'
-        'EPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,23 +495,3 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
         'ritual_ZN8Qt3DCore15QSkeletonLoader16rootJointChangedEPNS_6QJointE',
         self._addressOf(rootJoint),
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QSkeletonLoaderPrivate]:
-    """
-    Calls Qt's 'QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qskeletonloader.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QSkeletonLoaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QSkeletonLoader6d_funcEv',
-    )
-    return Qt3DCore.QSkeletonLoaderPrivate._cuteAt(address)

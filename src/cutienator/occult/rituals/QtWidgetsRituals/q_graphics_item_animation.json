@@ -109,10 +109,6 @@
     ],
     "ritual_cute_graphics_item_animation_number_steps": [
       "address", "address"
-    ],
-    "ritual_get_22QGraphicsItemAnimation1d": ["address", "address"],
-    "ritual_set_22QGraphicsItemAnimation1d": [
-      "nothing", "address", "address"
     ]
   }
 }

@@ -24,14 +24,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QBrush, QColor, QFont, QHideEvent, QPainter, QPen
   from ..QtGui import QShowEvent
   from ..QtWidgets import QStyleOptionGraphicsItem, QWidget
-  from . import QAbstractSeries, QChart, QLegendMarker
+  from . import QAbstractSeries, QLegendMarker
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractSeries = WAIT['QtCharts:QAbstractSeries']
   QBrush = WAIT['QBrush']
-  QChart = WAIT['QChart']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QHideEvent = WAIT['QHideEvent']
@@ -69,7 +68,8 @@ class QLegend(QGraphicsWidget):
   'backgroundVisibleChanged', 'colorChanged', 'borderColorChanged',
   'fontChanged', 'labelColorChanged', 'reverseMarkersChanged',
   'showToolTipsChanged', 'markerShapeChanged', 'attachedToChartChanged',
-  'interactiveChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'interactiveChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,7 +84,7 @@ class QLegend(QGraphicsWidget):
   What has no ritual
   ------------------
 
-  4 of the 53 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 53 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -646,27 +646,6 @@ class QLegend(QGraphicsWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QChart)
-  @overload(NoneType)
-  def __init__(self, chart: Optional[QChart]) -> None:
-    """
-    Notes what was given, for Qt's 'QLegend::QLegend(QChart *chart)', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlegend.html#QLegend
-
-    Parameters
-    ----------
-
-    chart : Optional[QChart]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QLegend::QLegend(QChart *chart)
-    self._noteCreation(QLegend, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN7QLegendC1EP6QChart', self._addressOf(chart),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

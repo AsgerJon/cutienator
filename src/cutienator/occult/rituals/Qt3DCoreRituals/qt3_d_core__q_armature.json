@@ -23,12 +23,9 @@
     "ritual_ZN8Qt3DCore9QArmature15skeletonChangedEPNS_17QAbstractSkeletonE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore9QArmatureC1ERNS_16QArmaturePrivateEPNS_5QNodeE": [
-      "address", "address", "address"
+    "ritual_take_Qt3DCore_QArmature": [
+      "bool", "address", "chars", "address"
     ],
-    "ritual_ZN8Qt3DCore9QArmature6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore9QArmature6d_funcEv": ["address", "address"],
-    "ritual_take_Qt3DCore_QArmature": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DCore_QArmature": ["address"]
   }
 }

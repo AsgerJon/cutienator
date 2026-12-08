@@ -48,13 +48,6 @@
     "ritual_ZNK12QKeySequenceleERKS_": ["bool", "address", "address"],
     "ritual_ZNK12QKeySequencegeERKS_": ["bool", "address", "address"],
     "ritual_ZNK12QKeySequence10isDetachedEv": ["bool", "address"],
-    "ritual_ZN12QKeySequence6assignERK7QString": ["int", "address", "text"],
-    "ritual_ZN12QKeySequence6assignERK7QStringNS_14SequenceFormatE": [
-      "int", "address", "text", "int"
-    ],
-    "ritual_ZN12QKeySequence6setKeyE15QKeyCombinationi": [
-      "nothing", "address", "address", "int"
-    ],
     "ritual_ZlsR11QDataStreamRK12QKeySequence": [
       "address", "address", "address"
     ],
@@ -62,15 +55,13 @@
       "address", "address", "address"
     ],
     "ritual_ZN12QKeySequence8data_ptrEv": ["address", "address"],
+    "ritual_meta_type_QKeySequence": ["address"],
+    "ritual_method_list_QKeySequence": ["address"],
     "ritual_list_make_QKeySequence": ["address"],
     "ritual_list_add_QKeySequence": ["nothing", "address", "address"],
     "ritual_list_size_QKeySequence": ["long long", "address"],
     "ritual_list_at_QKeySequence": ["address", "address", "long long"],
     "ritual_list_drop_QKeySequence": ["nothing", "address"],
-    "ritual_get_12QKeySequence1d": ["address", "address"],
-    "ritual_set_12QKeySequence1d": ["nothing", "address", "address"],
-    "ritual_meta_type_QKeySequence": ["address"],
-    "ritual_method_list_QKeySequence": ["address"],
     "ritual_list_meta_type_QKeySequence": ["address"],
     "ritual_list_meta_sequence_QKeySequence": ["address"]
   }

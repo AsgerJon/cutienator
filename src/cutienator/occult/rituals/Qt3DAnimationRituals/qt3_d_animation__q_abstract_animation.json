@@ -35,9 +35,6 @@
     "ritual_ZN13Qt3DAnimation18QAbstractAnimation11setPositionEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnimationPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13Qt3DAnimation18QAbstractAnimation11setDurationEf": [
       "nothing", "address", "float"
     ],
@@ -49,12 +46,6 @@
     ],
     "ritual_ZN13Qt3DAnimation18QAbstractAnimation15durationChangedEf": [
       "nothing", "address", "float"
-    ],
-    "ritual_ZN13Qt3DAnimation18QAbstractAnimation6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation18QAbstractAnimation6d_funcEv": [
-      "address", "address"
     ],
     "ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr": ["address"],
     "ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr": [

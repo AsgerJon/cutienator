@@ -145,20 +145,7 @@ void ritual_ZN13Qt3DAnimation15QAnimationGroup15durationChangedEf(
   self->durationChanged(duration);
 }
 
-//  QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAnimationGroupPrivate *ritual_ZN13Qt3DAnimation15QAnimationGroup6d_funcEv(
-    Qt3DAnimation::QAnimationGroup *self) {
-  return self->d_func();
-}
 
-//  const QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QAnimationGroupPrivate *ritual_ZNK13Qt3DAnimation15QAnimationGroup6d_funcEv(
-    const Qt3DAnimation::QAnimationGroup *self) {
-  return self->d_func();
-}
 
 //  a QList<Qt3DAnimation::QAbstractAnimation *> a ritual of
 //      Qt3DAnimation::QAnimationGroup gave

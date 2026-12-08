@@ -262,10 +262,3 @@ class TestLedgerByHandQtCore3(BaseTest):
       made('destroyer')
 
   #  QtPrivate.UnwrapHandler
-
-  def test_unwrap_impl_says_why(self) -> None:
-    """'unwrapImpl' stays out, and says why."""
-    from cutienator.QtCore import QtPrivate
-    with self.assertRaises(NotImplementedError) as raised:
-      QtPrivate.UnwrapHandler.unwrapImpl()
-    self.assertIn('QFuture of a QFuture', str(raised.exception))

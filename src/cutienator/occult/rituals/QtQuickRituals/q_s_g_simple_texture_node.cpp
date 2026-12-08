@@ -4,6 +4,7 @@
 #include <QtQuick/qsgsimpletexturenode.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGSimpleTextureNode that Python can take functions over in. Every QSGSimpleTextureNode
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGSimpleTextureNodeCall0 call = reinterpret_cast<CuteQSGSimpleTextureNodeCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGSimpleTextureNodeCall0 cuteCall = reinterpret_cast<CuteQSGSimpleTextureNodeCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -41,10 +42,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGSimpleTextureNodeCall1 call = reinterpret_cast<CuteQSGSimpleTextureNodeCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGSimpleTextureNodeCall1 cuteCall = reinterpret_cast<CuteQSGSimpleTextureNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -178,20 +179,6 @@ bool ritual_ZNK20QSGSimpleTextureNode11ownsTextureEv(
   return self->ownsTexture();
 }
 
-//  QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func()
-extern "C" Q_DECL_EXPORT
-QSGSimpleTextureNodePrivate *ritual_ZN20QSGSimpleTextureNode6d_funcEv(
-    QSGSimpleTextureNode *self) {
-  return self->d_func();
-}
-
-//  const QSGSimpleTextureNodePrivate *QSGSimpleTextureNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSGSimpleTextureNodePrivate *ritual_ZNK20QSGSimpleTextureNode6d_funcEv(
-    const QSGSimpleTextureNode *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQSGSimpleTextureNode, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -201,31 +188,6 @@ bool ritual_take_QSGSimpleTextureNode(
     void *call) {
   return static_cast<CuteQSGSimpleTextureNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QRectF QSGSimpleTextureNode::m_rect
-extern "C" Q_DECL_EXPORT
-QRectF *ritual_get_20QSGSimpleTextureNode6m_rect(
-    QSGSimpleTextureNode *self) {
-  return &self->m_rect;
-}
-
-//  writes the data member QRectF QSGSimpleTextureNode::m_rect
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QSGSimpleTextureNode6m_rect(
-    QSGSimpleTextureNode *self,
-    const QRectF *value) {
-  self->m_rect = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGSimpleTextureNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,9 +48,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   so far, 16 names in all: 'swap', 'isValid', 'url', 'setUrl', 'description',
   'setDescription', 'line', 'setLine', 'column', 'setColumn', 'object',
   'setObject', 'messageType', 'setMessageType', 'toString', '__eq__'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlError that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +61,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlError::~QQmlError()': the destructor: Python removes its C++
     QQmlError by it, and has no other use for it.
-  - Qt's 'writes the data member QQmlErrorPrivate * QQmlError::d': a data
-    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -101,26 +96,12 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQmlError, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QQmlErrorPrivate * QQmlError::d'.
-    """
-    #  reads the data member QQmlErrorPrivate * QQmlError::d
-    return self.uglySide.call('ritual_get_9QQmlError1d')
 
   def isValid(self) -> bool:
     """
@@ -321,8 +302,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlError::setObject(QObject *a0)
     self.uglySide.call(
-        'ritual_ZN9QQmlError9setObjectEP7QObject',
-        self._addressOf(object, 'QObject'),
+        'ritual_ZN9QQmlError9setObjectEP7QObject', self._addressOf(object),
     )
 
   @overload(QtMsgType)

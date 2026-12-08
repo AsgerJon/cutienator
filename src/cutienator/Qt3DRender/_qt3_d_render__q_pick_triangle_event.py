@@ -45,9 +45,9 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
   -----------
 
   Every function of Qt's Qt3DRender::QPickTriangleEvent that has a ritual and
-  that Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'triangleIndex', 'vertex1Index', 'vertex2Index', 'vertex3Index', 'uvw',
-  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'triangleIndex', 'vertex1Index', 'vertex2Index', 'vertex3Index', 'uvw'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +58,11 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPickTriangleEvent::~QPickTriangleEvent()': the
     destructor: Python never removes a C++ Qt3DRender::QPickTriangleEvent.
-  - Qt's 'const QPickTriangleEventPrivate
-    *Qt3DRender::QPickTriangleEvent::d_func() const': takes in Python what
-    'QPickTriangleEventPrivate *Qt3DRender::QPickTriangleEvent::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  4 of the 17 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -340,7 +336,7 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QPickTriangleEventC1ERK7QPointFRK9QVector3D'
         'S6_fjjjj',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(position), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, triangleIndex,
         vertex1Index, vertex2Index, vertex3Index,
     ))
@@ -428,7 +424,7 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QPickTriangleEventC1ERK7QPointFRK9QVector3D'
         'S6_fjjjjNS_10QPickEvent7ButtonsEiiS6_',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(position), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, triangleIndex,
         vertex1Index, vertex2Index, vertex3Index, button.value, buttons,
         modifiers, self._valueOf(uvw),
@@ -453,24 +449,3 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DRender.QPickTriangleEventPrivate]:
-    """
-    Calls Qt's 'QPickTriangleEventPrivate
-    *Qt3DRender::QPickTriangleEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qpicktriangleevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPickTriangleEventPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPickTriangleEventPrivate *Qt3DRender::QPickTriangleEvent::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender18QPickTriangleEvent6d_funcEv',
-    )
-    return Qt3DRender.QPickTriangleEventPrivate._cuteAt(address)

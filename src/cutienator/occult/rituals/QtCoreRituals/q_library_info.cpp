@@ -64,11 +64,6 @@ QList<QString> *ritual_ZN12QLibraryInfo23platformPluginArgumentsERK7QString(
           *platformName));
 }
 
-//  QLibraryInfo::QLibraryInfo()
-extern "C" Q_DECL_EXPORT
-QLibraryInfo *ritual_ZN12QLibraryInfoC1Ev() {
-  return new QLibraryInfo();
-}
 
 //  QLibraryInfo::~QLibraryInfo()
 extern "C" Q_DECL_EXPORT

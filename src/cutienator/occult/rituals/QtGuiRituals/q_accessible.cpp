@@ -135,11 +135,6 @@ std::pair<int, int> *ritual_ZN11QAccessible29qAccessibleTextBoundaryHelperERK11Q
           boundaryType));
 }
 
-//  QAccessible::QAccessible()
-extern "C" Q_DECL_EXPORT
-QAccessible *ritual_ZN11QAccessibleC1Ev() {
-  return new QAccessible();
-}
 
 //  QAccessible::~QAccessible()
 extern "C" Q_DECL_EXPORT

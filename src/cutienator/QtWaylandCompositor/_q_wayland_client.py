@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
@@ -45,10 +44,10 @@ class QWaylandClient(QObject):
   -----------
 
   Every function of Qt's QWaylandClient that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
-  'textInputProtocols', 'setTextInputProtocols', 'fromWlClient',
-  'compositor', 'client', 'userId', 'groupId', 'processId', 'kill', 'close'.
-  It can be made from Python, in 1 way; see '__init__'.
+  call so far, 12 names in all: 'metaObject', 'tr', 'textInputProtocols',
+  'setTextInputProtocols', 'fromWlClient', 'compositor', 'client', 'userId',
+  'groupId', 'processId', 'kill', 'close'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,17 +56,13 @@ class QWaylandClient(QObject):
     inner workings.
   - Qt's 'int QWaylandClient::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandClientPrivate *QWaylandClient::d_func() const': takes
-    in Python what 'QWaylandClientPrivate *QWaylandClient::d_func()' takes.
-  - Qt's 'void QWaylandClient::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QWaylandClient::~QWaylandClient()': the destructor: Python never
     removes a C++ QWaylandClient.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  6 of the 21 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -87,15 +82,6 @@ class QWaylandClient(QObject):
 
   #  The enums Qt writes inside QWaylandClient, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandClient::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class TextInputProtocol(CuteFlags):
     """
@@ -366,41 +352,6 @@ class QWaylandClient(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QWaylandCompositor, int)
-  @overload(QWaylandCompositor, NoneType)
-  @overload(NoneType, int)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      compositor: Optional[QWaylandCompositor],
-      client: Optional[int],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandClient::QWaylandClient(QWaylandCompositor *compositor, wl_client
-    *client)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#QWaylandClient
-
-    Parameters
-    ----------
-
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    client : Optional[int]
-      The address of a 'wl_client', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
-    """
-    #  QWaylandClient::QWaylandClient(QWaylandCompositor *compositor,
-    #      wl_client *client)
-    self._noteCreation(QWaylandClient, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN14QWaylandClientC1EP18QWaylandCompositorP9wl_client',
-        self._addressOf(compositor), client,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,22 +371,6 @@ class QWaylandClient(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandClientPrivate *QWaylandClient::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandclient.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandClientPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandClientPrivate *QWaylandClient::d_func()
-    return self.uglySide.call('ritual_ZN14QWaylandClient6d_funcEv')
 
   @overload()
   @overload(int)

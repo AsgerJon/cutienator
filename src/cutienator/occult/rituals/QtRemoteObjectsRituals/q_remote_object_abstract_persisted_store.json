@@ -17,6 +17,9 @@
     "ritual_ZN35QRemoteObjectAbstractPersistedStore2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject": [
+      "address", "address"
+    ],
     "ritual_ZN35QRemoteObjectAbstractPersistedStoreD1Ev": [
       "nothing", "address"
     ],
@@ -26,21 +29,9 @@
     "ritual_ZN35QRemoteObjectAbstractPersistedStore17restorePropertiesERK7QStringRK10QByteArray": [
       "address", "address", "text", "address"
     ],
-    "ritual_ZN35QRemoteObjectAbstractPersistedStore6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK35QRemoteObjectAbstractPersistedStore6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QRemoteObjectAbstractPersistedStore": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QRemoteObjectAbstractPersistedStore": ["address"],
-    "ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject": [
-      "address", "address"
-    ],
-    "ritual_ZN35QRemoteObjectAbstractPersistedStoreC1ER42QRemoteObjectAbstractPersistedStorePrivateP7QObject": [
-      "address", "address", "address"
-    ]
+    "ritual_method_list_QRemoteObjectAbstractPersistedStore": ["address"]
   }
 }

@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandoutputmode.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QWaylandOutputMode::QWaylandOutputMode()
 extern "C" Q_DECL_EXPORT
@@ -81,12 +82,10 @@ int ritual_ZNK18QWaylandOutputMode11refreshRateEv(
   return self->refreshRate();
 }
 
-//  void QWaylandOutputMode::setSize(const QSize &size)
+//  the QMetaType of QWaylandOutputMode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandOutputMode7setSizeERK5QSize(
-    QWaylandOutputMode *self,
-    const QSize *size) {
-  self->setSize(*size);
+QMetaType *ritual_meta_type_QWaylandOutputMode() {
+  return new QMetaType(QMetaType::fromType<QWaylandOutputMode>());
 }
 
 //  QList<QWaylandOutputMode>::QList()
@@ -123,30 +122,6 @@ QWaylandOutputMode *ritual_list_at_QWaylandOutputMode(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QWaylandOutputMode(QList<QWaylandOutputMode> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member class QWaylandOutputModePrivate *const
-//      QWaylandOutputMode::d
-extern "C" Q_DECL_EXPORT
-class QWaylandOutputModePrivate *ritual_get_18QWaylandOutputMode1d(
-    QWaylandOutputMode *self) {
-  return self->d;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QWaylandOutputMode, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWaylandOutputMode() {
-  return new QMetaType(QMetaType::fromType<QWaylandOutputMode>());
 }
 
 //  the QMetaType of QList<QWaylandOutputMode>, as QMetaType::fromType gives

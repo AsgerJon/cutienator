@@ -64,15 +64,6 @@
     "ritual_ZN10Qt3DRender19QRenderTargetOutput11faceChangedENS_16QAbstractTexture11CubeMapFaceE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender19QRenderTargetOutputC1ERNS_26QRenderTargetOutputPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender19QRenderTargetOutput6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender19QRenderTargetOutput6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderTargetOutput": [
       "bool", "address", "chars", "address"
     ],

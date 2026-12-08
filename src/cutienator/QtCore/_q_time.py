@@ -11,11 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt
 
@@ -43,13 +40,11 @@ class QTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTime that has a ritual and that Python can call so
-  far, 24 names in all: 'isNull', 'isValid', 'hour', 'minute', 'second',
+  far, 23 names in all: 'isNull', 'isValid', 'hour', 'minute', 'second',
   'msec', 'toString', 'setHMS', 'addSecs', 'secsTo', 'addMSecs', 'msecsTo',
   'fromMSecsSinceStartOfDay', 'msecsSinceStartOfDay', 'currentTime',
-  'fromString', 'ds', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', '__rlshift__'. It can be made from Python, in 4 ways; see
-  '__init__'. The data members of Qt's QTime that Python can read are
-  attributes, 1 in all: 'mds'; see the section 'NAMESPACE'.
+  'fromString', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +65,11 @@ class QTime(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTime::~QTime()': the destructor: Python removes its C++ QTime by
     it, and has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 37 functions Qt declares: 2 not a gap.
+
   What to expect
   --------------
 
@@ -85,14 +85,6 @@ class QTime(CuteMixin, metaclass=MetaCute):
     'isValid'. Through an object, as in C++, a call only a static function
     takes is handed to it, through the class.
   """
-
-  #  The enums Qt writes inside QTime, each a class in here as in C++, and
-  #  the names Qt has for the combinations of its flags enums.
-
-  class TimeFlag(CuteNum):
-    """The enum 'QTime::TimeFlag' of Qt, with the 1 names Qt gives in it."""
-
-    NullTime = Kee[int](-1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,26 +219,12 @@ class QTime(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTime, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  mds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @mds.GET
-  def _getMds(self) -> int:
-    """
-    Reads Qt's data member 'int QTime::mds'.
-    """
-    #  reads the data member int QTime::mds
-    return self.uglySide.call('ritual_get_5QTime3mds')
 
   def isNull(self) -> bool:
     """
@@ -479,29 +457,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     #  int QTime::msecsSinceStartOfDay() const
     return self.uglySide.call('ritual_ZNK5QTime20msecsSinceStartOfDayEv')
 
-  def ds(self) -> int:
-    """
-    Calls Qt's 'int QTime::ds() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtime.html#ds
-    """
-    #  int QTime::ds() const
-    return self.uglySide.call('ritual_ZNK5QTime2dsEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @mds.SET
-  def _setMds(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTime::mds'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('mds', value, int)
-    #  writes the data member int QTime::mds
-    self.uglySide.call('ritual_set_5QTime3mds', value)
 
   @overload(int, int, int)
   @overload(int, int, int, int)
@@ -757,25 +715,6 @@ class QTime(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  def __init__(self, ms: int) -> None:
-    """
-    Notes what was given, for Qt's 'QTime::QTime(int ms)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtime.html#QTime
-
-    Parameters
-    ----------
-
-    ms : int
-      Passed on as it is.
-    """
-    #  QTime::QTime(int ms)
-    self._noteCreation(QTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTimeC1Ei', ms,
-    ))
 
   @overload()
   def __init__(self) -> None:

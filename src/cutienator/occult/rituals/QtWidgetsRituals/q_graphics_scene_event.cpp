@@ -5,6 +5,7 @@
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicssceneevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsSceneEvent that Python can take functions over in. Every QGraphicsSceneEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsSceneEventCall0 call = reinterpret_cast<CuteQGraphicsSceneEventCall0>(taken[0]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsSceneEventCall0 cuteCall = reinterpret_cast<CuteQGraphicsSceneEventCall0>(taken[0]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -42,10 +43,10 @@ public:
   //  QEvent *QEvent::clone() const
   QEvent *clone() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsSceneEventCall1 call = reinterpret_cast<CuteQGraphicsSceneEventCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QEvent *>(given);
+      int cuteHandled = 0;
+      CuteQGraphicsSceneEventCall1 cuteCall = reinterpret_cast<CuteQGraphicsSceneEventCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QEvent *>(cuteGiven);
     }
     return QEvent::clone();
   }
@@ -126,18 +127,6 @@ bool ritual_take_QGraphicsSceneEvent(
     void *call) {
   return static_cast<CuteQGraphicsSceneEvent *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
 
 //  the QMetaType of QGraphicsSceneEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

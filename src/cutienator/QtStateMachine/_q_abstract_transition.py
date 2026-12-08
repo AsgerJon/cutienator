@@ -634,22 +634,6 @@ class QAbstractTransition(QObject):
       ritual = 'ritual_own_ZN19QAbstractTransition5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAbstractTransitionPrivate *QAbstractTransition::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstracttransition.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAbstractTransitionPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QAbstractTransitionPrivate *QAbstractTransition::d_func()
-    return self.uglySide.call('ritual_ZN19QAbstractTransition6d_funcEv')
-
   def bindableTransitionType(self) -> QBindable:
     """
     Gives the binding of the property 'transitionType', as Qt's

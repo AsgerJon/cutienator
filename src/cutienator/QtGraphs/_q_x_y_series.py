@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPoint, QPointF, QVariant
   from ..QtGui import QColor
   from ..QtQml import QQmlComponent
-  from ..QtCharts import QXYSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +32,6 @@ else:
   QPointF = WAIT['QPointF']
   QQmlComponent = WAIT['QQmlComponent']
   QVariant = WAIT['QVariant']
-  QXYSeriesPrivate = WAIT['QXYSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,7 +50,7 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 62 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 61 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'insert', 'clear', 'at', 'find', 'removeMultiple', 'take', 'points',
   '__lshift__', 'setColor', 'color', 'setSelectedColor', 'selectedColor',
   'count', 'values', 'setValues', 'isPointSelected', 'selectPoint',
@@ -66,8 +64,8 @@ class QXYSeries(QAbstractSeries):
   'pointDelegateChanged', 'draggableChanged', 'seriesUpdated',
   'countChanged', 'clicked', 'doubleClicked', 'pressed', 'released',
   'valuesChanged', 'valueMappingChanged', 'valueMinChanged',
-  'stepSizeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'stepSizeChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,13 +78,11 @@ class QXYSeries(QAbstractSeries):
     C++ QXYSeries.
   - Qt's 'void QXYSeries::qt_qmlMarker_uncreatable()': one of Qt's own inner
     workings.
-  - Qt's 'const QXYSeriesPrivate *QXYSeries::d_func() const': takes in Python
-    what 'QXYSeriesPrivate *QXYSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 81 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 81 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -266,8 +262,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  qsizetype QXYSeries::find(QPointF point) const
     return self.uglySide.call(
-        'ritual_ZNK9QXYSeries4findE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZNK9QXYSeries4findE7QPointF', self._valueOf(point),
     )
 
   def points(self) -> QList[QPointF]:
@@ -654,7 +649,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  QXYSeries &QXYSeries::operator<<(QPointF point)
     address = self.uglySide.call(
-        'ritual_ZN9QXYSerieslsE7QPointF', self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSerieslsE7QPointF', self._valueOf(point),
     )
     return QXYSeries._cuteAt(address)
 
@@ -699,37 +694,6 @@ class QXYSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QXYSeriesPrivate)
-  @overload(QXYSeriesPrivate, QObject)
-  @overload(QXYSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QXYSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QXYSeries::QXYSeries(QXYSeriesPrivate
-    &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#QXYSeries
-
-    Parameters
-    ----------
-
-    dd : QXYSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QXYSeries, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -786,8 +750,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::append(QPointF point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries6appendE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries6appendE7QPointF', self._valueOf(point),
     )
 
   @overload(QList[QPointF])
@@ -867,8 +830,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::replace(QPointF oldPoint, QPointF newPoint)
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceE7QPointFS0_',
-        self._valueOf(oldPoint, 'QPointF'), self._valueOf(newPoint,
-        'QPointF'),
+        self._valueOf(oldPoint), self._valueOf(newPoint),
     )
 
   @overload(int, float, float)
@@ -914,7 +876,7 @@ class QXYSeries(QAbstractSeries):
     #  void QXYSeries::replace(qsizetype index, QPointF newPoint)
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceEx7QPointF',
-        index, self._valueOf(newPoint, 'QPointF'),
+        index, self._valueOf(newPoint),
     )
 
   @overload(QList[QPointF])
@@ -973,8 +935,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::remove(QPointF point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries6removeE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries6removeE7QPointF', self._valueOf(point),
     )
 
   @overload(int)
@@ -1012,8 +973,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::insert(qsizetype index, QPointF point)
     self.uglySide.call(
-        'ritual_ZN9QXYSeries6insertEx7QPointF',
-        index, self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries6insertEx7QPointF', index, self._valueOf(point),
     )
 
   def clear(self) -> None:
@@ -1063,7 +1023,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  bool QXYSeries::take(QPointF point)
     return self.uglySide.call(
-        'ritual_ZN9QXYSeries4takeE7QPointF', self._valueOf(point, 'QPointF'),
+        'ritual_ZN9QXYSeries4takeE7QPointF', self._valueOf(point),
     )
 
   @overload(int)
@@ -1513,21 +1473,3 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::stepSizeChanged(qreal newStepSize)
     self.uglySide.call('ritual_ZN9QXYSeries15stepSizeChangedEd', newStepSize)
-
-  def d_func(self) -> Optional[QXYSeriesPrivate]:
-    """
-    Calls Qt's 'QXYSeriesPrivate *QXYSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXYSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXYSeriesPrivate *QXYSeries::d_func()
-    address = self.uglySide.call('ritual_ZN9QXYSeries6d_funcEv')
-    from ..QtCharts import QXYSeriesPrivate
-    return QXYSeriesPrivate._cuteAt(address)

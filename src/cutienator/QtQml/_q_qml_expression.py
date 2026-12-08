@@ -20,14 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QQmlContext, QQmlEngine, QQmlError, QQmlExpressionPrivate
-  from . import QQmlScriptString
+  from . import QQmlContext, QQmlEngine, QQmlError, QQmlScriptString
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlContext = WAIT['QQmlContext']
-  QQmlExpressionPrivate = WAIT['QQmlExpressionPrivate']
   QQmlScriptString = WAIT['QQmlScriptString']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,12 +45,12 @@ class QQmlExpression(QObject):
   -----------
 
   Every function of Qt's QQmlExpression that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'engine', 'context',
+  call so far, 18 names in all: 'metaObject', 'tr', 'engine', 'context',
   'expression', 'setExpression', 'notifyOnValueChanged',
   'setNotifyOnValueChanged', 'sourceFile', 'lineNumber', 'columnNumber',
   'setSourceLocation', 'scopeObject', 'hasError', 'clearError', 'error',
-  'evaluate', 'valueChanged', 'd_func'. It can be made from Python, in 4
-  ways; see '__init__'.
+  'evaluate', 'valueChanged'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +61,11 @@ class QQmlExpression(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlExpression::~QQmlExpression()': the destructor: Python never
     removes a C++ QQmlExpression.
-  - Qt's 'const QQmlExpressionPrivate *QQmlExpression::d_func() const': takes
-    in Python what 'QQmlExpressionPrivate *QQmlExpression::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 31 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -469,8 +465,8 @@ class QQmlExpression(QObject):
     self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlExpressionC1EP11QQmlContextP7QObjectRK7QStringS3_',
-        self._addressOf(a0), self._addressOf(a1, 'QObject'), a2,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(a0), self._addressOf(a1), a2,
+        self._addressOf(parent),
     ))
 
   @overload(QQmlScriptString)
@@ -527,41 +523,8 @@ class QQmlExpression(QObject):
         'QtQml',
         'ritual_ZN14QQmlExpressionC1ERK16QQmlScriptStringP11QQmlContextP7QO'
         'bjectS6_',
-        self._valueOf(a0), self._addressOf(a1), self._addressOf(a2,
-        'QObject'), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QQmlExpressionPrivate, QObject)
-  @overload(QQmlExpressionPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQmlExpressionPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
-
-    Parameters
-    ----------
-
-    dd : QQmlExpressionPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QQmlExpression, lambda: Rituals.callFrom(
-        'QtQml',
-        'ritual_ZN14QQmlExpressionC1ER21QQmlExpressionPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._valueOf(a0), self._addressOf(a1), self._addressOf(a2),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,21 +587,3 @@ class QQmlExpression(QObject):
     """
     #  void QQmlExpression::valueChanged()
     self.uglySide.call('ritual_ZN14QQmlExpression12valueChangedEv')
-
-  def d_func(self) -> Optional[QQmlExpressionPrivate]:
-    """
-    Calls Qt's 'QQmlExpressionPrivate *QQmlExpression::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlExpressionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlExpressionPrivate *QQmlExpression::d_func()
-    address = self.uglySide.call('ritual_ZN14QQmlExpression6d_funcEv')
-    from . import QQmlExpressionPrivate
-    return QQmlExpressionPrivate._cuteAt(address)

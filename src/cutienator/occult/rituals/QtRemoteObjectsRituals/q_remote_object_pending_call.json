@@ -32,9 +32,6 @@
     "ritual_ZN24QRemoteObjectPendingCall17fromCompletedCallERK8QVariant": [
       "address", "address"
     ],
-    "ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObjectPendingCallData": [
-      "address", "address"
-    ],
     "ritual_meta_type_QRemoteObjectPendingCall": ["address"],
     "ritual_map_meta_type_QHash_int_QRemoteObjectPendingCall": ["address"],
     "ritual_map_meta_association_QHash_int_QRemoteObjectPendingCall": [

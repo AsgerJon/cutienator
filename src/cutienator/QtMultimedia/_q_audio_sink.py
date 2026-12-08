@@ -173,28 +173,12 @@ class QAudioSink(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioSink, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPlatformAudioSink]:
-    """
-    Reads Qt's data member 'QPlatformAudioSink * QAudioSink::d'.
-    """
-    #  reads the data member QPlatformAudioSink * QAudioSink::d
-    address = self.uglySide.call('ritual_get_10QAudioSink1d')
-    from . import QPlatformAudioSink
-    return QPlatformAudioSink._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -353,18 +337,6 @@ class QAudioSink(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QPlatformAudioSink) -> None:
-    """
-    Writes Qt's data member 'QPlatformAudioSink * QAudioSink::d'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPlatformAudioSink
-    if not isinstance(value, (QPlatformAudioSink, NoneType)):
-      raise TypeException('d', value, QPlatformAudioSink, NoneType)
-    #  writes the data member QPlatformAudioSink * QAudioSink::d
-    self.uglySide.call('ritual_set_10QAudioSink1d', self._addressOf(value))
-
   @overload(int)
   def setBufferSize(self, bytes: int) -> None:
     """
@@ -481,7 +453,7 @@ class QAudioSink(QObject):
       format = QAudioFormat()
     self._noteCreation(QAudioSink, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN10QAudioSinkC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject'),
+        self._valueOf(format), self._addressOf(parent),
     ))
 
   @overload(QAudioDevice)
@@ -526,7 +498,7 @@ class QAudioSink(QObject):
         'QtMultimedia',
         'ritual_ZN10QAudioSinkC1ERK12QAudioDeviceRK12QAudioFormatP7QObject',
         self._valueOf(audioDeviceInfo), self._valueOf(format),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

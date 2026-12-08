@@ -58,14 +58,19 @@
       "bool", "address", "address", "bool"
     ],
     "ritual_ZN16QXmlSimpleReader13parseContinueEv": ["bool", "address"],
-    "ritual_ZN16QXmlSimpleReader6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QXmlSimpleReader6d_funcEv": ["address", "address"],
     "ritual_take_QXmlSimpleReader": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QXmlSimpleReader": ["address"],
+    "ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb": [
+      "bool", "address", "text", "address"
+    ],
     "ritual_own_ZN16QXmlSimpleReader10setFeatureERK7QStringb": [
       "nothing", "address", "text", "bool"
     ],
     "ritual_own_ZNK16QXmlSimpleReader10hasFeatureERK7QString": [
       "bool", "address", "text"
+    ],
+    "ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb": [
+      "address", "address", "text", "address"
     ],
     "ritual_own_ZN16QXmlSimpleReader11setPropertyERK7QStringPv": [
       "nothing", "address", "text", "address"
@@ -116,13 +121,6 @@
     "ritual_own_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb": [
       "bool", "address", "address", "bool"
     ],
-    "ritual_own_ZN16QXmlSimpleReader13parseContinueEv": ["bool", "address"],
-    "ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb": [
-      "bool", "address", "text", "address"
-    ],
-    "ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb": [
-      "address", "address", "text", "address"
-    ],
-    "ritual_meta_type_QXmlSimpleReader": ["address"]
+    "ritual_own_ZN16QXmlSimpleReader13parseContinueEv": ["bool", "address"]
   }
 }

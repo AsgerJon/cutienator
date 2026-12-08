@@ -50,8 +50,6 @@
     "ritual_ZrsR11QDataStreamR15QCanvasGradient": [
       "address", "address", "address"
     ],
-    "ritual_get_15QCanvasGradient7m_brush": ["address", "address"],
-    "ritual_set_15QCanvasGradient7m_brush": ["nothing", "address", "address"],
     "ritual_meta_type_QCanvasGradient": ["address"]
   }
 }

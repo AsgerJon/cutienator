@@ -4,8 +4,6 @@
     "QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QQmlSA12DocumentEdit6d_funcEv": ["address", "address"],
-    "ritual_ZNK6QQmlSA12DocumentEdit6d_funcEv": ["address", "address"],
     "ritual_ZN6QQmlSAeqERKNS_12DocumentEditES2_": [
       "bool", "address", "address"
     ],
@@ -27,14 +25,16 @@
     "ritual_ZNK6QQmlSA12DocumentEdit8filenameEv": ["text", "address"],
     "ritual_ZNK6QQmlSA12DocumentEdit8locationEv": ["address", "address"],
     "ritual_ZNK6QQmlSA12DocumentEdit11replacementEv": ["text", "address"],
+    "ritual_meta_type_QQmlSA_DocumentEdit": ["address"],
     "ritual_list_make_QQmlSA__DocumentEdit": ["address"],
-    "ritual_list_add_QQmlSA__DocumentEdit": ["nothing", "address", "address"],
+    "ritual_list_add_QQmlSA__DocumentEdit": [
+      "nothing", "address", "address"
+    ],
     "ritual_list_size_QQmlSA__DocumentEdit": ["long long", "address"],
     "ritual_list_at_QQmlSA__DocumentEdit": [
       "address", "address", "long long"
     ],
     "ritual_list_drop_QQmlSA__DocumentEdit": ["nothing", "address"],
-    "ritual_meta_type_QQmlSA_DocumentEdit": ["address"],
     "ritual_list_meta_type_QQmlSA__DocumentEdit": ["address"],
     "ritual_list_meta_sequence_QQmlSA__DocumentEdit": ["address"]
   }

@@ -4,6 +4,7 @@
 #include <QtBluetooth/qbluetoothaddress.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QBluetoothHostInfo::QBluetoothHostInfo()
 extern "C" Q_DECL_EXPORT
@@ -79,27 +80,10 @@ void ritual_ZN18QBluetoothHostInfo7setNameERK7QString(
   self->setName(*name);
 }
 
-//  bool QBluetoothHostInfo::equals(const QBluetoothHostInfo &a, const
-//      QBluetoothHostInfo &b)
+//  the QMetaType of QBluetoothHostInfo, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-bool ritual_ZN18QBluetoothHostInfo6equalsERKS_S1_(
-    const QBluetoothHostInfo *a,
-    const QBluetoothHostInfo *b) {
-  return QBluetoothHostInfo::equals(*a, *b);
-}
-
-//  QBluetoothHostInfoPrivate *QBluetoothHostInfo::d_func()
-extern "C" Q_DECL_EXPORT
-QBluetoothHostInfoPrivate *ritual_ZN18QBluetoothHostInfo6d_funcEv(
-    QBluetoothHostInfo *self) {
-  return self->d_func();
-}
-
-//  const QBluetoothHostInfoPrivate *QBluetoothHostInfo::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBluetoothHostInfoPrivate *ritual_ZNK18QBluetoothHostInfo6d_funcEv(
-    const QBluetoothHostInfo *self) {
-  return self->d_func();
+QMetaType *ritual_meta_type_QBluetoothHostInfo() {
+  return new QMetaType(QMetaType::fromType<QBluetoothHostInfo>());
 }
 
 //  QList<QBluetoothHostInfo>::QList()
@@ -136,39 +120,6 @@ QBluetoothHostInfo *ritual_list_at_QBluetoothHostInfo(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QBluetoothHostInfo(QList<QBluetoothHostInfo> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QBluetoothHostInfoPrivate *
-//      QBluetoothHostInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-QBluetoothHostInfoPrivate *ritual_get_18QBluetoothHostInfo5d_ptr(
-    QBluetoothHostInfo *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QBluetoothHostInfoPrivate *
-//      QBluetoothHostInfo::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QBluetoothHostInfo5d_ptr(
-    QBluetoothHostInfo *self,
-    QBluetoothHostInfoPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QBluetoothHostInfo, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QBluetoothHostInfo() {
-  return new QMetaType(QMetaType::fromType<QBluetoothHostInfo>());
 }
 
 //  the QMetaType of QList<QBluetoothHostInfo>, as QMetaType::fromType gives

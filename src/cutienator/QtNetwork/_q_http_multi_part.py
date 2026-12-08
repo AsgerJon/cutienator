@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QHttpMultiPartPrivate, QHttpPart
+  from . import QHttpPart
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,9 +45,9 @@ class QHttpMultiPart(QObject):
   -----------
 
   Every function of Qt's QHttpMultiPart that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'append',
-  'setContentType', 'boundary', 'setBoundary', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'append',
+  'setContentType', 'boundary', 'setBoundary'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,13 +58,11 @@ class QHttpMultiPart(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHttpMultiPart::~QHttpMultiPart()': the destructor: Python never
     removes a C++ QHttpMultiPart.
-  - Qt's 'const QHttpMultiPartPrivate *QHttpMultiPart::d_func() const': takes
-    in Python what 'QHttpMultiPartPrivate *QHttpMultiPart::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 17 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -280,7 +278,7 @@ class QHttpMultiPart(QObject):
     #  QHttpMultiPart::QHttpMultiPart(QObject *parent)
     self._noteCreation(QHttpMultiPart, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN14QHttpMultiPartC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(ContentType)
@@ -313,7 +311,7 @@ class QHttpMultiPart(QObject):
     self._noteCreation(QHttpMultiPart, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN14QHttpMultiPartC1ENS_11ContentTypeEP7QObject',
-        contentType.value, self._addressOf(parent, 'QObject'),
+        contentType.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,21 +353,3 @@ class QHttpMultiPart(QObject):
         'ritual_ZN14QHttpMultiPart6appendERK9QHttpPart',
         self._valueOf(httpPart),
     )
-
-  def d_func(self) -> Optional[QHttpMultiPartPrivate]:
-    """
-    Calls Qt's 'QHttpMultiPartPrivate *QHttpMultiPart::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpmultipart.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpMultiPartPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpMultiPartPrivate *QHttpMultiPart::d_func()
-    address = self.uglySide.call('ritual_ZN14QHttpMultiPart6d_funcEv')
-    from . import QHttpMultiPartPrivate
-    return QHttpMultiPartPrivate._cuteAt(address)

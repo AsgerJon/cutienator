@@ -39,9 +39,6 @@
     "ritual_ZNK10QtTaskTree9GroupItem11taskHandlerEv": [
       "address", "address"
     ],
-    "ritual_ZN10QtTaskTree9GroupItemC1ERKNS_11StorageBaseE": [
-      "address", "address"
-    ],
     "ritual_drop_QtTaskTree_GroupItem__QtTaskTree_GroupItem_TaskHandler": [
       "nothing", "address"
     ],

@@ -54,12 +54,6 @@
     "ritual_ZN10Qt3DRendereqERKNS_18QTextureDataUpdateES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender18QTextureDataUpdate6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender18QTextureDataUpdate6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DRender_QTextureDataUpdate__Qt3DRender_QTextureImageDataPtr": [
       "nothing", "address"
     ],

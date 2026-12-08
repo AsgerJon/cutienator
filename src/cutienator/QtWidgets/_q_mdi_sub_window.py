@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QCloseEvent, QContextMenuEvent, QFocusEvent, QHideEvent
   from ..QtGui import QKeyEvent, QMouseEvent, QMoveEvent, QPaintEvent
   from ..QtGui import QResizeEvent, QShowEvent
-  from . import QMdiArea, QMdiSubWindowPrivate, QMenu
+  from . import QMdiArea, QMenu
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -60,7 +60,7 @@ class QMdiSubWindow(QWidget):
   -----------
 
   Every function of Qt's QMdiSubWindow that has a ritual and that Python can
-  call so far, 43 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 42 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSizeHint', 'setWidget', 'widget', 'maximizedButtonsWidget',
   'maximizedSystemMenuIconWidget', 'isShaded', 'setOption', 'testOption',
   'setKeyboardSingleStep', 'keyboardSingleStep', 'setKeyboardPageStep',
@@ -70,8 +70,8 @@ class QMdiSubWindow(QWidget):
   'closeEvent', 'leaveEvent', 'resizeEvent', 'timerEvent', 'moveEvent',
   'paintEvent', 'mousePressEvent', 'mouseDoubleClickEvent',
   'mouseReleaseEvent', 'mouseMoveEvent', 'keyPressEvent', 'contextMenuEvent',
-  'focusInEvent', 'focusOutEvent', 'childEvent', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'focusInEvent', 'focusOutEvent', 'childEvent'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,13 +82,11 @@ class QMdiSubWindow(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMdiSubWindow::~QMdiSubWindow()': the destructor: Python never
     removes a C++ QMdiSubWindow.
-  - Qt's 'const QMdiSubWindowPrivate *QMdiSubWindow::d_func() const': takes
-    in Python what 'QMdiSubWindowPrivate *QMdiSubWindow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 52 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 52 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -670,7 +668,7 @@ class QMdiSubWindow(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QMdiSubWindow11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
 
   @overload(QEvent)
@@ -1089,24 +1087,6 @@ class QMdiSubWindow(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QMdiSubWindow10childEventEP11QChildEvent'
     self.uglySide.call(ritual, self._addressOf(childEvent))
-
-  def d_func(self) -> Optional[QMdiSubWindowPrivate]:
-    """
-    Calls Qt's 'QMdiSubWindowPrivate *QMdiSubWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmdisubwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMdiSubWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMdiSubWindowPrivate *QMdiSubWindow::d_func()
-    address = self.uglySide.call('ritual_ZN13QMdiSubWindow6d_funcEv')
-    from . import QMdiSubWindowPrivate
-    return QMdiSubWindowPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QMdiSubWindow *>': the list of QMdiSubWindow, which

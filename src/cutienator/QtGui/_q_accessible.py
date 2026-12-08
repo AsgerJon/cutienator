@@ -1646,7 +1646,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible25installActivationObserverEPNS_18Activation'
         'ObserverE',
-        CuteMixin._addressOf(observer, 'QAccessible::ActivationObserver'),
+        CuteMixin._addressOf(observer),
     )
 
   @staticmethod
@@ -1674,7 +1674,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible24removeActivationObserverEPNS_18ActivationO'
         'bserverE',
-        CuteMixin._addressOf(observer, 'QAccessible::ActivationObserver'),
+        CuteMixin._addressOf(observer),
     )
 
   @staticmethod
@@ -1709,7 +1709,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QAccessible24queryAccessibleInterfaceEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(object),
     )
     from . import QAccessibleInterface
     return QAccessibleInterface._cuteAt(address)
@@ -1733,7 +1733,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  Id QAccessible::uniqueId(QAccessibleInterface *iface)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN11QAccessible8uniqueIdEP20QAccessibleInterface',
-        CuteMixin._addressOf(iface, 'QAccessibleInterface'),
+        CuteMixin._addressOf(iface),
     )
 
   @staticmethod
@@ -1792,7 +1792,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible27registerAccessibleInterfaceEP20QAccessible'
         'Interface',
-        CuteMixin._addressOf(iface, 'QAccessibleInterface'),
+        CuteMixin._addressOf(iface),
     )
 
   @staticmethod
@@ -1887,7 +1887,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  void QAccessible::setRootObject(QObject *object)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN11QAccessible13setRootObjectEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -1950,19 +1950,6 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QAccessible::QAccessible()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaccessible.html#QAccessible
-    """
-    #  QAccessible::QAccessible()
-    self._noteCreation(QAccessible, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QAccessibleC1Ev',
-    ))
 
   @overload(THIS)
   def __init__(self, other: QAccessible) -> None:

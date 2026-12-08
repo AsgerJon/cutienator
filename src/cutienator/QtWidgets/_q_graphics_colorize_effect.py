@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QPainter
-  from . import QGraphicsColorizeEffectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,9 +45,9 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
   -----------
 
   Every function of Qt's QGraphicsColorizeEffect that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'color',
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'color',
   'strength', 'setColor', 'setStrength', 'colorChanged', 'strengthChanged',
-  'draw', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'draw'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +58,11 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsColorizeEffect::~QGraphicsColorizeEffect()': the
     destructor: Python never removes a C++ QGraphicsColorizeEffect.
-  - Qt's 'const QGraphicsColorizeEffectPrivate
-    *QGraphicsColorizeEffect::d_func() const': takes in Python what
-    'QGraphicsColorizeEffectPrivate *QGraphicsColorizeEffect::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 19 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -298,7 +293,7 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
     #  QGraphicsColorizeEffect::QGraphicsColorizeEffect(QObject *parent)
     self._noteCreation(QGraphicsColorizeEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QGraphicsColorizeEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,25 +378,3 @@ class QGraphicsColorizeEffect(QGraphicsEffect):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QGraphicsColorizeEffect4drawEP8QPainter'
     self.uglySide.call(ritual, self._addressOf(painter))
-
-  def d_func(self) -> Optional[QGraphicsColorizeEffectPrivate]:
-    """
-    Calls Qt's 'QGraphicsColorizeEffectPrivate
-    *QGraphicsColorizeEffect::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicscolorizeeffect.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsColorizeEffectPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsColorizeEffectPrivate *QGraphicsColorizeEffect::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN23QGraphicsColorizeEffect6d_funcEv',
-    )
-    from . import QGraphicsColorizeEffectPrivate
-    return QGraphicsColorizeEffectPrivate._cuteAt(address)

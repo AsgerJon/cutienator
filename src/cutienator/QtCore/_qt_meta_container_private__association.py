@@ -22,7 +22,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from . import QMetaAssociation, QMetaType, QVariant, QtMetaContainerPrivate
+  from . import QMetaAssociation, QMetaType, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;

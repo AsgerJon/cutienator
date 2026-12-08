@@ -22,10 +22,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject
   from . import QAbstractNetworkCache, QAuthenticator, QHstsPolicy
-  from . import QHttpMultiPart, QNetworkAccessManagerPrivate
-  from . import QNetworkCookieJar, QNetworkProxy, QNetworkProxyFactory
-  from . import QNetworkReply, QSslConfiguration, QSslError
-  from . import QSslPreSharedKeyAuthenticator
+  from . import QHttpMultiPart, QNetworkCookieJar, QNetworkProxy
+  from . import QNetworkProxyFactory, QNetworkReply, QSslConfiguration
+  from . import QSslError, QSslPreSharedKeyAuthenticator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -61,7 +60,7 @@ class QNetworkAccessManager(QObject):
   -----------
 
   Every function of Qt's QNetworkAccessManager that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr',
+  Python can call so far, 42 names in all: 'metaObject', 'tr',
   'supportedSchemes', 'clearAccessCache', 'clearConnectionCache', 'proxy',
   'setProxy', 'proxyFactory', 'setProxyFactory', 'cache', 'setCache',
   'cookieJar', 'setCookieJar', 'setStrictTransportSecurityEnabled',
@@ -74,8 +73,8 @@ class QNetworkAccessManager(QObject):
   'setTransferTimeout', 'transferTimeoutAsDuration',
   'proxyAuthenticationRequired', 'authenticationRequired', 'finished',
   'encrypted', 'sslErrors', 'preSharedKeyAuthenticationRequired',
-  'createRequest', 'supportedSchemesImplementation', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'createRequest', 'supportedSchemesImplementation'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,14 +89,11 @@ class QNetworkAccessManager(QObject):
     QNetworkAccessManager::setTransferTimeout(std::chrono::milliseconds
     duration)': takes in Python what 'void
     QNetworkAccessManager::setTransferTimeout(int timeout)' takes.
-  - Qt's 'const QNetworkAccessManagerPrivate *QNetworkAccessManager::d_func()
-    const': takes in Python what 'QNetworkAccessManagerPrivate
-    *QNetworkAccessManager::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 62 functions Qt declares: 2 not a gap.
+  4 of the 62 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -714,7 +710,7 @@ class QNetworkAccessManager(QObject):
     #  QNetworkAccessManager::QNetworkAccessManager(QObject *parent)
     self._noteCreation(QNetworkAccessManager, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QNetworkAccessManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1797,22 +1793,3 @@ class QNetworkAccessManager(QObject):
     )
     from . import QNetworkReply
     return QNetworkReply._cuteAt(address)
-
-  def d_func(self) -> Optional[QNetworkAccessManagerPrivate]:
-    """
-    Calls Qt's 'QNetworkAccessManagerPrivate
-    *QNetworkAccessManager::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnetworkaccessmanager.html#d_func
-
-    Returns
-    -------
-
-    Optional[QNetworkAccessManagerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNetworkAccessManagerPrivate *QNetworkAccessManager::d_func()
-    address = self.uglySide.call('ritual_ZN21QNetworkAccessManager6d_funcEv')
-    from . import QNetworkAccessManagerPrivate
-    return QNetworkAccessManagerPrivate._cuteAt(address)

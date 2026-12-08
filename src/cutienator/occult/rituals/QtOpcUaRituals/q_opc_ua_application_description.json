@@ -59,6 +59,8 @@
     "ritual_ZN28QOpcUaApplicationDescription16setDiscoveryUrlsERK5QListI7QStringE": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaApplicationDescription": ["address"],
+    "ritual_method_list_QOpcUaApplicationDescription": ["address"],
     "ritual_list_make_QOpcUaApplicationDescription": ["address"],
     "ritual_list_add_QOpcUaApplicationDescription": [
       "nothing", "address", "address"
@@ -70,8 +72,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaApplicationDescription": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaApplicationDescription": ["address"],
-    "ritual_method_list_QOpcUaApplicationDescription": ["address"],
     "ritual_list_meta_type_QOpcUaApplicationDescription": ["address"],
     "ritual_list_meta_sequence_QOpcUaApplicationDescription": ["address"]
   }

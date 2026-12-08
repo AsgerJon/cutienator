@@ -1,9 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qopenglcontext.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 4. Kept as it is when the
-//  generator runs again. Changes made here are lost, save
-//  ritual_cute_open_g_l_context_set_texture_functions, written by hand on
-//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  generator runs again.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglcontext.h>
@@ -268,19 +266,7 @@ QString *ritual_ZN14QOpenGLContext2trEPKcS1_i(
   return new QString(QOpenGLContext::tr(s, c, n));
 }
 
-//  QOpenGLContextPrivate *QOpenGLContext::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLContextPrivate *ritual_ZN14QOpenGLContext6d_funcEv(
-    QOpenGLContext *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLContextPrivate *QOpenGLContext::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLContextPrivate *ritual_ZNK14QOpenGLContext6d_funcEv(
-    const QOpenGLContext *self) {
-  return self->d_func();
-}
 
 //  QOpenGLContext::QOpenGLContext(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -425,19 +411,7 @@ bool ritual_ZN14QOpenGLContext10areSharingEPS_S0_(
   return QOpenGLContext::areSharing(first, second);
 }
 
-//  QPlatformOpenGLContext *QOpenGLContext::handle() const
-extern "C" Q_DECL_EXPORT
-QPlatformOpenGLContext *ritual_ZNK14QOpenGLContext6handleEv(
-    const QOpenGLContext *self) {
-  return self->handle();
-}
 
-//  QPlatformOpenGLContext *QOpenGLContext::shareHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformOpenGLContext *ritual_ZNK14QOpenGLContext11shareHandleEv(
-    const QOpenGLContext *self) {
-  return self->shareHandle();
-}
 
 //  QOpenGLFunctions *QOpenGLContext::functions() const
 extern "C" Q_DECL_EXPORT
@@ -508,53 +482,8 @@ void ritual_ZN14QOpenGLContext18aboutToBeDestroyedEv(QOpenGLContext *self) {
   self->aboutToBeDestroyed();
 }
 
-//  QOpenGLTextureHelper *QOpenGLContext::textureFunctions() const
-extern "C" Q_DECL_EXPORT
-QOpenGLTextureHelper *ritual_ZNK14QOpenGLContext16textureFunctionsEv(
-    const QOpenGLContext *self) {
-  return self->textureFunctions();
-}
 
-//  void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
-//      *textureFuncs, std::function<void ()> destroyCallback)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QOpenGLContext19setTextureFunctionsEP20QOpenGLTextureHelperSt8functionIFvvEE(
-    QOpenGLContext *self,
-    QOpenGLTextureHelper *textureFuncs,
-    const std::function<void ()> *destroyCallback) {
-  self->setTextureFunctions(textureFuncs, *destroyCallback);
-}
 
-//  Written by hand on 2026-12-06, for QOpenGLContext.setTextureFunctions:
-//  Qt's function with a std::function around two functions of C that
-//  Python hands over, or an empty one where 'call' is no function. Qt
-//  keeps the std::function with the context and calls it once, at
-//  'destroy', which the destructor calls too, and then lets go of it; it
-//  lets go of it uncalled when the context is handed another. 'call' is
-//  called with 'key' when Qt calls the std::function; 'drop' with 'key'
-//  when the last copy of it goes, so Python holds its function exactly as
-//  long. The shared pointer counts the copies, as C++ copies the
-//  std::function on its way in.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_open_g_l_context_set_texture_functions(
-    QOpenGLContext *self,
-    QOpenGLTextureHelper *textureFuncs,
-    void (*call)(void *),
-    void (*drop)(void *),
-    void *key) {
-  std::function<void()> destroyCallback;
-  if (call) {
-    std::shared_ptr<void> held(key, drop);
-    destroyCallback = [call, held]() { call(held.get()); };
-  }
-  self->setTextureFunctions(textureFuncs, destroyCallback);
-}
-
-//  void QOpenGLContext::destroy()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QOpenGLContext7destroyEv(QOpenGLContext *self) {
-  self->destroy();
-}
 
 //  a Python function taken by a CuteQOpenGLContext, for the function named
 //      by the key

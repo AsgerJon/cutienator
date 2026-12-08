@@ -234,7 +234,7 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
     self._noteCreation(QAccessibleTextRemoveEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibleTextRemoveEventC1EP7QObjectiRK7QString',
-        self._addressOf(obj, 'QObject'), position, text,
+        self._addressOf(obj), position, text,
     ))
 
   @overload(QAccessibleInterface, int, str)
@@ -272,7 +272,7 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
         'QtGui',
         'ritual_ZN26QAccessibleTextRemoveEventC1EP20QAccessibleInterfaceiRK'
         '7QString',
-        self._addressOf(iface, 'QAccessibleInterface'), position, text,
+        self._addressOf(iface), position, text,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

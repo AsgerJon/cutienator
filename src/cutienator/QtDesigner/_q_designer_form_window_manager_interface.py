@@ -983,7 +983,7 @@ class QDesignerFormWindowManagerInterface(QObject):
         QDesignerFormWindowManagerInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

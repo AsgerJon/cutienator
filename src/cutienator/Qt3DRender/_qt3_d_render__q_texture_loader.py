@@ -44,10 +44,9 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureLoader that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'source',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr', 'source',
   'isMirrored', 'setSource', 'setMirrored', 'sourceChanged',
-  'mirroredChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'mirroredChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +57,11 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTextureLoader::~QTextureLoader()': the destructor:
     Python never removes a C++ Qt3DRender::QTextureLoader.
-  - Qt's 'const QTextureLoaderPrivate *Qt3DRender::QTextureLoader::d_func()
-    const': takes in Python what 'QTextureLoaderPrivate
-    *Qt3DRender::QTextureLoader::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -355,23 +351,3 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender14QTextureLoader15mirroredChangedEb', mirrored,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QTextureLoaderPrivate]:
-    """
-    Calls Qt's 'QTextureLoaderPrivate *Qt3DRender::QTextureLoader::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtextureloader.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QTextureLoaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextureLoaderPrivate *Qt3DRender::QTextureLoader::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QTextureLoader6d_funcEv',
-    )
-    return Qt3DRender.QTextureLoaderPrivate._cuteAt(address)

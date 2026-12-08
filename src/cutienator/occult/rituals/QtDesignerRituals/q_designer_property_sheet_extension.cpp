@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerPropertySheetExtension that Python can take functions over in. Every QDesignerPropertySheetExtension
 //  Python makes is one. Each function below asks the Python
@@ -100,186 +101,186 @@ public:
   //  int QDesignerPropertySheetExtension::count() const
   int count() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall0 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall0 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int QDesignerPropertySheetExtension::indexOf(const QString &name)
   //      const
   int indexOf(const QString &name) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall1 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall1>(taken[1]);
-      int given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall1 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QString QDesignerPropertySheetExtension::propertyName(int index)
   //      const
   QString propertyName(int index) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall2 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall2>(taken[2]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall2 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerPropertySheetExtension::propertyGroup(int index)
   //      const
   QString propertyGroup(int index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall3 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall3>(taken[3]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall3 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerPropertySheetExtension::setPropertyGroup(int index,
   //      const QString &group)
   void setPropertyGroup(int index, const QString &group) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall4 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall4>(taken[4]);
-      call(this, index, &group, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall4 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall4>(taken[4]);
+      cuteCall(this, index, &group, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerPropertySheetExtension::hasReset(int index) const
   bool hasReset(int index) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall5 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall5>(taken[5]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall5 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerPropertySheetExtension::reset(int index)
   bool reset(int index) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall6 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall6>(taken[6]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall6 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerPropertySheetExtension::isVisible(int index) const
   bool isVisible(int index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall7 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall7>(taken[7]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall7 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerPropertySheetExtension::setVisible(int index, bool b)
   void setVisible(int index, bool b) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall8 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall8>(taken[8]);
-      call(this, index, b, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall8 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall8>(taken[8]);
+      cuteCall(this, index, b, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerPropertySheetExtension::isAttribute(int index) const
   bool isAttribute(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall9 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall9>(taken[9]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall9 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerPropertySheetExtension::setAttribute(int index, bool b)
   void setAttribute(int index, bool b) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall10 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall10>(taken[10]);
-      call(this, index, b, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall10 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall10>(taken[10]);
+      cuteCall(this, index, b, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QVariant QDesignerPropertySheetExtension::property(int index) const
   QVariant property(int index) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall11 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall11>(taken[11]);
-      const QVariant * given = call(this, index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall11 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall11>(taken[11]);
+      const QVariant * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 
   //  void QDesignerPropertySheetExtension::setProperty(int index, const
   //      QVariant &value)
   void setProperty(int index, const QVariant &value) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall12 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall12>(taken[12]);
-      call(this, index, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall12 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall12>(taken[12]);
+      cuteCall(this, index, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerPropertySheetExtension::isChanged(int index) const
   bool isChanged(int index) const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall13 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall13>(taken[13]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall13 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerPropertySheetExtension::setChanged(int index, bool
   //      changed)
   void setChanged(int index, bool changed) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall14 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall14>(taken[14]);
-      call(this, index, changed, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall14 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall14>(taken[14]);
+      cuteCall(this, index, changed, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerPropertySheetExtension::isEnabled(int index) const
   bool isEnabled(int index) const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQDesignerPropertySheetExtensionCall15 call = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall15>(taken[15]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerPropertySheetExtensionCall15 cuteCall = reinterpret_cast<CuteQDesignerPropertySheetExtensionCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 };
 
@@ -439,12 +440,6 @@ bool ritual_take_QDesignerPropertySheetExtension(
     void *call) {
   return static_cast<CuteQDesignerPropertySheetExtension *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerPropertySheetExtension, as QMetaType::fromType
 //      gives it

@@ -6,6 +6,7 @@
 #include <QtSerialBus/qcansignaldescription.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QCanMessageDescription::QCanMessageDescription()
 extern "C" Q_DECL_EXPORT
@@ -196,16 +197,11 @@ QDebug *ritual_Zls6QDebugRK22QCanMessageDescription(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-#if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QCanMessageDescription::debugStreaming(QDebug dbg, const
-//      QCanMessageDescription &msg)
+//  the QMetaType of QCanMessageDescription, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN22QCanMessageDescription14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QCanMessageDescription *msg) {
-  return new QDebug(QCanMessageDescription::debugStreaming(*dbg, *msg));
+QMetaType *ritual_meta_type_QCanMessageDescription() {
+  return new QMetaType(QMetaType::fromType<QCanMessageDescription>());
 }
-#endif  // !defined(QT_NO_DEBUG_STREAM)
 
 //  QList<QCanMessageDescription>::QList()
 extern "C" Q_DECL_EXPORT
@@ -243,18 +239,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCanMessageDescription(
     QList<QCanMessageDescription> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QCanMessageDescription, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCanMessageDescription() {
-  return new QMetaType(QMetaType::fromType<QCanMessageDescription>());
 }
 
 //  the QMetaType of QList<QCanMessageDescription>, as QMetaType::fromType

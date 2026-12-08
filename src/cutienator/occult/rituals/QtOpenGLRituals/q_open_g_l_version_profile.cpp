@@ -141,22 +141,7 @@ void ritual_cute_version_profile_version(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QOpenGLVersionProfilePrivate *
-//      QOpenGLVersionProfile::d
-extern "C" Q_DECL_EXPORT
-QOpenGLVersionProfilePrivate *ritual_get_21QOpenGLVersionProfile1d(
-    QOpenGLVersionProfile *self) {
-  return self->d;
-}
 
-//  writes the data member QOpenGLVersionProfilePrivate *
-//      QOpenGLVersionProfile::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_21QOpenGLVersionProfile1d(
-    QOpenGLVersionProfile *self,
-    QOpenGLVersionProfilePrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

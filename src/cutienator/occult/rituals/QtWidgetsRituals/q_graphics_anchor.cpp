@@ -87,10 +87,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall0 call = reinterpret_cast<CuteQGraphicsAnchorCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall0 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall1 call = reinterpret_cast<CuteQGraphicsAnchorCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall1 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +113,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall2 call = reinterpret_cast<CuteQGraphicsAnchorCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall2 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall3 call = reinterpret_cast<CuteQGraphicsAnchorCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall3 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall4 call = reinterpret_cast<CuteQGraphicsAnchorCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall4 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall5 call = reinterpret_cast<CuteQGraphicsAnchorCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall5 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsAnchorCall6 call = reinterpret_cast<CuteQGraphicsAnchorCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsAnchorCall6 cuteCall = reinterpret_cast<CuteQGraphicsAnchorCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -296,27 +296,6 @@ QSizePolicy::Policy ritual_ZNK15QGraphicsAnchor10sizePolicyEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QGraphicsAnchorD1Ev(QGraphicsAnchor *self) {
   delete self;
-}
-
-//  QGraphicsAnchor::QGraphicsAnchor(QGraphicsAnchorLayout *parent)
-extern "C" Q_DECL_EXPORT
-QGraphicsAnchor *ritual_ZN15QGraphicsAnchorC1EP21QGraphicsAnchorLayout(
-    QGraphicsAnchorLayout *parent) {
-  return new CuteQGraphicsAnchor(parent);
-}
-
-//  QGraphicsAnchorPrivate *QGraphicsAnchor::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsAnchorPrivate *ritual_ZN15QGraphicsAnchor6d_funcEv(
-    QGraphicsAnchor *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsAnchorPrivate *QGraphicsAnchor::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsAnchorPrivate *ritual_ZNK15QGraphicsAnchor6d_funcEv(
-    const QGraphicsAnchor *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGraphicsAnchor, for the function named

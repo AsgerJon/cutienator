@@ -23,8 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QMetaObject, QUrl
   from ..QtNetwork import QAuthenticator, QHostAddress, QNetworkProxy
   from ..QtNetwork import QNetworkRequest, QSslConfiguration, QSslError
-  from ..QtNetwork import QSslPreSharedKeyAuthenticator, QTcpSocket
-  from . import QMaskGenerator, QWebSocketHandshakeOptions, QWebSocketPrivate
+  from ..QtNetwork import QSslPreSharedKeyAuthenticator
+  from . import QMaskGenerator, QWebSocketHandshakeOptions
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,7 +37,6 @@ else:
   QSslConfiguration = WAIT['QSslConfiguration']
   QSslError = WAIT['QSslError']
   QSslPreSharedKeyAuthenticator = WAIT['QSslPreSharedKeyAuthenticator']
-  QTcpSocket = WAIT['QTcpSocket']
   QUrl = WAIT['QUrl']
   QWebSocketHandshakeOptions = WAIT['QWebSocketHandshakeOptions']
 
@@ -58,8 +57,8 @@ class QWebSocket(QObject):
   -----------
 
   Every function of Qt's QWebSocket that has a ritual and that Python can
-  call so far, 71 names in all: 'metaObject', 'tr', 'd_func', 'abort',
-  'error', 'errorString', 'flush', 'isValid', 'localAddress', 'localPort',
+  call so far, 70 names in all: 'metaObject', 'tr', 'abort', 'error',
+  'errorString', 'flush', 'isValid', 'localAddress', 'localPort',
   'pauseMode', 'peerAddress', 'peerName', 'peerPort', 'proxy', 'setProxy',
   'setMaskGenerator', 'maskGenerator', 'readBufferSize', 'setReadBufferSize',
   'resume', 'setPauseMode', 'state', 'version', 'resourceName', 'requestUrl',
@@ -76,7 +75,7 @@ class QWebSocket(QObject):
   'binaryFrameReceived', 'textMessageReceived', 'binaryMessageReceived',
   'errorOccurred', 'pong', 'bytesWritten', 'peerVerifyError', 'sslErrors',
   'preSharedKeyAuthenticationRequired', 'alertSent', 'alertReceived',
-  'handshakeInterruptedOnError'. It can be made from Python, in 2 ways; see
+  'handshakeInterruptedOnError'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -86,15 +85,13 @@ class QWebSocket(QObject):
     inner workings.
   - Qt's 'int QWebSocket::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWebSocketPrivate *QWebSocket::d_func() const': takes in
-    Python what 'QWebSocketPrivate *QWebSocket::d_func()' takes.
   - Qt's 'QWebSocket::~QWebSocket()': the destructor: Python never removes a
     C++ QWebSocket.
 
   What has no ritual
   ------------------
 
-  4 of the 86 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 86 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -908,50 +905,7 @@ class QWebSocket(QObject):
         'QtWebSockets',
         'ritual_ZN10QWebSocketC1ERK7QStringN18QWebSocketProtocol7VersionEP7'
         'QObject',
-        origin, version.value, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QTcpSocket, QWebSocketProtocol.Version)
-  @overload(NoneType, QWebSocketProtocol.Version)
-  @overload(QTcpSocket, QWebSocketProtocol.Version, QObject)
-  @overload(QTcpSocket, QWebSocketProtocol.Version, NoneType)
-  @overload(NoneType, QWebSocketProtocol.Version, QObject)
-  @overload(NoneType, QWebSocketProtocol.Version, NoneType)
-  def __init__(
-      self,
-      pTcpSocket: Optional[QTcpSocket],
-      version: QWebSocketProtocol.Version,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QWebSocket::QWebSocket(QTcpSocket
-    *pTcpSocket, QWebSocketProtocol::Version version, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebsocket.html#QWebSocket
-
-    Parameters
-    ----------
-
-    pTcpSocket : Optional[QTcpSocket]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    version : QWebSocketProtocol.Version
-      Passed on as its number.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebSocket::QWebSocket(QTcpSocket *pTcpSocket,
-    #      QWebSocketProtocol::Version version, QObject *parent)
-    self._noteCreation(QWebSocket, lambda: Rituals.callFrom(
-        'QtWebSockets',
-        'ritual_ZN10QWebSocketC1EP10QTcpSocketN18QWebSocketProtocol7Version'
-        'EP7QObject',
-        self._addressOf(pTcpSocket), version.value, self._addressOf(parent,
-        'QObject'),
+        origin, version.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -973,24 +927,6 @@ class QWebSocket(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWebSocketPrivate]:
-    """
-    Calls Qt's 'QWebSocketPrivate *QWebSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebSocketPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebSocketPrivate *QWebSocket::d_func()
-    address = self.uglySide.call('ritual_ZN10QWebSocket6d_funcEv')
-    from . import QWebSocketPrivate
-    return QWebSocketPrivate._cuteAt(address)
 
   def abort(self) -> None:
     """

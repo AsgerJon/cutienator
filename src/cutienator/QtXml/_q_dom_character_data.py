@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomCharacterDataPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomCharacterDataPrivate = WAIT['QDomCharacterDataPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomCharacterData(QDomNode):
@@ -49,7 +34,7 @@ class QDomCharacterData(QDomNode):
   Every function of Qt's QDomCharacterData that has a ritual and that Python
   can call so far, 9 names in all: 'substringData', 'appendData',
   'insertData', 'deleteData', 'replaceData', 'length', 'data', 'setData',
-  'nodeType'. It can be made from Python, in 3 ways; see '__init__'.
+  'nodeType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +44,11 @@ class QDomCharacterData(QDomNode):
     operator for it.
   - Qt's 'QDomCharacterData::~QDomCharacterData()': the destructor: Python
     removes its C++ QDomCharacterData by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 14 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -85,12 +75,6 @@ class QDomCharacterData(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomCharacterData'
-
-  #  What C++ makes a QDomCharacterData of, unasked, where a
-  #  QDomCharacterData is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QDomCharacterData is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomCharacterDataPrivate',)
 
   #  Qt's '~QDomCharacterData()'. Naming it makes this a value class: Python
   #  owns every C++ QDomCharacterData behind a cute one, and removes it by
@@ -234,31 +218,6 @@ class QDomCharacterData(QDomNode):
     self._noteCreation(QDomCharacterData, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN17QDomCharacterDataC1ERKS_',
         self._valueOf(characterData),
-    ))
-
-  @overload(QDomCharacterDataPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomCharacterDataPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomCharacterData::QDomCharacterData(QDomCharacterDataPrivate *a0)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomcharacterdata.html#QDomCharacterData
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomCharacterDataPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomCharacterData::QDomCharacterData(QDomCharacterDataPrivate *a0)
-    self._noteCreation(QDomCharacterData, lambda: Rituals.callFrom(
-        'QtXml',
-        'ritual_ZN17QDomCharacterDataC1EP24QDomCharacterDataPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

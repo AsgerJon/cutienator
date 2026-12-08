@@ -10,24 +10,11 @@
     "ritual_ZN21QCanvasRhiPaintDriver16resetForNewFrameEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QCanvasRhiPaintDriver10beginPaintEP17QRhiCommandBufferP16QRhiRenderTarget6QColor5QSized6QFlagsINS_14BeginPaintFlagEE": [
-      "nothing", "address", "address", "address", "address", "address",
-      "double", "int"
-    ],
-    "ritual_ZN21QCanvasRhiPaintDriver10beginPaintEP17QRhiCommandBufferP16QRhiRenderTargetRK10QMatrix4x46QFlagsINS_14BeginPaintFlagEE": [
-      "nothing", "address", "address", "address", "address", "int"
-    ],
-    "ritual_ZN21QCanvasRhiPaintDriver10beginPaintER22QCanvasOffscreenCanvasP17QRhiCommandBuffer6QFlagsINS_14BeginPaintFlagEE": [
-      "nothing", "address", "address", "address", "int"
-    ],
     "ritual_ZN21QCanvasRhiPaintDriver8endPaintE6QFlagsINS_12EndPaintFlagEE": [
       "nothing", "address", "int"
     ],
     "ritual_ZN21QCanvasRhiPaintDriver11renderPaintEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN21QCanvasRhiPaintDriver14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address", "address", "address"
     ],
     "ritual_cute_canvas_rhi_paint_driver_grab_canvas": [
       "bool", "address", "address", "address", "address", "address",

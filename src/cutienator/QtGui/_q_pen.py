@@ -43,14 +43,13 @@ class QPen(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPen that has a ritual and that Python can call so
-  far, 32 names in all: 'swap', 'style', 'setStyle', 'dashPattern',
+  far, 28 names in all: 'swap', 'style', 'setStyle', 'dashPattern',
   'setDashPattern', 'dashOffset', 'setDashOffset', 'miterLimit',
   'setMiterLimit', 'widthF', 'setWidthF', 'width', 'setWidth', 'color',
   'setColor', 'brush', 'setBrush', 'isSolid', 'capStyle', 'setCapStyle',
   'joinStyle', 'setJoinStyle', 'isCosmetic', 'setCosmetic', '__eq__',
-  '__ne__', 'isDetached', '__rlshift__', 'isSolidDefaultLine',
-  'doCompareEqualColor', 'doCompareEqualStyle', 'detach'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  '__ne__', 'isDetached', '__rlshift__'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +84,11 @@ class QPen(CuteMixin, metaclass=MetaCute):
     'Qt::PenStyle', which has no cute class yet.
   - Qt's 'DataPtr &QPen::data_ptr()': gives
     'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  4 of the 54 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -289,52 +293,6 @@ class QPen(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPen::isCosmetic() const
     return self.uglySide.call('ritual_ZNK4QPen10isCosmeticEv')
-
-  def isSolidDefaultLine(self) -> bool:
-    """
-    Calls Qt's 'bool QPen::isSolidDefaultLine() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpen.html#isSolidDefaultLine
-    """
-    #  bool QPen::isSolidDefaultLine() const
-    return self.uglySide.call('ritual_ZNK4QPen18isSolidDefaultLineEv')
-
-  @overload(QColor)
-  def doCompareEqualColor(self, rhs: QColor) -> bool:
-    """
-    Calls Qt's 'bool QPen::doCompareEqualColor(QColor rhs) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpen.html#doCompareEqualColor
-
-    Parameters
-    ----------
-
-    rhs : QColor
-      Passed on as a value: Qt reads the C++ QColor, which stays Python's
-      own.
-    """
-    #  bool QPen::doCompareEqualColor(QColor rhs) const
-    return self.uglySide.call(
-        'ritual_ZNK4QPen19doCompareEqualColorE6QColor', self._valueOf(rhs),
-    )
-
-  @overload(Qt.PenStyle)
-  def doCompareEqualStyle(self, rhs: Qt.PenStyle) -> bool:
-    """
-    Calls Qt's 'bool QPen::doCompareEqualStyle(Qt::PenStyle rhs) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpen.html#doCompareEqualStyle
-
-    Parameters
-    ----------
-
-    rhs : Qt.PenStyle
-      Passed on as its number.
-    """
-    #  bool QPen::doCompareEqualStyle(Qt::PenStyle rhs) const
-    return self.uglySide.call(
-        'ritual_ZNK4QPen19doCompareEqualStyleEN2Qt8PenStyleE', rhs.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -848,15 +806,6 @@ class QPen(CuteMixin, metaclass=MetaCute):
     #  bool QPen::isDetached()
     return self.uglySide.call('ritual_ZN4QPen10isDetachedEv')
 
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QPen::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpen.html#detach
-    """
-    #  void QPen::detach()
-    self.uglySide.call('ritual_ZN4QPen6detachEv')
-
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
@@ -868,15 +817,3 @@ class QPen(CuteMixin, metaclass=MetaCute):
         "&QPen::data_ptr()': gives "
         "'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute "
         "class yet.")
-
-
-#  Qt's 'QList<QPen>': the list of QPen, which 'QList[QPen]' gives. It is
-#  made here, so that there is one as soon as there can be a QPen.
-QList.createSpecialization(
-    QPen, 'value',
-    make='ritual_list_make_QPen',
-    add='ritual_list_add_QPen',
-    size='ritual_list_size_QPen',
-    at='ritual_list_at_QPen',
-    drop='ritual_list_drop_QPen',
-)

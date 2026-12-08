@@ -40,11 +40,6 @@
     "ritual_ZN10Qt3DRender10QParameter11nameChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN10Qt3DRender10QParameterC1ERNS_17QParameterPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender10QParameter6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QParameter6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QParameter": [
       "bool", "address", "chars", "address"
     ],

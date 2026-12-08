@@ -54,19 +54,12 @@
     "ritual_ZN26QWebEngineExtensionManager5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_ZN26QWebEngineExtensionManagerC1EPN15QtWebEngineCore16ExtensionManagerE": [
-      "address", "address"
-    ],
     "ritual_take_QWebEngineExtensionManager": [
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QWebEngineExtensionManager": ["address"],
     "ritual_own_ZN26QWebEngineExtensionManager5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_get_26QWebEngineExtensionManager5d_ptr": ["address", "address"],
-    "ritual_set_26QWebEngineExtensionManager5d_ptr": [
-      "nothing", "address", "address"
     ]
   }
 }

@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,13 +38,13 @@ class QGraphicsApiFilter(QObject):
   -----------
 
   Every function of Qt's Qt3DRender::QGraphicsApiFilter that has a ritual and
-  that Python can call so far, 22 names in all: 'metaObject', 'tr', 'api',
+  that Python can call so far, 21 names in all: 'metaObject', 'tr', 'api',
   'profile', 'minorVersion', 'majorVersion', 'extensions', 'vendor',
   'setApi', 'setProfile', 'setMinorVersion', 'setMajorVersion',
   'setExtensions', 'setVendor', 'apiChanged', 'profileChanged',
   'minorVersionChanged', 'majorVersionChanged', 'extensionsChanged',
-  'vendorChanged', 'graphicsApiFilterChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'vendorChanged', 'graphicsApiFilterChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +55,11 @@ class QGraphicsApiFilter(QObject):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QGraphicsApiFilter::~QGraphicsApiFilter()': the
     destructor: Python never removes a C++ Qt3DRender::QGraphicsApiFilter.
-  - Qt's 'const QGraphicsApiFilterPrivate
-    *Qt3DRender::QGraphicsApiFilter::d_func() const': takes in Python what
-    'QGraphicsApiFilterPrivate *Qt3DRender::QGraphicsApiFilter::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  4 of the 29 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -482,7 +477,7 @@ class QGraphicsApiFilter(QObject):
     self._noteCreation(QGraphicsApiFilter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QGraphicsApiFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,24 +651,3 @@ class QGraphicsApiFilter(QObject):
         'ritual_ZN10Qt3DRender18QGraphicsApiFilter24graphicsApiFilterChange'
         'dEv',
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QGraphicsApiFilterPrivate]:
-    """
-    Calls Qt's 'QGraphicsApiFilterPrivate
-    *Qt3DRender::QGraphicsApiFilter::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qgraphicsapifilter.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QGraphicsApiFilterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsApiFilterPrivate *Qt3DRender::QGraphicsApiFilter::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender18QGraphicsApiFilter6d_funcEv',
-    )
-    return Qt3DRender.QGraphicsApiFilterPrivate._cuteAt(address)

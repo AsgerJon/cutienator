@@ -333,12 +333,6 @@ bool ritual_ZneRK19QCanvasImagePatternS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QCanvasImagePattern::QCanvasImagePattern(QCanvasImagePatternPrivate *p)
-extern "C" Q_DECL_EXPORT
-QCanvasImagePattern *ritual_ZN19QCanvasImagePatternC1EP26QCanvasImagePatternPrivate(
-    QCanvasImagePatternPrivate *p) {
-  return new QCanvasImagePattern(p);
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QCanvasImagePattern &a1)
@@ -374,11 +368,6 @@ QDebug *ritual_Zls6QDebugRK19QCanvasImagePattern(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  void QCanvasImagePattern::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QCanvasImagePattern6detachEv(QCanvasImagePattern *self) {
-  self->detach();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -96,8 +96,6 @@
     "ritual_ZN25QWebEngineDownloadRequest23downloadFileNameChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QWebEngineDownloadRequest6d_funcEv": ["address", "address"],
-    "ritual_ZNK25QWebEngineDownloadRequest6d_funcEv": ["address", "address"],
     "ritual_ZN25QWebEngineDownloadRequestC1EP32QWebEngineDownloadRequestPrivateP7QObject": [
       "address", "address", "address"
     ],

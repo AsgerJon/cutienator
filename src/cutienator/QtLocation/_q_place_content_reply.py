@@ -45,11 +45,10 @@ class QPlaceContentReply(QPlaceReply):
   -----------
 
   Every function of Qt's QPlaceContentReply that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'type', 'content',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'type', 'content',
   'totalCount', 'request', 'previousPageRequest', 'nextPageRequest',
   'setContent', 'setTotalCount', 'setRequest', 'setPreviousPageRequest',
-  'setNextPageRequest', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setNextPageRequest'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QPlaceContentReply(QPlaceReply):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaceContentReply::~QPlaceContentReply()': the destructor: Python
     never removes a C++ QPlaceContentReply.
-  - Qt's 'const QPlaceContentReplyPrivate *QPlaceContentReply::d_func()
-    const': takes in Python what 'QPlaceContentReplyPrivate
-    *QPlaceContentReply::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 23 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 23 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -437,7 +433,7 @@ class QPlaceContentReply(QPlaceReply):
     #  QPlaceContentReply::QPlaceContentReply(QObject *parent)
     self._noteCreation(QPlaceContentReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QPlaceContentReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,19 +455,3 @@ class QPlaceContentReply(QPlaceReply):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPlaceContentReplyPrivate *QPlaceContentReply::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecontentreply.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPlaceContentReplyPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QPlaceContentReplyPrivate *QPlaceContentReply::d_func()
-    return self.uglySide.call('ritual_ZN18QPlaceContentReply6d_funcEv')

@@ -45,15 +45,6 @@
     "ritual_ZN10Qt3DRender15QRenderSettings19renderPolicyChangedENS0_12RenderPolicyE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender15QRenderSettings6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QRenderSettings6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender15QRenderSettingsC1ERNS_22QRenderSettingsPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DRender_QRenderSettings": [
       "bool", "address", "chars", "address"
     ],

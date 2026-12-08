@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -20,14 +18,12 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtGui import QOpenGLContext, QRhi, QRhiAdapter
+  from ..QtGui import QOpenGLContext
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QOpenGLContext = WAIT['QOpenGLContext']
-  QRhi = WAIT['QRhi']
-  QRhiAdapter = WAIT['QRhiAdapter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,11 +43,9 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickGraphicsDevice that has a ritual and that
-  Python can call so far, 8 names in all: 'isNull', 'fromOpenGLContext',
-  'fromDeviceAndCommandQueue', 'fromPhysicalDevice', 'fromDeviceObjects',
-  'fromRhi', 'fromRhiAdapter', 'detach'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QQuickGraphicsDevice that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  Python can call so far, 5 names in all: 'isNull', 'fromOpenGLContext',
+  'fromDeviceAndCommandQueue', 'fromPhysicalDevice', 'fromDeviceObjects'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +56,11 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickGraphicsDevice &QQuickGraphicsDevice::operator=(const
     QQuickGraphicsDevice &other)': assignment: Python binds a name and has no
     operator for it.
+
+  What has no ritual
+  ------------------
+
+  3 of the 12 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -265,71 +264,6 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
     )
     return QQuickGraphicsDevice._cuteOwning(address)
 
-  @staticmethod
-  @overload(QRhi)
-  @overload(NoneType)
-  def fromRhi(rhi: Optional[QRhi]) -> QQuickGraphicsDevice:
-    """
-    Calls Qt's 'QQuickGraphicsDevice QQuickGraphicsDevice::fromRhi(QRhi
-    *rhi)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickgraphicsdevice.html#fromRhi
-
-    Parameters
-    ----------
-
-    rhi : Optional[QRhi]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    QQuickGraphicsDevice
-      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhi(QRhi *rhi)
-    address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickGraphicsDevice7fromRhiEP4QRhi',
-        CuteMixin._addressOf(rhi),
-    )
-    return QQuickGraphicsDevice._cuteOwning(address)
-
-  @staticmethod
-  @overload(QRhiAdapter)
-  @overload(NoneType)
-  def fromRhiAdapter(adapter: Optional[QRhiAdapter]) -> QQuickGraphicsDevice:
-    """
-    Calls Qt's 'QQuickGraphicsDevice
-    QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter *adapter)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickgraphicsdevice.html#fromRhiAdapter
-
-    Parameters
-    ----------
-
-    adapter : Optional[QRhiAdapter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    QQuickGraphicsDevice
-      A new cute QQuickGraphicsDevice around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QQuickGraphicsDevice QQuickGraphicsDevice::fromRhiAdapter(QRhiAdapter
-    #      *adapter)
-    address = Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN20QQuickGraphicsDevice14fromRhiAdapterEP11QRhiAdapter',
-        CuteMixin._addressOf(adapter),
-    )
-    return QQuickGraphicsDevice._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,30 +282,12 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQuickGraphicsDevice, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QQuickGraphicsDevicePrivate]:
-    """
-    Reads Qt's data member 'QQuickGraphicsDevicePrivate *
-    QQuickGraphicsDevice::d'.
-    """
-    #  reads the data member QQuickGraphicsDevicePrivate *
-    #      QQuickGraphicsDevice::d
-    address = self.uglySide.call('ritual_get_20QQuickGraphicsDevice1d')
-    from . import QQuickGraphicsDevicePrivate
-    return QQuickGraphicsDevicePrivate._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -385,22 +301,6 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QQuickGraphicsDevicePrivate) -> None:
-    """
-    Writes Qt's data member 'QQuickGraphicsDevicePrivate *
-    QQuickGraphicsDevice::d'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QQuickGraphicsDevicePrivate
-    if not isinstance(value, (QQuickGraphicsDevicePrivate, NoneType)):
-      raise TypeException('d', value, QQuickGraphicsDevicePrivate, NoneType)
-    #  writes the data member QQuickGraphicsDevicePrivate *
-    #      QQuickGraphicsDevice::d
-    self.uglySide.call(
-        'ritual_set_20QQuickGraphicsDevice1d', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,12 +384,3 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QQuickGraphicsDevice::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickgraphicsdevice.html#detach
-    """
-    #  void QQuickGraphicsDevice::detach()
-    self.uglySide.call('ritual_ZN20QQuickGraphicsDevice6detachEv')

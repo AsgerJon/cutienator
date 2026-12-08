@@ -12,6 +12,7 @@
 #include <QtGui/qimage.h>
 #include <QtCore/qlocale.h>
 #include <QtGui/qsurfaceformat.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -710,16 +711,6 @@ QString *ritual_ZN16QAbstract3DGraph2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QAbstract3DGraph::tr(s, c, n));
-}
-
-//  QAbstract3DGraph::QAbstract3DGraph(QAbstract3DGraphPrivate *d, const
-//      QSurfaceFormat *format, QWindow *parent)
-extern "C" Q_DECL_EXPORT
-QAbstract3DGraph *ritual_ZN16QAbstract3DGraphC1EP23QAbstract3DGraphPrivatePK14QSurfaceFormatP7QWindow(
-    QAbstract3DGraphPrivate *d,
-    const QSurfaceFormat *format,
-    QWindow *parent) {
-  return new CuteQAbstract3DGraph(d, format, parent);
 }
 
 //  QAbstract3DGraph::~QAbstract3DGraph()

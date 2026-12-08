@@ -14,8 +14,6 @@
     "ritual_ZN16QQmlFileSelector2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QQmlFileSelector6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QQmlFileSelector6d_funcEv": ["address", "address"],
     "ritual_ZN16QQmlFileSelectorC1EP10QQmlEngineP7QObject": [
       "address", "address", "address"
     ],

@@ -6,8 +6,8 @@
   "sigils": {
     "ritual_ZN10QTileRulesC1EN2Qt8TileRuleES1_": ["address", "int", "int"],
     "ritual_ZN10QTileRulesC1EN2Qt8TileRuleE": ["address", "int"],
-    "ritual_ZN10QTileRulesD1Ev": ["nothing", "address"],
     "ritual_ZN10QTileRulesC1ERKS_": ["address", "address"],
+    "ritual_ZN10QTileRulesD1Ev": ["nothing", "address"],
     "ritual_get_10QTileRules10horizontal": ["int", "address"],
     "ritual_set_10QTileRules10horizontal": ["nothing", "address", "int"],
     "ritual_get_10QTileRules8vertical": ["int", "address"],

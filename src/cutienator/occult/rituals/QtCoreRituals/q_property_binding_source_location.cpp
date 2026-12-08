@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qproperty.h>
+#include <QtCore/qmetatype.h>
 
 //  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation()
 extern "C" Q_DECL_EXPORT
@@ -18,23 +19,19 @@ QPropertyBindingSourceLocation *ritual_ZN30QPropertyBindingSourceLocationC1ERKNS
 }
 #endif  // defined(__cpp_lib_experimental_source_location)
 
-//  QPropertyBindingSourceLocation::~QPropertyBindingSourceLocation()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN30QPropertyBindingSourceLocationD1Ev(
-    QPropertyBindingSourceLocation *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation(const
 //      QPropertyBindingSourceLocation &other)
 extern "C" Q_DECL_EXPORT
 QPropertyBindingSourceLocation *ritual_ZN30QPropertyBindingSourceLocationC1ERKS_(
     const QPropertyBindingSourceLocation *other) {
   return new QPropertyBindingSourceLocation(*other);
+}
+
+//  QPropertyBindingSourceLocation::~QPropertyBindingSourceLocation()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QPropertyBindingSourceLocationD1Ev(
+    QPropertyBindingSourceLocation *self) {
+  delete self;
 }
 
 //  reads the data member const char *
@@ -100,12 +97,6 @@ void ritual_set_30QPropertyBindingSourceLocation6column(
     quint32 value) {
   self->column = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPropertyBindingSourceLocation, as QMetaType::fromType
 //      gives it

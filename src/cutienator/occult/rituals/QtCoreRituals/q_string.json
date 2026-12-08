@@ -57,18 +57,6 @@
     "ritual_ZN7QString5frontEv": ["address", "address"],
     "ritual_ZNK7QString4backEv": ["address", "address"],
     "ritual_ZN7QString4backEv": ["address", "address"],
-    "ritual_ZNK7QString8arg_implExii5QChar": [
-      "text", "address", "long long", "int", "int", "address"
-    ],
-    "ritual_ZNK7QString8arg_implEyii5QChar": [
-      "text", "address", "unsigned long long", "int", "int", "address"
-    ],
-    "ritual_ZNK7QString8arg_implEdici5QChar": [
-      "text", "address", "double", "int", "char", "int", "address"
-    ],
-    "ritual_ZNK7QString8arg_implE14QAnyStringViewi5QChar": [
-      "text", "address", "text", "int", "address"
-    ],
     "ritual_ZN7QString9vasprintfEPKcP13__va_list_tag": [
       "text", "chars", "address"
     ],
@@ -611,55 +599,6 @@
       "address", "long long", "int"
     ],
     "ritual_ZN7QStringC1EO17QArrayDataPointerIDsE": ["address", "address"],
-    "ritual_ZN7QString11reallocDataExN10QArrayData16AllocationOptionE": [
-      "nothing", "address", "long long", "int"
-    ],
-    "ritual_ZN7QString15reallocGrowDataEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZN7QString13assign_helperEPKDix": [
-      "address", "address", "address", "long long"
-    ],
-    "ritual_ZN7QString14compare_helperEPK5QCharxS2_xN2Qt15CaseSensitivityE": [
-      "int", "address", "long long", "address", "long long", "int"
-    ],
-    "ritual_ZN7QString14compare_helperEPK5QCharxPKcxN2Qt15CaseSensitivityE": [
-      "int", "address", "long long", "chars", "long long", "int"
-    ],
-    "ritual_ZN7QString25localeAwareCompare_helperEPK5QCharxS2_x": [
-      "int", "address", "long long", "address", "long long"
-    ],
-    "ritual_ZN7QString13sliced_helperERS_xx": [
-      "text", "address", "long long", "long long"
-    ],
-    "ritual_ZN7QString14toLower_helperERKS_": ["text", "text"],
-    "ritual_ZN7QString14toLower_helperERS_": ["text", "address"],
-    "ritual_ZN7QString14toUpper_helperERKS_": ["text", "text"],
-    "ritual_ZN7QString14toUpper_helperERS_": ["text", "address"],
-    "ritual_ZN7QString19toCaseFolded_helperERKS_": ["text", "text"],
-    "ritual_ZN7QString19toCaseFolded_helperERS_": ["text", "address"],
-    "ritual_ZN7QString14trimmed_helperERKS_": ["text", "text"],
-    "ritual_ZN7QString14trimmed_helperERS_": ["text", "address"],
-    "ritual_ZN7QString17simplified_helperERKS_": ["text", "text"],
-    "ritual_ZN7QString17simplified_helperERS_": ["text", "address"],
-    "ritual_ZN7QString15toLatin1_helperERKS_": ["address", "text"],
-    "ritual_ZN7QString23toLatin1_helper_inplaceERS_": ["address", "address"],
-    "ritual_ZN7QString13toUtf8_helperERKS_": ["address", "text"],
-    "ritual_ZN7QString18toLocal8Bit_helperEPK5QCharx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN7QString13toUcs4_helperEPKDsxPDi": [
-      "long long", "address", "long long", "address"
-    ],
-    "ritual_ZN7QString17toIntegral_helperE11QStringViewPbi": [
-      "long long", "text", "address", "int"
-    ],
-    "ritual_ZN7QString17toIntegral_helperE11QStringViewPbj": [
-      "unsigned long long", "text", "address", "unsigned int"
-    ],
-    "ritual_ZNK7QString6verifyExx": [
-      "nothing", "address", "long long", "long long"
-    ],
     "ritual_ZN7QString8data_ptrEv": ["address", "address"],
     "ritual_ZNK7QString8data_ptrEv": ["address", "address"],
     "ritual_drop_QString__QList_uint": ["nothing", "address"],

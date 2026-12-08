@@ -49,20 +49,6 @@
     "ritual_ZNKR16QNetworkDatagram9makeReplyERK10QByteArray": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QNetworkDatagramC1ER23QNetworkDatagramPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZNK16QNetworkDatagram16makeReply_helperERK10QByteArray": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN16QNetworkDatagram24makeReply_helper_inplaceERK10QByteArray": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate": [
-      "nothing", "address"
-    ],
-    "ritual_get_16QNetworkDatagram1d": ["address", "address"],
-    "ritual_set_16QNetworkDatagram1d": ["nothing", "address", "address"],
     "ritual_meta_type_QNetworkDatagram": ["address"]
   }
 }

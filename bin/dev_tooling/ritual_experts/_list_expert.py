@@ -290,7 +290,15 @@ class ListExpert(TypeExpert):
               mark in cppType
               for mark in ('QList<', 'QVector<', 'QSet<', 'QMap<',
                            'QHash<', 'QMultiMap<', 'QMultiHash<'))
-          if not templated and bare not in aliases:
+          #  A second name is looked up as C++ looks it up inside the
+          #  class: in the class itself, then in each class or namespace
+          #  around it, as 'Qt3DCore::QComponentVector' for the
+          #  'QComponentVector' of 'Qt3DCore::QEntity::components'.
+          scopes = classKey[1].split('::')
+          named = bare in aliases or any(
+              '::'.join((*scopes[:depth], bare)) in aliases
+              for depth in range(len(scopes), 0, -1))
+          if not templated and not named:
             #  A list is written 'QList<...>', or by a second name Qt
             #  has for one, as 'QStringList'. Anything else is spared
             #  the spelling out.

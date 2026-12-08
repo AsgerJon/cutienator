@@ -11,12 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,10 +44,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusObjectPath that has a ritual and that Python
-  can call so far, 5 names in all: 'swap', 'setPath', 'path', '__rlshift__',
-  'doCheck'. It can be made from Python, in 4 ways; see '__init__'. The data
-  members of Qt's QDBusObjectPath that Python can read are attributes, 1 in
-  all: 'm_path'; see the section 'NAMESPACE'.
+  can call so far, 4 names in all: 'swap', 'setPath', 'path', '__rlshift__'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +58,11 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     Python has no name for.
   - Qt's 'QDBusObjectPath::~QDBusObjectPath()': the destructor: Python
     removes its C++ QDBusObjectPath by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 13 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -100,26 +100,12 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusObjectPath, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_path.GET
-  def _getM_path(self) -> str:
-    """
-    Reads Qt's data member 'QString QDBusObjectPath::m_path'.
-    """
-    #  reads the data member QString QDBusObjectPath::m_path
-    return self.uglySide.call('ritual_get_15QDBusObjectPath6m_path')
 
   def path(self) -> str:
     """
@@ -139,17 +125,6 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_path.SET
-  def _setM_path(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QDBusObjectPath::m_path'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_path', value, str)
-    #  writes the data member QString QDBusObjectPath::m_path
-    self.uglySide.call('ritual_set_15QDBusObjectPath6m_path', value)
 
   @overload(str)
   def setPath(self, path: str) -> None:
@@ -345,25 +320,3 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QDBusObjectPath4swapERS_', self._addressOf(other),
     )
-
-  def doCheck(self) -> None:
-    """
-    Calls Qt's 'void QDBusObjectPath::doCheck()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusobjectpath.html#doCheck
-    """
-    #  void QDBusObjectPath::doCheck()
-    self.uglySide.call('ritual_ZN15QDBusObjectPath7doCheckEv')
-
-
-#  Qt's 'QList<QDBusObjectPath>': the list of QDBusObjectPath, which
-#  'QList[QDBusObjectPath]' gives. It is made here, so that there is one as
-#  soon as there can be a QDBusObjectPath.
-QList.createSpecialization(
-    QDBusObjectPath, 'value',
-    make='ritual_list_make_QDBusObjectPath',
-    add='ritual_list_add_QDBusObjectPath',
-    size='ritual_list_size_QDBusObjectPath',
-    at='ritual_list_at_QDBusObjectPath',
-    drop='ritual_list_drop_QDBusObjectPath',
-)

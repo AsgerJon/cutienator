@@ -575,7 +575,7 @@ class QPdfBookmarkModel(QAbstractItemModel):
     #  QPdfBookmarkModel::QPdfBookmarkModel(QObject *parent)
     self._noteCreation(QPdfBookmarkModel, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN17QPdfBookmarkModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

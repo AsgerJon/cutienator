@@ -364,20 +364,7 @@ void ritual_ZN9Qt3DInput16QButtonAxisInput19decelerationChangedEf(
   self->decelerationChanged(deceleration);
 }
 
-//  QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QButtonAxisInputPrivate *ritual_ZN9Qt3DInput16QButtonAxisInput6d_funcEv(
-    Qt3DInput::QButtonAxisInput *self) {
-  return self->d_func();
-}
 
-//  const QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QButtonAxisInputPrivate *ritual_ZNK9Qt3DInput16QButtonAxisInput6d_funcEv(
-    const Qt3DInput::QButtonAxisInput *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QButtonAxisInput, for the
 //      function named by the key

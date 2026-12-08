@@ -9,14 +9,13 @@
 #include <QtCore/qcbormap.h>
 #include <QtCore/qdatetime.h>
 #include <QtCore/qurl.h>
-#if QT_CONFIG(regularexpression)
 #include <QtCore/qregularexpression.h>
-#endif
 #include <QtCore/quuid.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qjsonvalue.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QCborValue::QCborValue()
 extern "C" Q_DECL_EXPORT
@@ -703,35 +702,16 @@ bool ritual_ZgeRK10QCborValueS1_(
   return operator>=(*lhs, *rhs);
 }
 
-//  void QCborValue::dispose()
+//  the QMetaType of QCborValue, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_ZN10QCborValue7disposeEv(QCborValue *self) {
-  self->dispose();
+QMetaType *ritual_meta_type_QCborValue() {
+  return new QMetaType(QMetaType::fromType<QCborValue>());
 }
 
-//  qint64 QCborValue::value_helper() const
+//  the meta-object moc wrote for QCborValue, which Qt marks Q_GADGET
 extern "C" Q_DECL_EXPORT
-qint64 ritual_ZNK10QCborValue12value_helperEv(const QCborValue *self) {
-  return self->value_helper();
-}
-
-//  double QCborValue::fp_helper() const
-extern "C" Q_DECL_EXPORT
-double ritual_ZNK10QCborValue9fp_helperEv(const QCborValue *self) {
-  return self->fp_helper();
-}
-
-//  Type QCborValue::type_helper(QCborSimpleType st)
-extern "C" Q_DECL_EXPORT
-QCborValue::Type ritual_ZN10QCborValue11type_helperE15QCborSimpleType(
-    QCborSimpleType st) {
-  return QCborValue::type_helper(st);
-}
-
-//  bool QCborValue::isTag_helper(Type tt)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN10QCborValue12isTag_helperENS_4TypeE(QCborValue::Type tt) {
-  return QCborValue::isTag_helper(tt);
+const QMetaObject *ritual_method_list_QCborValue() {
+  return &QCborValue::staticMetaObject;
 }
 
 //  QList<QCborValue>::QList()
@@ -766,66 +746,6 @@ QCborValue *ritual_list_at_QCborValue(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCborValue(QList<QCborValue> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member qint64 QCborValue::n
-extern "C" Q_DECL_EXPORT
-qint64 ritual_get_10QCborValue1n(QCborValue *self) {
-  return self->n;
-}
-
-//  writes the data member qint64 QCborValue::n
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QCborValue1n(QCborValue *self, qint64 value) {
-  self->n = value;
-}
-
-//  reads the data member QCborContainerPrivate * QCborValue::container
-extern "C" Q_DECL_EXPORT
-QCborContainerPrivate *ritual_get_10QCborValue9container(QCborValue *self) {
-  return self->container;
-}
-
-//  writes the data member QCborContainerPrivate * QCborValue::container
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QCborValue9container(
-    QCborValue *self,
-    QCborContainerPrivate *value) {
-  self->container = value;
-}
-
-//  reads the data member Type QCborValue::t
-extern "C" Q_DECL_EXPORT
-QCborValue::Type ritual_get_10QCborValue1t(QCborValue *self) {
-  return self->t;
-}
-
-//  writes the data member Type QCborValue::t
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QCborValue1t(QCborValue *self, QCborValue::Type value) {
-  self->t = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QCborValue, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCborValue() {
-  return new QMetaType(QMetaType::fromType<QCborValue>());
-}
-
-//  the meta-object moc wrote for QCborValue, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QCborValue() {
-  return &QCborValue::staticMetaObject;
 }
 
 //  the QMetaType of QList<QCborValue>, as QMetaType::fromType gives it

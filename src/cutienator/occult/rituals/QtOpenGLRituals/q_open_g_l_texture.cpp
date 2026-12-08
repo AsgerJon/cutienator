@@ -1027,19 +1027,7 @@ QDebug *ritual_Zls6QDebugPK14QOpenGLTexture(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QOpenGLTexturePrivate *QOpenGLTexture::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLTexturePrivate *ritual_ZN14QOpenGLTexture6d_funcEv(
-    QOpenGLTexture *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLTexturePrivate *QOpenGLTexture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLTexturePrivate *ritual_ZNK14QOpenGLTexture6d_funcEv(
-    const QOpenGLTexture *self) {
-  return self->d_func();
-}
 
 //  a std::pair<int, int> a ritual of QOpenGLTexture gave
 extern "C" Q_DECL_EXPORT

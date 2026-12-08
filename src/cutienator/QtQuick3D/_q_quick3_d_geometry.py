@@ -17,7 +17,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -25,14 +24,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QVector3D
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DGeometryPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,15 +48,15 @@ class QQuick3DGeometry(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DGeometry that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'd_func',
-  'vertexData', 'indexData', 'attributeCount', 'attribute', 'primitiveType',
-  'boundsMin', 'boundsMax', 'stride', 'setVertexData', 'setIndexData',
-  'setStride', 'setBounds', 'setPrimitiveType', 'addAttribute',
-  'subsetCount', 'subsetBoundsMin', 'subsetBoundsMax', 'subsetOffset',
-  'subsetName', 'addSubset', 'targetData', 'setTargetData',
-  'targetAttribute', 'targetAttributeCount', 'addTargetAttribute', 'clear',
-  'geometryNodeDirty', 'geometryChanged', 'updateSpatialNode',
-  'markAllDirty'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 31 names in all: 'metaObject', 'tr', 'vertexData',
+  'indexData', 'attributeCount', 'attribute', 'primitiveType', 'boundsMin',
+  'boundsMax', 'stride', 'setVertexData', 'setIndexData', 'setStride',
+  'setBounds', 'setPrimitiveType', 'addAttribute', 'subsetCount',
+  'subsetBoundsMin', 'subsetBoundsMax', 'subsetOffset', 'subsetName',
+  'addSubset', 'targetData', 'setTargetData', 'targetAttribute',
+  'targetAttributeCount', 'addTargetAttribute', 'clear', 'geometryNodeDirty',
+  'geometryChanged', 'markAllDirty'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,11 +65,6 @@ class QQuick3DGeometry(QQuick3DObject):
     own inner workings.
   - Qt's 'int QQuick3DGeometry::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuick3DGeometryPrivate *QQuick3DGeometry::d_func() const':
-    takes in Python what 'QQuick3DGeometryPrivate
-    *QQuick3DGeometry::d_func()' takes.
-  - Qt's 'void QQuick3DGeometry::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QQuick3DGeometry::~QQuick3DGeometry()': the destructor: Python
     never removes a C++ QQuick3DGeometry.
   - Qt's 'void QQuick3DGeometry::addAttribute(Attribute::Semantic semantic,
@@ -84,11 +75,15 @@ class QQuick3DGeometry(QQuick3DObject):
     Attribute::Semantic semantic, int offset, int stride)': names the enum
     'QQuick3DGeometry::Attribute::Semantic', whose class cannot be named
     here.
+  - Qt's 'QSSGRenderGraphObject
+    *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)': not a
+    gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public API,
+    and cutienator covers that alone.
 
   What has no ritual
   ------------------
 
-  2 of the 47 functions Qt declares: 2 not a gap.
+  6 of the 47 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -122,15 +117,6 @@ class QQuick3DGeometry(QQuick3DObject):
     TriangleStrip = Kee[int](3)
     TriangleFan = Kee[int](4)
     Triangles = Kee[int](5)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QQuick3DGeometry::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   #  The classes Qt writes inside QQuick3DGeometry, each a class in here as
   #  in C++.
@@ -1322,24 +1308,6 @@ class QQuick3DGeometry(QQuick3DObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[QQuick3DGeometryPrivate]:
-    """
-    Calls Qt's 'QQuick3DGeometryPrivate *QQuick3DGeometry::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquick3dgeometry.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuick3DGeometryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuick3DGeometryPrivate *QQuick3DGeometry::d_func()
-    address = self.uglySide.call('ritual_ZN16QQuick3DGeometry6d_funcEv')
-    from . import QQuick3DGeometryPrivate
-    return QQuick3DGeometryPrivate._cuteAt(address)
-
   @overload(Attribute)
   def addAttribute(self, att: Attribute) -> None:
     """
@@ -1458,46 +1426,6 @@ class QQuick3DGeometry(QQuick3DObject):
     #  void QQuick3DGeometry::geometryChanged()
     self.uglySide.call('ritual_ZN16QQuick3DGeometry15geometryChangedEv')
 
-  @overload(QSSGRenderGraphObject)
-  @overload(NoneType)
-  def updateSpatialNode(
-      self,
-      node: Optional[QSSGRenderGraphObject],
-  ) -> Optional[QSSGRenderGraphObject]:
-    """
-    Calls Qt's 'QSSGRenderGraphObject
-    *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquick3dgeometry.html#updateSpatialNode
-
-    Parameters
-    ----------
-
-    node : Optional[QSSGRenderGraphObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QSSGRenderGraphObject]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSSGRenderGraphObject
-    #      *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)
-    ritual = (
-        'ritual_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRenderGraphO'
-        'bject')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRender'
-          'GraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(node))
-    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-    return QSSGRenderGraphObject._cuteAt(address)
-
   def markAllDirty(self) -> None:
     """
     Calls Qt's 'void QQuick3DGeometry::markAllDirty()'.
@@ -1509,16 +1437,3 @@ class QQuick3DGeometry(QQuick3DObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QQuick3DGeometry12markAllDirtyEv'
     self.uglySide.call(ritual)
-
-
-#  Qt's 'QList<QQuick3DGeometry *>': the list of QQuick3DGeometry, which
-#  'QList[QQuick3DGeometry]' gives. It is made here, so that there is one as
-#  soon as there can be a QQuick3DGeometry.
-QList.createSpecialization(
-    QQuick3DGeometry, 'address',
-    make='ritual_list_make_QQuick3DGeometry_ptr',
-    add='ritual_list_add_QQuick3DGeometry_ptr',
-    size='ritual_list_size_QQuick3DGeometry_ptr',
-    at='ritual_list_at_QQuick3DGeometry_ptr',
-    drop='ritual_list_drop_QQuick3DGeometry_ptr',
-)

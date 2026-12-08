@@ -40,11 +40,10 @@ class QIOQnxSource(QIODevice):
   -----------
 
   Every function of Qt's QIOQnxSource that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'd_func', 'isSequential',
+  call so far, 15 names in all: 'metaObject', 'tr', 'isSequential',
   'bytesAvailable', 'bytesToWrite', 'close', 'state', 'waitForBytesWritten',
   'waitForReadyRead', 'disconnected', 'error', 'stateChanged', 'readData',
-  'writeData', 'open', 'onDisconnected'. It can be made from Python, in 1
-  way; see '__init__'.
+  'writeData', 'open'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,16 +52,14 @@ class QIOQnxSource(QIODevice):
     inner workings.
   - Qt's 'int QIOQnxSource::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QIOQnxSourcePrivate *QIOQnxSource::d_func() const': takes in
-    Python what 'QIOQnxSourcePrivate *QIOQnxSource::d_func()' takes.
   - Qt's 'QIOQnxSource::~QIOQnxSource()': the destructor: Python never
     removes a C++ QIOQnxSource.
 
   What has no ritual
   ------------------
 
-  8 of the 30 functions Qt declares: 4 cannot be called and cannot be called
-  through the meta-object and cannot be copied; 2 not a gap; 2 forbidden.
+  11 of the 30 functions Qt declares: 5 not a gap; 4 cannot be called and
+  cannot be called through the meta-object and cannot be copied; 2 forbidden.
 
   What to expect
   --------------
@@ -270,7 +267,7 @@ class QIOQnxSource(QIODevice):
     #  QIOQnxSource::QIOQnxSource(int rcvid, QObject *parent)
     self._noteCreation(QIOQnxSource, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN12QIOQnxSourceC1EiP7QObject',
-        rcvid, self._addressOf(parent, 'QObject'),
+        rcvid, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,22 +289,6 @@ class QIOQnxSource(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QIOQnxSourcePrivate *QIOQnxSource::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qioqnxsource.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QIOQnxSourcePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QIOQnxSourcePrivate *QIOQnxSource::d_func()
-    return self.uglySide.call('ritual_ZN12QIOQnxSource6d_funcEv')
 
   def close(self) -> None:
     """
@@ -482,15 +463,6 @@ class QIOQnxSource(QIODevice):
           'ritual_own_ZN12QIOQnxSource4openE6QFlagsIN13QIODeviceBase12OpenM'
           'odeFlagEE')
     return self.uglySide.call(ritual, openMode.value)
-
-  def onDisconnected(self) -> None:
-    """
-    Calls Qt's 'void QIOQnxSource::onDisconnected()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qioqnxsource.html#onDisconnected
-    """
-    #  void QIOQnxSource::onDisconnected()
-    self.uglySide.call('ritual_ZN12QIOQnxSource14onDisconnectedEv')
 
   @staticmethod
   def isValid(*__, **_) -> Never:

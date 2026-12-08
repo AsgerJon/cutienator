@@ -7,6 +7,7 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGraphicsLinearLayout that Python can take functions over in. Every QGraphicsLinearLayout
 //  Python makes is one. Each function below asks the Python
@@ -454,20 +455,6 @@ void ritual_ZNK21QGraphicsLinearLayout4dumpEi(
   self->dump(indent);
 }
 
-//  QGraphicsLinearLayoutPrivate *QGraphicsLinearLayout::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsLinearLayoutPrivate *ritual_ZN21QGraphicsLinearLayout6d_funcEv(
-    QGraphicsLinearLayout *self) {
-  return self->d_func();
-}
-
-//  const QGraphicsLinearLayoutPrivate *QGraphicsLinearLayout::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsLinearLayoutPrivate *ritual_ZNK21QGraphicsLinearLayout6d_funcEv(
-    const QGraphicsLinearLayout *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQGraphicsLinearLayout, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -476,6 +463,12 @@ bool ritual_take_QGraphicsLinearLayout(
     const char *key,
     void *call) {
   return static_cast<CuteQGraphicsLinearLayout *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsLinearLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsLinearLayout() {
+  return new QMetaType(QMetaType::fromType<QGraphicsLinearLayout>());
 }
 
 //  void QGraphicsLinearLayout::removeAt(int index)
@@ -527,24 +520,6 @@ QSizeF *ritual_own_ZNK21QGraphicsLinearLayout8sizeHintEN2Qt8SizeHintERK6QSizeF(
       self->QGraphicsLinearLayout::sizeHint(
           which,
           *constraint));
-}
-
-#endif  // QT_CONFIG(graphicsview)
-#endif  // QT_CONFIG(graphicsview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-
-//  the QMetaType of QGraphicsLinearLayout, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QGraphicsLinearLayout() {
-  return new QMetaType(QMetaType::fromType<QGraphicsLinearLayout>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

@@ -20,7 +20,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap, QMetaObject, QObject, QStringList
-from ..QtCore import QtPrivate
 from . import QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,8 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QBindable, QIODevice, QVariant
   from . import QScxmlDataModel, QScxmlError, QScxmlEvent
-  from . import QScxmlInvokableService, QScxmlStateMachinePrivate
-  from . import QScxmlTableData
+  from . import QScxmlInvokableService, QScxmlTableData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,7 +36,6 @@ else:
   QScxmlDataModel = WAIT['QScxmlDataModel']
   QScxmlEvent = WAIT['QScxmlEvent']
   QScxmlInvokableService = WAIT['QScxmlInvokableService']
-  QScxmlStateMachinePrivate = WAIT['QScxmlStateMachinePrivate']
   QScxmlTableData = WAIT['QScxmlTableData']
   QVariant = WAIT['QVariant']
 
@@ -738,44 +735,7 @@ class QScxmlStateMachine(QObject):
     self._noteCreation(QScxmlStateMachine, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlStateMachineC1EPK11QMetaObjectP7QObject',
-        self._addressOf(metaObject, 'QMetaObject'), self._addressOf(parent,
-        'QObject'),
-    ))
-
-  @overload(QScxmlStateMachinePrivate)
-  @overload(QScxmlStateMachinePrivate, QObject)
-  @overload(QScxmlStateMachinePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QScxmlStateMachinePrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlstatemachine.html#QScxmlStateMachine
-
-    Parameters
-    ----------
-
-    dd : QScxmlStateMachinePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QScxmlStateMachine, lambda: Rituals.callFrom(
-        'QtScxml',
-        'ritual_ZN18QScxmlStateMachineC1ER25QScxmlStateMachinePrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(metaObject), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,24 +757,6 @@ class QScxmlStateMachine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlStateMachinePrivate]:
-    """
-    Calls Qt's 'QScxmlStateMachinePrivate *QScxmlStateMachine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmlstatemachine.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlStateMachinePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlStateMachinePrivate *QScxmlStateMachine::d_func()
-    address = self.uglySide.call('ritual_ZN18QScxmlStateMachine6d_funcEv')
-    from . import QScxmlStateMachinePrivate
-    return QScxmlStateMachinePrivate._cuteAt(address)
 
   def initialValues(self) -> QMap[str, QVariant]:
     """
@@ -889,8 +831,8 @@ class QScxmlStateMachine(QObject):
     address = self.uglySide.call(
         'ritual_ZN18QScxmlStateMachine14connectToStateERK7QStringPK7QObject'
         'PKcN2Qt14ConnectionTypeE',
-        scxmlStateName, self._addressOf(receiver, 'QObject'),
-        self._bytesOf(method), type.value,
+        scxmlStateName, self._addressOf(receiver), self._bytesOf(method),
+        type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -947,8 +889,8 @@ class QScxmlStateMachine(QObject):
     address = self.uglySide.call(
         'ritual_ZN18QScxmlStateMachine14connectToEventERK7QStringPK7QObject'
         'PKcN2Qt14ConnectionTypeE',
-        scxmlEventSpec, self._addressOf(receiver, 'QObject'),
-        self._bytesOf(method), type.value,
+        scxmlEventSpec, self._addressOf(receiver), self._bytesOf(method),
+        type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -1270,156 +1212,6 @@ class QScxmlStateMachine(QObject):
     """
     #  bool QScxmlStateMachine::init()
     return self.uglySide.call('ritual_ZN18QScxmlStateMachine4initEv')
-
-  @overload(str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, QObject, object, NoneType)
-  @overload(str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, NoneType, object, NoneType)
-  @overload(
-      str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType,
-  )
-  @overload(str, QObject, object, NoneType, Qt.ConnectionType)
-  @overload(
-      str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType,
-  )
-  @overload(str, NoneType, object, NoneType, Qt.ConnectionType)
-  def connectToStateImpl(
-      self,
-      scxmlStateName: str,
-      receiver: Optional[QObject],
-      slot: object,
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-      type: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
-  ) -> QMetaObject.Connection:
-    """
-    Calls Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToStateImpl(const QString &scxmlStateName,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToStateImpl
-
-    Parameters
-    ----------
-
-    scxmlStateName : str
-      Passed on as it is: a QString is made of it for the call.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slot : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    type : Qt.ConnectionType
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.ConnectionType.AutoConnection.
-
-    Returns
-    -------
-
-    QMetaObject.Connection
-      A new cute QMetaObject::Connection around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QMetaObject::Connection QScxmlStateMachine::connectToStateImpl(const
-    #      QString &scxmlStateName, const QObject *receiver, void **slot,
-    #      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
-    slot = self._memoryOf(slot, ctypes.c_void_p, True)
-    address = self.uglySide.call(
-        'ritual_ZN18QScxmlStateMachine18connectToStateImplERK7QStringPK7QOb'
-        'jectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
-        scxmlStateName, self._addressOf(receiver, 'QObject'), slot[0],
-        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'), type.value,
-    )
-    return QMetaObject.Connection._cuteOwning(address)
-
-  @overload(str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, QObject, object, NoneType)
-  @overload(str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, NoneType, object, NoneType)
-  @overload(
-      str, QObject, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType,
-  )
-  @overload(str, QObject, object, NoneType, Qt.ConnectionType)
-  @overload(
-      str, NoneType, object, WAIT['QtPrivate.QSlotObjectBase'],
-      Qt.ConnectionType,
-  )
-  @overload(str, NoneType, object, NoneType, Qt.ConnectionType)
-  def connectToEventImpl(
-      self,
-      scxmlEventSpec: str,
-      receiver: Optional[QObject],
-      slot: object,
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-      type: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
-  ) -> QMetaObject.Connection:
-    """
-    Calls Qt's 'QMetaObject::Connection
-    QScxmlStateMachine::connectToEventImpl(const QString &scxmlEventSpec,
-    const QObject *receiver, void **slot, QtPrivate::QSlotObjectBase
-    *slotObj, Qt::ConnectionType type)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qscxmlstatemachine.html#connectToEventImpl
-
-    Parameters
-    ----------
-
-    scxmlEventSpec : str
-      Passed on as it is: a QString is made of it for the call.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slot : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    type : Qt.ConnectionType
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.ConnectionType.AutoConnection.
-
-    Returns
-    -------
-
-    QMetaObject.Connection
-      A new cute QMetaObject::Connection around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QMetaObject::Connection QScxmlStateMachine::connectToEventImpl(const
-    #      QString &scxmlEventSpec, const QObject *receiver, void **slot,
-    #      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
-    slot = self._memoryOf(slot, ctypes.c_void_p, True)
-    address = self.uglySide.call(
-        'ritual_ZN18QScxmlStateMachine18connectToEventImplERK7QStringPK7QOb'
-        'jectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE',
-        scxmlEventSpec, self._addressOf(receiver, 'QObject'), slot[0],
-        self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'), type.value,
-    )
-    return QMetaObject.Connection._cuteOwning(address)
 
   def bindableDataModel(self) -> QBindable:
     """

@@ -149,18 +149,7 @@ QWebEngineUrlScheme *ritual_ZN19QWebEngineUrlScheme12schemeByNameERK10QByteArray
   return new QWebEngineUrlScheme(QWebEngineUrlScheme::schemeByName(*name));
 }
 
-//  void QWebEngineUrlScheme::lockSchemes()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QWebEngineUrlScheme11lockSchemesEv() {
-  QWebEngineUrlScheme::lockSchemes();
-}
 
-//  QWebEngineUrlScheme::QWebEngineUrlScheme(QWebEngineUrlSchemePrivate *d)
-extern "C" Q_DECL_EXPORT
-QWebEngineUrlScheme *ritual_ZN19QWebEngineUrlSchemeC1EP26QWebEngineUrlSchemePrivate(
-    QWebEngineUrlSchemePrivate *d) {
-  return new QWebEngineUrlScheme(d);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

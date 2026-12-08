@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QItemSelection, QMetaObject
   from ..QtCore import QModelIndex, QPoint, QRect, QSize, QTimerEvent
   from ..QtGui import QDropEvent, QPaintEvent, QRegion
-  from . import QHeaderView, QStyleOptionViewItem, QTableViewPrivate
+  from . import QHeaderView, QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +36,6 @@ else:
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
-  QTableViewPrivate = WAIT['QTableViewPrivate']
   QTimerEvent = WAIT['QTimerEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,7 +55,7 @@ class QTableView(QAbstractItemView):
   -----------
 
   Every function of Qt's QTableView that has a ritual and that Python can
-  call so far, 78 names in all: 'metaObject', 'tr', 'setModel',
+  call so far, 76 names in all: 'metaObject', 'tr', 'setModel',
   'setRootIndex', 'setSelectionModel', 'doItemsLayout', 'horizontalHeader',
   'verticalHeader', 'setHorizontalHeader', 'setVerticalHeader',
   'rowViewportPosition', 'rowAt', 'setRowHeight', 'rowHeight',
@@ -76,8 +75,7 @@ class QTableView(QAbstractItemView):
   'selectedIndexes', 'updateGeometries', 'viewportSizeHint',
   'sizeHintForRow', 'sizeHintForColumn', 'verticalScrollbarAction',
   'horizontalScrollbarAction', 'isIndexHidden', 'selectionChanged',
-  'currentChanged', 'visualIndex', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'currentChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,13 +86,11 @@ class QTableView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTableView::~QTableView()': the destructor: Python never removes a
     C++ QTableView.
-  - Qt's 'const QTableViewPrivate *QTableView::d_func() const': takes in
-    Python what 'QTableViewPrivate *QTableView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 88 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 88 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -691,26 +687,6 @@ class QTableView(QAbstractItemView):
       ritual = 'ritual_own_ZNK10QTableView13isIndexHiddenERK11QModelIndex'
     return self.uglySide.call(ritual, self._valueOf(index))
 
-  @overload(QModelIndex)
-  def visualIndex(self, index: QModelIndex) -> int:
-    """
-    Calls Qt's 'int QTableView::visualIndex(const QModelIndex &index) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtableview.html#visualIndex
-
-    Parameters
-    ----------
-
-    index : QModelIndex
-      Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own.
-    """
-    #  int QTableView::visualIndex(const QModelIndex &index) const
-    return self.uglySide.call(
-        'ritual_ZNK10QTableView11visualIndexERK11QModelIndex',
-        self._valueOf(index),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1094,36 +1070,6 @@ class QTableView(QAbstractItemView):
     self._noteCreation(QTableView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QTableViewC1EP7QWidget',
         self._addressOf(parent),
-    ))
-
-  @overload(QTableViewPrivate, QWidget)
-  @overload(QTableViewPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QTableViewPrivate,
-      parent: Optional[QWidget],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QTableView::QTableView(QTableViewPrivate
-    &a0, QWidget *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtableview.html#QTableView
-
-    Parameters
-    ----------
-
-    dd : QTableViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)
-    self._noteCreation(QTableView, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1793,21 +1739,3 @@ class QTableView(QAbstractItemView):
     self.uglySide.call(
         ritual, self._valueOf(current), self._valueOf(previous),
     )
-
-  def d_func(self) -> Optional[QTableViewPrivate]:
-    """
-    Calls Qt's 'QTableViewPrivate *QTableView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtableview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTableViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTableViewPrivate *QTableView::d_func()
-    address = self.uglySide.call('ritual_ZN10QTableView6d_funcEv')
-    from . import QTableViewPrivate
-    return QTableViewPrivate._cuteAt(address)

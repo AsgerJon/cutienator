@@ -97,11 +97,6 @@ bool ritual_ZgeRK13QTypeRevisionS1_(
 }
 
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-//  QTypeRevision::QTypeRevision(quint8 major, quint8 minor)
-extern "C" Q_DECL_EXPORT
-QTypeRevision *ritual_ZN13QTypeRevisionC1Ehh(quint8 major, quint8 minor) {
-  return new QTypeRevision(major, minor);
-}
 #endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
 
 //  QTypeRevision::~QTypeRevision()
@@ -168,39 +163,15 @@ QTypeRevision *ritual_ZN13QTypeRevisionC1ERKS_(const QTypeRevision *other) {
 }
 
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-//  reads the data member quint8 QTypeRevision::m_minorVersion
-extern "C" Q_DECL_EXPORT
-quint8 ritual_get_13QTypeRevision14m_minorVersion(QTypeRevision *self) {
-  return self->m_minorVersion;
-}
 #endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
 
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-//  writes the data member quint8 QTypeRevision::m_minorVersion
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTypeRevision14m_minorVersion(
-    QTypeRevision *self,
-    quint8 value) {
-  self->m_minorVersion = value;
-}
 #endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
 
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-//  reads the data member quint8 QTypeRevision::m_majorVersion
-extern "C" Q_DECL_EXPORT
-quint8 ritual_get_13QTypeRevision14m_majorVersion(QTypeRevision *self) {
-  return self->m_majorVersion;
-}
 #endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
 
 #if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
-//  writes the data member quint8 QTypeRevision::m_majorVersion
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QTypeRevision14m_majorVersion(
-    QTypeRevision *self,
-    quint8 value) {
-  self->m_majorVersion = value;
-}
 #endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

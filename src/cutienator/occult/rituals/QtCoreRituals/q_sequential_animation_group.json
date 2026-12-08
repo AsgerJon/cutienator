@@ -37,9 +37,6 @@
     "ritual_ZN25QSequentialAnimationGroup23currentAnimationChangedEP18QAbstractAnimation": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGroupPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN25QSequentialAnimationGroup5eventEP6QEvent": [
       "bool", "address", "address"
     ],
@@ -52,8 +49,6 @@
     "ritual_ZN25QSequentialAnimationGroup15updateDirectionEN18QAbstractAnimation9DirectionE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN25QSequentialAnimationGroup6d_funcEv": ["address", "address"],
-    "ritual_ZNK25QSequentialAnimationGroup6d_funcEv": ["address", "address"],
     "ritual_take_QSequentialAnimationGroup": [
       "bool", "address", "chars", "address"
     ],

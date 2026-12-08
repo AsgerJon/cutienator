@@ -22,8 +22,6 @@
     "ritual_ZN18QPlaceDetailsReply8setPlaceERK6QPlace": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QPlaceDetailsReply6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QPlaceDetailsReply6d_funcEv": ["address", "address"],
     "ritual_take_QPlaceDetailsReply": [
       "bool", "address", "chars", "address"
     ],

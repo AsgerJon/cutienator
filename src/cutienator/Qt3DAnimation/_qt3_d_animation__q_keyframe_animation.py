@@ -46,14 +46,13 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
   -----------
 
   Every function of Qt's Qt3DAnimation::QKeyframeAnimation that has a ritual
-  and that Python can call so far, 26 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 24 names in all: 'metaObject', 'tr',
   'framePositions', 'keyframeList', 'target', 'easing', 'targetName',
   'startMode', 'endMode', 'setKeyframes', 'addKeyframe', 'removeKeyframe',
   'setFramePositions', 'setTarget', 'setEasing', 'setTargetName',
   'setStartMode', 'setEndMode', 'framePositionsChanged', 'targetChanged',
-  'easingChanged', 'targetNameChanged', 'startModeChanged', 'endModeChanged',
-  'updateAnimation', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'easingChanged', 'targetNameChanged', 'startModeChanged', 'endModeChanged'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +62,11 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
   - Qt's 'int
     Qt3DAnimation::QKeyframeAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QKeyframeAnimationPrivate
-    *Qt3DAnimation::QKeyframeAnimation::d_func() const': takes in Python what
-    'QKeyframeAnimationPrivate *Qt3DAnimation::QKeyframeAnimation::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 not a gap.
+  5 of the 32 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -554,7 +549,7 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
     self._noteCreation(QKeyframeAnimation, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QKeyframeAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,46 +771,3 @@ class QKeyframeAnimation(Qt3DAnimation.QAbstractAnimation):
         '0RepeatModeE',
         endMode.value,
     )
-
-  @overload(float)
-  def updateAnimation(self, position: float) -> None:
-    """
-    Calls Qt's 'void Qt3DAnimation::QKeyframeAnimation::updateAnimation(float
-    position)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html
-
-    Parameters
-    ----------
-
-    position : float
-      Passed on as it is.
-    """
-    #  void Qt3DAnimation::QKeyframeAnimation::updateAnimation(float
-    #      position)
-    self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation18QKeyframeAnimation15updateAnimationEf',
-        position,
-    )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QKeyframeAnimationPrivate]:
-    """
-    Calls Qt's 'QKeyframeAnimationPrivate
-    *Qt3DAnimation::QKeyframeAnimation::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QKeyframeAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QKeyframeAnimationPrivate *Qt3DAnimation::QKeyframeAnimation::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation18QKeyframeAnimation6d_funcEv',
-    )
-    return Qt3DAnimation.QKeyframeAnimationPrivate._cuteAt(address)

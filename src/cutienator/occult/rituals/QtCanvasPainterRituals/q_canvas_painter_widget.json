@@ -39,12 +39,6 @@
     "ritual_ZN20QCanvasPainterWidget28graphicsResourcesInvalidatedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QCanvasPainterWidget10initializeEP17QRhiCommandBuffer": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN20QCanvasPainterWidget6renderEP17QRhiCommandBuffer": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN20QCanvasPainterWidget16releaseResourcesEv": [
       "nothing", "address"
     ],
@@ -56,11 +50,6 @@
     ],
     "ritual_ZN20QCanvasPainterWidget17endCanvasPaintingEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN20QCanvasPainterWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QCanvasPainterWidget6d_funcEv": ["address", "address"],
-    "ritual_ZN20QCanvasPainterWidget14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address", "address", "address"
     ],
     "ritual_take_QCanvasPainterWidget": [
       "bool", "address", "chars", "address"

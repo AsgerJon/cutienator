@@ -94,33 +94,33 @@ public:
   //  ImageType QQmlImageProviderBase::imageType() const
   QQmlImageProviderBase::ImageType imageType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall0 call = reinterpret_cast<CuteQQmlImageProviderBaseCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QQmlImageProviderBase::ImageType>(given);
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall0 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QQmlImageProviderBase::ImageType>(cuteGiven);
     }
-    return {};
+    return QQmlImageProviderBase::ImageType();
   }
 
   //  Flags QQmlImageProviderBase::flags() const
   QQmlImageProviderBase::Flags flags() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall1 call = reinterpret_cast<CuteQQmlImageProviderBaseCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QQmlImageProviderBase::Flag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall1 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QQmlImageProviderBase::Flag>::fromInt(cuteGiven);
     }
-    return {};
+    return QQmlImageProviderBase::Flags();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall2 call = reinterpret_cast<CuteQQmlImageProviderBaseCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall2 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -130,10 +130,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall3 call = reinterpret_cast<CuteQQmlImageProviderBaseCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall3 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -143,10 +143,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall4 call = reinterpret_cast<CuteQQmlImageProviderBaseCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall4 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -156,10 +156,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall5 call = reinterpret_cast<CuteQQmlImageProviderBaseCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall5 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -169,10 +169,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall6 call = reinterpret_cast<CuteQQmlImageProviderBaseCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall6 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -182,10 +182,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall7 call = reinterpret_cast<CuteQQmlImageProviderBaseCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall7 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -195,10 +195,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQmlImageProviderBaseCall8 call = reinterpret_cast<CuteQQmlImageProviderBaseCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlImageProviderBaseCall8 cuteCall = reinterpret_cast<CuteQQmlImageProviderBaseCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -306,12 +306,6 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZNK21QQmlImageProviderBase5flagsEv(
     const QQmlImageProviderBase *self) {
   return static_cast<int>(self->flags().toInt());
-}
-
-//  QQmlImageProviderBase::QQmlImageProviderBase()
-extern "C" Q_DECL_EXPORT
-QQmlImageProviderBase *ritual_ZN21QQmlImageProviderBaseC1Ev() {
-  return new CuteQQmlImageProviderBase();
 }
 
 //  a Python function taken by a CuteQQmlImageProviderBase, for the function

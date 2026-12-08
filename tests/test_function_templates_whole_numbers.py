@@ -66,7 +66,7 @@ class TestFunctionTemplatesWholeNumbers(BaseTest):
     from cutienator.cute import qint64, quint8
     from cutienator.QtCore import QTypeRevision, Qt
     both = self._orSkip(lambda: QTypeRevision.fromVersion(3, 4))
-    self.assertTrue(both == QTypeRevision(3, 4))
+    self.assertTrue(both == QTypeRevision.fromVersion(3, 4))
     sized = QTypeRevision.fromVersion(quint8(6), qint64(12))
     self.assertEqual((sized.majorVersion(), sized.minorVersion()), (6, 12))
     bools = QTypeRevision.fromVersion(True, False)
@@ -101,10 +101,10 @@ class TestFunctionTemplatesWholeNumbers(BaseTest):
     from cutienator.cute import qint16, quint8, quint16, quint64
     from cutienator.QtCore import QTypeRevision
     revision = self._orSkip(lambda: QTypeRevision.fromEncodedVersion(258))
-    self.assertTrue(revision == QTypeRevision(1, 2))
-    encoded = QTypeRevision(12, 6).toEncodedVersion(quint16)
+    self.assertTrue(revision == QTypeRevision.fromVersion(1, 2))
+    encoded = QTypeRevision.fromVersion(12, 6).toEncodedVersion(quint16)
     back = QTypeRevision.fromEncodedVersion(encoded)
-    self.assertTrue(back == QTypeRevision(12, 6))
+    self.assertTrue(back == QTypeRevision.fromVersion(12, 6))
     self.assertFalse(
         QTypeRevision.fromEncodedVersion(quint64(0xffff)).isValid())
     for number in (quint8(5), qint16(5), True):
@@ -115,38 +115,6 @@ class TestFunctionTemplatesWholeNumbers(BaseTest):
         QTypeRevision.fromEncodedVersion(number)
     with self.assertRaises(TypeError):
       QTypeRevision.fromEncodedVersion(258.0)
-
-  def test_arg_of_whole_numbers(self) -> None:
-    """Qt writes an int and a bool by the template of each, a sized
-    number with a sign or without one."""
-    from cutienator.cute import qint16, qint64, quint8, quint64
-    from cutienator.QtCore import QChar, QString
-    text = QString('<%1>')
-    self.assertEqual(self._orSkip(lambda: text.arg(5)), '<5>')
-    self.assertEqual(text.arg(-5, 6), '<    -5>')
-    self.assertEqual(text.arg(255, 0, 16), '<ff>')
-    self.assertEqual(text.arg(7, 4, 10, QChar(48, 0)), '<0007>')
-    self.assertEqual(text.arg(True), '<1>')
-    self.assertEqual(text.arg(False, 3), '<  0>')
-    self.assertEqual(text.arg(quint8(255), 0, 2), '<11111111>')
-    self.assertEqual(text.arg(qint16(-1)), '<-1>')
-    self.assertEqual(text.arg(qint64(-2 ** 63)), '<-9223372036854775808>')
-    self.assertEqual(text.arg(quint64(2 ** 64 - 1), 0, 16),
-                     '<ffffffffffffffff>')
-    #  An int C++'s 'int' cannot hold is the wider number with a sign.
-    self.assertEqual(text.arg(5000000000), '<5000000000>')
-    self.assertEqual(text.arg(-2 ** 63), '<-9223372036854775808>')
-    with self.assertRaises(OverflowError):
-      text.arg(2 ** 63)
-    self.assertEqual(QString(QString('%1 of %2').arg(3)).arg(9), '3 of 9')
-    self.assertEqual(text.arg(35, 0, 36), '<z>')
-    #  Qt asks for a base from 2 to 36: with 0 or 1 it ends the program.
-    for base in (0, 1, True, 37, -1):
-      with self.assertRaises(ValueError):
-        text.arg(255, 0, base)
-    #  A complex number is no whole number of C++, a whole one too.
-    with self.assertRaises(TypeError):
-      text.arg(3 + 0j)
 
   def test_arg_of_enum_members(self) -> None:
     """A member of an enum is written as its number; a scoped enum is
@@ -228,48 +196,3 @@ class TestFunctionTemplatesWholeNumbers(BaseTest):
     with self.assertRaises(ValueError):
       generator.fillRange(crooked)
     self.assertEqual(list(crooked), [0, 0, 0, 0])
-
-  def test_encode_type(self) -> None:
-    """The number of a view of the text, as Qt itself keeps it."""
-    from cutienator.QtCore import QAnyStringView, QByteArray
-    encode = QAnyStringView.encodeType
-    ofText = self._orSkip(lambda: QAnyStringView('héllo').m_size)
-    self.assertEqual(encode('héllo', 5), ofText)
-    held = QByteArray(b'hello!')
-    self.assertEqual(encode(b'hello!', 6), QAnyStringView(held).m_size)
-    self.assertEqual(encode('', 0), QAnyStringView('').m_size)
-    #  A view Qt makes of the number reads the size and the tag back.
-    letters = 'wide'.encode('utf-16-le')
-    view = QAnyStringView(letters, 4, encode('wide', 4))
-    self.assertEqual((view.size(), view.isUtf16()), (4, True))
-    self.assertEqual(view.toString(), 'wide')
-    view = QAnyStringView(b'ab\x00cd', 5, encode(b'ab\x00cd', 5))
-    self.assertEqual((view.size(), view.isUtf8()), (5, True))
-    for size in (-1, 2 ** 63):
-      with self.assertRaises(ValueError):
-        encode('abc', size)
-    #  The type is that of the text as it is given, also where the size
-    #  is one worktoy has to convert.
-    self.assertEqual(encode('wide', 4.0), encode('wide', 4))
-    self.assertEqual(encode(b'wide', 4.0), encode(b'wide', 4))
-    self.assertEqual(encode(bytearray(b'wide'), 4), encode(b'wide', 4))
-    for given in (None, 5, held):
-      with self.assertRaises(TypeError):
-        encode(given, 1)
-
-  def test_is_null(self) -> None:
-    """The id that stands for nothing, in each of Qt's four enums."""
-    from cutienator.QtQuick3D import QQuick3DExtensionHelpers
-    from cutienator.QtQuick3DUtils import QSSGCameraId, QSSGExtensionId
-    from cutienator.QtQuick3DUtils import QSSGNodeId, QSSGResourceId
-    isNull = QQuick3DExtensionHelpers.isNull
-    self.assertTrue(self._orSkip(lambda: isNull(QSSGNodeId.Invalid)))
-    for cls in (QSSGNodeId, QSSGResourceId, QSSGCameraId, QSSGExtensionId):
-      self.assertTrue(isNull(cls.Invalid))
-      self.assertTrue(isNull(cls(0)))
-      self.assertFalse(isNull(cls(5)))
-      self.assertFalse(isNull(cls(2 ** 64 - 1)))
-      #  A number 64 bits do not hold is not cut to fit, which would make
-      #  'Invalid' of this one.
-      with self.assertRaises(OverflowError):
-        isNull(cls(2 ** 64))

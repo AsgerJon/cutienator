@@ -91,22 +91,22 @@ public:
   //  Qt::Orientation QCandlestickModelMapper::orientation() const
   Qt::Orientation orientation() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall0 call = reinterpret_cast<CuteQCandlestickModelMapperCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::Orientation>(given);
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall0 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::Orientation>(cuteGiven);
     }
-    return {};
+    return Qt::Orientation();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall1 call = reinterpret_cast<CuteQCandlestickModelMapperCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall1 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -116,10 +116,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall2 call = reinterpret_cast<CuteQCandlestickModelMapperCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall2 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -129,10 +129,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall3 call = reinterpret_cast<CuteQCandlestickModelMapperCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall3 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -142,10 +142,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall4 call = reinterpret_cast<CuteQCandlestickModelMapperCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall4 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall5 call = reinterpret_cast<CuteQCandlestickModelMapperCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall5 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall6 call = reinterpret_cast<CuteQCandlestickModelMapperCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall6 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQCandlestickModelMapperCall7 call = reinterpret_cast<CuteQCandlestickModelMapperCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCandlestickModelMapperCall7 cuteCall = reinterpret_cast<CuteQCandlestickModelMapperCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -437,21 +437,6 @@ int ritual_ZNK23QCandlestickModelMapper14lastSetSectionEv(
   return self->lastSetSection();
 }
 
-//  QCandlestickModelMapperPrivate *QCandlestickModelMapper::d_func()
-extern "C" Q_DECL_EXPORT
-QCandlestickModelMapperPrivate *ritual_ZN23QCandlestickModelMapper6d_funcEv(
-    QCandlestickModelMapper *self) {
-  return self->d_func();
-}
-
-//  const QCandlestickModelMapperPrivate *QCandlestickModelMapper::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QCandlestickModelMapperPrivate *ritual_ZNK23QCandlestickModelMapper6d_funcEv(
-    const QCandlestickModelMapper *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQCandlestickModelMapper, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -467,22 +452,6 @@ bool ritual_take_QCandlestickModelMapper(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QCandlestickModelMapper() {
   return &QCandlestickModelMapper::staticMetaObject;
-}
-
-#endif  // QT_CONFIG(charts_candlestick_chart)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(charts_candlestick_chart)
-
-//  reads the data member QCandlestickModelMapperPrivate *const
-//      QCandlestickModelMapper::d_ptr
-extern "C" Q_DECL_EXPORT
-QCandlestickModelMapperPrivate *ritual_get_23QCandlestickModelMapper5d_ptr(
-    QCandlestickModelMapper *self) {
-  return self->d_ptr;
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)

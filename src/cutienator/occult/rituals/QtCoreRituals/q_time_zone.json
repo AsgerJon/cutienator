@@ -5,7 +5,6 @@
     "file."
   ],
   "sigils": {
-    "ritual_ZN9QTimeZoneC1ENS_9ShortDataE": ["address", "address"],
     "ritual_ZN9QTimeZoneC1Ev": ["address"],
     "ritual_ZN9QTimeZoneC1ENS_14InitializationE": ["address", "int"],
     "ritual_ZN9QTimeZoneC1Ei": ["address", "int"],
@@ -105,10 +104,8 @@
       "address", "address", "address"
     ],
     "ritual_Zls6QDebugRK9QTimeZone": ["address", "address", "address"],
-    "ritual_ZN9QTimeZoneC1ER16QTimeZonePrivate": ["address", "address"],
     "ritual_drop_QTimeZone__QLocale_Territory": ["nothing", "address"],
     "ritual_drop_QTimeZone__QTimeZone_OffsetDataList": ["nothing", "address"],
-    "ritual_get_9QTimeZone1d": ["address", "address"],
     "ritual_cute_offset_data_list_make": ["address"],
     "ritual_cute_offset_data_list_add": ["nothing", "address", "address"],
     "ritual_cute_offset_data_list_size": ["long long", "address"],

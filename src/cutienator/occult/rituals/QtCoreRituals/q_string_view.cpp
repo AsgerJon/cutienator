@@ -18,19 +18,7 @@
 #include <QtCore/QStringView>
 #include <string_view>
 
-//  qsizetype QStringView::lengthHelperPointer(const QChar *str)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN11QStringView19lengthHelperPointerEPK5QChar(
-    const QChar *str) {
-  return QStringView::lengthHelperPointer(str);
-}
 
-//  const storage_type *QStringView::castHelper(const storage_type *str)
-extern "C" Q_DECL_EXPORT
-const QStringView::storage_type *ritual_ZN11QStringView10castHelperEPKDs(
-    const QStringView::storage_type *str) {
-  return QStringView::castHelper(str);
-}
 
 //  QStringView::QStringView()
 extern "C" Q_DECL_EXPORT
@@ -971,42 +959,9 @@ QChar *ritual_ZNK11QStringView4lastEv(const QStringView *self) {
   return new QChar(self->last());
 }
 
-//  void QStringView::verify(qsizetype pos, qsizetype n) const
-extern "C" Q_DECL_EXPORT
-void ritual_ZNK11QStringView6verifyExx(
-    const QStringView *self,
-    qsizetype pos,
-    qsizetype n) {
-  self->verify(pos, n);
-}
 
-//  int QStringView::compare_single_char_helper(int diff) const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK11QStringView26compare_single_char_helperEi(
-    const QStringView *self,
-    int diff) {
-  return self->compare_single_char_helper(diff);
-}
 
-//  bool QStringView::equal_helper(QStringView sv, const char *data,
-//      qsizetype len)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN11QStringView12equal_helperES_PKcx(
-    const QString *sv,
-    const char *data,
-    qsizetype len) {
-  return QStringView::equal_helper(QStringView(*sv), data, len);
-}
 
-//  int QStringView::compare_helper(QStringView sv, const char *data,
-//      qsizetype len)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN11QStringView14compare_helperES_PKcx(
-    const QString *sv,
-    const char *data,
-    qsizetype len) {
-  return QStringView::compare_helper(QStringView(*sv), data, len);
-}
 
 #if !defined(QT_NO_CAST_FROM_ASCII) && \
     !defined(QT_RESTRICTED_CAST_FROM_ASCII)
@@ -1519,38 +1474,15 @@ QStringView *ritual_ZN11QStringViewC1ERKS_(const QString *other) {
 }
 
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
-//  reads the data member qsizetype QStringView::m_size
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_get_11QStringView6m_size(QStringView *self) {
-  return self->m_size;
-}
 #endif
 
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
-//  writes the data member qsizetype QStringView::m_size
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QStringView6m_size(QStringView *self, qsizetype value) {
-  self->m_size = value;
-}
 #endif
 
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
-//  reads the data member const storage_type * QStringView::m_data
-extern "C" Q_DECL_EXPORT
-const QStringView::storage_type *ritual_get_11QStringView6m_data(
-    QStringView *self) {
-  return self->m_data;
-}
 #endif
 
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
-//  writes the data member const storage_type * QStringView::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QStringView6m_data(
-    QStringView *self,
-    const QStringView::storage_type *value) {
-  self->m_data = value;
-}
 #endif
 
 //  Added by hand on 2026-12-07, for QStringView.__str__: where the units of

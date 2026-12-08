@@ -4,6 +4,7 @@
 #include <QtGui/qregion.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QPaintEvent that Python can take functions over in. Every QPaintEvent
 //  Python makes is one. Each function below asks the Python
@@ -31,10 +32,10 @@ public:
   //  QPaintEvent *QPaintEvent::clone() const
   QPaintEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPaintEventCall0 call = reinterpret_cast<CuteQPaintEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEvent *>(given);
+      int cuteHandled = 0;
+      CuteQPaintEventCall0 cuteCall = reinterpret_cast<CuteQPaintEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEvent *>(cuteGiven);
     }
     return QPaintEvent::clone();
   }
@@ -42,10 +43,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPaintEventCall1 call = reinterpret_cast<CuteQPaintEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPaintEventCall1 cuteCall = reinterpret_cast<CuteQPaintEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -102,26 +103,6 @@ QRegion *ritual_ZNK11QPaintEvent6regionEv(const QPaintEvent *self) {
   return new QRegion(self->region());
 }
 
-//  a Python function taken by a CuteQPaintEvent, for the function named by
-//      the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QPaintEvent(
-    QPaintEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQPaintEvent *>(self)->take(key, call);
-}
-
-//  QPaintEvent *QPaintEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QPaintEvent *ritual_own_ZNK11QPaintEvent5cloneEv(const QPaintEvent *self) {
-  return self->QPaintEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QRect QPaintEvent::m_rect
 extern "C" Q_DECL_EXPORT
 QRect *ritual_get_11QPaintEvent6m_rect(QPaintEvent *self) {
@@ -160,14 +141,24 @@ void ritual_set_11QPaintEvent8m_erased(QPaintEvent *self, bool value) {
   self->m_erased = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQPaintEvent, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QPaintEvent(
+    QPaintEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQPaintEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QPaintEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QPaintEvent() {
   return new QMetaType(QMetaType::fromType<QPaintEvent>());
+}
+
+//  QPaintEvent *QPaintEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QPaintEvent *ritual_own_ZNK11QPaintEvent5cloneEv(const QPaintEvent *self) {
+  return self->QPaintEvent::clone();
 }

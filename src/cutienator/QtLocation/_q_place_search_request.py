@@ -19,11 +19,9 @@ from ..QtCore import QList
 from . import QLocation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
   from ..QtPositioning import QGeoShape
-  from . import QPlaceCategory, QPlaceSearchRequestPrivate
+  from . import QPlaceCategory
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,13 +44,13 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceSearchRequest that has a ritual and that
-  Python can call so far, 23 names in all: 'swap', '__eq__', '__ne__',
+  Python can call so far, 21 names in all: 'swap', '__eq__', '__ne__',
   'searchTerm', 'setSearchTerm', 'categories', 'setCategory',
   'setCategories', 'searchArea', 'setSearchArea', 'recommendationId',
   'setRecommendationId', 'searchContext', 'setSearchContext',
   'visibilityScope', 'setVisibilityScope', 'relevanceHint',
-  'setRelevanceHint', 'limit', 'setLimit', 'clear', 'isEqual', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'setRelevanceHint', 'limit', 'setLimit', 'clear'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +66,11 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceSearchRequest
     &QPlaceSearchRequest::operator=(QPlaceSearchRequest &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()
-    const': takes in Python what 'QPlaceSearchRequestPrivate
-    *QPlaceSearchRequest::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 30 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -273,27 +273,6 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  int QPlaceSearchRequest::limit() const
     return self.uglySide.call('ritual_ZNK19QPlaceSearchRequest5limitEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceSearchRequest) -> bool:
-    """
-    Calls Qt's 'bool QPlaceSearchRequest::isEqual(const QPlaceSearchRequest
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacesearchrequest.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceSearchRequest
-      Passed on as a value: Qt reads the C++ QPlaceSearchRequest, which stays
-      Python's own.
-    """
-    #  bool QPlaceSearchRequest::isEqual(const QPlaceSearchRequest &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK19QPlaceSearchRequest7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,21 +651,3 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceSearchRequest::clear()
     self.uglySide.call('ritual_ZN19QPlaceSearchRequest5clearEv')
-
-  def d_func(self) -> Optional[QPlaceSearchRequestPrivate]:
-    """
-    Calls Qt's 'QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacesearchrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceSearchRequestPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()
-    address = self.uglySide.call('ritual_ZN19QPlaceSearchRequest6d_funcEv')
-    from . import QPlaceSearchRequestPrivate
-    return QPlaceSearchRequestPrivate._cuteAt(address)

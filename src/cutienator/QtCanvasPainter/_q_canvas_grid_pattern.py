@@ -16,27 +16,24 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug, QPointF, QSizeF
   from ..QtGui import QColor
-  from . import QCanvasGridPatternPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasGridPatternPrivate = WAIT['QCanvasGridPatternPrivate']
   QColor = WAIT['QColor']
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
   QSizeF = WAIT['QSizeF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
@@ -271,7 +268,7 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #  void QCanvasGridPattern::setStartPosition(QPointF point)
     self.uglySide.call(
         'ritual_ZN18QCanvasGridPattern16setStartPositionE7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   @overload(float, float)
@@ -609,7 +606,7 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #      cellSize)
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1E7QPointF6QSizeF',
-        self._valueOf(startPosition, 'QPointF'), self._valueOf(cellSize),
+        self._valueOf(startPosition), self._valueOf(cellSize),
     ))
 
   @overload(float, float, float, float)
@@ -673,31 +670,6 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
         self._valueOf(p),
     ))
 
-  @overload(QCanvasGridPatternPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCanvasGridPatternPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasGridPattern::QCanvasGridPattern(QCanvasGridPatternPrivate *p)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasgridpattern.html#QCanvasGridPattern
-
-    Parameters
-    ----------
-
-    p : Optional[QCanvasGridPatternPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCanvasGridPattern::QCanvasGridPattern(QCanvasGridPatternPrivate *p)
-    self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN18QCanvasGridPatternC1EP25QCanvasGridPatternPrivate',
-        self._addressOf(p),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,12 +708,3 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QCanvasGridPattern4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCanvasGridPattern::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvasgridpattern.html#detach
-    """
-    #  void QCanvasGridPattern::detach()
-    self.uglySide.call('ritual_ZN18QCanvasGridPattern6detachEv')

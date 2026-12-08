@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -39,10 +39,9 @@ class QDepthRange(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QDepthRange that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'nearValue',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'nearValue',
   'farValue', 'setNearValue', 'setFarValue', 'nearValueChanged',
-  'farValueChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'farValueChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +52,11 @@ class QDepthRange(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QDepthRange::~QDepthRange()': the destructor: Python
     never removes a C++ Qt3DRender::QDepthRange.
-  - Qt's 'const QDepthRangePrivate *Qt3DRender::QDepthRange::d_func() const':
-    takes in Python what 'QDepthRangePrivate
-    *Qt3DRender::QDepthRange::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -339,22 +335,3 @@ class QDepthRange(Qt3DRender.QRenderState):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender11QDepthRange15farValueChangedEd', farValue,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QDepthRangePrivate]:
-    """
-    Calls Qt's 'QDepthRangePrivate *Qt3DRender::QDepthRange::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qdepthrange.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QDepthRangePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDepthRangePrivate *Qt3DRender::QDepthRange::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender11QDepthRange6d_funcEv',
-    )
-    return Qt3DRender.QDepthRangePrivate._cuteAt(address)

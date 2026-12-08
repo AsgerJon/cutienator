@@ -9,20 +9,7 @@
 #if QT_CONFIG(concurrent)
 #include <QtTaskTree/qthreadfunctiontask.h>
 
-//  QThreadFunctionBasePrivate *QtTaskTree::QThreadFunctionBase::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QThreadFunctionBasePrivate *ritual_ZN10QtTaskTree19QThreadFunctionBase6d_funcEv(
-    QtTaskTree::QThreadFunctionBase *self) {
-  return self->d_func();
-}
 
-//  const QThreadFunctionBasePrivate
-//      *QtTaskTree::QThreadFunctionBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QThreadFunctionBasePrivate *ritual_ZNK10QtTaskTree19QThreadFunctionBase6d_funcEv(
-    const QtTaskTree::QThreadFunctionBase *self) {
-  return self->d_func();
-}
 
 //  QtTaskTree::QThreadFunctionBase::~QThreadFunctionBase()
 extern "C" Q_DECL_EXPORT

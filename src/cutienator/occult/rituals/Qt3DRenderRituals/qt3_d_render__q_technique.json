@@ -53,11 +53,6 @@
     "ritual_ZNK10Qt3DRender10QTechnique17graphicsApiFilterEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender10QTechniqueC1ERNS_17QTechniquePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender10QTechnique6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QTechnique6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QTechnique": [
       "bool", "address", "chars", "address"
     ],

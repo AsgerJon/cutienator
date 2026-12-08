@@ -416,65 +416,13 @@ QList<QString> *ritual_ZNK9Qt3DInput12QInputAspect24availablePhysicalDevicesEv(
   return new QList<QString>(self->availablePhysicalDevices());
 }
 
-//  std::vector<Qt3DCore::QAspectJobPtr>
-//      Qt3DInput::QInputAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN9Qt3DInput12QInputAspect13jobsToExecuteEx(
-    Qt3DInput::QInputAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  void Qt3DInput::QInputAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DInput12QInputAspect12onRegisteredEv(
-    Qt3DInput::QInputAspect *self) {
-  self->onRegistered();
-}
 
-//  void Qt3DInput::QInputAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DInput12QInputAspect14onUnregisteredEv(
-    Qt3DInput::QInputAspect *self) {
-  self->onUnregistered();
-}
 
-//  void Qt3DInput::QInputAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DInput12QInputAspect15onEngineStartupEv(
-    Qt3DInput::QInputAspect *self) {
-  self->onEngineStartup();
-}
 
-//  void Qt3DInput::QInputAspect::jobsDone()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DInput12QInputAspect8jobsDoneEv(
-    Qt3DInput::QInputAspect *self) {
-  self->jobsDone();
-}
 
-//  QInputAspectPrivate *Qt3DInput::QInputAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QInputAspectPrivate *ritual_ZN9Qt3DInput12QInputAspect6d_funcEv(
-    Qt3DInput::QInputAspect *self) {
-  return self->d_func();
-}
 
-//  const QInputAspectPrivate *Qt3DInput::QInputAspect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QInputAspectPrivate *ritual_ZNK9Qt3DInput12QInputAspect6d_funcEv(
-    const Qt3DInput::QInputAspect *self) {
-  return self->d_func();
-}
 
-//  Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QInputAspect *ritual_ZN9Qt3DInput12QInputAspectC1ERNS_19QInputAspectPrivateEP7QObject(
-    Qt3DInput::QInputAspectPrivate *dd,
-    QObject *parent) {
-  return new CuteQt3DInput_QInputAspect(*dd, parent);
-}
 
 //  a Python function taken by a CuteQt3DInput_QInputAspect, for the function
 //      named by the key

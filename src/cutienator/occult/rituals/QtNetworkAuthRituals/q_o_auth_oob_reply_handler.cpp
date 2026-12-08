@@ -5,12 +5,7 @@
 #if !defined(QT_NO_HTTP)
 #include <QtNetworkAuth/qoauthoobreplyhandler.h>
 #include <QtCore/qstring.h>
-#include <QtCore/qbytearray.h>
-#include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
-#include <QtCore/qmap.h>
-#include <QtCore/qhash.h>
-#include <iterator>
 #include <cstring>
 
 //  Only a class built on QOAuthOobReplyHandler may call these functions of it.
@@ -116,13 +111,13 @@ public:
   //  QString QOAuthOobReplyHandler::callback() const
   QString callback() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall0 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall0 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QOAuthOobReplyHandler::callback();
@@ -134,10 +129,10 @@ public:
   //      *reply)
   void networkReplyFinished(QNetworkReply *reply) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall1 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall1>(taken[1]);
-      call(this, reply, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall1 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall1>(taken[1]);
+      cuteCall(this, reply, &cuteHandled);
+      if (cuteHandled) return;
     }
     QOAuthOobReplyHandler::networkReplyFinished(reply);
   }
@@ -147,10 +142,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall2 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall2 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -160,10 +155,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall3 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall3 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -173,10 +168,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall4 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall4 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -186,10 +181,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall5 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall5 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -199,10 +194,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall6 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall6 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -212,10 +207,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall7 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall7 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -225,10 +220,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQOAuthOobReplyHandlerCall8 call = reinterpret_cast<CuteQOAuthOobReplyHandlerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuthOobReplyHandlerCall8 cuteCall = reinterpret_cast<CuteQOAuthOobReplyHandlerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -344,24 +339,6 @@ void ritual_ZN21QOAuthOobReplyHandler20networkReplyFinishedEP13QNetworkReply(
     QOAuthOobReplyHandler *self,
     QNetworkReply *reply) {
   self->networkReplyFinished(reply);
-}
-
-//  QOAuthOobReplyHandler::QOAuthOobReplyHandler(QOAuthOobReplyHandlerPrivate
-//      &a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QOAuthOobReplyHandler *ritual_ZN21QOAuthOobReplyHandlerC1ER28QOAuthOobReplyHandlerPrivateP7QObject(
-    QOAuthOobReplyHandlerPrivate *a0,
-    QObject *parent) {
-  return new CuteQOAuthOobReplyHandler(*a0, parent);
-}
-
-//  QVariantMap QOAuthOobReplyHandler::parseResponse(const QByteArray
-//      &response)
-extern "C" Q_DECL_EXPORT
-QMap<QString, QVariant> *ritual_ZN21QOAuthOobReplyHandler13parseResponseERK10QByteArray(
-    QOAuthOobReplyHandler *self,
-    const QByteArray *response) {
-  return new QMap<QString, QVariant>(self->parseResponse(*response));
 }
 
 //  a Python function taken by a CuteQOAuthOobReplyHandler, for the function

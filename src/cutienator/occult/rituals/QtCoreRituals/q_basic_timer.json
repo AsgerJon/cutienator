@@ -25,8 +25,6 @@
       "nothing", "address", "long long", "int", "address"
     ],
     "ritual_ZN11QBasicTimer4stopEv": ["nothing", "address"],
-    "ritual_get_11QBasicTimer4m_id": ["int", "address"],
-    "ritual_set_11QBasicTimer4m_id": ["nothing", "address", "int"],
     "ritual_meta_type_QBasicTimer": ["address"]
   }
 }

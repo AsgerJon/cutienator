@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomDocumentFragmentPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomDocumentFragmentPrivate = WAIT['QDomDocumentFragmentPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomDocumentFragment(QDomNode):
@@ -48,7 +33,7 @@ class QDomDocumentFragment(QDomNode):
 
   Every function of Qt's QDomDocumentFragment that has a ritual and that
   Python can call so far, 1 name in all: 'nodeType'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +44,11 @@ class QDomDocumentFragment(QDomNode):
   - Qt's 'QDomDocumentFragment::~QDomDocumentFragment()': the destructor:
     Python removes its C++ QDomDocumentFragment by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -85,12 +75,6 @@ class QDomDocumentFragment(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomDocumentFragment'
-
-  #  What C++ makes a QDomDocumentFragment of, unasked, where a
-  #  QDomDocumentFragment is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QDomDocumentFragment is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomDocumentFragmentPrivate',)
 
   #  Qt's '~QDomDocumentFragment()'. Naming it makes this a value class:
   #  Python owns every C++ QDomDocumentFragment behind a cute one, and
@@ -193,32 +177,6 @@ class QDomDocumentFragment(QDomNode):
     self._noteCreation(QDomDocumentFragment, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN20QDomDocumentFragmentC1ERKS_',
         self._valueOf(documentFragment),
-    ))
-
-  @overload(QDomDocumentFragmentPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomDocumentFragmentPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomDocumentFragment::QDomDocumentFragment(QDomDocumentFragmentPrivate
-    *a0)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomdocumentfragment.html#QDomDocumentFragment
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomDocumentFragmentPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomDocumentFragment::QDomDocumentFragment(QDomDocumentFragmentPrivate
-    #      *a0)
-    self._noteCreation(QDomDocumentFragment, lambda: Rituals.callFrom(
-        'QtXml',
-        'ritual_ZN20QDomDocumentFragmentC1EP27QDomDocumentFragmentPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

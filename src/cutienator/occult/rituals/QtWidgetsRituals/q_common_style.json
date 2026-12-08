@@ -68,11 +68,6 @@
     "ritual_ZN12QCommonStyle8unpolishEP12QApplication": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QCommonStyleC1ER19QCommonStylePrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN12QCommonStyle6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QCommonStyle6d_funcEv": ["address", "address"],
     "ritual_take_QCommonStyle": ["bool", "address", "chars", "address"],
     "ritual_method_list_QCommonStyle": ["address"],
     "ritual_own_ZNK12QCommonStyle13drawPrimitiveEN6QStyle16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget": [
@@ -114,6 +109,9 @@
     "ritual_own_ZNK12QCommonStyle13layoutSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationEPK12QStyleOptionPK7QWidget": [
       "int", "address", "int", "int", "int", "address", "address"
     ],
+    "ritual_own_ZN12QCommonStyle6polishER8QPalette": [
+      "nothing", "address", "address"
+    ],
     "ritual_own_ZN12QCommonStyle6polishEP12QApplication": [
       "nothing", "address", "address"
     ],
@@ -124,9 +122,6 @@
       "nothing", "address", "address"
     ],
     "ritual_own_ZN12QCommonStyle8unpolishEP12QApplication": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZN12QCommonStyle6polishER8QPalette": [
       "nothing", "address", "address"
     ]
   }

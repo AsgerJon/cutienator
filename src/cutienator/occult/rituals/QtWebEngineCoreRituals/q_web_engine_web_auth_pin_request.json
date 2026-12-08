@@ -5,9 +5,9 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QWebEngineWebAuthPinRequestD1Ev": ["nothing", "address"],
     "ritual_ZN27QWebEngineWebAuthPinRequestC1Ev": ["address"],
     "ritual_ZN27QWebEngineWebAuthPinRequestC1ERKS_": ["address", "address"],
+    "ritual_ZN27QWebEngineWebAuthPinRequestD1Ev": ["nothing", "address"],
     "ritual_get_27QWebEngineWebAuthPinRequest6reason": ["int", "address"],
     "ritual_set_27QWebEngineWebAuthPinRequest6reason": [
       "nothing", "address", "int"

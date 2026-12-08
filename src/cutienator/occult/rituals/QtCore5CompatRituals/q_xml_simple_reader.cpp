@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlSimpleReader that Python can take functions over in. Every QXmlSimpleReader
 //  Python makes is one. Each function below asks the Python
@@ -556,20 +557,6 @@ bool ritual_ZN16QXmlSimpleReader13parseContinueEv(QXmlSimpleReader *self) {
   return self->parseContinue();
 }
 
-//  QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func()
-extern "C" Q_DECL_EXPORT
-QXmlSimpleReaderPrivate *ritual_ZN16QXmlSimpleReader6d_funcEv(
-    QXmlSimpleReader *self) {
-  return self->d_func();
-}
-
-//  const QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func() const
-extern "C" Q_DECL_EXPORT
-const QXmlSimpleReaderPrivate *ritual_ZNK16QXmlSimpleReader6d_funcEv(
-    const QXmlSimpleReader *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQXmlSimpleReader, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -578,6 +565,21 @@ bool ritual_take_QXmlSimpleReader(
     const char *key,
     void *call) {
   return static_cast<CuteQXmlSimpleReader *>(self)->take(key, call);
+}
+
+//  the QMetaType of QXmlSimpleReader, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlSimpleReader() {
+  return new QMetaType(QMetaType::fromType<QXmlSimpleReader>());
+}
+
+//  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb(
+    const QXmlSimpleReader *self,
+    const QString *name,
+    bool *ok) {
+  return self->QXmlSimpleReader::feature(*name, ok);
 }
 
 //  void QXmlSimpleReader::setFeature(const QString &name, bool value)
@@ -595,6 +597,15 @@ bool ritual_own_ZNK16QXmlSimpleReader10hasFeatureERK7QString(
     const QXmlSimpleReader *self,
     const QString *name) {
   return self->QXmlSimpleReader::hasFeature(*name);
+}
+
+//  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb(
+    const QXmlSimpleReader *self,
+    const QString *name,
+    bool *ok) {
+  return self->QXmlSimpleReader::property(*name, ok);
 }
 
 //  void QXmlSimpleReader::setProperty(const QString &name, void *value)
@@ -735,34 +746,4 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN16QXmlSimpleReader13parseContinueEv(
     QXmlSimpleReader *self) {
   return self->QXmlSimpleReader::parseContinue();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb(
-    const QXmlSimpleReader *self,
-    const QString *name,
-    bool *ok) {
-  return self->QXmlSimpleReader::feature(*name, ok);
-}
-
-//  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
-extern "C" Q_DECL_EXPORT
-void *ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb(
-    const QXmlSimpleReader *self,
-    const QString *name,
-    bool *ok) {
-  return self->QXmlSimpleReader::property(*name, ok);
-}
-
-//  the QMetaType of QXmlSimpleReader, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QXmlSimpleReader() {
-  return new QMetaType(QMetaType::fromType<QXmlSimpleReader>());
 }

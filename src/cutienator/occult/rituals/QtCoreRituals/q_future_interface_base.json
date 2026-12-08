@@ -132,15 +132,6 @@
     ],
     "ritual_ZNK20QFutureInterfaceBase5mutexEv": ["address", "address"],
     "ritual_ZNK20QFutureInterfaceBase12hasExceptionEv": ["bool", "address"],
-    "ritual_ZN20QFutureInterfaceBase14exceptionStoreEv": [
-      "address", "address"
-    ],
-    "ritual_ZN20QFutureInterfaceBase15resultStoreBaseEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK20QFutureInterfaceBase15resultStoreBaseEv": [
-      "address", "address"
-    ],
     "ritual_ZNK20QFutureInterfaceBaseeqERKS_": [
       "bool", "address", "address"
     ],
@@ -199,8 +190,6 @@
     "ritual_ZN20QFutureInterfaceBase3getI7QStringEES_RK7QFutureIT_E": [
       "address", "address"
     ],
-    "ritual_get_20QFutureInterfaceBase1d": ["address", "address"],
-    "ritual_set_20QFutureInterfaceBase1d": ["nothing", "address", "address"],
     "ritual_cute_future_set_continuation": [
       "nothing", "address", "address", "address", "address", "address",
       "unsigned char"

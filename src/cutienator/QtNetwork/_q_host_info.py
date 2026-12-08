@@ -11,19 +11,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QtPrivate
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QObject
-  from . import QHostAddress, QHostInfoPrivate
+  from . import QHostAddress
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,13 +47,11 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfo that has a ritual and that Python can call
-  so far, 19 names in all: 'swap', 'hostName', 'setHostName', 'addresses',
+  so far, 17 names in all: 'swap', 'hostName', 'setHostName', 'addresses',
   'setAddresses', 'error', 'setError', 'errorString', 'setErrorString',
   'setLookupId', 'lookupId', 'lookupHost', 'abortHostLookup', 'fromName',
-  'localHostName', 'localDomainName', 'clearCache', 'd_func',
-  'lookupHostImpl'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QHostInfo that Python can read are attributes, 1
-  in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'localHostName', 'localDomainName', 'clearCache'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,13 +64,11 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QHostInfo::~QHostInfo()': the destructor: Python removes its C++
     QHostInfo by it, and has no other use for it.
-  - Qt's 'const QHostInfoPrivate *QHostInfo::d_func() const': takes in Python
-    what 'QHostInfoPrivate *QHostInfo::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  5 of the 31 functions Qt declares: 3 not a gap; 2 a template.
+  8 of the 31 functions Qt declares: 6 not a gap; 2 a template.
 
   What to expect
   --------------
@@ -140,8 +134,7 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN9QHostInfo10lookupHostERK7QStringPK7QObjectPKc',
-        name, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member),
+        name, CuteMixin._addressOf(receiver), CuteMixin._bytesOf(member),
     )
 
   @staticmethod
@@ -235,57 +228,6 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     #  void QHostInfo::clearCache()
     Rituals.callFrom('QtNetwork', 'ritual_ZN9QHostInfo10clearCacheEv')
 
-  @staticmethod
-  @overload(str, QObject, WAIT['QtPrivate.QSlotObjectBase'], str)
-  @overload(str, QObject, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
-  @overload(str, QObject, NoneType, str)
-  @overload(str, QObject, NoneType, NoneType)
-  @overload(str, NoneType, WAIT['QtPrivate.QSlotObjectBase'], str)
-  @overload(str, NoneType, WAIT['QtPrivate.QSlotObjectBase'], NoneType)
-  @overload(str, NoneType, NoneType, str)
-  @overload(str, NoneType, NoneType, NoneType)
-  def lookupHostImpl(
-      name: str,
-      receiver: Optional[QObject],
-      slotObj: Optional[QtPrivate.QSlotObjectBase],
-      member: Optional[str],
-  ) -> int:
-    """
-    Calls Qt's 'int QHostInfo::lookupHostImpl(const QString &name, const
-    QObject *receiver, QtPrivate::QSlotObjectBase *slotObj, const char
-    *member)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#lookupHostImpl
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call.
-
-    receiver : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    slotObj : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    member : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-    """
-    #  int QHostInfo::lookupHostImpl(const QString &name, const QObject
-    #      *receiver, QtPrivate::QSlotObjectBase *slotObj, const char
-    #      *member)
-    return Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN9QHostInfo14lookupHostImplERK7QStringPK7QObjectPN9QtPriva'
-        'te15QSlotObjectBaseEPKc',
-        name, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        CuteMixin._bytesOf(member),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,28 +245,12 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHostInfo, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QHostInfoPrivate]:
-    """
-    Reads Qt's data member 'QHostInfoPrivate * QHostInfo::d_ptr'.
-    """
-    #  reads the data member QHostInfoPrivate * QHostInfo::d_ptr
-    address = self.uglySide.call('ritual_get_9QHostInfo5d_ptr')
-    from . import QHostInfoPrivate
-    return QHostInfoPrivate._cuteAt(address)
 
   def hostName(self) -> str:
     """
@@ -404,18 +330,6 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QHostInfoPrivate) -> None:
-    """
-    Writes Qt's data member 'QHostInfoPrivate * QHostInfo::d_ptr'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QHostInfoPrivate
-    if not isinstance(value, (QHostInfoPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QHostInfoPrivate, NoneType)
-    #  writes the data member QHostInfoPrivate * QHostInfo::d_ptr
-    self.uglySide.call('ritual_set_9QHostInfo5d_ptr', self._addressOf(value))
 
   @overload(str)
   def setHostName(self, name: str) -> None:
@@ -608,21 +522,3 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QHostInfo4swapERS_', self._addressOf(other),
     )
-
-  def d_func(self) -> Optional[QHostInfoPrivate]:
-    """
-    Calls Qt's 'QHostInfoPrivate *QHostInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHostInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHostInfoPrivate *QHostInfo::d_func()
-    address = self.uglySide.call('ritual_ZN9QHostInfo6d_funcEv')
-    from . import QHostInfoPrivate
-    return QHostInfoPrivate._cuteAt(address)

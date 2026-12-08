@@ -40,13 +40,6 @@ QString *ritual_ZN18QQuickTextDocument2trEPKcS1_i(
   return new QString(QQuickTextDocument::tr(s, c, n));
 }
 
-//  void QQuickTextDocument::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QQuickTextDocument24qt_qmlMarker_uncreatableEv(
-    QQuickTextDocument *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
 //  QQuickTextDocument::QQuickTextDocument(QQuickItem *parent)
 extern "C" Q_DECL_EXPORT
 QQuickTextDocument *ritual_ZN18QQuickTextDocumentC1EP10QQuickItem(
@@ -160,18 +153,4 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQuickTextDocument18errorStringChangedEv(
     QQuickTextDocument *self) {
   self->errorStringChanged();
-}
-
-//  QQuickTextDocumentPrivate *QQuickTextDocument::d_func()
-extern "C" Q_DECL_EXPORT
-QQuickTextDocumentPrivate *ritual_ZN18QQuickTextDocument6d_funcEv(
-    QQuickTextDocument *self) {
-  return self->d_func();
-}
-
-//  const QQuickTextDocumentPrivate *QQuickTextDocument::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuickTextDocumentPrivate *ritual_ZNK18QQuickTextDocument6d_funcEv(
-    const QQuickTextDocument *self) {
-  return self->d_func();
 }

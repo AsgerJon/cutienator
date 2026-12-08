@@ -260,19 +260,7 @@ QString *ritual_ZN19QWaylandXdgToplevel2trEPKcS1_i(
   return new QString(QWaylandXdgToplevel::tr(s, c, n));
 }
 
-//  QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandXdgToplevelPrivate *ritual_ZN19QWaylandXdgToplevel6d_funcEv(
-    QWaylandXdgToplevel *self) {
-  return self->d_func();
-}
 
-//  const QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandXdgToplevelPrivate *ritual_ZNK19QWaylandXdgToplevel6d_funcEv(
-    const QWaylandXdgToplevel *self) {
-  return self->d_func();
-}
 
 //  QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface *xdgSurface,
 //      QWaylandResource &resource)
@@ -615,20 +603,7 @@ void ritual_ZN19QWaylandXdgToplevel12modalChangedEv(
   self->modalChanged();
 }
 
-//  QList<int> QWaylandXdgToplevel::statesAsInts() const
-extern "C" Q_DECL_EXPORT
-QList<int> *ritual_ZNK19QWaylandXdgToplevel12statesAsIntsEv(
-    const QWaylandXdgToplevel *self) {
-  return new QList<int>(self->statesAsInts());
-}
 
-//  void QWaylandXdgToplevel::setModal(bool newModal)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QWaylandXdgToplevel8setModalEb(
-    QWaylandXdgToplevel *self,
-    bool newModal) {
-  self->setModal(newModal);
-}
 
 //  a Python function taken by a CuteQWaylandXdgToplevel, for the function
 //      named by the key

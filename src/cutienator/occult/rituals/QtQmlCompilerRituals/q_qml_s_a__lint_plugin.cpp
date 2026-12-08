@@ -2,6 +2,7 @@
 //  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQmlCompiler/qqmlsa.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlSA::LintPlugin that Python can take functions over in. Every QQmlSA::LintPlugin
 //  Python makes is one. Each function below asks the Python
@@ -26,10 +27,10 @@ public:
       QQmlSA::PassManager *manager,
       const QQmlSA::Element &rootElement) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlSA_LintPluginCall0 call = reinterpret_cast<CuteQQmlSA_LintPluginCall0>(taken[0]);
-      call(this, manager, &rootElement, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlSA_LintPluginCall0 cuteCall = reinterpret_cast<CuteQQmlSA_LintPluginCall0>(taken[0]);
+      cuteCall(this, manager, &rootElement, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -65,12 +66,6 @@ bool ritual_take_QQmlSA_LintPlugin(
     void *call) {
   return static_cast<CuteQQmlSA_LintPlugin *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlSA::LintPlugin, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

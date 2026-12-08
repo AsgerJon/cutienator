@@ -32,13 +32,8 @@
     "ritual_ZN17QWaylandBufferRef18unlockNativeBufferEy": [
       "nothing", "address", "unsigned long long"
     ],
-    "ritual_ZN17QWaylandBufferRefC1EPN9QtWayland12ClientBufferE": [
-      "address", "address"
-    ],
-    "ritual_ZNK17QWaylandBufferRef6bufferEv": ["address", "address"],
     "ritual_ZeqRK17QWaylandBufferRefS1_": ["bool", "address", "address"],
     "ritual_ZneRK17QWaylandBufferRefS1_": ["bool", "address", "address"],
-    "ritual_get_17QWaylandBufferRef1d": ["address", "address"],
     "ritual_meta_type_QWaylandBufferRef": ["address"]
   }
 }

@@ -48,15 +48,6 @@
     "ritual_ZN13Qt3DAnimation15QChannelMapping15propertyChangedE7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN13Qt3DAnimation15QChannelMappingC1ERNS_22QChannelMappingPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation15QChannelMapping6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation15QChannelMapping6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QChannelMapping": [
       "bool", "address", "chars", "address"
     ],

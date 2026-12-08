@@ -60,9 +60,6 @@
     "ritual_ZN25QLowEnergyAdvertisingData4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN25QLowEnergyAdvertisingData6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
     "ritual_meta_type_QLowEnergyAdvertisingData": ["address"]
   }
 }

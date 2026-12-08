@@ -16,23 +16,14 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
-  from . import QRemoteObjectPendingCallData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QRemoteObjectPendingCallData = WAIT['QRemoteObjectPendingCallData']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
@@ -50,7 +41,7 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRemoteObjectPendingCall that has a ritual and that
   Python can call so far, 5 names in all: 'returnValue', 'error',
   'isFinished', 'waitForFinished', 'fromCompletedCall'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +52,11 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
   - Qt's 'QRemoteObjectPendingCall &QRemoteObjectPendingCall::operator=(const
     QRemoteObjectPendingCall &other)': assignment: Python binds a name and
     has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 10 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -135,12 +131,6 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectPendingCall'
-
-  #  What C++ makes a QRemoteObjectPendingCall of, unasked, where a
-  #  QRemoteObjectPendingCall is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QRemoteObjectPendingCall is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QRemoteObjectPendingCallData',)
 
   #  Qt's '~QRemoteObjectPendingCall()'. Naming it makes this a value class:
   #  Python owns every C++ QRemoteObjectPendingCall behind a cute one, and
@@ -282,33 +272,6 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
         self._valueOf(other, 'QRemoteObjectPendingCall'),
     ))
 
-  @overload(QRemoteObjectPendingCallData)
-  @overload(NoneType)
-  def __init__(self, dd: Optional[QRemoteObjectPendingCallData]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectPendingCall::QRemoteObjectPendingCall(
-    QRemoteObjectPendingCallData *dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectpendingcall.html
-
-    Parameters
-    ----------
-
-    dd : Optional[QRemoteObjectPendingCallData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectPendingCall::QRemoteObjectPendingCall(
-    #      QRemoteObjectPendingCallData *dd)
-    self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObjectPendingCallD'
-        'ata',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,19 +313,3 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QRemoteObjectPendingCall15waitForFinishedEi',
         timeout,
     )
-
-
-#  Qt's 'QHash<int, QRemoteObjectPendingCall>', which 'QHash[int,
-#  QRemoteObjectPendingCall]' gives. It is completed here, in the file of the
-#  class whose rituals it has.
-QHash.createSpecialization(
-    int, QRemoteObjectPendingCall, 'value',
-    make='ritual_map_make_QHash_int_QRemoteObjectPendingCall',
-    put='ritual_map_put_QHash_int_QRemoteObjectPendingCall',
-    size='ritual_map_size_QHash_int_QRemoteObjectPendingCall',
-    key='ritual_map_key_QHash_int_QRemoteObjectPendingCall',
-    value='ritual_map_value_QHash_int_QRemoteObjectPendingCall',
-    has='ritual_map_has_QHash_int_QRemoteObjectPendingCall',
-    get='ritual_map_get_QHash_int_QRemoteObjectPendingCall',
-    drop='ritual_map_drop_QHash_int_QRemoteObjectPendingCall',
-)

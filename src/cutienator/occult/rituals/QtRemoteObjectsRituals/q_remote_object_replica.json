@@ -37,9 +37,6 @@
     "ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE": [
       "address", "int"
     ],
-    "ritual_ZN20QRemoteObjectReplicaC1ER14QObjectPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN20QRemoteObjectReplica10initializeEv": ["nothing", "address"],
     "ritual_ZN20QRemoteObjectReplica4sendEN11QMetaObject4CallEiRK5QListI8QVariantE": [
       "nothing", "address", "int", "int", "address"
@@ -84,10 +81,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QRemoteObjectReplica_ptr": ["nothing", "address"],
-    "ritual_get_20QRemoteObjectReplica6d_impl": ["address", "address"],
-    "ritual_set_20QRemoteObjectReplica6d_impl": [
-      "nothing", "address", "address"
-    ],
     "ritual_get_QRemoteObjectReplica__qsp_QReplicaImplementationInterface": [
       "address", "address"
     ],

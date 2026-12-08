@@ -477,74 +477,12 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGradient, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_type = Field()
-  m_spread = Field()
-  m_data = Field()
-  m_coordinateMode = Field()
-  m_interpolationMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_type.GET
-  def _getM_type(self) -> Type:
-    """
-    Reads Qt's data member 'QGradient::Type QGradient::m_type'.
-    """
-    #  reads the data member Type QGradient::m_type
-    return QGradient.Type(self.uglySide.call('ritual_get_9QGradient6m_type'))
-
-  @m_spread.GET
-  def _getM_spread(self) -> Spread:
-    """
-    Reads Qt's data member 'QGradient::Spread QGradient::m_spread'.
-    """
-    #  reads the data member Spread QGradient::m_spread
-    return QGradient.Spread(self.uglySide.call(
-        'ritual_get_9QGradient8m_spread',
-    ))
-
-  @m_data.GET
-  def _getM_data(self) -> QGradientData:
-    """
-    Reads Qt's data member 'QGradient::QGradientData QGradient::m_data' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QGradient. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QGradientData QGradient::m_data
-    address = self.uglySide.call('ritual_get_9QGradient6m_data')
-    return QGradient.QGradientData._cuteInside(address, self)
-
-  @m_coordinateMode.GET
-  def _getM_coordinateMode(self) -> CoordinateMode:
-    """
-    Reads Qt's data member 'QGradient::CoordinateMode
-    QGradient::m_coordinateMode'.
-    """
-    #  reads the data member CoordinateMode QGradient::m_coordinateMode
-    return QGradient.CoordinateMode(self.uglySide.call(
-        'ritual_get_9QGradient16m_coordinateMode',
-    ))
-
-  @m_interpolationMode.GET
-  def _getM_interpolationMode(self) -> InterpolationMode:
-    """
-    Reads Qt's data member 'QGradient::InterpolationMode
-    QGradient::m_interpolationMode'.
-    """
-    #  reads the data member InterpolationMode QGradient::m_interpolationMode
-    return QGradient.InterpolationMode(self.uglySide.call(
-        'ritual_get_9QGradient19m_interpolationMode',
-    ))
 
   def type(self) -> Type:
     """
@@ -621,70 +559,6 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_type.SET
-  def _setM_type(self, value: Type) -> None:
-    """
-    Writes Qt's data member 'QGradient::Type QGradient::m_type'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QGradient.Type):
-      raise TypeException('m_type', value, QGradient.Type)
-    #  writes the data member Type QGradient::m_type
-    self.uglySide.call('ritual_set_9QGradient6m_type', value.value)
-
-  @m_spread.SET
-  def _setM_spread(self, value: Spread) -> None:
-    """
-    Writes Qt's data member 'QGradient::Spread QGradient::m_spread'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QGradient.Spread):
-      raise TypeException('m_spread', value, QGradient.Spread)
-    #  writes the data member Spread QGradient::m_spread
-    self.uglySide.call('ritual_set_9QGradient8m_spread', value.value)
-
-  @m_data.SET
-  def _setM_data(self, value: QGradientData) -> None:
-    """
-    Writes Qt's data member 'QGradient::QGradientData QGradient::m_data'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QGradient.QGradientData):
-      raise TypeException('m_data', value, QGradient.QGradientData)
-    #  writes the data member QGradientData QGradient::m_data
-    self.uglySide.call('ritual_set_9QGradient6m_data', self._valueOf(value))
-
-  @m_coordinateMode.SET
-  def _setM_coordinateMode(self, value: CoordinateMode) -> None:
-    """
-    Writes Qt's data member 'QGradient::CoordinateMode
-    QGradient::m_coordinateMode'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QGradient.CoordinateMode):
-      raise TypeException(
-          'm_coordinateMode', value, QGradient.CoordinateMode)
-    #  writes the data member CoordinateMode QGradient::m_coordinateMode
-    self.uglySide.call(
-        'ritual_set_9QGradient16m_coordinateMode', value.value,
-    )
-
-  @m_interpolationMode.SET
-  def _setM_interpolationMode(self, value: InterpolationMode) -> None:
-    """
-    Writes Qt's data member 'QGradient::InterpolationMode
-    QGradient::m_interpolationMode'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QGradient.InterpolationMode):
-      raise TypeException(
-          'm_interpolationMode', value, QGradient.InterpolationMode)
-    #  writes the data member InterpolationMode
-    #      QGradient::m_interpolationMode
-    self.uglySide.call(
-        'ritual_set_9QGradient19m_interpolationMode', value.value,
-    )
 
   @overload(Spread)
   def setSpread(self, spread: Spread) -> None:
@@ -1025,16 +899,3 @@ class QGradient(CuteMixin, metaclass=MetaCute):
         self._valueOf(positionList), self._valueOf(colorList),
     )
     return [*zip(positionList, colorList)]
-
-
-#  Qt's 'QList<QGradient>': the list of QGradient, which 'QList[QGradient]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QGradient.
-QList.createSpecialization(
-    QGradient, 'value',
-    make='ritual_list_make_QGradient',
-    add='ritual_list_add_QGradient',
-    size='ritual_list_size_QGradient',
-    at='ritual_list_at_QGradient',
-    drop='ritual_list_drop_QGradient',
-)

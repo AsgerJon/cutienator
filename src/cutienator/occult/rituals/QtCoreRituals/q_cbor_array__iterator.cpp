@@ -4,13 +4,6 @@
 #include <QtCore/qcborvalue.h>
 #include <QtCore/qcompare.h>
 
-//  QCborArray::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype ii)
-extern "C" Q_DECL_EXPORT
-QCborArray::Iterator *ritual_ZN10QCborArray8IteratorC1EP21QCborContainerPrivatex(
-    QCborContainerPrivate *dd,
-    qsizetype ii) {
-  return new QCborArray::Iterator(dd, ii);
-}
 
 //  QCborArray::Iterator::Iterator()
 extern "C" Q_DECL_EXPORT
@@ -132,47 +125,9 @@ qsizetype ritual_ZNK10QCborArray8IteratormiES0_(
   return self->operator-(*j);
 }
 
-//  bool QCborArray::Iterator::comparesEqual_helper(const Iterator &lhs,
-//      const Iterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN10QCborArray8Iterator20comparesEqual_helperERKS0_S2_(
-    const QCborArray::Iterator *lhs,
-    const QCborArray::Iterator *rhs) {
-  return QCborArray::Iterator::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  bool QCborArray::Iterator::comparesEqual_helper(const Iterator &lhs,
-//      const ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN10QCborArray8Iterator20comparesEqual_helperERKS0_RKNS_13ConstIteratorE(
-    const QCborArray::Iterator *lhs,
-    const QCborArray::ConstIterator *rhs) {
-  return QCborArray::Iterator::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  Qt::strong_ordering QCborArray::Iterator::compareThreeWay_helper(const
-//      Iterator &lhs, const Iterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN10QCborArray8Iterator22compareThreeWay_helperERKS0_S2_(
-    const QCborArray::Iterator *lhs,
-    const QCborArray::Iterator *rhs) {
-  return new Qt::strong_ordering(
-      QCborArray::Iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
-//  Qt::strong_ordering QCborArray::Iterator::compareThreeWay_helper(const
-//      Iterator &lhs, const ConstIterator &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN10QCborArray8Iterator22compareThreeWay_helperERKS0_RKNS_13ConstIteratorE(
-    const QCborArray::Iterator *lhs,
-    const QCborArray::ConstIterator *rhs) {
-  return new Qt::strong_ordering(
-      QCborArray::Iterator::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
 //  bool operator==(const Iterator &lhs, const Iterator &rhs)
 extern "C" Q_DECL_EXPORT
@@ -328,20 +283,7 @@ void ritual_ZN10QCborArray8IteratorD1Ev(QCborArray::Iterator *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QCborValueRef QCborArray::Iterator::item
-extern "C" Q_DECL_EXPORT
-QCborValueRef *ritual_get_10QCborArray8Iterator4item(
-    QCborArray::Iterator *self) {
-  return &self->item;
-}
 
-//  writes the data member QCborValueRef QCborArray::Iterator::item
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QCborArray8Iterator4item(
-    QCborArray::Iterator *self,
-    const QCborValueRef *value) {
-  self->item = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

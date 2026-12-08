@@ -41,27 +41,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN17QMqttSubscription11unsubscribeEv": ["nothing", "address"],
-    "ritual_ZN17QMqttSubscription6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QMqttSubscription6d_funcEv": ["address", "address"],
-    "ritual_ZN17QMqttSubscription8setStateENS_17SubscriptionStateE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN17QMqttSubscription8setTopicERK16QMqttTopicFilter": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QMqttSubscription9setClientEP11QMqttClient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QMqttSubscription6setQosEh": [
-      "nothing", "address", "unsigned char"
-    ],
-    "ritual_ZN17QMqttSubscription21setSharedSubscriptionEb": [
-      "nothing", "address", "bool"
-    ],
-    "ritual_ZN17QMqttSubscription25setSharedSubscriptionNameERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_ZN17QMqttSubscriptionC1EP7QObject": ["address", "address"],
     "ritual_take_QMqttSubscription": ["bool", "address", "chars", "address"],
     "ritual_method_list_QMqttSubscription": ["address"],
     "ritual_map_make_QHash_quint16_QMqttSubscription_ptr": ["address"],

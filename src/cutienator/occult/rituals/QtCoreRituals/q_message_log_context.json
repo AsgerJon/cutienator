@@ -8,9 +8,6 @@
     "ritual_ZN18QMessageLogContextC1EPKciS1_S1_": [
       "address", "chars", "int", "chars", "chars"
     ],
-    "ritual_ZN18QMessageLogContext15copyContextFromERKS_": [
-      "address", "address", "address"
-    ],
     "ritual_get_18QMessageLogContext7version": ["int", "address"],
     "ritual_set_18QMessageLogContext7version": ["nothing", "address", "int"],
     "ritual_get_18QMessageLogContext4line": ["int", "address"],
@@ -24,6 +21,7 @@
     "ritual_get_18QMessageLogContext8category": ["chars", "address"],
     "ritual_set_18QMessageLogContext8category": [
       "nothing", "address", "chars"
-    ]
+    ],
+    "ritual_meta_type_QMessageLogContext": ["address"]
   }
 }

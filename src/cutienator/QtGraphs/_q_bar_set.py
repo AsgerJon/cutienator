@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QColor
-  from . import QBarSetPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,8 +44,8 @@ class QBarSet(QObject):
   -----------
 
   Every function of Qt's QBarSet that has a ritual and that Python can call
-  so far, 53 names in all: 'metaObject', 'tr', 'd_func', 'setLabel', 'label',
-  'append', 'insert', 'remove', 'replace', 'at', 'count', 'sum', 'clear',
+  so far, 52 names in all: 'metaObject', 'tr', 'setLabel', 'label', 'append',
+  'insert', 'remove', 'replace', 'at', 'count', 'sum', 'clear',
   '__getitem__', '__lshift__', 'color', 'setColor', 'borderColor',
   'setBorderColor', 'labelColor', 'setLabelColor', 'selectedColor',
   'setSelectedColor', 'values', 'setValues', 'borderWidth', 'setBorderWidth',
@@ -66,15 +65,13 @@ class QBarSet(QObject):
     workings.
   - Qt's 'int QBarSet::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QBarSetPrivate *QBarSet::d_func() const': takes in Python
-    what 'QBarSetPrivate *QBarSet::d_func()' takes.
   - Qt's 'QBarSet::~QBarSet()': the destructor: Python never removes a C++
     QBarSet.
 
   What has no ritual
   ------------------
 
-  4 of the 64 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 64 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -601,8 +598,7 @@ class QBarSet(QObject):
     """
     #  QBarSet::QBarSet(QObject *parent)
     self._noteCreation(QBarSet, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN7QBarSetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtGraphs', 'ritual_ZN7QBarSetC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str)
@@ -628,7 +624,7 @@ class QBarSet(QObject):
     #  QBarSet::QBarSet(const QString &label, QObject *parent)
     self._noteCreation(QBarSet, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN7QBarSetC1ERK7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject'),
+        label, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,24 +646,6 @@ class QBarSet(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBarSetPrivate]:
-    """
-    Calls Qt's 'QBarSetPrivate *QBarSet::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBarSetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarSetPrivate *QBarSet::d_func()
-    address = self.uglySide.call('ritual_ZN7QBarSet6d_funcEv')
-    from . import QBarSetPrivate
-    return QBarSetPrivate._cuteAt(address)
 
   @overload(float)
   def append(self, value: float) -> None:

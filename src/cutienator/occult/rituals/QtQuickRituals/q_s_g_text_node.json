@@ -52,12 +52,6 @@
     "ritual_ZN11QSGTextNode15addTextDocumentE7QPointFP13QTextDocumentii": [
       "nothing", "address", "address", "address", "int", "int"
     ],
-    "ritual_ZN11QSGTextNode15doAddTextLayoutE7QPointFP11QTextLayoutiiii": [
-      "nothing", "address", "address", "address", "int", "int", "int", "int"
-    ],
-    "ritual_ZN11QSGTextNode17doAddTextDocumentE7QPointFP13QTextDocumentii": [
-      "nothing", "address", "address", "address", "int", "int"
-    ],
     "ritual_take_QSGTextNode": ["bool", "address", "chars", "address"],
     "ritual_ZN11QSGTextNodeC1Ev": ["address"],
     "ritual_meta_type_QSGTextNode": ["address"]

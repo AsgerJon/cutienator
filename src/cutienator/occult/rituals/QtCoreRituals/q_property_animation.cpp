@@ -159,10 +159,10 @@ public:
   //  bool QPropertyAnimation::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall0 call = reinterpret_cast<CuteQPropertyAnimationCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall0 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPropertyAnimation::event(event);
   }
@@ -173,10 +173,10 @@ public:
   //  void QPropertyAnimation::updateCurrentValue(const QVariant &value)
   void updateCurrentValue(const QVariant &value) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall1 call = reinterpret_cast<CuteQPropertyAnimationCall1>(taken[1]);
-      call(this, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall1 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall1>(taken[1]);
+      cuteCall(this, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPropertyAnimation::updateCurrentValue(value);
   }
@@ -189,10 +189,10 @@ public:
       QAbstractAnimation::State newState,
       QAbstractAnimation::State oldState) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall2 call = reinterpret_cast<CuteQPropertyAnimationCall2>(taken[2]);
-      call(this, static_cast<int>(newState), static_cast<int>(oldState), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall2 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(newState), static_cast<int>(oldState), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPropertyAnimation::updateState(newState, oldState);
   }
@@ -202,10 +202,10 @@ public:
   //  int QVariantAnimation::duration() const
   int duration() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall3 call = reinterpret_cast<CuteQPropertyAnimationCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall3 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QVariantAnimation::duration();
   }
@@ -215,10 +215,10 @@ public:
   //  void QVariantAnimation::updateCurrentTime(int a0)
   void updateCurrentTime(int a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall4 call = reinterpret_cast<CuteQPropertyAnimationCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall4 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVariantAnimation::updateCurrentTime(a0);
   }
@@ -232,10 +232,10 @@ public:
       const QVariant &to,
       qreal progress) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall5 call = reinterpret_cast<CuteQPropertyAnimationCall5>(taken[5]);
-      const QVariant * given = call(this, &from, &to, progress, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall5 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, &from, &to, progress, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QVariantAnimation::interpolated(from, to, progress);
   }
@@ -247,10 +247,10 @@ public:
   //      direction)
   void updateDirection(QAbstractAnimation::Direction direction) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall6 call = reinterpret_cast<CuteQPropertyAnimationCall6>(taken[6]);
-      call(this, static_cast<int>(direction), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall6 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall6>(taken[6]);
+      cuteCall(this, static_cast<int>(direction), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractAnimation::updateDirection(direction);
   }
@@ -260,10 +260,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall7 call = reinterpret_cast<CuteQPropertyAnimationCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall7 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -273,10 +273,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall8 call = reinterpret_cast<CuteQPropertyAnimationCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall8 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -286,10 +286,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall9 call = reinterpret_cast<CuteQPropertyAnimationCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall9 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -299,10 +299,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall10 call = reinterpret_cast<CuteQPropertyAnimationCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall10 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -312,10 +312,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall11 call = reinterpret_cast<CuteQPropertyAnimationCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall11 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -325,10 +325,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPropertyAnimationCall12 call = reinterpret_cast<CuteQPropertyAnimationCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPropertyAnimationCall12 cuteCall = reinterpret_cast<CuteQPropertyAnimationCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -509,20 +509,6 @@ void ritual_ZN18QPropertyAnimation11updateStateEN18QAbstractAnimation5StateES1_(
     QAbstractAnimation::State newState,
     QAbstractAnimation::State oldState) {
   self->updateState(newState, oldState);
-}
-
-//  QPropertyAnimationPrivate *QPropertyAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-QPropertyAnimationPrivate *ritual_ZN18QPropertyAnimation6d_funcEv(
-    QPropertyAnimation *self) {
-  return self->d_func();
-}
-
-//  const QPropertyAnimationPrivate *QPropertyAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPropertyAnimationPrivate *ritual_ZNK18QPropertyAnimation6d_funcEv(
-    const QPropertyAnimation *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPropertyAnimation, for the function

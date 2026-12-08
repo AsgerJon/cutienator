@@ -45,11 +45,6 @@
     "ritual_ZN11QWebChannel14disconnectFromEP28QWebChannelAbstractTransport": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QWebChannel6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QWebChannel6d_funcEv": ["address", "address"],
-    "ritual_ZN11QWebChannelC1ER18QWebChannelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QWebChannel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWebChannel": ["address"],
     "ritual_drop_QWebChannel__QBindable_bool": ["nothing", "address"],

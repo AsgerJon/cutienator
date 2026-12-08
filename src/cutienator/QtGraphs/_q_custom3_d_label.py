@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QFont, QQuaternion, QVector3D
-  from . import QCustom3DLabelPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,12 +47,12 @@ class QCustom3DLabel(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DLabel that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'setText',
-  'text', 'setFont', 'font', 'setTextColor', 'textColor',
-  'setBackgroundColor', 'backgroundColor', 'setBorderVisible',
-  'isBorderVisible', 'setBackgroundVisible', 'isBackgroundVisible',
-  'setFacingCamera', 'isFacingCamera', 'textChanged', 'fontChanged',
-  'textColorChanged', 'backgroundColorChanged', 'borderVisibleChanged',
+  call so far, 23 names in all: 'metaObject', 'tr', 'setText', 'text',
+  'setFont', 'font', 'setTextColor', 'textColor', 'setBackgroundColor',
+  'backgroundColor', 'setBorderVisible', 'isBorderVisible',
+  'setBackgroundVisible', 'isBackgroundVisible', 'setFacingCamera',
+  'isFacingCamera', 'textChanged', 'fontChanged', 'textColorChanged',
+  'backgroundColorChanged', 'borderVisibleChanged',
   'backgroundVisibleChanged', 'facingCameraChanged'. It can be made from
   Python, in 2 ways; see '__init__'.
 
@@ -64,15 +63,13 @@ class QCustom3DLabel(QCustom3DItem):
     inner workings.
   - Qt's 'int QCustom3DLabel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCustom3DLabelPrivate *QCustom3DLabel::d_func() const': takes
-    in Python what 'QCustom3DLabelPrivate *QCustom3DLabel::d_func()' takes.
   - Qt's 'QCustom3DLabel::~QCustom3DLabel()': the destructor: Python never
     removes a C++ QCustom3DLabel.
 
   What has no ritual
   ------------------
 
-  4 of the 34 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 34 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -459,7 +456,7 @@ class QCustom3DLabel(QCustom3DItem):
     #  QCustom3DLabel::QCustom3DLabel(QObject *parent)
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QCustom3DLabelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion)
@@ -516,7 +513,7 @@ class QCustom3DLabel(QCustom3DItem):
         'aternionP7QObject',
         text, self._valueOf(font), self._valueOf(position),
         self._valueOf(scaling), self._valueOf(rotation),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,24 +535,6 @@ class QCustom3DLabel(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QCustom3DLabelPrivate]:
-    """
-    Calls Qt's 'QCustom3DLabelPrivate *QCustom3DLabel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dlabel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCustom3DLabelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCustom3DLabelPrivate *QCustom3DLabel::d_func()
-    address = self.uglySide.call('ritual_ZN14QCustom3DLabel6d_funcEv')
-    from . import QCustom3DLabelPrivate
-    return QCustom3DLabelPrivate._cuteAt(address)
 
   @overload(str)
   def textChanged(self, text: str) -> None:

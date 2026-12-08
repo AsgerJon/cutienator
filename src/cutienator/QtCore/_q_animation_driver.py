@@ -11,19 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QAnimationDriverPrivate, QMetaObject
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAnimationDriverPrivate = WAIT['QAnimationDriverPrivate']
+  from . import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +37,9 @@ class QAnimationDriver(QObject):
   -----------
 
   Every function of Qt's QAnimationDriver that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'advance',
-  'install', 'uninstall', 'isRunning', 'elapsed', 'started', 'stopped',
-  'advanceAnimation', 'start', 'stop'. It can be made from Python, in 2 ways;
+  can call so far, 12 names in all: 'metaObject', 'tr', 'advance', 'install',
+  'uninstall', 'isRunning', 'elapsed', 'started', 'stopped',
+  'advanceAnimation', 'start', 'stop'. It can be made from Python, in 1 way;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,16 +49,13 @@ class QAnimationDriver(QObject):
     own inner workings.
   - Qt's 'int QAnimationDriver::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAnimationDriverPrivate *QAnimationDriver::d_func() const':
-    takes in Python what 'QAnimationDriverPrivate
-    *QAnimationDriver::d_func()' takes.
   - Qt's 'QAnimationDriver::~QAnimationDriver()': the destructor: Python
     never removes a C++ QAnimationDriver.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -143,7 +135,7 @@ class QAnimationDriver(QObject):
   #  is taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QAnimationDriver is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject', 'QAnimationDriverPrivate',)
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QAnimationDriver Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -268,42 +260,7 @@ class QAnimationDriver(QObject):
     #  QAnimationDriver::QAnimationDriver(QObject *parent)
     self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QAnimationDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAnimationDriverPrivate)
-  @overload(QAnimationDriverPrivate, QObject)
-  @overload(QAnimationDriverPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAnimationDriverPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAnimationDriver::QAnimationDriver(QAnimationDriverPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qanimationdriver.html#QAnimationDriver
-
-    Parameters
-    ----------
-
-    dd : QAnimationDriverPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAnimationDriver::QAnimationDriver(QAnimationDriverPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QAnimationDriverC1ER23QAnimationDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,24 +282,6 @@ class QAnimationDriver(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAnimationDriverPrivate]:
-    """
-    Calls Qt's 'QAnimationDriverPrivate *QAnimationDriver::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qanimationdriver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAnimationDriverPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAnimationDriverPrivate *QAnimationDriver::d_func()
-    address = self.uglySide.call('ritual_ZN16QAnimationDriver6d_funcEv')
-    from . import QAnimationDriverPrivate
-    return QAnimationDriverPrivate._cuteAt(address)
 
   def advance(self) -> None:
     """

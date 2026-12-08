@@ -38,9 +38,6 @@
     "ritual_ZN16QWebEngineScript4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QWebEngineScriptC1ERKN15QtWebEngineCore10UserScriptE": [
-      "address", "address"
-    ],
     "ritual_list_make_QWebEngineScript": ["address"],
     "ritual_list_add_QWebEngineScript": ["nothing", "address", "address"],
     "ritual_list_size_QWebEngineScript": ["long long", "address"],

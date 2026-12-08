@@ -28,8 +28,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK10QGeoCircle8toStringEv": ["text", "address"],
-    "ritual_ZN10QGeoCircle6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QGeoCircle6d_funcEv": ["address", "address"],
     "ritual_ZlsR11QDataStreamRK10QGeoCircle": [
       "address", "address", "address"
     ],

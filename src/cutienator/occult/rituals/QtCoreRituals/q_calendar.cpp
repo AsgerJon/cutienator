@@ -7,6 +7,7 @@
 #include <QtCore/qlocale.h>
 #include <QtCore/qstringview.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QCalendar::QCalendar()
 extern "C" Q_DECL_EXPORT
@@ -257,41 +258,17 @@ QList<QString> *ritual_ZN9QCalendar18availableCalendarsEv() {
   return new QList<QString>(QCalendar::availableCalendars());
 }
 
-//  QCalendar::~QCalendar()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QCalendarD1Ev(QCalendar *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QCalendar::QCalendar(const QCalendar &other)
 extern "C" Q_DECL_EXPORT
 QCalendar *ritual_ZN9QCalendarC1ERKS_(const QCalendar *other) {
   return new QCalendar(*other);
 }
 
-//  reads the data member const QCalendarBackend * QCalendar::d_ptr
+//  QCalendar::~QCalendar()
 extern "C" Q_DECL_EXPORT
-const QCalendarBackend *ritual_get_9QCalendar5d_ptr(QCalendar *self) {
-  return self->d_ptr;
+void ritual_ZN9QCalendarD1Ev(QCalendar *self) {
+  delete self;
 }
-
-//  writes the data member const QCalendarBackend * QCalendar::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QCalendar5d_ptr(
-    QCalendar *self,
-    const QCalendarBackend *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QCalendar, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -40,9 +40,6 @@
     "ritual_ZN26QAbstractOAuthReplyHandler20callbackDataReceivedERK10QByteArray": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN26QAbstractOAuthReplyHandlerC1ER14QObjectPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QAbstractOAuthReplyHandler": [
       "bool", "address", "chars", "address"
     ],

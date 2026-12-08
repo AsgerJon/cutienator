@@ -46,25 +46,11 @@ quint64 ritual_ZNK24QGrpcInterceptionContext11operationIdEv(
   return self->operationId();
 }
 
-//  QGrpcInterceptionContext::QGrpcInterceptionContext(const
-//      QAbstractGrpcChannel &channel, QGrpcOperationContext &context)
-extern "C" Q_DECL_EXPORT
-QGrpcInterceptionContext *ritual_ZN24QGrpcInterceptionContextC1ERK20QAbstractGrpcChannelR21QGrpcOperationContext(
-    const QAbstractGrpcChannel *channel,
-    QGrpcOperationContext *context) {
-  return new QGrpcInterceptionContext(*channel, *context);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member const quint32 QGrpcInterceptionContext::m_version
-extern "C" Q_DECL_EXPORT
-quint32 ritual_get_24QGrpcInterceptionContext9m_version(
-    QGrpcInterceptionContext *self) {
-  return self->m_version;
-}
 
 //  reads the data member const QAbstractGrpcChannel *
 //      QGrpcInterceptionContext::m_channel

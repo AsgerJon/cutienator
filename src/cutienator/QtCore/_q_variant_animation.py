@@ -21,8 +21,7 @@ from . import QAbstractAnimation, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Iterable, List, Never, Optional, Sequence, Tuple
 
-  from . import QEasingCurve, QEvent, QMetaObject, QVariant
-  from . import QBindable, QVariantAnimationPrivate
+  from . import QBindable, QEasingCurve, QEvent, QMetaObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -30,7 +29,6 @@ else:
   QEasingCurve = WAIT['QEasingCurve']
   QEvent = WAIT['QEvent']
   QVariant = WAIT['QVariant']
-  QVariantAnimationPrivate = WAIT['QVariantAnimationPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -145,40 +143,6 @@ class QVariantAnimation(QAbstractAnimation):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
-  @staticmethod
-  @overload(int, int)
-  @overload(NoneType, int)
-  def registerInterpolator(
-      func: Optional[int],
-      interpolationType: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QVariantAnimation::registerInterpolator(Interpolator
-    func, int interpolationType)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvariantanimation.html#registerInterpolator
-
-    Parameters
-    ----------
-
-    func : Optional[int]
-      The address of a 'QVariant (*)(const void *, const void *, qreal)',
-      which no cute class stands for, as a number: an int, passed on as it
-      is. None is passed on as no address.
-
-    interpolationType : int
-      Passed on as it is.
-    """
-    #  void QVariantAnimation::registerInterpolator(Interpolator func, int
-    #      interpolationType)
-    Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS'
-        '2_dEi',
-        func, interpolationType,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,7 +158,7 @@ class QVariantAnimation(QAbstractAnimation):
   #  QVariantAnimation is taken: the one argument of each constructor Qt does
   #  not declare 'explicit'. A call given one of these where a
   #  QVariantAnimation is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QObject', 'QVariantAnimationPrivate',)
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QVariantAnimation Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -559,43 +523,7 @@ class QVariantAnimation(QAbstractAnimation):
     #  QVariantAnimation::QVariantAnimation(QObject *parent)
     self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QVariantAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QVariantAnimationPrivate)
-  @overload(QVariantAnimationPrivate, QObject)
-  @overload(QVariantAnimationPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QVariantAnimationPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvariantanimation.html#QVariantAnimation
-
-    Parameters
-    ----------
-
-    dd : QVariantAnimationPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObjec'
-        't',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,24 +662,6 @@ class QVariantAnimation(QAbstractAnimation):
       ritual = (
           'ritual_own_ZN17QVariantAnimation18updateCurrentValueERK8QVariant')
     self.uglySide.call(ritual, self._valueOf(value))
-
-  def d_func(self) -> Optional[QVariantAnimationPrivate]:
-    """
-    Calls Qt's 'QVariantAnimationPrivate *QVariantAnimation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvariantanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[QVariantAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVariantAnimationPrivate *QVariantAnimation::d_func()
-    address = self.uglySide.call('ritual_ZN17QVariantAnimation6d_funcEv')
-    from . import QVariantAnimationPrivate
-    return QVariantAnimationPrivate._cuteAt(address)
 
   def bindableDuration(self) -> QBindable:
     """

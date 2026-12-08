@@ -50,15 +50,6 @@
     "ritual_ZN13Qt3DAnimation18QAdditiveClipBlend19additiveClipChangedEPNS_22QAbstractClipBlendNodeE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation18QAdditiveClipBlendC1ERNS_25QAdditiveClipBlendPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation18QAdditiveClipBlend6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation18QAdditiveClipBlend6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAdditiveClipBlend": [
       "bool", "address", "chars", "address"
     ],

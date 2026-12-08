@@ -14,19 +14,18 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAction, QActionGroupPrivate, QIcon
+  from . import QAction, QIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAction = WAIT['QAction']
-  QActionGroupPrivate = WAIT['QActionGroupPrivate']
   QIcon = WAIT['QIcon']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,12 +45,11 @@ class QActionGroup(QObject):
   -----------
 
   Every function of Qt's QActionGroup that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'd_func', 'addAction',
+  call so far, 17 names in all: 'metaObject', 'tr', 'addAction',
   'removeAction', 'actions', 'checkedAction', 'isExclusive', 'isEnabled',
   'isVisible', 'exclusionPolicy', 'setEnabled', 'setDisabled', 'setVisible',
-  'setExclusive', 'setExclusionPolicy', 'triggered', 'hovered',
-  '_q_actionTriggered', '_q_actionHovered', '_q_actionChanged'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'setExclusive', 'setExclusionPolicy', 'triggered', 'hovered'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +58,13 @@ class QActionGroup(QObject):
     inner workings.
   - Qt's 'int QActionGroup::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QActionGroupPrivate *QActionGroup::d_func() const': takes in
-    Python what 'QActionGroupPrivate *QActionGroup::d_func()' takes.
   - Qt's 'QActionGroup::~QActionGroup()': the destructor: Python never
     removes a C++ QActionGroup.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  10 of the 33 functions Qt declares: 8 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -394,38 +390,7 @@ class QActionGroup(QObject):
     #  QActionGroup::QActionGroup(QObject *parent)
     self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QActionGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QActionGroupPrivate, QObject)
-  @overload(QActionGroupPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QActionGroupPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#QActionGroup
-
-    Parameters
-    ----------
-
-    dd : QActionGroupPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)
-    self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,24 +412,6 @@ class QActionGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QActionGroupPrivate]:
-    """
-    Calls Qt's 'QActionGroupPrivate *QActionGroup::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#d_func
-
-    Returns
-    -------
-
-    Optional[QActionGroupPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QActionGroupPrivate *QActionGroup::d_func()
-    address = self.uglySide.call('ritual_ZN12QActionGroup6d_funcEv')
-    from . import QActionGroupPrivate
-    return QActionGroupPrivate._cuteAt(address)
 
   @overload(QAction)
   @overload(NoneType)
@@ -615,47 +562,3 @@ class QActionGroup(QObject):
     self.uglySide.call(
         'ritual_ZN12QActionGroup7hoveredEP7QAction', self._addressOf(a0),
     )
-
-  def _q_actionTriggered(self) -> None:
-    """
-    Calls Qt's 'void QActionGroup::_q_actionTriggered()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qactiongroup.html#_q_actionTriggered
-    """
-    #  void QActionGroup::_q_actionTriggered()
-    self.uglySide.call('ritual_ZN12QActionGroup18_q_actionTriggeredEv')
-
-  def _q_actionHovered(self) -> None:
-    """
-    Calls Qt's 'void QActionGroup::_q_actionHovered()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#_q_actionHovered
-    """
-    #  void QActionGroup::_q_actionHovered()
-    self.uglySide.call('ritual_ZN12QActionGroup16_q_actionHoveredEv')
-
-  def _q_actionChanged(self) -> None:
-    """
-    Calls Qt's 'void QActionGroup::_q_actionChanged()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#_q_actionChanged
-    """
-    #  void QActionGroup::_q_actionChanged()
-    self.uglySide.call('ritual_ZN12QActionGroup16_q_actionChangedEv')
-
-
-#  Qt's 'QHash<QString, QActionGroup *>', which 'QHash[str, QActionGroup]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QHash.createSpecialization(
-    str, QActionGroup, 'address',
-    make='ritual_map_make_QHash_QString_QActionGroup_ptr',
-    put='ritual_map_put_QHash_QString_QActionGroup_ptr',
-    size='ritual_map_size_QHash_QString_QActionGroup_ptr',
-    key='ritual_map_key_QHash_QString_QActionGroup_ptr',
-    value='ritual_map_value_QHash_QString_QActionGroup_ptr',
-    has='ritual_map_has_QHash_QString_QActionGroup_ptr',
-    get='ritual_map_get_QHash_QString_QActionGroup_ptr',
-    drop='ritual_map_drop_QHash_QString_QActionGroup_ptr',
-)

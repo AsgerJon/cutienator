@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QWaylandObject
@@ -22,13 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from . import QWaylandCompositorExtensionPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
-  QWaylandCompositorExtensionPrivate = WAIT['QWaylandCompositorExtensionPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,10 +45,10 @@ class QWaylandCompositorExtension(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandCompositorExtension that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'extensionContainer', 'setExtensionContainer', 'initialize',
   'isInitialized', 'extensionInterface', 'event'. It can be made from Python,
-  in 4 ways; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,19 +57,13 @@ class QWaylandCompositorExtension(QWaylandObject):
     one of Qt's own inner workings.
   - Qt's 'int QWaylandCompositorExtension::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandCompositorExtensionPrivate
-    *QWaylandCompositorExtension::d_func() const': takes in Python what
-    'QWaylandCompositorExtensionPrivate
-    *QWaylandCompositorExtension::d_func()' takes.
-  - Qt's 'void QWaylandCompositorExtension::qt_qmlMarker_uncreatable()': one
-    of Qt's own inner workings.
   - Qt's 'QWaylandCompositorExtension::~QWaylandCompositorExtension()': the
     destructor: Python never removes a C++ QWaylandCompositorExtension.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  7 of the 20 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -96,19 +87,6 @@ class QWaylandCompositorExtension(QWaylandObject):
     through its address it gives back after its result. See
     'CuteMixin._turnHanded'.
   """
-
-  #  The enums Qt writes inside QWaylandCompositorExtension, each a class in
-  #  here as in C++, and the names Qt has for the combinations of its flags
-  #  enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QWaylandCompositorExtension::QmlIsUncreatable' of Qt, with the
-    1 names Qt gives in it. C++ keeps these names inside the enum, so the
-    class that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,9 +151,7 @@ class QWaylandCompositorExtension(QWaylandObject):
   #  constructor Qt does not declare 'explicit'. A call given one of these
   #  where a QWaylandCompositorExtension is taken makes one of it; see
   #  'CuteSpace'.
-  __implicit_from__ = (
-      'QWaylandObject', 'QWaylandCompositorExtensionPrivate',
-  )
+  __implicit_from__ = ('QWaylandObject',)
 
   #  A C++ QWaylandCompositorExtension Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -372,69 +348,6 @@ class QWaylandCompositorExtension(QWaylandObject):
         self._addressOf(container),
     ))
 
-  @overload(QWaylandCompositorExtensionPrivate)
-  def __init__(self, dd: QWaylandCompositorExtensionPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandCompositorExtension::QWaylandCompositorExtension(
-    QWaylandCompositorExtensionPrivate &dd)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandcompositorextension.html
-
-    Parameters
-    ----------
-
-    dd : QWaylandCompositorExtensionPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandCompositorExtension::QWaylandCompositorExtension(
-    #      QWaylandCompositorExtensionPrivate &dd)
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN27QWaylandCompositorExtensionC1ER34QWaylandCompositorExte'
-        'nsionPrivate',
-        self._addressOf(dd),
-    ))
-
-  @overload(QWaylandObject, QWaylandCompositorExtensionPrivate)
-  @overload(NoneType, QWaylandCompositorExtensionPrivate)
-  def __init__(
-      self,
-      container: Optional[QWaylandObject],
-      dd: QWaylandCompositorExtensionPrivate,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWaylandCompositorExtension::QWaylandCompositorExtension(QWaylandObject
-    *container, QWaylandCompositorExtensionPrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandcompositorextension.html
-
-    Parameters
-    ----------
-
-    container : Optional[QWaylandObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    dd : QWaylandCompositorExtensionPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QWaylandCompositorExtension::QWaylandCompositorExtension(
-    #      QWaylandObject *container, QWaylandCompositorExtensionPrivate &dd)
-    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObjectR34QWayl'
-        'andCompositorExtensionPrivate',
-        self._addressOf(container), self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,29 +367,6 @@ class QWaylandCompositorExtension(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWaylandCompositorExtensionPrivate]:
-    """
-    Calls Qt's 'QWaylandCompositorExtensionPrivate
-    *QWaylandCompositorExtension::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandcompositorextension.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWaylandCompositorExtensionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWaylandCompositorExtensionPrivate
-    #      *QWaylandCompositorExtension::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN27QWaylandCompositorExtension6d_funcEv',
-    )
-    from . import QWaylandCompositorExtensionPrivate
-    return QWaylandCompositorExtensionPrivate._cuteAt(address)
 
   def initialize(self) -> None:
     """

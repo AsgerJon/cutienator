@@ -27,8 +27,6 @@
     "ritual_ZN10Qt3DRender10QFrontFace16directionChangedENS0_16WindingDirectionE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender10QFrontFace6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QFrontFace6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QFrontFace": [
       "bool", "address", "chars", "address"
     ],

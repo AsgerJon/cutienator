@@ -209,9 +209,7 @@ class QChildEvent(QEvent):
     if not isinstance(value, (QObject, NoneType)):
       raise TypeException('c', value, QObject, NoneType)
     #  writes the data member QObject * QChildEvent::c
-    self.uglySide.call(
-        'ritual_set_11QChildEvent1c', self._addressOf(value, 'QObject'),
-    )
+    self.uglySide.call('ritual_set_11QChildEvent1c', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +276,7 @@ class QChildEvent(QEvent):
     #  QChildEvent::QChildEvent(Type type, QObject *child)
     self._noteCreation(QChildEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QChildEventC1EN6QEvent4TypeEP7QObject',
-        type.value, self._addressOf(child, 'QObject'),
+        type.value, self._addressOf(child),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

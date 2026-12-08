@@ -221,7 +221,7 @@ class QProximitySensor(QSensor):
     #  QProximitySensor::QProximitySensor(QObject *parent)
     self._noteCreation(QProximitySensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN16QProximitySensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -236,82 +236,8 @@
     "ritual_ZN12QGraphsTheme24handleBaseGradientUpdateEv": [
       "nothing", "address"
     ],
-    "ritual_ZN12QGraphsThemeC1ER19QGraphsThemePrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN12QGraphsTheme10classBeginEv": ["nothing", "address"],
     "ritual_ZN12QGraphsTheme17componentCompleteEv": ["nothing", "address"],
-    "ritual_ZN12QGraphsTheme26updateAutomaticColorSchemeEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QGraphsTheme21setColorSchemePaletteEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QGraphsTheme15setThemePaletteEv": ["nothing", "address"],
-    "ritual_ZN12QGraphsTheme14createGradientE6QColorf": [
-      "address", "address", "address", "float"
-    ],
-    "ritual_ZN12QGraphsTheme16setThemeGradientEP14QQuickGradientNS_16GradientQMLStyleE": [
-      "nothing", "address", "address", "int"
-    ],
-    "ritual_ZN12QGraphsTheme15convertGradientEP14QQuickGradient": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme13baseColorsQMLEv": ["address", "address"],
-    "ritual_ZN12QGraphsTheme20appendBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorEPS1_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme19countBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorE": [
-      "long long", "address"
-    ],
-    "ritual_ZN12QGraphsTheme16atBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN12QGraphsTheme19clearBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QGraphsTheme16baseGradientsQMLEv": ["address", "address"],
-    "ritual_ZN12QGraphsTheme23appendBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientEPS1_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme22countBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientE": [
-      "long long", "address"
-    ],
-    "ritual_ZN12QGraphsTheme19atBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN12QGraphsTheme22clearBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN12QGraphsTheme13themeChildrenEv": ["address", "address"],
-    "ritual_ZN12QGraphsTheme19appendThemeChildrenEP16QQmlListPropertyI7QObjectEPS1_": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme8addColorEP17QQuickGraphsColor": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme9colorListEv": ["address", "address"],
-    "ritual_ZN12QGraphsTheme11clearColorsEv": ["nothing", "address"],
-    "ritual_ZN12QGraphsTheme16clearDummyColorsEv": ["nothing", "address"],
-    "ritual_ZN12QGraphsTheme14clearGradientsEv": ["nothing", "address"],
-    "ritual_ZN12QGraphsTheme12gradientListEv": ["address", "address"],
-    "ritual_ZN12QGraphsTheme11addGradientEP14QQuickGradient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme29setSingleHighlightGradientQMLEP14QQuickGradient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK12QGraphsTheme26singleHighlightGradientQMLEv": [
-      "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme28setMultiHighlightGradientQMLEP14QQuickGradient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK12QGraphsTheme25multiHighlightGradientQMLEv": [
-      "address", "address"
-    ],
-    "ritual_ZN12QGraphsTheme6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QGraphsTheme6d_funcEv": ["address", "address"],
     "ritual_cast_QGraphsTheme_QQmlParserStatus": ["address", "address"],
     "ritual_take_QGraphsTheme": ["bool", "address", "chars", "address"],
     "ritual_method_list_QGraphsTheme": ["address"],

@@ -23,8 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QOpcUaClient, QOpcUaEnumDefinition, QOpcUaExtensionObject
-  from . import QOpcUaGenericStructHandlerPrivate, QOpcUaGenericStructValue
-  from . import QOpcUaStructureDefinition
+  from . import QOpcUaGenericStructValue, QOpcUaStructureDefinition
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +51,7 @@ class QOpcUaGenericStructHandler(QObject):
   -----------
 
   Every function of Qt's QOpcUaGenericStructHandler that has a ritual and
-  that Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr',
   'initialize', 'decode', 'encode', 'createGenericStructValueForTypeId',
   'structureDefinitionForBinaryEncodingId', 'structureDefinitionForTypeId',
   'enumDefinitionForTypeId', 'typeNameForBinaryEncodingId',
@@ -68,17 +67,13 @@ class QOpcUaGenericStructHandler(QObject):
     of Qt's own inner workings.
   - Qt's 'int QOpcUaGenericStructHandler::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpcUaGenericStructHandlerPrivate
-    *QOpcUaGenericStructHandler::d_func() const': takes in Python what
-    'QOpcUaGenericStructHandlerPrivate *QOpcUaGenericStructHandler::d_func()'
-    takes.
   - Qt's 'QOpcUaGenericStructHandler::~QOpcUaGenericStructHandler()': the
     destructor: Python never removes a C++ QOpcUaGenericStructHandler.
 
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 28 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -564,7 +559,7 @@ class QOpcUaGenericStructHandler(QObject):
     self._noteCreation(QOpcUaGenericStructHandler, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN26QOpcUaGenericStructHandlerC1EP12QOpcUaClientP7QObject',
-        self._addressOf(client), self._addressOf(parent, 'QObject'),
+        self._addressOf(client), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,29 +581,6 @@ class QOpcUaGenericStructHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpcUaGenericStructHandlerPrivate]:
-    """
-    Calls Qt's 'QOpcUaGenericStructHandlerPrivate
-    *QOpcUaGenericStructHandler::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuagenericstructhandler.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpcUaGenericStructHandlerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpcUaGenericStructHandlerPrivate
-    #      *QOpcUaGenericStructHandler::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QOpcUaGenericStructHandler6d_funcEv',
-    )
-    from . import QOpcUaGenericStructHandlerPrivate
-    return QOpcUaGenericStructHandlerPrivate._cuteAt(address)
 
   def initialize(self) -> bool:
     """

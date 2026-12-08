@@ -70,11 +70,6 @@
     "ritual_ZN23QGeoSatelliteInfoSource13errorOccurredENS_5ErrorE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN23QGeoSatelliteInfoSourceC1ER30QGeoSatelliteInfoSourcePrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN23QGeoSatelliteInfoSource6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QGeoSatelliteInfoSource6d_funcEv": ["address", "address"],
     "ritual_take_QGeoSatelliteInfoSource": [
       "bool", "address", "chars", "address"
     ],

@@ -6,8 +6,12 @@
 #include <QtNetworkAuth/qoauth2authorizationcodeflow.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
+#include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
 #include <cstring>
 
 //  Only a class built on QOAuth2AuthorizationCodeFlow may call these functions of it.
@@ -752,22 +756,6 @@ void ritual_ZN28QOAuth2AuthorizationCodeFlow21accessTokenUrlChangedERK4QUrl(
 }
 #endif  // QT_DEPRECATED_SINCE(6, 13)
 
-//  QOAuth2AuthorizationCodeFlowPrivate
-//      *QOAuth2AuthorizationCodeFlow::d_func()
-extern "C" Q_DECL_EXPORT
-QOAuth2AuthorizationCodeFlowPrivate *ritual_ZN28QOAuth2AuthorizationCodeFlow6d_funcEv(
-    QOAuth2AuthorizationCodeFlow *self) {
-  return self->d_func();
-}
-
-//  const QOAuth2AuthorizationCodeFlowPrivate
-//      *QOAuth2AuthorizationCodeFlow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOAuth2AuthorizationCodeFlowPrivate *ritual_ZNK28QOAuth2AuthorizationCodeFlow6d_funcEv(
-    const QOAuth2AuthorizationCodeFlow *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQOAuth2AuthorizationCodeFlow, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -791,14 +779,6 @@ void ritual_own_ZN28QOAuth2AuthorizationCodeFlow5grantEv(
     QOAuth2AuthorizationCodeFlow *self) {
   self->QOAuth2AuthorizationCodeFlow::grant();
 }
-
-#endif  // !defined(QT_NO_HTTP)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if !defined(QT_NO_HTTP)
 
 //  void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const QUrl
 //      &url, const QMultiMap<QString, QVariant> &parameters)

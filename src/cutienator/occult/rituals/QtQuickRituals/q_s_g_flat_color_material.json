@@ -17,17 +17,13 @@
     "ritual_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
     ],
+    "ritual_meta_type_QSGFlatColorMaterial": ["address"],
     "ritual_own_ZNK20QSGFlatColorMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK20QSGFlatColorMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
     ],
     "ritual_own_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
-    ],
-    "ritual_get_20QSGFlatColorMaterial7m_color": ["address", "address"],
-    "ritual_set_20QSGFlatColorMaterial7m_color": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QSGFlatColorMaterial": ["address"]
+    ]
   }
 }

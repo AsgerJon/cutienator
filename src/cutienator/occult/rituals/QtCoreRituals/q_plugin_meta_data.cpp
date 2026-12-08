@@ -1,22 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qplugin.h>
+#include <QtCore/qmetatype.h>
 
 //  quint8 QPluginMetaData::archRequirements()
 extern "C" Q_DECL_EXPORT
 quint8 ritual_ZN15QPluginMetaData16archRequirementsEv() {
   return QPluginMetaData::archRequirements();
 }
-
-//  QPluginMetaData::~QPluginMetaData()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QPluginMetaDataD1Ev(QPluginMetaData *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
 
 //  QPluginMetaData::QPluginMetaData()
 extern "C" Q_DECL_EXPORT
@@ -29,6 +20,12 @@ extern "C" Q_DECL_EXPORT
 QPluginMetaData *ritual_ZN15QPluginMetaDataC1ERKS_(
     const QPluginMetaData *other) {
   return new QPluginMetaData(*other);
+}
+
+//  QPluginMetaData::~QPluginMetaData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QPluginMetaDataD1Ev(QPluginMetaData *self) {
+  delete self;
 }
 
 //  reads the data member const void * QPluginMetaData::data
@@ -56,12 +53,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_15QPluginMetaData4size(QPluginMetaData *self, size_t value) {
   self->size = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPluginMetaData, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

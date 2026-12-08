@@ -429,19 +429,7 @@ QBindable<Qt::KeyboardModifiers> *ritual_ZN19QKeyEventTransition20bindableModifi
   return new QBindable<Qt::KeyboardModifiers>(self->bindableModifierMask());
 }
 
-//  QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
-extern "C" Q_DECL_EXPORT
-QKeyEventTransitionPrivate *ritual_ZN19QKeyEventTransition6d_funcEv(
-    QKeyEventTransition *self) {
-  return self->d_func();
-}
 
-//  const QKeyEventTransitionPrivate *QKeyEventTransition::d_func() const
-extern "C" Q_DECL_EXPORT
-const QKeyEventTransitionPrivate *ritual_ZNK19QKeyEventTransition6d_funcEv(
-    const QKeyEventTransition *self) {
-  return self->d_func();
-}
 
 //  a QBindable<int> a ritual of QKeyEventTransition gave
 extern "C" Q_DECL_EXPORT

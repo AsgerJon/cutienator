@@ -39,8 +39,6 @@
     "ritual_Zls6QDebugRK24QGrpcSerializationFormat": [
       "address", "address", "address"
     ],
-    "ritual_ZN24QGrpcSerializationFormat6d_funcEv": ["address", "address"],
-    "ritual_ZNK24QGrpcSerializationFormat6d_funcEv": ["address", "address"],
     "ritual_drop_QGrpcSerializationFormat__std_shared_ptr_QAbstractProtobufSerializer": [
       "nothing", "address"
     ],

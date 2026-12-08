@@ -17,9 +17,6 @@
     "ritual_ZN21QValue3DAxisFormatter2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN21QValue3DAxisFormatterC1EP28QValue3DAxisFormatterPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN21QValue3DAxisFormatterC1EP7QObject": ["address", "address"],
     "ritual_ZN21QValue3DAxisFormatterD1Ev": ["nothing", "address"],
     "ritual_ZN21QValue3DAxisFormatter17setAllowNegativesEb": [

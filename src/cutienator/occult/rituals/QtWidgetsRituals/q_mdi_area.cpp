@@ -7,10 +7,9 @@
 #include <QtWidgets/qmdiarea.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
-#if QT_CONFIG(mdiarea)
 #include <QtWidgets/qmdisubwindow.h>
-#endif
 #include <QtGui/qbrush.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1546,18 +1545,6 @@ void ritual_ZN8QMdiArea16scrollContentsByEii(
     int dx,
     int dy) {
   self->scrollContentsBy(dx, dy);
-}
-
-//  QMdiAreaPrivate *QMdiArea::d_func()
-extern "C" Q_DECL_EXPORT
-QMdiAreaPrivate *ritual_ZN8QMdiArea6d_funcEv(QMdiArea *self) {
-  return self->d_func();
-}
-
-//  const QMdiAreaPrivate *QMdiArea::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMdiAreaPrivate *ritual_ZNK8QMdiArea6d_funcEv(const QMdiArea *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQMdiArea, for the function named by the

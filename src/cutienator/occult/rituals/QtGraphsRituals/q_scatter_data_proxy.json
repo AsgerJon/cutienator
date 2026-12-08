@@ -13,11 +13,6 @@
     "ritual_ZN17QScatterDataProxy2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN17QScatterDataProxy6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QScatterDataProxy6d_funcEv": ["address", "address"],
-    "ritual_ZN17QScatterDataProxy24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN17QScatterDataProxyC1EP7QObject": ["address", "address"],
     "ritual_ZN17QScatterDataProxyD1Ev": ["nothing", "address"],
     "ritual_ZNK17QScatterDataProxy6seriesEv": ["address", "address"],
@@ -68,9 +63,6 @@
     ],
     "ritual_ZN17QScatterDataProxy13itemsInsertedExx": [
       "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN17QScatterDataProxyC1ER24QScatterDataProxyPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QScatterDataProxy": ["bool", "address", "chars", "address"],
     "ritual_method_list_QScatterDataProxy": ["address"],

@@ -23,26 +23,6 @@
       "address", "int", "address"
     ],
     "ritual_ZN10Qt3DRender13QRenderAspectD1Ev": ["nothing", "address"],
-    "ritual_ZN10Qt3DRender13QRenderAspectC1ERNS_20QRenderAspectPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QRenderAspect6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender13QRenderAspect6d_funcEv": ["address", "address"],
-    "ritual_ZN10Qt3DRender13QRenderAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QListI7QStringE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QRenderAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QRenderAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QRenderAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
     "ritual_ZNK10Qt3DRender13QRenderAspect12dependenciesEv": [
       "address", "address"
     ],

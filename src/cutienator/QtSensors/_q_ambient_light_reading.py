@@ -262,7 +262,7 @@ class QAmbientLightReading(QSensorReading):
     #  QAmbientLightReading::QAmbientLightReading(QObject *parent)
     self._noteCreation(QAmbientLightReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN20QAmbientLightReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

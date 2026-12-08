@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -20,7 +19,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect
-  from . import Q3DScenePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,7 +43,7 @@ class Q3DScene(QObject):
   -----------
 
   Every function of Qt's Q3DScene that has a ritual and that Python can call
-  so far, 30 names in all: 'metaObject', 'tr', 'd_func', 'viewport',
+  so far, 29 names in all: 'metaObject', 'tr', 'viewport',
   'primarySubViewport', 'setPrimarySubViewport', 'isPointInPrimarySubView',
   'secondarySubViewport', 'setSecondarySubViewport',
   'isPointInSecondarySubView', 'setSelectionQueryPosition',
@@ -65,17 +63,13 @@ class Q3DScene(QObject):
     workings.
   - Qt's 'int Q3DScene::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const Q3DScenePrivate *Q3DScene::d_func() const': takes in Python
-    what 'Q3DScenePrivate *Q3DScene::d_func()' takes.
-  - Qt's 'void Q3DScene::qt_qmlMarker_uncreatable()': one of Qt's own inner
-    workings.
   - Qt's 'Q3DScene::~Q3DScene()': the destructor: Python never removes a C++
     Q3DScene.
 
   What has no ritual
   ------------------
 
-  4 of the 40 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 40 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -91,18 +85,6 @@ class Q3DScene(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside Q3DScene, each a class in here as in C++, and
-  #  the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'Q3DScene::QmlIsUncreatable' of Qt, with the 1 names Qt gives in
-    it. C++ keeps these names inside the enum, so the class that holds the
-    enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,7 +500,7 @@ class Q3DScene(QObject):
     #  Q3DScene::Q3DScene(QObject *parent)
     self._noteCreation(Q3DScene, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN8Q3DSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,24 +522,6 @@ class Q3DScene(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Q3DScenePrivate]:
-    """
-    Calls Qt's 'Q3DScenePrivate *Q3DScene::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dscene.html#d_func
-
-    Returns
-    -------
-
-    Optional[Q3DScenePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DScenePrivate *Q3DScene::d_func()
-    address = self.uglySide.call('ritual_ZN8Q3DScene6d_funcEv')
-    from . import Q3DScenePrivate
-    return Q3DScenePrivate._cuteAt(address)
 
   @overload(QPoint)
   def isPointInPrimarySubView(self, point: QPoint) -> bool:

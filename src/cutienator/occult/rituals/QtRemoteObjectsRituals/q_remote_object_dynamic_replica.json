@@ -15,10 +15,6 @@
     "ritual_ZN27QRemoteObjectDynamicReplica11qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
     ],
-    "ritual_ZN27QRemoteObjectDynamicReplicaC1Ev": ["address"],
-    "ritual_ZN27QRemoteObjectDynamicReplicaC1EP17QRemoteObjectNodeRK7QString": [
-      "address", "address", "text"
-    ],
     "ritual_take_QRemoteObjectDynamicReplica": [
       "bool", "address", "chars", "address"
     ],

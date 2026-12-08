@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject, QRegularExpression
-  from . import QItemModelBarDataProxyPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +45,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
   -----------
 
   Every function of Qt's QItemModelBarDataProxy that has a ritual and that
-  Python can call so far, 63 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 62 names in all: 'metaObject', 'tr',
   'setItemModel', 'itemModel', 'setRowRole', 'rowRole', 'setColumnRole',
   'columnRole', 'setValueRole', 'valueRole', 'setRotationRole',
   'rotationRole', 'setRowCategories', 'rowCategories', 'setColumnCategories',
@@ -77,16 +76,13 @@ class QItemModelBarDataProxy(QBarDataProxy):
     Qt's own inner workings.
   - Qt's 'int QItemModelBarDataProxy::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QItemModelBarDataProxyPrivate
-    *QItemModelBarDataProxy::d_func() const': takes in Python what
-    'QItemModelBarDataProxyPrivate *QItemModelBarDataProxy::d_func()' takes.
   - Qt's 'QItemModelBarDataProxy::~QItemModelBarDataProxy()': the destructor:
     Python never removes a C++ QItemModelBarDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 78 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 78 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1053,7 +1049,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
+        self._addressOf(itemModel), self._addressOf(parent),
     ))
 
   @overload()
@@ -1078,7 +1074,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
     #  QItemModelBarDataProxy::QItemModelBarDataProxy(QObject *parent)
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN22QItemModelBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str)
@@ -1122,8 +1118,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
         'QtGraphs',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
         'gP7QObject',
-        self._addressOf(itemModel), valueRole, self._addressOf(parent,
-        'QObject'),
+        self._addressOf(itemModel), valueRole, self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str)
@@ -1177,7 +1172,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
         'gS4_S4_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, valueRole,
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, str)
@@ -1237,7 +1232,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
         'gS4_S4_S4_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, valueRole,
-        rotationRole, self._addressOf(parent, 'QObject'),
+        rotationRole, self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, QStringList, QStringList)
@@ -1310,7 +1305,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
         'gS4_S4_RK5QListIS2_ES8_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, valueRole,
         self._valueOf(rowCategories), self._valueOf(columnCategories),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QAbstractItemModel, str, str, str, str, QStringList, QStringList)
@@ -1391,7 +1386,7 @@ class QItemModelBarDataProxy(QBarDataProxy):
         'gS4_S4_S4_RK5QListIS2_ES8_P7QObject',
         self._addressOf(itemModel), rowRole, columnRole, valueRole,
         rotationRole, self._valueOf(rowCategories),
-        self._valueOf(columnCategories), self._addressOf(parent, 'QObject'),
+        self._valueOf(columnCategories), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1413,27 +1408,6 @@ class QItemModelBarDataProxy(QBarDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QItemModelBarDataProxyPrivate]:
-    """
-    Calls Qt's 'QItemModelBarDataProxyPrivate
-    *QItemModelBarDataProxy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qitemmodelbardataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QItemModelBarDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QItemModelBarDataProxyPrivate *QItemModelBarDataProxy::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QItemModelBarDataProxy6d_funcEv',
-    )
-    from . import QItemModelBarDataProxyPrivate
-    return QItemModelBarDataProxyPrivate._cuteAt(address)
 
   @overload(str, str, str, str, QStringList, QStringList)
   def remap(

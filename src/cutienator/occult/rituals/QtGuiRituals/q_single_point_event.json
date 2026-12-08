@@ -31,13 +31,6 @@
       "address", "int", "address", "address", "address", "address", "int",
       "int", "int", "int"
     ],
-    "ritual_take_QSinglePointEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QSinglePointEvent5cloneEv": ["address", "address"],
-    "ritual_own_ZNK17QSinglePointEvent12isBeginEventEv": ["bool", "address"],
-    "ritual_own_ZNK17QSinglePointEvent13isUpdateEventEv": [
-      "bool", "address"
-    ],
-    "ritual_own_ZNK17QSinglePointEvent10isEndEventEv": ["bool", "address"],
     "ritual_get_17QSinglePointEvent8m_button": ["int", "address"],
     "ritual_set_17QSinglePointEvent8m_button": ["nothing", "address", "int"],
     "ritual_get_17QSinglePointEvent12m_mouseState": ["int", "address"],
@@ -74,7 +67,14 @@
     "ritual_set_17QSinglePointEvent19m_invertedScrolling": [
       "nothing", "address", "unsigned short"
     ],
+    "ritual_take_QSinglePointEvent": ["bool", "address", "chars", "address"],
     "ritual_meta_type_QSinglePointEvent": ["address"],
-    "ritual_method_list_QSinglePointEvent": ["address"]
+    "ritual_method_list_QSinglePointEvent": ["address"],
+    "ritual_own_ZNK17QSinglePointEvent5cloneEv": ["address", "address"],
+    "ritual_own_ZNK17QSinglePointEvent12isBeginEventEv": ["bool", "address"],
+    "ritual_own_ZNK17QSinglePointEvent13isUpdateEventEv": [
+      "bool", "address"
+    ],
+    "ritual_own_ZNK17QSinglePointEvent10isEndEventEv": ["bool", "address"]
   }
 }

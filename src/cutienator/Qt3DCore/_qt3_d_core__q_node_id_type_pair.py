@@ -16,7 +16,6 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -165,8 +164,7 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     #  writes the data member const QMetaObject *
     #      Qt3DCore::QNodeIdTypePair::type
     self.uglySide.call(
-        'ritual_set_8Qt3DCore15QNodeIdTypePair4type',
-        self._addressOf(value, 'QMetaObject'),
+        'ritual_set_8Qt3DCore15QNodeIdTypePair4type', self._addressOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +237,7 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ENS_7QNodeIdEPK11QMetaObject',
-        self._valueOf(_id), self._addressOf(_type, 'QMetaObject'),
+        self._valueOf(_id), self._addressOf(_type),
     ))
 
   @overload(THIS)
@@ -285,17 +283,3 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-
-#  Qt's 'QList<Qt3DCore::QNodeIdTypePair>': the list of
-#  Qt3DCore::QNodeIdTypePair, which 'QList[QNodeIdTypePair]' gives. It is
-#  made here, so that there is one as soon as there can be a
-#  Qt3DCore::QNodeIdTypePair.
-QList.createSpecialization(
-    QNodeIdTypePair, 'value',
-    make='ritual_list_make_Qt3DCore__QNodeIdTypePair',
-    add='ritual_list_add_Qt3DCore__QNodeIdTypePair',
-    size='ritual_list_size_Qt3DCore__QNodeIdTypePair',
-    at='ritual_list_at_Qt3DCore__QNodeIdTypePair',
-    drop='ritual_list_drop_Qt3DCore__QNodeIdTypePair',
-)

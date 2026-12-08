@@ -4,8 +4,6 @@
     "QtSvg/qsvggenerator.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSvgGenerator6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QSvgGenerator6d_funcEv": ["address", "address"],
     "ritual_ZN13QSvgGeneratorC1Ev": ["address"],
     "ritual_ZN13QSvgGeneratorC1ENS_10SvgVersionE": ["address", "int"],
     "ritual_ZN13QSvgGeneratorD1Ev": ["nothing", "address"],
@@ -50,13 +48,13 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSvgGenerator": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSvgGenerator": ["address"],
     "ritual_own_ZNK13QSvgGenerator11paintEngineEv": ["address", "address"],
     "ritual_own_ZNK13QSvgGenerator6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
     ],
     "ritual_own_ZNK13QSvgGenerator11initPainterEP8QPainter": [
       "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QSvgGenerator": ["address"]
+    ]
   }
 }

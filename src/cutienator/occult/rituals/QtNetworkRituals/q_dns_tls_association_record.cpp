@@ -7,6 +7,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QDnsTlsAssociationRecord::QDnsTlsAssociationRecord()
 extern "C" Q_DECL_EXPORT
@@ -106,6 +107,20 @@ QByteArray *ritual_ZNK24QDnsTlsAssociationRecord5valueEv(
   return new QByteArray(self->value());
 }
 
+//  the QMetaType of QDnsTlsAssociationRecord, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDnsTlsAssociationRecord() {
+  return new QMetaType(QMetaType::fromType<QDnsTlsAssociationRecord>());
+}
+
+//  the meta-object moc wrote for QDnsTlsAssociationRecord, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDnsTlsAssociationRecord() {
+  return &QDnsTlsAssociationRecord::staticMetaObject;
+}
+
 //  QList<QDnsTlsAssociationRecord>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDnsTlsAssociationRecord> *ritual_list_make_QDnsTlsAssociationRecord() {
@@ -142,32 +157,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDnsTlsAssociationRecord(
     QList<QDnsTlsAssociationRecord> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(dnslookup)
-#endif  // QT_CONFIG(dnslookup)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dnslookup)
-#if QT_CONFIG(dnslookup)
-
-//  the QMetaType of QDnsTlsAssociationRecord, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QDnsTlsAssociationRecord() {
-  return new QMetaType(QMetaType::fromType<QDnsTlsAssociationRecord>());
-}
-
-//  the meta-object moc wrote for QDnsTlsAssociationRecord, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QDnsTlsAssociationRecord() {
-  return &QDnsTlsAssociationRecord::staticMetaObject;
 }
 
 //  the QMetaType of QList<QDnsTlsAssociationRecord>, as QMetaType::fromType

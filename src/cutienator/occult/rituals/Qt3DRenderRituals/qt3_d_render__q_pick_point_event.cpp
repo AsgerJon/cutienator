@@ -275,21 +275,7 @@ Qt3DRender::QPickPointEvent *ritual_ZN10Qt3DRender15QPickPointEventC1ERK7QPointF
       modifiers);
 }
 
-//  Qt3DRender::QPickPointEventPrivate *
-//      Qt3DRender::QPickPointEvent::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QPickPointEventPrivate *ritual_ZN10Qt3DRender15QPickPointEvent6d_funcEv(
-    Qt3DRender::QPickPointEvent *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QPickPointEventPrivate *
-//      Qt3DRender::QPickPointEvent::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QPickPointEventPrivate *ritual_ZNK10Qt3DRender15QPickPointEvent6d_funcEv(
-    const Qt3DRender::QPickPointEvent *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QPickPointEvent, for the
 //      function named by the key

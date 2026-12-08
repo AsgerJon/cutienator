@@ -23,12 +23,6 @@
     "ritual_ZN21QOAuthOobReplyHandler20networkReplyFinishedEP13QNetworkReply": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QOAuthOobReplyHandlerC1ER28QOAuthOobReplyHandlerPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN21QOAuthOobReplyHandler13parseResponseERK10QByteArray": [
-      "address", "address", "address"
-    ],
     "ritual_take_QOAuthOobReplyHandler": [
       "bool", "address", "chars", "address"
     ],

@@ -19,7 +19,7 @@ from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
     APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, LIST_ROLES,
-    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES)
+    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES, UNARY_OPERATORS)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
@@ -1817,6 +1817,14 @@ class ClassGenerator:
     leftOut.extend(fieldsLeft)
     if fields:
       self._note('top', 'Field')
+    for field in fields:
+      #  A data member of text as C has it, as 'const char *name' of
+      #  QMetaMethodReturnArgument, is read up to its end by 'ctypes',
+      #  as a function giving one is; see '_noteFunction'.
+      for accessor in (field['getter'], field['setter']):
+        gives = accessor.get('gives') if isinstance(accessor, dict) else None
+        if isinstance(gives, dict) and gives.get('kind') == 'chars':
+          self._note('top', 'ctypes')
     self.__made_fields__ = (*fields,)
     unsupported = self._findUnsupported(functions, refused, enumNames)
     if unsupported:
@@ -2020,6 +2028,10 @@ class ClassGenerator:
     byName = dict()  # type: Dict[str, List[Tuple[str, str]]]
     for pythonName, shown, reason in entries:
       if pythonName is None or pythonName in taken:
+        continue
+      if reason.partition(':')[0] in ('forbidden', 'not a gap'):
+        #  As for the rituals above: a function naming a class Qt keeps
+        #  out of its public API is nothing to stand in for.
         continue
       if pythonName != '__init__' and pythonName in above:
         continue
@@ -2441,9 +2453,86 @@ class ClassGenerator:
     names = (*found[3], *(
         '%s.-%s' % name.rpartition('.')[::2] if '.' in name else '-%s' % name
         for name in taken))
-    text = self._keepByHand(text, found[1], names, found[0], meetings)
+    text = self._keepByHand(text, found[1], names, found[0], meetings,
+                            closed=self._findClosedNames(),
+                            closedImports=self._findClosedImports())
     self.__kept_meetings__ = (*meetings,)
     return text
+
+  def _findClosedNames(self) -> FrozenSet[str]:
+    """
+    Gives the names in Python of what the class has in Qt that is out of
+    Qt's public API (his decision of 2026-12-08): each function
+    RitualGenerator leaves out as Qt's private one, or as naming a class
+    Qt keeps out of its public API; each data member FieldExpert leaves
+    out for the same reasons, with the functions reading and writing it,
+    as 'd', '_getD' and '_setD' of QFutureInterfaceBase; and each class
+    written inside this one that is out of it. A kept file holding such
+    a name holds it from before, not by hand, and it is not kept; see
+    '_keepMembers'.
+    """
+    found = set()  # type: Set[str]
+    marks = ('not a gap: Qt declares it private',
+             'not a gap: it takes or gives')
+    for shown, reason in self.getRitualGenerator().getNotWritten():
+      if shown.startswith('the data member ') and (
+          reason.startswith('not a gap:')):
+        #  A data member out of Qt's public API, as FieldExpert says it:
+        #  its 'Field' and the functions reading and writing it.
+        memberName = shown.rpartition('::')[2].strip()
+        if memberName.isidentifier():
+          pythonName = '%s_' % memberName if keyword.iskeyword(
+              memberName) else memberName
+          found.update((
+              pythonName, self._getAccessorName('get', pythonName),
+              self._getAccessorName('set', pythonName)))
+        continue
+      if not reason.startswith(marks):
+        continue
+      symbol = re.search(r'\boperator\s*([^\w\s(]+)\s*\(', shown)
+      if symbol is not None:
+        #  An operator goes by the name of either side in Python, as a
+        #  comparison turned round.
+        found.update(BINARY_OPERATORS.get(symbol.group(1), ()))
+        for table in (UNARY_OPERATORS, IN_PLACE_OPERATORS):
+          if symbol.group(1) in table:
+            found.add(table[symbol.group(1)])
+        continue
+      name = self._findDeclaredName(shown)
+      if name:
+        found.add(name)
+    tree, className = self.getDependencyTree(), self.getClassName()
+    depth = className.count('::') + 1
+    for partName, name in tree.getClasses():
+      if partName != self.getPartName() or not name.startswith(
+          '%s::' % className) or name.count('::') != depth:
+        continue
+      if not tree.isPublicClass(name, partName):
+        found.add(name.rpartition('::')[2])
+    return frozenset(found)
+
+  def _findClosedImports(self) -> FrozenSet[str]:
+    """
+    Gives the first names of every class and namespace out of Qt's
+    public API that no public one shares, as 'QV4' and 'DomProperty': a
+    kept file bringing one in brings in what no package has any more,
+    and it is not brought in; see '_keepImports'.
+    """
+    tree = self.getDependencyTree()
+    kept = tree.getKept('names out of the public API')
+    if 'names' not in kept:
+      public, other = set(), set()  # type: Set[str], Set[str]
+      for partName, name in tree.getClasses():
+        first = name.split('::')[0]
+        if tree.isPublicClass(name, partName):
+          public.add(first)
+        else:
+          other.add(first)
+      for partName in {partName for partName, _ in tree.getClasses()}:
+        for space in tree.getEnumSpaces(partName):
+          public.add(space.split('::')[0])
+      kept['names'] = frozenset(other - public)
+    return kept['names']
 
   @classmethod
   def _keepByHand(
@@ -2453,11 +2542,15 @@ class ClassGenerator:
       names: Tuple[str, ...],
       path: str,
       meetings: List[str],
+      closed: FrozenSet[str] = frozenset(),
+      closedImports: FrozenSet[str] = frozenset(),
   ) -> str:
     """
     Gives the text ClassGenerator writes now with the hand work of the
     kept class file put back, as 'getWrittenText' tells, and notes each
-    meeting in 'meetings'.
+    meeting in 'meetings'. 'closed' names what is out of Qt's public API
+    (see '_findClosedNames'): nothing of those names is kept; nor is an
+    import of a name of 'closedImports' (see '_findClosedImports').
 
     Raises
     ------
@@ -2468,6 +2561,8 @@ class ClassGenerator:
     className = re.search(r'^class (\w+)', text, re.M).group(1)
     own = cls._splitFile(text, className, '<ClassGenerator>')
     held = cls._splitFile(kept, className, path)
+    held['closed'] = closed
+    held['closedImports'] = closedImports | closed
     keptNames = [*names]
     if '__doc__' not in keptNames and ast.get_docstring(held['node']):
       keptNames.insert(0, '__doc__')
@@ -2476,7 +2571,11 @@ class ClassGenerator:
         own, held, own['node'], held['node'], own['end'], held['end'],
         keptNames, '', met)
     for name, anew in met:
-      if anew is None:
+      if anew == 'closed':
+        meetings.append(
+            "'%s': kept by hand, yet Qt keeps it out of its public API"
+            % name)
+      elif anew is None:
         meetings.append(
             "'%s': ClassGenerator writes it otherwise now" % name)
       elif not anew:
@@ -2660,7 +2759,9 @@ class ClassGenerator:
     anew: None for a member it writes otherwise now, as ('Code.tag',
     None); nothing for one taken out that it writes, as ('x', []);
     for a docstring, the names it writes anew in its class, as
-    ('__doc__', ['connect']), and only where there are any.
+    ('__doc__', ['connect']), and only where there are any; 'closed'
+    for a member kept by hand at a name Qt keeps out of its public API,
+    as ('themeChildren', 'closed').
     """
     indent = ' ' * ownNode.col_offset
     result = cls._findMembers(own['lines'], ownNode, ownEnd, indent)
@@ -2704,6 +2805,17 @@ class ClassGenerator:
       if kind == 'member' and name is not None and name not in order and (
           name in whole or name in inner or name not in written or (
               name in classes)):
+        if name not in whole and name not in inner and (
+            '%s%s' % (where, name) in held.get('closed', ())):
+          #  Out of Qt's public API: the kept file holds it from before,
+          #  not by hand.
+          continue
+        if name in whole and name != '__init__' and (
+            '%s%s' % (where, name) in held.get('closed', ())):
+          #  Kept by hand, yet out of Qt's public API: kept, and told, for
+          #  a hand to decide. '__init__' is passed by, since one private
+          #  constructor closes the name while the others stay public.
+          meetings.append(('%s%s' % (where, name), 'closed'))
         order.append(name)
     for name in (*whole, *inner):
       if name not in order:
@@ -2943,6 +3055,14 @@ class ClassGenerator:
         else:
           missing = [name for name in bound if name not in running and (
               name not in names['checking'])]
+        #  A name out of Qt's public API, which the package no longer
+        #  holds, is not brought in again.
+        closed = held.get('closedImports', ())
+        missing = [name for name in missing if name not in closed
+                   and not name.endswith('Private')]
+        if bound and not missing and all(
+            name in closed or name.endswith('Private') for name in bound):
+          continue
         if not bound and text not in [
             lines[one[1]:one[2]] for one in mine[block]]:
           missing = ['']

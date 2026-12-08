@@ -165,26 +165,20 @@
     "ritual_ZN6QColor12isValidColorE11QStringView": ["bool", "text"],
     "ritual_ZN6QColor12isValidColorE13QLatin1String": ["bool", "address"],
     "ritual_ZN6QColor16isValidColorNameE14QAnyStringView": ["bool", "text"],
-    "ritual_ZN6QColor10invalidateEv": ["nothing", "address"],
-    "ritual_ZN6QColor11isRgbaValidEiiii": [
-      "bool", "int", "int", "int", "int"
-    ],
     "ritual_ZlsR11QDataStreamRK6QColor": ["address", "address", "address"],
     "ritual_ZrsR11QDataStreamR6QColor": ["address", "address", "address"],
     "ritual_ZN6QColorC1ENS_4SpecEttttt": [
       "address", "int", "unsigned short", "unsigned short", "unsigned short",
       "unsigned short", "unsigned short"
     ],
+    "ritual_ZN6QColorC1ERKS_": ["address", "address"],
     "ritual_ZN6QColorD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QColor": ["address"],
     "ritual_list_make_QColor": ["address"],
     "ritual_list_add_QColor": ["nothing", "address", "address"],
     "ritual_list_size_QColor": ["long long", "address"],
     "ritual_list_at_QColor": ["address", "address", "long long"],
     "ritual_list_drop_QColor": ["nothing", "address"],
-    "ritual_ZN6QColorC1ERKS_": ["address", "address"],
-    "ritual_get_6QColor5cspec": ["int", "address"],
-    "ritual_set_6QColor5cspec": ["nothing", "address", "int"],
-    "ritual_meta_type_QColor": ["address"],
     "ritual_list_meta_type_QColor": ["address"],
     "ritual_list_meta_sequence_QColor": ["address"]
   }

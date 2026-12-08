@@ -61,11 +61,6 @@
     "ritual_ZN21QAbstractItemDelegate15sizeHintChangedERK11QModelIndex": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN21QAbstractItemDelegate6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QAbstractItemDelegate6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractItemDelegate": [
       "bool", "address", "chars", "address"
     ],

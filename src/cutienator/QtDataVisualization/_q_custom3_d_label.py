@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QFont, QQuaternion, QVector3D
-  from . import QCustom3DLabelPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,14 +48,14 @@ class QCustom3DLabel(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DLabel that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'setText', 'text',
+  call so far, 23 names in all: 'metaObject', 'tr', 'setText', 'text',
   'setFont', 'font', 'setTextColor', 'textColor', 'setBackgroundColor',
   'backgroundColor', 'setBorderEnabled', 'isBorderEnabled',
   'setBackgroundEnabled', 'isBackgroundEnabled', 'setFacingCamera',
   'isFacingCamera', 'textChanged', 'fontChanged', 'textColorChanged',
   'backgroundColorChanged', 'borderEnabledChanged',
-  'backgroundEnabledChanged', 'facingCameraChanged', 'dptr', 'dptrc'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'backgroundEnabledChanged', 'facingCameraChanged'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +70,7 @@ class QCustom3DLabel(QCustom3DItem):
   What has no ritual
   ------------------
 
-  4 of the 34 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 34 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -290,24 +289,6 @@ class QCustom3DLabel(QCustom3DItem):
     #  bool QCustom3DLabel::isFacingCamera() const
     return self.uglySide.call('ritual_ZNK14QCustom3DLabel14isFacingCameraEv')
 
-  def dptrc(self) -> Optional[QCustom3DLabelPrivate]:
-    """
-    Calls Qt's 'const QCustom3DLabelPrivate *QCustom3DLabel::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dlabel.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QCustom3DLabelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QCustom3DLabelPrivate *QCustom3DLabel::dptrc() const
-    address = self.uglySide.call('ritual_ZNK14QCustom3DLabel5dptrcEv')
-    from . import QCustom3DLabelPrivate
-    return QCustom3DLabelPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,7 +458,7 @@ class QCustom3DLabel(QCustom3DItem):
     #  QCustom3DLabel::QCustom3DLabel(QObject *parent)
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN14QCustom3DLabelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion)
@@ -534,7 +515,7 @@ class QCustom3DLabel(QCustom3DItem):
         'QuaternionP7QObject',
         text, self._valueOf(font), self._valueOf(position),
         self._valueOf(scaling), self._valueOf(rotation),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,21 +674,3 @@ class QCustom3DLabel(QCustom3DItem):
     self.uglySide.call(
         'ritual_ZN14QCustom3DLabel19facingCameraChangedEb', enabled,
     )
-
-  def dptr(self) -> Optional[QCustom3DLabelPrivate]:
-    """
-    Calls Qt's 'QCustom3DLabelPrivate *QCustom3DLabel::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dlabel.html#dptr
-
-    Returns
-    -------
-
-    Optional[QCustom3DLabelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCustom3DLabelPrivate *QCustom3DLabel::dptr()
-    address = self.uglySide.call('ritual_ZN14QCustom3DLabel4dptrEv')
-    from . import QCustom3DLabelPrivate
-    return QCustom3DLabelPrivate._cuteAt(address)

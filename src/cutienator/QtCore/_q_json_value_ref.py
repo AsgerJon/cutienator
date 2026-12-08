@@ -385,22 +385,6 @@ class QJsonValueRef(QJsonValueConstRef):
     from . import QJsonObject
     return QJsonObject._cuteOwning(address)
 
-  def toValue(self) -> QJsonValue:
-    """
-    Calls Qt's 'QJsonValue QJsonValueRef::toValue() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsonvalueref.html#toValue
-
-    Returns
-    -------
-
-    QJsonValue
-      A new cute QJsonValue around the copy Qt gave back. Python owns it.
-    """
-    #  QJsonValue QJsonValueRef::toValue() const
-    address = self.uglySide.call('ritual_ZNK13QJsonValueRef7toValueEv')
-    return QJsonValue._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -698,12 +682,3 @@ class QJsonValueRef(QJsonValueConstRef):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QJsonValueRef::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsonvalueref.html#detach
-    """
-    #  void QJsonValueRef::detach()
-    self.uglySide.call('ritual_ZN13QJsonValueRef6detachEv')

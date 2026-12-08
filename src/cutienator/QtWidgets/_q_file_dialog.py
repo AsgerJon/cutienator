@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractProxyModel, QByteArray, QEvent, QMetaObject
   from ..QtCore import QString, QUrl
   from ..QtGui import QAbstractFileIconProvider
-  from . import QAbstractItemDelegate, QFileDialogArgs, QFileDialogPrivate
+  from . import QAbstractItemDelegate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +35,6 @@ else:
   QAbstractProxyModel = WAIT['QAbstractProxyModel']
   QByteArray = WAIT['QByteArray']
   QEvent = WAIT['QEvent']
-  QFileDialogArgs = WAIT['QFileDialogArgs']
   QString = WAIT['QString']
   QUrl = WAIT['QUrl']
 
@@ -1896,27 +1895,6 @@ class QFileDialog(QDialog):
         self._addressOf(parent), caption, directory, filter,
     ))
 
-  @overload(QFileDialogArgs)
-  def __init__(self, args: QFileDialogArgs) -> None:
-    """
-    Notes what was given, for Qt's 'QFileDialog::QFileDialog(const
-    QFileDialogArgs &args)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfiledialog.html#QFileDialog
-
-    Parameters
-    ----------
-
-    args : QFileDialogArgs
-      Passed on as a value: Qt reads the C++ QFileDialogArgs, which stays
-      Python's own.
-    """
-    #  QFileDialog::QFileDialog(const QFileDialogArgs &args)
-    self._noteCreation(QFileDialog, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QFileDialogC1ERK15QFileDialogArgs',
-        self._valueOf(args),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2055,7 +2033,7 @@ class QFileDialog(QDialog):
     #  void QFileDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN11QFileDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(str)
@@ -2282,24 +2260,6 @@ class QFileDialog(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFileDialog11changeEventEP6QEvent'
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QFileDialogPrivate]:
-    """
-    Calls Qt's 'QFileDialogPrivate *QFileDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfiledialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFileDialogPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFileDialogPrivate *QFileDialog::d_func()
-    address = self.uglySide.call('ritual_ZN11QFileDialog6d_funcEv')
-    from . import QFileDialogPrivate
-    return QFileDialogPrivate._cuteAt(address)
 
   @staticmethod
   @overload(str, object)

@@ -15,8 +15,6 @@
     "ritual_ZN14QOpenGLContext2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QOpenGLContext6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QOpenGLContext6d_funcEv": ["address", "address"],
     "ritual_ZN14QOpenGLContextC1EP7QObject": ["address", "address"],
     "ritual_ZN14QOpenGLContextD1Ev": ["nothing", "address"],
     "ritual_ZN14QOpenGLContext9setFormatERK14QSurfaceFormat": [
@@ -55,8 +53,6 @@
     "ritual_ZN14QOpenGLContext10areSharingEPS_S0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZNK14QOpenGLContext6handleEv": ["address", "address"],
-    "ritual_ZNK14QOpenGLContext11shareHandleEv": ["address", "address"],
     "ritual_ZNK14QOpenGLContext9functionsEv": ["address", "address"],
     "ritual_ZNK14QOpenGLContext14extraFunctionsEv": ["address", "address"],
     "ritual_ZNK14QOpenGLContext10extensionsEv": ["address", "address"],
@@ -73,11 +69,6 @@
     "ritual_ZN14QOpenGLContext18aboutToBeDestroyedEv": [
       "nothing", "address"
     ],
-    "ritual_ZNK14QOpenGLContext16textureFunctionsEv": ["address", "address"],
-    "ritual_ZN14QOpenGLContext19setTextureFunctionsEP20QOpenGLTextureHelperSt8functionIFvvEE": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN14QOpenGLContext7destroyEv": ["nothing", "address"],
     "ritual_take_QOpenGLContext": ["bool", "address", "chars", "address"],
     "ritual_method_list_QOpenGLContext": ["address"],
     "ritual_list_make_QOpenGLContext_ptr": ["address"],
@@ -97,9 +88,6 @@
     ],
     "ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface11QEGLContextENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"
-    ],
-    "ritual_cute_open_g_l_context_set_texture_functions": [
-      "nothing", "address", "address", "address", "address", "address"
     ],
     "ritual_list_meta_type_QOpenGLContext_ptr": ["address"],
     "ritual_list_meta_sequence_QOpenGLContext_ptr": ["address"]

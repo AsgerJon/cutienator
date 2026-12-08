@@ -27,10 +27,6 @@
     "ritual_ZN26QRemoteObjectSettingsStore17restorePropertiesERK7QStringRK10QByteArray": [
       "address", "address", "text", "address"
     ],
-    "ritual_ZN26QRemoteObjectSettingsStore6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QRemoteObjectSettingsStore6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QRemoteObjectSettingsStore": [
       "bool", "address", "chars", "address"
     ],

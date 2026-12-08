@@ -24,12 +24,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QColor
   from ..QtQml import QQmlComponent
   from . import QBarSet
-  from ..QtCharts import QBarSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QBarSeriesPrivate = WAIT['QBarSeriesPrivate']
   QBarSet = WAIT['QtGraphs:QBarSet']
   QColor = WAIT['QColor']
   QQmlComponent = WAIT['QQmlComponent']
@@ -51,7 +49,7 @@ class QBarSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QBarSeries that has a ritual and that Python can
-  call so far, 69 names in all: 'metaObject', 'tr', 'type', 'seriesColors',
+  call so far, 63 names in all: 'metaObject', 'tr', 'type', 'seriesColors',
   'setSeriesColors', 'borderColors', 'setBorderColors', 'setBarsType',
   'barsType', 'setBarWidth', 'barWidth', 'append', 'take', 'count', 'remove',
   'insert', 'clear', 'replace', 'at', 'find', 'removeMultiple', 'barSets',
@@ -66,10 +64,7 @@ class QBarSeries(QAbstractSeries):
   'labelsPrecisionChanged', 'barDelegateChanged', 'barsetsAdded',
   'barsetsReplaced', 'barsetsRemoved', 'setValueChanged', 'setValueAdded',
   'setValueRemoved', 'barSetsChanged', 'clicked', 'doubleClicked', 'pressed',
-  'released', 'handleSetValueChange', 'handleSetValueAdd',
-  'handleSetValueRemove', 'd_func', 'barDelegateDirty',
-  'setBarDelegateDirty'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'released'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,13 +75,11 @@ class QBarSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QBarSeries::~QBarSeries()': the destructor: Python never removes a
     C++ QBarSeries.
-  - Qt's 'const QBarSeriesPrivate *QBarSeries::d_func() const': takes in
-    Python what 'QBarSeriesPrivate *QBarSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 83 functions Qt declares: 2 not a gap; 2 forbidden.
+  12 of the 83 functions Qt declares: 10 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -196,12 +189,6 @@ class QBarSeries(QAbstractSeries):
       'setValueRemoved', 'barSetsChanged', 'clicked', 'doubleClicked',
       'pressed', 'released',
   )
-
-  #  What C++ makes a QBarSeries of, unasked, where a QBarSeries is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QBarSeries is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QBarSeriesPrivate',)
 
   #  A C++ QBarSeries Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -453,15 +440,6 @@ class QBarSeries(QAbstractSeries):
     address = self.uglySide.call('ritual_ZNK10QBarSeries11barDelegateEv')
     from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
-
-  def barDelegateDirty(self) -> bool:
-    """
-    Calls Qt's 'bool QBarSeries::barDelegateDirty() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#barDelegateDirty
-    """
-    #  bool QBarSeries::barDelegateDirty() const
-    return self.uglySide.call('ritual_ZNK10QBarSeries16barDelegateDirtyEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -766,23 +744,6 @@ class QBarSeries(QAbstractSeries):
         index, count, self._addressOf(barset),
     )
 
-  @overload(bool)
-  def setBarDelegateDirty(self, dirty: bool) -> None:
-    """
-    Calls Qt's 'void QBarSeries::setBarDelegateDirty(bool dirty)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarseries.html#setBarDelegateDirty
-
-    Parameters
-    ----------
-
-    dirty : bool
-      Passed on as it is.
-    """
-    #  void QBarSeries::setBarDelegateDirty(bool dirty)
-    self.uglySide.call('ritual_ZN10QBarSeries19setBarDelegateDirtyEb', dirty)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -794,37 +755,6 @@ class QBarSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QBarSeriesPrivate)
-  @overload(QBarSeriesPrivate, QObject)
-  @overload(QBarSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QBarSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QBarSeries::QBarSeries(QBarSeriesPrivate
-    &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#QBarSeries
-
-    Parameters
-    ----------
-
-    dd : QBarSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBarSeries::QBarSeries(QBarSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QBarSeries, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN10QBarSeriesC1ER17QBarSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
 
   @overload()
   @overload(QObject)
@@ -846,7 +776,7 @@ class QBarSeries(QAbstractSeries):
     #  QBarSeries::QBarSeries(QObject *parent)
     self._noteCreation(QBarSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1511,86 +1441,3 @@ class QBarSeries(QAbstractSeries):
         'ritual_ZN10QBarSeries8releasedExP7QBarSet',
         index, self._addressOf(barset),
     )
-
-  @overload(int)
-  def handleSetValueChange(self, index: int) -> None:
-    """
-    Calls Qt's 'void QBarSeries::handleSetValueChange(qsizetype index)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarseries.html#handleSetValueChange
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-    """
-    #  void QBarSeries::handleSetValueChange(qsizetype index)
-    self.uglySide.call(
-        'ritual_ZN10QBarSeries20handleSetValueChangeEx', index,
-    )
-
-  @overload(int, int)
-  def handleSetValueAdd(self, index: int, count: int) -> None:
-    """
-    Calls Qt's 'void QBarSeries::handleSetValueAdd(qsizetype index, qsizetype
-    count)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#handleSetValueAdd
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QBarSeries::handleSetValueAdd(qsizetype index, qsizetype count)
-    self.uglySide.call(
-        'ritual_ZN10QBarSeries17handleSetValueAddExx', index, count,
-    )
-
-  @overload(int, int)
-  def handleSetValueRemove(self, index: int, count: int) -> None:
-    """
-    Calls Qt's 'void QBarSeries::handleSetValueRemove(qsizetype index,
-    qsizetype count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbarseries.html#handleSetValueRemove
-
-    Parameters
-    ----------
-
-    index : int
-      Passed on as it is.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QBarSeries::handleSetValueRemove(qsizetype index, qsizetype
-    #      count)
-    self.uglySide.call(
-        'ritual_ZN10QBarSeries20handleSetValueRemoveExx', index, count,
-    )
-
-  def d_func(self) -> Optional[QBarSeriesPrivate]:
-    """
-    Calls Qt's 'QBarSeriesPrivate *QBarSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBarSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBarSeriesPrivate *QBarSeries::d_func()
-    address = self.uglySide.call('ritual_ZN10QBarSeries6d_funcEv')
-    from ..QtCharts import QBarSeriesPrivate
-    return QBarSeriesPrivate._cuteAt(address)

@@ -354,28 +354,8 @@ const Qt3DRender::QGraphicsApiFilter *ritual_ZNK10Qt3DRender10QTechnique17graphi
   return self->graphicsApiFilter();
 }
 
-//  Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd, Qt3DCore::QNode
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTechnique *ritual_ZN10Qt3DRender10QTechniqueC1ERNS_17QTechniquePrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QTechniquePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QTechnique(*dd, parent);
-}
 
-//  QTechniquePrivate *Qt3DRender::QTechnique::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTechniquePrivate *ritual_ZN10Qt3DRender10QTechnique6d_funcEv(
-    Qt3DRender::QTechnique *self) {
-  return self->d_func();
-}
 
-//  const QTechniquePrivate *Qt3DRender::QTechnique::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTechniquePrivate *ritual_ZNK10Qt3DRender10QTechnique6d_funcEv(
-    const Qt3DRender::QTechnique *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QTechnique, for the function
 //      named by the key

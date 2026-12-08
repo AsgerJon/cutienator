@@ -51,16 +51,11 @@ class QWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineCertificateError::~QWebEngineCertificateError()': the
     destructor: Python removes its C++ QWebEngineCertificateError by it, and
     has no other use for it.
-  - Qt's 'QWebEngineCertificateError::QWebEngineCertificateError(const
-    QSharedPointer<QtWebEngineCore::CertificateErrorController>
-    &controller)': names
-    'QSharedPointer<QtWebEngineCore::CertificateErrorController>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  4 of the 17 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

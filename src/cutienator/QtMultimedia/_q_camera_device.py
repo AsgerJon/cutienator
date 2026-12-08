@@ -13,25 +13,14 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QtVideo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray, QSize
-  from . import QCameraDevicePrivate, QCameraFormat
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QCameraDevicePrivate = WAIT['QCameraDevicePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from . import QCameraFormat
 
 
 class QCameraDevice(CuteMixin, metaclass=MetaCute):
@@ -49,7 +38,7 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCameraDevice that has a ritual and that Python can
   call so far, 10 names in all: '__eq__', '__ne__', 'isNull', 'id',
   'description', 'isDefault', 'position', 'photoResolutions', 'videoFormats',
-  'correctionAngle'. It can be made from Python, in 3 ways; see '__init__'.
+  'correctionAngle'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +51,7 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 18 functions Qt declares: 3 not a gap.
+  4 of the 18 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -102,12 +91,6 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCameraDevice'
-
-  #  What C++ makes a QCameraDevice of, unasked, where a QCameraDevice is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QCameraDevice is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QCameraDevicePrivate',)
 
   #  Qt's '~QCameraDevice()'. Naming it makes this a value class: Python owns
   #  every C++ QCameraDevice behind a cute one, and removes it by this
@@ -367,29 +350,6 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraDeviceC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QCameraDevicePrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCameraDevicePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCameraDevice::QCameraDevice(QCameraDevicePrivate *p)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcameradevice.html#QCameraDevice
-
-    Parameters
-    ----------
-
-    p : Optional[QCameraDevicePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCameraDevice::QCameraDevice(QCameraDevicePrivate *p)
-    self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate',
-        self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

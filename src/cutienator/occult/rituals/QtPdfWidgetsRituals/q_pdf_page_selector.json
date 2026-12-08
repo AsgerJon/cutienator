@@ -36,8 +36,6 @@
     "ritual_ZN16QPdfPageSelector23currentPageLabelChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN16QPdfPageSelector6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QPdfPageSelector6d_funcEv": ["address", "address"],
     "ritual_take_QPdfPageSelector": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPdfPageSelector": ["address"]
   }

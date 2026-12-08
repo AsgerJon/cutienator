@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -31,11 +29,9 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSNumberCoercion that has a ritual and that Python
-  can call so far, 9 names in all: 'isInteger', 'isArrayIndex', 'toInteger',
-  'equals', 'roundTowards0', 'sign', 'isDenormal', 'exponent', 'significant'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QJSNumberCoercion that Python can read are attributes, 1 in all: 'd';
-  see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'isInteger', 'isArrayIndex', 'toInteger',
+  'equals', 'roundTowards0'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +40,11 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
     what 'bool QJSNumberCoercion::isArrayIndex(qint64 i)' takes.
   - Qt's 'QJSNumberCoercion::~QJSNumberCoercion()': the destructor: Python
     removes its C++ QJSNumberCoercion by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  6 of the 15 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -57,9 +58,6 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJSNumberCoercion back gives a copy the ritual made
     for Python, in a new cute QJSNumberCoercion.
-  - Qt's QJSNumberCoercion has static functions beside functions of the
-    object at 'toInteger'. Through an object, as in C++, a call only a static
-    function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,25 +142,6 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSNumberCoercion9toIntegerEd', d,
     )
 
-  @overload()
-  def toInteger(self) -> int:
-    """
-    Calls Qt's 'int QJSNumberCoercion::toInteger()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsnumbercoercion.html#toInteger
-    """
-    #  int QJSNumberCoercion::toInteger()
-    return self.uglySide.call('ritual_ZN17QJSNumberCoercion9toIntegerEv')
-
-  @overload(float)
-  def toInteger(self, *args: object, **kwargs: object) -> int:
-    """
-    Qt lets a static function be called through an object as well as through
-    the class. This is the same call as 'QJSNumberCoercion.toInteger(...)',
-    which calls Qt's 'static int QJSNumberCoercion::toInteger(double d)'.
-    """
-    return QJSNumberCoercion.toInteger(*args, **kwargs)
-
   @staticmethod
   @overload(float, float)
   def equals(lhs: float, rhs: float) -> bool:
@@ -213,12 +192,6 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSNumberCoercion'
 
-  #  What C++ makes a QJSNumberCoercion of, unasked, where a
-  #  QJSNumberCoercion is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QJSNumberCoercion is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('float',)
-
   #  Qt's '~QJSNumberCoercion()'. Naming it makes this a value class: Python
   #  owns every C++ QJSNumberCoercion behind a cute one, and removes it by
   #  this ritual.
@@ -229,12 +202,6 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QJSNumberCoercion, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
@@ -242,64 +209,9 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.GET
-  def _getD(self) -> int:
-    """
-    Reads Qt's data member 'quint64 QJSNumberCoercion::d'.
-    """
-    #  reads the data member quint64 QJSNumberCoercion::d
-    return self.uglySide.call('ritual_get_17QJSNumberCoercion1d')
-
-  def sign(self) -> int:
-    """
-    Calls Qt's 'int QJSNumberCoercion::sign() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsnumbercoercion.html#sign
-    """
-    #  int QJSNumberCoercion::sign() const
-    return self.uglySide.call('ritual_ZNK17QJSNumberCoercion4signEv')
-
-  def isDenormal(self) -> bool:
-    """
-    Calls Qt's 'bool QJSNumberCoercion::isDenormal() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsnumbercoercion.html#isDenormal
-    """
-    #  bool QJSNumberCoercion::isDenormal() const
-    return self.uglySide.call('ritual_ZNK17QJSNumberCoercion10isDenormalEv')
-
-  def exponent(self) -> int:
-    """
-    Calls Qt's 'int QJSNumberCoercion::exponent() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsnumbercoercion.html#exponent
-    """
-    #  int QJSNumberCoercion::exponent() const
-    return self.uglySide.call('ritual_ZNK17QJSNumberCoercion8exponentEv')
-
-  def significant(self) -> int:
-    """
-    Calls Qt's 'quint64 QJSNumberCoercion::significant() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qjsnumbercoercion.html#significant
-    """
-    #  quint64 QJSNumberCoercion::significant() const
-    return self.uglySide.call('ritual_ZNK17QJSNumberCoercion11significantEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint64 QJSNumberCoercion::d'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('d', value, int)
-    #  writes the data member quint64 QJSNumberCoercion::d
-    self.uglySide.call('ritual_set_17QJSNumberCoercion1d', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,27 +236,6 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(float)
-  def __init__(self, dbl: float) -> None:
-    """
-    Notes what was given, for Qt's
-    'QJSNumberCoercion::QJSNumberCoercion(double dbl)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qjsnumbercoercion.html#QJSNumberCoercion
-
-    Parameters
-    ----------
-
-    dbl : float
-      Passed on as it is.
-    """
-    #  QJSNumberCoercion::QJSNumberCoercion(double dbl)
-    self._noteCreation(QJSNumberCoercion, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSNumberCoercionC1Ed', dbl,
-    ))
 
   @overload(THIS)
   def __init__(self, other: QJSNumberCoercion) -> None:

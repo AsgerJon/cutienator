@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,8 +38,9 @@ class QRenderState(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderState that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 2 names in all: 'metaObject', 'tr'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QRenderState(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderState::~QRenderState()': the destructor: Python
     never removes a C++ Qt3DRender::QRenderState.
-  - Qt's 'const QRenderStatePrivate *Qt3DRender::QRenderState::d_func()
-    const': takes in Python what 'QRenderStatePrivate
-    *Qt3DRender::QRenderState::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  5 of the 10 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -187,42 +184,6 @@ class QRenderState(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DRender.QRenderStatePrivate'])
-  @overload(WAIT['Qt3DRender.QRenderStatePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderStatePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderStatePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderstate.html#QRenderState
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderStatePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderState, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender12QRenderStateC1ERNS_19QRenderStatePrivateEPN'
-        '8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,26 +203,6 @@ class QRenderState(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderStatePrivate]:
-    """
-    Calls Qt's 'QRenderStatePrivate *Qt3DRender::QRenderState::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrenderstate.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderStatePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderStatePrivate *Qt3DRender::QRenderState::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender12QRenderState6d_funcEv',
-    )
-    return Qt3DRender.QRenderStatePrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QRenderState *>': the list of

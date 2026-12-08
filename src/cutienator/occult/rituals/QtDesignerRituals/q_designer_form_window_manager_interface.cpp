@@ -514,6 +514,14 @@ QString *ritual_ZN35QDesignerFormWindowManagerInterface2trEPKcS1_i(
   return new QString(QDesignerFormWindowManagerInterface::tr(s, c, n));
 }
 
+//  QDesignerFormWindowManagerInterface::QDesignerFormWindowManagerInterface(
+//      QObject *parent)
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowManagerInterface *ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject(
+    QObject *parent) {
+  return new CuteQDesignerFormWindowManagerInterface(parent);
+}
+
 //  QDesignerFormWindowManagerInterface::~QDesignerFormWindowManagerInterface
 //      ()
 extern "C" Q_DECL_EXPORT
@@ -836,16 +844,4 @@ bool ritual_take_QDesignerFormWindowManagerInterface(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QDesignerFormWindowManagerInterface() {
   return &QDesignerFormWindowManagerInterface::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerFormWindowManagerInterface::QDesignerFormWindowManagerInterface(
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QDesignerFormWindowManagerInterface *ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject(
-    QObject *parent) {
-  return new CuteQDesignerFormWindowManagerInterface(parent);
 }

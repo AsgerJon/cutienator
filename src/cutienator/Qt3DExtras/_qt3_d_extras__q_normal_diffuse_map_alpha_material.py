@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
@@ -41,8 +41,8 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QNormalDiffuseMapAlphaMaterial that has
-  a ritual and that Python can call so far, 3 names in all: 'metaObject',
-  'tr', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  a ritual and that Python can call so far, 2 names in all: 'metaObject',
+  'tr'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,15 +55,11 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
   - Qt's 'Qt3DExtras::QNormalDiffuseMapAlphaMaterial::
     ~QNormalDiffuseMapAlphaMaterial()': the destructor: Python never removes
     a C++ Qt3DExtras::QNormalDiffuseMapAlphaMaterial.
-  - Qt's 'const QNormalDiffuseMapAlphaMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapAlphaMaterial::d_func() const': takes in
-    Python what 'QNormalDiffuseMapAlphaMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapAlphaMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  4 of the 10 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -246,27 +242,3 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(
-      self,
-  ) -> Optional[Qt3DExtras.QNormalDiffuseMapAlphaMaterialPrivate]:
-    """
-    Calls Qt's 'QNormalDiffuseMapAlphaMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapAlphaMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusemapalphamaterial.html
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QNormalDiffuseMapAlphaMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNormalDiffuseMapAlphaMaterialPrivate
-    #      *Qt3DExtras::QNormalDiffuseMapAlphaMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QNormalDiffuseMapAlphaMaterialPrivate._cuteAt(address)

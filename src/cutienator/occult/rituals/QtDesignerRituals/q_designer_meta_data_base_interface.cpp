@@ -338,6 +338,14 @@ QString *ritual_ZN30QDesignerMetaDataBaseInterface2trEPKcS1_i(
   return new QString(QDesignerMetaDataBaseInterface::tr(s, c, n));
 }
 
+//  QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
+//      *parent)
+extern "C" Q_DECL_EXPORT
+QDesignerMetaDataBaseInterface *ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject(
+    QObject *parent) {
+  return new CuteQDesignerMetaDataBaseInterface(parent);
+}
+
 //  QDesignerMetaDataBaseInterface::~QDesignerMetaDataBaseInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN30QDesignerMetaDataBaseInterfaceD1Ev(
@@ -407,16 +415,4 @@ bool ritual_take_QDesignerMetaDataBaseInterface(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QDesignerMetaDataBaseInterface() {
   return &QDesignerMetaDataBaseInterface::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QDesignerMetaDataBaseInterface *ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject(
-    QObject *parent) {
-  return new CuteQDesignerMetaDataBaseInterface(parent);
 }

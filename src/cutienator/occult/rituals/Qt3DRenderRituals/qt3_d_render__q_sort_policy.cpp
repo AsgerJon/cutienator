@@ -320,28 +320,8 @@ void ritual_ZN10Qt3DRender11QSortPolicy16sortTypesChangedERK5QListIiE(
   self->sortTypesChanged(*sortTypes);
 }
 
-//  Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QSortPolicy *ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QSortPolicyPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QSortPolicy(*dd, parent);
-}
 
-//  QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QSortPolicyPrivate *ritual_ZN10Qt3DRender11QSortPolicy6d_funcEv(
-    Qt3DRender::QSortPolicy *self) {
-  return self->d_func();
-}
 
-//  const QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QSortPolicyPrivate *ritual_ZNK10Qt3DRender11QSortPolicy6d_funcEv(
-    const Qt3DRender::QSortPolicy *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QSortPolicy, for the function
 //      named by the key

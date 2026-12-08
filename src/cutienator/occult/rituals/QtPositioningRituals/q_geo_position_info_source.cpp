@@ -147,10 +147,10 @@ public:
   //  void QGeoPositionInfoSource::setUpdateInterval(int msec)
   void setUpdateInterval(int msec) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall0 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall0>(taken[0]);
-      call(this, msec, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall0 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall0>(taken[0]);
+      cuteCall(this, msec, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPositionInfoSource::setUpdateInterval(msec);
   }
@@ -160,10 +160,10 @@ public:
   void setPreferredPositioningMethods(
       QGeoPositionInfoSource::PositioningMethods methods) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall1 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall1>(taken[1]);
-      call(this, static_cast<int>(methods.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall1 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall1>(taken[1]);
+      cuteCall(this, static_cast<int>(methods.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPositionInfoSource::setPreferredPositioningMethods(methods);
   }
@@ -173,35 +173,35 @@ public:
   QGeoPositionInfo lastKnownPosition(
       bool fromSatellitePositioningMethodsOnly) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall2 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall2>(taken[2]);
-      const QGeoPositionInfo * given = call(this, fromSatellitePositioningMethodsOnly, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall2 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall2>(taken[2]);
+      const QGeoPositionInfo * cuteGiven = cuteCall(this, fromSatellitePositioningMethodsOnly, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QGeoPositionInfo();
   }
 
   //  PositioningMethods
   //      QGeoPositionInfoSource::supportedPositioningMethods() const
   QGeoPositionInfoSource::PositioningMethods supportedPositioningMethods() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall3 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QGeoPositionInfoSource::PositioningMethod>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall3 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QGeoPositionInfoSource::PositioningMethod>::fromInt(cuteGiven);
     }
-    return {};
+    return QGeoPositionInfoSource::PositioningMethods();
   }
 
   //  int QGeoPositionInfoSource::minimumUpdateInterval() const
   int minimumUpdateInterval() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall4 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall4 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  bool QGeoPositionInfoSource::setBackendProperty(const QString &name,
@@ -210,10 +210,10 @@ public:
       const QString &name,
       const QVariant &value) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall5 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall5>(taken[5]);
-      bool given = call(this, &name, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall5 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPositionInfoSource::setBackendProperty(name, value);
   }
@@ -222,10 +222,10 @@ public:
   //      const
   QVariant backendProperty(const QString &name) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall6 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall6>(taken[6]);
-      const QVariant * given = call(this, &name, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall6 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall6>(taken[6]);
+      const QVariant * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGeoPositionInfoSource::backendProperty(name);
   }
@@ -233,41 +233,41 @@ public:
   //  Error QGeoPositionInfoSource::error() const
   QGeoPositionInfoSource::Error error() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall7 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QGeoPositionInfoSource::Error>(given);
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall7 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoPositionInfoSource::Error>(cuteGiven);
     }
-    return {};
+    return QGeoPositionInfoSource::Error();
   }
 
   //  void QGeoPositionInfoSource::startUpdates()
   void startUpdates() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall8 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall8 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGeoPositionInfoSource::stopUpdates()
   void stopUpdates() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall9 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall9 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGeoPositionInfoSource::requestUpdate(int timeout)
   void requestUpdate(int timeout) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall10 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall10>(taken[10]);
-      call(this, timeout, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall10 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall10>(taken[10]);
+      cuteCall(this, timeout, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -275,10 +275,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall11 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall11>(taken[11]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall11 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -288,10 +288,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall12 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall12>(taken[12]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall12 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -301,10 +301,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall13 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall13 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -314,10 +314,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall14 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall14 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -327,10 +327,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall15 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall15 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -340,10 +340,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall16 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall16 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -353,10 +353,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQGeoPositionInfoSourceCall17 call = reinterpret_cast<CuteQGeoPositionInfoSourceCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPositionInfoSourceCall17 cuteCall = reinterpret_cast<CuteQGeoPositionInfoSourceCall17>(taken[17]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -658,30 +658,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QGeoPositionInfoSource34supportedPositioningMethodsChangedEv(
     QGeoPositionInfoSource *self) {
   self->supportedPositioningMethodsChanged();
-}
-
-//  QGeoPositionInfoSource::QGeoPositionInfoSource(QGeoPositionInfoSourcePriv
-//      ate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGeoPositionInfoSource *ritual_ZN22QGeoPositionInfoSourceC1ER29QGeoPositionInfoSourcePrivateP7QObject(
-    QGeoPositionInfoSourcePrivate *dd,
-    QObject *parent) {
-  return new CuteQGeoPositionInfoSource(*dd, parent);
-}
-
-//  QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()
-extern "C" Q_DECL_EXPORT
-QGeoPositionInfoSourcePrivate *ritual_ZN22QGeoPositionInfoSource6d_funcEv(
-    QGeoPositionInfoSource *self) {
-  return self->d_func();
-}
-
-//  const QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QGeoPositionInfoSourcePrivate *ritual_ZNK22QGeoPositionInfoSource6d_funcEv(
-    const QGeoPositionInfoSource *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGeoPositionInfoSource, for the function

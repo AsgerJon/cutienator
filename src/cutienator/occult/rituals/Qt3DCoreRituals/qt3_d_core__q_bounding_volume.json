@@ -66,11 +66,6 @@
     "ritual_ZN8Qt3DCore15QBoundingVolume15maxPointChangedE9QVector3D": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore15QBoundingVolumeC1ERNS_22QBoundingVolumePrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore15QBoundingVolume6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore15QBoundingVolume6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QBoundingVolume": [
       "bool", "address", "chars", "address"
     ],

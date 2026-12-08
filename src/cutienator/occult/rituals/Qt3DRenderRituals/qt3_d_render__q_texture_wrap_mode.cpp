@@ -248,21 +248,7 @@ QString *ritual_ZN10Qt3DRender16QTextureWrapMode2trEPKcS2_i(
   return new QString(Qt3DRender::QTextureWrapMode::tr(s, c, n));
 }
 
-//  Qt3DRender::QTextureWrapModePrivate
-//      *Qt3DRender::QTextureWrapMode::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureWrapModePrivate *ritual_ZN10Qt3DRender16QTextureWrapMode6d_funcEv(
-    Qt3DRender::QTextureWrapMode *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QTextureWrapModePrivate
-//      *Qt3DRender::QTextureWrapMode::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTextureWrapModePrivate *ritual_ZNK10Qt3DRender16QTextureWrapMode6d_funcEv(
-    const Qt3DRender::QTextureWrapMode *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QTextureWrapMode, for the
 //      function named by the key

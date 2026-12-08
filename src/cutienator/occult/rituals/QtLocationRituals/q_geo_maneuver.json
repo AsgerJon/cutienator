@@ -44,7 +44,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK12QGeoManeuver18extendedAttributesEv": ["address", "address"],
-    "ritual_ZNK12QGeoManeuver7isEqualERKS_": ["bool", "address", "address"],
     "ritual_meta_type_QGeoManeuver": ["address"],
     "ritual_method_list_QGeoManeuver": ["address"]
   }

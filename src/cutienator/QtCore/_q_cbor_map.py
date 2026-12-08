@@ -21,27 +21,25 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 from . import QHash, QList, QMap, QMultiHash, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterable, Never, Optional
 
-  from . import QCborContainerPrivate, QCborValue, QCborValueConstRef
-  from . import QCborValueRef, QJsonObject, QLatin1String, QVariant
+  from . import QCborValue, QCborValueConstRef, QCborValueRef, QJsonObject
+  from . import QLatin1String, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborValue = WAIT['QCborValue']
   QCborValueConstRef = WAIT['QCborValueConstRef']
   QJsonObject = WAIT['QJsonObject']
   QLatin1String = WAIT['QLatin1String']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCborMap(CuteMixin, metaclass=MetaCute):
@@ -212,12 +210,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCborMap::ConstIterator that has a ritual and that
-    Python can call so far, 15 names in all: 'key', 'keyRef', 'value',
-    '__iadd__', '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
-    '__le__', '__ge__'. It can be made from Python, in 4 ways; see
-    '__init__'. The data members of Qt's QCborMap::ConstIterator that Python
-    can read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
+    Python can call so far, 13 names in all: 'key', 'keyRef', 'value',
+    '__iadd__', '__isub__', '__add__', '__sub__', '__eq__', '__ne__',
+    '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
+    ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -243,6 +239,11 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     - Qt's 'ConstIterator QCborMap::ConstIterator::operator--(int a0)': an
       operator Python has no name for.
 
+    What has no ritual
+    ------------------
+
+    4 of the 29 functions Qt declares: 4 not a gap.
+
     What to expect
     --------------
 
@@ -256,17 +257,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     - A function giving a QCborMap::ConstIterator back gives a copy the
       ritual made for Python, in a new cute QCborMap::ConstIterator.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QCborContainerPrivate = WAIT['QCborContainerPrivate']
-      QCborValueConstRef = WAIT['QCborValueConstRef']
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
     @overload(THIS, THIS)
@@ -344,6 +334,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -362,11 +356,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN8QCborMap13ConstIteratorD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QCborMap::ConstIterator, each read and
     #  written by rituals of its own. A member that is a value of a class is
     #  read in place: what reading it gives stands for the member itself, so
@@ -374,12 +363,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     item = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @item.GET
     def _getItem(self) -> QCborValueConstRef:
@@ -396,6 +379,18 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       )
       from . import QCborValueConstRef
       return QCborValueConstRef._cuteInside(address, self)
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def key(self) -> QCborValue:
       """
@@ -824,59 +819,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(QCborValueConstRef)
-    def __init__(self, it: QCborValueConstRef) -> None:
-      """
-      Notes what was given, for Qt's
-      'QCborMap::ConstIterator::ConstIterator(QCborValueConstRef it)', which
-      is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-constiterator.html#ConstIterator
-
-      Parameters
-      ----------
-
-      it : QCborValueConstRef
-        Passed on as a value: Qt reads the C++ QCborValueConstRef, which
-        stays Python's own.
-      """
-      #  QCborMap::ConstIterator::ConstIterator(QCborValueConstRef it)
-      self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap13ConstIteratorC1E18QCborValueConstRef',
-          self._valueOf(it),
-      ))
-
-    @overload(QCborContainerPrivate, int)
-    @overload(NoneType, int)
-    def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-      """
-      Notes what was given, for Qt's
-      'QCborMap::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
-      qsizetype ii)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcbormap-constiterator.html#ConstIterator
-
-      Parameters
-      ----------
-
-      dd : Optional[QCborContainerPrivate]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-
-      ii : int
-        Passed on as it is.
-      """
-      #  QCborMap::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
-      #      qsizetype ii)
-      self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap13ConstIteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
-
     @overload()
     def __init__(self) -> None:
       """
@@ -948,12 +890,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCborMap::Iterator that has a ritual and that
-    Python can call so far, 15 names in all: 'key', 'keyRef', 'value',
-    '__iadd__', '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
-    '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's QCborMap::Iterator that Python can
-    read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
+    Python can call so far, 13 names in all: 'key', 'keyRef', 'value',
+    '__iadd__', '__isub__', '__add__', '__sub__', '__eq__', '__ne__',
+    '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
+    ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -978,14 +918,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       has no name for.
     - Qt's 'Iterator QCborMap::Iterator::operator--(int a0)': an operator
       Python has no name for.
-    - Qt's 'bool QCborMap::Iterator::comparesEqual_helper(const Iterator
-      &lhs, const ConstIterator &rhs)': names 'QCborMap::ConstIterator',
-      which stands beside this class inside 'QCborMap' and cannot be named
-      from here.
-    - Qt's 'Qt::strong_ordering
-      QCborMap::Iterator::compareThreeWay_helper(const Iterator &lhs, const
-      ConstIterator &rhs)': names 'QCborMap::ConstIterator', which stands
-      beside this class inside 'QCborMap' and cannot be named from here.
     - Qt's 'bool operator==(const Iterator &lhs, const ConstIterator &rhs)':
       names 'QCborMap::ConstIterator', which stands beside this class inside
       'QCborMap' and cannot be named from here.
@@ -1023,6 +955,11 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       names 'QCborMap::ConstIterator', which stands beside this class inside
       'QCborMap' and cannot be named from here.
 
+    What has no ritual
+    ------------------
+
+    5 of the 43 functions Qt declares: 5 not a gap.
+
     What to expect
     --------------
 
@@ -1036,16 +973,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     - A function giving a QCborMap::Iterator back gives a copy the ritual
       made for Python, in a new cute QCborMap::Iterator.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QCborContainerPrivate = WAIT['QCborContainerPrivate']
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
     @overload(THIS, THIS)
@@ -1121,6 +1048,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -1133,23 +1064,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN8QCborMap8IteratorD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QCborMap::Iterator, each read and written by
     #  rituals of its own. A member that is a value of a class is read in
     #  place: what reading it gives stands for the member itself, so a change
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
     item = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @item.GET
     def _getItem(self) -> QCborValueRef:
@@ -1163,6 +1083,18 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       address = self.uglySide.call('ritual_get_8QCborMap8Iterator4item')
       from . import QCborValueRef
       return QCborValueRef._cuteInside(address, self)
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def key(self) -> QCborValue:
       """
@@ -1217,10 +1149,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       from . import QCborValueRef
       return QCborValueRef._cuteOwning(address)
 
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     @item.SET
     def _setItem(self, value: QCborValueRef) -> None:
       """
@@ -1234,6 +1162,10 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_8QCborMap8Iterator4item', self._valueOf(value),
       )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1576,34 +1508,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(QCborContainerPrivate, int)
-    @overload(NoneType, int)
-    def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-      """
-      Notes what was given, for Qt's
-      'QCborMap::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype
-      ii)', which is called at the first use.
-
-      Qt's own words: https://doc.qt.io/qt-6/qcbormap-iterator.html#Iterator
-
-      Parameters
-      ----------
-
-      dd : Optional[QCborContainerPrivate]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-
-      ii : int
-        Passed on as it is.
-      """
-      #  QCborMap::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype
-      #      ii)
-      self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN8QCborMap8IteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
-
     @overload()
     def __init__(self) -> None:
       """
@@ -1749,143 +1653,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(o),
     )
     return QCborMap._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, QCborValue)
-  def comparesEqual_helper(lhs: QCborMap, rhs: QCborValue) -> bool:
-    """
-    Calls Qt's 'bool QCborMap::comparesEqual_helper(const QCborMap &lhs,
-    const QCborValue &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#comparesEqual_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborMap
-      Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
-      own.
-
-    rhs : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-    """
-    #  bool QCborMap::comparesEqual_helper(const QCborMap &lhs, const
-    #      QCborValue &rhs)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN8QCborMap20comparesEqual_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(THIS, QCborValueConstRef)
-  def comparesEqual_helper(lhs: QCborMap, rhs: QCborValueConstRef) -> bool:
-    """
-    Calls Qt's 'bool QCborMap::comparesEqual_helper(const QCborMap &lhs,
-    QCborValueConstRef rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#comparesEqual_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborMap
-      Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
-      own.
-
-    rhs : QCborValueConstRef
-      Passed on as a value: Qt reads the C++ QCborValueConstRef, which stays
-      Python's own.
-    """
-    #  bool QCborMap::comparesEqual_helper(const QCborMap &lhs,
-    #      QCborValueConstRef rhs)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN8QCborMap20comparesEqual_helperERKS_18QCborValueConstRef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(THIS, QCborValue)
-  def compareThreeWay_helper(
-      lhs: QCborMap,
-      rhs: QCborValue,
-  ) -> Qt.strong_ordering:
-    """
-    Calls Qt's 'Qt::strong_ordering QCborMap::compareThreeWay_helper(const
-    QCborMap &lhs, const QCborValue &rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcbormap.html#compareThreeWay_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborMap
-      Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
-      own.
-
-    rhs : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    Qt.strong_ordering
-      A new cute Qt::strong_ordering around the copy Qt gave back. Python
-      owns it.
-    """
-    #  Qt::strong_ordering QCborMap::compareThreeWay_helper(const QCborMap
-    #      &lhs, const QCborValue &rhs)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN8QCborMap22compareThreeWay_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-    return Qt.strong_ordering._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, QCborValueConstRef)
-  def compareThreeWay_helper(
-      lhs: QCborMap,
-      rhs: QCborValueConstRef,
-  ) -> Qt.strong_ordering:
-    """
-    Calls Qt's 'Qt::strong_ordering QCborMap::compareThreeWay_helper(const
-    QCborMap &lhs, QCborValueConstRef rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcbormap.html#compareThreeWay_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborMap
-      Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
-      own.
-
-    rhs : QCborValueConstRef
-      Passed on as a value: Qt reads the C++ QCborValueConstRef, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Qt.strong_ordering
-      A new cute Qt::strong_ordering around the copy Qt gave back. Python
-      owns it.
-    """
-    #  Qt::strong_ordering QCborMap::compareThreeWay_helper(const QCborMap
-    #      &lhs, QCborValueConstRef rhs)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN8QCborMap22compareThreeWay_helperERKS_18QCborValueConstRe'
-        'f',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-    return Qt.strong_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2983,27 +2750,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN8QCborMapC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QCborContainerPrivate)
-  def __init__(self, dd: QCborContainerPrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QCborMap::QCborMap(QCborContainerPrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#QCborMap
-
-    Parameters
-    ----------
-
-    dd : QCborContainerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCborMap::QCborMap(QCborContainerPrivate &dd)
-    self._noteCreation(QCborMap, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QCborMapC1ER21QCborContainerPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3599,23 +3345,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     )
     return QCborMap.Iterator._cuteOwning(address)
 
-  @overload()
-  @overload(int)
-  def detach(self, reserve: int = 0) -> None:
-    """
-    Calls Qt's 'void QCborMap::detach(qsizetype reserve)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#detach
-
-    Parameters
-    ----------
-
-    reserve : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  void QCborMap::detach(qsizetype reserve)
-    self.uglySide.call('ritual_ZN8QCborMap6detachEx', reserve)
-
   @staticmethod
   def asKeyValueRange(*__, **_) -> Never:
     """
@@ -3715,32 +3444,3 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         "'QCborMap::const_key_value_iterator', which has no cute class: "
         "Python goes through the keys with a for loop over x and reads each "
         "value with x.value(key).")
-
-
-#  Qt's 'QList<QCborMap>': the list of QCborMap, which 'QList[QCborMap]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QCborMap.
-QList.createSpecialization(
-    QCborMap, 'value',
-    make='ritual_list_make_QCborMap',
-    add='ritual_list_add_QCborMap',
-    size='ritual_list_size_QCborMap',
-    at='ritual_list_at_QCborMap',
-    drop='ritual_list_drop_QCborMap',
-)
-
-
-#  Qt's 'QMultiHash<QString, QCborMap>', which 'QMultiHash[str, QCborMap]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QMultiHash.createSpecialization(
-    str, QCborMap, 'value',
-    make='ritual_map_make_QMultiHash_QString_QCborMap',
-    put='ritual_map_put_QMultiHash_QString_QCborMap',
-    size='ritual_map_size_QMultiHash_QString_QCborMap',
-    key='ritual_map_key_QMultiHash_QString_QCborMap',
-    value='ritual_map_value_QMultiHash_QString_QCborMap',
-    has='ritual_map_has_QMultiHash_QString_QCborMap',
-    get='ritual_map_get_QMultiHash_QString_QCborMap',
-    drop='ritual_map_drop_QMultiHash_QString_QCborMap',
-)

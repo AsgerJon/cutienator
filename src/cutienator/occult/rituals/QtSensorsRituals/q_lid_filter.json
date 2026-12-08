@@ -10,9 +10,9 @@
     "ritual_ZN10QLidFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
+    "ritual_meta_type_QLidFilter": ["address"],
     "ritual_own_ZN10QLidFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
-    ],
-    "ritual_meta_type_QLidFilter": ["address"]
+    ]
   }
 }

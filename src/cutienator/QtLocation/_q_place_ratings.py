@@ -29,9 +29,9 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceRatings that has a ritual and that Python can
-  call so far, 11 names in all: 'swap', '__eq__', '__ne__', 'average',
-  'setAverage', 'count', 'setCount', 'maximum', 'setMaximum', 'isEmpty',
-  'isEqual'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 10 names in all: 'swap', '__eq__', '__ne__', 'average',
+  'setAverage', 'count', 'setCount', 'maximum', 'setMaximum', 'isEmpty'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +48,7 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 3 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -128,26 +128,6 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlaceRatings::isEmpty() const
     return self.uglySide.call('ritual_ZNK13QPlaceRatings7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceRatings) -> bool:
-    """
-    Calls Qt's 'bool QPlaceRatings::isEqual(const QPlaceRatings &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaceratings.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceRatings
-      Passed on as a value: Qt reads the C++ QPlaceRatings, which stays
-      Python's own.
-    """
-    #  bool QPlaceRatings::isEqual(const QPlaceRatings &other) const
-    return self.uglySide.call(
-        'ritual_ZNK13QPlaceRatings7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

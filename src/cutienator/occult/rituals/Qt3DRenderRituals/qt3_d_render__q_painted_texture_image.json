@@ -56,12 +56,6 @@
     "ritual_ZN10Qt3DRender20QPaintedTextureImage5paintEP8QPainter": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender20QPaintedTextureImage6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender20QPaintedTextureImage6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZNK10Qt3DRender20QPaintedTextureImage13dataGeneratorEv": [
       "address", "address"
     ],

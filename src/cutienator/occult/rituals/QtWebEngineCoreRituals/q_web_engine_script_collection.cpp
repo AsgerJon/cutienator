@@ -84,13 +84,6 @@ QList<QWebEngineScript> *ritual_ZNK26QWebEngineScriptCollection6toListEv(
   return new QList<QWebEngineScript>(self->toList());
 }
 
-//  QWebEngineScriptCollection::QWebEngineScriptCollection(QWebEngineScriptCo
-//      llectionPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineScriptCollection *ritual_ZN26QWebEngineScriptCollectionC1EP33QWebEngineScriptCollectionPrivate(
-    QWebEngineScriptCollectionPrivate *a0) {
-  return new QWebEngineScriptCollection(a0);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

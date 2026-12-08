@@ -66,8 +66,6 @@
     "ritual_ZN10Qt3DRender5Quick8QScene2D19mouseEnabledChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DRender5Quick8QScene2D6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender5Quick8QScene2D6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_Quick_QScene2D": [
       "bool", "address", "chars", "address"
     ],

@@ -8,10 +8,9 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtGui/qicon.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -1874,27 +1873,6 @@ void ritual_ZNK9QComboBox15initStyleOptionEP20QStyleOptionComboBox(
     const QComboBox *self,
     QStyleOptionComboBox *option) {
   self->initStyleOption(option);
-}
-
-//  QComboBox::QComboBox(QComboBoxPrivate &a0, QWidget *a1)
-extern "C" Q_DECL_EXPORT
-QComboBox *ritual_ZN9QComboBoxC1ER16QComboBoxPrivateP7QWidget(
-    QComboBoxPrivate *a0,
-    QWidget *a1) {
-  return new CuteQComboBox(*a0, a1);
-}
-
-//  QComboBoxPrivate *QComboBox::d_func()
-extern "C" Q_DECL_EXPORT
-QComboBoxPrivate *ritual_ZN9QComboBox6d_funcEv(QComboBox *self) {
-  return self->d_func();
-}
-
-//  const QComboBoxPrivate *QComboBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QComboBoxPrivate *ritual_ZNK9QComboBox6d_funcEv(
-    const QComboBox *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQComboBox, for the function named by the

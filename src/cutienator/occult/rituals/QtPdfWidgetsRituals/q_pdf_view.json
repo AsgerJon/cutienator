@@ -87,8 +87,6 @@
     "ritual_ZN8QPdfView10wheelEventEP11QWheelEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8QPdfView6d_funcEv": ["address", "address"],
-    "ritual_ZNK8QPdfView6d_funcEv": ["address", "address"],
     "ritual_take_QPdfView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPdfView": ["address"],
     "ritual_own_ZN8QPdfView10paintEventEP11QPaintEvent": [

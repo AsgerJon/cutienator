@@ -1026,19 +1026,6 @@ void ritual_ZN10QSvgWidget10paintEventEP11QPaintEvent(
   self->paintEvent(event);
 }
 
-//  QSvgWidgetPrivate *QSvgWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QSvgWidgetPrivate *ritual_ZN10QSvgWidget6d_funcEv(QSvgWidget *self) {
-  return self->d_func();
-}
-
-//  const QSvgWidgetPrivate *QSvgWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSvgWidgetPrivate *ritual_ZNK10QSvgWidget6d_funcEv(
-    const QSvgWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQSvgWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT

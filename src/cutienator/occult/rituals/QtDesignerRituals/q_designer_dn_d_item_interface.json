@@ -7,7 +7,6 @@
   "sigils": {
     "ritual_ZN25QDesignerDnDItemInterfaceC1Ev": ["address"],
     "ritual_ZN25QDesignerDnDItemInterfaceD1Ev": ["nothing", "address"],
-    "ritual_ZNK25QDesignerDnDItemInterface5domUiEv": ["address", "address"],
     "ritual_ZNK25QDesignerDnDItemInterface6widgetEv": ["address", "address"],
     "ritual_ZNK25QDesignerDnDItemInterface10decorationEv": [
       "address", "address"
@@ -20,6 +19,7 @@
     "ritual_take_QDesignerDnDItemInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QDesignerDnDItemInterface": ["address"],
     "ritual_list_make_QDesignerDnDItemInterface_ptr": ["address"],
     "ritual_list_add_QDesignerDnDItemInterface_ptr": [
       "nothing", "address", "address"
@@ -31,7 +31,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QDesignerDnDItemInterface_ptr": ["nothing", "address"],
-    "ritual_meta_type_QDesignerDnDItemInterface": ["address"],
     "ritual_list_meta_type_QDesignerDnDItemInterface_ptr": ["address"],
     "ritual_list_meta_sequence_QDesignerDnDItemInterface_ptr": ["address"]
   }

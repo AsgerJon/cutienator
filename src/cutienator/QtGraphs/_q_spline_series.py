@@ -22,12 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QList, QMetaObject, QPointF
-  from ..QtCharts import QSplineSeriesPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QSplineSeriesPrivate = WAIT['QSplineSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -314,40 +308,6 @@ class QSplineSeries(QXYSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QSplineSeriesPrivate)
-  @overload(QSplineSeriesPrivate, QObject)
-  @overload(QSplineSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QSplineSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSplineSeries::QSplineSeries(QSplineSeriesPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsplineseries.html#QSplineSeries
-
-    Parameters
-    ----------
-
-    dd : QSplineSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSplineSeries::QSplineSeries(QSplineSeriesPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QSplineSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN13QSplineSeriesC1ER20QSplineSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -368,7 +328,7 @@ class QSplineSeries(QXYSeries):
     #  QSplineSeries::QSplineSeries(QObject *parent)
     self._noteCreation(QSplineSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QSplineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,24 +400,6 @@ class QSplineSeries(QXYSeries):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QSplineSeries17componentCompleteEv'
     self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[QSplineSeriesPrivate]:
-    """
-    Calls Qt's 'QSplineSeriesPrivate *QSplineSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsplineseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSplineSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSplineSeriesPrivate *QSplineSeries::d_func()
-    address = self.uglySide.call('ritual_ZN13QSplineSeries6d_funcEv')
-    from ..QtCharts import QSplineSeriesPrivate
-    return QSplineSeriesPrivate._cuteAt(address)
 
   def getControlPoints(self) -> QList[QPointF]:
     """

@@ -45,10 +45,9 @@ class QMesh(Qt3DRender.QGeometryRenderer):
   -----------
 
   Every function of Qt's Qt3DRender::QMesh that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'source', 'meshName',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'source', 'meshName',
   'status', 'setSource', 'setMeshName', 'sourceChanged', 'meshNameChanged',
-  'statusChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'statusChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +58,11 @@ class QMesh(Qt3DRender.QGeometryRenderer):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QMesh::~QMesh()': the destructor: Python never removes
     a C++ Qt3DRender::QMesh.
-  - Qt's 'const QMeshPrivate *Qt3DRender::QMesh::d_func() const': takes in
-    Python what 'QMeshPrivate *Qt3DRender::QMesh::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -319,39 +316,6 @@ class QMesh(Qt3DRender.QGeometryRenderer):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QMeshPrivate'])
-  @overload(WAIT['Qt3DRender.QMeshPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QMeshPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QMeshPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'Qt3DRender::QMesh::QMesh(QMeshPrivate
-    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qmesh.html#QMesh
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QMeshPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QMesh::QMesh(QMeshPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QMesh, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender5QMeshC1ERNS_12QMeshPrivateEPN8Qt3DCore5QNode'
-        'E',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,20 +395,3 @@ class QMesh(Qt3DRender.QGeometryRenderer):
         'ritual_ZN10Qt3DRender5QMesh13statusChangedENS0_6StatusE',
         status.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QMeshPrivate]:
-    """
-    Calls Qt's 'QMeshPrivate *Qt3DRender::QMesh::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qmesh.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QMeshPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMeshPrivate *Qt3DRender::QMesh::d_func()
-    address = self.uglySide.call('ritual_ZN10Qt3DRender5QMesh6d_funcEv')
-    return Qt3DRender.QMeshPrivate._cuteAt(address)

@@ -21,13 +21,12 @@ from . import Qt3DRender
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QObjectPrivate, QPointF
+  from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QVector3D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QObjectPrivate = WAIT['QObjectPrivate']
   QPointF = WAIT['QPointF']
   QVector3D = WAIT['QVector3D']
 
@@ -48,11 +47,11 @@ class QPickEvent(QObject):
   -----------
 
   Every function of Qt's Qt3DRender::QPickEvent that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'isAccepted',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'isAccepted',
   'setAccepted', 'position', 'distance', 'worldIntersection',
   'localIntersection', 'button', 'buttons', 'modifiers', 'viewport',
-  'entity', 'acceptedChanged', 'd_func'. It can be made from Python, in 4
-  ways; see '__init__'.
+  'entity', 'acceptedChanged'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +62,11 @@ class QPickEvent(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPickEvent::~QPickEvent()': the destructor: Python
     never removes a C++ Qt3DRender::QPickEvent.
-  - Qt's 'const QPickEventPrivate *Qt3DRender::QPickEvent::d_func() const':
-    takes in Python what 'QPickEventPrivate
-    *Qt3DRender::QPickEvent::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  5 of the 25 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -465,7 +461,7 @@ class QPickEvent(QObject):
     self._noteCreation(QPickEvent, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QPickEventC1ERK7QPointFRK9QVector3DS6_f',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(position), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance,
     ))
 
@@ -523,45 +519,9 @@ class QPickEvent(QObject):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QPickEventC1ERK7QPointFRK9QVector3DS6_fNS0_'
         '7ButtonsEii',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(position), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, button.value, buttons,
         modifiers,
-    ))
-
-  @overload(QObjectPrivate)
-  @overload(QObjectPrivate, QObject)
-  @overload(QObjectPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QObjectPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QPickEvent::QPickEvent(QObjectPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qpickevent.html#QPickEvent
-
-    Parameters
-    ----------
-
-    dd : QObjectPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QPickEvent::QPickEvent(QObjectPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QPickEvent, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender10QPickEventC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
-        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,22 +562,3 @@ class QPickEvent(QObject):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QPickEvent15acceptedChangedEb', accepted,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QPickEventPrivate]:
-    """
-    Calls Qt's 'QPickEventPrivate *Qt3DRender::QPickEvent::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qpickevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPickEventPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPickEventPrivate *Qt3DRender::QPickEvent::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QPickEvent6d_funcEv',
-    )
-    return Qt3DRender.QPickEventPrivate._cuteAt(address)

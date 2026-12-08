@@ -40,19 +40,6 @@
     "ritual_Zls6QDebugRK18QHttpServerRequest": [
       "address", "address", "address"
     ],
-    "ritual_ZN18QHttpServerRequest6createERK17QHttpServerParser": [
-      "address", "address"
-    ],
-    "ritual_ZN18QHttpServerRequest6createERK17QHttpServerParserRK17QSslConfiguration": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_t": [
-      "address", "address", "unsigned short", "address", "unsigned short"
-    ],
-    "ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_tRK17QSslConfiguration": [
-      "address", "address", "unsigned short", "address", "unsigned short",
-      "address"
-    ],
     "ritual_meta_type_QHttpServerRequest": ["address"],
     "ritual_method_list_QHttpServerRequest": ["address"]
   }

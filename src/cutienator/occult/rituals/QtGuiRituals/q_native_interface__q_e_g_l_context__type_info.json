@@ -6,6 +6,9 @@
   ],
   "sigils": {
     "ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1Ev": ["address"],
+    "ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1ERKS1_": [
+      "address", "address"
+    ],
     "ritual_ZN16QNativeInterface11QEGLContext8TypeInfoD1Ev": [
       "nothing", "address"
     ],

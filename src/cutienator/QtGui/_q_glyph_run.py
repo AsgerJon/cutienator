@@ -48,13 +48,13 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGlyphRun that has a ritual and that Python can call
-  so far, 30 names in all: 'swap', 'rawFont', 'setRawFont', 'setRawData',
+  so far, 29 names in all: 'swap', 'rawFont', 'setRawFont', 'setRawData',
   'glyphIndexes', 'setGlyphIndexes', 'positions', 'setPositions', 'clear',
   '__eq__', '__ne__', 'setOverline', 'overline', 'setUnderline', 'underline',
   'setStrikeOut', 'strikeOut', 'setRightToLeft', 'isRightToLeft', 'setFlag',
   'setFlags', 'flags', 'setBoundingRect', 'boundingRect', 'stringIndexes',
-  'setStringIndexes', 'setSourceString', 'sourceString', 'isEmpty', 'detach'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'setStringIndexes', 'setSourceString', 'sourceString', 'isEmpty'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,7 +69,7 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 37 functions Qt declares: 2 not a gap.
+  3 of the 37 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -349,8 +349,7 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     glyphIndexArray = self._memoryOf(glyphIndexArray, ctypes.c_uint, False)
     self.uglySide.call(
         'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
-        glyphIndexArray[0], self._addressOf(glyphPositionArray, 'QPointF'),
-        size,
+        glyphIndexArray[0], self._addressOf(glyphPositionArray), size,
     )
 
   @overload(QList['quint32'])
@@ -724,15 +723,6 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     """
     #  void QGlyphRun::clear()
     self.uglySide.call('ritual_ZN9QGlyphRun5clearEv')
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QGlyphRun::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#detach
-    """
-    #  void QGlyphRun::detach()
-    self.uglySide.call('ritual_ZN9QGlyphRun6detachEv')
 
 
 #  Qt's 'QList<QGlyphRun>': the list of QGlyphRun, which 'QList[QGlyphRun]'

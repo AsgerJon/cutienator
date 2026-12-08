@@ -16,15 +16,6 @@
     "ritual_ZN10QtTaskTree23QParallelTaskTreeRunner5resetEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10QtTaskTree23QParallelTaskTreeRunner6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10QtTaskTree23QParallelTaskTreeRunner6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN10QtTaskTree23QParallelTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE": [
-      "nothing", "address", "address", "address", "address", "int"
-    ],
     "ritual_meta_type_QtTaskTree_QParallelTaskTreeRunner": ["address"]
   }
 }

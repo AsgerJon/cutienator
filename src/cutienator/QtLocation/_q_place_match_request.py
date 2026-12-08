@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
   from . import QPlace, QPlaceSearchResult
 else:
@@ -43,9 +41,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceMatchRequest that has a ritual and that Python
-  can call so far, 11 names in all: 'swap', '__eq__', '__ne__', 'places',
-  'setPlaces', 'setResults', 'parameters', 'setParameters', 'clear',
-  'isEqual', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 9 names in all: 'swap', '__eq__', '__ne__', 'places',
+  'setPlaces', 'setResults', 'parameters', 'setParameters', 'clear'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +58,11 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceMatchRequest
     &QPlaceMatchRequest::operator=(QPlaceMatchRequest &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
-    const': takes in Python what 'QPlaceMatchRequestPrivate
-    *QPlaceMatchRequest::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 18 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -142,27 +142,6 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceMatchRequest) -> bool:
-    """
-    Calls Qt's 'bool QPlaceMatchRequest::isEqual(const QPlaceMatchRequest
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacematchrequest.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceMatchRequest
-      Passed on as a value: Qt reads the C++ QPlaceMatchRequest, which stays
-      Python's own.
-    """
-    #  bool QPlaceMatchRequest::isEqual(const QPlaceMatchRequest &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK18QPlaceMatchRequest7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,19 +389,3 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceMatchRequest::clear()
     self.uglySide.call('ritual_ZN18QPlaceMatchRequest5clearEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacematchrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPlaceMatchRequestPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
-    return self.uglySide.call('ritual_ZN18QPlaceMatchRequest6d_funcEv')

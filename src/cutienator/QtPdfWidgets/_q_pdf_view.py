@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMargins, QMetaObject
   from ..QtGui import QMouseEvent, QPaintEvent, QResizeEvent, QWheelEvent
   from ..QtPdf import QPdfDocument, QPdfPageNavigator, QPdfSearchModel
-  from . import QPdfViewPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +51,7 @@ class QPdfView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QPdfView that has a ritual and that Python can call
-  so far, 35 names in all: 'metaObject', 'tr', 'setDocument', 'document',
+  so far, 34 names in all: 'metaObject', 'tr', 'setDocument', 'document',
   'searchModel', 'setSearchModel', 'currentSearchResultIndex',
   'pageNavigator', 'pageMode', 'zoomMode', 'zoomFactor', 'pageSpacing',
   'setPageSpacing', 'documentMargins', 'setDocumentMargins', 'setPageMode',
@@ -61,8 +60,8 @@ class QPdfView(QAbstractScrollArea):
   'zoomFactorChanged', 'pageSpacingChanged', 'documentMarginsChanged',
   'searchModelChanged', 'currentSearchResultIndexChanged', 'paintEvent',
   'resizeEvent', 'scrollContentsBy', 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent', 'wheelEvent', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'mouseReleaseEvent', 'wheelEvent'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,13 +72,11 @@ class QPdfView(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfView::~QPdfView()': the destructor: Python never removes a C++
     QPdfView.
-  - Qt's 'const QPdfViewPrivate *QPdfView::d_func() const': takes in Python
-    what 'QPdfViewPrivate *QPdfView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 43 functions Qt declares: 2 not a gap.
+  4 of the 43 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -432,7 +429,7 @@ class QPdfView(QAbstractScrollArea):
     #  void QPdfView::setDocumentMargins(QMargins margins)
     self.uglySide.call(
         'ritual_ZN8QPdfView18setDocumentMarginsE8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        self._valueOf(margins),
     )
 
   @overload(PageMode)
@@ -684,7 +681,7 @@ class QPdfView(QAbstractScrollArea):
     #  void QPdfView::documentMarginsChanged(QMargins documentMargins)
     self.uglySide.call(
         'ritual_ZN8QPdfView22documentMarginsChangedE8QMargins',
-        self._valueOf(documentMargins, 'QMargins'),
+        self._valueOf(documentMargins),
     )
 
   @overload(QPdfSearchModel)
@@ -880,21 +877,3 @@ class QPdfView(QAbstractScrollArea):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QPdfView10wheelEventEP11QWheelEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QPdfViewPrivate]:
-    """
-    Calls Qt's 'QPdfViewPrivate *QPdfView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPdfViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPdfViewPrivate *QPdfView::d_func()
-    address = self.uglySide.call('ritual_ZN8QPdfView6d_funcEv')
-    from . import QPdfViewPrivate
-    return QPdfViewPrivate._cuteAt(address)

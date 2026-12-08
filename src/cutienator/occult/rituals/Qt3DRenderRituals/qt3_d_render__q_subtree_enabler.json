@@ -33,12 +33,6 @@
     "ritual_ZN10Qt3DRender15QSubtreeEnabler17enablementChangedENS0_10EnablementE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender15QSubtreeEnabler6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QSubtreeEnabler6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QSubtreeEnabler": [
       "bool", "address", "chars", "address"
     ],

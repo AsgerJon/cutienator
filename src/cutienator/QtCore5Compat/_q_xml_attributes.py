@@ -11,15 +11,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,9 +39,7 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlAttributes that has a ritual and that Python can
   call so far, 11 names in all: 'swap', 'index', 'length', 'count',
   'localName', 'qName', 'uri', 'type', 'value', 'clear', 'append'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QXmlAttributes that Python can read are attributes, 1 in all: 'unusable';
-  see the section 'NAMESPACE'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +52,6 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QXmlAttributes::~QXmlAttributes()': the destructor: Python removes
     its C++ QXmlAttributes by it, and has no other use for it.
-  - Qt's 'reads the data member AttributeList QXmlAttributes::attList': a
-    list of 'QXmlAttributes::Attribute', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
-  - Qt's 'writes the data member void * QXmlAttributes::unusable': a data
-    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -77,262 +66,6 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   - A function giving a QXmlAttributes back gives a copy the ritual made for
     Python, in a new cute QXmlAttributes.
   """
-
-  #  The classes Qt writes inside QXmlAttributes, each a class in here as in
-  #  C++.
-
-  class Attribute(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QXmlAttributes::Attribute: a plain Python object
-    standing in front of one C++ QXmlAttributes::Attribute.
-
-    C++ hands a QXmlAttributes::Attribute around as a copy, so every C++
-    QXmlAttributes::Attribute behind a cute one is Python's own: it is
-    removed, by the ritual named in '__delete_ritual__', when the cute object
-    goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QXmlAttributes::Attribute yet. It can be made from
-    Python, in 2 ways; see '__init__'. The data members of Qt's
-    QXmlAttributes::Attribute that Python can read are attributes, 4 in all:
-    'qname', 'uri', 'localname', 'value'; see the section 'NAMESPACE'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QXmlAttributes::Attribute::~Attribute()': the destructor: Python
-      removes its C++ QXmlAttributes::Attribute by it, and has no other use
-      for it.
-
-    What to expect
-    --------------
-
-    - The C++ QXmlAttributes::Attribute is created at the first use, not by
-      'QXmlAttributes::Attribute(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QXmlAttributes::Attribute back gives a copy the
-      ritual made for Python, in a new cute QXmlAttributes::Attribute.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QXmlAttributes::Attribute'
-
-    #  Qt's '~QXmlAttributes::Attribute()'. Naming it makes this a value
-    #  class: Python owns every C++ QXmlAttributes::Attribute behind a cute
-    #  one, and removes it by this ritual.
-    __delete_ritual__ = 'ritual_ZN14QXmlAttributes9AttributeD1Ev'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-    #  The data members of Qt's QXmlAttributes::Attribute, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    qname = Field()
-    uri = Field()
-    localname = Field()
-    value = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @qname.GET
-    def _getQname(self) -> str:
-      """
-      Reads Qt's data member 'QString QXmlAttributes::Attribute::qname'.
-      """
-      #  reads the data member QString QXmlAttributes::Attribute::qname
-      return self.uglySide.call(
-          'ritual_get_14QXmlAttributes9Attribute5qname',
-      )
-
-    @uri.GET
-    def _getUri(self) -> str:
-      """
-      Reads Qt's data member 'QString QXmlAttributes::Attribute::uri'.
-      """
-      #  reads the data member QString QXmlAttributes::Attribute::uri
-      return self.uglySide.call('ritual_get_14QXmlAttributes9Attribute3uri')
-
-    @localname.GET
-    def _getLocalname(self) -> str:
-      """
-      Reads Qt's data member 'QString QXmlAttributes::Attribute::localname'.
-      """
-      #  reads the data member QString QXmlAttributes::Attribute::localname
-      return self.uglySide.call(
-          'ritual_get_14QXmlAttributes9Attribute9localname',
-      )
-
-    @value.GET
-    def _getValue(self) -> str:
-      """
-      Reads Qt's data member 'QString QXmlAttributes::Attribute::value'.
-      """
-      #  reads the data member QString QXmlAttributes::Attribute::value
-      return self.uglySide.call(
-          'ritual_get_14QXmlAttributes9Attribute5value',
-      )
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @qname.SET
-    def _setQname(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString QXmlAttributes::Attribute::qname'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('qname', value, str)
-      #  writes the data member QString QXmlAttributes::Attribute::qname
-      self.uglySide.call(
-          'ritual_set_14QXmlAttributes9Attribute5qname', value,
-      )
-
-    @uri.SET
-    def _setUri(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString QXmlAttributes::Attribute::uri'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('uri', value, str)
-      #  writes the data member QString QXmlAttributes::Attribute::uri
-      self.uglySide.call('ritual_set_14QXmlAttributes9Attribute3uri', value)
-
-    @localname.SET
-    def _setLocalname(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString QXmlAttributes::Attribute::localname'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('localname', value, str)
-      #  writes the data member QString QXmlAttributes::Attribute::localname
-      self.uglySide.call(
-          'ritual_set_14QXmlAttributes9Attribute9localname', value,
-      )
-
-    @value.SET
-    def _setValue(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString QXmlAttributes::Attribute::value'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('value', value, str)
-      #  writes the data member QString QXmlAttributes::Attribute::value
-      self.uglySide.call(
-          'ritual_set_14QXmlAttributes9Attribute5value', value,
-      )
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> Attribute:
-      """
-      Gives a new QXmlAttributes::Attribute made by Qt's copy constructor: a
-      C++ QXmlAttributes::Attribute of its own, which Python owns, holding
-      what this one holds.
-      """
-      return QXmlAttributes.Attribute(self)
-
-    def __deepcopy__(self, memo: dict) -> Attribute:
-      """As '__copy__': C++ copies a QXmlAttributes::Attribute whole."""
-      return QXmlAttributes.Attribute(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QXmlAttributes::Attribute::Attribute()', which is called at the first
-      use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qxmlattributes-attribute.html#Attribute
-      """
-      #  QXmlAttributes::Attribute::Attribute()
-      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
-          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1Ev',
-      ))
-
-    @overload(THIS)
-    def __init__(self, other: QXmlAttributes.Attribute) -> None:
-      """
-      Notes what was given, for Qt's
-      'QXmlAttributes::Attribute::Attribute(const QXmlAttributes::Attribute
-      &other)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qxmlattributes-attribute.html#Attribute
-
-      Parameters
-      ----------
-
-      other : QXmlAttributes.Attribute
-        Passed on as a value: Qt reads the C++ QXmlAttributes::Attribute,
-        which stays Python's own.
-      """
-      #  QXmlAttributes::Attribute::Attribute(const QXmlAttributes::Attribute
-      #      &other)
-      self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
-          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1ERKS0_',
-          self._valueOf(other),
-      ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,26 +89,12 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXmlAttributes, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  unusable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unusable.GET
-  def _getUnusable(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QXmlAttributes::unusable'.
-    """
-    #  reads the data member void * QXmlAttributes::unusable
-    return self.uglySide.call('ritual_get_14QXmlAttributes8unusable')
 
   @overload(str)
   def index(self, qName: str) -> int:

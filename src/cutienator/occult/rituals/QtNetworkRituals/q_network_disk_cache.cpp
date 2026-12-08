@@ -176,10 +176,10 @@ public:
   //  qint64 QNetworkDiskCache::cacheSize() const
   qint64 cacheSize() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall0 call = reinterpret_cast<CuteQNetworkDiskCacheCall0>(taken[0]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall0 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall0>(taken[0]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNetworkDiskCache::cacheSize();
   }
@@ -189,10 +189,10 @@ public:
   //  QNetworkCacheMetaData QNetworkDiskCache::metaData(const QUrl &url)
   QNetworkCacheMetaData metaData(const QUrl &url) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall1 call = reinterpret_cast<CuteQNetworkDiskCacheCall1>(taken[1]);
-      const QNetworkCacheMetaData * given = call(this, &url, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall1 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall1>(taken[1]);
+      const QNetworkCacheMetaData * cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNetworkDiskCache::metaData(url);
   }
@@ -203,10 +203,10 @@ public:
   //      &metaData)
   void updateMetaData(const QNetworkCacheMetaData &metaData) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall2 call = reinterpret_cast<CuteQNetworkDiskCacheCall2>(taken[2]);
-      call(this, &metaData, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall2 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall2>(taken[2]);
+      cuteCall(this, &metaData, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNetworkDiskCache::updateMetaData(metaData);
   }
@@ -216,10 +216,10 @@ public:
   //  QIODevice *QNetworkDiskCache::data(const QUrl &url)
   QIODevice *data(const QUrl &url) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall3 call = reinterpret_cast<CuteQNetworkDiskCacheCall3>(taken[3]);
-      void * given = call(this, &url, &handled);
-      if (handled) return static_cast<QIODevice *>(given);
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall3 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled) return static_cast<QIODevice *>(cuteGiven);
     }
     return QNetworkDiskCache::data(url);
   }
@@ -229,10 +229,10 @@ public:
   //  bool QNetworkDiskCache::remove(const QUrl &url)
   bool remove(const QUrl &url) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall4 call = reinterpret_cast<CuteQNetworkDiskCacheCall4>(taken[4]);
-      bool given = call(this, &url, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall4 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNetworkDiskCache::remove(url);
   }
@@ -243,10 +243,10 @@ public:
   //      &metaData)
   QIODevice *prepare(const QNetworkCacheMetaData &metaData) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall5 call = reinterpret_cast<CuteQNetworkDiskCacheCall5>(taken[5]);
-      void * given = call(this, &metaData, &handled);
-      if (handled) return static_cast<QIODevice *>(given);
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall5 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &metaData, &cuteHandled);
+      if (cuteHandled) return static_cast<QIODevice *>(cuteGiven);
     }
     return QNetworkDiskCache::prepare(metaData);
   }
@@ -256,10 +256,10 @@ public:
   //  void QNetworkDiskCache::insert(QIODevice *device)
   void insert(QIODevice *device) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall6 call = reinterpret_cast<CuteQNetworkDiskCacheCall6>(taken[6]);
-      call(this, device, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall6 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall6>(taken[6]);
+      cuteCall(this, device, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNetworkDiskCache::insert(device);
   }
@@ -269,10 +269,10 @@ public:
   //  void QNetworkDiskCache::clear()
   void clear() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall7 call = reinterpret_cast<CuteQNetworkDiskCacheCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall7 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNetworkDiskCache::clear();
   }
@@ -282,10 +282,10 @@ public:
   //  qint64 QNetworkDiskCache::expire()
   qint64 expire() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall8 call = reinterpret_cast<CuteQNetworkDiskCacheCall8>(taken[8]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall8 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNetworkDiskCache::expire();
   }
@@ -295,10 +295,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall9 call = reinterpret_cast<CuteQNetworkDiskCacheCall9>(taken[9]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall9 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -308,10 +308,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall10 call = reinterpret_cast<CuteQNetworkDiskCacheCall10>(taken[10]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall10 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -321,10 +321,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall11 call = reinterpret_cast<CuteQNetworkDiskCacheCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall11 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -334,10 +334,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall12 call = reinterpret_cast<CuteQNetworkDiskCacheCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall12 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -347,10 +347,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall13 call = reinterpret_cast<CuteQNetworkDiskCacheCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall13 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -360,10 +360,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall14 call = reinterpret_cast<CuteQNetworkDiskCacheCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall14 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -373,10 +373,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQNetworkDiskCacheCall15 call = reinterpret_cast<CuteQNetworkDiskCacheCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNetworkDiskCacheCall15 cuteCall = reinterpret_cast<CuteQNetworkDiskCacheCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -585,20 +585,6 @@ void ritual_ZN17QNetworkDiskCache5clearEv(QNetworkDiskCache *self) {
 extern "C" Q_DECL_EXPORT
 qint64 ritual_ZN17QNetworkDiskCache6expireEv(QNetworkDiskCache *self) {
   return self->expire();
-}
-
-//  QNetworkDiskCachePrivate *QNetworkDiskCache::d_func()
-extern "C" Q_DECL_EXPORT
-QNetworkDiskCachePrivate *ritual_ZN17QNetworkDiskCache6d_funcEv(
-    QNetworkDiskCache *self) {
-  return self->d_func();
-}
-
-//  const QNetworkDiskCachePrivate *QNetworkDiskCache::d_func() const
-extern "C" Q_DECL_EXPORT
-const QNetworkDiskCachePrivate *ritual_ZNK17QNetworkDiskCache6d_funcEv(
-    const QNetworkDiskCache *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQNetworkDiskCache, for the function

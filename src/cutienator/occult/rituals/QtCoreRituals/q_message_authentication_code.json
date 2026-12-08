@@ -56,10 +56,6 @@
     "ritual_ZN26QMessageAuthenticationCode8hashIntoE5QSpanISt4byteLm18446744073709551615EES0_IK14QByteArrayViewLm18446744073709551615EES3_N18QCryptographicHash9AlgorithmE": [
       "address", "address", "address", "address", "int"
     ],
-    "ritual_get_26QMessageAuthenticationCode1d": ["address", "address"],
-    "ritual_set_26QMessageAuthenticationCode1d": [
-      "nothing", "address", "address"
-    ],
     "ritual_cute_mac_hash_into": [
       "address", "address", "long long", "address", "address", "int"
     ],

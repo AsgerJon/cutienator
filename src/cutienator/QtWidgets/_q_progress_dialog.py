@@ -51,7 +51,7 @@ class QProgressDialog(QDialog):
   -----------
 
   Every function of Qt's QProgressDialog that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'd_func', 'setLabel',
+  can call so far, 32 names in all: 'metaObject', 'tr', 'setLabel',
   'setCancelButton', 'setBar', 'wasCanceled', 'minimum', 'maximum', 'value',
   'sizeHint', 'labelText', 'minimumDuration', 'setAutoReset', 'autoReset',
   'setAutoClose', 'autoClose', 'open', 'cancel', 'reset', 'setMaximum',
@@ -67,16 +67,13 @@ class QProgressDialog(QDialog):
     own inner workings.
   - Qt's 'int QProgressDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QProgressDialogPrivate *QProgressDialog::d_func() const':
-    takes in Python what 'QProgressDialogPrivate *QProgressDialog::d_func()'
-    takes.
   - Qt's 'QProgressDialog::~QProgressDialog()': the destructor: Python never
     removes a C++ QProgressDialog.
 
   What has no ritual
   ------------------
 
-  4 of the 43 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 43 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -639,22 +636,6 @@ class QProgressDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QProgressDialogPrivate *QProgressDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprogressdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QProgressDialogPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QProgressDialogPrivate *QProgressDialog::d_func()
-    return self.uglySide.call('ritual_ZN15QProgressDialog6d_funcEv')
-
   @overload(QObject, str)
   @overload(QObject, NoneType)
   @overload(NoneType, str)
@@ -679,7 +660,7 @@ class QProgressDialog(QDialog):
     #  void QProgressDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN15QProgressDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   def cancel(self) -> None:

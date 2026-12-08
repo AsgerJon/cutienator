@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QMap
 
 
 class QPlaceUser(CuteMixin, metaclass=MetaCute):
@@ -30,9 +29,9 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceUser that has a ritual and that Python can
-  call so far, 8 names in all: 'swap', '__eq__', '__ne__', 'userId',
-  'setUserId', 'name', 'setName', 'isEqual'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 7 names in all: 'swap', '__eq__', '__ne__', 'userId',
+  'setUserId', 'name', 'setName'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +48,7 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  4 of the 17 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -121,25 +120,6 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     """
     #  QString QPlaceUser::name() const
     return self.uglySide.call('ritual_ZNK10QPlaceUser4nameEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceUser) -> bool:
-    """
-    Calls Qt's 'bool QPlaceUser::isEqual(const QPlaceUser &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaceuser.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceUser
-      Passed on as a value: Qt reads the C++ QPlaceUser, which stays Python's
-      own.
-    """
-    #  bool QPlaceUser::isEqual(const QPlaceUser &other) const
-    return self.uglySide.call(
-        'ritual_ZNK10QPlaceUser7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,18 +313,3 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QPlaceUser4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QMap<QString, QPlaceUser>', which 'QMap[str, QPlaceUser]' gives. It
-#  is completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    str, QPlaceUser, 'value',
-    make='ritual_map_make_QMap_QString_QPlaceUser',
-    put='ritual_map_put_QMap_QString_QPlaceUser',
-    size='ritual_map_size_QMap_QString_QPlaceUser',
-    key='ritual_map_key_QMap_QString_QPlaceUser',
-    value='ritual_map_value_QMap_QString_QPlaceUser',
-    has='ritual_map_has_QMap_QString_QPlaceUser',
-    get='ritual_map_get_QMap_QString_QPlaceUser',
-    drop='ritual_map_drop_QMap_QString_QPlaceUser',
-)

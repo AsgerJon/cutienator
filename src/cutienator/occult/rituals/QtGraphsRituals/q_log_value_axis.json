@@ -17,9 +17,6 @@
     "ritual_ZN13QLogValueAxis2trEPKcS1_i": ["text", "chars", "chars", "int"],
     "ritual_ZN13QLogValueAxisC1EP7QObject": ["address", "address"],
     "ritual_ZN13QLogValueAxisD1Ev": ["nothing", "address"],
-    "ritual_ZN13QLogValueAxisC1ER20QLogValueAxisPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QLogValueAxis5eventEP6QEvent": [
       "bool", "address", "address"
     ],
@@ -95,8 +92,6 @@
     "ritual_ZN13QLogValueAxis16visualMaxChangedEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN13QLogValueAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QLogValueAxis6d_funcEv": ["address", "address"],
     "ritual_take_QLogValueAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_QLogValueAxis": ["address"],
     "ritual_own_ZN13QLogValueAxis5eventEP6QEvent": [

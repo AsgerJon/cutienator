@@ -1,18 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNfc/qndeffilter.h, Qt 6.12.0. Changes made here are lost.
 #include <QtNfc/qndeffilter.h>
-
-//  QNdefFilter::Record::~Record()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QNdefFilter6RecordD1Ev(QNdefFilter::Record *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  QNdefFilter::Record::Record()
 extern "C" Q_DECL_EXPORT
@@ -25,6 +15,12 @@ extern "C" Q_DECL_EXPORT
 QNdefFilter::Record *ritual_ZN11QNdefFilter6RecordC1ERKS0_(
     const QNdefFilter::Record *other) {
   return new QNdefFilter::Record(*other);
+}
+
+//  QNdefFilter::Record::~Record()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QNdefFilter6RecordD1Ev(QNdefFilter::Record *self) {
+  delete self;
 }
 
 //  reads the data member QNdefRecord::TypeNameFormat
@@ -87,12 +83,6 @@ void ritual_set_11QNdefFilter6Record7maximum(
     unsigned int value) {
   self->maximum = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QNdefFilter::Record, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -27,10 +27,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN14QModelRoleDataC1ERKS_": ["address", "address"],
-    "ritual_get_14QModelRoleData6m_role": ["int", "address"],
-    "ritual_set_14QModelRoleData6m_role": ["nothing", "address", "int"],
-    "ritual_get_14QModelRoleData6m_data": ["address", "address"],
-    "ritual_set_14QModelRoleData6m_data": ["nothing", "address", "address"],
     "ritual_meta_type_QModelRoleData": ["address"]
   }
 }

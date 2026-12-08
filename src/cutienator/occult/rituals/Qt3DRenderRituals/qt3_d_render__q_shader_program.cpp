@@ -509,28 +509,8 @@ void ritual_ZN10Qt3DRender14QShaderProgram13formatChangedENS0_6FormatE(
   self->formatChanged(format);
 }
 
-//  Qt3DRender::QShaderProgram::QShaderProgram(QShaderProgramPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QShaderProgram *ritual_ZN10Qt3DRender14QShaderProgramC1ERNS_21QShaderProgramPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QShaderProgramPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QShaderProgram(*dd, parent);
-}
 
-//  QShaderProgramPrivate *Qt3DRender::QShaderProgram::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QShaderProgramPrivate *ritual_ZN10Qt3DRender14QShaderProgram6d_funcEv(
-    Qt3DRender::QShaderProgram *self) {
-  return self->d_func();
-}
 
-//  const QShaderProgramPrivate *Qt3DRender::QShaderProgram::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QShaderProgramPrivate *ritual_ZNK10Qt3DRender14QShaderProgram6d_funcEv(
-    const Qt3DRender::QShaderProgram *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QShaderProgram, for the
 //      function named by the key

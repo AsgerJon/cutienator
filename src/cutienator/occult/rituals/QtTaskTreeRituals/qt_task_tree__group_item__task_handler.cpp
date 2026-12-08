@@ -1,11 +1,27 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
 #include <QtTaskTree/qtasktree.h>
+#include <QtCore/qmetatype.h>
 
 //  QtTaskTree::GroupItem::TaskHandler::TaskHandler()
 extern "C" Q_DECL_EXPORT
 QtTaskTree::GroupItem::TaskHandler *ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1Ev() {
   return new QtTaskTree::GroupItem::TaskHandler();
+}
+
+//  QtTaskTree::GroupItem::TaskHandler::TaskHandler(const
+//      QtTaskTree::GroupItem::TaskHandler &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem::TaskHandler *ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1ERKS1_(
+    const QtTaskTree::GroupItem::TaskHandler *other) {
+  return new QtTaskTree::GroupItem::TaskHandler(*other);
+}
+
+//  QtTaskTree::GroupItem::TaskHandler::~TaskHandler()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9GroupItem11TaskHandlerD1Ev(
+    QtTaskTree::GroupItem::TaskHandler *self) {
+  delete self;
 }
 
 //  reads the data member CallDone
@@ -24,23 +40,6 @@ void ritual_set_10QtTaskTree9GroupItem11TaskHandler15m_callDoneFlags(
     int value) {
   self->m_callDoneFlags = QFlags<QtTaskTree::CallDoneFlag>::fromInt(value);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QtTaskTree::GroupItem::TaskHandler::~TaskHandler()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree9GroupItem11TaskHandlerD1Ev(
-    QtTaskTree::GroupItem::TaskHandler *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QtTaskTree::GroupItem::TaskHandler, as
 //      QMetaType::fromType gives it

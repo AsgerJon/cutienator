@@ -130,19 +130,7 @@ QDBusVariant *ritual_ZN12QDBusVariantC1ERKS_(const QDBusVariant *other) {
   return new QDBusVariant(*other);
 }
 
-//  reads the data member QVariant QDBusVariant::m_variant
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_get_12QDBusVariant9m_variant(QDBusVariant *self) {
-  return &self->m_variant;
-}
 
-//  writes the data member QVariant QDBusVariant::m_variant
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QDBusVariant9m_variant(
-    QDBusVariant *self,
-    const QVariant *value) {
-  self->m_variant = *value;
-}
 
 #endif  // !defined(QT_NO_DBUS)
 

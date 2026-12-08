@@ -48,12 +48,12 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QConcatenateTablesProxyModel that has a ritual and
-  that Python can call so far, 24 names in all: 'metaObject', 'tr',
+  that Python can call so far, 23 names in all: 'metaObject', 'tr',
   'sourceModels', 'addSourceModel', 'removeSourceModel', 'mapFromSource',
   'mapToSource', 'data', 'setData', 'itemData', 'setItemData', 'flags',
   'index', 'parent', 'rowCount', 'headerData', 'columnCount', 'mimeTypes',
-  'mimeData', 'canDropMimeData', 'dropMimeData', 'span', 'roleNames',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'mimeData', 'canDropMimeData', 'dropMimeData', 'span', 'roleNames'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,15 +64,11 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QConcatenateTablesProxyModel::~QConcatenateTablesProxyModel()': the
     destructor: Python never removes a C++ QConcatenateTablesProxyModel.
-  - Qt's 'const QConcatenateTablesProxyModelPrivate
-    *QConcatenateTablesProxyModel::d_func() const': takes in Python what
-    'QConcatenateTablesProxyModelPrivate
-    *QConcatenateTablesProxyModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 33 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 33 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -853,7 +849,7 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     self._noteCreation(
         QConcatenateTablesProxyModel, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN28QConcatenateTablesProxyModelC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -987,25 +983,4 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
         ritual,
         self._addressOf(data), action.value, row, column,
         self._valueOf(parent),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QConcatenateTablesProxyModelPrivate
-    *QConcatenateTablesProxyModel::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qconcatenatetablesproxymodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QConcatenateTablesProxyModelPrivate *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QConcatenateTablesProxyModelPrivate
-    #      *QConcatenateTablesProxyModel::d_func()
-    return self.uglySide.call(
-        'ritual_ZN28QConcatenateTablesProxyModel6d_funcEv',
     )

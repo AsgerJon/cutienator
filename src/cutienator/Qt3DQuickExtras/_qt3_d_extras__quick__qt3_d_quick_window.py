@@ -14,11 +14,9 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
 from ..QtGui import QWindow
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DQuick import Qt3DCore
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,12 +48,10 @@ class Qt3DQuickWindow(QWindow):
   -----------
 
   Every function of Qt's Qt3DExtras::Quick::Qt3DQuickWindow that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'registerAspect', 'setSource', 'engine', 'setCameraAspectRatioMode',
-  'cameraAspectRatioMode', 'cameraAspectRatioModeChanged', 'showEvent',
-  'onSceneCreated', 'setWindowSurface', 'setCameraAspectModeHelper',
-  'updateCameraAspectRatio', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'cameraAspectRatioMode', 'cameraAspectRatioModeChanged', 'showEvent'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +64,11 @@ class Qt3DQuickWindow(QWindow):
   - Qt's 'Qt3DExtras::Quick::Qt3DQuickWindow::~Qt3DQuickWindow()': the
     destructor: Python never removes a C++
     Qt3DExtras::Quick::Qt3DQuickWindow.
-  - Qt's 'const Qt3DQuickWindowPrivate
-    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func() const': takes in Python
-    what 'Qt3DQuickWindowPrivate
-    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  8 of the 22 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -302,46 +294,6 @@ class Qt3DQuickWindow(QWindow):
         mode.value,
     )
 
-  @overload(QObject)
-  @overload(NoneType)
-  def setWindowSurface(self, rootObject: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DExtras::Quick::Qt3DQuickWindow::setWindowSurface(QObject
-    *rootObject)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html
-
-    Parameters
-    ----------
-
-    rootObject : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DExtras::Quick::Qt3DQuickWindow::setWindowSurface(QObject
-    #      *rootObject)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow16setWindowSurfaceEP7Q'
-        'Object',
-        self._addressOf(rootObject, 'QObject'),
-    )
-
-  def setCameraAspectModeHelper(self) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DExtras::Quick::Qt3DQuickWindow::setCameraAspectModeHelper()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html
-    """
-    #  void Qt3DExtras::Quick::Qt3DQuickWindow::setCameraAspectModeHelper()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow25setCameraAspectModeH'
-        'elperEv',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,63 +457,3 @@ class Qt3DQuickWindow(QWindow):
           'ritual_own_ZN10Qt3DExtras5Quick15Qt3DQuickWindow9showEventEP10QS'
           'howEvent')
     self.uglySide.call(ritual, self._addressOf(e))
-
-  @overload(QObject)
-  @overload(NoneType)
-  def onSceneCreated(self, rootObject: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DExtras::Quick::Qt3DQuickWindow::onSceneCreated(QObject *rootObject)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html
-
-    Parameters
-    ----------
-
-    rootObject : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DExtras::Quick::Qt3DQuickWindow::onSceneCreated(QObject
-    #      *rootObject)
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow14onSceneCreatedEP7QOb'
-        'ject',
-        self._addressOf(rootObject, 'QObject'),
-    )
-
-  def updateCameraAspectRatio(self) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DExtras::Quick::Qt3DQuickWindow::updateCameraAspectRatio()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html
-    """
-    #  void Qt3DExtras::Quick::Qt3DQuickWindow::updateCameraAspectRatio()
-    self.uglySide.call(
-        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow23updateCameraAspectRa'
-        'tioEv',
-    )
-
-  def d_func(self) -> Optional[Qt3DExtras.Quick.Qt3DQuickWindowPrivate]:
-    """
-    Calls Qt's 'Qt3DQuickWindowPrivate
-    *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-quick-qt3dquickwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.Quick.Qt3DQuickWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Qt3DQuickWindowPrivate *Qt3DExtras::Quick::Qt3DQuickWindow::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow6d_funcEv',
-    )
-    return Qt3DExtras.Quick.Qt3DQuickWindowPrivate._cuteAt(address)

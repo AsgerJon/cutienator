@@ -18,12 +18,10 @@ from ..QtCore import QList, QMap, QStringList
 from . import QLocation, QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QUrl
   from ..QtPositioning import QGeoLocation
   from . import QPlaceAttribute, QPlaceCategory, QPlaceContactDetail
-  from . import QPlaceIcon, QPlacePrivate, QPlaceRatings, QPlaceSupplier
+  from . import QPlaceIcon, QPlaceRatings, QPlaceSupplier
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +48,7 @@ class QPlace(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlace that has a ritual and that Python can call so
-  far, 45 names in all: 'swap', '__eq__', '__ne__', 'categories',
+  far, 43 names in all: 'swap', '__eq__', '__ne__', 'categories',
   'setCategory', 'setCategories', 'location', 'setLocation', 'ratings',
   'setRatings', 'supplier', 'setSupplier', 'attribution', 'setAttribution',
   'icon', 'setIcon', 'content', 'setContent', 'insertContent',
@@ -60,8 +58,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
   'extendedAttributeTypes', 'extendedAttribute', 'setExtendedAttribute',
   'removeExtendedAttribute', 'contactTypes', 'contactDetails',
   'setContactDetails', 'appendContactDetail', 'removeContactDetails',
-  'visibility', 'setVisibility', 'isEmpty', 'isEqual', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'visibility', 'setVisibility', 'isEmpty'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,14 +72,11 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QPlace &QPlace::operator=(QPlace &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'QPlace::QPlace(const QSharedDataPointer<QPlacePrivate> &dd)': names
-    'QSharedDataPointer<QPlacePrivate>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 53 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 53 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -490,43 +485,6 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlace::isEmpty() const
     return self.uglySide.call('ritual_ZNK6QPlace7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlace) -> bool:
-    """
-    Calls Qt's 'bool QPlace::isEqual(const QPlace &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplace.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlace
-      Passed on as a value: Qt reads the C++ QPlace, which stays Python's
-      own.
-    """
-    #  bool QPlace::isEqual(const QPlace &other) const
-    return self.uglySide.call(
-        'ritual_ZNK6QPlace7isEqualERKS_', self._valueOf(other),
-    )
-
-  def d_func(self) -> Optional[QPlacePrivate]:
-    """
-    Calls Qt's 'const QPlacePrivate *QPlace::d_func() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplace.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QPlacePrivate *QPlace::d_func() const
-    address = self.uglySide.call('ritual_ZNK6QPlace6d_funcEv')
-    from . import QPlacePrivate
-    return QPlacePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,45 +16,33 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QPdfPageSelectorPrivate',
     'QPdfPageSelector',
     'QPdfView',
-    'QPdfViewPrivate',
-    'QPdfPageSelectorSpinBox',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_pdf_page_selector_private import QPdfPageSelectorPrivate
   from ._q_pdf_page_selector import QPdfPageSelector
   from ._q_pdf_view import QPdfView
-  from ._q_pdf_view_private import QPdfViewPrivate
-  from ._q_pdf_page_selector_spin_box import QPdfPageSelectorSpinBox
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QPdfPageSelectorPrivate': '_q_pdf_page_selector_private',
       'QPdfPageSelector': '_q_pdf_page_selector',
       'QPdfView': '_q_pdf_view',
-      'QPdfViewPrivate': '_q_pdf_view_private',
-      'QPdfPageSelectorSpinBox': '_q_pdf_page_selector_spin_box',
   }
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_pdf_view_private',
-       'QPdfViewPrivate.DocumentLayout'):
-          'QPdfViewPrivate.DocumentLayout',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtPdfWidgets import QPdfPageSelectorSpinBox'. Python calls
+    as by 'from cutienator.QtPdfWidgets import QPdfView'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -89,22 +89,22 @@ public:
   //      &spec)
   QObject *create(const QString &name, const QString &spec) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGenericPluginCall0 call = reinterpret_cast<CuteQGenericPluginCall0>(taken[0]);
-      void * given = call(this, &name, &spec, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQGenericPluginCall0 cuteCall = reinterpret_cast<CuteQGenericPluginCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &name, &spec, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGenericPluginCall1 call = reinterpret_cast<CuteQGenericPluginCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall1 cuteCall = reinterpret_cast<CuteQGenericPluginCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -114,10 +114,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGenericPluginCall2 call = reinterpret_cast<CuteQGenericPluginCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall2 cuteCall = reinterpret_cast<CuteQGenericPluginCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGenericPluginCall3 call = reinterpret_cast<CuteQGenericPluginCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall3 cuteCall = reinterpret_cast<CuteQGenericPluginCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGenericPluginCall4 call = reinterpret_cast<CuteQGenericPluginCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall4 cuteCall = reinterpret_cast<CuteQGenericPluginCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGenericPluginCall5 call = reinterpret_cast<CuteQGenericPluginCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall5 cuteCall = reinterpret_cast<CuteQGenericPluginCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGenericPluginCall6 call = reinterpret_cast<CuteQGenericPluginCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall6 cuteCall = reinterpret_cast<CuteQGenericPluginCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -179,10 +179,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGenericPluginCall7 call = reinterpret_cast<CuteQGenericPluginCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGenericPluginCall7 cuteCall = reinterpret_cast<CuteQGenericPluginCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

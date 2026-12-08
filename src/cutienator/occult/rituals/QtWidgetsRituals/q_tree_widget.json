@@ -170,8 +170,6 @@
     "ritual_ZN11QTreeWidget8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QTreeWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QTreeWidget6d_funcEv": ["address", "address"],
     "ritual_take_QTreeWidget": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTreeWidget": ["address"],
     "ritual_own_ZN11QTreeWidget17setSelectionModelEP19QItemSelectionModel": [
@@ -179,6 +177,10 @@
     ],
     "ritual_own_ZN11QTreeWidget5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZNK11QTreeWidget9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE": [
+      "address", "address", "address"
     ],
     "ritual_own_ZN11QTreeWidget12dropMimeDataEP15QTreeWidgetItemiPK9QMimeDataN2Qt10DropActionE": [
       "bool", "address", "address", "int", "address", "int"
@@ -191,10 +193,6 @@
     ],
     "ritual_own_ZN11QTreeWidget8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK11QTreeWidget9mimeTypesEv": ["address", "address"],
-    "ritual_own_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE": [
-      "address", "address", "address"
     ]
   }
 }

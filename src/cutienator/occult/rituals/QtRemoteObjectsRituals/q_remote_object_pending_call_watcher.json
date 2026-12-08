@@ -30,12 +30,6 @@
     "ritual_ZN31QRemoteObjectPendingCallWatcher8finishedEPS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN31QRemoteObjectPendingCallWatcher6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK31QRemoteObjectPendingCallWatcher6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_cast_QRemoteObjectPendingCallWatcher_QRemoteObjectPendingCall": [
       "address", "address"
     ],

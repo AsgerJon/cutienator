@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -18,8 +18,7 @@ from . import QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QEvent, QFutureInterfaceBase, QFutureWatcherBasePrivate
-  from . import QMetaMethod, QMetaObject
+  from . import QEvent, QMetaMethod, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,18 +43,18 @@ class QFutureWatcherBase(QObject):
   -----------
 
   Every function of Qt's QFutureWatcherBase that has a ritual and that Python
-  can call so far, 42 names in all: 'metaObject', 'tr', 'd_func',
-  'progressValue', 'progressMinimum', 'progressMaximum', 'progressText',
-  'isStarted', 'isFinished', 'isRunning', 'isCanceled', 'isPaused',
-  'isSuspending', 'isSuspended', 'waitForFinished', 'setPendingResultsLimit',
-  'event', 'started', 'finished', 'canceled', 'paused', 'suspending',
-  'suspended', 'resumed', 'resultReadyAt', 'resultsReadyAt',
-  'progressRangeChanged', 'progressValueChanged', 'progressTextChanged',
-  'cancel', 'setSuspended', 'suspend', 'resume', 'toggleSuspended',
-  'setPaused', 'pause', 'togglePaused', 'connectNotify', 'disconnectNotify',
-  'connectOutputInterface', 'disconnectOutputInterface', 'futureInterface'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 40 names in all: 'metaObject', 'tr', 'progressValue',
+  'progressMinimum', 'progressMaximum', 'progressText', 'isStarted',
+  'isFinished', 'isRunning', 'isCanceled', 'isPaused', 'isSuspending',
+  'isSuspended', 'waitForFinished', 'setPendingResultsLimit', 'event',
+  'started', 'finished', 'canceled', 'paused', 'suspending', 'suspended',
+  'resumed', 'resultReadyAt', 'resultsReadyAt', 'progressRangeChanged',
+  'progressValueChanged', 'progressTextChanged', 'cancel', 'setSuspended',
+  'suspend', 'resume', 'toggleSuspended', 'setPaused', 'pause',
+  'togglePaused', 'connectNotify', 'disconnectNotify',
+  'connectOutputInterface', 'disconnectOutputInterface'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,17 +63,11 @@ class QFutureWatcherBase(QObject):
     own inner workings.
   - Qt's 'int QFutureWatcherBase::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QFutureWatcherBasePrivate *QFutureWatcherBase::d_func()
-    const': takes in Python what 'QFutureWatcherBasePrivate
-    *QFutureWatcherBase::d_func()' takes.
-  - Qt's 'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()': takes
-    in Python what 'const QFutureInterfaceBase
-    &QFutureWatcherBase::futureInterface() const' takes.
 
   What has no ritual
   ------------------
 
-  3 of the 49 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  7 of the 49 functions Qt declares: 6 not a gap; 1 the class is abstract, so
   C++ cannot make one, and the Cute++ class does not fill in every function
   it leaves open.
 
@@ -160,14 +153,14 @@ class QFutureWatcherBase(QObject):
   )
 
   #  The functions Qt calls itself that QFutureWatcherBase is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
       'futureInterface': (
-          ('_ZNK18QFutureWatcherBase15futureInterfaceEv',
-           ('address', 'value', 'QtCore:QFutureInterfaceBase'),
-           ()),
+          'const QFutureInterfaceBase '
+          '&QFutureWatcherBase::futureInterface() const',
+          'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()',
       ),
   }
 
@@ -326,25 +319,6 @@ class QFutureWatcherBase(QObject):
         'ritual_ZNK18QFutureWatcherBase11isSuspendedEv',
     )
 
-  @abstract
-  def futureInterface(self) -> QFutureInterfaceBase:
-    """
-    Qt's 'const QFutureInterfaceBase &QFutureWatcherBase::futureInterface()
-    const', an abstract method: a class built on QFutureWatcherBase writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfuturewatcherbase.html#futureInterface
-
-    Returns
-    -------
-
-    QFutureInterfaceBase
-      A new cute QFutureInterfaceBase around the copy Qt gave back. Python
-      owns it.
-    """
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,24 +421,6 @@ class QFutureWatcherBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QFutureWatcherBasePrivate]:
-    """
-    Calls Qt's 'QFutureWatcherBasePrivate *QFutureWatcherBase::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfuturewatcherbase.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFutureWatcherBasePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFutureWatcherBasePrivate *QFutureWatcherBase::d_func()
-    address = self.uglySide.call('ritual_ZN18QFutureWatcherBase6d_funcEv')
-    from . import QFutureWatcherBasePrivate
-    return QFutureWatcherBasePrivate._cuteAt(address)
 
   def waitForFinished(self) -> None:
     """

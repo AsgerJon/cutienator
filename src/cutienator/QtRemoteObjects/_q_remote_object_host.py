@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-  from . import QRemoteObjectHostPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QRemoteObjectHostPrivate = WAIT['QRemoteObjectHostPrivate']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,9 +45,9 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
   -----------
 
   Every function of Qt's QRemoteObjectHost that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'hostUrl',
-  'setHostUrl', 'setLocalServerOptions', 'hostUrlChanged', 'd_func'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'hostUrl',
+  'setHostUrl', 'setLocalServerOptions', 'hostUrlChanged'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +58,11 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectHost::~QRemoteObjectHost()': the destructor: Python
     never removes a C++ QRemoteObjectHost.
-  - Qt's 'const QRemoteObjectHostPrivate *QRemoteObjectHost::d_func() const':
-    takes in Python what 'QRemoteObjectHostPrivate
-    *QRemoteObjectHost::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -307,7 +302,7 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     #  QRemoteObjectHost::QRemoteObjectHost(QObject *parent)
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectHostC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QUrl)
@@ -360,7 +355,7 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
         'ritual_ZN17QRemoteObjectHostC1ERK4QUrlS2_N21QRemoteObjectHostBase1'
         '4AllowedSchemasEP7QObject',
         self._valueOf(address), self._valueOf(registryAddress),
-        allowedSchemas.value, self._addressOf(parent, 'QObject'),
+        allowedSchemas.value, self._addressOf(parent),
     ))
 
   @overload(QUrl, QObject)
@@ -388,42 +383,7 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     #      *parent)
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectHostC1ERK4QUrlP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QRemoteObjectHostPrivate, QObject)
-  @overload(QRemoteObjectHostPrivate, NoneType)
-  def __init__(
-      self,
-      a0: QRemoteObjectHostPrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectHost::QRemoteObjectHost(QRemoteObjectHostPrivate &a0,
-    QObject *a1)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjecthost.html#QRemoteObjectHost
-
-    Parameters
-    ----------
-
-    a0 : QRemoteObjectHostPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectHost::QRemoteObjectHost(QRemoteObjectHostPrivate &a0,
-    #      QObject *a1)
-    self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN17QRemoteObjectHostC1ER24QRemoteObjectHostPrivateP7QObjec'
-        't',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._valueOf(address), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,21 +415,3 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     """
     #  void QRemoteObjectHost::hostUrlChanged()
     self.uglySide.call('ritual_ZN17QRemoteObjectHost14hostUrlChangedEv')
-
-  def d_func(self) -> Optional[QRemoteObjectHostPrivate]:
-    """
-    Calls Qt's 'QRemoteObjectHostPrivate *QRemoteObjectHost::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qremoteobjecthost.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRemoteObjectHostPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRemoteObjectHostPrivate *QRemoteObjectHost::d_func()
-    address = self.uglySide.call('ritual_ZN17QRemoteObjectHost6d_funcEv')
-    from . import QRemoteObjectHostPrivate
-    return QRemoteObjectHostPrivate._cuteAt(address)

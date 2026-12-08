@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -51,28 +50,23 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaX509CertificateSigningRequest that has a
-  ritual and that Python can call so far, 10 names in all: 'd_func',
-  'setMessageDigest', 'messageDigest', 'setEncoding', 'encoding',
-  'setSubject', 'subject', 'addExtension', 'createRequest',
-  'createSelfSignedCertificate'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QOpcUaX509CertificateSigningRequest
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 9 names in all: 'setMessageDigest',
+  'messageDigest', 'setEncoding', 'encoding', 'setSubject', 'subject',
+  'addExtension', 'createRequest', 'createSelfSignedCertificate'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QOpcUaX509CertificateSigningRequestPrivate
-    *QOpcUaX509CertificateSigningRequest::d_func() const': takes in Python
-    what 'QOpcUaX509CertificateSigningRequestPrivate
-    *QOpcUaX509CertificateSigningRequest::d_func()' takes.
   - Qt's 'QOpcUaX509CertificateSigningRequest::
     ~QOpcUaX509CertificateSigningRequest()': the destructor: Python removes
     its C++ QOpcUaX509CertificateSigningRequest by it, and has no other use
     for it.
-  - Qt's 'writes the data member QOpcUaX509CertificateSigningRequestPrivate *
-    QOpcUaX509CertificateSigningRequest::d_ptr': a data member of a type
-    Python has no way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -134,30 +128,12 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpcUaX509CertificateSigningRequest, each read
-  #  and written by rituals of its own. A member that is a value of a class
-  #  is read in place: what reading it gives stands for the member itself, so
-  #  a change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QOpcUaX509CertificateSigningRequestPrivate *
-    QOpcUaX509CertificateSigningRequest::d_ptr'.
-    """
-    #  reads the data member QOpcUaX509CertificateSigningRequestPrivate *
-    #      QOpcUaX509CertificateSigningRequest::d_ptr
-    return self.uglySide.call(
-        'ritual_get_35QOpcUaX509CertificateSigningRequest5d_ptr',
-    )
 
   def messageDigest(self) -> MessageDigest:
     """
@@ -388,27 +364,6 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpcUaX509CertificateSigningRequestPrivate
-    *QOpcUaX509CertificateSigningRequest::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpcUaX509CertificateSigningRequestPrivate
-      *', as a number; None when Qt gave back no address.
-    """
-    #  QOpcUaX509CertificateSigningRequestPrivate
-    #      *QOpcUaX509CertificateSigningRequest::d_func()
-    return self.uglySide.call(
-        'ritual_ZN35QOpcUaX509CertificateSigningRequest6d_funcEv',
-    )
 
   @overload(QOpcUaX509Extension)
   @overload(NoneType)

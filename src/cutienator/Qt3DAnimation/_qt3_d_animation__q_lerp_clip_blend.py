@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
@@ -39,10 +39,10 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QLerpClipBlend that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'blendFactor', 'startClip', 'endClip', 'setBlendFactor', 'setStartClip',
-  'setEndClip', 'blendFactorChanged', 'startClipChanged', 'endClipChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'setEndClip', 'blendFactorChanged', 'startClipChanged', 'endClipChanged'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QLerpClipBlend::~QLerpClipBlend()': the destructor:
     Python never removes a C++ Qt3DAnimation::QLerpClipBlend.
-  - Qt's 'const QLerpClipBlendPrivate
-    *Qt3DAnimation::QLerpClipBlend::d_func() const': takes in Python what
-    'QLerpClipBlendPrivate *Qt3DAnimation::QLerpClipBlend::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  5 of the 20 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -357,42 +354,6 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QLerpClipBlendPrivate'])
-  @overload(WAIT['Qt3DAnimation.QLerpClipBlendPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DAnimation.QLerpClipBlendPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QLerpClipBlendPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QLerpClipBlend::QLerpClipBlend(QLerpClipBlendPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qlerpclipblend.html#QLerpClipBlend
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QLerpClipBlendPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QLerpClipBlend::QLerpClipBlend(QLerpClipBlendPrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QLerpClipBlend, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation14QLerpClipBlendC1ERNS_21QLerpClipBlendPri'
-        'vateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,24 +453,3 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
         'stractClipBlendNodeE',
         self._addressOf(endClip),
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QLerpClipBlendPrivate]:
-    """
-    Calls Qt's 'QLerpClipBlendPrivate
-    *Qt3DAnimation::QLerpClipBlend::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qlerpclipblend.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QLerpClipBlendPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLerpClipBlendPrivate *Qt3DAnimation::QLerpClipBlend::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation14QLerpClipBlend6d_funcEv',
-    )
-    return Qt3DAnimation.QLerpClipBlendPrivate._cuteAt(address)

@@ -513,14 +513,6 @@ void ritual_ZN17QRemoteObjectNode24heartbeatIntervalChangedEi(
   self->heartbeatIntervalChanged(heartbeatInterval);
 }
 
-//  QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectNode *ritual_ZN17QRemoteObjectNodeC1ER24QRemoteObjectNodePrivateP7QObject(
-    QRemoteObjectNodePrivate *a0,
-    QObject *parent) {
-  return new CuteQRemoteObjectNode(*a0, parent);
-}
 
 //  void QRemoteObjectNode::timerEvent(QTimerEvent *a0)
 extern "C" Q_DECL_EXPORT
@@ -530,50 +522,10 @@ void ritual_ZN17QRemoteObjectNode10timerEventEP11QTimerEvent(
   self->timerEvent(a0);
 }
 
-//  void QRemoteObjectNode::initializeReplica(QRemoteObjectReplica *instance,
-//      const QString &name)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QRemoteObjectNode17initializeReplicaEP20QRemoteObjectReplicaRK7QString(
-    QRemoteObjectNode *self,
-    QRemoteObjectReplica *instance,
-    const QString *name) {
-  self->initializeReplica(instance, *name);
-}
 
-//  void QRemoteObjectNode::persistProperties(const QString &repName, const
-//      QByteArray &repSig, const QVariantList &props)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QRemoteObjectNode17persistPropertiesERK7QStringRK10QByteArrayRK5QListI8QVariantE(
-    QRemoteObjectNode *self,
-    const QString *repName,
-    const QByteArray *repSig,
-    const QList<QVariant> *props) {
-  self->persistProperties(*repName, *repSig, *props);
-}
 
-//  QVariantList QRemoteObjectNode::retrieveProperties(const QString
-//      &repName, const QByteArray &repSig)
-extern "C" Q_DECL_EXPORT
-QList<QVariant> *ritual_ZN17QRemoteObjectNode18retrievePropertiesERK7QStringRK10QByteArray(
-    QRemoteObjectNode *self,
-    const QString *repName,
-    const QByteArray *repSig) {
-  return new QList<QVariant>(self->retrieveProperties(*repName, *repSig));
-}
 
-//  QRemoteObjectNodePrivate *QRemoteObjectNode::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectNodePrivate *ritual_ZN17QRemoteObjectNode6d_funcEv(
-    QRemoteObjectNode *self) {
-  return self->d_func();
-}
 
-//  const QRemoteObjectNodePrivate *QRemoteObjectNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectNodePrivate *ritual_ZNK17QRemoteObjectNode6d_funcEv(
-    const QRemoteObjectNode *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQRemoteObjectNode, for the function
 //      named by the key

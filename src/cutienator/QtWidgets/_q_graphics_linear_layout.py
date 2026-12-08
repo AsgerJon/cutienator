@@ -44,26 +44,23 @@ class QGraphicsLinearLayout(QGraphicsLayout):
   -----------
 
   Every function of Qt's QGraphicsLinearLayout that has a ritual and that
-  Python can call so far, 23 names in all: 'setOrientation', 'orientation',
+  Python can call so far, 22 names in all: 'setOrientation', 'orientation',
   'addItem', 'addStretch', 'insertItem', 'insertStretch', 'removeItem',
   'removeAt', 'setSpacing', 'spacing', 'setItemSpacing', 'itemSpacing',
   'setStretchFactor', 'stretchFactor', 'setAlignment', 'alignment',
-  'setGeometry', 'count', 'itemAt', 'invalidate', 'sizeHint', 'dump',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'setGeometry', 'count', 'itemAt', 'invalidate', 'sizeHint', 'dump'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLinearLayout::~QGraphicsLinearLayout()': the destructor:
     Python never removes a C++ QGraphicsLinearLayout.
-  - Qt's 'const QGraphicsLinearLayoutPrivate *QGraphicsLinearLayout::d_func()
-    const': takes in Python what 'QGraphicsLinearLayoutPrivate
-    *QGraphicsLinearLayout::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 forbidden.
+  4 of the 29 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -725,20 +722,3 @@ class QGraphicsLinearLayout(QGraphicsLayout):
     """
     #  void QGraphicsLinearLayout::dump(int indent) const
     self.uglySide.call('ritual_ZNK21QGraphicsLinearLayout4dumpEi', indent)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsLinearLayoutPrivate
-    *QGraphicsLinearLayout::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicslinearlayout.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsLinearLayoutPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QGraphicsLinearLayoutPrivate *QGraphicsLinearLayout::d_func()
-    return self.uglySide.call('ritual_ZN21QGraphicsLinearLayout6d_funcEv')

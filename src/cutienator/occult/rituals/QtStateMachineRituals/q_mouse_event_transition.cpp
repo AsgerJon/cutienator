@@ -446,19 +446,7 @@ QBindable<Qt::KeyboardModifiers> *ritual_ZN21QMouseEventTransition20bindableModi
   return new QBindable<Qt::KeyboardModifiers>(self->bindableModifierMask());
 }
 
-//  QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
-extern "C" Q_DECL_EXPORT
-QMouseEventTransitionPrivate *ritual_ZN21QMouseEventTransition6d_funcEv(
-    QMouseEventTransition *self) {
-  return self->d_func();
-}
 
-//  const QMouseEventTransitionPrivate *QMouseEventTransition::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMouseEventTransitionPrivate *ritual_ZNK21QMouseEventTransition6d_funcEv(
-    const QMouseEventTransition *self) {
-  return self->d_func();
-}
 
 //  a QBindable<Qt::MouseButton> a ritual of QMouseEventTransition gave
 extern "C" Q_DECL_EXPORT

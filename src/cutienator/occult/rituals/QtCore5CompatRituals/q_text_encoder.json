@@ -19,8 +19,6 @@
       "address", "address", "address", "int"
     ],
     "ritual_ZNK12QTextEncoder10hasFailureEv": ["bool", "address"],
-    "ritual_get_12QTextEncoder1c": ["address", "address"],
-    "ritual_set_12QTextEncoder1c": ["nothing", "address", "address"],
     "ritual_meta_type_QTextEncoder": ["address"]
   }
 }

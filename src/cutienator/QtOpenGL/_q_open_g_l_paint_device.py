@@ -20,12 +20,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QSize
   from ..QtGui import QOpenGLContext, QPaintEngine
-  from . import QOpenGLPaintDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QOpenGLPaintDevicePrivate = WAIT['QOpenGLPaintDevicePrivate']
   QSize = WAIT['QSize']
 
 
@@ -41,25 +39,22 @@ class QOpenGLPaintDevice(QPaintDevice):
   -----------
 
   Every function of Qt's QOpenGLPaintDevice that has a ritual and that Python
-  can call so far, 15 names in all: 'd_func', 'devType', 'paintEngine',
-  'context', 'size', 'setSize', 'setDevicePixelRatio', 'dotsPerMeterX',
-  'dotsPerMeterY', 'setDotsPerMeterX', 'setDotsPerMeterY', 'setPaintFlipped',
-  'paintFlipped', 'ensureActiveTarget', 'metric'. It can be made from Python,
-  in 4 ways; see '__init__'.
+  can call so far, 14 names in all: 'devType', 'paintEngine', 'context',
+  'size', 'setSize', 'setDevicePixelRatio', 'dotsPerMeterX', 'dotsPerMeterY',
+  'setDotsPerMeterX', 'setDotsPerMeterY', 'setPaintFlipped', 'paintFlipped',
+  'ensureActiveTarget', 'metric'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QOpenGLPaintDevicePrivate *QOpenGLPaintDevice::d_func()
-    const': takes in Python what 'QOpenGLPaintDevicePrivate
-    *QOpenGLPaintDevice::d_func()' takes.
   - Qt's 'QOpenGLPaintDevice::~QOpenGLPaintDevice()': the destructor: Python
     never removes a C++ QOpenGLPaintDevice.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 forbidden.
+  5 of the 23 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -85,12 +80,6 @@ class QOpenGLPaintDevice(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLPaintDevice'
-
-  #  What C++ makes a QOpenGLPaintDevice of, unasked, where a
-  #  QOpenGLPaintDevice is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QOpenGLPaintDevice is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QOpenGLPaintDevicePrivate',)
 
   #  A C++ QOpenGLPaintDevice Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -426,30 +415,6 @@ class QOpenGLPaintDevice(QPaintDevice):
         'QtOpenGL', 'ritual_ZN18QOpenGLPaintDeviceC1Eii', width, height,
     ))
 
-  @overload(QOpenGLPaintDevicePrivate)
-  def __init__(self, dd: QOpenGLPaintDevicePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglpaintdevice.html#QOpenGLPaintDevice
-
-    Parameters
-    ----------
-
-    dd : QOpenGLPaintDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)
-    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.callFrom(
-        'QtOpenGL',
-        'ritual_ZN18QOpenGLPaintDeviceC1ER25QOpenGLPaintDevicePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,24 +434,6 @@ class QOpenGLPaintDevice(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QOpenGLPaintDevicePrivate]:
-    """
-    Calls Qt's 'QOpenGLPaintDevicePrivate *QOpenGLPaintDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglpaintdevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpenGLPaintDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLPaintDevicePrivate *QOpenGLPaintDevice::d_func()
-    address = self.uglySide.call('ritual_ZN18QOpenGLPaintDevice6d_funcEv')
-    from . import QOpenGLPaintDevicePrivate
-    return QOpenGLPaintDevicePrivate._cuteAt(address)
 
   def ensureActiveTarget(self) -> None:
     """

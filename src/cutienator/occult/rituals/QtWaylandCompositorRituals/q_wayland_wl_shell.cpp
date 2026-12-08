@@ -7,6 +7,7 @@
 #include <QtWaylandCompositor/qwaylandresource.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandWlShell that Python can take functions over in. Every QWaylandWlShell
 //  Python makes is one. Each function below asks the Python
@@ -28,10 +29,10 @@ public:
   //  void QWaylandWlShell::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandWlShellCall0 call = reinterpret_cast<CuteQWaylandWlShellCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandWlShellCall0 cuteCall = reinterpret_cast<CuteQWaylandWlShellCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandWlShell::initialize();
   }
@@ -69,20 +70,6 @@ QString *ritual_ZN15QWaylandWlShell2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandWlShell::tr(s, c, n));
-}
-
-//  QWaylandWlShellPrivate *QWaylandWlShell::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandWlShellPrivate *ritual_ZN15QWaylandWlShell6d_funcEv(
-    QWaylandWlShell *self) {
-  return self->d_func();
-}
-
-//  const QWaylandWlShellPrivate *QWaylandWlShell::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandWlShellPrivate *ritual_ZNK15QWaylandWlShell6d_funcEv(
-    const QWaylandWlShell *self) {
-  return self->d_func();
 }
 
 //  QWaylandWlShell::QWaylandWlShell()
@@ -183,18 +170,6 @@ bool ritual_take_QWaylandWlShell(
   return static_cast<CuteQWaylandWlShell *>(self)->take(key, call);
 }
 
-//  void QWaylandWlShell::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN15QWaylandWlShell10initializeEv(QWaylandWlShell *self) {
-  self->QWaylandWlShell::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandWlShell, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QWaylandWlShell() {
@@ -205,4 +180,10 @@ QMetaType *ritual_meta_type_QWaylandWlShell() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandWlShell() {
   return &QWaylandWlShell::staticMetaObject;
+}
+
+//  void QWaylandWlShell::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN15QWaylandWlShell10initializeEv(QWaylandWlShell *self) {
+  self->QWaylandWlShell::initialize();
 }

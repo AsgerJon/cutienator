@@ -412,67 +412,13 @@ void ritual_ZN10Qt3DRender13QRenderAspectD1Ev(
   delete self;
 }
 
-//  Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderAspect *ritual_ZN10Qt3DRender13QRenderAspectC1ERNS_20QRenderAspectPrivateEP7QObject(
-    Qt3DRender::QRenderAspectPrivate *dd,
-    QObject *parent) {
-  return new CuteQt3DRender_QRenderAspect(*dd, parent);
-}
 
-//  QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderAspectPrivate *ritual_ZN10Qt3DRender13QRenderAspect6d_funcEv(
-    Qt3DRender::QRenderAspect *self) {
-  return self->d_func();
-}
 
-//  const QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderAspectPrivate *ritual_ZNK10Qt3DRender13QRenderAspect6d_funcEv(
-    const Qt3DRender::QRenderAspect *self) {
-  return self->d_func();
-}
 
-//  std::vector<Qt3DCore::QAspectJobPtr>
-//      Qt3DRender::QRenderAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN10Qt3DRender13QRenderAspect13jobsToExecuteEx(
-    Qt3DRender::QRenderAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  QVariant Qt3DRender::QRenderAspect::executeCommand(const QStringList
-//      &args)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QListI7QStringE(
-    Qt3DRender::QRenderAspect *self,
-    const QList<QString> *args) {
-  return new QVariant(self->executeCommand(*args));
-}
 
-//  void Qt3DRender::QRenderAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DRender13QRenderAspect12onRegisteredEv(
-    Qt3DRender::QRenderAspect *self) {
-  self->onRegistered();
-}
 
-//  void Qt3DRender::QRenderAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DRender13QRenderAspect14onUnregisteredEv(
-    Qt3DRender::QRenderAspect *self) {
-  self->onUnregistered();
-}
 
-//  void Qt3DRender::QRenderAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DRender13QRenderAspect15onEngineStartupEv(
-    Qt3DRender::QRenderAspect *self) {
-  self->onEngineStartup();
-}
 
 //  QStringList Qt3DRender::QRenderAspect::dependencies() const
 extern "C" Q_DECL_EXPORT

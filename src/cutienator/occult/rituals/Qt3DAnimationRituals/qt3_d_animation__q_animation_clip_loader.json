@@ -41,15 +41,6 @@
     "ritual_ZN13Qt3DAnimation20QAnimationClipLoader13statusChangedENS0_6StatusE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1ERNS_27QAnimationClipLoaderPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation20QAnimationClipLoader6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation20QAnimationClipLoader6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAnimationClipLoader": [
       "bool", "address", "chars", "address"
     ],

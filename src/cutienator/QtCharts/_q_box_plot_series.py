@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QPen
-  from . import QBoxPlotSeriesPrivate, QBoxSet
+  from . import QBoxSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,14 +47,13 @@ class QBoxPlotSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QBoxPlotSeries that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'append', 'remove',
+  call so far, 30 names in all: 'metaObject', 'tr', 'append', 'remove',
   'take', 'insert', 'count', 'boxSets', 'clear', 'type',
   'setBoxOutlineVisible', 'boxOutlineVisible', 'setBoxWidth', 'boxWidth',
   'setBrush', 'brush', 'setPen', 'pen', 'clicked', 'hovered', 'pressed',
   'released', 'doubleClicked', 'countChanged', 'penChanged', 'brushChanged',
   'boxOutlineVisibilityChanged', 'boxWidthChanged', 'boxsetsAdded',
-  'boxsetsRemoved', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'boxsetsRemoved'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,13 +64,11 @@ class QBoxPlotSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QBoxPlotSeries::~QBoxPlotSeries()': the destructor: Python never
     removes a C++ QBoxPlotSeries.
-  - Qt's 'const QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func() const': takes
-    in Python what 'QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 41 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -375,7 +372,7 @@ class QBoxPlotSeries(QAbstractSeries):
     #  QBoxPlotSeries::QBoxPlotSeries(QObject *parent)
     self._noteCreation(QBoxPlotSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QBoxPlotSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,21 +730,3 @@ class QBoxPlotSeries(QAbstractSeries):
         'ritual_ZN14QBoxPlotSeries14boxsetsRemovedERK5QListIP7QBoxSetE',
         self._valueOf(sets),
     )
-
-  def d_func(self) -> Optional[QBoxPlotSeriesPrivate]:
-    """
-    Calls Qt's 'QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qboxplotseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBoxPlotSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBoxPlotSeriesPrivate *QBoxPlotSeries::d_func()
-    address = self.uglySide.call('ritual_ZN14QBoxPlotSeries6d_funcEv')
-    from . import QBoxPlotSeriesPrivate
-    return QBoxPlotSeriesPrivate._cuteAt(address)

@@ -95,17 +95,12 @@
       "nothing", "address", "int"
     ],
     "ritual_ZNK6QPlace7isEmptyEv": ["bool", "address"],
-    "ritual_ZN6QPlaceC1ERK18QSharedDataPointerI13QPlacePrivateE": [
-      "address", "address"
-    ],
-    "ritual_ZNK6QPlace7isEqualERKS_": ["bool", "address", "address"],
-    "ritual_ZNK6QPlace6d_funcEv": ["address", "address"],
+    "ritual_meta_type_QPlace": ["address"],
     "ritual_list_make_QPlace": ["address"],
     "ritual_list_add_QPlace": ["nothing", "address", "address"],
     "ritual_list_size_QPlace": ["long long", "address"],
     "ritual_list_at_QPlace": ["address", "address", "long long"],
     "ritual_list_drop_QPlace": ["nothing", "address"],
-    "ritual_meta_type_QPlace": ["address"],
     "ritual_list_meta_type_QPlace": ["address"],
     "ritual_list_meta_sequence_QPlace": ["address"]
   }

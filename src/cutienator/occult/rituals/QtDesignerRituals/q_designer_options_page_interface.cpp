@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerOptionsPageInterface that Python can take functions over in. Every QDesignerOptionsPageInterface
 //  Python makes is one. Each function below asks the Python
@@ -40,46 +41,46 @@ public:
   //  QString QDesignerOptionsPageInterface::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerOptionsPageInterfaceCall0 call = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerOptionsPageInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QWidget *QDesignerOptionsPageInterface::createPage(QWidget *parent)
   QWidget *createPage(QWidget *parent) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerOptionsPageInterfaceCall1 call = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall1>(taken[1]);
-      void * given = call(this, parent, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerOptionsPageInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QDesignerOptionsPageInterface::apply()
   void apply() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerOptionsPageInterfaceCall2 call = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerOptionsPageInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerOptionsPageInterface::finish()
   void finish() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerOptionsPageInterfaceCall3 call = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerOptionsPageInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerOptionsPageInterfaceCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -136,6 +137,13 @@ bool ritual_take_QDesignerOptionsPageInterface(
   return static_cast<CuteQDesignerOptionsPageInterface *>(self)->take(key, call);
 }
 
+//  the QMetaType of QDesignerOptionsPageInterface, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDesignerOptionsPageInterface() {
+  return new QMetaType(QMetaType::fromType<QDesignerOptionsPageInterface>());
+}
+
 //  QList<QDesignerOptionsPageInterface *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDesignerOptionsPageInterface *> *ritual_list_make_QDesignerOptionsPageInterface_ptr() {
@@ -172,19 +180,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDesignerOptionsPageInterface_ptr(
     QList<QDesignerOptionsPageInterface *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QDesignerOptionsPageInterface, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QDesignerOptionsPageInterface() {
-  return new QMetaType(QMetaType::fromType<QDesignerOptionsPageInterface>());
 }
 
 //  the QMetaType of QList<QDesignerOptionsPageInterface *>, as

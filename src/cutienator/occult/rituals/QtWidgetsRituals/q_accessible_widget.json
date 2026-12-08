@@ -55,6 +55,7 @@
       "address", "address"
     ],
     "ritual_take_QAccessibleWidget": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QAccessibleWidget": ["address"],
     "ritual_own_ZNK17QAccessibleWidget7isValidEv": ["bool", "address"],
     "ritual_own_ZNK17QAccessibleWidget6windowEv": ["address", "address"],
     "ritual_own_ZNK17QAccessibleWidget10childCountEv": ["int", "address"],
@@ -83,20 +84,17 @@
     "ritual_own_ZN17QAccessibleWidget14interface_castEN11QAccessible13InterfaceTypeE": [
       "address", "address", "int"
     ],
-    "ritual_own_ZN17QAccessibleWidget8doActionERK7QString": [
-      "nothing", "address", "text"
-    ],
-    "ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessible_Relation": [
-      "nothing", "address"
-    ],
-    "ritual_get_17QAccessibleWidget1d": ["address", "address"],
-    "ritual_set_17QAccessibleWidget1d": ["nothing", "address", "address"],
     "ritual_own_ZNK17QAccessibleWidget11actionNamesEv": [
       "address", "address"
+    ],
+    "ritual_own_ZN17QAccessibleWidget8doActionERK7QString": [
+      "nothing", "address", "text"
     ],
     "ritual_own_ZNK17QAccessibleWidget20keyBindingsForActionERK7QString": [
       "address", "address", "text"
     ],
-    "ritual_meta_type_QAccessibleWidget": ["address"]
+    "ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessible_Relation": [
+      "nothing", "address"
+    ]
   }
 }

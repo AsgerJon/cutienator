@@ -341,6 +341,19 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QDesignerPromotionInterface::PromotedClass>': the list of
+  #  QDesignerPromotionInterface::PromotedClass, which 'QList[PromotedClass]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QDesignerPromotionInterface::PromotedClass.
+  QList.createSpecialization(
+      PromotedClass, 'value',
+      make='ritual_list_make_QDesignerPromotionInterface__PromotedClass',
+      add='ritual_list_add_QDesignerPromotionInterface__PromotedClass',
+      size='ritual_list_size_QDesignerPromotionInterface__PromotedClass',
+      at='ritual_list_at_QDesignerPromotionInterface__PromotedClass',
+      drop='ritual_list_drop_QDesignerPromotionInterface__PromotedClass',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,6 +447,31 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @abstract
+  def promotedClasses(
+      self,
+  ) -> QList[QDesignerPromotionInterface.PromotedClass]:
+    """
+    Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
+    const', an abstract method: a class built on QDesignerPromotionInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten. Written by hand on
+    2026-12-07, as the other abstract methods of the class are written,
+    once Qt's list of promoted classes had rituals; see
+    '_createPromotedClassList'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#promotedClasses
+
+    Returns
+    -------
+
+    QList[QDesignerPromotionInterface.PromotedClass]
+      The list Qt is handed, Qt's 'PromotedClasses'. A list or tuple of
+      PromotedClass is made into one; anything else is refused with
+      'TypeError' where Qt calls the function.
+    """
 
   @abstract
   def referencedPromotedClassNames(self) -> QSet[str]:
@@ -679,31 +717,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     errorMessage : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
       object.
-    """
-
-  @abstract
-  def promotedClasses(
-      self,
-  ) -> QList[QDesignerPromotionInterface.PromotedClass]:
-    """
-    Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
-    const', an abstract method: a class built on QDesignerPromotionInterface
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten. Written by hand on
-    2026-12-07, as the other abstract methods of the class are written,
-    once Qt's list of promoted classes had rituals; see
-    '_createPromotedClassList'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#promotedClasses
-
-    Returns
-    -------
-
-    QList[QDesignerPromotionInterface.PromotedClass]
-      The list Qt is handed, Qt's 'PromotedClasses'. A list or tuple of
-      PromotedClass is made into one; anything else is refused with
-      'TypeError' where Qt calls the function.
     """
 
 

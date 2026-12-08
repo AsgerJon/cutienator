@@ -27,8 +27,6 @@
     ],
     "ritual_ZN9QLockFile19removeStaleLockFileEv": ["bool", "address"],
     "ritual_ZNK9QLockFile5errorEv": ["int", "address"],
-    "ritual_ZN9QLockFile6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QLockFile6d_funcEv": ["address", "address"],
     "ritual_meta_type_QLockFile": ["address"]
   }
 }

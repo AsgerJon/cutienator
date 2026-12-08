@@ -20,7 +20,6 @@
     ],
     "ritual_ZNK7QCanBus12createDeviceERK7QStringS2_PS0_": [
       "address", "address", "text", "text", "address"
-    ],
-    "ritual_ZN7QCanBusC1EP7QObject": ["address", "address"]
+    ]
   }
 }

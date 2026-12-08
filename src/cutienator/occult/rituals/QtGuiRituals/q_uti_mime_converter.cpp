@@ -213,11 +213,6 @@ int ritual_own_ZNK17QUtiMimeConverter5countEPK9QMimeData(
 
 #if defined(Q_OS_DARWIN)
 
-//  reads the data member const HandlerScope QUtiMimeConverter::m_scope
-extern "C" Q_DECL_EXPORT
-int ritual_get_17QUtiMimeConverter7m_scope(QUtiMimeConverter *self) {
-  return static_cast<int>(self->m_scope.toInt());
-}
 
 #endif  // defined(Q_OS_DARWIN)
 
@@ -233,13 +228,6 @@ QUtiMimeConverter *ritual_ZN17QUtiMimeConverterC1Ev() {
   return new CuteQUtiMimeConverter();
 }
 
-//  QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)
-extern "C" Q_DECL_EXPORT
-QUtiMimeConverter *ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagEE(
-    int scope) {
-  return new CuteQUtiMimeConverter(
-      QFlags<QUtiMimeConverter::HandlerScopeFlag>::fromInt(scope));
-}
 
 #endif  // defined(Q_OS_DARWIN)
 

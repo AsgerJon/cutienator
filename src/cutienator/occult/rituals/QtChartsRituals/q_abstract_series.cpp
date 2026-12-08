@@ -272,14 +272,6 @@ QString *ritual_ZN15QAbstractSeries2trEPKcS1_i(
   return new QString(QAbstractSeries::tr(s, c, n));
 }
 
-//  QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractSeries *ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject(
-    QAbstractSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQAbstractSeries(*d, parent);
-}
 
 //  QAbstractSeries::~QAbstractSeries()
 extern "C" Q_DECL_EXPORT

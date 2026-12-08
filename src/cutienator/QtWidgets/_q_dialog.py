@@ -23,14 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QCloseEvent, QContextMenuEvent, QKeyEvent, QResizeEvent
   from ..QtGui import QShowEvent
-  from . import QDialogPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCloseEvent = WAIT['QCloseEvent']
   QContextMenuEvent = WAIT['QContextMenuEvent']
-  QDialogPrivate = WAIT['QDialogPrivate']
   QEvent = WAIT['QEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QResizeEvent = WAIT['QResizeEvent']
@@ -53,13 +51,12 @@ class QDialog(QWidget):
   -----------
 
   Every function of Qt's QDialog that has a ritual and that Python can call
-  so far, 26 names in all: 'metaObject', 'tr', 'result', 'setVisible',
+  so far, 25 names in all: 'metaObject', 'tr', 'result', 'setVisible',
   'sizeHint', 'minimumSizeHint', 'setSizeGripEnabled', 'isSizeGripEnabled',
   'setModal', 'setResult', 'finished', 'accepted', 'rejected', 'open',
   'exec', 'done', 'accept', 'reject', 'keyPressEvent', 'closeEvent',
   'showEvent', 'resizeEvent', 'contextMenuEvent', 'eventFilter',
-  'adjustPosition', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'adjustPosition'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,13 +67,11 @@ class QDialog(QWidget):
     one of Qt's own inner workings.
   - Qt's 'QDialog::~QDialog()': the destructor: Python never removes a C++
     QDialog.
-  - Qt's 'const QDialogPrivate *QDialog::d_func() const': takes in Python
-    what 'QDialogPrivate *QDialog::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 36 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 36 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -405,46 +400,6 @@ class QDialog(QWidget):
         self._addressOf(parent), f.value,
     ))
 
-  @overload(QDialogPrivate, QWidget)
-  @overload(QDialogPrivate, NoneType)
-  @overload(QDialogPrivate, QWidget, Qt.WindowFlags)
-  @overload(QDialogPrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      dd: QDialogPrivate,
-      parent: Optional[QWidget],
-      f: Qt.WindowFlags = Qt.WindowFlags(),
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QDialog::QDialog(QDialogPrivate &a0,
-    QWidget *parent, Qt::WindowFlags f)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdialog.html#QDialog
-
-    Parameters
-    ----------
-
-    dd : QDialogPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    f : Qt.WindowFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.WindowFlags().
-    """
-    #  QDialog::QDialog(QDialogPrivate &a0, QWidget *parent, Qt::WindowFlags
-    #      f)
-    self._noteCreation(QDialog, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10Window'
-        'TypeEE',
-        self._addressOf(dd), self._addressOf(parent), f.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -696,9 +651,7 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog11eventFilterEP7QObjectP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog11eventFilterEP7QObjectP6QEvent'
-    return self.uglySide.call(
-        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
-    )
+    return self.uglySide.call(ritual, self._addressOf(o), self._addressOf(e))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -719,21 +672,3 @@ class QDialog(QWidget):
     self.uglySide.call(
         'ritual_ZN7QDialog14adjustPositionEP7QWidget', self._addressOf(w),
     )
-
-  def d_func(self) -> Optional[QDialogPrivate]:
-    """
-    Calls Qt's 'QDialogPrivate *QDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDialogPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDialogPrivate *QDialog::d_func()
-    address = self.uglySide.call('ritual_ZN7QDialog6d_funcEv')
-    from . import QDialogPrivate
-    return QDialogPrivate._cuteAt(address)

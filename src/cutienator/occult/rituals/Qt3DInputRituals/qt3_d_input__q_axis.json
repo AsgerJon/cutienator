@@ -27,8 +27,6 @@
     "ritual_ZN9Qt3DInput5QAxis12valueChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN9Qt3DInput5QAxis6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput5QAxis6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QAxis": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DInput_QAxis": ["address"],
     "ritual_drop_Qt3DInput_QAxis__QList_Qt3DInput_QAbstractAxisInput": [

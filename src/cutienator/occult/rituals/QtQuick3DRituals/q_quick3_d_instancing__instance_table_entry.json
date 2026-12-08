@@ -17,12 +17,12 @@
     "ritual_ZNK18QQuick3DInstancing18InstanceTableEntry8getColorEv": [
       "address", "address"
     ],
-    "ritual_ZN18QQuick3DInstancing18InstanceTableEntryD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev": ["address"],
     "ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN18QQuick3DInstancing18InstanceTableEntryD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_18QQuick3DInstancing18InstanceTableEntry4row0": [
       "address", "address"

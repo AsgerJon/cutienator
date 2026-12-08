@@ -13,25 +13,13 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QAudioFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray
-  from . import QAudioDevicePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAudioDevicePrivate = WAIT['QAudioDevicePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QAudioDevice(CuteMixin, metaclass=MetaCute):
@@ -47,11 +35,11 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAudioDevice that has a ritual and that Python can
-  call so far, 17 names in all: 'swap', '__eq__', '__ne__', 'isNull', 'id',
+  call so far, 16 names in all: 'swap', '__eq__', '__ne__', 'isNull', 'id',
   'description', 'isDefault', 'mode', 'isFormatSupported', 'preferredFormat',
   'minimumSampleRate', 'maximumSampleRate', 'minimumChannelCount',
-  'maximumChannelCount', 'supportedSampleFormats', 'channelConfiguration',
-  'handle'. It can be made from Python, in 3 ways; see '__init__'.
+  'maximumChannelCount', 'supportedSampleFormats', 'channelConfiguration'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +56,7 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 27 functions Qt declares: 3 not a gap.
+  5 of the 27 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -322,24 +310,6 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QAudioDevice20channelConfigurationEv',
     ))
 
-  def handle(self) -> Optional[QAudioDevicePrivate]:
-    """
-    Calls Qt's 'const QAudioDevicePrivate *QAudioDevice::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiodevice.html#handle
-
-    Returns
-    -------
-
-    Optional[QAudioDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QAudioDevicePrivate *QAudioDevice::handle() const
-    address = self.uglySide.call('ritual_ZNK12QAudioDevice6handleEv')
-    from . import QAudioDevicePrivate
-    return QAudioDevicePrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,29 +427,6 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioDeviceC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QAudioDevicePrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QAudioDevicePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAudioDevice::QAudioDevice(QAudioDevicePrivate *p)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudiodevice.html#QAudioDevice
-
-    Parameters
-    ----------
-
-    p : Optional[QAudioDevicePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QAudioDevice::QAudioDevice(QAudioDevicePrivate *p)
-    self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate',
-        self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

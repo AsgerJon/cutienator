@@ -18,27 +18,9 @@
     "ritual_ZNK13QStateMachine11SignalEvent9argumentsEv": [
       "address", "address"
     ],
+    "ritual_ZN13QStateMachine11SignalEventC1ERKS0_": ["address", "address"],
     "ritual_take_QStateMachine_SignalEvent": [
       "bool", "address", "chars", "address"
-    ],
-    "ritual_ZN13QStateMachine11SignalEventC1ERKS0_": ["address", "address"],
-    "ritual_get_13QStateMachine11SignalEvent8m_sender": [
-      "address", "address"
-    ],
-    "ritual_set_13QStateMachine11SignalEvent8m_sender": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_13QStateMachine11SignalEvent13m_signalIndex": [
-      "int", "address"
-    ],
-    "ritual_set_13QStateMachine11SignalEvent13m_signalIndex": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_13QStateMachine11SignalEvent11m_arguments": [
-      "address", "address"
-    ],
-    "ritual_set_13QStateMachine11SignalEvent11m_arguments": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QStateMachine_SignalEvent": ["address"]
   }

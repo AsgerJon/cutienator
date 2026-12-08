@@ -15,6 +15,7 @@
     "ritual_ZN19QTextToSpeechEngine2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN19QTextToSpeechEngineC1EP7QObject": ["address", "address"],
     "ritual_ZN19QTextToSpeechEngineD1Ev": ["nothing", "address"],
     "ritual_ZNK19QTextToSpeechEngine12capabilitiesEv": ["int", "address"],
     "ritual_ZNK19QTextToSpeechEngine16availableLocalesEv": [
@@ -81,7 +82,6 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QTextToSpeechEngine": ["address"],
-    "ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv": ["int", "address"],
-    "ritual_ZN19QTextToSpeechEngineC1EP7QObject": ["address", "address"]
+    "ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv": ["int", "address"]
   }
 }

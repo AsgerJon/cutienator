@@ -44,10 +44,10 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStaticText that has a ritual and that Python can
-  call so far, 16 names in all: 'swap', 'setText', 'text', 'setTextFormat',
+  call so far, 15 names in all: 'swap', 'setText', 'text', 'setTextFormat',
   'textFormat', 'setTextWidth', 'textWidth', 'setTextOption', 'textOption',
   'size', 'prepare', 'setPerformanceHint', 'performanceHint', '__eq__',
-  '__ne__', 'detach'. It can be made from Python, in 3 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +58,11 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QStaticText::~QStaticText()': the destructor: Python removes its
     C++ QStaticText by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 22 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -512,12 +517,3 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QStaticText7prepareERK10QTransformRK5QFont',
         self._valueOf(matrix), self._valueOf(font),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QStaticText::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstatictext.html#detach
-    """
-    #  void QStaticText::detach()
-    self.uglySide.call('ritual_ZN11QStaticText6detachEv')

@@ -38,10 +38,9 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHstsPolicy that has a ritual and that Python can
-  call so far, 11 names in all: 'swap', 'setHost', 'host', 'setExpiry',
+  call so far, 10 names in all: 'swap', 'setHost', 'host', 'setExpiry',
   'expiry', 'setIncludesSubDomains', 'includesSubDomains', 'isExpired',
-  'isEqual', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +51,11 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHstsPolicy::~QHstsPolicy()': the destructor: Python removes its
     C++ QHstsPolicy by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 17 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -179,25 +183,6 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  bool QHstsPolicy::isExpired() const
     return self.uglySide.call('ritual_ZNK11QHstsPolicy9isExpiredEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QHstsPolicy) -> bool:
-    """
-    Calls Qt's 'bool QHstsPolicy::isEqual(const QHstsPolicy &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhstspolicy.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QHstsPolicy
-      Passed on as a value: Qt reads the C++ QHstsPolicy, which stays
-      Python's own.
-    """
-    #  bool QHstsPolicy::isEqual(const QHstsPolicy &other) const
-    return self.uglySide.call(
-        'ritual_ZNK11QHstsPolicy7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

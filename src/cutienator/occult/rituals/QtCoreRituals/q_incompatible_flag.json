@@ -6,10 +6,8 @@
   "sigils": {
     "ritual_ZN17QIncompatibleFlagC1Ei": ["address", "int"],
     "ritual_ZNK17QIncompatibleFlagcviEv": ["int", "address"],
-    "ritual_ZN17QIncompatibleFlagD1Ev": ["nothing", "address"],
     "ritual_ZN17QIncompatibleFlagC1ERKS_": ["address", "address"],
-    "ritual_get_17QIncompatibleFlag1i": ["int", "address"],
-    "ritual_set_17QIncompatibleFlag1i": ["nothing", "address", "int"],
+    "ritual_ZN17QIncompatibleFlagD1Ev": ["nothing", "address"],
     "ritual_meta_type_QIncompatibleFlag": ["address"]
   }
 }

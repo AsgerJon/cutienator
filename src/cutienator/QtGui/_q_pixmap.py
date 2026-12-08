@@ -16,15 +16,15 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import QList, Qt
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QRect, QSize, QSizeF
-  from . import QBitmap, QColor, QImage, QImageReader, QImageWriter
-  from . import QPaintEngine, QPlatformPixmap, QRegion, QTransform
+  from . import QBitmap, QColor, QImage, QImageReader, QPaintEngine, QRegion
+  from . import QImageWriter, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,7 +36,6 @@ else:
   QImage = WAIT['QImage']
   QImageReader = WAIT['QImageReader']
   QImageWriter = WAIT['QImageWriter']
-  QPlatformPixmap = WAIT['QPlatformPixmap']
   QRect = WAIT['QRect']
   QRegion = WAIT['QRegion']
   QSize = WAIT['QSize']
@@ -974,49 +973,6 @@ class QPixmap(QPaintDevice):
           'E')
     return self.uglySide.call(ritual, metric.value)
 
-  @overload(QImageWriter, int)
-  @overload(NoneType, int)
-  def doImageIO(self, io: Optional[QImageWriter], quality: int) -> bool:
-    """
-    Calls Qt's 'bool QPixmap::doImageIO(QImageWriter *io, int quality)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#doImageIO
-
-    Parameters
-    ----------
-
-    io : Optional[QImageWriter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    quality : int
-      Passed on as it is.
-    """
-    #  bool QPixmap::doImageIO(QImageWriter *io, int quality) const
-    return self.uglySide.call(
-        'ritual_ZNK7QPixmap9doImageIOEP12QImageWriteri',
-        self._addressOf(io), quality,
-    )
-
-  def handle(self) -> Optional[QPlatformPixmap]:
-    """
-    Calls Qt's 'QPlatformPixmap *QPixmap::handle() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#handle
-
-    Returns
-    -------
-
-    Optional[QPlatformPixmap]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformPixmap *QPixmap::handle() const
-    address = self.uglySide.call('ritual_ZNK7QPixmap6handleEv')
-    from . import QPlatformPixmap
-    return QPlatformPixmap._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,28 +1060,6 @@ class QPixmap(QPaintDevice):
     #  QPixmap::QPixmap()
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1Ev',
-    ))
-
-  @overload(QPlatformPixmap)
-  @overload(NoneType)
-  def __init__(self, data: Optional[QPlatformPixmap]) -> None:
-    """
-    Notes what was given, for Qt's 'QPixmap::QPixmap(QPlatformPixmap *data)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
-
-    Parameters
-    ----------
-
-    data : Optional[QPlatformPixmap]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPixmap::QPixmap(QPlatformPixmap *data)
-    self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1EP15QPlatformPixmap',
-        self._addressOf(data),
     ))
 
   @overload(int, int)
@@ -1228,28 +1162,6 @@ class QPixmap(QPaintDevice):
     #  QPixmap::QPixmap(const QPixmap &a0)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1ERKS_', self._valueOf(a0),
-    ))
-
-  @overload(QSize, int)
-  def __init__(self, s: QSize, type: int) -> None:
-    """
-    Notes what was given, for Qt's 'QPixmap::QPixmap(const QSize &s, int
-    type)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#QPixmap
-
-    Parameters
-    ----------
-
-    s : QSize
-      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
-
-    type : int
-      Passed on as it is.
-    """
-    #  QPixmap::QPixmap(const QSize &s, int type)
-    self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1ERK5QSizei', self._valueOf(s), type,
     ))
 
   @overload(object)
@@ -1596,28 +1508,6 @@ class QPixmap(QPaintDevice):
     #  void QPixmap::detach()
     self.uglySide.call('ritual_ZN7QPixmap6detachEv')
 
-  @overload(int, int, int)
-  def doInit(self, w: int, h: int, type: int) -> None:
-    """
-    Calls Qt's 'void QPixmap::doInit(int a0, int a1, int a2)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#doInit
-
-    Parameters
-    ----------
-
-    w : int
-      Passed on as it is.
-
-    h : int
-      Passed on as it is.
-
-    type : int
-      Passed on as it is.
-    """
-    #  void QPixmap::doInit(int a0, int a1, int a2)
-    self.uglySide.call('ritual_ZN7QPixmap6doInitEiii', w, h, type)
-
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
@@ -1630,15 +1520,3 @@ class QPixmap(QPaintDevice):
         "&QPixmap::data_ptr()': gives "
         "'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute "
         "class yet.")
-
-
-#  Qt's 'QList<QPixmap>': the list of QPixmap, which 'QList[QPixmap]' gives.
-#  It is made here, so that there is one as soon as there can be a QPixmap.
-QList.createSpecialization(
-    QPixmap, 'value',
-    make='ritual_list_make_QPixmap',
-    add='ritual_list_add_QPixmap',
-    size='ritual_list_size_QPixmap',
-    at='ritual_list_at_QPixmap',
-    drop='ritual_list_drop_QPixmap',
-)

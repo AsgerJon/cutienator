@@ -19,7 +19,7 @@ from . import QNativeIpcKey, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QMetaObject, QSharedMemoryPrivate
+  from . import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,11 +38,11 @@ class QSharedMemory(QObject):
   -----------
 
   Every function of Qt's QSharedMemory that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'd_func', 'setKey',
-  'key', 'setNativeKey', 'nativeKey', 'nativeIpcKey', 'create', 'size',
-  'attach', 'isAttached', 'detach', 'data', 'constData', 'lock', 'unlock',
-  'error', 'errorString', 'isKeyTypeSupported', 'platformSafeKey',
-  'legacyNativeKey'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'setKey', 'key',
+  'setNativeKey', 'nativeKey', 'nativeIpcKey', 'create', 'size', 'attach',
+  'isAttached', 'detach', 'data', 'constData', 'lock', 'unlock', 'error',
+  'errorString', 'isKeyTypeSupported', 'platformSafeKey', 'legacyNativeKey'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QSharedMemory(QObject):
     inner workings.
   - Qt's 'int QSharedMemory::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSharedMemoryPrivate *QSharedMemory::d_func() const': takes
-    in Python what 'QSharedMemoryPrivate *QSharedMemory::d_func()' takes.
   - Qt's 'QSharedMemory::~QSharedMemory()': the destructor: Python never
     removes a C++ QSharedMemory.
   - Qt's 'const void *QSharedMemory::data() const': takes in Python what
@@ -61,7 +59,7 @@ class QSharedMemory(QObject):
   What has no ritual
   ------------------
 
-  4 of the 35 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 35 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -511,7 +509,7 @@ class QSharedMemory(QObject):
     #  QSharedMemory::QSharedMemory(QObject *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemoryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QNativeIpcKey)
@@ -543,7 +541,7 @@ class QSharedMemory(QObject):
     #      *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemoryC1ERK13QNativeIpcKeyP7QObject',
-        self._valueOf(key), self._addressOf(parent, 'QObject'),
+        self._valueOf(key), self._addressOf(parent),
     ))
 
   @overload(str)
@@ -569,7 +567,7 @@ class QSharedMemory(QObject):
     #  QSharedMemory::QSharedMemory(const QString &key, QObject *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemoryC1ERK7QStringP7QObject',
-        key, self._addressOf(parent, 'QObject'),
+        key, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,24 +589,6 @@ class QSharedMemory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSharedMemoryPrivate]:
-    """
-    Calls Qt's 'QSharedMemoryPrivate *QSharedMemory::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSharedMemoryPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSharedMemoryPrivate *QSharedMemory::d_func()
-    address = self.uglySide.call('ritual_ZN13QSharedMemory6d_funcEv')
-    from . import QSharedMemoryPrivate
-    return QSharedMemoryPrivate._cuteAt(address)
 
   @overload(int)
   @overload(int, AccessMode)

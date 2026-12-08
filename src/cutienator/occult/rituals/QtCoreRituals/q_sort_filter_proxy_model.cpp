@@ -5,17 +5,12 @@
 #if QT_CONFIG(sortfilterproxymodel)
 #include <QtCore/qsortfilterproxymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
-#if QT_CONFIG(regularexpression)
 #include <QtCore/qregularexpression.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2342,20 +2337,6 @@ void ritual_ZN21QSortFilterProxyModel26autoAcceptChildRowsChangedEb(
   self->autoAcceptChildRowsChanged(autoAcceptChildRows);
 }
 
-//  QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
-extern "C" Q_DECL_EXPORT
-QSortFilterProxyModelPrivate *ritual_ZN21QSortFilterProxyModel6d_funcEv(
-    QSortFilterProxyModel *self) {
-  return self->d_func();
-}
-
-//  const QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSortFilterProxyModelPrivate *ritual_ZNK21QSortFilterProxyModel6d_funcEv(
-    const QSortFilterProxyModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQSortFilterProxyModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -2576,6 +2557,15 @@ bool ritual_own_ZN21QSortFilterProxyModel13setHeaderDataEiN2Qt11OrientationERK8Q
       role);
 }
 
+//  QMimeData *QSortFilterProxyModel::mimeData(const QModelIndexList
+//      &indexes) const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModelIndexE(
+    const QSortFilterProxyModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QSortFilterProxyModel::mimeData(*indexes);
+}
+
 //  bool QSortFilterProxyModel::dropMimeData(const QMimeData *data,
 //      Qt::DropAction action, int row, int column, const QModelIndex
 //      &parent)
@@ -2674,6 +2664,26 @@ QModelIndex *ritual_own_ZNK21QSortFilterProxyModel5buddyERK11QModelIndex(
   return new QModelIndex(self->QSortFilterProxyModel::buddy(*index));
 }
 
+//  QModelIndexList QSortFilterProxyModel::match(const QModelIndex &start,
+//      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK21QSortFilterProxyModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
+    const QSortFilterProxyModel *self,
+    const QModelIndex *start,
+    int role,
+    const QVariant *value,
+    int hits,
+    int flags) {
+  return new QList<QModelIndex>(
+      self->QSortFilterProxyModel::match(
+          *start,
+          role,
+          *value,
+          hits,
+          QFlags<Qt::MatchFlag>::fromInt(flags)));
+}
+
 //  QSize QSortFilterProxyModel::span(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK21QSortFilterProxyModel4spanERK11QModelIndex(
@@ -2689,6 +2699,13 @@ void ritual_own_ZN21QSortFilterProxyModel4sortEiN2Qt9SortOrderE(
     int column,
     Qt::SortOrder order) {
   self->QSortFilterProxyModel::sort(column, order);
+}
+
+//  QStringList QSortFilterProxyModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK21QSortFilterProxyModel9mimeTypesEv(
+    const QSortFilterProxyModel *self) {
+  return new QList<QString>(self->QSortFilterProxyModel::mimeTypes());
 }
 
 //  Qt::DropActions QSortFilterProxyModel::supportedDropActions() const
@@ -2724,52 +2741,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSortFilterProxyModel__QBindable_bool(
     QBindable<bool> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(sortfilterproxymodel)
-#endif  // QT_CONFIG(proxymodel) && QT_CONFIG(sortfilterproxymodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(proxymodel) && QT_CONFIG(sortfilterproxymodel)
-#if QT_CONFIG(sortfilterproxymodel)
-
-//  QMimeData *QSortFilterProxyModel::mimeData(const QModelIndexList
-//      &indexes) const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModelIndexE(
-    const QSortFilterProxyModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QSortFilterProxyModel::mimeData(*indexes);
-}
-
-//  QModelIndexList QSortFilterProxyModel::match(const QModelIndex &start,
-//      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
-//      const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK21QSortFilterProxyModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
-    const QSortFilterProxyModel *self,
-    const QModelIndex *start,
-    int role,
-    const QVariant *value,
-    int hits,
-    int flags) {
-  return new QList<QModelIndex>(
-      self->QSortFilterProxyModel::match(
-          *start,
-          role,
-          *value,
-          hits,
-          QFlags<Qt::MatchFlag>::fromInt(flags)));
-}
-
-//  QStringList QSortFilterProxyModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK21QSortFilterProxyModel9mimeTypesEv(
-    const QSortFilterProxyModel *self) {
-  return new QList<QString>(self->QSortFilterProxyModel::mimeTypes());
 }
 
 #endif  // QT_CONFIG(sortfilterproxymodel)

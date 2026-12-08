@@ -10,8 +10,6 @@
     "ritual_ZN10QtTaskTree8QBarrier2trEPKcS2_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN10QtTaskTree8QBarrier6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QtTaskTree8QBarrier6d_funcEv": ["address", "address"],
     "ritual_ZN10QtTaskTree8QBarrierC1Ev": ["address"],
     "ritual_take_QtTaskTree_QBarrier": [
       "bool", "address", "chars", "address"

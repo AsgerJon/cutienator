@@ -144,8 +144,6 @@
     "ritual_ZN26QItemModelScatterDataProxy22zPosRoleReplaceChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN26QItemModelScatterDataProxy4dptrEv": ["address", "address"],
-    "ritual_ZNK26QItemModelScatterDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QItemModelScatterDataProxy": [
       "bool", "address", "chars", "address"
     ],

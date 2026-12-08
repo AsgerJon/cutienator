@@ -29,8 +29,6 @@
     "ritual_ZN9Qt3DInput7QAction13activeChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN9Qt3DInput7QAction6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput7QAction6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QAction": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DInput_QAction": ["address"],
     "ritual_drop_Qt3DInput_QAction__QList_Qt3DInput_QAbstractActionInput": [

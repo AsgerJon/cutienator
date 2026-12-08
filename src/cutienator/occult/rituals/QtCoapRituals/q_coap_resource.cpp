@@ -4,6 +4,7 @@
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QCoapResource::QCoapResource()
 extern "C" Q_DECL_EXPORT
@@ -152,6 +153,12 @@ void ritual_ZN13QCoapResource16setContentFormatEj(
   self->setContentFormat(contentFormat);
 }
 
+//  the QMetaType of QCoapResource, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCoapResource() {
+  return new QMetaType(QMetaType::fromType<QCoapResource>());
+}
+
 //  QList<QCoapResource>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QCoapResource> *ritual_list_make_QCoapResource() {
@@ -184,18 +191,6 @@ QCoapResource *ritual_list_at_QCoapResource(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCoapResource(QList<QCoapResource> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QCoapResource, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QCoapResource() {
-  return new QMetaType(QMetaType::fromType<QCoapResource>());
 }
 
 //  the QMetaType of QList<QCoapResource>, as QMetaType::fromType gives it

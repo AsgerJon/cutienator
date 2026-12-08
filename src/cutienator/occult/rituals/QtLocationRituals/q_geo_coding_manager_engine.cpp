@@ -110,10 +110,10 @@ public:
       const QGeoAddress &address,
       const QGeoShape &bounds) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall0 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall0>(taken[0]);
-      void * given = call(this, &address, &bounds, &handled);
-      if (handled) return static_cast<QGeoCodeReply *>(given);
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall0 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &address, &bounds, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoCodeReply *>(cuteGiven);
     }
     return QGeoCodingManagerEngine::geocode(address, bounds);
   }
@@ -126,10 +126,10 @@ public:
       int offset,
       const QGeoShape &bounds) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall1 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall1>(taken[1]);
-      void * given = call(this, &address, limit, offset, &bounds, &handled);
-      if (handled) return static_cast<QGeoCodeReply *>(given);
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall1 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &address, limit, offset, &bounds, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoCodeReply *>(cuteGiven);
     }
     return QGeoCodingManagerEngine::geocode(address, limit, offset, bounds);
   }
@@ -140,10 +140,10 @@ public:
       const QGeoCoordinate &coordinate,
       const QGeoShape &bounds) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall2 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall2>(taken[2]);
-      void * given = call(this, &coordinate, &bounds, &handled);
-      if (handled) return static_cast<QGeoCodeReply *>(given);
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall2 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &coordinate, &bounds, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoCodeReply *>(cuteGiven);
     }
     return QGeoCodingManagerEngine::reverseGeocode(coordinate, bounds);
   }
@@ -152,10 +152,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall3 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall3 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -165,10 +165,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall4 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall4 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -178,10 +178,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall5 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall5 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -191,10 +191,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall6 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall6 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -204,10 +204,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall7 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall7 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -217,10 +217,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall8 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall8 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -230,10 +230,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGeoCodingManagerEngineCall9 call = reinterpret_cast<CuteQGeoCodingManagerEngineCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoCodingManagerEngineCall9 cuteCall = reinterpret_cast<CuteQGeoCodingManagerEngineCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -418,22 +418,6 @@ void ritual_ZN23QGeoCodingManagerEngine13errorOccurredEP13QGeoCodeReplyNS0_5Erro
   self->errorOccurred(reply, error, *errorString);
 }
 
-//  void QGeoCodingManagerEngine::setManagerName(const QString &managerName)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QGeoCodingManagerEngine14setManagerNameERK7QString(
-    QGeoCodingManagerEngine *self,
-    const QString *managerName) {
-  self->setManagerName(*managerName);
-}
-
-//  void QGeoCodingManagerEngine::setManagerVersion(int managerVersion)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QGeoCodingManagerEngine17setManagerVersionEi(
-    QGeoCodingManagerEngine *self,
-    int managerVersion) {
-  self->setManagerVersion(managerVersion);
-}
-
 //  a Python function taken by a CuteQGeoCodingManagerEngine, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -485,25 +469,4 @@ QGeoCodeReply *ritual_own_ZN23QGeoCodingManagerEngine14reverseGeocodeERK14QGeoCo
     const QGeoCoordinate *coordinate,
     const QGeoShape *bounds) {
   return self->QGeoCodingManagerEngine::reverseGeocode(*coordinate, *bounds);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QGeoCodingManagerEnginePrivate *
-//      QGeoCodingManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-QGeoCodingManagerEnginePrivate *ritual_get_23QGeoCodingManagerEngine5d_ptr(
-    QGeoCodingManagerEngine *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QGeoCodingManagerEnginePrivate *
-//      QGeoCodingManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QGeoCodingManagerEngine5d_ptr(
-    QGeoCodingManagerEngine *self,
-    QGeoCodingManagerEnginePrivate *value) {
-  self->d_ptr = value;
 }

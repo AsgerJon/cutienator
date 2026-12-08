@@ -22,7 +22,9 @@
     "ritual_ZNK11QSpacerItem8geometryEv": ["address", "address"],
     "ritual_ZN11QSpacerItem10spacerItemEv": ["address", "address"],
     "ritual_ZNK11QSpacerItem10sizePolicyEv": ["address", "address"],
+    "ritual_ZN11QSpacerItemC1ERKS_": ["address", "address"],
     "ritual_take_QSpacerItem": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSpacerItem": ["address"],
     "ritual_own_ZNK11QSpacerItem8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK11QSpacerItem11minimumSizeEv": ["address", "address"],
     "ritual_own_ZNK11QSpacerItem11maximumSizeEv": ["address", "address"],
@@ -32,16 +34,6 @@
       "nothing", "address", "address"
     ],
     "ritual_own_ZNK11QSpacerItem8geometryEv": ["address", "address"],
-    "ritual_own_ZN11QSpacerItem10spacerItemEv": ["address", "address"],
-    "ritual_ZN11QSpacerItemC1ERKS_": ["address", "address"],
-    "ritual_get_11QSpacerItem5width": ["int", "address"],
-    "ritual_set_11QSpacerItem5width": ["nothing", "address", "int"],
-    "ritual_get_11QSpacerItem6height": ["int", "address"],
-    "ritual_set_11QSpacerItem6height": ["nothing", "address", "int"],
-    "ritual_get_11QSpacerItem5sizeP": ["address", "address"],
-    "ritual_set_11QSpacerItem5sizeP": ["nothing", "address", "address"],
-    "ritual_get_11QSpacerItem4rect": ["address", "address"],
-    "ritual_set_11QSpacerItem4rect": ["nothing", "address", "address"],
-    "ritual_meta_type_QSpacerItem": ["address"]
+    "ritual_own_ZN11QSpacerItem10spacerItemEv": ["address", "address"]
   }
 }

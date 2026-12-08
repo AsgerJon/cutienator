@@ -32,9 +32,6 @@
     "ritual_ZN7QDialog4doneEi": ["nothing", "address", "int"],
     "ritual_ZN7QDialog6acceptEv": ["nothing", "address"],
     "ritual_ZN7QDialog6rejectEv": ["nothing", "address"],
-    "ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
-      "address", "address", "address", "int"
-    ],
     "ritual_ZN7QDialog13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],
@@ -56,8 +53,6 @@
     "ritual_ZN7QDialog14adjustPositionEP7QWidget": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN7QDialog6d_funcEv": ["address", "address"],
-    "ritual_ZNK7QDialog6d_funcEv": ["address", "address"],
     "ritual_take_QDialog": ["bool", "address", "chars", "address"],
     "ritual_method_list_QDialog": ["address"],
     "ritual_own_ZN7QDialog10setVisibleEb": ["nothing", "address", "bool"],

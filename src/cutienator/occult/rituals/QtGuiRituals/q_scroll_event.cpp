@@ -3,6 +3,7 @@
 #include <QtGui/qevent.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QScrollEvent that Python can take functions over in. Every QScrollEvent
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  QScrollEvent *QScrollEvent::clone() const
   QScrollEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScrollEventCall0 call = reinterpret_cast<CuteQScrollEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QScrollEvent *>(given);
+      int cuteHandled = 0;
+      CuteQScrollEventCall0 cuteCall = reinterpret_cast<CuteQScrollEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QScrollEvent *>(cuteGiven);
     }
     return QScrollEvent::clone();
   }
@@ -41,10 +42,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQScrollEventCall1 call = reinterpret_cast<CuteQScrollEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScrollEventCall1 cuteCall = reinterpret_cast<CuteQScrollEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -116,68 +117,15 @@ bool ritual_take_QScrollEvent(
   return static_cast<CuteQScrollEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QScrollEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScrollEvent() {
+  return new QMetaType(QMetaType::fromType<QScrollEvent>());
+}
+
 //  QScrollEvent *QScrollEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QScrollEvent *ritual_own_ZNK12QScrollEvent5cloneEv(
     const QScrollEvent *self) {
   return self->QScrollEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QPointF QScrollEvent::m_contentPos
-extern "C" Q_DECL_EXPORT
-QPointF *ritual_get_12QScrollEvent12m_contentPos(QScrollEvent *self) {
-  return &self->m_contentPos;
-}
-
-//  writes the data member QPointF QScrollEvent::m_contentPos
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QScrollEvent12m_contentPos(
-    QScrollEvent *self,
-    const QPointF *value) {
-  self->m_contentPos = *value;
-}
-
-//  reads the data member QPointF QScrollEvent::m_overshoot
-extern "C" Q_DECL_EXPORT
-QPointF *ritual_get_12QScrollEvent11m_overshoot(QScrollEvent *self) {
-  return &self->m_overshoot;
-}
-
-//  writes the data member QPointF QScrollEvent::m_overshoot
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QScrollEvent11m_overshoot(
-    QScrollEvent *self,
-    const QPointF *value) {
-  self->m_overshoot = *value;
-}
-
-//  reads the data member QScrollEvent::ScrollState QScrollEvent::m_state
-extern "C" Q_DECL_EXPORT
-QScrollEvent::ScrollState ritual_get_12QScrollEvent7m_state(
-    QScrollEvent *self) {
-  return self->m_state;
-}
-
-//  writes the data member QScrollEvent::ScrollState QScrollEvent::m_state
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QScrollEvent7m_state(
-    QScrollEvent *self,
-    QScrollEvent::ScrollState value) {
-  self->m_state = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QScrollEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScrollEvent() {
-  return new QMetaType(QMetaType::fromType<QScrollEvent>());
 }

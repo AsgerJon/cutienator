@@ -6,6 +6,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QWaylandCompositorExtension may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -101,10 +102,10 @@ public:
   //  void QWaylandCompositorExtension::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall0 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall0 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandCompositorExtension::initialize();
   }
@@ -113,22 +114,22 @@ public:
   //      *QWaylandCompositorExtension::extensionInterface() const
   const struct wl_interface *extensionInterface() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall1 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const struct wl_interface *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall1 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QWaylandCompositorExtension::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall2 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall2 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaylandCompositorExtension::event(event);
   }
@@ -138,10 +139,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall3 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall3 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -151,10 +152,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall4 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall4 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -164,10 +165,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall5 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall5 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -177,10 +178,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall6 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall6 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -190,10 +191,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall7 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall7 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -203,10 +204,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQWaylandCompositorExtensionCall8 call = reinterpret_cast<CuteQWaylandCompositorExtensionCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandCompositorExtensionCall8 cuteCall = reinterpret_cast<CuteQWaylandCompositorExtensionCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -297,28 +298,6 @@ QString *ritual_ZN27QWaylandCompositorExtension2trEPKcS1_i(
   return new QString(QWaylandCompositorExtension::tr(s, c, n));
 }
 
-//  QWaylandCompositorExtensionPrivate *QWaylandCompositorExtension::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandCompositorExtensionPrivate *ritual_ZN27QWaylandCompositorExtension6d_funcEv(
-    QWaylandCompositorExtension *self) {
-  return self->d_func();
-}
-
-//  const QWaylandCompositorExtensionPrivate
-//      *QWaylandCompositorExtension::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandCompositorExtensionPrivate *ritual_ZNK27QWaylandCompositorExtension6d_funcEv(
-    const QWaylandCompositorExtension *self) {
-  return self->d_func();
-}
-
-//  void QWaylandCompositorExtension::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QWaylandCompositorExtension24qt_qmlMarker_uncreatableEv(
-    QWaylandCompositorExtension *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
 //  QWaylandCompositorExtension::QWaylandCompositorExtension()
 extern "C" Q_DECL_EXPORT
 QWaylandCompositorExtension *ritual_ZN27QWaylandCompositorExtensionC1Ev() {
@@ -376,23 +355,6 @@ extern "C" Q_DECL_EXPORT
 const struct wl_interface *ritual_ZNK27QWaylandCompositorExtension18extensionInterfaceEv(
     const QWaylandCompositorExtension *self) {
   return self->extensionInterface();
-}
-
-//  QWaylandCompositorExtension::QWaylandCompositorExtension(QWaylandComposit
-//      orExtensionPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandCompositorExtension *ritual_ZN27QWaylandCompositorExtensionC1ER34QWaylandCompositorExtensionPrivate(
-    QWaylandCompositorExtensionPrivate *dd) {
-  return new CuteQWaylandCompositorExtension(*dd);
-}
-
-//  QWaylandCompositorExtension::QWaylandCompositorExtension(QWaylandObject
-//      *container, QWaylandCompositorExtensionPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QWaylandCompositorExtension *ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObjectR34QWaylandCompositorExtensionPrivate(
-    QWaylandObject *container,
-    QWaylandCompositorExtensionPrivate *dd) {
-  return new CuteQWaylandCompositorExtension(container, *dd);
 }
 
 //  bool QWaylandCompositorExtension::event(QEvent *event)
@@ -473,12 +435,6 @@ void ritual_list_drop_QWaylandCompositorExtension_ptr(
     QList<QWaylandCompositorExtension *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<QWaylandCompositorExtension *>, as
 //      QMetaType::fromType gives it

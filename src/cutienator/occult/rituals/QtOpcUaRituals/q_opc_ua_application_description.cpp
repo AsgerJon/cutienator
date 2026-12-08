@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtOpcUa/qopcualocalizedtext.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaApplicationDescription::QOpcUaApplicationDescription()
 extern "C" Q_DECL_EXPORT
@@ -166,6 +167,20 @@ void ritual_ZN28QOpcUaApplicationDescription16setDiscoveryUrlsERK5QListI7QString
   self->setDiscoveryUrls(*discoveryUrls);
 }
 
+//  the QMetaType of QOpcUaApplicationDescription, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaApplicationDescription() {
+  return new QMetaType(QMetaType::fromType<QOpcUaApplicationDescription>());
+}
+
+//  the meta-object moc wrote for QOpcUaApplicationDescription, which Qt
+//      marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpcUaApplicationDescription() {
+  return &QOpcUaApplicationDescription::staticMetaObject;
+}
+
 //  QList<QOpcUaApplicationDescription>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaApplicationDescription> *ritual_list_make_QOpcUaApplicationDescription() {
@@ -202,26 +217,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaApplicationDescription(
     QList<QOpcUaApplicationDescription> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaApplicationDescription, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaApplicationDescription() {
-  return new QMetaType(QMetaType::fromType<QOpcUaApplicationDescription>());
-}
-
-//  the meta-object moc wrote for QOpcUaApplicationDescription, which Qt
-//      marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QOpcUaApplicationDescription() {
-  return &QOpcUaApplicationDescription::staticMetaObject;
 }
 
 //  the QMetaType of QList<QOpcUaApplicationDescription>, as

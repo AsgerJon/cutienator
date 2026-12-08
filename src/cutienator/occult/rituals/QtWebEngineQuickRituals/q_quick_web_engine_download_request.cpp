@@ -47,19 +47,3 @@ void ritual_ZN30QQuickWebEngineDownloadRequest24qt_qmlMarker_uncreatableEv(
     QQuickWebEngineDownloadRequest *self) {
   self->qt_qmlMarker_uncreatable();
 }
-
-//  QQuickWebEngineView *QQuickWebEngineDownloadRequest::view() const
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineView *ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv(
-    const QQuickWebEngineDownloadRequest *self) {
-  return self->view();
-}
-
-//  QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(QWebEngine
-//      DownloadRequestPrivate *a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QQuickWebEngineDownloadRequest *ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownloadRequestPrivateP7QObject(
-    QWebEngineDownloadRequestPrivate *a0,
-    QObject *parent) {
-  return new QQuickWebEngineDownloadRequest(a0, parent);
-}

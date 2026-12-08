@@ -17,20 +17,13 @@ from ..occult import Rituals
 from . import QFileDevice, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDateTime, QDir, QFileInfoPrivate, QTimeZone
+  from . import QDateTime, QDir, QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDir = WAIT['QDir']
-  QFileInfoPrivate = WAIT['QFileInfoPrivate']
   QTimeZone = WAIT['QTimeZone']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QFileInfo(CuteMixin, metaclass=MetaCute):
@@ -46,7 +39,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileInfo that has a ritual and that Python can call
-  so far, 66 names in all: 'swap', 'setFile', 'exists', 'refresh',
+  so far, 65 names in all: 'swap', 'setFile', 'exists', 'refresh',
   'filePath', 'absoluteFilePath', 'canonicalFilePath', 'filesystemFilePath',
   'filesystemAbsoluteFilePath', 'filesystemCanonicalFilePath', 'fileName',
   'baseName', 'completeBaseName', 'suffix', 'bundleName', 'completeSuffix',
@@ -60,8 +53,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   'filesystemJunctionTarget', 'owner', 'ownerId', 'group', 'groupId',
   'permission', 'permissions', 'size', 'birthTime', 'metadataChangeTime',
   'lastModified', 'lastRead', 'fileTime', 'caching', 'setCaching', 'stat',
-  '__eq__', '__ne__', 'd_func'. It can be made from Python, in 6 ways; see
-  '__init__'.
+  '__eq__', '__ne__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,13 +66,11 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QFileInfo &QFileInfo::operator=(QFileInfo &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'const QFileInfoPrivate *QFileInfo::d_func() const': takes in Python
-    what 'QFileInfoPrivate *QFileInfo::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  3 of the 88 functions Qt declares: 3 a template.
+  6 of the 88 functions Qt declares: 3 not a gap; 3 a template.
 
   What to expect
   --------------
@@ -1250,28 +1240,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QFileInfoPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QFileInfoPrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QFileInfo::QFileInfo(QFileInfoPrivate
-    *d)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
-
-    Parameters
-    ----------
-
-    d : Optional[QFileInfoPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QFileInfo::QFileInfo(QFileInfoPrivate *d)
-    self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QFileInfoC1EP16QFileInfoPrivate',
-        self._addressOf(d),
-    ))
-
   @overload()
   def __init__(self) -> None:
     """
@@ -1433,24 +1401,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QFileInfo::stat()
     self.uglySide.call('ritual_ZN9QFileInfo4statEv')
-
-  def d_func(self) -> Optional[QFileInfoPrivate]:
-    """
-    Calls Qt's 'QFileInfoPrivate *QFileInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFileInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFileInfoPrivate *QFileInfo::d_func()
-    address = self.uglySide.call('ritual_ZN9QFileInfo6d_funcEv')
-    from . import QFileInfoPrivate
-    return QFileInfoPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QFileInfo>': the list of QFileInfo, which 'QList[QFileInfo]'

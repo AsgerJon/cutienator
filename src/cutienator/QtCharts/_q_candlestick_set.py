@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QPen
-  from . import QCandlestickSetPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,13 +44,12 @@ class QCandlestickSet(QObject):
   -----------
 
   Every function of Qt's QCandlestickSet that has a ritual and that Python
-  can call so far, 29 names in all: 'metaObject', 'tr', 'setTimestamp',
+  can call so far, 28 names in all: 'metaObject', 'tr', 'setTimestamp',
   'timestamp', 'setOpen', 'open', 'setHigh', 'high', 'setLow', 'low',
   'setClose', 'close', 'setBrush', 'brush', 'setPen', 'pen', 'clicked',
   'hovered', 'pressed', 'released', 'doubleClicked', 'timestampChanged',
   'openChanged', 'highChanged', 'lowChanged', 'closeChanged', 'brushChanged',
-  'penChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'penChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +60,11 @@ class QCandlestickSet(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCandlestickSet::~QCandlestickSet()': the destructor: Python never
     removes a C++ QCandlestickSet.
-  - Qt's 'const QCandlestickSetPrivate *QCandlestickSet::d_func() const':
-    takes in Python what 'QCandlestickSetPrivate *QCandlestickSet::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 39 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -428,7 +423,7 @@ class QCandlestickSet(QObject):
     #  QCandlestickSet::QCandlestickSet(qreal timestamp, QObject *parent)
     self._noteCreation(QCandlestickSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QCandlestickSetC1EdP7QObject',
-        timestamp, self._addressOf(parent, 'QObject'),
+        timestamp, self._addressOf(parent),
     ))
 
   @overload(float, float, float, float)
@@ -478,8 +473,7 @@ class QCandlestickSet(QObject):
     #      qreal close, qreal timestamp, QObject *parent)
     self._noteCreation(QCandlestickSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QCandlestickSetC1EdddddP7QObject',
-        open, high, low, close, timestamp, self._addressOf(parent,
-        'QObject'),
+        open, high, low, close, timestamp, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,24 +611,6 @@ class QCandlestickSet(QObject):
     """
     #  void QCandlestickSet::penChanged()
     self.uglySide.call('ritual_ZN15QCandlestickSet10penChangedEv')
-
-  def d_func(self) -> Optional[QCandlestickSetPrivate]:
-    """
-    Calls Qt's 'QCandlestickSetPrivate *QCandlestickSet::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcandlestickset.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCandlestickSetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCandlestickSetPrivate *QCandlestickSet::d_func()
-    address = self.uglySide.call('ritual_ZN15QCandlestickSet6d_funcEv')
-    from . import QCandlestickSetPrivate
-    return QCandlestickSetPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QCandlestickSet *>': the list of QCandlestickSet, which

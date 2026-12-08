@@ -7,6 +7,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtOpcUa/qopcuausertokenpolicy.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaEndpointDescription::QOpcUaEndpointDescription()
 extern "C" Q_DECL_EXPORT
@@ -191,6 +192,20 @@ void ritual_ZN25QOpcUaEndpointDescription16setSecurityLevelEh(
   self->setSecurityLevel(securityLevel);
 }
 
+//  the QMetaType of QOpcUaEndpointDescription, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaEndpointDescription() {
+  return new QMetaType(QMetaType::fromType<QOpcUaEndpointDescription>());
+}
+
+//  the meta-object moc wrote for QOpcUaEndpointDescription, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpcUaEndpointDescription() {
+  return &QOpcUaEndpointDescription::staticMetaObject;
+}
+
 //  QList<QOpcUaEndpointDescription>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaEndpointDescription> *ritual_list_make_QOpcUaEndpointDescription() {
@@ -227,26 +242,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaEndpointDescription(
     QList<QOpcUaEndpointDescription> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaEndpointDescription, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaEndpointDescription() {
-  return new QMetaType(QMetaType::fromType<QOpcUaEndpointDescription>());
-}
-
-//  the meta-object moc wrote for QOpcUaEndpointDescription, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QOpcUaEndpointDescription() {
-  return &QOpcUaEndpointDescription::staticMetaObject;
 }
 
 //  the QMetaType of QList<QOpcUaEndpointDescription>, as QMetaType::fromType

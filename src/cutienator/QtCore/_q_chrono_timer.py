@@ -23,7 +23,7 @@ from . import Qt, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QBindable, QMetaObject, QTimerEvent, QTimerPrivate
+  from . import QBindable, QMetaObject, QTimerEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -373,7 +373,7 @@ class QChronoTimer(QObject):
         'QtCore',
         'ritual_ZN12QChronoTimerC1ENSt6chrono8durationIlSt5ratioILl1ELl1000'
         '000000EEEEP7QObject',
-        nsec, self._addressOf(parent, 'QObject'),
+        nsec, self._addressOf(parent),
     ))
 
   @overload()
@@ -396,7 +396,7 @@ class QChronoTimer(QObject):
     #  QChronoTimer::QChronoTimer(QObject *parent)
     self._noteCreation(QChronoTimer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QChronoTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,24 +468,6 @@ class QChronoTimer(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QChronoTimer10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[QTimerPrivate]:
-    """
-    Calls Qt's 'QTimerPrivate *QChronoTimer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTimerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTimerPrivate *QChronoTimer::d_func()
-    address = self.uglySide.call('ritual_ZN12QChronoTimer6d_funcEv')
-    from . import QTimerPrivate
-    return QTimerPrivate._cuteAt(address)
 
   def bindableActive(self) -> QBindable:
     """

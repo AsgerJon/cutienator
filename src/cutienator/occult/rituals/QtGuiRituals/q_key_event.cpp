@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qnamespace.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QKeyEvent that Python can take functions over in. Every QKeyEvent
 //  Python makes is one. Each function below asks the Python
@@ -37,10 +38,10 @@ public:
   //  QKeyEvent *QKeyEvent::clone() const
   QKeyEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQKeyEventCall0 call = reinterpret_cast<CuteQKeyEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QKeyEvent *>(given);
+      int cuteHandled = 0;
+      CuteQKeyEventCall0 cuteCall = reinterpret_cast<CuteQKeyEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QKeyEvent *>(cuteGiven);
     }
     return QKeyEvent::clone();
   }
@@ -48,10 +49,10 @@ public:
   //  void QInputEvent::setTimestamp(quint64 timestamp)
   void setTimestamp(quint64 timestamp) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQKeyEventCall1 call = reinterpret_cast<CuteQKeyEventCall1>(taken[1]);
-      call(this, timestamp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQKeyEventCall1 cuteCall = reinterpret_cast<CuteQKeyEventCall1>(taken[1]);
+      cuteCall(this, timestamp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QInputEvent::setTimestamp(timestamp);
   }
@@ -59,10 +60,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQKeyEventCall2 call = reinterpret_cast<CuteQKeyEventCall2>(taken[2]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQKeyEventCall2 cuteCall = reinterpret_cast<CuteQKeyEventCall2>(taken[2]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -227,23 +228,6 @@ bool ritual_ZeqN12QKeySequence11StandardKeyEP9QKeyEvent(
 }
 #endif  // QT_CONFIG(shortcut)
 
-//  a Python function taken by a CuteQKeyEvent, for the function named by the
-//      key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QKeyEvent(QKeyEvent *self, const char *key, void *call) {
-  return static_cast<CuteQKeyEvent *>(self)->take(key, call);
-}
-
-//  QKeyEvent *QKeyEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QKeyEvent *ritual_own_ZNK9QKeyEvent5cloneEv(const QKeyEvent *self) {
-  return self->QKeyEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  reads the data member QString QKeyEvent::m_text
 extern "C" Q_DECL_EXPORT
 QString *ritual_get_9QKeyEvent6m_text(QKeyEvent *self) {
@@ -330,14 +314,21 @@ void ritual_set_9QKeyEvent12m_autoRepeat(QKeyEvent *self, quint16 value) {
   self->m_autoRepeat = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQKeyEvent, for the function named by the
+//      key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QKeyEvent(QKeyEvent *self, const char *key, void *call) {
+  return static_cast<CuteQKeyEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QKeyEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QKeyEvent() {
   return new QMetaType(QMetaType::fromType<QKeyEvent>());
+}
+
+//  QKeyEvent *QKeyEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QKeyEvent *ritual_own_ZNK9QKeyEvent5cloneEv(const QKeyEvent *self) {
+  return self->QKeyEvent::clone();
 }

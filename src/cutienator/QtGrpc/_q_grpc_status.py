@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +43,7 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QGrpcStatus that has a ritual and that Python can
   call so far, 7 names in all: 'swap', 'code', 'isOk', 'message', '__eq__',
   '__ne__', '__rlshift__'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QGrpcStatus that Python can read are
-  attributes, 2 in all: 'm_code', 'm_message'; see the section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,37 +109,12 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGrpcStatus, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_code = Field()
-  m_message = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_code.GET
-  def _getM_code(self) -> QtGrpc.StatusCode:
-    """
-    Reads Qt's data member 'QtGrpc::StatusCode QGrpcStatus::m_code'.
-    """
-    #  reads the data member QtGrpc::StatusCode QGrpcStatus::m_code
-    return QtGrpc.StatusCode(self.uglySide.call(
-        'ritual_get_11QGrpcStatus6m_code',
-    ))
-
-  @m_message.GET
-  def _getM_message(self) -> str:
-    """
-    Reads Qt's data member 'QString QGrpcStatus::m_message'.
-    """
-    #  reads the data member QString QGrpcStatus::m_message
-    return self.uglySide.call('ritual_get_11QGrpcStatus9m_message')
 
   def code(self) -> QtGrpc.StatusCode:
     """
@@ -190,28 +162,6 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_code.SET
-  def _setM_code(self, value: QtGrpc.StatusCode) -> None:
-    """
-    Writes Qt's data member 'QtGrpc::StatusCode QGrpcStatus::m_code'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtGrpc.StatusCode):
-      raise TypeException('m_code', value, QtGrpc.StatusCode)
-    #  writes the data member QtGrpc::StatusCode QGrpcStatus::m_code
-    self.uglySide.call('ritual_set_11QGrpcStatus6m_code', value.value)
-
-  @m_message.SET
-  def _setM_message(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QGrpcStatus::m_message'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_message', value, str)
-    #  writes the data member QString QGrpcStatus::m_message
-    self.uglySide.call('ritual_set_11QGrpcStatus9m_message', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

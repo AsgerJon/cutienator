@@ -15,13 +15,6 @@
     "ritual_ZN18QPainterStateGuardD1Ev": ["nothing", "address"],
     "ritual_ZN18QPainterStateGuard4saveEv": ["nothing", "address"],
     "ritual_ZN18QPainterStateGuard7restoreEv": ["nothing", "address"],
-    "ritual_ZN18QPainterStateGuard13verifyPainterEv": ["nothing", "address"],
-    "ritual_get_18QPainterStateGuard9m_painter": ["address", "address"],
-    "ritual_set_18QPainterStateGuard9m_painter": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_18QPainterStateGuard7m_level": ["int", "address"],
-    "ritual_set_18QPainterStateGuard7m_level": ["nothing", "address", "int"],
     "ritual_meta_type_QPainterStateGuard": ["address"]
   }
 }

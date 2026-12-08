@@ -11,19 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from . import QtMetaContainerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QMetaContainer(CuteMixin, metaclass=MetaCute):
@@ -45,15 +38,18 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   'compareIterator', 'copyIterator', 'advanceIterator', 'diffIterator',
   'hasConstIterator', 'constBegin', 'constEnd', 'destroyConstIterator',
   'compareConstIterator', 'copyConstIterator', 'advanceConstIterator',
-  'diffConstIterator'. It can be made from Python, in 3 ways; see '__init__'.
-  The data members of Qt's QMetaContainer that Python can read are
-  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'diffConstIterator'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMetaContainer::~QMetaContainer()': the destructor: Python removes
     its C++ QMetaContainer by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 28 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -91,32 +87,12 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMetaContainer, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(
-      self,
-  ) -> Optional[QtMetaContainerPrivate.QMetaContainerInterface]:
-    """
-    Reads Qt's data member 'const
-    QtMetaContainerPrivate::QMetaContainerInterface * QMetaContainer::d_ptr'.
-    """
-    #  reads the data member const
-    #      QtMetaContainerPrivate::QMetaContainerInterface *
-    #      QMetaContainer::d_ptr
-    address = self.uglySide.call('ritual_get_14QMetaContainer5d_ptr')
-    return QtMetaContainerPrivate.QMetaContainerInterface._cuteAt(address)
 
   def hasInputIterator(self) -> bool:
     """
@@ -478,26 +454,6 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(
-      self,
-      value: QtMetaContainerPrivate.QMetaContainerInterface,
-  ) -> None:
-    """
-    Writes Qt's data member 'const
-    QtMetaContainerPrivate::QMetaContainerInterface * QMetaContainer::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QtMetaContainerPrivate.QMetaContainerInterface, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QtMetaContainerPrivate.QMetaContainerInterface, NoneType)
-    #  writes the data member const
-    #      QtMetaContainerPrivate::QMetaContainerInterface *
-    #      QMetaContainer::d_ptr
-    self.uglySide.call(
-        'ritual_set_14QMetaContainer5d_ptr', self._addressOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,35 +489,6 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     #  QMetaContainer::QMetaContainer()
     self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QMetaContainerC1Ev',
-    ))
-
-  @overload(WAIT['QtMetaContainerPrivate.QMetaContainerInterface'])
-  @overload(NoneType)
-  def __init__(
-      self,
-      d: Optional[QtMetaContainerPrivate.QMetaContainerInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QMetaContainer::QMetaContainer(const
-    QtMetaContainerPrivate::QMetaContainerInterface *d)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#QMetaContainer
-
-    Parameters
-    ----------
-
-    d : Optional[QtMetaContainerPrivate.QMetaContainerInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QMetaContainer::QMetaContainer(const
-    #      QtMetaContainerPrivate::QMetaContainerInterface *d)
-    self._noteCreation(QMetaContainer, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN14QMetaContainerC1EPKN22QtMetaContainerPrivate23QMetaCont'
-        'ainerInterfaceE',
-        self._addressOf(d),
     ))
 
   @overload(THIS)

@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQmlSA
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
 
 class Property(CuteMixin, metaclass=MetaCute):
   """
@@ -33,15 +30,13 @@ class Property(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Property that has a ritual and that Python
-  can call so far, 7 names in all: 'd_func', 'typeName', 'isValid',
-  'isReadonly', 'type', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 6 names in all: 'typeName', 'isValid', 'isReadonly',
+  'type', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const PropertyPrivate *QQmlSA::Property::d_func() const': takes in
-    Python what 'PropertyPrivate *QQmlSA::Property::d_func()' takes.
   - Qt's 'QQmlSA::Property::Property(Property &&a0)': takes a type Python has
     no way to hand over yet.
   - Qt's 'Property &QQmlSA::Property::operator=(const Property &a0)':
@@ -50,8 +45,11 @@ class Property(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::Property::~Property()': the destructor: Python removes its
     C++ QQmlSA::Property by it, and has no other use for it.
-  - Qt's 'bool QQmlSA::Property::operatorEqualsImpl(const Property &a0, const
-    Property &a1)': an operator Python has no name for.
+
+  What has no ritual
+  ------------------
+
+  3 of the 15 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -285,20 +283,3 @@ class Property(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QQmlSA.PropertyPrivate]:
-    """
-    Calls Qt's 'PropertyPrivate *QQmlSA::Property::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-property.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlSA.PropertyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  PropertyPrivate *QQmlSA::Property::d_func()
-    address = self.uglySide.call('ritual_ZN6QQmlSA8Property6d_funcEv')
-    return QQmlSA.PropertyPrivate._cuteAt(address)

@@ -109,10 +109,10 @@ public:
       QWidget *parent,
       const QString &name) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQUiLoaderCall0 call = reinterpret_cast<CuteQUiLoaderCall0>(taken[0]);
-      void * given = call(this, &className, parent, &name, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQUiLoaderCall0 cuteCall = reinterpret_cast<CuteQUiLoaderCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &className, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QUiLoader::createWidget(className, parent, name);
   }
@@ -124,10 +124,10 @@ public:
       QObject *parent,
       const QString &name) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQUiLoaderCall1 call = reinterpret_cast<CuteQUiLoaderCall1>(taken[1]);
-      void * given = call(this, &className, parent, &name, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+      int cuteHandled = 0;
+      CuteQUiLoaderCall1 cuteCall = reinterpret_cast<CuteQUiLoaderCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &className, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
     return QUiLoader::createLayout(className, parent, name);
   }
@@ -138,10 +138,10 @@ public:
       QObject *parent,
       const QString &name) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQUiLoaderCall2 call = reinterpret_cast<CuteQUiLoaderCall2>(taken[2]);
-      void * given = call(this, parent, &name, &handled);
-      if (handled) return static_cast<QActionGroup *>(given);
+      int cuteHandled = 0;
+      CuteQUiLoaderCall2 cuteCall = reinterpret_cast<CuteQUiLoaderCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QActionGroup *>(cuteGiven);
     }
     return QUiLoader::createActionGroup(parent, name);
   }
@@ -150,10 +150,10 @@ public:
   //      &name)
   QAction *createAction(QObject *parent, const QString &name) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQUiLoaderCall3 call = reinterpret_cast<CuteQUiLoaderCall3>(taken[3]);
-      void * given = call(this, parent, &name, &handled);
-      if (handled) return static_cast<QAction *>(given);
+      int cuteHandled = 0;
+      CuteQUiLoaderCall3 cuteCall = reinterpret_cast<CuteQUiLoaderCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QAction *>(cuteGiven);
     }
     return QUiLoader::createAction(parent, name);
   }
@@ -162,10 +162,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQUiLoaderCall4 call = reinterpret_cast<CuteQUiLoaderCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall4 cuteCall = reinterpret_cast<CuteQUiLoaderCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -175,10 +175,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQUiLoaderCall5 call = reinterpret_cast<CuteQUiLoaderCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall5 cuteCall = reinterpret_cast<CuteQUiLoaderCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -188,10 +188,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQUiLoaderCall6 call = reinterpret_cast<CuteQUiLoaderCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall6 cuteCall = reinterpret_cast<CuteQUiLoaderCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -201,10 +201,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQUiLoaderCall7 call = reinterpret_cast<CuteQUiLoaderCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall7 cuteCall = reinterpret_cast<CuteQUiLoaderCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -214,10 +214,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQUiLoaderCall8 call = reinterpret_cast<CuteQUiLoaderCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall8 cuteCall = reinterpret_cast<CuteQUiLoaderCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -227,10 +227,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQUiLoaderCall9 call = reinterpret_cast<CuteQUiLoaderCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall9 cuteCall = reinterpret_cast<CuteQUiLoaderCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -240,10 +240,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQUiLoaderCall10 call = reinterpret_cast<CuteQUiLoaderCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQUiLoaderCall10 cuteCall = reinterpret_cast<CuteQUiLoaderCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -472,19 +472,6 @@ bool ritual_ZNK9QUiLoader20isTranslationEnabledEv(const QUiLoader *self) {
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK9QUiLoader11errorStringEv(const QUiLoader *self) {
   return new QString(self->errorString());
-}
-
-//  QUiLoaderPrivate *QUiLoader::d_func()
-extern "C" Q_DECL_EXPORT
-QUiLoaderPrivate *ritual_ZN9QUiLoader6d_funcEv(QUiLoader *self) {
-  return self->d_func();
-}
-
-//  const QUiLoaderPrivate *QUiLoader::d_func() const
-extern "C" Q_DECL_EXPORT
-const QUiLoaderPrivate *ritual_ZNK9QUiLoader6d_funcEv(
-    const QUiLoader *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQUiLoader, for the function named by the

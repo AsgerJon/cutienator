@@ -182,21 +182,7 @@ QString *ritual_ZNK14QGeoCoordinate8toStringENS_16CoordinateFormatE(
   return new QString(self->toString(format));
 }
 
-//  bool QGeoCoordinate::equals(const QGeoCoordinate &lhs, const
-//      QGeoCoordinate &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN14QGeoCoordinate6equalsERKS_S1_(
-    const QGeoCoordinate *lhs,
-    const QGeoCoordinate *rhs) {
-  return QGeoCoordinate::equals(*lhs, *rhs);
-}
 
-//  QGeoCoordinate::QGeoCoordinate(QGeoCoordinatePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QGeoCoordinate *ritual_ZN14QGeoCoordinateC1ER21QGeoCoordinatePrivate(
-    QGeoCoordinatePrivate *dd) {
-  return new QGeoCoordinate(*dd);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QGeoCoordinate &coord)
@@ -209,14 +195,6 @@ QDebug *ritual_Zls6QDebugRK14QGeoCoordinate(
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DEBUG_STREAM)
-//  QDebug QGeoCoordinate::debugStreaming(QDebug dbg, const QGeoCoordinate
-//      &coord)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN14QGeoCoordinate14debugStreamingE6QDebugRKS_(
-    const QDebug *dbg,
-    const QGeoCoordinate *coord) {
-  return new QDebug(QGeoCoordinate::debugStreaming(*dbg, *coord));
-}
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
 #if !defined(QT_NO_DATASTREAM)
@@ -241,25 +219,9 @@ QDataStream *ritual_ZrsR11QDataStreamR14QGeoCoordinate(
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoCoordinate::dataStreamOut(QDataStream &stream, const
-//      QGeoCoordinate &coordinate)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN14QGeoCoordinate13dataStreamOutER11QDataStreamRKS_(
-    QDataStream *stream,
-    const QGeoCoordinate *coordinate) {
-  return &(QGeoCoordinate::dataStreamOut(*stream, *coordinate));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 #if !defined(QT_NO_DATASTREAM)
-//  QDataStream &QGeoCoordinate::dataStreamIn(QDataStream &stream,
-//      QGeoCoordinate &coordinate)
-extern "C" Q_DECL_EXPORT
-QDataStream *ritual_ZN14QGeoCoordinate12dataStreamInER11QDataStreamRS_(
-    QDataStream *stream,
-    QGeoCoordinate *coordinate) {
-  return &(QGeoCoordinate::dataStreamIn(*stream, *coordinate));
-}
 #endif  // !defined(QT_NO_DATASTREAM)
 
 //  QList<QGeoCoordinate>::QList()

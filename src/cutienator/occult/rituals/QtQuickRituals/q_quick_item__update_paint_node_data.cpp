@@ -70,11 +70,6 @@ inline QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()
 }
 //  -----------------------------------------------------------------------
 
-//  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()
-extern "C" Q_DECL_EXPORT
-QQuickItem::UpdatePaintNodeData *ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev() {
-  return new QQuickItem::UpdatePaintNodeData();
-}
 
 //  QQuickItem::UpdatePaintNodeData::~UpdatePaintNodeData()
 extern "C" Q_DECL_EXPORT

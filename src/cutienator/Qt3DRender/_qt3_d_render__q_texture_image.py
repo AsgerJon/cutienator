@@ -45,10 +45,10 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureImage that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'source',
   'status', 'isMirrored', 'setSource', 'setMirrored', 'sourceChanged',
-  'statusChanged', 'mirroredChanged', 'setStatus', 'dataGenerator', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'statusChanged', 'mirroredChanged', 'setStatus', 'dataGenerator'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +59,11 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTextureImage::~QTextureImage()': the destructor:
     Python never removes a C++ Qt3DRender::QTextureImage.
-  - Qt's 'const QTextureImagePrivate *Qt3DRender::QTextureImage::d_func()
-    const': takes in Python what 'QTextureImagePrivate
-    *Qt3DRender::QTextureImage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  4 of the 20 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -460,23 +457,3 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender13QTextureImage15mirroredChangedEb', mirrored,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QTextureImagePrivate]:
-    """
-    Calls Qt's 'QTextureImagePrivate *Qt3DRender::QTextureImage::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qtextureimage.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QTextureImagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTextureImagePrivate *Qt3DRender::QTextureImage::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender13QTextureImage6d_funcEv',
-    )
-    return Qt3DRender.QTextureImagePrivate._cuteAt(address)

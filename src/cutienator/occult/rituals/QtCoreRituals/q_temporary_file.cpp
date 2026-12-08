@@ -622,20 +622,6 @@ QString *ritual_ZN14QTemporaryFile2trEPKcS1_i(
 }
 #endif  // !defined(QT_NO_QOBJECT)
 
-//  QTemporaryFilePrivate *QTemporaryFile::d_func()
-extern "C" Q_DECL_EXPORT
-QTemporaryFilePrivate *ritual_ZN14QTemporaryFile6d_funcEv(
-    QTemporaryFile *self) {
-  return self->d_func();
-}
-
-//  const QTemporaryFilePrivate *QTemporaryFile::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTemporaryFilePrivate *ritual_ZNK14QTemporaryFile6d_funcEv(
-    const QTemporaryFile *self) {
-  return self->d_func();
-}
-
 //  QTemporaryFile::QTemporaryFile()
 extern "C" Q_DECL_EXPORT
 QTemporaryFile *ritual_ZN14QTemporaryFileC1Ev() {

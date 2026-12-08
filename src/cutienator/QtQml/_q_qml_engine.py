@@ -22,9 +22,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QMetaProperty, QUrl
-  from . import QQmlContext, QQmlEnginePrivate, QQmlError
-  from . import QQmlImageProviderBase, QQmlIncubationController
-  from . import QQmlNetworkAccessManagerFactory
+  from . import QQmlContext, QQmlError, QQmlImageProviderBase
+  from . import QQmlIncubationController, QQmlNetworkAccessManagerFactory
   from ..QtNetwork import QNetworkAccessManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -33,7 +32,6 @@ else:
   QEvent = WAIT['QEvent']
   QMetaProperty = WAIT['QMetaProperty']
   QQmlContext = WAIT['QQmlContext']
-  QQmlEnginePrivate = WAIT['QQmlEnginePrivate']
   QQmlError = WAIT['QQmlError']
   QQmlImageProviderBase = WAIT['QQmlImageProviderBase']
   QQmlIncubationController = WAIT['QQmlIncubationController']
@@ -183,7 +181,7 @@ class QQmlEngine(QJSEngine):
     #  QQmlContext *QQmlEngine::contextForObject(const QObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN10QQmlEngine16contextForObjectEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(object),
     )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
@@ -219,8 +217,7 @@ class QQmlEngine(QJSEngine):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN10QQmlEngine19setContextForObjectEP7QObjectP11QQmlContext',
-        CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context),
+        CuteMixin._addressOf(object), CuteMixin._addressOf(context),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,7 +778,7 @@ class QQmlEngine(QJSEngine):
     return self.uglySide.call(
         'ritual_ZN10QQmlEngine28setExternalSingletonInstanceE14QAnyStringVi'
         'ewS0_P7QObject',
-        moduleName, typeName, self._addressOf(instance, 'QObject'),
+        moduleName, typeName, self._addressOf(instance),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,34 +812,7 @@ class QQmlEngine(QJSEngine):
     """
     #  QQmlEngine::QQmlEngine(QObject *p)
     self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlEngineC1EP7QObject',
-        self._addressOf(p, 'QObject'),
-    ))
-
-  @overload(QQmlEnginePrivate, QObject)
-  @overload(QQmlEnginePrivate, NoneType)
-  def __init__(self, dd: QQmlEnginePrivate, p: Optional[QObject]) -> None:
-    """
-    Notes what was given, for Qt's 'QQmlEngine::QQmlEngine(QQmlEnginePrivate
-    &dd, QObject *p)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlengine.html#QQmlEngine
-
-    Parameters
-    ----------
-
-    dd : QQmlEnginePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    p : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)
-    self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(p, 'QObject'),
+        'QtQml', 'ritual_ZN10QQmlEngineC1EP7QObject', self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1132,7 +1102,7 @@ class QQmlEngine(QJSEngine):
     #      &property) const
     self.uglySide.call(
         'ritual_ZNK10QQmlEngine15capturePropertyEP7QObjectRK13QMetaProperty',
-        self._addressOf(object, 'QObject'), self._valueOf(property),
+        self._addressOf(object), self._valueOf(property),
     )
 
   def retranslate(self) -> None:
@@ -1220,24 +1190,6 @@ class QQmlEngine(QJSEngine):
         'ritual_ZN10QQmlEngine8warningsERK5QListI9QQmlErrorE',
         self._valueOf(warnings),
     )
-
-  def d_func(self) -> Optional[QQmlEnginePrivate]:
-    """
-    Calls Qt's 'QQmlEnginePrivate *QQmlEngine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlEnginePrivate *QQmlEngine::d_func()
-    address = self.uglySide.call('ritual_ZN10QQmlEngine6d_funcEv')
-    from . import QQmlEnginePrivate
-    return QQmlEnginePrivate._cuteAt(address)
 
   @overload(int, type)
   def singletonInstance(self, qmlTypeId: int, cls: type) -> Any:

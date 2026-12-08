@@ -22,8 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
   from ..QtCore import QModelIndex, QPoint, QRect
   from ..QtGui import QDropEvent
-  from . import QTableWidgetItem, QTableWidgetPrivate
-  from . import QTableWidgetSelectionRange
+  from . import QTableWidgetItem, QTableWidgetSelectionRange
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,7 +53,7 @@ class QTableWidget(QTableView):
   -----------
 
   Every function of Qt's QTableWidget that has a ritual and that Python can
-  call so far, 79 names in all: 'metaObject', 'tr', 'setRowCount',
+  call so far, 78 names in all: 'metaObject', 'tr', 'setRowCount',
   'rowCount', 'setColumnCount', 'columnCount', 'row', 'column', 'item',
   'setItem', 'takeItem', 'items', 'indexFromItem', 'itemFromIndex',
   'verticalHeaderItem', 'setVerticalHeaderItem', 'takeVerticalHeaderItem',
@@ -74,8 +73,8 @@ class QTableWidget(QTableView):
   'itemSelectionChanged', 'cellPressed', 'cellClicked', 'cellDoubleClicked',
   'cellActivated', 'cellEntered', 'cellChanged', 'currentCellChanged',
   'event', 'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
-  'dropEvent', 'setModel', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'dropEvent', 'setModel'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,13 +85,11 @@ class QTableWidget(QTableView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTableWidget::~QTableWidget()': the destructor: Python never
     removes a C++ QTableWidget.
-  - Qt's 'const QTableWidgetPrivate *QTableWidget::d_func() const': takes in
-    Python what 'QTableWidgetPrivate *QTableWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 92 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 92 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -2164,21 +2161,3 @@ class QTableWidget(QTableView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QTableWidget9dropEventEP10QDropEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QTableWidgetPrivate]:
-    """
-    Calls Qt's 'QTableWidgetPrivate *QTableWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtablewidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QTableWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QTableWidgetPrivate *QTableWidget::d_func()
-    address = self.uglySide.call('ritual_ZN12QTableWidget6d_funcEv')
-    from . import QTableWidgetPrivate
-    return QTableWidgetPrivate._cuteAt(address)

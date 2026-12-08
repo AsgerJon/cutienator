@@ -24,8 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QSizeF
   from ..QtGui import QImage
   from ..QtGraphs import QAbstract3DAxis, QBar3DSeries, QCategory3DAxis
-  from ..QtGraphs import QQuickGraphsBars, QValue3DAxis
-  from . import Q3DBarsWidgetItemPrivate
+  from ..QtGraphs import QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -55,7 +54,7 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
   -----------
 
   Every function of Qt's Q3DBarsWidgetItem that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'tr', 'primarySeries',
+  can call so far, 44 names in all: 'metaObject', 'tr', 'primarySeries',
   'addSeries', 'removeSeries', 'insertSeries', 'seriesList',
   'isMultiSeriesUniform', 'barThickness', 'barSpacing',
   'isBarSpacingRelative', 'barSeriesMargin', 'rowAxis', 'columnAxis',
@@ -67,9 +66,8 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
   'multiSeriesUniformChanged', 'barThicknessChanged', 'barSpacingChanged',
   'barSpacingRelativeChanged', 'barSeriesMarginChanged', 'rowAxisChanged',
   'columnAxisChanged', 'valueAxisChanged', 'primarySeriesChanged',
-  'selectedSeriesChanged', 'floorLevelChanged', 'sliceImageChanged',
-  'd_func', 'graphBars'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'selectedSeriesChanged', 'floorLevelChanged', 'sliceImageChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,17 +78,11 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DBarsWidgetItem::~Q3DBarsWidgetItem()': the destructor: Python
     never removes a C++ Q3DBarsWidgetItem.
-  - Qt's 'const Q3DBarsWidgetItemPrivate *Q3DBarsWidgetItem::d_func() const':
-    takes in Python what 'Q3DBarsWidgetItemPrivate
-    *Q3DBarsWidgetItem::d_func()' takes.
-  - Qt's 'const QQuickGraphsBars *Q3DBarsWidgetItem::graphBars() const':
-    takes in Python what 'QQuickGraphsBars *Q3DBarsWidgetItem::graphBars()'
-    takes.
 
   What has no ritual
   ------------------
 
-  6 of the 58 functions Qt declares: 4 forbidden; 2 not a gap.
+  10 of the 58 functions Qt declares: 6 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -674,7 +666,7 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DBarsWidgetItem::Q3DBarsWidgetItem(QObject *parent)
     self._noteCreation(Q3DBarsWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN17Q3DBarsWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1120,39 +1112,3 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
         'ritual_ZN17Q3DBarsWidgetItem17sliceImageChangedERK6QImage',
         self._valueOf(image),
     )
-
-  def d_func(self) -> Optional[Q3DBarsWidgetItemPrivate]:
-    """
-    Calls Qt's 'Q3DBarsWidgetItemPrivate *Q3DBarsWidgetItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dbarswidgetitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[Q3DBarsWidgetItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DBarsWidgetItemPrivate *Q3DBarsWidgetItem::d_func()
-    address = self.uglySide.call('ritual_ZN17Q3DBarsWidgetItem6d_funcEv')
-    from . import Q3DBarsWidgetItemPrivate
-    return Q3DBarsWidgetItemPrivate._cuteAt(address)
-
-  def graphBars(self) -> Optional[QQuickGraphsBars]:
-    """
-    Calls Qt's 'QQuickGraphsBars *Q3DBarsWidgetItem::graphBars()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dbarswidgetitem.html#graphBars
-
-    Returns
-    -------
-
-    Optional[QQuickGraphsBars]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickGraphsBars *Q3DBarsWidgetItem::graphBars()
-    address = self.uglySide.call('ritual_ZN17Q3DBarsWidgetItem9graphBarsEv')
-    from ..QtGraphs import QQuickGraphsBars
-    return QQuickGraphsBars._cuteAt(address)

@@ -423,12 +423,6 @@ bool ritual_ZneRK16QCanvasBoxShadowS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QCanvasBoxShadow::QCanvasBoxShadow(QCanvasBoxShadowPrivate *p)
-extern "C" Q_DECL_EXPORT
-QCanvasBoxShadow *ritual_ZN16QCanvasBoxShadowC1EP23QCanvasBoxShadowPrivate(
-    QCanvasBoxShadowPrivate *p) {
-  return new QCanvasBoxShadow(p);
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QCanvasBoxShadow &a1)
@@ -464,11 +458,6 @@ QDebug *ritual_Zls6QDebugRK16QCanvasBoxShadow(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  void QCanvasBoxShadow::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QCanvasBoxShadow6detachEv(QCanvasBoxShadow *self) {
-  self->detach();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

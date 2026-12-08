@@ -67,21 +67,9 @@
     "ritual_ZN30QBluetoothDeviceDiscoveryAgent8canceledEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QBluetoothDeviceDiscoveryAgent6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK30QBluetoothDeviceDiscoveryAgent6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QBluetoothDeviceDiscoveryAgent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QBluetoothDeviceDiscoveryAgent": ["address"],
-    "ritual_get_30QBluetoothDeviceDiscoveryAgent5d_ptr": [
-      "address", "address"
-    ],
-    "ritual_set_30QBluetoothDeviceDiscoveryAgent5d_ptr": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QBluetoothDeviceDiscoveryAgent": ["address"]
   }
 }

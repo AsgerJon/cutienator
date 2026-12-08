@@ -3,6 +3,7 @@
 #include <QtQml/QtQml>
 #include <QtQml/qqmlparserstatus.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QQmlParserStatus that Python can take functions over in. Every QQmlParserStatus
 //  Python makes is one. Each function below asks the Python
@@ -29,20 +30,20 @@ public:
   //  void QQmlParserStatus::classBegin()
   void classBegin() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlParserStatusCall0 call = reinterpret_cast<CuteQQmlParserStatusCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlParserStatusCall0 cuteCall = reinterpret_cast<CuteQQmlParserStatusCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQmlParserStatus::componentComplete()
   void componentComplete() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlParserStatusCall1 call = reinterpret_cast<CuteQQmlParserStatusCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlParserStatusCall1 cuteCall = reinterpret_cast<CuteQQmlParserStatusCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -81,30 +82,6 @@ bool ritual_take_QQmlParserStatus(
     void *call) {
   return static_cast<CuteQQmlParserStatus *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member quintptr QQmlParserStatus::d
-extern "C" Q_DECL_EXPORT
-quintptr ritual_get_16QQmlParserStatus1d(QQmlParserStatus *self) {
-  return self->d;
-}
-
-//  writes the data member quintptr QQmlParserStatus::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QQmlParserStatus1d(
-    QQmlParserStatus *self,
-    quintptr value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlParserStatus, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

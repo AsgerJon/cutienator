@@ -47,7 +47,6 @@
     ],
     "ritual_ZN9QJSEngine14setInterruptedEb": ["nothing", "address", "bool"],
     "ritual_ZNK9QJSEngine13isInterruptedEv": ["bool", "address"],
-    "ritual_ZNK9QJSEngine6handleEv": ["address", "address"],
     "ritual_ZN9QJSEngine10throwErrorERK7QString": [
       "nothing", "address", "text"
     ],
@@ -64,53 +63,6 @@
       "nothing", "address", "text"
     ],
     "ritual_ZN9QJSEngine17uiLanguageChangedEv": ["nothing", "address"],
-    "ritual_ZN9QJSEngine15createPrimitiveE9QMetaTypePKv": [
-      "address", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine13createManagedE9QMetaTypePKv": [
-      "address", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine6createE9QMetaTypePKv": [
-      "address", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine16convertPrimitiveERK17QJSPrimitiveValue9QMetaTypePv": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValueiPv": [
-      "bool", "address", "int", "address"
-    ],
-    "ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValue9QMetaTypePv": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine9convertV2ERK8QJSValue9QMetaTypePv": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine13convertStringERK7QString9QMetaTypePv": [
-      "bool", "text", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine14convertVariantERK8QVariant9QMetaTypePv": [
-      "bool", "address", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine15convertMetaTypeE9QMetaTypePKvS0_Pv": [
-      "bool", "address", "address", "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine22convertQObjectToStringEP7QObject": [
-      "text", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine23convertDateTimeToStringERK9QDateTime": [
-      "text", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine23convertDateTimeToNumberERK9QDateTime": [
-      "double", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine21convertDateTimeToDateERK9QDateTime": [
-      "address", "address"
-    ],
-    "ritual_ZN9QJSEngineC1ER16QJSEnginePrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN9QJSEngine6d_funcEv": ["address", "address"],
-    "ritual_ZNK9QJSEngine6d_funcEv": ["address", "address"],
     "ritual_take_QJSEngine": ["bool", "address", "chars", "address"],
     "ritual_method_list_QJSEngine": ["address"],
     "ritual_drop_QJSEngine__QJSManagedValue": ["nothing", "address"],
@@ -239,8 +191,6 @@
     ],
     "ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_": [
       "text", "address", "address"
-    ],
-    "ritual_get_9QJSEngine10m_v4Engine": ["address", "address"],
-    "ritual_set_9QJSEngine10m_v4Engine": ["nothing", "address", "address"]
+    ]
   }
 }

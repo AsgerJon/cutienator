@@ -21,7 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPoint
   from ..QtWidgets import QWidget
-  from . import DomUI
 
 
 class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
@@ -33,9 +32,8 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerDnDItemInterface that has a ritual and that
-  Python can call so far, 6 names in all: 'domUi', 'widget', 'decoration',
-  'hotSpot', 'type', 'source'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 5 names in all: 'widget', 'decoration', 'hotSpot',
+  'type', 'source'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +44,7 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 12 functions Qt declares: 4 forbidden.
+  5 of the 12 functions Qt declares: 4 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -92,15 +90,21 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDesignerDnDItemInterface'
 
   #  The functions Qt calls itself that QDesignerDnDItemInterface is the
+  #  first to declare and that cannot be handed to Python yet, each as Qt
+  #  declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'domUi': (
+          'DomUI *QDesignerDnDItemInterface::domUi() const',
+      ),
+  }
+
+  #  The functions Qt calls itself that QDesignerDnDItemInterface is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
-      'domUi': (
-          ('_ZNK25QDesignerDnDItemInterface5domUiEv',
-           ('address', 'address', 'QtDesigner:DomUI'),
-           ()),
-      ),
       'widget': (
           ('_ZNK25QDesignerDnDItemInterface6widgetEv',
            ('address', 'address', 'QtWidgets:QWidget'),
@@ -139,25 +143,6 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @abstract
-  def domUi(self) -> Optional[DomUI]:
-    """
-    Qt's 'DomUI *QDesignerDnDItemInterface::domUi() const', an abstract
-    method: a class built on QDesignerDnDItemInterface writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdesignerdnditeminterface.html#domUi
-
-    Returns
-    -------
-
-    Optional[DomUI]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
 
   @abstract
   def widget(self) -> Optional[QWidget]:

@@ -11,21 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QSGTexturePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QSGTexturePrivate = WAIT['QSGTexturePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,7 +38,7 @@ class QSGDynamicTexture(QSGTexture):
 
   Every function of Qt's QSGDynamicTexture that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'tr', 'updateTexture'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +53,7 @@ class QSGDynamicTexture(QSGTexture):
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  3 of the 10 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -132,12 +125,6 @@ class QSGDynamicTexture(QSGTexture):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDynamicTexture'
-
-  #  What C++ makes a QSGDynamicTexture of, unasked, where a
-  #  QSGDynamicTexture is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QSGDynamicTexture is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QSGTexturePrivate',)
 
   #  A C++ QSGDynamicTexture Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -218,29 +205,6 @@ class QSGDynamicTexture(QSGTexture):
         'QtQuick', 'ritual_ZN17QSGDynamicTextureC1Ev',
     ))
 
-  @overload(QSGTexturePrivate)
-  def __init__(self, dd: QSGTexturePrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsgdynamictexture.html#QSGDynamicTexture
-
-    Parameters
-    ----------
-
-    dd : QSGTexturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)
-    self._noteCreation(QSGDynamicTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,16 +236,3 @@ class QSGDynamicTexture(QSGTexture):
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdynamictexture.html#updateTexture
     """
-
-
-#  Qt's 'QList<QSGDynamicTexture *>': the list of QSGDynamicTexture, which
-#  'QList[QSGDynamicTexture]' gives. It is made here, so that there is one as
-#  soon as there can be a QSGDynamicTexture.
-QList.createSpecialization(
-    QSGDynamicTexture, 'address',
-    make='ritual_list_make_QSGDynamicTexture_ptr',
-    add='ritual_list_add_QSGDynamicTexture_ptr',
-    size='ritual_list_size_QSGDynamicTexture_ptr',
-    at='ritual_list_at_QSGDynamicTexture_ptr',
-    drop='ritual_list_drop_QSGDynamicTexture_ptr',
-)

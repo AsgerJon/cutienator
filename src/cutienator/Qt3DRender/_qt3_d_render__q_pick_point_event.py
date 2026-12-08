@@ -61,8 +61,7 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
   What has no ritual
   ------------------
 
-  4 of the 12 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 12 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -281,7 +280,7 @@ class QPickPointEvent(Qt3DRender.QPickEvent):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QPickPointEventC1ERK7QPointFRK9QVector3DS6_'
         'fjNS_10QPickEvent7ButtonsEii',
-        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(position), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, pointIndex, button.value,
         buttons, modifiers,
     ))

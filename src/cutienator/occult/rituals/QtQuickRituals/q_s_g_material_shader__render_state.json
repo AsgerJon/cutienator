@@ -50,27 +50,11 @@
     "ritual_ZN17QSGMaterialShader11RenderState11uniformDataEv": [
       "address", "address"
     ],
-    "ritual_ZN17QSGMaterialShader11RenderState19resourceUpdateBatchEv": [
-      "address", "address"
-    ],
-    "ritual_ZN17QSGMaterialShader11RenderState3rhiEv": [
-      "address", "address"
-    ],
-    "ritual_ZN17QSGMaterialShader11RenderStateD1Ev": ["nothing", "address"],
     "ritual_ZN17QSGMaterialShader11RenderStateC1Ev": ["address"],
     "ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_": [
       "address", "address"
     ],
-    "ritual_get_17QSGMaterialShader11RenderState7m_dirty": ["int", "address"],
-    "ritual_set_17QSGMaterialShader11RenderState7m_dirty": [
-      "nothing", "address", "int"
-    ],
-    "ritual_get_17QSGMaterialShader11RenderState6m_data": [
-      "address", "address"
-    ],
-    "ritual_set_17QSGMaterialShader11RenderState6m_data": [
-      "nothing", "address", "address"
-    ],
+    "ritual_ZN17QSGMaterialShader11RenderStateD1Ev": ["nothing", "address"],
     "ritual_meta_type_QSGMaterialShader_RenderState": ["address"]
   }
 }

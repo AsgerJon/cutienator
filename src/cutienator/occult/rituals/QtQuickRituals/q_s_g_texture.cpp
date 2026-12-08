@@ -411,18 +411,7 @@ QString *ritual_ZN10QSGTexture2trEPKcS1_i(
   return new QString(QSGTexture::tr(s, c, n));
 }
 
-//  QSGTexturePrivate *QSGTexture::d_func()
-extern "C" Q_DECL_EXPORT
-QSGTexturePrivate *ritual_ZN10QSGTexture6d_funcEv(QSGTexture *self) {
-  return self->d_func();
-}
 
-//  const QSGTexturePrivate *QSGTexture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSGTexturePrivate *ritual_ZNK10QSGTexture6d_funcEv(
-    const QSGTexture *self) {
-  return self->d_func();
-}
 
 //  QSGTexture::QSGTexture()
 extern "C" Q_DECL_EXPORT
@@ -442,11 +431,6 @@ qint64 ritual_ZNK10QSGTexture13comparisonKeyEv(const QSGTexture *self) {
   return self->comparisonKey();
 }
 
-//  QRhiTexture *QSGTexture::rhiTexture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK10QSGTexture10rhiTextureEv(const QSGTexture *self) {
-  return self->rhiTexture();
-}
 
 //  QSize QSGTexture::textureSize() const
 extern "C" Q_DECL_EXPORT
@@ -479,24 +463,7 @@ bool ritual_ZNK10QSGTexture14isAtlasTextureEv(const QSGTexture *self) {
   return self->isAtlasTexture();
 }
 
-//  QSGTexture *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch
-//      *resourceUpdates) const
-extern "C" Q_DECL_EXPORT
-QSGTexture *ritual_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpdateBatch(
-    const QSGTexture *self,
-    QRhiResourceUpdateBatch *resourceUpdates) {
-  return self->removedFromAtlas(resourceUpdates);
-}
 
-//  void QSGTexture::commitTextureOperations(QRhi *rhi,
-//      QRhiResourceUpdateBatch *resourceUpdates)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhiResourceUpdateBatch(
-    QSGTexture *self,
-    QRhi *rhi,
-    QRhiResourceUpdateBatch *resourceUpdates) {
-  self->commitTextureOperations(rhi, resourceUpdates);
-}
 
 //  void QSGTexture::setMipmapFiltering(Filtering filter)
 extern "C" Q_DECL_EXPORT
@@ -591,12 +558,6 @@ void *ritual_ZNK10QSGTexture16resolveInterfaceEPKci(
   return self->resolveInterface(name, revision);
 }
 
-//  QSGTexture::QSGTexture(QSGTexturePrivate &dd)
-extern "C" Q_DECL_EXPORT
-QSGTexture *ritual_ZN10QSGTextureC1ER17QSGTexturePrivate(
-    QSGTexturePrivate *dd) {
-  return new CuteQSGTexture(*dd);
-}
 
 //  a Python function taken by a CuteQSGTexture, for the function named by
 //      the key

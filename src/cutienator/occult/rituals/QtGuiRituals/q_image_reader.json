@@ -92,8 +92,6 @@
     ],
     "ritual_ZN12QImageReader15allocationLimitEv": ["int"],
     "ritual_ZN12QImageReader18setAllocationLimitEi": ["nothing", "int"],
-    "ritual_get_12QImageReader1d": ["address", "address"],
-    "ritual_set_12QImageReader1d": ["nothing", "address", "address"],
     "ritual_meta_type_QImageReader": ["address"]
   }
 }

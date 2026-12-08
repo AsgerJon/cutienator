@@ -1272,27 +1272,8 @@ QVariant *ritual_ZN13QTextDocument12loadResourceEiRK4QUrl(
   return new QVariant(self->loadResource(type, *name));
 }
 
-//  QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QTextDocument *ritual_ZN13QTextDocumentC1ER20QTextDocumentPrivateP7QObject(
-    QTextDocumentPrivate *dd,
-    QObject *parent) {
-  return new CuteQTextDocument(*dd, parent);
-}
 
-//  QTextDocumentPrivate *QTextDocument::d_func()
-extern "C" Q_DECL_EXPORT
-QTextDocumentPrivate *ritual_ZN13QTextDocument6d_funcEv(
-    QTextDocument *self) {
-  return self->d_func();
-}
 
-//  const QTextDocumentPrivate *QTextDocument::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextDocumentPrivate *ritual_ZNK13QTextDocument6d_funcEv(
-    const QTextDocument *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQTextDocument, for the function named by
 //      the key

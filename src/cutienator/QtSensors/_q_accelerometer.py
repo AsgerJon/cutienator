@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAccelerometerPrivate, QAccelerometerReading
+  from . import QAccelerometerReading
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +40,9 @@ class QAccelerometer(QSensor):
   -----------
 
   Every function of Qt's QAccelerometer that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'accelerationMode',
-  'setAccelerationMode', 'reading', 'accelerationModeChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'accelerationMode',
+  'setAccelerationMode', 'reading', 'accelerationModeChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,13 +53,11 @@ class QAccelerometer(QSensor):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAccelerometer::~QAccelerometer()': the destructor: Python never
     removes a C++ QAccelerometer.
-  - Qt's 'const QAccelerometerPrivate *QAccelerometer::d_func() const': takes
-    in Python what 'QAccelerometerPrivate *QAccelerometer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -280,7 +278,7 @@ class QAccelerometer(QSensor):
     #  QAccelerometer::QAccelerometer(QObject *parent)
     self._noteCreation(QAccelerometer, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QAccelerometerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,21 +326,3 @@ class QAccelerometer(QSensor):
         'onModeE',
         accelerationMode.value,
     )
-
-  def d_func(self) -> Optional[QAccelerometerPrivate]:
-    """
-    Calls Qt's 'QAccelerometerPrivate *QAccelerometer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaccelerometer.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAccelerometerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAccelerometerPrivate *QAccelerometer::d_func()
-    address = self.uglySide.call('ritual_ZN14QAccelerometer6d_funcEv')
-    from . import QAccelerometerPrivate
-    return QAccelerometerPrivate._cuteAt(address)

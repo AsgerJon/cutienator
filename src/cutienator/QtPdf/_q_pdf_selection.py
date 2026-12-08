@@ -12,28 +12,14 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QClipboard
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QRectF
   from ..QtGui import QPolygonF
-  from . import QPdfSelectionPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QPdfSelectionPrivate = WAIT['QPdfSelectionPrivate']
-  QPolygonF = WAIT['QPolygonF']
-  QRectF = WAIT['QRectF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPdfSelection(CuteMixin, metaclass=MetaCute):
@@ -51,7 +37,7 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPdfSelection that has a ritual and that Python can
   call so far, 8 names in all: 'swap', 'isValid', 'bounds', 'text',
   'boundingRectangle', 'startIndex', 'endIndex', 'copyToClipboard'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +54,7 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 3 not a gap.
+  6 of the 19 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -95,12 +81,6 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfSelection'
-
-  #  What C++ makes a QPdfSelection of, unasked, where a QPdfSelection is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QPdfSelection is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QPdfSelectionPrivate',)
 
   #  Qt's '~QPdfSelection()'. Naming it makes this a value class: Python owns
   #  every C++ QPdfSelection behind a cute one, and removes it by this
@@ -243,88 +223,6 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     #  QPdfSelection::QPdfSelection(const QPdfSelection &other)
     self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other),
-    ))
-
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QPdfSelection::QPdfSelection()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#QPdfSelection
-    """
-    #  QPdfSelection::QPdfSelection()
-    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN13QPdfSelectionC1Ev',
-    ))
-
-  @overload(str, QList[QPolygonF], QRectF, int, int)
-  def __init__(
-      self,
-      text: str,
-      bounds: QList[QPolygonF],
-      boundingRect: QRectF,
-      startIndex: int,
-      endIndex: int,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QPdfSelection::QPdfSelection(const
-    QString &text, QList<QPolygonF> bounds, QRectF boundingRect, int
-    startIndex, int endIndex)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#QPdfSelection
-
-    Parameters
-    ----------
-
-    text : str
-      Passed on as it is: a QString is made of it for the call.
-
-    bounds : QList[QPolygonF]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-
-    boundingRect : QRectF
-      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
-      own.
-
-    startIndex : int
-      Passed on as it is.
-
-    endIndex : int
-      Passed on as it is.
-    """
-    #  QPdfSelection::QPdfSelection(const QString &text, QList<QPolygonF>
-    #      bounds, QRectF boundingRect, int startIndex, int endIndex)
-    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
-        'QtPdf',
-        'ritual_ZN13QPdfSelectionC1ERK7QString5QListI9QPolygonFE6QRectFii',
-        text, self._valueOf(bounds), self._valueOf(boundingRect), startIndex,
-        endIndex,
-    ))
-
-  @overload(QPdfSelectionPrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QPdfSelectionPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPdfSelection::QPdfSelection(QPdfSelectionPrivate *d)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#QPdfSelection
-
-    Parameters
-    ----------
-
-    d : Optional[QPdfSelectionPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPdfSelection::QPdfSelection(QPdfSelectionPrivate *d)
-    self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate',
-        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

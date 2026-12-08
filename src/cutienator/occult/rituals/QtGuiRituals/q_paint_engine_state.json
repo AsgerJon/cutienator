@@ -28,9 +28,9 @@
     "ritual_ZNK17QPaintEngineState17penNeedsResolvingEv": [
       "bool", "address"
     ],
-    "ritual_ZN17QPaintEngineStateD1Ev": ["nothing", "address"],
     "ritual_ZN17QPaintEngineStateC1Ev": ["address"],
     "ritual_ZN17QPaintEngineStateC1ERKS_": ["address", "address"],
+    "ritual_ZN17QPaintEngineStateD1Ev": ["nothing", "address"],
     "ritual_get_17QPaintEngineState10dirtyFlags": ["int", "address"],
     "ritual_set_17QPaintEngineState10dirtyFlags": [
       "nothing", "address", "int"

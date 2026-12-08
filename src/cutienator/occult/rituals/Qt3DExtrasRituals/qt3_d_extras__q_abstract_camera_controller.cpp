@@ -410,14 +410,6 @@ Qt3DExtras::QAbstractCameraController *ritual_ZN10Qt3DExtras25QAbstractCameraCon
   return new CuteQt3DExtras_QAbstractCameraController(parent);
 }
 
-//  Qt3DExtras::QAbstractCameraController::QAbstractCameraController(QAbstrac
-//      tCameraControllerPrivate &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QAbstractCameraController *ritual_ZN10Qt3DExtras25QAbstractCameraControllerC1ERNS_32QAbstractCameraControllerPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DExtras::QAbstractCameraControllerPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DExtras_QAbstractCameraController(*dd, parent);
-}
 
 //  Qt3DInput::QKeyboardDevice
 //      *Qt3DExtras::QAbstractCameraController::keyboardDevice() const
@@ -435,31 +427,8 @@ Qt3DInput::QMouseDevice *ritual_ZNK10Qt3DExtras25QAbstractCameraController11mous
   return self->mouseDevice();
 }
 
-//  void Qt3DExtras::QAbstractCameraController::moveCamera(const InputState
-//      &state, float dt)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DExtras25QAbstractCameraController10moveCameraERKNS0_10InputStateEf(
-    Qt3DExtras::QAbstractCameraController *self,
-    const Qt3DExtras::QAbstractCameraController::InputState *state,
-    float dt) {
-  self->moveCamera(*state, dt);
-}
 
-//  QAbstractCameraControllerPrivate
-//      *Qt3DExtras::QAbstractCameraController::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QAbstractCameraControllerPrivate *ritual_ZN10Qt3DExtras25QAbstractCameraController6d_funcEv(
-    Qt3DExtras::QAbstractCameraController *self) {
-  return self->d_func();
-}
 
-//  const QAbstractCameraControllerPrivate
-//      *Qt3DExtras::QAbstractCameraController::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::QAbstractCameraControllerPrivate *ritual_ZNK10Qt3DExtras25QAbstractCameraController6d_funcEv(
-    const Qt3DExtras::QAbstractCameraController *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DExtras_QAbstractCameraController,
 //      for the function named by the key

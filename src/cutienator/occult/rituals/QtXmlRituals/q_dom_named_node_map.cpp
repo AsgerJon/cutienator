@@ -142,12 +142,6 @@ bool ritual_ZNK16QDomNamedNodeMap8containsERK7QString(
   return self->contains(*name);
 }
 
-//  QDomNamedNodeMap::QDomNamedNodeMap(QDomNamedNodeMapPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomNamedNodeMap *ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate(
-    QDomNamedNodeMapPrivate *a0) {
-  return new QDomNamedNodeMap(a0);
-}
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
@@ -159,20 +153,7 @@ QDomNamedNodeMap *ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate(
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
 
-//  reads the data member QDomNamedNodeMapPrivate * QDomNamedNodeMap::impl
-extern "C" Q_DECL_EXPORT
-QDomNamedNodeMapPrivate *ritual_get_16QDomNamedNodeMap4impl(
-    QDomNamedNodeMap *self) {
-  return self->impl;
-}
 
-//  writes the data member QDomNamedNodeMapPrivate * QDomNamedNodeMap::impl
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QDomNamedNodeMap4impl(
-    QDomNamedNodeMap *self,
-    QDomNamedNodeMapPrivate *value) {
-  self->impl = value;
-}
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)

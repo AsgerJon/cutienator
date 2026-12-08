@@ -1,19 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtScxml/qscxmlexecutablecontent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtScxml/qscxmlexecutablecontent.h>
-
-//  QScxmlExecutableContent::ParameterInfo::~ParameterInfo()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN23QScxmlExecutableContent13ParameterInfoD1Ev(
-    QScxmlExecutableContent::ParameterInfo *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QScxmlExecutableContent::ParameterInfo::ParameterInfo()
 extern "C" Q_DECL_EXPORT
@@ -27,6 +16,13 @@ extern "C" Q_DECL_EXPORT
 QScxmlExecutableContent::ParameterInfo *ritual_ZN23QScxmlExecutableContent13ParameterInfoC1ERKS0_(
     const QScxmlExecutableContent::ParameterInfo *other) {
   return new QScxmlExecutableContent::ParameterInfo(*other);
+}
+
+//  QScxmlExecutableContent::ParameterInfo::~ParameterInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QScxmlExecutableContent13ParameterInfoD1Ev(
+    QScxmlExecutableContent::ParameterInfo *self) {
+  delete self;
 }
 
 //  reads the data member StringId
@@ -80,6 +76,13 @@ void ritual_set_23QScxmlExecutableContent13ParameterInfo8location(
   self->location = value;
 }
 
+//  the QMetaType of QScxmlExecutableContent::ParameterInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScxmlExecutableContent_ParameterInfo() {
+  return new QMetaType(QMetaType::fromType<QScxmlExecutableContent::ParameterInfo>());
+}
+
 //  QList<QScxmlExecutableContent::ParameterInfo>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QScxmlExecutableContent::ParameterInfo> *ritual_list_make_QScxmlExecutableContent__ParameterInfo() {
@@ -116,19 +119,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScxmlExecutableContent__ParameterInfo(
     QList<QScxmlExecutableContent::ParameterInfo> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QScxmlExecutableContent::ParameterInfo, as
-//      QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScxmlExecutableContent_ParameterInfo() {
-  return new QMetaType(QMetaType::fromType<QScxmlExecutableContent::ParameterInfo>());
 }
 
 //  the QMetaType of QList<QScxmlExecutableContent::ParameterInfo>, as

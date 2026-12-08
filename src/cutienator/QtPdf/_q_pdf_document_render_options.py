@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,10 +42,7 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
   Python can call so far, 9 names in all: 'rotation', 'setRotation',
   'renderFlags', 'setRenderFlags', 'scaledClipRect', 'setScaledClipRect',
   'scaledSize', 'setScaledSize', '__eq__'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QPdfDocumentRenderOptions
-  that Python can read are attributes, 6 in all: 'm_clipRect',
-  'm_scaledSize', 'm_renderFlags', 'm_rotation', 'm_reserved', 'm_reserved2';
-  see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,94 +122,12 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPdfDocumentRenderOptions, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_clipRect = Field()
-  m_scaledSize = Field()
-  m_renderFlags = Field()
-  m_rotation = Field()
-  m_reserved = Field()
-  m_reserved2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_clipRect.GET
-  def _getM_clipRect(self) -> QRect:
-    """
-    Reads Qt's data member 'QRect QPdfDocumentRenderOptions::m_clipRect' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QPdfDocumentRenderOptions. It keeps this object
-    alive while it is held.
-    """
-    #  reads the data member QRect QPdfDocumentRenderOptions::m_clipRect
-    address = self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions10m_clipRect',
-    )
-    from ..QtCore import QRect
-    return QRect._cuteInside(address, self)
-
-  @m_scaledSize.GET
-  def _getM_scaledSize(self) -> QSize:
-    """
-    Reads Qt's data member 'QSize QPdfDocumentRenderOptions::m_scaledSize' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QPdfDocumentRenderOptions. It keeps this object
-    alive while it is held.
-    """
-    #  reads the data member QSize QPdfDocumentRenderOptions::m_scaledSize
-    address = self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions12m_scaledSize',
-    )
-    from ..QtCore import QSize
-    return QSize._cuteInside(address, self)
-
-  @m_renderFlags.GET
-  def _getM_renderFlags(self) -> int:
-    """
-    Reads Qt's data member 'quint32
-    QPdfDocumentRenderOptions::m_renderFlags'.
-    """
-    #  reads the data member quint32 QPdfDocumentRenderOptions::m_renderFlags
-    return self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions13m_renderFlags',
-    )
-
-  @m_rotation.GET
-  def _getM_rotation(self) -> int:
-    """
-    Reads Qt's data member 'quint32 QPdfDocumentRenderOptions::m_rotation'.
-    """
-    #  reads the data member quint32 QPdfDocumentRenderOptions::m_rotation
-    return self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions10m_rotation',
-    )
-
-  @m_reserved.GET
-  def _getM_reserved(self) -> int:
-    """
-    Reads Qt's data member 'quint32 QPdfDocumentRenderOptions::m_reserved'.
-    """
-    #  reads the data member quint32 QPdfDocumentRenderOptions::m_reserved
-    return self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions10m_reserved',
-    )
-
-  @m_reserved2.GET
-  def _getM_reserved2(self) -> int:
-    """
-    Reads Qt's data member 'quint32 QPdfDocumentRenderOptions::m_reserved2'.
-    """
-    #  reads the data member quint32 QPdfDocumentRenderOptions::m_reserved2
-    return self.uglySide.call(
-        'ritual_get_25QPdfDocumentRenderOptions11m_reserved2',
-    )
 
   def rotation(self) -> Rotation:
     """
@@ -296,90 +209,6 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_clipRect.SET
-  def _setM_clipRect(self, value: QRect) -> None:
-    """
-    Writes Qt's data member 'QRect QPdfDocumentRenderOptions::m_clipRect'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QRect
-    if not isinstance(value, QRect):
-      raise TypeException('m_clipRect', value, QRect)
-    #  writes the data member QRect QPdfDocumentRenderOptions::m_clipRect
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions10m_clipRect',
-        self._valueOf(value),
-    )
-
-  @m_scaledSize.SET
-  def _setM_scaledSize(self, value: QSize) -> None:
-    """
-    Writes Qt's data member 'QSize QPdfDocumentRenderOptions::m_scaledSize'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QSize
-    if not isinstance(value, QSize):
-      raise TypeException('m_scaledSize', value, QSize)
-    #  writes the data member QSize QPdfDocumentRenderOptions::m_scaledSize
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions12m_scaledSize',
-        self._valueOf(value),
-    )
-
-  @m_renderFlags.SET
-  def _setM_renderFlags(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint32
-    QPdfDocumentRenderOptions::m_renderFlags'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_renderFlags', value, int)
-    #  writes the data member quint32
-    #      QPdfDocumentRenderOptions::m_renderFlags
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions13m_renderFlags', value,
-    )
-
-  @m_rotation.SET
-  def _setM_rotation(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint32 QPdfDocumentRenderOptions::m_rotation'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_rotation', value, int)
-    #  writes the data member quint32 QPdfDocumentRenderOptions::m_rotation
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions10m_rotation', value,
-    )
-
-  @m_reserved.SET
-  def _setM_reserved(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint32 QPdfDocumentRenderOptions::m_reserved'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_reserved', value, int)
-    #  writes the data member quint32 QPdfDocumentRenderOptions::m_reserved
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions10m_reserved', value,
-    )
-
-  @m_reserved2.SET
-  def _setM_reserved2(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint32 QPdfDocumentRenderOptions::m_reserved2'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_reserved2', value, int)
-    #  writes the data member quint32 QPdfDocumentRenderOptions::m_reserved2
-    self.uglySide.call(
-        'ritual_set_25QPdfDocumentRenderOptions11m_reserved2', value,
-    )
 
   @overload(Rotation)
   def setRotation(self, r: Rotation) -> None:

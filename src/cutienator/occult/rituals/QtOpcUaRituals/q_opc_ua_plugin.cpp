@@ -8,6 +8,7 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QOpcUaPlugin that Python can take functions over in. Every QOpcUaPlugin
 //  Python makes is one. Each function below asks the Python
@@ -275,6 +276,12 @@ QString *ritual_ZN12QOpcUaPlugin2trEPKcS1_i(
   return new QString(QOpcUaPlugin::tr(s, c, n));
 }
 
+//  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QOpcUaPlugin *ritual_ZN12QOpcUaPluginC1EP7QObject(QObject *parent) {
+  return new CuteQOpcUaPlugin(parent);
+}
+
 //  QOpcUaPlugin::~QOpcUaPlugin()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QOpcUaPluginD1Ev(QOpcUaPlugin *self) {
@@ -306,20 +313,6 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QOpcUaPlugin() {
   return &QOpcUaPlugin::staticMetaObject;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QOpcUaPlugin *ritual_ZN12QOpcUaPluginC1EP7QObject(QObject *parent) {
-  return new CuteQOpcUaPlugin(parent);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  QMultiHash<QString, QOpcUaPlugin *>: QMultiHash<QString, QOpcUaPlugin
 //      *>()
@@ -383,12 +376,6 @@ void ritual_map_drop_QMultiHash_QString_QOpcUaPlugin_ptr(
     QMultiHash<QString, QOpcUaPlugin *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QMultiHash<QString, QOpcUaPlugin *>, as
 //      QMetaType::fromType gives it

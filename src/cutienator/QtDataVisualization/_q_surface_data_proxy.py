@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional, Tuple, Union
 
   from ..QtCore import QList, QMetaObject, QPoint
-  from . import QSurface3DSeries, QSurfaceDataItem, QSurfaceDataProxyPrivate
+  from . import QSurface3DSeries, QSurfaceDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +31,6 @@ else:
   QPoint = WAIT['QPoint']
   QSurface3DSeries = WAIT['QtDataVisualization:QSurface3DSeries']
   QSurfaceDataItem = WAIT['QtDataVisualization:QSurfaceDataItem']
-  QSurfaceDataProxyPrivate = WAIT['QtDataVisualization:QSurfaceDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -315,25 +314,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     )
     from . import QSurfaceDataItem
     return QSurfaceDataItem._cuteAt(address)
-
-  def dptrc(self) -> Optional[QSurfaceDataProxyPrivate]:
-    """
-    Calls Qt's 'const QSurfaceDataProxyPrivate *QSurfaceDataProxy::dptrc()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QSurfaceDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QSurfaceDataProxyPrivate *QSurfaceDataProxy::dptrc() const
-    address = self.uglySide.call('ritual_ZNK17QSurfaceDataProxy5dptrcEv')
-    from . import QSurfaceDataProxyPrivate
-    return QSurfaceDataProxyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,44 +599,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QSurfaceDataProxyPrivate)
-  @overload(QSurfaceDataProxyPrivate, QObject)
-  @overload(QSurfaceDataProxyPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QSurfaceDataProxyPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate *d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsurfacedataproxy.html#QSurfaceDataProxy
-
-    Parameters
-    ----------
-
-    d : Optional[QSurfaceDataProxyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate *d,
-    #      QObject *parent)
-    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN17QSurfaceDataProxyC1EP24QSurfaceDataProxyPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -679,7 +621,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -976,24 +918,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         'ritual_ZN17QSurfaceDataProxy13seriesChangedEP16QSurface3DSeries',
         self._addressOf(series),
     )
-
-  def dptr(self) -> Optional[QSurfaceDataProxyPrivate]:
-    """
-    Calls Qt's 'QSurfaceDataProxyPrivate *QSurfaceDataProxy::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#dptr
-
-    Returns
-    -------
-
-    Optional[QSurfaceDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSurfaceDataProxyPrivate *QSurfaceDataProxy::dptr()
-    address = self.uglySide.call('ritual_ZN17QSurfaceDataProxy4dptrEv')
-    from . import QSurfaceDataProxyPrivate
-    return QSurfaceDataProxyPrivate._cuteAt(address)
 
   @overload(list)
   @overload(tuple)

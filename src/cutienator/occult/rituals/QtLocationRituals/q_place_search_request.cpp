@@ -1,45 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplacesearchrequest.h, Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplacesearchrequest.h>
 #include <QtCore/qstring.h>
 #include <QtLocation/qplacecategory.h>
 #include <QtPositioning/qgeoshape.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/qplacesearchrequest.h>
-#include <QtLocation/private/qplacesearchrequest_p.h>
-#include <QtPositioning/qgeocoordinate.h>
-#include <QtPositioning/qgeoshape.h>
-#include <QtLocation/QPlaceCategory>
-#include <QtCore/QSharedData>
-#include <QtCore/QList>
-#include <QtCore/QVariant>
-#include <QtCore/QDebug>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source, because Qt's library carries it under no name.
-//  Copyright (C) The Qt Company Ltd. It stays under the license
-//  of each file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
-//      GPL-3.0-only
-//  Each function is as Qt wrote it, with the word
-//  'inline' put before it where Qt did not write it.
-
-//  from ../qtlocation/src/location/places/qplacesearchrequest.cpp, line 348, as _ZN19QPlaceSearchRequest6d_funcEv
-inline QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()
-{
-    return static_cast<QPlaceSearchRequestPrivate *>(d_ptr.data());
-}
-
-//  from ../qtlocation/src/location/places/qplacesearchrequest.cpp, line 353, as _ZNK19QPlaceSearchRequest6d_funcEv
-inline const QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func() const
-{
-    return static_cast<const QPlaceSearchRequestPrivate *>(d_ptr.constData());
-}
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QPlaceSearchRequest::QPlaceSearchRequest()
 extern "C" Q_DECL_EXPORT
@@ -249,34 +216,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QPlaceSearchRequest5clearEv(QPlaceSearchRequest *self) {
   self->clear();
 }
-
-//  bool QPlaceSearchRequest::isEqual(const QPlaceSearchRequest &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK19QPlaceSearchRequest7isEqualERKS_(
-    const QPlaceSearchRequest *self,
-    const QPlaceSearchRequest *other) {
-  return self->isEqual(*other);
-}
-
-//  QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()
-extern "C" Q_DECL_EXPORT
-QPlaceSearchRequestPrivate *ritual_ZN19QPlaceSearchRequest6d_funcEv(
-    QPlaceSearchRequest *self) {
-  return self->d_func();
-}
-
-//  const QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPlaceSearchRequestPrivate *ritual_ZNK19QPlaceSearchRequest6d_funcEv(
-    const QPlaceSearchRequest *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPlaceSearchRequest, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

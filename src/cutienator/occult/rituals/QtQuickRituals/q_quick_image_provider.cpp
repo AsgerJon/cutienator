@@ -112,10 +112,10 @@ public:
   //  ImageType QQuickImageProvider::imageType() const
   QQmlImageProviderBase::ImageType imageType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall0 call = reinterpret_cast<CuteQQuickImageProviderCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QQmlImageProviderBase::ImageType>(given);
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall0 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QQmlImageProviderBase::ImageType>(cuteGiven);
     }
     return QQuickImageProvider::imageType();
   }
@@ -123,10 +123,10 @@ public:
   //  Flags QQuickImageProvider::flags() const
   QQmlImageProviderBase::Flags flags() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall1 call = reinterpret_cast<CuteQQuickImageProviderCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QQmlImageProviderBase::Flag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall1 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QQmlImageProviderBase::Flag>::fromInt(cuteGiven);
     }
     return QQuickImageProvider::flags();
   }
@@ -138,10 +138,10 @@ public:
       QSize *size,
       const QSize &requestedSize) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall2 call = reinterpret_cast<CuteQQuickImageProviderCall2>(taken[2]);
-      const QImage * given = call(this, &id, size, &requestedSize, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall2 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall2>(taken[2]);
+      const QImage * cuteGiven = cuteCall(this, &id, size, &requestedSize, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickImageProvider::requestImage(id, size, requestedSize);
   }
@@ -153,10 +153,10 @@ public:
       QSize *size,
       const QSize &requestedSize) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall3 call = reinterpret_cast<CuteQQuickImageProviderCall3>(taken[3]);
-      const QPixmap * given = call(this, &id, size, &requestedSize, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall3 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall3>(taken[3]);
+      const QPixmap * cuteGiven = cuteCall(this, &id, size, &requestedSize, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickImageProvider::requestPixmap(id, size, requestedSize);
   }
@@ -168,10 +168,10 @@ public:
       QSize *size,
       const QSize &requestedSize) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall4 call = reinterpret_cast<CuteQQuickImageProviderCall4>(taken[4]);
-      void * given = call(this, &id, size, &requestedSize, &handled);
-      if (handled) return static_cast<QQuickTextureFactory *>(given);
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall4 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &id, size, &requestedSize, &cuteHandled);
+      if (cuteHandled) return static_cast<QQuickTextureFactory *>(cuteGiven);
     }
     return QQuickImageProvider::requestTexture(id, size, requestedSize);
   }
@@ -180,10 +180,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall5 call = reinterpret_cast<CuteQQuickImageProviderCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall5 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -193,10 +193,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall6 call = reinterpret_cast<CuteQQuickImageProviderCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall6 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -206,10 +206,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall7 call = reinterpret_cast<CuteQQuickImageProviderCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall7 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -219,10 +219,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall8 call = reinterpret_cast<CuteQQuickImageProviderCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall8 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -232,10 +232,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall9 call = reinterpret_cast<CuteQQuickImageProviderCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall9 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -245,10 +245,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall10 call = reinterpret_cast<CuteQQuickImageProviderCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall10 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -258,10 +258,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQuickImageProviderCall11 call = reinterpret_cast<CuteQQuickImageProviderCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickImageProviderCall11 cuteCall = reinterpret_cast<CuteQQuickImageProviderCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -487,24 +487,4 @@ QQuickTextureFactory *ritual_own_ZN19QQuickImageProvider14requestTextureERK7QStr
       *id,
       size,
       *requestedSize);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QQuickImageProviderPrivate * QQuickImageProvider::d
-extern "C" Q_DECL_EXPORT
-QQuickImageProviderPrivate *ritual_get_19QQuickImageProvider1d(
-    QQuickImageProvider *self) {
-  return self->d;
-}
-
-//  writes the data member QQuickImageProviderPrivate *
-//      QQuickImageProvider::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QQuickImageProvider1d(
-    QQuickImageProvider *self,
-    QQuickImageProviderPrivate *value) {
-  self->d = value;
 }

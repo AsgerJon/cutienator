@@ -119,9 +119,6 @@ class QWaylandOutput(QWaylandObject):
     its docstring says why.
   """
 
-  #  The enums Qt writes inside QWaylandOutput, each a class in here as in
-  #  C++, and the names Qt has for the combinations of its flags enums.
-
   class QmlIsUncreatable(CuteNum, scoped=True):
     """
     The enum 'QWaylandOutput::QmlIsUncreatable' of Qt, with the 1 names Qt
@@ -130,6 +127,9 @@ class QWaylandOutput(QWaylandObject):
     """
 
     yes = Kee[int](1)
+
+  #  The enums Qt writes inside QWaylandOutput, each a class in here as in
+  #  C++, and the names Qt has for the combinations of its flags enums.
 
   class Subpixel(CuteNum):
     """
@@ -856,22 +856,6 @@ class QWaylandOutput(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandOutputPrivate *QWaylandOutput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandOutputPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandOutputPrivate *QWaylandOutput::d_func()
-    return self.uglySide.call('ritual_ZN14QWaylandOutput6d_funcEv')
 
   @overload(QWaylandOutputMode)
   @overload(QWaylandOutputMode, bool)

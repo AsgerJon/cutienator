@@ -1299,7 +1299,7 @@ class QWebEngineProfile(QObject):
     #  QWebEngineProfile::QWebEngineProfile(QObject *parent)
     self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN17QWebEngineProfileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(str)
@@ -1329,46 +1329,7 @@ class QWebEngineProfile(QObject):
     self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN17QWebEngineProfileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(int)
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      a0: Optional[int],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineprofile.html#QWebEngineProfile
-
-    Parameters
-    ----------
-
-    a0 : Optional[int]
-      The address of a 'QWebEngineProfilePrivate', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
-    #      QObject *parent)
-    self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN17QWebEngineProfileC1EP24QWebEngineProfilePrivateP7QObjec'
-        't',
-        a0, self._addressOf(parent, 'QObject'),
+        name, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1617,36 +1578,6 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile23clearHttpCacheCompletedEv',
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEngineProfilePrivate *QWebEngineProfile::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebengineprofile.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEngineProfilePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWebEngineProfilePrivate *QWebEngineProfile::d_func()
-    return self.uglySide.call('ritual_ZN17QWebEngineProfile6d_funcEv')
-
-  @staticmethod
-  def notificationPresenter(*__, **_) -> Never:
-    """
-    Qt's 'std::function<void (std::unique_ptr<QWebEngineNotification>)>
-    QWebEngineProfile::notificationPresenter()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfile.notificationPresenter' has no cute function "
-        "yet. Qt's 'std::function<void "
-        "(std::unique_ptr<QWebEngineNotification>)> "
-        "QWebEngineProfile::notificationPresenter()': gives a type Python "
-        "has no way to take yet.")
 
   @overload(QUrl, int, object)
   def requestIconForIconURL(

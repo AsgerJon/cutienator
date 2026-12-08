@@ -9,10 +9,9 @@ QQmlTypeNotAvailable binding of the Qt C++
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-
 from worktoy.keenum import Kee
-
 from ..cute import CuteNum
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,9 +70,6 @@ class QQmlTypeNotAvailable(QObject):
     meta-object its ritual file holds: its class name is Qt's, but Qt's
     library, casting it to its own QQmlTypeNotAvailable, does not find one.
   """
-
-  #  The enums Qt writes inside QQmlTypeNotAvailable, each a class in here as
-  #  in C++, and the names Qt has for the combinations of its flags enums.
 
   class QmlIsUncreatable(CuteNum, scoped=True):
     """

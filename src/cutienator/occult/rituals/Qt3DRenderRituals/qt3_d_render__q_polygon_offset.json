@@ -39,10 +39,6 @@
     "ritual_ZN10Qt3DRender14QPolygonOffset17depthStepsChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender14QPolygonOffset6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QPolygonOffset6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QPolygonOffset": [
       "bool", "address", "chars", "address"
     ],

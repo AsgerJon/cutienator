@@ -87,10 +87,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPanGestureCall0 call = reinterpret_cast<CuteQPanGestureCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPanGestureCall0 cuteCall = reinterpret_cast<CuteQPanGestureCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPanGestureCall1 call = reinterpret_cast<CuteQPanGestureCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPanGestureCall1 cuteCall = reinterpret_cast<CuteQPanGestureCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +113,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPanGestureCall2 call = reinterpret_cast<CuteQPanGestureCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPanGestureCall2 cuteCall = reinterpret_cast<CuteQPanGestureCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPanGestureCall3 call = reinterpret_cast<CuteQPanGestureCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPanGestureCall3 cuteCall = reinterpret_cast<CuteQPanGestureCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPanGestureCall4 call = reinterpret_cast<CuteQPanGestureCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPanGestureCall4 cuteCall = reinterpret_cast<CuteQPanGestureCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPanGestureCall5 call = reinterpret_cast<CuteQPanGestureCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPanGestureCall5 cuteCall = reinterpret_cast<CuteQPanGestureCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPanGestureCall6 call = reinterpret_cast<CuteQPanGestureCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPanGestureCall6 cuteCall = reinterpret_cast<CuteQPanGestureCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -255,19 +255,6 @@ QString *ritual_ZN11QPanGesture2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QPanGesture::tr(s, c, n));
-}
-
-//  QPanGesturePrivate *QPanGesture::d_func()
-extern "C" Q_DECL_EXPORT
-QPanGesturePrivate *ritual_ZN11QPanGesture6d_funcEv(QPanGesture *self) {
-  return self->d_func();
-}
-
-//  const QPanGesturePrivate *QPanGesture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPanGesturePrivate *ritual_ZNK11QPanGesture6d_funcEv(
-    const QPanGesture *self) {
-  return self->d_func();
 }
 
 //  QPanGesture::QPanGesture(QObject *parent)

@@ -100,10 +100,10 @@ public:
   //  bool QWebEngineExtensionManager::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall0 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall0>(taken[0]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall0 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWebEngineExtensionManager::event(e);
   }
@@ -114,10 +114,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall1 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall1 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall2 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall2 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall3 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall3 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall4 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall4 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall5 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall5 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -179,10 +179,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWebEngineExtensionManagerCall6 call = reinterpret_cast<CuteQWebEngineExtensionManagerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineExtensionManagerCall6 cuteCall = reinterpret_cast<CuteQWebEngineExtensionManagerCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -383,14 +383,6 @@ bool ritual_ZN26QWebEngineExtensionManager5eventEP6QEvent(
   return self->event(e);
 }
 
-//  QWebEngineExtensionManager::QWebEngineExtensionManager(QtWebEngineCore::E
-//      xtensionManager *d)
-extern "C" Q_DECL_EXPORT
-QWebEngineExtensionManager *ritual_ZN26QWebEngineExtensionManagerC1EPN15QtWebEngineCore16ExtensionManagerE(
-    QtWebEngineCore::ExtensionManager *d) {
-  return new CuteQWebEngineExtensionManager(d);
-}
-
 //  a Python function taken by a CuteQWebEngineExtensionManager, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -415,31 +407,6 @@ bool ritual_own_ZN26QWebEngineExtensionManager5eventEP6QEvent(
     QEvent *e) {
   return static_cast<OwnQWebEngineExtensionManager *>(self)->OwnQWebEngineExtensionManager::event(
       e);
-}
-
-#endif  // QT_CONFIG(webengine_extensions)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(webengine_extensions)
-
-//  reads the data member QtWebEngineCore::ExtensionManager *
-//      QWebEngineExtensionManager::d_ptr
-extern "C" Q_DECL_EXPORT
-QtWebEngineCore::ExtensionManager *ritual_get_26QWebEngineExtensionManager5d_ptr(
-    QWebEngineExtensionManager *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QtWebEngineCore::ExtensionManager *
-//      QWebEngineExtensionManager::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_26QWebEngineExtensionManager5d_ptr(
-    QWebEngineExtensionManager *self,
-    QtWebEngineCore::ExtensionManager *value) {
-  self->d_ptr = value;
 }
 
 #endif  // QT_CONFIG(webengine_extensions)

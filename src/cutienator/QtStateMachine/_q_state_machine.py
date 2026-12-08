@@ -157,10 +157,7 @@ class QStateMachine(QState):
 
     Every function of Qt's QStateMachine::SignalEvent that has a ritual and
     that Python can call so far, 3 names in all: 'sender', 'signalIndex',
-    'arguments'. It can be made from Python, in 2 ways; see '__init__'. The
-    data members of Qt's QStateMachine::SignalEvent that Python can read are
-    attributes, 3 in all: 'm_sender', 'm_signalIndex', 'm_arguments'; see the
-    section 'NAMESPACE'.
+    'arguments'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -212,11 +209,6 @@ class QStateMachine(QState):
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN13QStateMachine11SignalEventD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QStateMachine::SignalEvent, each read and
     #  written by rituals of its own. A member that is a value of a class is
     #  read in place: what reading it gives stands for the member itself, so
@@ -224,14 +216,10 @@ class QStateMachine(QState):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     m_sender = Field()
+
     m_signalIndex = Field()
+
     m_arguments = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @m_sender.GET
     def _getM_sender(self) -> Optional[QObject]:
@@ -272,6 +260,18 @@ class QStateMachine(QState):
       )
       from ..QtCore import QVariant
       return QList[QVariant]._cuteInside(address, self)
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def sender(self) -> Optional[QObject]:
       """
@@ -327,10 +327,6 @@ class QStateMachine(QState):
       from ..QtCore import QVariant
       return QList[QVariant]._cuteOwning(address)
 
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     @m_sender.SET
     def _setM_sender(self, value: QObject) -> None:
       """
@@ -380,6 +376,10 @@ class QStateMachine(QState):
           'ritual_set_13QStateMachine11SignalEvent11m_arguments',
           self._valueOf(value),
       )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,8 +443,7 @@ class QStateMachine(QState):
           'QtStateMachine',
           'ritual_ZN13QStateMachine11SignalEventC1EP7QObjectiRK5QListI8QVar'
           'iantE',
-          self._addressOf(sender, 'QObject'), signalIndex,
-          self._valueOf(arguments),
+          self._addressOf(sender), signalIndex, self._valueOf(arguments),
       ))
 
     @overload(THIS)
@@ -509,9 +508,7 @@ class QStateMachine(QState):
 
     Every function of Qt's QStateMachine::WrappedEvent that has a ritual and
     that Python can call so far, 2 names in all: 'object', 'event'. It can be
-    made from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QStateMachine::WrappedEvent that Python can read are attributes, 2 in
-    all: 'm_object', 'm_event'; see the section 'NAMESPACE'.
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -562,11 +559,6 @@ class QStateMachine(QState):
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN13QStateMachine12WrappedEventD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QStateMachine::WrappedEvent, each read and
     #  written by rituals of its own. A member that is a value of a class is
     #  read in place: what reading it gives stands for the member itself, so
@@ -574,13 +566,8 @@ class QStateMachine(QState):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     m_object = Field()
+
     m_event = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @m_object.GET
     def _getM_object(self) -> Optional[QObject]:
@@ -606,6 +593,18 @@ class QStateMachine(QState):
           'ritual_get_13QStateMachine12WrappedEvent7m_event',
       )
       return QEvent._cuteAt(address)
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     def object(self) -> Optional[QObject]:
       """
@@ -648,10 +647,6 @@ class QStateMachine(QState):
       )
       return QEvent._cuteAt(address)
 
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     @m_object.SET
     def _setM_object(self, value: QObject) -> None:
       """
@@ -683,6 +678,10 @@ class QStateMachine(QState):
           'ritual_set_13QStateMachine12WrappedEvent7m_event',
           self._addressOf(value),
       )
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,7 +741,7 @@ class QStateMachine(QState):
           QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
               'QtStateMachine',
               'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
-              self._addressOf(object, 'QObject'), self._addressOf(event),
+              self._addressOf(object), self._addressOf(event),
           ))
 
     @overload(THIS)
@@ -1125,7 +1124,7 @@ class QStateMachine(QState):
     #  QStateMachine::QStateMachine(QObject *parent)
     self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN13QStateMachineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QState.ChildMode)
@@ -1158,7 +1157,7 @@ class QStateMachine(QState):
     self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN13QStateMachineC1EN6QState9ChildModeEP7QObject',
-        childMode.value, self._addressOf(parent, 'QObject'),
+        childMode.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1395,7 +1394,7 @@ class QStateMachine(QState):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QStateMachine11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(watched, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(watched), self._addressOf(event),
     )
 
   def start(self) -> None:
@@ -1603,22 +1602,6 @@ class QStateMachine(QState):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QStateMachine5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QStateMachinePrivate *QStateMachine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QStateMachinePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QStateMachinePrivate *QStateMachine::d_func()
-    return self.uglySide.call('ritual_ZN13QStateMachine6d_funcEv')
 
   def bindableAnimated(self) -> QBindable:
     """

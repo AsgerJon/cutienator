@@ -2395,13 +2395,6 @@ QList<int> *ritual_ZNK11QColumnView12columnWidthsEv(
   return new QList<int>(self->columnWidths());
 }
 
-//  QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QColumnView *ritual_ZN11QColumnViewC1ER18QColumnViewPrivateP7QWidget(
-    QColumnViewPrivate *dd,
-    QWidget *parent) {
-  return new CuteQColumnView(*dd, parent);
-}
 
 //  bool QColumnView::isIndexHidden(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
@@ -2512,18 +2505,7 @@ void ritual_ZNK11QColumnView16initializeColumnEP17QAbstractItemView(
   self->initializeColumn(column);
 }
 
-//  QColumnViewPrivate *QColumnView::d_func()
-extern "C" Q_DECL_EXPORT
-QColumnViewPrivate *ritual_ZN11QColumnView6d_funcEv(QColumnView *self) {
-  return self->d_func();
-}
 
-//  const QColumnViewPrivate *QColumnView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QColumnViewPrivate *ritual_ZNK11QColumnView6d_funcEv(
-    const QColumnView *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQColumnView, for the function named by
 //      the key

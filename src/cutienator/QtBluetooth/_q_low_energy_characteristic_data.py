@@ -44,12 +44,12 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyCharacteristicData that has a ritual and
-  that Python can call so far, 21 names in all: '__eq__', '__ne__', 'uuid',
+  that Python can call so far, 20 names in all: '__eq__', '__ne__', 'uuid',
   'setUuid', 'value', 'setValue', 'properties', 'setProperties',
   'descriptors', 'setDescriptors', 'addDescriptor', 'setReadConstraints',
   'readConstraints', 'setWriteConstraints', 'writeConstraints',
   'setValueLength', 'minimumValueLength', 'maximumValueLength', 'isValid',
-  'swap', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'swap'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +61,11 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     &QLowEnergyCharacteristicData::operator=(const
     QLowEnergyCharacteristicData &other)': assignment: Python binds a name
     and has no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 25 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -79,39 +84,6 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(
-      a: QLowEnergyCharacteristicData,
-      b: QLowEnergyCharacteristicData,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyCharacteristicData::equals(const
-    QLowEnergyCharacteristicData &a, const QLowEnergyCharacteristicData &b)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlowenergycharacteristicdata.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyCharacteristicData
-      Passed on as a value: Qt reads the C++ QLowEnergyCharacteristicData,
-      which stays Python's own.
-
-    b : QLowEnergyCharacteristicData
-      Passed on as a value: Qt reads the C++ QLowEnergyCharacteristicData,
-      which stays Python's own.
-    """
-    #  bool QLowEnergyCharacteristicData::equals(const
-    #      QLowEnergyCharacteristicData &a, const
-    #      QLowEnergyCharacteristicData &b)
-    return Rituals.callFrom(
-        'QtBluetooth',
-        'ritual_ZN28QLowEnergyCharacteristicData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

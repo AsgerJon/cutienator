@@ -66,9 +66,6 @@
     ],
     "ritual_ZeqRK16QCanvasBoxShadowS1_": ["bool", "address", "address"],
     "ritual_ZneRK16QCanvasBoxShadowS1_": ["bool", "address", "address"],
-    "ritual_ZN16QCanvasBoxShadowC1EP23QCanvasBoxShadowPrivate": [
-      "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK16QCanvasBoxShadow": [
       "address", "address", "address"
     ],
@@ -78,7 +75,6 @@
     "ritual_Zls6QDebugRK16QCanvasBoxShadow": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QCanvasBoxShadow6detachEv": ["nothing", "address"],
     "ritual_meta_type_QCanvasBoxShadow": ["address"]
   }
 }

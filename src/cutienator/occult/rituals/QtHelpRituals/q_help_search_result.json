@@ -14,12 +14,12 @@
     "ritual_ZNK17QHelpSearchResult5titleEv": ["text", "address"],
     "ritual_ZNK17QHelpSearchResult3urlEv": ["address", "address"],
     "ritual_ZNK17QHelpSearchResult7snippetEv": ["text", "address"],
+    "ritual_meta_type_QHelpSearchResult": ["address"],
     "ritual_list_make_QHelpSearchResult": ["address"],
     "ritual_list_add_QHelpSearchResult": ["nothing", "address", "address"],
     "ritual_list_size_QHelpSearchResult": ["long long", "address"],
     "ritual_list_at_QHelpSearchResult": ["address", "address", "long long"],
     "ritual_list_drop_QHelpSearchResult": ["nothing", "address"],
-    "ritual_meta_type_QHelpSearchResult": ["address"],
     "ritual_list_meta_type_QHelpSearchResult": ["address"],
     "ritual_list_meta_sequence_QHelpSearchResult": ["address"]
   }

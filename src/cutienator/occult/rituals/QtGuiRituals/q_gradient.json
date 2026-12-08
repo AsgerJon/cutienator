@@ -37,18 +37,6 @@
     "ritual_list_drop_QGradient": ["nothing", "address"],
     "ritual_drop_QGradient__QGradientStops": ["nothing", "address"],
     "ritual_ZN9QGradientC1ERKS_": ["address", "address"],
-    "ritual_get_9QGradient6m_type": ["int", "address"],
-    "ritual_set_9QGradient6m_type": ["nothing", "address", "int"],
-    "ritual_get_9QGradient8m_spread": ["int", "address"],
-    "ritual_set_9QGradient8m_spread": ["nothing", "address", "int"],
-    "ritual_get_9QGradient6m_data": ["address", "address"],
-    "ritual_set_9QGradient6m_data": ["nothing", "address", "address"],
-    "ritual_get_9QGradient16m_coordinateMode": ["int", "address"],
-    "ritual_set_9QGradient16m_coordinateMode": ["nothing", "address", "int"],
-    "ritual_get_9QGradient19m_interpolationMode": ["int", "address"],
-    "ritual_set_9QGradient19m_interpolationMode": [
-      "nothing", "address", "int"
-    ],
     "ritual_cute_gradient_stops": [
       "nothing", "address", "address", "address"
     ],

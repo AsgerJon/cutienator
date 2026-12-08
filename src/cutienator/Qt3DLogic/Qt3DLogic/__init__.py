@@ -18,31 +18,23 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QLogicAspect',
-    'QLogicAspectPrivate',
     'QFrameAction',
-    'QFrameActionPrivate',
-    'Logic',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from .._qt3_d_logic__q_logic_aspect import QLogicAspect
-  from .._qt3_d_logic__q_logic_aspect_private import QLogicAspectPrivate
   from .._qt3_d_logic__q_frame_action import QFrameAction
-  from .._qt3_d_logic__q_frame_action_private import QFrameActionPrivate
-  from . import Logic
 else:
   #  Where each class is: the file in the folder of the part
   #  that is brought in the first time the class is asked for.
   __class_files__ = {
       'QLogicAspect': '_qt3_d_logic__q_logic_aspect',
-      'QLogicAspectPrivate': '_qt3_d_logic__q_logic_aspect_private',
       'QFrameAction': '_qt3_d_logic__q_frame_action',
-      'QFrameActionPrivate': '_qt3_d_logic__q_frame_action_private',
   }
   #  The namespaces right inside this one, each a package.
-  __space_packages__ = ('Logic',)
+  __space_packages__ = ()
   #  The same namespace in the other parts that write in it.
   __also_in__ = ()
 

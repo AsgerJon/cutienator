@@ -5,6 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1097,33 +1098,12 @@ void ritual_ZN6QFrame9drawFrameEP8QPainter(QFrame *self, QPainter *a0) {
   self->drawFrame(a0);
 }
 
-//  QFrame::QFrame(QFramePrivate &dd, QWidget *parent, Qt::WindowFlags f)
-extern "C" Q_DECL_EXPORT
-QFrame *ritual_ZN6QFrameC1ER13QFramePrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QFramePrivate *dd,
-    QWidget *parent,
-    int f) {
-  return new CuteQFrame(*dd, parent, QFlags<Qt::WindowType>::fromInt(f));
-}
-
 //  void QFrame::initStyleOption(QStyleOptionFrame *option) const
 extern "C" Q_DECL_EXPORT
 void ritual_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame(
     const QFrame *self,
     QStyleOptionFrame *option) {
   self->initStyleOption(option);
-}
-
-//  QFramePrivate *QFrame::d_func()
-extern "C" Q_DECL_EXPORT
-QFramePrivate *ritual_ZN6QFrame6d_funcEv(QFrame *self) {
-  return self->d_func();
-}
-
-//  const QFramePrivate *QFrame::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFramePrivate *ritual_ZNK6QFrame6d_funcEv(const QFrame *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQFrame, for the function named by the

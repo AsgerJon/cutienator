@@ -3,6 +3,7 @@
 #include <QtGui/qsurfaceformat.h>
 #include <QtGui/qcolorspace.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #include <utility>
 
 //  QSurfaceFormat::QSurfaceFormat()
@@ -335,20 +336,6 @@ QSurfaceFormat *ritual_ZN14QSurfaceFormat13defaultFormatEv() {
   return new QSurfaceFormat(QSurfaceFormat::defaultFormat());
 }
 
-//  void QSurfaceFormat::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QSurfaceFormat6detachEv(QSurfaceFormat *self) {
-  self->detach();
-}
-
-//  bool QSurfaceFormat::equals(const QSurfaceFormat &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK14QSurfaceFormat6equalsERKS_(
-    const QSurfaceFormat *self,
-    const QSurfaceFormat *other) {
-  return self->equals(*other);
-}
-
 //  bool operator==(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZeqRK14QSurfaceFormatS1_(
@@ -375,37 +362,6 @@ QDebug *ritual_Zls6QDebugRK14QSurfaceFormat(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  a std::pair<int, int> a ritual of QSurfaceFormat gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QSurfaceFormat__std_pair_int_int(
-    std::pair<int, int> *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSurfaceFormatPrivate * QSurfaceFormat::d
-extern "C" Q_DECL_EXPORT
-QSurfaceFormatPrivate *ritual_get_14QSurfaceFormat1d(QSurfaceFormat *self) {
-  return self->d;
-}
-
-//  writes the data member QSurfaceFormatPrivate * QSurfaceFormat::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QSurfaceFormat1d(
-    QSurfaceFormat *self,
-    QSurfaceFormatPrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QSurfaceFormat, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QSurfaceFormat() {
@@ -416,4 +372,11 @@ QMetaType *ritual_meta_type_QSurfaceFormat() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QSurfaceFormat() {
   return &QSurfaceFormat::staticMetaObject;
+}
+
+//  a std::pair<int, int> a ritual of QSurfaceFormat gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSurfaceFormat__std_pair_int_int(
+    std::pair<int, int> *self) {
+  delete self;
 }

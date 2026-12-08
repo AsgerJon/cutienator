@@ -687,18 +687,6 @@ qint64 ritual_ZN7QBuffer9writeDataEPKcx(
   return self->writeData(data, len);
 }
 
-//  QBufferPrivate *QBuffer::d_func()
-extern "C" Q_DECL_EXPORT
-QBufferPrivate *ritual_ZN7QBuffer6d_funcEv(QBuffer *self) {
-  return self->d_func();
-}
-
-//  const QBufferPrivate *QBuffer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QBufferPrivate *ritual_ZNK7QBuffer6d_funcEv(const QBuffer *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQBuffer, for the function named by the
 //      key
 extern "C" Q_DECL_EXPORT
@@ -786,10 +774,6 @@ qint64 ritual_own_ZN7QBuffer8readDataEPcx(
     qint64 maxlen) {
   return static_cast<OwnQBuffer *>(self)->OwnQBuffer::readData(data, maxlen);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
 
 //  qint64 QBuffer::writeData(const char *data, qint64 len)
 extern "C" Q_DECL_EXPORT

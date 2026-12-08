@@ -20,12 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QBoxPlotLegendMarkerPrivate, QBoxPlotSeries, QLegend
+  from . import QBoxPlotSeries, QLegend
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QBoxPlotLegendMarkerPrivate = WAIT['QBoxPlotLegendMarkerPrivate']
   QBoxPlotSeries = WAIT['QBoxPlotSeries']
   QLegend = WAIT['QLegend']
 
@@ -46,8 +45,8 @@ class QBoxPlotLegendMarker(QLegendMarker):
   -----------
 
   Every function of Qt's QBoxPlotLegendMarker that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'type',
-  'series', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'type',
+  'series'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +57,11 @@ class QBoxPlotLegendMarker(QLegendMarker):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QBoxPlotLegendMarker::~QBoxPlotLegendMarker()': the destructor:
     Python never removes a C++ QBoxPlotLegendMarker.
-  - Qt's 'const QBoxPlotLegendMarkerPrivate *QBoxPlotLegendMarker::d_func()
-    const': takes in Python what 'QBoxPlotLegendMarkerPrivate
-    *QBoxPlotLegendMarker::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 15 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -137,12 +133,6 @@ class QBoxPlotLegendMarker(QLegendMarker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBoxPlotLegendMarker'
-
-  #  What C++ makes a QBoxPlotLegendMarker of, unasked, where a
-  #  QBoxPlotLegendMarker is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QBoxPlotLegendMarker is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QBoxPlotLegendMarkerPrivate',)
 
   #  A C++ QBoxPlotLegendMarker Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -246,43 +236,7 @@ class QBoxPlotLegendMarker(QLegendMarker):
         'ritual_ZN20QBoxPlotLegendMarkerC1EP14QBoxPlotSeriesP7QLegendP7QObj'
         'ect',
         self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QBoxPlotLegendMarkerPrivate)
-  @overload(QBoxPlotLegendMarkerPrivate, QObject)
-  @overload(QBoxPlotLegendMarkerPrivate, NoneType)
-  def __init__(
-      self,
-      d: QBoxPlotLegendMarkerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QBoxPlotLegendMarker::QBoxPlotLegendMarker(QBoxPlotLegendMarkerPrivate
-    &d, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qboxplotlegendmarker.html#QBoxPlotLegendMarker
-
-    Parameters
-    ----------
-
-    d : QBoxPlotLegendMarkerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QBoxPlotLegendMarker::QBoxPlotLegendMarker(QBoxPlotLegendMarkerPrivate
-    #      &d, QObject *parent)
-    self._noteCreation(QBoxPlotLegendMarker, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN20QBoxPlotLegendMarkerC1ER27QBoxPlotLegendMarkerPrivateP7'
-        'QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,21 +299,3 @@ class QBoxPlotLegendMarker(QLegendMarker):
     address = self.uglySide.call(ritual)
     from . import QBoxPlotSeries
     return QBoxPlotSeries._cuteAt(address)
-
-  def d_func(self) -> Optional[QBoxPlotLegendMarkerPrivate]:
-    """
-    Calls Qt's 'QBoxPlotLegendMarkerPrivate *QBoxPlotLegendMarker::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qboxplotlegendmarker.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBoxPlotLegendMarkerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBoxPlotLegendMarkerPrivate *QBoxPlotLegendMarker::d_func()
-    address = self.uglySide.call('ritual_ZN20QBoxPlotLegendMarker6d_funcEv')
-    from . import QBoxPlotLegendMarkerPrivate
-    return QBoxPlotLegendMarkerPrivate._cuteAt(address)

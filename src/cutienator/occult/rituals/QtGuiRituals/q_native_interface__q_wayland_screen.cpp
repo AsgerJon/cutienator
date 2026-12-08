@@ -4,6 +4,7 @@
 #if QT_CONFIG(wayland) || defined(Q_QDOC)
 #include <QtGui/qscreen.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeInterface::QWaylandScreen that Python can take functions over in. Every QNativeInterface::QWaylandScreen
 //  Python makes is one. Each function below asks the Python
@@ -30,12 +31,12 @@ public:
   //  wl_output *QNativeInterface::QWaylandScreen::output() const
   wl_output *output() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandScreenCall0 call = reinterpret_cast<CuteQNativeInterface_QWaylandScreenCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_output *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandScreenCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandScreenCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_output *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 };
@@ -69,16 +70,6 @@ bool ritual_take_QNativeInterface_QWaylandScreen(
     void *call) {
   return static_cast<CuteQNativeInterface_QWaylandScreen *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(wayland) || defined(Q_QDOC)
 
 //  the QMetaType of QNativeInterface::QWaylandScreen, as QMetaType::fromType
 //      gives it

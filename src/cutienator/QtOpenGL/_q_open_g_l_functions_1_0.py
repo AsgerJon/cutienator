@@ -11,23 +11,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from ..QtGui import QOpenGLContext
-  from . import QOpenGLVersionProfile
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QOpenGLContext = WAIT['QOpenGLContext']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +36,7 @@ class QOpenGLFunctions_1_0(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_0 that has a ritual and that
-  Python can call so far, 309 names in all: 'initializeOpenGLFunctions',
+  Python can call so far, 307 names in all: 'initializeOpenGLFunctions',
   'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetTexLevelParameteriv',
   'glGetTexLevelParameterfv', 'glGetTexParameteriv', 'glGetTexParameterfv',
   'glGetTexImage', 'glGetString', 'glGetIntegerv', 'glGetFloatv',
@@ -116,16 +105,19 @@ class QOpenGLFunctions_1_0(QAbstractOpenGLFunctions):
   'glColor3iv', 'glColor3i', 'glColor3fv', 'glColor3f', 'glColor3dv',
   'glColor3d', 'glColor3bv', 'glColor3b', 'glBitmap', 'glBegin',
   'glListBase', 'glGenLists', 'glDeleteLists', 'glCallLists', 'glCallList',
-  'glEndList', 'glNewList', 'isContextCompatible', 'versionProfile'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLFunctions_1_0 that Python can read are attributes, 2 in all:
-  'd_1_0_Core', 'd_1_0_Deprecated'; see the section 'NAMESPACE'.
+  'glEndList', 'glNewList'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLFunctions_1_0::~QOpenGLFunctions_1_0()': the destructor:
     Python never removes a C++ QOpenGLFunctions_1_0.
+
+  What has no ritual
+  ------------------
+
+  2 of the 311 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -143,56 +135,6 @@ class QOpenGLFunctions_1_0(QAbstractOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QOpenGLContext)
-  @overload(NoneType)
-  def isContextCompatible(context: Optional[QOpenGLContext]) -> bool:
-    """
-    Calls Qt's 'bool QOpenGLFunctions_1_0::isContextCompatible(QOpenGLContext
-    *context)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglfunctions_1_0.html#isContextCompatible
-
-    Parameters
-    ----------
-
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QOpenGLFunctions_1_0::isContextCompatible(QOpenGLContext
-    #      *context)
-    return Rituals.callFrom(
-        'QtOpenGL',
-        'ritual_ZN20QOpenGLFunctions_1_019isContextCompatibleEP14QOpenGLCon'
-        'text',
-        CuteMixin._addressOf(context),
-    )
-
-  @staticmethod
-  def versionProfile() -> QOpenGLVersionProfile:
-    """
-    Calls Qt's 'QOpenGLVersionProfile
-    QOpenGLFunctions_1_0::versionProfile()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglfunctions_1_0.html#versionProfile
-
-    Returns
-    -------
-
-    QOpenGLVersionProfile
-      A new cute QOpenGLVersionProfile around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QOpenGLVersionProfile QOpenGLFunctions_1_0::versionProfile()
-    address = Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_1_014versionProfileEv',
-    )
-    from . import QOpenGLVersionProfile
-    return QOpenGLVersionProfile._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,13 +154,6 @@ class QOpenGLFunctions_1_0(QAbstractOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpenGLFunctions_1_0, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_1_0_Core = Field()
-  d_1_0_Deprecated = Field()
 
   #  Virtual Variables
 
@@ -226,78 +161,9 @@ class QOpenGLFunctions_1_0(QAbstractOpenGLFunctions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_1_0_Core.GET
-  def _getD_1_0_Core(self) -> Optional[QOpenGLFunctions_1_0_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
-    QOpenGLFunctions_1_0::d_1_0_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_0_CoreBackend *
-    #      QOpenGLFunctions_1_0::d_1_0_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_010d_1_0_Core',
-    )
-    from . import QOpenGLFunctions_1_0_CoreBackend
-    return QOpenGLFunctions_1_0_CoreBackend._cuteAt(address)
-
-  @d_1_0_Deprecated.GET
-  def _getD_1_0_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_0_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
-    QOpenGLFunctions_1_0::d_1_0_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-    #      QOpenGLFunctions_1_0::d_1_0_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_016d_1_0_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_0_DeprecatedBackend
-    return QOpenGLFunctions_1_0_DeprecatedBackend._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_1_0_Core.SET
-  def _setD_1_0_Core(self, value: QOpenGLFunctions_1_0_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
-    QOpenGLFunctions_1_0::d_1_0_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_0_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_0_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_0_Core', value, QOpenGLFunctions_1_0_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_0_CoreBackend *
-    #      QOpenGLFunctions_1_0::d_1_0_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_010d_1_0_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_0_Deprecated.SET
-  def _setD_1_0_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_0_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
-    QOpenGLFunctions_1_0::d_1_0_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_0_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_0_Deprecated', value, QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-    #      QOpenGLFunctions_1_0::d_1_0_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_016d_1_0_Deprecated',
-        self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

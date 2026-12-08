@@ -12,6 +12,7 @@
 #include <QtGui/qicon.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1831,19 +1832,6 @@ bool ritual_ZN9QLineEdit5eventEP6QEvent(QLineEdit *self, QEvent *a0) {
 extern "C" Q_DECL_EXPORT
 QRect *ritual_ZNK9QLineEdit10cursorRectEv(const QLineEdit *self) {
   return new QRect(self->cursorRect());
-}
-
-//  QLineEditPrivate *QLineEdit::d_func()
-extern "C" Q_DECL_EXPORT
-QLineEditPrivate *ritual_ZN9QLineEdit6d_funcEv(QLineEdit *self) {
-  return self->d_func();
-}
-
-//  const QLineEditPrivate *QLineEdit::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLineEditPrivate *ritual_ZNK9QLineEdit6d_funcEv(
-    const QLineEdit *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQLineEdit, for the function named by the

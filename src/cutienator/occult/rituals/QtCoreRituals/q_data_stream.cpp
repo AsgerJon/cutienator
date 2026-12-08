@@ -382,28 +382,8 @@ bool ritual_ZNK11QDataStream26isDeviceTransactionStartedEv(
   return self->isDeviceTransactionStarted();
 }
 
-//  qint64 QDataStream::readBlock(char *data, qint64 len)
-extern "C" Q_DECL_EXPORT
-qint64 ritual_ZN11QDataStream9readBlockEPcx(
-    QDataStream *self,
-    char *data,
-    qint64 len) {
-  return self->readBlock(data, len);
-}
 
-//  qint64 QDataStream::readQSizeType(QDataStream &s)
-extern "C" Q_DECL_EXPORT
-qint64 ritual_ZN11QDataStream13readQSizeTypeERS_(QDataStream *s) {
-  return QDataStream::readQSizeType(*s);
-}
 
-//  bool QDataStream::writeQSizeType(QDataStream &s, qint64 value)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN11QDataStream14writeQSizeTypeERS_x(
-    QDataStream *s,
-    qint64 value) {
-  return QDataStream::writeQSizeType(*s, value);
-}
 
 //  QDataStream &operator<<(QDataStream &out, const QString &str)
 extern "C" Q_DECL_EXPORT
@@ -493,121 +473,31 @@ void ritual_cute_data_stream_delete_bytes(char *s) {
 #if !defined(QT_NO_DATASTREAM)
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  reads the data member void *const QDataStream::d
-extern "C" Q_DECL_EXPORT
-void *ritual_get_11QDataStream1d(QDataStream *self) {
-  return self->d;
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
-//  reads the data member QIODevice * QDataStream::dev
-extern "C" Q_DECL_EXPORT
-QIODevice *ritual_get_11QDataStream3dev(QDataStream *self) {
-  return self->dev;
-}
 
-//  writes the data member QIODevice * QDataStream::dev
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream3dev(QDataStream *self, QIODevice *value) {
-  self->dev = value;
-}
 
-//  reads the data member bool QDataStream::owndev
-extern "C" Q_DECL_EXPORT
-bool ritual_get_11QDataStream6owndev(QDataStream *self) {
-  return self->owndev;
-}
 
-//  writes the data member bool QDataStream::owndev
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream6owndev(QDataStream *self, bool value) {
-  self->owndev = value;
-}
 
-//  reads the data member bool QDataStream::noswap
-extern "C" Q_DECL_EXPORT
-bool ritual_get_11QDataStream6noswap(QDataStream *self) {
-  return self->noswap;
-}
 
-//  writes the data member bool QDataStream::noswap
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream6noswap(QDataStream *self, bool value) {
-  self->noswap = value;
-}
 
-//  reads the data member quint8 QDataStream::fpPrecision
-extern "C" Q_DECL_EXPORT
-quint8 ritual_get_11QDataStream11fpPrecision(QDataStream *self) {
-  return self->fpPrecision;
-}
 
-//  writes the data member quint8 QDataStream::fpPrecision
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream11fpPrecision(QDataStream *self, quint8 value) {
-  self->fpPrecision = value;
-}
 
-//  reads the data member quint8 QDataStream::q_status
-extern "C" Q_DECL_EXPORT
-quint8 ritual_get_11QDataStream8q_status(QDataStream *self) {
-  return self->q_status;
-}
 
-//  writes the data member quint8 QDataStream::q_status
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream8q_status(QDataStream *self, quint8 value) {
-  self->q_status = value;
-}
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  reads the data member ByteOrder QDataStream::byteorder
-extern "C" Q_DECL_EXPORT
-QDataStream::ByteOrder ritual_get_11QDataStream9byteorder(
-    QDataStream *self) {
-  return self->byteorder;
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  writes the data member ByteOrder QDataStream::byteorder
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream9byteorder(
-    QDataStream *self,
-    QDataStream::ByteOrder value) {
-  self->byteorder = value;
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  reads the data member int QDataStream::ver
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QDataStream3ver(QDataStream *self) {
-  return self->ver;
-}
 #endif
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED)
-//  writes the data member int QDataStream::ver
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream3ver(QDataStream *self, int value) {
-  self->ver = value;
-}
 #endif
 
-//  reads the data member quint16 QDataStream::transactionDepth
-extern "C" Q_DECL_EXPORT
-quint16 ritual_get_11QDataStream16transactionDepth(QDataStream *self) {
-  return self->transactionDepth;
-}
 
-//  writes the data member quint16 QDataStream::transactionDepth
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QDataStream16transactionDepth(
-    QDataStream *self,
-    quint16 value) {
-  self->transactionDepth = value;
-}
 
 #endif  // !defined(QT_NO_DATASTREAM)
 

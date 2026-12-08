@@ -6,15 +6,10 @@
 #if QT_CONFIG(graphs_3d_bars3d)
 #include <QtGraphsWidgets/q3dbarswidgetitem.h>
 #include <QtCore/qstring.h>
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qbar3dseries.h>
-#endif
 #include <QtCore/qsize.h>
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-#include <QtGraphs/QtGraphs>
 #include <QtGraphs/qabstract3daxis.h>
-#endif
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -105,10 +100,10 @@ public:
   //  bool Q3DBarsWidgetItem::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall0 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall0 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Q3DBarsWidgetItem::event(event);
   }
@@ -118,10 +113,10 @@ public:
   //  bool Q3DGraphsWidgetItem::eventFilter(QObject *obj, QEvent *event)
   bool eventFilter(QObject *obj, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall1 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall1>(taken[1]);
-      bool given = call(this, obj, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall1 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, obj, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Q3DGraphsWidgetItem::eventFilter(obj, event);
   }
@@ -131,10 +126,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall2 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall2 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -144,10 +139,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall3 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall3 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -157,10 +152,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall4 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall4 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -170,10 +165,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall5 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall5 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -183,10 +178,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQ3DBarsWidgetItemCall6 call = reinterpret_cast<CuteQ3DBarsWidgetItemCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DBarsWidgetItemCall6 cuteCall = reinterpret_cast<CuteQ3DBarsWidgetItemCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -613,34 +608,6 @@ void ritual_ZN17Q3DBarsWidgetItem17sliceImageChangedERK6QImage(
     Q3DBarsWidgetItem *self,
     const QImage *image) {
   self->sliceImageChanged(*image);
-}
-
-//  Q3DBarsWidgetItemPrivate *Q3DBarsWidgetItem::d_func()
-extern "C" Q_DECL_EXPORT
-Q3DBarsWidgetItemPrivate *ritual_ZN17Q3DBarsWidgetItem6d_funcEv(
-    Q3DBarsWidgetItem *self) {
-  return self->d_func();
-}
-
-//  const Q3DBarsWidgetItemPrivate *Q3DBarsWidgetItem::d_func() const
-extern "C" Q_DECL_EXPORT
-const Q3DBarsWidgetItemPrivate *ritual_ZNK17Q3DBarsWidgetItem6d_funcEv(
-    const Q3DBarsWidgetItem *self) {
-  return self->d_func();
-}
-
-//  QQuickGraphsBars *Q3DBarsWidgetItem::graphBars()
-extern "C" Q_DECL_EXPORT
-QQuickGraphsBars *ritual_ZN17Q3DBarsWidgetItem9graphBarsEv(
-    Q3DBarsWidgetItem *self) {
-  return self->graphBars();
-}
-
-//  const QQuickGraphsBars *Q3DBarsWidgetItem::graphBars() const
-extern "C" Q_DECL_EXPORT
-const QQuickGraphsBars *ritual_ZNK17Q3DBarsWidgetItem9graphBarsEv(
-    const Q3DBarsWidgetItem *self) {
-  return self->graphBars();
 }
 
 //  a Python function taken by a CuteQ3DBarsWidgetItem, for the function

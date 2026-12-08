@@ -41,15 +41,6 @@
       "nothing", "address"
     ],
     "ritual_ZN21QRemoteObjectRegistry10initializeEv": ["nothing", "address"],
-    "ritual_ZN21QRemoteObjectRegistry28notifySourceLocationsChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN21QRemoteObjectRegistryC1EP7QObject": ["address", "address"],
-    "ritual_ZN21QRemoteObjectRegistryC1EP17QRemoteObjectNodeRK7QStringP7QObject": [
-      "address", "address", "text", "address"
-    ],
-    "ritual_ZN21QRemoteObjectRegistry6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QRemoteObjectRegistry6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectRegistry": [
       "bool", "address", "chars", "address"
     ],

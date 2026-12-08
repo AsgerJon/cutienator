@@ -655,11 +655,6 @@ QJsonObject *ritual_ZNK8QCborMap12toJsonObjectEv(const QCborMap *self) {
   return new QJsonObject(self->toJsonObject());
 }
 
-//  void QCborMap::detach(qsizetype reserve)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QCborMap6detachEx(QCborMap *self, qsizetype reserve) {
-  self->detach(reserve);
-}
 
 //  bool operator==(const QCborMap &lhs, const QCborMap &rhs)
 extern "C" Q_DECL_EXPORT
@@ -697,26 +692,7 @@ bool ritual_ZgeRK8QCborMapS1_(const QCborMap *lhs, const QCborMap *rhs) {
   return operator>=(*lhs, *rhs);
 }
 
-//  bool QCborMap::comparesEqual_helper(const QCborMap &lhs, const QCborValue
-//      &rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QCborMap20comparesEqual_helperERKS_RK10QCborValue(
-    const QCborMap *lhs,
-    const QCborValue *rhs) {
-  return QCborMap::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  Qt::strong_ordering QCborMap::compareThreeWay_helper(const QCborMap &lhs,
-//      const QCborValue &rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN8QCborMap22compareThreeWay_helperERKS_RK10QCborValue(
-    const QCborMap *lhs,
-    const QCborValue *rhs) {
-  return new Qt::strong_ordering(
-      QCborMap::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
 //  bool operator==(const QCborMap &lhs, const QCborValue &rhs)
 extern "C" Q_DECL_EXPORT
@@ -814,26 +790,7 @@ bool ritual_ZgeRK10QCborValueRK8QCborMap(
   return operator>=(*lhs, *rhs);
 }
 
-//  bool QCborMap::comparesEqual_helper(const QCborMap &lhs,
-//      QCborValueConstRef rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN8QCborMap20comparesEqual_helperERKS_18QCborValueConstRef(
-    const QCborMap *lhs,
-    const QCborValueConstRef *rhs) {
-  return QCborMap::comparesEqual_helper(*lhs, *rhs);
-}
 
-//  Qt::strong_ordering QCborMap::compareThreeWay_helper(const QCborMap &lhs,
-//      QCborValueConstRef rhs)
-extern "C" Q_DECL_EXPORT
-Qt::strong_ordering *ritual_ZN8QCborMap22compareThreeWay_helperERKS_18QCborValueConstRef(
-    const QCborMap *lhs,
-    const QCborValueConstRef *rhs) {
-  return new Qt::strong_ordering(
-      QCborMap::compareThreeWay_helper(
-          *lhs,
-          *rhs));
-}
 
 //  bool operator==(const QCborMap &lhs, const QCborValueConstRef &rhs)
 extern "C" Q_DECL_EXPORT
@@ -931,12 +888,6 @@ bool ritual_ZgeRK18QCborValueConstRefRK8QCborMap(
   return operator>=(*lhs, *rhs);
 }
 
-//  QCborMap::QCborMap(QCborContainerPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QCborMap *ritual_ZN8QCborMapC1ER21QCborContainerPrivate(
-    QCborContainerPrivate *dd) {
-  return new QCborMap(*dd);
-}
 
 //  QList<QCborMap>::QList()
 extern "C" Q_DECL_EXPORT

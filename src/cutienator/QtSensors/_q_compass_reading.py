@@ -258,7 +258,7 @@ class QCompassReading(QSensorReading):
     #  QCompassReading::QCompassReading(QObject *parent)
     self._noteCreation(QCompassReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN15QCompassReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

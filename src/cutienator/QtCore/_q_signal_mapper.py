@@ -37,7 +37,7 @@ class QSignalMapper(QObject):
   -----------
 
   Every function of Qt's QSignalMapper that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'setMapping',
+  call so far, 9 names in all: 'metaObject', 'tr', 'setMapping',
   'removeMappings', 'mapping', 'mappedInt', 'mappedString', 'mappedObject',
   'map'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -48,15 +48,13 @@ class QSignalMapper(QObject):
     inner workings.
   - Qt's 'int QSignalMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSignalMapperPrivate *QSignalMapper::d_func() const': takes
-    in Python what 'QSignalMapperPrivate *QSignalMapper::d_func()' takes.
   - Qt's 'QSignalMapper::~QSignalMapper()': the destructor: Python never
     removes a C++ QSignalMapper.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 24 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -242,7 +240,7 @@ class QSignalMapper(QObject):
     #  QObject *QSignalMapper::mapping(QObject *object) const
     address = self.uglySide.call(
         'ritual_ZNK13QSignalMapper7mappingEP7QObject',
-        self._addressOf(object, 'QObject'),
+        self._addressOf(object),
     )
     return QObject._cuteAt(address)
 
@@ -271,7 +269,7 @@ class QSignalMapper(QObject):
     #  void QSignalMapper::setMapping(QObject *sender, int id)
     self.uglySide.call(
         'ritual_ZN13QSignalMapper10setMappingEP7QObjecti',
-        self._addressOf(sender, 'QObject'), id,
+        self._addressOf(sender), id,
     )
 
   @overload(QObject, str)
@@ -296,7 +294,7 @@ class QSignalMapper(QObject):
     #  void QSignalMapper::setMapping(QObject *sender, const QString &text)
     self.uglySide.call(
         'ritual_ZN13QSignalMapper10setMappingEP7QObjectRK7QString',
-        self._addressOf(sender, 'QObject'), text,
+        self._addressOf(sender), text,
     )
 
   @overload(QObject, QObject)
@@ -328,8 +326,7 @@ class QSignalMapper(QObject):
     #  void QSignalMapper::setMapping(QObject *sender, QObject *object)
     self.uglySide.call(
         'ritual_ZN13QSignalMapper10setMappingEP7QObjectS1_',
-        self._addressOf(sender, 'QObject'), self._addressOf(object,
-        'QObject'),
+        self._addressOf(sender), self._addressOf(object),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +361,7 @@ class QSignalMapper(QObject):
     #  QSignalMapper::QSignalMapper(QObject *parent)
     self._noteCreation(QSignalMapper, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSignalMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,22 +384,6 @@ class QSignalMapper(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSignalMapperPrivate *QSignalMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsignalmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSignalMapperPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QSignalMapperPrivate *QSignalMapper::d_func()
-    return self.uglySide.call('ritual_ZN13QSignalMapper6d_funcEv')
-
   @overload(QObject)
   @overload(NoneType)
   def removeMappings(self, sender: Optional[QObject]) -> None:
@@ -421,7 +402,7 @@ class QSignalMapper(QObject):
     #  void QSignalMapper::removeMappings(QObject *sender)
     self.uglySide.call(
         'ritual_ZN13QSignalMapper14removeMappingsEP7QObject',
-        self._addressOf(sender, 'QObject'),
+        self._addressOf(sender),
     )
 
   @overload(int)
@@ -476,7 +457,7 @@ class QSignalMapper(QObject):
     #  void QSignalMapper::mappedObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN13QSignalMapper12mappedObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(a0),
     )
 
   @overload()
@@ -506,6 +487,5 @@ class QSignalMapper(QObject):
     """
     #  void QSignalMapper::map(QObject *sender)
     self.uglySide.call(
-        'ritual_ZN13QSignalMapper3mapEP7QObject',
-        self._addressOf(sender, 'QObject'),
+        'ritual_ZN13QSignalMapper3mapEP7QObject', self._addressOf(sender),
     )

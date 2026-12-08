@@ -132,12 +132,6 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHashSeed, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  data = Field()
 
   #  Virtual Variables
 
@@ -145,28 +139,9 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @data.GET
-  def _getData(self) -> int:
-    """
-    Reads Qt's data member 'size_t QHashSeed::data'.
-    """
-    #  reads the data member size_t QHashSeed::data
-    return self.uglySide.call('ritual_get_9QHashSeed4data')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @data.SET
-  def _setData(self, value: int) -> None:
-    """
-    Writes Qt's data member 'size_t QHashSeed::data'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('data', value, int)
-    #  writes the data member size_t QHashSeed::data
-    self.uglySide.call('ritual_set_9QHashSeed4data', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,7 +176,7 @@ class QWaylandQuickSurface(QWaylandSurface):
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface14appendFunctionEP16QQmlListPropert'
         'yI7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -297,33 +297,12 @@ class QWaylandQuickSurface(QWaylandSurface):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandQuickSurface, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *>
-    QWaylandQuickSurface::m_children' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QWaylandQuickSurface. It keeps this object alive while it is held.
-    """
-    #  reads the data member QList<QObject *>
-    #      QWaylandQuickSurface::m_children
-    address = self.uglySide.call(
-        'ritual_get_20QWaylandQuickSurface10m_children',
-    )
-    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -361,24 +340,6 @@ class QWaylandQuickSurface(QWaylandSurface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *>
-    QWaylandQuickSurface::m_children'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *>
-    #      QWaylandQuickSurface::m_children
-    self.uglySide.call(
-        'ritual_set_20QWaylandQuickSurface10m_children',
-        self._valueOf(value),
-    )
 
   @overload(bool)
   def setUseTextureAlpha(self, useTextureAlpha: bool) -> None:
@@ -493,22 +454,6 @@ class QWaylandQuickSurface(QWaylandSurface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandquicksurface.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandQuickSurfacePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWaylandQuickSurfacePrivate *QWaylandQuickSurface::d_func()
-    return self.uglySide.call('ritual_ZN20QWaylandQuickSurface6d_funcEv')
 
   def useTextureAlphaChanged(self) -> None:
     """

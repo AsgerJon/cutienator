@@ -615,13 +615,6 @@ void ritual_ZN10QQmlEngine19setContextForObjectEP7QObjectP11QQmlContext(
   QQmlEngine::setContextForObject(a0, a1);
 }
 
-//  QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)
-extern "C" Q_DECL_EXPORT
-QQmlEngine *ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject(
-    QQmlEnginePrivate *dd,
-    QObject *p) {
-  return new CuteQQmlEngine(*dd, p);
-}
 
 //  bool QQmlEngine::event(QEvent *a0)
 extern "C" Q_DECL_EXPORT
@@ -649,18 +642,7 @@ void ritual_ZN10QQmlEngine8warningsERK5QListI9QQmlErrorE(
   self->warnings(*warnings);
 }
 
-//  QQmlEnginePrivate *QQmlEngine::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlEnginePrivate *ritual_ZN10QQmlEngine6d_funcEv(QQmlEngine *self) {
-  return self->d_func();
-}
 
-//  const QQmlEnginePrivate *QQmlEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlEnginePrivate *ritual_ZNK10QQmlEngine6d_funcEv(
-    const QQmlEngine *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQQmlEngine, for the function named by
 //      the key

@@ -1305,56 +1305,12 @@
     "ritual_ZN20QOpenGLFunctions_1_321glClientActiveTextureEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN20QOpenGLFunctions_1_319isContextCompatibleEP14QOpenGLContext": [
-      "bool", "address"
-    ],
-    "ritual_ZN20QOpenGLFunctions_1_314versionProfileEv": ["address"],
     "ritual_take_QOpenGLFunctions_1_3": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QOpenGLFunctions_1_3": ["address"],
     "ritual_own_ZN20QOpenGLFunctions_1_325initializeOpenGLFunctionsEv": [
       "bool", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_310d_1_0_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_310d_1_0_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_310d_1_1_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_310d_1_1_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_310d_1_2_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_310d_1_2_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_310d_1_3_Core": ["address", "address"],
-    "ritual_set_20QOpenGLFunctions_1_310d_1_3_Core": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_316d_1_0_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_316d_1_0_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_316d_1_1_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_316d_1_1_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_316d_1_2_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_316d_1_2_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_20QOpenGLFunctions_1_316d_1_3_Deprecated": [
-      "address", "address"
-    ],
-    "ritual_set_20QOpenGLFunctions_1_316d_1_3_Deprecated": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QOpenGLFunctions_1_3": ["address"]
+    ]
   }
 }

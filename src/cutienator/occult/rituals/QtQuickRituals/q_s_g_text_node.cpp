@@ -608,41 +608,7 @@ void ritual_ZN11QSGTextNode15addTextDocumentE7QPointFP13QTextDocumentii(
   self->addTextDocument(*position, document, selectionStart, selectionCount);
 }
 
-//  void QSGTextNode::doAddTextLayout(QPointF position, QTextLayout *layout,
-//      int selectionStart, int selectionCount, int lineStart, int lineCount)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QSGTextNode15doAddTextLayoutE7QPointFP11QTextLayoutiiii(
-    QSGTextNode *self,
-    const QPointF *position,
-    QTextLayout *layout,
-    int selectionStart,
-    int selectionCount,
-    int lineStart,
-    int lineCount) {
-  self->doAddTextLayout(
-      *position,
-      layout,
-      selectionStart,
-      selectionCount,
-      lineStart,
-      lineCount);
-}
 
-//  void QSGTextNode::doAddTextDocument(QPointF position, QTextDocument
-//      *document, int selectionStart, int selectionCount)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QSGTextNode17doAddTextDocumentE7QPointFP13QTextDocumentii(
-    QSGTextNode *self,
-    const QPointF *position,
-    QTextDocument *document,
-    int selectionStart,
-    int selectionCount) {
-  self->doAddTextDocument(
-      *position,
-      document,
-      selectionStart,
-      selectionCount);
-}
 
 //  a Python function taken by a CuteQSGTextNode, for the function named by
 //      the key

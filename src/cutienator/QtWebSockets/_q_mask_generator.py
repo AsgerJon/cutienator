@@ -146,7 +146,7 @@ class QMaskGenerator(QObject):
     #  QMaskGenerator::QMaskGenerator(QObject *parent)
     self._noteCreation(QMaskGenerator, lambda: Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN14QMaskGeneratorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

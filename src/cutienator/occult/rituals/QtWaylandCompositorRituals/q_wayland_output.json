@@ -15,11 +15,6 @@
     "ritual_ZN14QWaylandOutput2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QWaylandOutput6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWaylandOutput6d_funcEv": ["address", "address"],
-    "ritual_ZN14QWaylandOutput24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN14QWaylandOutputC1Ev": ["address"],
     "ritual_ZN14QWaylandOutputC1EP18QWaylandCompositorP7QWindow": [
       "address", "address", "address"

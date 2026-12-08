@@ -382,19 +382,7 @@ QList<Qt3DCore::QNode *> *ritual_ZNK8Qt3DCore13QAspectEngine11lookupNodesERK5QLi
   return new QList<Qt3DCore::QNode *>(self->lookupNodes(*ids));
 }
 
-//  QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAspectEnginePrivate *ritual_ZN8Qt3DCore13QAspectEngine6d_funcEv(
-    Qt3DCore::QAspectEngine *self) {
-  return self->d_func();
-}
 
-//  const QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QAspectEnginePrivate *ritual_ZNK8Qt3DCore13QAspectEngine6d_funcEv(
-    const Qt3DCore::QAspectEngine *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QAspectEngine, for the function
 //      named by the key

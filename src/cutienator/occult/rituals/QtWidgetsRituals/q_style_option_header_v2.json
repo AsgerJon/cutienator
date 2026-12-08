@@ -22,7 +22,9 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_20QStyleOptionHeaderV26unused": ["int", "address"],
-    "ritual_set_20QStyleOptionHeaderV26unused": ["nothing", "address", "int"],
+    "ritual_set_20QStyleOptionHeaderV26unused": [
+      "nothing", "address", "int"
+    ],
     "ritual_meta_type_QStyleOptionHeaderV2": ["address"]
   }
 }

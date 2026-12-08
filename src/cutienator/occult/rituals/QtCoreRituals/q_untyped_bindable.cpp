@@ -7,34 +7,8 @@
 #include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
 
-//  QUntypedBindable::QUntypedBindable(QUntypedPropertyData *d, const
-//      QtPrivate::QBindableInterface *i)
-extern "C" Q_DECL_EXPORT
-QUntypedBindable *ritual_ZN16QUntypedBindableC1EP20QUntypedPropertyDataPKN9QtPrivate18QBindableInterfaceE(
-    QUntypedPropertyData *d,
-    const QtPrivate::QBindableInterface *i) {
-  return new QUntypedBindable(d, i);
-}
 
-//  QUntypedBindable::QUntypedBindable(QObject *obj, const QMetaProperty
-//      &property, const QtPrivate::QBindableInterface *i)
-extern "C" Q_DECL_EXPORT
-QUntypedBindable *ritual_ZN16QUntypedBindableC1EP7QObjectRK13QMetaPropertyPKN9QtPrivate18QBindableInterfaceE(
-    QObject *obj,
-    const QMetaProperty *property,
-    const QtPrivate::QBindableInterface *i) {
-  return new QUntypedBindable(obj, *property, i);
-}
 
-//  QUntypedBindable::QUntypedBindable(QObject *obj, const char *property,
-//      const QtPrivate::QBindableInterface *i)
-extern "C" Q_DECL_EXPORT
-QUntypedBindable *ritual_ZN16QUntypedBindableC1EP7QObjectPKcPKN9QtPrivate18QBindableInterfaceE(
-    QObject *obj,
-    const char *property,
-    const QtPrivate::QBindableInterface *i) {
-  return new QUntypedBindable(obj, property, i);
-}
 
 //  QUntypedBindable::QUntypedBindable()
 extern "C" Q_DECL_EXPORT
@@ -163,37 +137,9 @@ QUntypedBindable *ritual_ZN16QUntypedBindableC1ERKS_(
   return new QUntypedBindable(*other);
 }
 
-//  reads the data member QUntypedPropertyData * QUntypedBindable::data
-extern "C" Q_DECL_EXPORT
-QUntypedPropertyData *ritual_get_16QUntypedBindable4data(
-    QUntypedBindable *self) {
-  return self->data;
-}
 
-//  writes the data member QUntypedPropertyData * QUntypedBindable::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QUntypedBindable4data(
-    QUntypedBindable *self,
-    QUntypedPropertyData *value) {
-  self->data = value;
-}
 
-//  reads the data member const QtPrivate::QBindableInterface *
-//      QUntypedBindable::iface
-extern "C" Q_DECL_EXPORT
-const QtPrivate::QBindableInterface *ritual_get_16QUntypedBindable5iface(
-    QUntypedBindable *self) {
-  return self->iface;
-}
 
-//  writes the data member const QtPrivate::QBindableInterface *
-//      QUntypedBindable::iface
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QUntypedBindable5iface(
-    QUntypedBindable *self,
-    const QtPrivate::QBindableInterface *value) {
-  self->iface = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

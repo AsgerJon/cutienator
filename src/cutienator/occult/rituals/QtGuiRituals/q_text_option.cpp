@@ -169,103 +169,21 @@ void ritual_drop_QTextOption__QList_QTextOption_Tab(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member uint QTextOption::align
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption5align(QTextOption *self) {
-  return self->align;
-}
 
-//  writes the data member uint QTextOption::align
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption5align(QTextOption *self, uint value) {
-  self->align = value;
-}
 
-//  reads the data member uint QTextOption::wordWrap
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption8wordWrap(QTextOption *self) {
-  return self->wordWrap;
-}
 
-//  writes the data member uint QTextOption::wordWrap
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption8wordWrap(QTextOption *self, uint value) {
-  self->wordWrap = value;
-}
 
-//  reads the data member uint QTextOption::design
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption6design(QTextOption *self) {
-  return self->design;
-}
 
-//  writes the data member uint QTextOption::design
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption6design(QTextOption *self, uint value) {
-  self->design = value;
-}
 
-//  reads the data member uint QTextOption::direction
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption9direction(QTextOption *self) {
-  return self->direction;
-}
 
-//  writes the data member uint QTextOption::direction
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption9direction(QTextOption *self, uint value) {
-  self->direction = value;
-}
 
-//  reads the data member uint QTextOption::unused
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption6unused(QTextOption *self) {
-  return self->unused;
-}
 
-//  writes the data member uint QTextOption::unused
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption6unused(QTextOption *self, uint value) {
-  self->unused = value;
-}
 
-//  reads the data member uint QTextOption::f
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QTextOption1f(QTextOption *self) {
-  return self->f;
-}
 
-//  writes the data member uint QTextOption::f
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption1f(QTextOption *self, uint value) {
-  self->f = value;
-}
 
-//  reads the data member qreal QTextOption::tab
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_11QTextOption3tab(QTextOption *self) {
-  return self->tab;
-}
 
-//  writes the data member qreal QTextOption::tab
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption3tab(QTextOption *self, qreal value) {
-  self->tab = value;
-}
 
-//  reads the data member QTextOptionPrivate * QTextOption::d
-extern "C" Q_DECL_EXPORT
-QTextOptionPrivate *ritual_get_11QTextOption1d(QTextOption *self) {
-  return self->d;
-}
 
-//  writes the data member QTextOptionPrivate * QTextOption::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QTextOption1d(
-    QTextOption *self,
-    QTextOptionPrivate *value) {
-  self->d = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

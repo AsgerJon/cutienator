@@ -37,10 +37,10 @@ class QOpenGLTimerQuery(QObject):
   -----------
 
   Every function of Qt's QOpenGLTimerQuery that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'create', 'destroy',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'create', 'destroy',
   'isCreated', 'objectId', 'begin', 'end', 'waitForTimestamp',
-  'recordTimestamp', 'isResultAvailable', 'waitForResult', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'recordTimestamp', 'isResultAvailable', 'waitForResult'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QOpenGLTimerQuery(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLTimerQuery::~QOpenGLTimerQuery()': the destructor: Python
     never removes a C++ QOpenGLTimerQuery.
-  - Qt's 'const QOpenGLTimerQueryPrivate *QOpenGLTimerQuery::d_func() const':
-    takes in Python what 'QOpenGLTimerQueryPrivate
-    *QOpenGLTimerQuery::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 22 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -260,7 +257,7 @@ class QOpenGLTimerQuery(QObject):
     #  QOpenGLTimerQuery::QOpenGLTimerQuery(QObject *parent)
     self._noteCreation(QOpenGLTimerQuery, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN17QOpenGLTimerQueryC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,19 +325,3 @@ class QOpenGLTimerQuery(QObject):
     """
     #  void QOpenGLTimerQuery::recordTimestamp()
     self.uglySide.call('ritual_ZN17QOpenGLTimerQuery15recordTimestampEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLTimerQueryPrivate *QOpenGLTimerQuery::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopengltimerquery.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLTimerQueryPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QOpenGLTimerQueryPrivate *QOpenGLTimerQuery::d_func()
-    return self.uglySide.call('ritual_ZN17QOpenGLTimerQuery6d_funcEv')

@@ -319,29 +319,8 @@ QList<Qt3DRender::QParameter *> *ritual_ZNK10Qt3DRender17QRenderPassFilter10para
   return new QList<Qt3DRender::QParameter *>(self->parameters());
 }
 
-//  Qt3DRender::QRenderPassFilter::QRenderPassFilter(QRenderPassFilterPrivate
-//      &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderPassFilter *ritual_ZN10Qt3DRender17QRenderPassFilterC1ERNS_24QRenderPassFilterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QRenderPassFilterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QRenderPassFilter(*dd, parent);
-}
 
-//  QRenderPassFilterPrivate *Qt3DRender::QRenderPassFilter::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderPassFilterPrivate *ritual_ZN10Qt3DRender17QRenderPassFilter6d_funcEv(
-    Qt3DRender::QRenderPassFilter *self) {
-  return self->d_func();
-}
 
-//  const QRenderPassFilterPrivate *Qt3DRender::QRenderPassFilter::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderPassFilterPrivate *ritual_ZNK10Qt3DRender17QRenderPassFilter6d_funcEv(
-    const Qt3DRender::QRenderPassFilter *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QRenderPassFilter, for the
 //      function named by the key

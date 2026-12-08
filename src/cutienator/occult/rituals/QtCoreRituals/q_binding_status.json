@@ -4,23 +4,13 @@
     "QtCore/qbindingstorage.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QBindingStatusD1Ev": ["nothing", "address"],
     "ritual_ZN14QBindingStatusC1Ev": ["address"],
     "ritual_ZN14QBindingStatusC1ERKS_": ["address", "address"],
-    "ritual_get_14QBindingStatus26currentlyEvaluatingBinding": [
-      "address", "address"
-    ],
-    "ritual_set_14QBindingStatus26currentlyEvaluatingBinding": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_14QBindingStatus21currentCompatProperty": [
-      "address", "address"
-    ],
-    "ritual_set_14QBindingStatus21currentCompatProperty": [
-      "nothing", "address", "address"
-    ],
+    "ritual_ZN14QBindingStatusD1Ev": ["nothing", "address"],
     "ritual_get_14QBindingStatus8threadId": ["address", "address"],
-    "ritual_set_14QBindingStatus8threadId": ["nothing", "address", "address"],
+    "ritual_set_14QBindingStatus8threadId": [
+      "nothing", "address", "address"
+    ],
     "ritual_get_14QBindingStatus15groupUpdateData": ["address", "address"],
     "ritual_set_14QBindingStatus15groupUpdateData": [
       "nothing", "address", "address"

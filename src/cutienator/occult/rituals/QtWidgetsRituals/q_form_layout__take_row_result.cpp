@@ -4,23 +4,7 @@
 #if QT_CONFIG(formlayout)
 #if QT_CONFIG(formlayout)
 #include <QtWidgets/qformlayout.h>
-
-//  QFormLayout::TakeRowResult::~TakeRowResult()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QFormLayout13TakeRowResultD1Ev(
-    QFormLayout::TakeRowResult *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(formlayout)
-#endif  // QT_CONFIG(formlayout)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(formlayout)
-#if QT_CONFIG(formlayout)
+#include <QtCore/qmetatype.h>
 
 //  QFormLayout::TakeRowResult::TakeRowResult()
 extern "C" Q_DECL_EXPORT
@@ -34,6 +18,13 @@ extern "C" Q_DECL_EXPORT
 QFormLayout::TakeRowResult *ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_(
     const QFormLayout::TakeRowResult *other) {
   return new QFormLayout::TakeRowResult(*other);
+}
+
+//  QFormLayout::TakeRowResult::~TakeRowResult()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QFormLayout13TakeRowResultD1Ev(
+    QFormLayout::TakeRowResult *self) {
+  delete self;
 }
 
 //  reads the data member QLayoutItem * QFormLayout::TakeRowResult::labelItem
@@ -67,18 +58,6 @@ void ritual_set_11QFormLayout13TakeRowResult9fieldItem(
     QLayoutItem *value) {
   self->fieldItem = value;
 }
-
-#endif  // QT_CONFIG(formlayout)
-#endif  // QT_CONFIG(formlayout)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(formlayout)
-#if QT_CONFIG(formlayout)
 
 //  the QMetaType of QFormLayout::TakeRowResult, as QMetaType::fromType gives
 //      it

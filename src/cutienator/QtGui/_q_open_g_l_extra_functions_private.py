@@ -51,8 +51,7 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  2 of the 4 functions Qt declares: 1 not a gap; 1 leans on
   'QOpenGLFunctionsPrivate.
 
   What to expect

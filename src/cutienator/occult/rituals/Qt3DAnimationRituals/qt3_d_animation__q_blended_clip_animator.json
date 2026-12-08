@@ -32,15 +32,6 @@
     "ritual_ZN13Qt3DAnimation20QBlendedClipAnimator16blendTreeChangedEPNS_22QAbstractClipBlendNodeE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation20QBlendedClipAnimatorC1ERNS_27QBlendedClipAnimatorPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation20QBlendedClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation20QBlendedClipAnimator6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QBlendedClipAnimator": [
       "bool", "address", "chars", "address"
     ],

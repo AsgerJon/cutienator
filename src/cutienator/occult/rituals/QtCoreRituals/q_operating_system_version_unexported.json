@@ -8,11 +8,11 @@
     "ritual_ZN33QOperatingSystemVersionUnexportedC1E27QOperatingSystemVersionBase": [
       "address", "address"
     ],
-    "ritual_ZN33QOperatingSystemVersionUnexportedD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_ZN33QOperatingSystemVersionUnexportedD1Ev": [
+      "nothing", "address"
     ],
     "ritual_meta_type_QOperatingSystemVersionUnexported": ["address"]
   }

@@ -4,42 +4,6 @@
     "QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_Zeq16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_Zne16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_Zlt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_Zle16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_Zgt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_Zge16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZeqN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZneN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZltN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZleN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZgtN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZgeN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering": [
-      "bool", "address", "address"
-    ],
     "ritual_Zeq16QPartialOrderingS_": ["bool", "address", "address"],
     "ritual_Zne16QPartialOrderingS_": ["bool", "address", "address"],
     "ritual_ZN16QPartialOrderingC1EN2Qt16partial_orderingE": [
@@ -66,19 +30,16 @@
     "ritual_ZneN2Qt16partial_orderingE16QPartialOrdering": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QPartialOrderingC1EN9QtPrivate8OrderingE": [
-      "address", "signed char"
-    ],
-    "ritual_ZN16QPartialOrderingC1EN9QtPrivate18LegacyUncomparableE": [
-      "address", "signed char"
-    ],
-    "ritual_ZNK16QPartialOrdering9isOrderedEv": ["bool", "address"],
     "ritual_ZN16QPartialOrderingD1Ev": ["nothing", "address"],
     "ritual_ZN16QPartialOrderingC1ERKS_": ["address", "address"],
-    "ritual_get_16QPartialOrdering7m_order": ["signed char", "address"],
-    "ritual_set_16QPartialOrdering7m_order": [
-      "nothing", "address", "signed char"
-    ],
-    "ritual_meta_type_QPartialOrdering": ["address"]
+    "ritual_meta_type_QPartialOrdering": ["address"],
+    "ritual_cute_q_partial_ordering_Less": ["address"],
+    "ritual_cute_q_partial_ordering_Equivalent": ["address"],
+    "ritual_cute_q_partial_ordering_Greater": ["address"],
+    "ritual_cute_q_partial_ordering_Unordered": ["address"],
+    "ritual_cute_q_partial_ordering_less": ["address"],
+    "ritual_cute_q_partial_ordering_equivalent": ["address"],
+    "ritual_cute_q_partial_ordering_greater": ["address"],
+    "ritual_cute_q_partial_ordering_unordered": ["address"]
   }
 }

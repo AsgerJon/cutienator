@@ -5,12 +5,12 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN12QtConcurrent19TaskStartParametersD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN12QtConcurrent19TaskStartParametersC1Ev": ["address"],
     "ritual_ZN12QtConcurrent19TaskStartParametersC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN12QtConcurrent19TaskStartParametersD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_12QtConcurrent19TaskStartParameters10threadPool": [
       "address", "address"

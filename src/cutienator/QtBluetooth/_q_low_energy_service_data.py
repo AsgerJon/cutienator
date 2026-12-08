@@ -49,11 +49,11 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyServiceData that has a ritual and that
-  Python can call so far, 15 names in all: '__eq__', '__ne__', 'type',
+  Python can call so far, 14 names in all: '__eq__', '__ne__', 'type',
   'setType', 'uuid', 'setUuid', 'includedServices', 'setIncludedServices',
   'addIncludedService', 'characteristics', 'setCharacteristics',
-  'addCharacteristic', 'isValid', 'swap', 'equals'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'addCharacteristic', 'isValid', 'swap'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +64,11 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyServiceData &QLowEnergyServiceData::operator=(const
     QLowEnergyServiceData &other)': assignment: Python binds a name and has
     no operator for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 19 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -94,33 +99,6 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(a: QLowEnergyServiceData, b: QLowEnergyServiceData) -> bool:
-    """
-    Calls Qt's 'bool QLowEnergyServiceData::equals(const
-    QLowEnergyServiceData &a, const QLowEnergyServiceData &b)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlowenergyservicedata.html#equals
-
-    Parameters
-    ----------
-
-    a : QLowEnergyServiceData
-      Passed on as a value: Qt reads the C++ QLowEnergyServiceData, which
-      stays Python's own.
-
-    b : QLowEnergyServiceData
-      Passed on as a value: Qt reads the C++ QLowEnergyServiceData, which
-      stays Python's own.
-    """
-    #  bool QLowEnergyServiceData::equals(const QLowEnergyServiceData &a,
-    #      const QLowEnergyServiceData &b)
-    return Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN21QLowEnergyServiceData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

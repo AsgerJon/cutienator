@@ -317,19 +317,7 @@ void ritual_ZN9Qt3DInput12QActionInput14buttonsChangedERK5QListIiE(
   self->buttonsChanged(*buttons);
 }
 
-//  QActionInputPrivate *Qt3DInput::QActionInput::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QActionInputPrivate *ritual_ZN9Qt3DInput12QActionInput6d_funcEv(
-    Qt3DInput::QActionInput *self) {
-  return self->d_func();
-}
 
-//  const QActionInputPrivate *Qt3DInput::QActionInput::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QActionInputPrivate *ritual_ZNK9Qt3DInput12QActionInput6d_funcEv(
-    const Qt3DInput::QActionInput *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QActionInput, for the function
 //      named by the key

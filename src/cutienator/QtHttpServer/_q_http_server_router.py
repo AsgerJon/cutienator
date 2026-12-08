@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaType
   from . import QAbstractHttpServer, QHttpServerRequest, QHttpServerResponder
-  from . import QHttpServerRouterPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -244,24 +243,6 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHttpServerRouterPrivate]:
-    """
-    Calls Qt's 'QHttpServerRouterPrivate *QHttpServerRouter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpServerRouterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpServerRouterPrivate *QHttpServerRouter::d_func()
-    address = self.uglySide.call('ritual_ZN17QHttpServerRouter6d_funcEv')
-    from . import QHttpServerRouterPrivate
-    return QHttpServerRouterPrivate._cuteAt(address)
 
   @overload(QMetaType, str)
   def addConverter(self, metaType: QMetaType, regexp: str) -> None:

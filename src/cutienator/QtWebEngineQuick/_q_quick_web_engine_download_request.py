@@ -15,14 +15,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QObject
 from ..QtWebEngineCore import QWebEngineDownloadRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QQuickWebEngineView
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,8 +40,9 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   -----------
 
   Every function of Qt's QQuickWebEngineDownloadRequest that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'tr', 'view'. It
-  can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 2 names in all: 'metaObject', 'tr'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +57,7 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 11 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -181,28 +180,6 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  def view(self) -> Optional[QQuickWebEngineView]:
-    """
-    Calls Qt's 'QQuickWebEngineView *QQuickWebEngineDownloadRequest::view()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwebenginedownloadrequest.html#view
-
-    Returns
-    -------
-
-    Optional[QQuickWebEngineView]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickWebEngineView *QQuickWebEngineDownloadRequest::view() const
-    address = self.uglySide.call(
-        'ritual_ZNK30QQuickWebEngineDownloadRequest4viewEv',
-    )
-    from . import QQuickWebEngineView
-    return QQuickWebEngineView._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,48 +195,6 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  @overload(NoneType)
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      p: Optional[int],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
-    QWebEngineDownloadRequestPrivate *a0, QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickwebenginedownloadrequest.html
-
-    Parameters
-    ----------
-
-    p : Optional[int]
-      The address of a 'QWebEngineDownloadRequestPrivate', which no cute
-      class stands for, as a number: an int, passed on as it is. None is
-      passed on as no address.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickWebEngineDownloadRequest::QQuickWebEngineDownloadRequest(
-    #      QWebEngineDownloadRequestPrivate *a0, QObject *parent)
-    self._noteCreation(
-        QQuickWebEngineDownloadRequest, lambda: Rituals.callFrom(
-            'QtWebEngineQuick',
-            'ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownl'
-            'oadRequestPrivateP7QObject',
-            p, self._addressOf(parent, 'QObject'),
-        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

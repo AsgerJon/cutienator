@@ -63,8 +63,6 @@
     "ritual_ZN10Q3DSurface25flipHorizontalGridChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Q3DSurface4dptrEv": ["address", "address"],
-    "ritual_ZNK10Q3DSurface5dptrcEv": ["address", "address"],
     "ritual_take_Q3DSurface": ["bool", "address", "chars", "address"],
     "ritual_method_list_Q3DSurface": ["address"]
   }

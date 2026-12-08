@@ -66,10 +66,6 @@
     ],
     "ritual_ZeqRK18QCanvasGridPatternS1_": ["bool", "address", "address"],
     "ritual_ZneRK18QCanvasGridPatternS1_": ["bool", "address", "address"],
-    "ritual_ZN18QCanvasGridPattern6detachEv": ["nothing", "address"],
-    "ritual_ZN18QCanvasGridPatternC1EP25QCanvasGridPatternPrivate": [
-      "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK18QCanvasGridPattern": [
       "address", "address", "address"
     ],

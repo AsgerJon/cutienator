@@ -28,8 +28,6 @@
     "ritual_ZN15QPauseAnimation17updateCurrentTimeEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN15QPauseAnimation6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QPauseAnimation6d_funcEv": ["address", "address"],
     "ritual_take_QPauseAnimation": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPauseAnimation": ["address"],
     "ritual_own_ZNK15QPauseAnimation8durationEv": ["int", "address"],

@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from . import QGraphsTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QLinearGradient, QQuaternion, QVector3D
-  from . import QAbstract3DSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstract3DSeriesPrivate = WAIT['QtGraphs:QAbstract3DSeriesPrivate']
   QColor = WAIT['QColor']
   QLinearGradient = WAIT['QLinearGradient']
   QQuaternion = WAIT['QQuaternion']
@@ -50,7 +48,7 @@ class QAbstract3DSeries(QObject):
   -----------
 
   Every function of Qt's QAbstract3DSeries that has a ritual and that Python
-  can call so far, 55 names in all: 'metaObject', 'tr', 'd_func', 'type',
+  can call so far, 54 names in all: 'metaObject', 'tr', 'type',
   'setItemLabelFormat', 'itemLabelFormat', 'setVisible', 'isVisible',
   'setMesh', 'mesh', 'setMeshSmooth', 'isMeshSmooth', 'setMeshRotation',
   'meshRotation', 'setMeshAxisAndAngle', 'setUserDefinedMesh',
@@ -66,8 +64,8 @@ class QAbstract3DSeries(QObject):
   'baseGradientChanged', 'singleHighlightColorChanged',
   'singleHighlightGradientChanged', 'multiHighlightColorChanged',
   'multiHighlightGradientChanged', 'nameChanged', 'itemLabelChanged',
-  'itemLabelVisibleChanged', 'lightingModeChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'itemLabelVisibleChanged', 'lightingModeChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,18 +74,13 @@ class QAbstract3DSeries(QObject):
     own inner workings.
   - Qt's 'int QAbstract3DSeries::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstract3DSeriesPrivate *QAbstract3DSeries::d_func() const':
-    takes in Python what 'QAbstract3DSeriesPrivate
-    *QAbstract3DSeries::d_func()' takes.
-  - Qt's 'void QAbstract3DSeries::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QAbstract3DSeries::~QAbstract3DSeries()': the destructor: Python
     never removes a C++ QAbstract3DSeries.
 
   What has no ritual
   ------------------
 
-  4 of the 65 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 65 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -137,15 +130,6 @@ class QAbstract3DSeries(QObject):
     Minimal = Kee[int](9)
     Arrow = Kee[int](10)
     Point = Kee[int](11)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QAbstract3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   class SeriesType(CuteNum, scoped=True):
     """
@@ -944,42 +928,6 @@ class QAbstract3DSeries(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstract3DSeriesPrivate)
-  @overload(QAbstract3DSeriesPrivate, QObject)
-  @overload(QAbstract3DSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstract3DSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstract3dseries.html#QAbstract3DSeries
-
-    Parameters
-    ----------
-
-    d : QAbstract3DSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QAbstract3DSeries, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN17QAbstract3DSeriesC1ER24QAbstract3DSeriesPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -999,24 +947,6 @@ class QAbstract3DSeries(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstract3DSeriesPrivate]:
-    """
-    Calls Qt's 'QAbstract3DSeriesPrivate *QAbstract3DSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstract3dseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstract3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstract3DSeriesPrivate *QAbstract3DSeries::d_func()
-    address = self.uglySide.call('ritual_ZN17QAbstract3DSeries6d_funcEv')
-    from . import QAbstract3DSeriesPrivate
-    return QAbstract3DSeriesPrivate._cuteAt(address)
 
   def itemLabel(self) -> str:
     """
@@ -1400,16 +1330,3 @@ class QAbstract3DSeries(QObject):
         'eE',
         lightingMode.value,
     )
-
-
-#  Qt's 'QList<QAbstract3DSeries *>': the list of QAbstract3DSeries, which
-#  'QList[QAbstract3DSeries]' gives. It is made here, so that there is one as
-#  soon as there can be a QAbstract3DSeries.
-QList.createSpecialization(
-    QAbstract3DSeries, 'address',
-    make='ritual_list_make_QAbstract3DSeries_ptr',
-    add='ritual_list_add_QAbstract3DSeries_ptr',
-    size='ritual_list_size_QAbstract3DSeries_ptr',
-    at='ritual_list_at_QAbstract3DSeries_ptr',
-    drop='ritual_list_drop_QAbstract3DSeries_ptr',
-)

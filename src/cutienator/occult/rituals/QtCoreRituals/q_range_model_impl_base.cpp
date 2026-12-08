@@ -15,6 +15,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QScopedValueRollback>
 
 //  QHash<int, QByteArray> QRangeModelImplBase::roleNames() const
@@ -452,54 +453,17 @@ bool ritual_ZN19QRangeModelImplBase14dropDataOnItemEPK9QMimeDataRK11QModelIndex(
   return self->dropDataOnItem(data, *index);
 }
 
+//  the QMetaType of QRangeModelImplBase, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRangeModelImplBase() {
+  return new QMetaType(QMetaType::fromType<QRangeModelImplBase>());
+}
+
 //  a QScopedValueRollback<bool> a ritual of QRangeModelImplBase gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool(
     QScopedValueRollback<bool> *self) {
   delete self;
-}
-
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
-
-//  reads the data member QRangeModel * QRangeModelImplBase::m_rangeModel
-extern "C" Q_DECL_EXPORT
-QRangeModel *ritual_get_19QRangeModelImplBase12m_rangeModel(
-    QRangeModelImplBase *self) {
-  return self->m_rangeModel;
-}
-
-//  writes the data member QRangeModel * QRangeModelImplBase::m_rangeModel
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QRangeModelImplBase12m_rangeModel(
-    QRangeModelImplBase *self,
-    QRangeModel *value) {
-  self->m_rangeModel = value;
-}
-
-#endif  // !defined(Q_QDOC)
-#endif  // QT_CONFIG(rangemodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(rangemodel)
-#if !defined(Q_QDOC)
-
-//  the QMetaType of QRangeModelImplBase, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QRangeModelImplBase() {
-  return new QMetaType(QMetaType::fromType<QRangeModelImplBase>());
 }
 
 #endif  // !defined(Q_QDOC)

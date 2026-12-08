@@ -11,8 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -29,9 +27,7 @@ class ThreadEngineBarrier(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtConcurrent::ThreadEngineBarrier that has a ritual
   and that Python can call so far, 5 names in all: 'acquire', 'release',
   'wait', 'currentCount', 'releaseUnlessLast'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's
-  QtConcurrent::ThreadEngineBarrier that Python can read are attributes, 1 in
-  all: 'count'; see the section 'NAMESPACE'.
+  1 way; see '__init__'.
 
   What to expect
   --------------
@@ -63,12 +59,6 @@ class ThreadEngineBarrier(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QtConcurrent::ThreadEngineBarrier, each read
-  #  and written by rituals of its own. A member that is a value of a class
-  #  is read in place: what reading it gives stands for the member itself, so
-  #  a change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  count = Field()
 
   #  Virtual Variables
 
@@ -76,43 +66,9 @@ class ThreadEngineBarrier(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @count.GET
-  def _getCount(self) -> QAtomicInt:
-    """
-    Reads Qt's data member 'QAtomicInt
-    QtConcurrent::ThreadEngineBarrier::count' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    QtConcurrent::ThreadEngineBarrier. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QAtomicInt
-    #      QtConcurrent::ThreadEngineBarrier::count
-    address = self.uglySide.call(
-        'ritual_get_12QtConcurrent19ThreadEngineBarrier5count',
-    )
-    from ..QtCore import QAtomicInt
-    return QAtomicInt._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @count.SET
-  def _setCount(self, value: QAtomicInt) -> None:
-    """
-    Writes Qt's data member 'QAtomicInt
-    QtConcurrent::ThreadEngineBarrier::count'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QAtomicInt
-    if not isinstance(value, QAtomicInt):
-      raise TypeException('count', value, QAtomicInt)
-    #  writes the data member QAtomicInt
-    #      QtConcurrent::ThreadEngineBarrier::count
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent19ThreadEngineBarrier5count',
-        self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

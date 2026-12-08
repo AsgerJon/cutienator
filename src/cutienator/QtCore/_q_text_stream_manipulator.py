@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,9 +38,7 @@ class QTextStreamManipulator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextStreamManipulator that has a ritual and that
   Python can call so far, 1 name in all: 'exec'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QTextStreamManipulator
-  that Python can read are attributes, 2 in all: 'arg', 'ch'; see the section
-  'NAMESPACE'.
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,13 +89,6 @@ class QTextStreamManipulator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTextStreamManipulator, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  arg = Field()
-  ch = Field()
 
   #  Virtual Variables
 
@@ -107,55 +96,9 @@ class QTextStreamManipulator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @arg.GET
-  def _getArg(self) -> int:
-    """
-    Reads Qt's data member 'int QTextStreamManipulator::arg'.
-    """
-    #  reads the data member int QTextStreamManipulator::arg
-    return self.uglySide.call('ritual_get_22QTextStreamManipulator3arg')
-
-  @ch.GET
-  def _getCh(self) -> QChar:
-    """
-    Reads Qt's data member 'QChar QTextStreamManipulator::ch' in place: what
-    it gives stands for the member itself, and a change made through it
-    changes this QTextStreamManipulator. It keeps this object alive while it
-    is held.
-    """
-    #  reads the data member QChar QTextStreamManipulator::ch
-    address = self.uglySide.call('ritual_get_22QTextStreamManipulator2ch')
-    from . import QChar
-    return QChar._cuteInside(address, self)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @arg.SET
-  def _setArg(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QTextStreamManipulator::arg'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('arg', value, int)
-    #  writes the data member int QTextStreamManipulator::arg
-    self.uglySide.call('ritual_set_22QTextStreamManipulator3arg', value)
-
-  @ch.SET
-  def _setCh(self, value: QChar) -> None:
-    """
-    Writes Qt's data member 'QChar QTextStreamManipulator::ch'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QChar
-    if not isinstance(value, QChar):
-      raise TypeException('ch', value, QChar)
-    #  writes the data member QChar QTextStreamManipulator::ch
-    self.uglySide.call(
-        'ritual_set_22QTextStreamManipulator2ch', self._valueOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

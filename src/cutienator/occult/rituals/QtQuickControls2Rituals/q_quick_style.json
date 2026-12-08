@@ -10,9 +10,9 @@
     "ritual_ZN11QQuickStyle16setFallbackStyleERK7QString": [
       "nothing", "text"
     ],
-    "ritual_ZN11QQuickStyleD1Ev": ["nothing", "address"],
     "ritual_ZN11QQuickStyleC1Ev": ["address"],
     "ritual_ZN11QQuickStyleC1ERKS_": ["address", "address"],
+    "ritual_ZN11QQuickStyleD1Ev": ["nothing", "address"],
     "ritual_meta_type_QQuickStyle": ["address"]
   }
 }

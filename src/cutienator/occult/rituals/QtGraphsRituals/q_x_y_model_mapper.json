@@ -17,8 +17,6 @@
     "ritual_ZN14QXYModelMapper2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN14QXYModelMapper6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QXYModelMapper6d_funcEv": ["address", "address"],
     "ritual_ZN14QXYModelMapperC1EP7QObject": ["address", "address"],
     "ritual_ZN14QXYModelMapperD1Ev": ["nothing", "address"],
     "ritual_ZNK14QXYModelMapper5modelEv": ["address", "address"],
@@ -57,9 +55,6 @@
     "ritual_ZN14QXYModelMapper12countChangedEv": ["nothing", "address"],
     "ritual_ZN14QXYModelMapper18orientationChangedEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN14QXYModelMapperC1ER21QXYModelMapperPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QXYModelMapper": ["bool", "address", "chars", "address"],
     "ritual_method_list_QXYModelMapper": ["address"]

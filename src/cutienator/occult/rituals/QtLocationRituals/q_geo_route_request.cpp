@@ -236,13 +236,6 @@ QDateTime *ritual_ZNK16QGeoRouteRequest13departureTimeEv(
   return new QDateTime(self->departureTime());
 }
 
-//  bool QGeoRouteRequest::isEqual(const QGeoRouteRequest &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK16QGeoRouteRequest7isEqualERKS_(
-    const QGeoRouteRequest *self,
-    const QGeoRouteRequest *other) {
-  return self->isEqual(*other);
-}
 
 //  a QList<QGeoRouteRequest::FeatureType> a ritual of QGeoRouteRequest gave
 extern "C" Q_DECL_EXPORT

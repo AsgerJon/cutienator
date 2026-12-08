@@ -498,19 +498,7 @@ void ritual_ZN18QtROClientIoDevice6setUrlERK4QUrl(
   self->setUrl(*url);
 }
 
-//  QtROClientIoDevicePrivate *QtROClientIoDevice::d_func()
-extern "C" Q_DECL_EXPORT
-QtROClientIoDevicePrivate *ritual_ZN18QtROClientIoDevice6d_funcEv(
-    QtROClientIoDevice *self) {
-  return self->d_func();
-}
 
-//  const QtROClientIoDevicePrivate *QtROClientIoDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtROClientIoDevicePrivate *ritual_ZNK18QtROClientIoDevice6d_funcEv(
-    const QtROClientIoDevice *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQtROClientIoDevice, for the function
 //      named by the key

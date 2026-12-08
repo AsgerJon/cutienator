@@ -15,11 +15,6 @@
     "ritual_ZN16QQuick3DGeometry2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN16QQuick3DGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QQuick3DGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZN16QQuick3DGeometry24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN16QQuick3DGeometryC1EP14QQuick3DObject": [
       "address", "address"
     ],
@@ -98,9 +93,6 @@
       "nothing", "address"
     ],
     "ritual_ZN16QQuick3DGeometry15geometryChangedEv": ["nothing", "address"],
-    "ritual_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRenderGraphObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN16QQuick3DGeometry12markAllDirtyEv": ["nothing", "address"],
     "ritual_take_QQuick3DGeometry": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuick3DGeometry": ["address"],

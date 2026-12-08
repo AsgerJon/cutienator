@@ -18,10 +18,8 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
-  from . import QPlaceContentPrivate, QPlaceSupplier, QPlaceUser
+  from . import QPlaceSupplier, QPlaceUser
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,10 +42,10 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContent that has a ritual and that Python can
-  call so far, 15 names in all: 'swap', 'detach', '__eq__', '__ne__', 'type',
+  call so far, 14 names in all: 'swap', 'detach', '__eq__', '__ne__', 'type',
   'dataTags', 'value', 'setValue', 'supplier', 'setSupplier', 'user',
-  'setUser', 'attribution', 'setAttribution', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'setUser', 'attribution', 'setAttribution'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +58,11 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QPlaceContent &QPlaceContent::operator=(QPlaceContent &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QPlaceContentPrivate *QPlaceContent::d_func() const': takes
-    in Python what 'QPlaceContentPrivate *QPlaceContent::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 22 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -529,24 +530,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     #  void QPlaceContent::detach()
     self.uglySide.call('ritual_ZN13QPlaceContent6detachEv')
 
-  def d_func(self) -> Optional[QPlaceContentPrivate]:
-    """
-    Calls Qt's 'QPlaceContentPrivate *QPlaceContent::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacecontent.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPlaceContentPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlaceContentPrivate *QPlaceContent::d_func()
-    address = self.uglySide.call('ritual_ZN13QPlaceContent6d_funcEv')
-    from . import QPlaceContentPrivate
-    return QPlaceContentPrivate._cuteAt(address)
-
 
 #  Qt's 'QMap<int, QPlaceContent>', which 'QMap[int, QPlaceContent]' gives.
 #  It is completed here, in the file of the class whose rituals it has.
@@ -560,39 +543,4 @@ QMap.createSpecialization(
     has='ritual_map_has_QMap_int_QPlaceContent',
     get='ritual_map_get_QMap_int_QPlaceContent',
     drop='ritual_map_drop_QMap_int_QPlaceContent',
-)
-
-
-#  Qt's 'QMap<QPlaceContent::DataTag, QVariant>', which
-#  'QMap[QPlaceContent.DataTag, QVariant]' gives. It is completed here, in
-#  the file of the class whose rituals it has.
-from ..QtCore import QVariant
-QMap.createSpecialization(
-    QPlaceContent.DataTag, QVariant, 'value',
-    keyCrossing='enum',
-    make='ritual_map_make_QMap_QPlaceContent__DataTag_QVariant',
-    put='ritual_map_put_QMap_QPlaceContent__DataTag_QVariant',
-    size='ritual_map_size_QMap_QPlaceContent__DataTag_QVariant',
-    key='ritual_map_key_QMap_QPlaceContent__DataTag_QVariant',
-    value='ritual_map_value_QMap_QPlaceContent__DataTag_QVariant',
-    has='ritual_map_has_QMap_QPlaceContent__DataTag_QVariant',
-    get='ritual_map_get_QMap_QPlaceContent__DataTag_QVariant',
-    drop='ritual_map_drop_QMap_QPlaceContent__DataTag_QVariant',
-)
-
-
-#  Qt's 'QMap<QPlaceContent::Type, int>', which 'QMap[QPlaceContent.Type,
-#  int]' gives. It is completed here, in the file of the class whose rituals
-#  it has.
-QMap.createSpecialization(
-    QPlaceContent.Type, int, 'number',
-    keyCrossing='enum',
-    make='ritual_map_make_QMap_QPlaceContent__Type_int',
-    put='ritual_map_put_QMap_QPlaceContent__Type_int',
-    size='ritual_map_size_QMap_QPlaceContent__Type_int',
-    key='ritual_map_key_QMap_QPlaceContent__Type_int',
-    value='ritual_map_value_QMap_QPlaceContent__Type_int',
-    has='ritual_map_has_QMap_QPlaceContent__Type_int',
-    get='ritual_map_get_QMap_QPlaceContent__Type_int',
-    drop='ritual_map_drop_QMap_QPlaceContent__Type_int',
 )

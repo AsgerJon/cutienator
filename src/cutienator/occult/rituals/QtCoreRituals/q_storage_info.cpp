@@ -178,12 +178,6 @@ QStorageInfo *ritual_ZN12QStorageInfo4rootEv() {
   return new QStorageInfo(QStorageInfo::root());
 }
 
-//  QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)
-extern "C" Q_DECL_EXPORT
-QStorageInfo *ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate(
-    QStorageInfoPrivate *dd) {
-  return new QStorageInfo(*dd);
-}
 
 //  bool operator==(const QStorageInfo &lhs, const QStorageInfo &rhs)
 extern "C" Q_DECL_EXPORT

@@ -53,24 +53,6 @@ QString *ritual_ZN21QGrpcOperationContext2trEPKcS1_i(
   return new QString(QGrpcOperationContext::tr(s, c, n));
 }
 
-//  QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor
-//      description, const QGrpcCallOptions &options,
-//      std::shared_ptr<QAbstractProtobufSerializer> serializer,
-//      QGrpcOperation *parent, PrivateConstructor a4)
-extern "C" Q_DECL_EXPORT
-QGrpcOperationContext *ritual_ZN21QGrpcOperationContextC1EN6QtGrpc13RpcDescriptorERK16QGrpcCallOptionsSt10shared_ptrI27QAbstractProtobufSerializerEP14QGrpcOperationNS_18PrivateConstructorE(
-    const QtGrpc::RpcDescriptor *description,
-    const QGrpcCallOptions *options,
-    const std::shared_ptr<QAbstractProtobufSerializer> *serializer,
-    QGrpcOperation *parent,
-    const QGrpcOperationContext::PrivateConstructor *a4) {
-  return new QGrpcOperationContext(
-      *description,
-      *options,
-      *serializer,
-      parent,
-      *a4);
-}
 
 //  QGrpcOperationContext::~QGrpcOperationContext()
 extern "C" Q_DECL_EXPORT
@@ -254,33 +236,9 @@ void ritual_ZN21QGrpcOperationContext29serverInitialMetadataReceivedERK10QMultiH
       QGrpcOperationContext::QPrivateSignal());
 }
 
-//  QGrpcOperationContextPrivate *QGrpcOperationContext::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcOperationContextPrivate *ritual_ZN21QGrpcOperationContext6d_funcEv(
-    QGrpcOperationContext *self) {
-  return self->d_func();
-}
 
-//  const QGrpcOperationContextPrivate *QGrpcOperationContext::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGrpcOperationContextPrivate *ritual_ZNK21QGrpcOperationContext6d_funcEv(
-    const QGrpcOperationContext *self) {
-  return self->d_func();
-}
 
-//  const QGrpcOperation &QGrpcOperationContext::operation() const
-extern "C" Q_DECL_EXPORT
-const QGrpcOperation *ritual_ZNKR21QGrpcOperationContext9operationEv(
-    const QGrpcOperationContext *self) {
-  return &(self->operation());
-}
 
-//  QGrpcOperation &QGrpcOperationContext::operation()
-extern "C" Q_DECL_EXPORT
-QGrpcOperation *ritual_ZNR21QGrpcOperationContext9operationEv(
-    QGrpcOperationContext *self) {
-  return &(self->operation());
-}
 
 //  bool QGrpcOperationContext::event(QEvent *event)
 extern "C" Q_DECL_EXPORT

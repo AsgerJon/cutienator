@@ -15,8 +15,6 @@
     "ritual_ZN19QWaylandXdgToplevel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QWaylandXdgToplevel6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QWaylandXdgToplevel6d_funcEv": ["address", "address"],
     "ritual_ZN19QWaylandXdgToplevelC1EP18QWaylandXdgSurfaceR16QWaylandResource": [
       "address", "address", "address"
     ],
@@ -112,12 +110,6 @@
       "nothing", "address"
     ],
     "ritual_ZN19QWaylandXdgToplevel12modalChangedEv": ["nothing", "address"],
-    "ritual_ZNK19QWaylandXdgToplevel12statesAsIntsEv": [
-      "address", "address"
-    ],
-    "ritual_ZN19QWaylandXdgToplevel8setModalEb": [
-      "nothing", "address", "bool"
-    ],
     "ritual_take_QWaylandXdgToplevel": [
       "bool", "address", "chars", "address"
     ],

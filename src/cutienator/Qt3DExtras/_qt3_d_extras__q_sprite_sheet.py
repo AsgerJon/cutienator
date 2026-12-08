@@ -40,9 +40,9 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
   -----------
 
   Every function of Qt's Qt3DExtras::QSpriteSheet that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'sprites',
-  'addSprite', 'removeSprite', 'setSprites', 'spritesChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr', 'sprites',
+  'addSprite', 'removeSprite', 'setSprites', 'spritesChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QSpriteSheet::~QSpriteSheet()': the destructor: Python
     never removes a C++ Qt3DExtras::QSpriteSheet.
-  - Qt's 'const QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()
-    const': takes in Python what 'QSpriteSheetPrivate
-    *Qt3DExtras::QSpriteSheet::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -407,23 +404,3 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
         'SpriteSheetItemEE',
         self._valueOf(sprites),
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QSpriteSheetPrivate]:
-    """
-    Calls Qt's 'QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qspritesheet.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QSpriteSheetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras12QSpriteSheet6d_funcEv',
-    )
-    return Qt3DExtras.QSpriteSheetPrivate._cuteAt(address)

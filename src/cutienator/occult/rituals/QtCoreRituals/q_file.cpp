@@ -604,17 +604,7 @@ QString *ritual_ZN5QFile2trEPKcS1_i(const char *s, const char *c, int n) {
 }
 #endif  // !defined(QT_NO_QOBJECT)
 
-//  QFilePrivate *QFile::d_func()
-extern "C" Q_DECL_EXPORT
-QFilePrivate *ritual_ZN5QFile6d_funcEv(QFile *self) {
-  return self->d_func();
-}
 
-//  const QFilePrivate *QFile::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFilePrivate *ritual_ZNK5QFile6d_funcEv(const QFile *self) {
-  return self->d_func();
-}
 
 //  QFile::QFile()
 extern "C" Q_DECL_EXPORT
@@ -919,13 +909,6 @@ bool ritual_ZN5QFile14setPermissionsERK7QString6QFlagsIN11QFileDevice10Permissio
 }
 
 #if !(defined(QT_NO_QOBJECT))
-//  QFile::QFile(QFilePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QFile *ritual_ZN5QFileC1ER12QFilePrivateP7QObject(
-    QFilePrivate *dd,
-    QObject *parent) {
-  return new CuteQFile(*dd, parent);
-}
 #endif  // !(defined(QT_NO_QOBJECT))
 
 //  a Python function taken by a CuteQFile, for the function named by the key

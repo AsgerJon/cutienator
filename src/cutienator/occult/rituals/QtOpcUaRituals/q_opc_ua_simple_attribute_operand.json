@@ -51,6 +51,7 @@
     "ritual_ZneRK28QOpcUaSimpleAttributeOperandS1_": [
       "bool", "address", "address"
     ],
+    "ritual_meta_type_QOpcUaSimpleAttributeOperand": ["address"],
     "ritual_list_make_QOpcUaSimpleAttributeOperand": ["address"],
     "ritual_list_add_QOpcUaSimpleAttributeOperand": [
       "nothing", "address", "address"
@@ -62,7 +63,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaSimpleAttributeOperand": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaSimpleAttributeOperand": ["address"],
     "ritual_list_meta_type_QOpcUaSimpleAttributeOperand": ["address"],
     "ritual_list_meta_sequence_QOpcUaSimpleAttributeOperand": ["address"]
   }

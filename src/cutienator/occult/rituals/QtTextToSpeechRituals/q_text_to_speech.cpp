@@ -268,19 +268,7 @@ QString *ritual_ZN13QTextToSpeech2trEPKcS1_i(
   return new QString(QTextToSpeech::tr(s, c, n));
 }
 
-//  QTextToSpeechPrivate *QTextToSpeech::d_func()
-extern "C" Q_DECL_EXPORT
-QTextToSpeechPrivate *ritual_ZN13QTextToSpeech6d_funcEv(
-    QTextToSpeech *self) {
-  return self->d_func();
-}
 
-//  const QTextToSpeechPrivate *QTextToSpeech::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextToSpeechPrivate *ritual_ZNK13QTextToSpeech6d_funcEv(
-    const QTextToSpeech *self) {
-  return self->d_func();
-}
 
 //  QTextToSpeech::QTextToSpeech(QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -574,18 +562,6 @@ QList<QVoice> *ritual_ZNK13QTextToSpeech9allVoicesEPK7QLocale(
   return new QList<QVoice>(self->allVoices(locale));
 }
 
-//  void QTextToSpeech::synthesizeImpl(const QString &text,
-//      QtPrivate::QSlotObjectBase *slotObj, const QObject *context,
-//      SynthesizeOverload overload)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QTextToSpeech14synthesizeImplERK7QStringPN9QtPrivate15QSlotObjectBaseEPK7QObjectNS_18SynthesizeOverloadE(
-    QTextToSpeech *self,
-    const QString *text,
-    QtPrivate::QSlotObjectBase *slotObj,
-    const QObject *context,
-    QTextToSpeech::SynthesizeOverload overload) {
-  self->synthesizeImpl(*text, slotObj, context, overload);
-}
 
 //  a Python function taken by a CuteQTextToSpeech, for the function named by
 //      the key

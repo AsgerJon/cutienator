@@ -8,6 +8,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QBindable>
 #include <QtNetwork/QLocalServer>
 
@@ -123,10 +124,10 @@ public:
   //  bool QLocalServer::hasPendingConnections() const
   bool hasPendingConnections() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQLocalServerCall0 call = reinterpret_cast<CuteQLocalServerCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLocalServerCall0 cuteCall = reinterpret_cast<CuteQLocalServerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QLocalServer::hasPendingConnections();
   }
@@ -136,10 +137,10 @@ public:
   //  QLocalSocket *QLocalServer::nextPendingConnection()
   QLocalSocket *nextPendingConnection() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQLocalServerCall1 call = reinterpret_cast<CuteQLocalServerCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QLocalSocket *>(given);
+      int cuteHandled = 0;
+      CuteQLocalServerCall1 cuteCall = reinterpret_cast<CuteQLocalServerCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLocalSocket *>(cuteGiven);
     }
     return QLocalServer::nextPendingConnection();
   }
@@ -149,10 +150,10 @@ public:
   //  void QLocalServer::incomingConnection(quintptr socketDescriptor)
   void incomingConnection(quintptr socketDescriptor) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQLocalServerCall2 call = reinterpret_cast<CuteQLocalServerCall2>(taken[2]);
-      call(this, socketDescriptor, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall2 cuteCall = reinterpret_cast<CuteQLocalServerCall2>(taken[2]);
+      cuteCall(this, socketDescriptor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLocalServer::incomingConnection(socketDescriptor);
   }
@@ -162,10 +163,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQLocalServerCall3 call = reinterpret_cast<CuteQLocalServerCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLocalServerCall3 cuteCall = reinterpret_cast<CuteQLocalServerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -175,10 +176,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQLocalServerCall4 call = reinterpret_cast<CuteQLocalServerCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLocalServerCall4 cuteCall = reinterpret_cast<CuteQLocalServerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -188,10 +189,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQLocalServerCall5 call = reinterpret_cast<CuteQLocalServerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall5 cuteCall = reinterpret_cast<CuteQLocalServerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -201,10 +202,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQLocalServerCall6 call = reinterpret_cast<CuteQLocalServerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall6 cuteCall = reinterpret_cast<CuteQLocalServerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -214,10 +215,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQLocalServerCall7 call = reinterpret_cast<CuteQLocalServerCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall7 cuteCall = reinterpret_cast<CuteQLocalServerCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -227,10 +228,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQLocalServerCall8 call = reinterpret_cast<CuteQLocalServerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall8 cuteCall = reinterpret_cast<CuteQLocalServerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -240,10 +241,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQLocalServerCall9 call = reinterpret_cast<CuteQLocalServerCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLocalServerCall9 cuteCall = reinterpret_cast<CuteQLocalServerCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -330,19 +331,6 @@ QString *ritual_ZN12QLocalServer2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QLocalServer::tr(s, c, n));
-}
-
-//  QLocalServerPrivate *QLocalServer::d_func()
-extern "C" Q_DECL_EXPORT
-QLocalServerPrivate *ritual_ZN12QLocalServer6d_funcEv(QLocalServer *self) {
-  return self->d_func();
-}
-
-//  const QLocalServerPrivate *QLocalServer::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLocalServerPrivate *ritual_ZNK12QLocalServer6d_funcEv(
-    const QLocalServer *self) {
-  return self->d_func();
 }
 
 //  void QLocalServer::newConnection()
@@ -596,25 +584,6 @@ void ritual_list_drop_QLocalServer_ptr(QList<QLocalServer *> *self) {
   delete self;
 }
 
-//  a QBindable<QLocalServer::SocketOptions> a ritual of QLocalServer gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QLocalServer__QBindable_QLocalServer_SocketOptions(
-    QBindable<QLocalServer::SocketOptions> *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(localserver)
-#endif  // QT_CONFIG(localserver)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(localserver)
-#if QT_CONFIG(localserver)
-
 //  the QMetaType of QList<QLocalServer *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_list_meta_type_QLocalServer_ptr() {
@@ -626,6 +595,13 @@ QMetaType *ritual_list_meta_type_QLocalServer_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QLocalServer_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QLocalServer *>>());
+}
+
+//  a QBindable<QLocalServer::SocketOptions> a ritual of QLocalServer gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLocalServer__QBindable_QLocalServer_SocketOptions(
+    QBindable<QLocalServer::SocketOptions> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(localserver)

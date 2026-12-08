@@ -129,26 +129,8 @@ bool ritual_ZN8Qt3DCore10QAspectJob10isRequiredEv(
   return self->isRequired();
 }
 
-//  Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAspectJob *ritual_ZN8Qt3DCore10QAspectJobC1ERNS_17QAspectJobPrivateE(
-    Qt3DCore::QAspectJobPrivate *dd) {
-  return new CuteQt3DCore_QAspectJob(*dd);
-}
 
-//  QAspectJobPrivate *Qt3DCore::QAspectJob::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAspectJobPrivate *ritual_ZN8Qt3DCore10QAspectJob6d_funcEv(
-    Qt3DCore::QAspectJob *self) {
-  return self->d_func();
-}
 
-//  const QAspectJobPrivate *Qt3DCore::QAspectJob::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QAspectJobPrivate *ritual_ZNK8Qt3DCore10QAspectJob6d_funcEv(
-    const Qt3DCore::QAspectJob *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QAspectJob, for the function
 //      named by the key
@@ -179,20 +161,7 @@ bool ritual_own_ZN8Qt3DCore10QAspectJob10isRequiredEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAspectJobPrivate *ritual_get_8Qt3DCore10QAspectJob5d_ptr(
-    Qt3DCore::QAspectJob *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_8Qt3DCore10QAspectJob5d_ptr(
-    Qt3DCore::QAspectJob *self,
-    Qt3DCore::QAspectJobPrivate *value) {
-  self->d_ptr = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

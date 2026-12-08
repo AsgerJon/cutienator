@@ -5,14 +5,11 @@
 #if QT_CONFIG(transposeproxymodel)
 #include <QtCore/qtransposeproxymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
@@ -1503,20 +1500,6 @@ QString *ritual_ZN20QTransposeProxyModel2trEPKcS1_i(
   return new QString(QTransposeProxyModel::tr(s, c, n));
 }
 
-//  QTransposeProxyModelPrivate *QTransposeProxyModel::d_func()
-extern "C" Q_DECL_EXPORT
-QTransposeProxyModelPrivate *ritual_ZN20QTransposeProxyModel6d_funcEv(
-    QTransposeProxyModel *self) {
-  return self->d_func();
-}
-
-//  const QTransposeProxyModelPrivate *QTransposeProxyModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTransposeProxyModelPrivate *ritual_ZNK20QTransposeProxyModel6d_funcEv(
-    const QTransposeProxyModel *self) {
-  return self->d_func();
-}
-
 //  QTransposeProxyModel::QTransposeProxyModel(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QTransposeProxyModel *ritual_ZN20QTransposeProxyModelC1EP7QObject(
@@ -1733,15 +1716,6 @@ void ritual_ZN20QTransposeProxyModel4sortEiN2Qt9SortOrderE(
   self->sort(column, order);
 }
 
-//  QTransposeProxyModel::QTransposeProxyModel(QTransposeProxyModelPrivate
-//      &a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QTransposeProxyModel *ritual_ZN20QTransposeProxyModelC1ER27QTransposeProxyModelPrivateP7QObject(
-    QTransposeProxyModelPrivate *a0,
-    QObject *parent) {
-  return new CuteQTransposeProxyModel(*a0, parent);
-}
-
 //  a Python function taken by a CuteQTransposeProxyModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -1815,12 +1789,33 @@ bool ritual_own_ZN20QTransposeProxyModel13setHeaderDataEiN2Qt11OrientationERK8QV
       role);
 }
 
+//  bool QTransposeProxyModel::setItemData(const QModelIndex &index, const
+//      QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QTransposeProxyModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QTransposeProxyModel::setItemData(*index, *roles);
+}
+
 //  QSize QTransposeProxyModel::span(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK20QTransposeProxyModel4spanERK11QModelIndex(
     const QTransposeProxyModel *self,
     const QModelIndex *index) {
   return new QSize(self->QTransposeProxyModel::span(*index));
+}
+
+//  QMap<int, QVariant> QTransposeProxyModel::itemData(const QModelIndex
+//      &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex(
+    const QTransposeProxyModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(
+      self->QTransposeProxyModel::itemData(
+          *index));
 }
 
 //  QModelIndex QTransposeProxyModel::mapFromSource(const QModelIndex
@@ -1957,37 +1952,6 @@ void ritual_own_ZN20QTransposeProxyModel4sortEiN2Qt9SortOrderE(
     int column,
     Qt::SortOrder order) {
   self->QTransposeProxyModel::sort(column, order);
-}
-
-#endif  // QT_CONFIG(transposeproxymodel)
-#endif  // QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
-#if QT_CONFIG(transposeproxymodel)
-
-//  bool QTransposeProxyModel::setItemData(const QModelIndex &index, const
-//      QMap<int, QVariant> &roles)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QTransposeProxyModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *roles) {
-  return self->QTransposeProxyModel::setItemData(*index, *roles);
-}
-
-//  QMap<int, QVariant> QTransposeProxyModel::itemData(const QModelIndex
-//      &index) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex(
-    const QTransposeProxyModel *self,
-    const QModelIndex *index) {
-  return new QMap<int, QVariant>(
-      self->QTransposeProxyModel::itemData(
-          *index));
 }
 
 #endif  // QT_CONFIG(transposeproxymodel)

@@ -47,14 +47,6 @@ void ritual_ZN24QWebEngineFindTextResultD1Ev(
   delete self;
 }
 
-//  QWebEngineFindTextResult::QWebEngineFindTextResult(int numberOfMatches,
-//      int activeMatch)
-extern "C" Q_DECL_EXPORT
-QWebEngineFindTextResult *ritual_ZN24QWebEngineFindTextResultC1Eii(
-    int numberOfMatches,
-    int activeMatch) {
-  return new QWebEngineFindTextResult(numberOfMatches, activeMatch);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

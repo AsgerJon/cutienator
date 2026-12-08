@@ -17,18 +17,6 @@
     "ritual_ZN34QVirtualKeyboardSelectionListModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN34QVirtualKeyboardSelectionListModel6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK34QVirtualKeyboardSelectionListModel6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN34QVirtualKeyboardSelectionListModel24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN34QVirtualKeyboardSelectionListModelC1EP7QObject": [
-      "address", "address"
-    ],
     "ritual_ZN34QVirtualKeyboardSelectionListModelD1Ev": [
       "nothing", "address"
     ],
@@ -87,6 +75,9 @@
     "ritual_own_ZNK34QVirtualKeyboardSelectionListModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
     ],
+    "ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv": [
+      "address", "address"
+    ],
     "ritual_list_make_QVirtualKeyboardSelectionListModel__Type": ["address"],
     "ritual_list_add_QVirtualKeyboardSelectionListModel__Type": [
       "nothing", "address", "int"
@@ -99,9 +90,6 @@
     ],
     "ritual_list_drop_QVirtualKeyboardSelectionListModel__Type": [
       "nothing", "address"
-    ],
-    "ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv": [
-      "address", "address"
     ],
     "ritual_list_meta_type_QVirtualKeyboardSelectionListModel__Type": [
       "address"

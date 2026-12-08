@@ -45,10 +45,9 @@ class QHelpFilterSettingsWidget(QWidget):
   -----------
 
   Every function of Qt's QHelpFilterSettingsWidget that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr',
+  Python can call so far, 6 names in all: 'metaObject', 'tr',
   'setAvailableComponents', 'setAvailableVersions', 'readSettings',
-  'applySettings', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'applySettings'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +58,11 @@ class QHelpFilterSettingsWidget(QWidget):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpFilterSettingsWidget::~QHelpFilterSettingsWidget()': the
     destructor: Python never removes a C++ QHelpFilterSettingsWidget.
-  - Qt's 'const QHelpFilterSettingsWidgetPrivate
-    *QHelpFilterSettingsWidget::d_func() const': takes in Python what
-    'QHelpFilterSettingsWidgetPrivate *QHelpFilterSettingsWidget::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  6 of the 18 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 18 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -340,24 +335,4 @@ class QHelpFilterSettingsWidget(QWidget):
         'ritual_ZN25QHelpFilterSettingsWidget12readSettingsEPK17QHelpFilter'
         'Engine',
         self._addressOf(filterEngine),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QHelpFilterSettingsWidgetPrivate
-    *QHelpFilterSettingsWidget::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpfiltersettingswidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QHelpFilterSettingsWidgetPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QHelpFilterSettingsWidgetPrivate *QHelpFilterSettingsWidget::d_func()
-    return self.uglySide.call(
-        'ritual_ZN25QHelpFilterSettingsWidget6d_funcEv',
     )

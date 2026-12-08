@@ -4,6 +4,7 @@
 #include <QtWaylandCompositor/qwaylandviewporter.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandViewporter that Python can take functions over in. Every QWaylandViewporter
 //  Python makes is one. Each function below asks the Python
@@ -25,10 +26,10 @@ public:
   //  void QWaylandViewporter::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandViewporterCall0 call = reinterpret_cast<CuteQWaylandViewporterCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandViewporterCall0 cuteCall = reinterpret_cast<CuteQWaylandViewporterCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandViewporter::initialize();
   }
@@ -69,20 +70,6 @@ QString *ritual_ZN18QWaylandViewporter2trEPKcS1_i(
   return new QString(QWaylandViewporter::tr(s, c, n));
 }
 
-//  QWaylandViewporterPrivate *QWaylandViewporter::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandViewporterPrivate *ritual_ZN18QWaylandViewporter6d_funcEv(
-    QWaylandViewporter *self) {
-  return self->d_func();
-}
-
-//  const QWaylandViewporterPrivate *QWaylandViewporter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandViewporterPrivate *ritual_ZNK18QWaylandViewporter6d_funcEv(
-    const QWaylandViewporter *self) {
-  return self->d_func();
-}
-
 //  QWaylandViewporter::QWaylandViewporter()
 extern "C" Q_DECL_EXPORT
 QWaylandViewporter *ritual_ZN18QWaylandViewporterC1Ev() {
@@ -118,19 +105,6 @@ bool ritual_take_QWaylandViewporter(
   return static_cast<CuteQWaylandViewporter *>(self)->take(key, call);
 }
 
-//  void QWaylandViewporter::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN18QWaylandViewporter10initializeEv(
-    QWaylandViewporter *self) {
-  self->QWaylandViewporter::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandViewporter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QWaylandViewporter() {
@@ -141,4 +115,11 @@ QMetaType *ritual_meta_type_QWaylandViewporter() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandViewporter() {
   return &QWaylandViewporter::staticMetaObject;
+}
+
+//  void QWaylandViewporter::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18QWaylandViewporter10initializeEv(
+    QWaylandViewporter *self) {
+  self->QWaylandViewporter::initialize();
 }

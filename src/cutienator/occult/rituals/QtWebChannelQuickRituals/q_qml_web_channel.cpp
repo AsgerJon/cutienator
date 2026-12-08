@@ -92,10 +92,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall0 call = reinterpret_cast<CuteQQmlWebChannelCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall0 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -105,10 +105,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall1 call = reinterpret_cast<CuteQQmlWebChannelCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall1 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -118,10 +118,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall2 call = reinterpret_cast<CuteQQmlWebChannelCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall2 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -131,10 +131,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall3 call = reinterpret_cast<CuteQQmlWebChannelCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall3 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -144,10 +144,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall4 call = reinterpret_cast<CuteQQmlWebChannelCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall4 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -157,10 +157,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall5 call = reinterpret_cast<CuteQQmlWebChannelCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall5 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -170,10 +170,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlWebChannelCall6 call = reinterpret_cast<CuteQQmlWebChannelCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlWebChannelCall6 cuteCall = reinterpret_cast<CuteQQmlWebChannelCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -262,13 +262,6 @@ QString *ritual_ZN14QQmlWebChannel2trEPKcS1_i(
   return new QString(QQmlWebChannel::tr(s, c, n));
 }
 
-//  void QQmlWebChannel::qt_qmlMarker_attached()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQmlWebChannel21qt_qmlMarker_attachedEv(
-    QQmlWebChannel *self) {
-  self->qt_qmlMarker_attached();
-}
-
 //  QQmlWebChannel::QQmlWebChannel(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QQmlWebChannel *ritual_ZN14QQmlWebChannelC1EP7QObject(QObject *parent) {
@@ -303,14 +296,6 @@ QQmlListProperty<QObject> *ritual_ZN14QQmlWebChannel10transportsEv(
   return new QQmlListProperty<QObject>(self->transports());
 }
 
-//  QQmlWebChannelAttached *QQmlWebChannel::qmlAttachedProperties(QObject
-//      *obj)
-extern "C" Q_DECL_EXPORT
-QQmlWebChannelAttached *ritual_ZN14QQmlWebChannel21qmlAttachedPropertiesEP7QObject(
-    QObject *obj) {
-  return QQmlWebChannel::qmlAttachedProperties(obj);
-}
-
 //  void QQmlWebChannel::connectTo(QObject *transport)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQmlWebChannel9connectToEP7QObject(
@@ -325,88 +310,6 @@ void ritual_ZN14QQmlWebChannel14disconnectFromEP7QObject(
     QQmlWebChannel *self,
     QObject *transport) {
   self->disconnectFrom(transport);
-}
-
-//  QQmlWebChannelPrivate *QQmlWebChannel::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlWebChannelPrivate *ritual_ZN14QQmlWebChannel6d_funcEv(
-    QQmlWebChannel *self) {
-  return self->d_func();
-}
-
-//  const QQmlWebChannelPrivate *QQmlWebChannel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlWebChannelPrivate *ritual_ZNK14QQmlWebChannel6d_funcEv(
-    const QQmlWebChannel *self) {
-  return self->d_func();
-}
-
-//  void QQmlWebChannel::registeredObjects_append(QQmlListProperty<QObject>
-//      *prop, QObject *item)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQmlWebChannel24registeredObjects_appendEP16QQmlListPropertyI7QObjectEPS1_(
-    QQmlListProperty<QObject> *prop,
-    QObject *item) {
-  QQmlWebChannel::registeredObjects_append(prop, item);
-}
-
-//  qsizetype
-//      QQmlWebChannel::registeredObjects_count(QQmlListProperty<QObject>
-//      *prop)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN14QQmlWebChannel23registeredObjects_countEP16QQmlListPropertyI7QObjectE(
-    QQmlListProperty<QObject> *prop) {
-  return QQmlWebChannel::registeredObjects_count(prop);
-}
-
-//  QObject *QQmlWebChannel::registeredObjects_at(QQmlListProperty<QObject>
-//      *prop, qsizetype index)
-extern "C" Q_DECL_EXPORT
-QObject *ritual_ZN14QQmlWebChannel20registeredObjects_atEP16QQmlListPropertyI7QObjectEx(
-    QQmlListProperty<QObject> *prop,
-    qsizetype index) {
-  return QQmlWebChannel::registeredObjects_at(prop, index);
-}
-
-//  void QQmlWebChannel::registeredObjects_clear(QQmlListProperty<QObject>
-//      *prop)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQmlWebChannel23registeredObjects_clearEP16QQmlListPropertyI7QObjectE(
-    QQmlListProperty<QObject> *prop) {
-  QQmlWebChannel::registeredObjects_clear(prop);
-}
-
-//  void QQmlWebChannel::transports_append(QQmlListProperty<QObject> *prop,
-//      QObject *item)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQmlWebChannel17transports_appendEP16QQmlListPropertyI7QObjectEPS1_(
-    QQmlListProperty<QObject> *prop,
-    QObject *item) {
-  QQmlWebChannel::transports_append(prop, item);
-}
-
-//  qsizetype QQmlWebChannel::transports_count(QQmlListProperty<QObject>
-//      *prop)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN14QQmlWebChannel16transports_countEP16QQmlListPropertyI7QObjectE(
-    QQmlListProperty<QObject> *prop) {
-  return QQmlWebChannel::transports_count(prop);
-}
-
-//  QObject *QQmlWebChannel::transports_at(QQmlListProperty<QObject> *prop,
-//      qsizetype index)
-extern "C" Q_DECL_EXPORT
-QObject *ritual_ZN14QQmlWebChannel13transports_atEP16QQmlListPropertyI7QObjectEx(
-    QQmlListProperty<QObject> *prop,
-    qsizetype index) {
-  return QQmlWebChannel::transports_at(prop, index);
-}
-
-//  void QQmlWebChannel::transports_clear(QQmlListProperty<QObject> *prop)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQmlWebChannel16transports_clearEP16QQmlListPropertyI7QObjectE(
-    QQmlListProperty<QObject> *prop) {
-  QQmlWebChannel::transports_clear(prop);
 }
 
 //  a Python function taken by a CuteQQmlWebChannel, for the function named

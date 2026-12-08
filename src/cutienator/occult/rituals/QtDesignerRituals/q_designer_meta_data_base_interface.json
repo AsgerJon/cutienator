@@ -17,6 +17,9 @@
     "ritual_ZN30QDesignerMetaDataBaseInterface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
+    "ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject": [
+      "address", "address"
+    ],
     "ritual_ZN30QDesignerMetaDataBaseInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZNK30QDesignerMetaDataBaseInterface4itemEP7QObject": [
       "address", "address", "address"
@@ -39,9 +42,6 @@
     "ritual_take_QDesignerMetaDataBaseInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QDesignerMetaDataBaseInterface": ["address"],
-    "ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject": [
-      "address", "address"
-    ]
+    "ritual_method_list_QDesignerMetaDataBaseInterface": ["address"]
   }
 }

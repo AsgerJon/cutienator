@@ -119,10 +119,10 @@ public:
   //  QAbstractSeries::SeriesType QLineSeries::type() const
   QAbstractSeries::SeriesType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQLineSeriesCall0 call = reinterpret_cast<CuteQLineSeriesCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractSeries::SeriesType>(given);
+      int cuteHandled = 0;
+      CuteQLineSeriesCall0 cuteCall = reinterpret_cast<CuteQLineSeriesCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractSeries::SeriesType>(cuteGiven);
     }
     return QLineSeries::type();
   }
@@ -131,10 +131,10 @@ public:
   //  void QXYSeries::setPen(const QPen &pen)
   void setPen(const QPen &pen) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQLineSeriesCall1 call = reinterpret_cast<CuteQLineSeriesCall1>(taken[1]);
-      call(this, &pen, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall1 cuteCall = reinterpret_cast<CuteQLineSeriesCall1>(taken[1]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXYSeries::setPen(pen);
   }
@@ -142,10 +142,10 @@ public:
   //  void QXYSeries::setBrush(const QBrush &brush)
   void setBrush(const QBrush &brush) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQLineSeriesCall2 call = reinterpret_cast<CuteQLineSeriesCall2>(taken[2]);
-      call(this, &brush, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall2 cuteCall = reinterpret_cast<CuteQLineSeriesCall2>(taken[2]);
+      cuteCall(this, &brush, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXYSeries::setBrush(brush);
   }
@@ -153,10 +153,10 @@ public:
   //  void QXYSeries::setColor(const QColor &color)
   void setColor(const QColor &color) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQLineSeriesCall3 call = reinterpret_cast<CuteQLineSeriesCall3>(taken[3]);
-      call(this, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall3 cuteCall = reinterpret_cast<CuteQLineSeriesCall3>(taken[3]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXYSeries::setColor(color);
   }
@@ -164,10 +164,10 @@ public:
   //  QColor QXYSeries::color() const
   QColor color() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQLineSeriesCall4 call = reinterpret_cast<CuteQLineSeriesCall4>(taken[4]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall4 cuteCall = reinterpret_cast<CuteQLineSeriesCall4>(taken[4]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QXYSeries::color();
   }
@@ -176,10 +176,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQLineSeriesCall5 call = reinterpret_cast<CuteQLineSeriesCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall5 cuteCall = reinterpret_cast<CuteQLineSeriesCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -189,10 +189,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQLineSeriesCall6 call = reinterpret_cast<CuteQLineSeriesCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall6 cuteCall = reinterpret_cast<CuteQLineSeriesCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -202,10 +202,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQLineSeriesCall7 call = reinterpret_cast<CuteQLineSeriesCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall7 cuteCall = reinterpret_cast<CuteQLineSeriesCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -215,10 +215,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQLineSeriesCall8 call = reinterpret_cast<CuteQLineSeriesCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall8 cuteCall = reinterpret_cast<CuteQLineSeriesCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -228,10 +228,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQLineSeriesCall9 call = reinterpret_cast<CuteQLineSeriesCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall9 cuteCall = reinterpret_cast<CuteQLineSeriesCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -241,10 +241,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQLineSeriesCall10 call = reinterpret_cast<CuteQLineSeriesCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall10 cuteCall = reinterpret_cast<CuteQLineSeriesCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -254,10 +254,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQLineSeriesCall11 call = reinterpret_cast<CuteQLineSeriesCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLineSeriesCall11 cuteCall = reinterpret_cast<CuteQLineSeriesCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -363,27 +363,6 @@ extern "C" Q_DECL_EXPORT
 QAbstractSeries::SeriesType ritual_ZNK11QLineSeries4typeEv(
     const QLineSeries *self) {
   return self->type();
-}
-
-//  QLineSeries::QLineSeries(QLineSeriesPrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QLineSeries *ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject(
-    QLineSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQLineSeries(*d, parent);
-}
-
-//  QLineSeriesPrivate *QLineSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QLineSeriesPrivate *ritual_ZN11QLineSeries6d_funcEv(QLineSeries *self) {
-  return self->d_func();
-}
-
-//  const QLineSeriesPrivate *QLineSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLineSeriesPrivate *ritual_ZNK11QLineSeries6d_funcEv(
-    const QLineSeries *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQLineSeries, for the function named by

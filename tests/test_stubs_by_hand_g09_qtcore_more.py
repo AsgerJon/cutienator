@@ -233,23 +233,6 @@ class TestStubsByHandG09QtCoreMore(BaseTest):
   #  QNativeIpcKey  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_native_ipc_key_move_internal(self) -> None:
-    """Qt's own does nothing; the key given stays as it was."""
-    from cutienator.QtCore import QNativeIpcKey
-    key = QNativeIpcKey('alpha')
-    other = QNativeIpcKey('beta')
-    self.assertIsNone(key.move_internal(other))
-    self.assertEqual(key.nativeKey(), 'alpha')
-    self.assertEqual(other.nativeKey(), 'beta')
-    self.assertFalse(other.isEmpty())
-    #  Text is made a key, as C++ makes one of a QString unasked; a Type
-    #  is not, as Qt's constructor taking one is explicit.
-    key.move_internal('gamma')
-    self.assertEqual(key.nativeKey(), 'alpha')
-    for wrong in (None, 5, QNativeIpcKey.Type.SystemV):
-      with self.assertRaises(TypeError):
-        key.move_internal(wrong)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QThread  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

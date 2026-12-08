@@ -2,6 +2,7 @@
 //  QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGrpc/qgrpcinterceptor.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QGrpcInitialMetadataInterceptor that Python can take functions over in. Every QGrpcInitialMetadataInterceptor
 //  Python makes is one. Each function below asks the Python
@@ -51,12 +52,6 @@ void ritual_ZN31QGrpcInitialMetadataInterceptor17onInitialMetadataER24QGrpcInter
     QMultiHash<QByteArray, QByteArray> *metadata) {
   self->onInitialMetadata(*context, *metadata);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  QGrpcInitialMetadataInterceptor::QGrpcInitialMetadataInterceptor()
 extern "C" Q_DECL_EXPORT

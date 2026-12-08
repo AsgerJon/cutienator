@@ -7,9 +7,7 @@
 #include <QtGui/qstandarditemmodel.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
@@ -1871,29 +1869,6 @@ void ritual_ZN18QStandardItemModel11itemChangedEP13QStandardItem(
   self->itemChanged(item);
 }
 
-//  QStandardItemModel::QStandardItemModel(QStandardItemModelPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QStandardItemModel *ritual_ZN18QStandardItemModelC1ER25QStandardItemModelPrivateP7QObject(
-    QStandardItemModelPrivate *dd,
-    QObject *parent) {
-  return new CuteQStandardItemModel(*dd, parent);
-}
-
-//  QStandardItemModelPrivate *QStandardItemModel::d_func()
-extern "C" Q_DECL_EXPORT
-QStandardItemModelPrivate *ritual_ZN18QStandardItemModel6d_funcEv(
-    QStandardItemModel *self) {
-  return self->d_func();
-}
-
-//  const QStandardItemModelPrivate *QStandardItemModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStandardItemModelPrivate *ritual_ZNK18QStandardItemModel6d_funcEv(
-    const QStandardItemModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQStandardItemModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -1909,6 +1884,13 @@ bool ritual_take_QStandardItemModel(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QStandardItemModel() {
   return &QStandardItemModel::staticMetaObject;
+}
+
+//  QHash<int, QByteArray> QStandardItemModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK18QStandardItemModel9roleNamesEv(
+    const QStandardItemModel *self) {
+  return new QHash<int, QByteArray>(self->QStandardItemModel::roleNames());
 }
 
 //  QModelIndex QStandardItemModel::index(int row, int column, const
@@ -2088,6 +2070,25 @@ int ritual_own_ZNK18QStandardItemModel20supportedDropActionsEv(
       self->QStandardItemModel::supportedDropActions().toInt());
 }
 
+//  QMap<int, QVariant> QStandardItemModel::itemData(const QModelIndex
+//      &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK18QStandardItemModel8itemDataERK11QModelIndex(
+    const QStandardItemModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QStandardItemModel::itemData(*index));
+}
+
+//  bool QStandardItemModel::setItemData(const QModelIndex &index, const
+//      QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN18QStandardItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QStandardItemModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QStandardItemModel::setItemData(*index, *roles);
+}
+
 //  void QStandardItemModel::sort(int column, Qt::SortOrder order)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN18QStandardItemModel4sortEiN2Qt9SortOrderE(
@@ -2095,6 +2096,22 @@ void ritual_own_ZN18QStandardItemModel4sortEiN2Qt9SortOrderE(
     int column,
     Qt::SortOrder order) {
   self->QStandardItemModel::sort(column, order);
+}
+
+//  QStringList QStandardItemModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK18QStandardItemModel9mimeTypesEv(
+    const QStandardItemModel *self) {
+  return new QList<QString>(self->QStandardItemModel::mimeTypes());
+}
+
+//  QMimeData *QStandardItemModel::mimeData(const QModelIndexList &indexes)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE(
+    const QStandardItemModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QStandardItemModel::mimeData(*indexes);
 }
 
 //  bool QStandardItemModel::dropMimeData(const QMimeData *data,
@@ -2120,58 +2137,6 @@ bool ritual_own_ZN18QStandardItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActio
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QStandardItemModel__QBindable_int(QBindable<int> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(standarditemmodel)
-#endif  // QT_CONFIG(standarditemmodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(standarditemmodel)
-#if QT_CONFIG(standarditemmodel)
-
-//  QHash<int, QByteArray> QStandardItemModel::roleNames() const
-extern "C" Q_DECL_EXPORT
-QHash<int, QByteArray> *ritual_own_ZNK18QStandardItemModel9roleNamesEv(
-    const QStandardItemModel *self) {
-  return new QHash<int, QByteArray>(self->QStandardItemModel::roleNames());
-}
-
-//  QMap<int, QVariant> QStandardItemModel::itemData(const QModelIndex
-//      &index) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK18QStandardItemModel8itemDataERK11QModelIndex(
-    const QStandardItemModel *self,
-    const QModelIndex *index) {
-  return new QMap<int, QVariant>(self->QStandardItemModel::itemData(*index));
-}
-
-//  bool QStandardItemModel::setItemData(const QModelIndex &index, const
-//      QMap<int, QVariant> &roles)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN18QStandardItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QStandardItemModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *roles) {
-  return self->QStandardItemModel::setItemData(*index, *roles);
-}
-
-//  QStringList QStandardItemModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK18QStandardItemModel9mimeTypesEv(
-    const QStandardItemModel *self) {
-  return new QList<QString>(self->QStandardItemModel::mimeTypes());
-}
-
-//  QMimeData *QStandardItemModel::mimeData(const QModelIndexList &indexes)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE(
-    const QStandardItemModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QStandardItemModel::mimeData(*indexes);
 }
 
 #endif  // QT_CONFIG(standarditemmodel)

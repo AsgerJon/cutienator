@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QAbstractItemModel, QIODevice, QItemSelectionModel
   from ..QtCore import QMetaObject, QUrl
-  from . import QRemoteObjectHostBasePrivate, SourceApiMap
+  from . import SourceApiMap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +32,6 @@ else:
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QIODevice = WAIT['QIODevice']
   QItemSelectionModel = WAIT['QItemSelectionModel']
-  QRemoteObjectHostBasePrivate = WAIT['QRemoteObjectHostBasePrivate']
   QUrl = WAIT['QUrl']
   SourceApiMap = WAIT['SourceApiMap']
 
@@ -372,42 +371,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QRemoteObjectHostBasePrivate, QObject)
-  @overload(QRemoteObjectHostBasePrivate, NoneType)
-  def __init__(
-      self,
-      d: QRemoteObjectHostBasePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectHostBase::QRemoteObjectHostBase(
-    QRemoteObjectHostBasePrivate &a0, QObject *a1)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#QRemoteObjectHostBase
-
-    Parameters
-    ----------
-
-    d : QRemoteObjectHostBasePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QRemoteObjectHostBase::QRemoteObjectHostBase(
-    #      QRemoteObjectHostBasePrivate &a0, QObject *a1)
-    self._noteCreation(QRemoteObjectHostBase, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivate'
-        'P7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,7 +423,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     return self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectRK7QStri'
         'ng',
-        self._addressOf(object, 'QObject'), name,
+        self._addressOf(object), name,
     )
 
   @overload(QAbstractItemModel, str, QList[int])
@@ -513,55 +476,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
         self._addressOf(selectionModel),
     )
 
-  @overload(QObject, SourceApiMap)
-  @overload(QObject, NoneType)
-  @overload(NoneType, SourceApiMap)
-  @overload(NoneType, NoneType)
-  @overload(QObject, SourceApiMap, QObject)
-  @overload(QObject, SourceApiMap, NoneType)
-  @overload(QObject, NoneType, QObject)
-  @overload(QObject, NoneType, NoneType)
-  @overload(NoneType, SourceApiMap, QObject)
-  @overload(NoneType, SourceApiMap, NoneType)
-  @overload(NoneType, NoneType, QObject)
-  @overload(NoneType, NoneType, NoneType)
-  def enableRemoting(
-      self,
-      object: Optional[QObject],
-      api: Optional[SourceApiMap],
-      adapter: Optional[QObject] = None,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QRemoteObjectHostBase::enableRemoting(QObject *object,
-    const SourceApiMap *a1, QObject *adapter)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#enableRemoting
-
-    Parameters
-    ----------
-
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    api : Optional[SourceApiMap]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    adapter : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  bool QRemoteObjectHostBase::enableRemoting(QObject *object, const
-    #      SourceApiMap *a1, QObject *adapter)
-    return self.uglySide.call(
-        'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectPK12Sour'
-        'ceApiMapS1_',
-        self._addressOf(object, 'QObject'), self._addressOf(api),
-        self._addressOf(adapter, 'QObject'),
-    )
-
   @overload(QObject)
   @overload(NoneType)
   def disableRemoting(self, remoteObject: Optional[QObject]) -> bool:
@@ -582,7 +496,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     #  bool QRemoteObjectHostBase::disableRemoting(QObject *remoteObject)
     return self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase15disableRemotingEP7QObject',
-        self._addressOf(remoteObject, 'QObject'),
+        self._addressOf(remoteObject),
     )
 
   @overload(QIODevice)
@@ -608,25 +522,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
         'e',
         self._addressOf(ioDevice),
     )
-
-  def d_func(self) -> Optional[QRemoteObjectHostBasePrivate]:
-    """
-    Calls Qt's 'QRemoteObjectHostBasePrivate
-    *QRemoteObjectHostBase::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qremoteobjecthostbase.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRemoteObjectHostBasePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func()
-    address = self.uglySide.call('ritual_ZN21QRemoteObjectHostBase6d_funcEv')
-    from . import QRemoteObjectHostBasePrivate
-    return QRemoteObjectHostBasePrivate._cuteAt(address)
 
   @overload(QUrl)
   @overload(QUrl, QUrl)

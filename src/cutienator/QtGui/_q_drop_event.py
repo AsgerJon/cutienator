@@ -445,9 +445,7 @@ class QDropEvent(QEvent):
     if not isinstance(value, QPointF):
       raise TypeException('m_pos', value, QPointF)
     #  writes the data member QPointF QDropEvent::m_pos
-    self.uglySide.call(
-        'ritual_set_10QDropEvent5m_pos', self._valueOf(value, 'QPointF'),
-    )
+    self.uglySide.call('ritual_set_10QDropEvent5m_pos', self._valueOf(value))
 
   @m_mouseState.SET
   def _setM_mouseState(self, value: Qt.MouseButtons) -> None:
@@ -647,7 +645,7 @@ class QDropEvent(QEvent):
         'ritual_ZN10QDropEventC1ERK7QPointF6QFlagsIN2Qt10DropActionEEPK9QMi'
         'meDataS3_INS4_11MouseButtonEES3_INS4_16KeyboardModifierEEN6QEvent4'
         'TypeE',
-        self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
+        self._valueOf(pos), actions.value, self._addressOf(data),
         buttons.value, modifiers.value, type.value,
     ))
 

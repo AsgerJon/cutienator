@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/qmediatimerange.h, Qt 6.12.0. Changes made here are lost.
 #include <QtMultimedia/qmediatimerange.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QMediaTimeRange::Interval::Interval()
 extern "C" Q_DECL_EXPORT
@@ -76,19 +78,6 @@ bool ritual_ZneN15QMediaTimeRange8IntervalES0_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QMediaTimeRange::Interval::~Interval()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QMediaTimeRange8IntervalD1Ev(
-    QMediaTimeRange::Interval *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -97,34 +86,18 @@ QMediaTimeRange::Interval *ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_(
   return new QMediaTimeRange::Interval(*other);
 }
 
-//  reads the data member qint64 QMediaTimeRange::Interval::s
+//  QMediaTimeRange::Interval::~Interval()
 extern "C" Q_DECL_EXPORT
-qint64 ritual_get_15QMediaTimeRange8Interval1s(
+void ritual_ZN15QMediaTimeRange8IntervalD1Ev(
     QMediaTimeRange::Interval *self) {
-  return self->s;
+  delete self;
 }
 
-//  writes the data member qint64 QMediaTimeRange::Interval::s
+//  the QMetaType of QMediaTimeRange::Interval, as QMetaType::fromType gives
+//      it
 extern "C" Q_DECL_EXPORT
-void ritual_set_15QMediaTimeRange8Interval1s(
-    QMediaTimeRange::Interval *self,
-    qint64 value) {
-  self->s = value;
-}
-
-//  reads the data member qint64 QMediaTimeRange::Interval::e
-extern "C" Q_DECL_EXPORT
-qint64 ritual_get_15QMediaTimeRange8Interval1e(
-    QMediaTimeRange::Interval *self) {
-  return self->e;
-}
-
-//  writes the data member qint64 QMediaTimeRange::Interval::e
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QMediaTimeRange8Interval1e(
-    QMediaTimeRange::Interval *self,
-    qint64 value) {
-  self->e = value;
+QMetaType *ritual_meta_type_QMediaTimeRange_Interval() {
+  return new QMetaType(QMetaType::fromType<QMediaTimeRange::Interval>());
 }
 
 //  QList<QMediaTimeRange::Interval>::QList()
@@ -163,19 +136,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMediaTimeRange__Interval(
     QList<QMediaTimeRange::Interval> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QMediaTimeRange::Interval, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QMediaTimeRange_Interval() {
-  return new QMetaType(QMetaType::fromType<QMediaTimeRange::Interval>());
 }
 
 //  the QMetaType of QList<QMediaTimeRange::Interval>, as QMetaType::fromType

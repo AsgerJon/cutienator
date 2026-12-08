@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QValue3DAxisFormatter
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QLogValue3DAxisFormatterPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QLogValue3DAxisFormatterPrivate = WAIT['QLogValue3DAxisFormatterPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,12 +40,12 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   -----------
 
   Every function of Qt's QLogValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'setBase',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'setBase',
   'base', 'setAutoSubGrid', 'autoSubGrid', 'setShowEdgeLabels',
   'showEdgeLabels', 'baseChanged', 'autoSubGridChanged',
   'showEdgeLabelsChanged', 'createNewInstance', 'recalculate', 'positionAt',
-  'valueAt', 'populateCopy', 'dptr', 'dptrc'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'valueAt', 'populateCopy'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +60,7 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 27 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -286,29 +280,6 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
       ritual = 'ritual_own_ZNK24QLogValue3DAxisFormatter7valueAtEf'
     return self.uglySide.call(ritual, position)
 
-  def dptrc(self) -> Optional[QLogValue3DAxisFormatterPrivate]:
-    """
-    Calls Qt's 'const QLogValue3DAxisFormatterPrivate
-    *QLogValue3DAxisFormatter::dptrc() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QLogValue3DAxisFormatterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QLogValue3DAxisFormatterPrivate
-    #      *QLogValue3DAxisFormatter::dptrc() const
-    address = self.uglySide.call(
-        'ritual_ZNK24QLogValue3DAxisFormatter5dptrcEv',
-    )
-    from . import QLogValue3DAxisFormatterPrivate
-    return QLogValue3DAxisFormatterPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,48 +352,9 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QLogValue3DAxisFormatterPrivate)
-  @overload(NoneType)
-  @overload(QLogValue3DAxisFormatterPrivate, QObject)
-  @overload(QLogValue3DAxisFormatterPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QLogValue3DAxisFormatterPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLogValue3DAxisFormatter::QLogValue3DAxisFormatter(
-    QLogValue3DAxisFormatterPrivate *d, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html
-
-    Parameters
-    ----------
-
-    d : Optional[QLogValue3DAxisFormatterPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLogValue3DAxisFormatter::QLogValue3DAxisFormatter(
-    #      QLogValue3DAxisFormatterPrivate *d, QObject *parent)
-    self._noteCreation(QLogValue3DAxisFormatter, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN24QLogValue3DAxisFormatterC1EP31QLogValue3DAxisFormatterP'
-        'rivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
+  @overload(NoneType)
   def __init__(self, parent: Optional[QObject] = None) -> None:
     """
     Notes what was given, for Qt's
@@ -443,7 +375,7 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     self._noteCreation(QLogValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN24QLogValue3DAxisFormatterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,24 +498,3 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
           'ritual_own_ZNK24QLogValue3DAxisFormatter12populateCopyER21QValue'
           '3DAxisFormatter')
     self.uglySide.call(ritual, self._addressOf(copy))
-
-  def dptr(self) -> Optional[QLogValue3DAxisFormatterPrivate]:
-    """
-    Calls Qt's 'QLogValue3DAxisFormatterPrivate
-    *QLogValue3DAxisFormatter::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#dptr
-
-    Returns
-    -------
-
-    Optional[QLogValue3DAxisFormatterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLogValue3DAxisFormatterPrivate *QLogValue3DAxisFormatter::dptr()
-    address = self.uglySide.call(
-        'ritual_ZN24QLogValue3DAxisFormatter4dptrEv',
-    )
-    from . import QLogValue3DAxisFormatterPrivate
-    return QLogValue3DAxisFormatterPrivate._cuteAt(address)

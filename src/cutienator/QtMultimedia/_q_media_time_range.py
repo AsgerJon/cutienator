@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -85,9 +83,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QMediaTimeRange::Interval that has a ritual and
     that Python can call so far, 8 names in all: 'start', 'end', 'contains',
     'isNormal', 'normalized', 'translated', '__eq__', '__ne__'. It can be
-    made from Python, in 3 ways; see '__init__'. The data members of Qt's
-    QMediaTimeRange::Interval that Python can read are attributes, 2 in all:
-    's', 'e'; see the section 'NAMESPACE'.
+    made from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -132,36 +128,12 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
-    #  The data members of Qt's QMediaTimeRange::Interval, each read and
-    #  written by rituals of its own. A member that is a value of a class is
-    #  read in place: what reading it gives stands for the member itself, so
-    #  a change made through it changes this object, as in C++. One that
-    #  cannot be changed has no function writing it, and writing it is
-    #  refused.
-    s = Field()
-    e = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @s.GET
-    def _getS(self) -> int:
-      """
-      Reads Qt's data member 'qint64 QMediaTimeRange::Interval::s'.
-      """
-      #  reads the data member qint64 QMediaTimeRange::Interval::s
-      return self.uglySide.call('ritual_get_15QMediaTimeRange8Interval1s')
-
-    @e.GET
-    def _getE(self) -> int:
-      """
-      Reads Qt's data member 'qint64 QMediaTimeRange::Interval::e'.
-      """
-      #  reads the data member qint64 QMediaTimeRange::Interval::e
-      return self.uglySide.call('ritual_get_15QMediaTimeRange8Interval1e')
 
     def start(self) -> int:
       """
@@ -268,28 +240,6 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @s.SET
-    def _setS(self, value: int) -> None:
-      """
-      Writes Qt's data member 'qint64 QMediaTimeRange::Interval::s'. Anything
-      but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('s', value, int)
-      #  writes the data member qint64 QMediaTimeRange::Interval::s
-      self.uglySide.call('ritual_set_15QMediaTimeRange8Interval1s', value)
-
-    @e.SET
-    def _setE(self, value: int) -> None:
-      """
-      Writes Qt's data member 'qint64 QMediaTimeRange::Interval::e'. Anything
-      but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('e', value, int)
-      #  writes the data member qint64 QMediaTimeRange::Interval::e
-      self.uglySide.call('ritual_set_15QMediaTimeRange8Interval1e', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

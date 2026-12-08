@@ -11,8 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,17 +39,14 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtConcurrent::BlockSizeManager that has a ritual and
-  that Python can call so far, 4 names in all: 'timeBeforeUser',
-  'timeAfterUser', 'blockSize', 'blockSizeMaxed'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's
-  QtConcurrent::BlockSizeManager that Python can read are attributes, 6 in
-  all: 'maxBlockSize', 'beforeUser', 'afterUser', 'controlPartElapsed',
-  'userPartElapsed', 'm_blockSize'; see the section 'NAMESPACE'.
+  that Python can call so far, 3 names in all: 'timeBeforeUser',
+  'timeAfterUser', 'blockSize'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 forbidden.
+  3 of the 7 functions Qt declares: 2 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -83,17 +78,6 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QtConcurrent::BlockSizeManager, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  maxBlockSize = Field()
-  beforeUser = Field()
-  afterUser = Field()
-  controlPartElapsed = Field()
-  userPartElapsed = Field()
-  m_blockSize = Field()
 
   #  Virtual Variables
 
@@ -101,162 +85,9 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @maxBlockSize.GET
-  def _getMaxBlockSize(self) -> int:
-    """
-    Reads Qt's data member 'int
-    QtConcurrent::BlockSizeManager::maxBlockSize'.
-    """
-    #  reads the data member const int
-    #      QtConcurrent::BlockSizeManager::maxBlockSize
-    return self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager12maxBlockSize',
-    )
-
-  @beforeUser.GET
-  def _getBeforeUser(self) -> int:
-    """
-    Reads Qt's data member 'qint64
-    QtConcurrent::BlockSizeManager::beforeUser'.
-    """
-    #  reads the data member qint64
-    #      QtConcurrent::BlockSizeManager::beforeUser
-    return self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager10beforeUser',
-    )
-
-  @afterUser.GET
-  def _getAfterUser(self) -> int:
-    """
-    Reads Qt's data member 'qint64
-    QtConcurrent::BlockSizeManager::afterUser'.
-    """
-    #  reads the data member qint64 QtConcurrent::BlockSizeManager::afterUser
-    return self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager9afterUser',
-    )
-
-  @controlPartElapsed.GET
-  def _getControlPartElapsed(self) -> QtConcurrent.Median:
-    """
-    Reads Qt's data member 'QtConcurrent::Median
-    QtConcurrent::BlockSizeManager::controlPartElapsed' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QtConcurrent::BlockSizeManager. It keeps this object alive while it
-    is held.
-    """
-    #  reads the data member Median
-    #      QtConcurrent::BlockSizeManager::controlPartElapsed
-    address = self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager18controlPartElapsed',
-    )
-    return QtConcurrent.Median._cuteInside(address, self)
-
-  @userPartElapsed.GET
-  def _getUserPartElapsed(self) -> QtConcurrent.Median:
-    """
-    Reads Qt's data member 'QtConcurrent::Median
-    QtConcurrent::BlockSizeManager::userPartElapsed' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QtConcurrent::BlockSizeManager. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member Median
-    #      QtConcurrent::BlockSizeManager::userPartElapsed
-    address = self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager15userPartElapsed',
-    )
-    return QtConcurrent.Median._cuteInside(address, self)
-
-  @m_blockSize.GET
-  def _getM_blockSize(self) -> int:
-    """
-    Reads Qt's data member 'int QtConcurrent::BlockSizeManager::m_blockSize'.
-    """
-    #  reads the data member int QtConcurrent::BlockSizeManager::m_blockSize
-    return self.uglySide.call(
-        'ritual_get_12QtConcurrent16BlockSizeManager11m_blockSize',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @beforeUser.SET
-  def _setBeforeUser(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qint64
-    QtConcurrent::BlockSizeManager::beforeUser'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('beforeUser', value, int)
-    #  writes the data member qint64
-    #      QtConcurrent::BlockSizeManager::beforeUser
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16BlockSizeManager10beforeUser', value,
-    )
-
-  @afterUser.SET
-  def _setAfterUser(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qint64
-    QtConcurrent::BlockSizeManager::afterUser'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('afterUser', value, int)
-    #  writes the data member qint64
-    #      QtConcurrent::BlockSizeManager::afterUser
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16BlockSizeManager9afterUser', value,
-    )
-
-  @controlPartElapsed.SET
-  def _setControlPartElapsed(self, value: QtConcurrent.Median) -> None:
-    """
-    Writes Qt's data member 'QtConcurrent::Median
-    QtConcurrent::BlockSizeManager::controlPartElapsed'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtConcurrent.Median):
-      raise TypeException('controlPartElapsed', value, QtConcurrent.Median)
-    #  writes the data member Median
-    #      QtConcurrent::BlockSizeManager::controlPartElapsed
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16BlockSizeManager18controlPartElapsed',
-        self._valueOf(value),
-    )
-
-  @userPartElapsed.SET
-  def _setUserPartElapsed(self, value: QtConcurrent.Median) -> None:
-    """
-    Writes Qt's data member 'QtConcurrent::Median
-    QtConcurrent::BlockSizeManager::userPartElapsed'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtConcurrent.Median):
-      raise TypeException('userPartElapsed', value, QtConcurrent.Median)
-    #  writes the data member Median
-    #      QtConcurrent::BlockSizeManager::userPartElapsed
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16BlockSizeManager15userPartElapsed',
-        self._valueOf(value),
-    )
-
-  @m_blockSize.SET
-  def _setM_blockSize(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int
-    QtConcurrent::BlockSizeManager::m_blockSize'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_blockSize', value, int)
-    #  writes the data member int QtConcurrent::BlockSizeManager::m_blockSize
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16BlockSizeManager11m_blockSize', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,16 +188,4 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
     #  int QtConcurrent::BlockSizeManager::blockSize()
     return self.uglySide.call(
         'ritual_ZN12QtConcurrent16BlockSizeManager9blockSizeEv',
-    )
-
-  def blockSizeMaxed(self) -> bool:
-    """
-    Calls Qt's 'bool QtConcurrent::BlockSizeManager::blockSizeMaxed()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-blocksizemanager.html#blockSizeMaxed
-    """
-    #  bool QtConcurrent::BlockSizeManager::blockSizeMaxed()
-    return self.uglySide.call(
-        'ritual_ZN12QtConcurrent16BlockSizeManager14blockSizeMaxedEv',
     )

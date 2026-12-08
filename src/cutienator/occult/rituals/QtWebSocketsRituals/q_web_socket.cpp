@@ -93,10 +93,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWebSocketCall0 call = reinterpret_cast<CuteQWebSocketCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebSocketCall0 cuteCall = reinterpret_cast<CuteQWebSocketCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -106,10 +106,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWebSocketCall1 call = reinterpret_cast<CuteQWebSocketCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebSocketCall1 cuteCall = reinterpret_cast<CuteQWebSocketCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -119,10 +119,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWebSocketCall2 call = reinterpret_cast<CuteQWebSocketCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebSocketCall2 cuteCall = reinterpret_cast<CuteQWebSocketCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -132,10 +132,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWebSocketCall3 call = reinterpret_cast<CuteQWebSocketCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebSocketCall3 cuteCall = reinterpret_cast<CuteQWebSocketCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -145,10 +145,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWebSocketCall4 call = reinterpret_cast<CuteQWebSocketCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebSocketCall4 cuteCall = reinterpret_cast<CuteQWebSocketCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -158,10 +158,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWebSocketCall5 call = reinterpret_cast<CuteQWebSocketCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebSocketCall5 cuteCall = reinterpret_cast<CuteQWebSocketCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -171,10 +171,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWebSocketCall6 call = reinterpret_cast<CuteQWebSocketCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebSocketCall6 cuteCall = reinterpret_cast<CuteQWebSocketCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -261,19 +261,6 @@ QString *ritual_ZN10QWebSocket2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWebSocket::tr(s, c, n));
-}
-
-//  QWebSocketPrivate *QWebSocket::d_func()
-extern "C" Q_DECL_EXPORT
-QWebSocketPrivate *ritual_ZN10QWebSocket6d_funcEv(QWebSocket *self) {
-  return self->d_func();
-}
-
-//  const QWebSocketPrivate *QWebSocket::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebSocketPrivate *ritual_ZNK10QWebSocket6d_funcEv(
-    const QWebSocket *self) {
-  return self->d_func();
 }
 
 //  QWebSocket::QWebSocket(const QString &origin, QWebSocketProtocol::Version
@@ -857,16 +844,6 @@ void ritual_ZN10QWebSocket27handshakeInterruptedOnErrorERK9QSslError(
   self->handshakeInterruptedOnError(*error);
 }
 #endif  // !defined(QT_NO_SSL)
-
-//  QWebSocket::QWebSocket(QTcpSocket *pTcpSocket,
-//      QWebSocketProtocol::Version version, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QWebSocket *ritual_ZN10QWebSocketC1EP10QTcpSocketN18QWebSocketProtocol7VersionEP7QObject(
-    QTcpSocket *pTcpSocket,
-    QWebSocketProtocol::Version version,
-    QObject *parent) {
-  return new CuteQWebSocket(pTcpSocket, version, parent);
-}
 
 //  a Python function taken by a CuteQWebSocket, for the function named by
 //      the key

@@ -85,11 +85,6 @@
     "ritual_ZN22QGeoPositionInfoSource34supportedPositioningMethodsChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QGeoPositionInfoSourceC1ER29QGeoPositionInfoSourcePrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN22QGeoPositionInfoSource6d_funcEv": ["address", "address"],
-    "ritual_ZNK22QGeoPositionInfoSource6d_funcEv": ["address", "address"],
     "ritual_take_QGeoPositionInfoSource": [
       "bool", "address", "chars", "address"
     ],

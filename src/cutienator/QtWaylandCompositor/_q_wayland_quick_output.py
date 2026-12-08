@@ -175,7 +175,7 @@ class QWaylandQuickOutput(QWaylandOutput):
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput14appendFunctionEP16QQmlListProperty'
         'I7QObjectEPS1_',
-        list, CuteMixin._addressOf(object, 'QObject'),
+        list, CuteMixin._addressOf(object),
     )
 
   @staticmethod
@@ -290,56 +290,12 @@ class QWaylandQuickOutput(QWaylandOutput):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWaylandQuickOutput, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_children = Field()
-  m_updateScheduled = Field()
-  m_automaticFrameCallback = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.GET
-  def _getM_children(self) -> QList[QObject]:
-    """
-    Reads Qt's data member 'QList<QObject *> QWaylandQuickOutput::m_children'
-    in place: what it gives stands for the member itself, and a change made
-    through it changes this QWaylandQuickOutput. It keeps this object alive
-    while it is held.
-    """
-    #  reads the data member QList<QObject *> QWaylandQuickOutput::m_children
-    address = self.uglySide.call(
-        'ritual_get_19QWaylandQuickOutput10m_children',
-    )
-    return QList[QObject]._cuteInside(address, self)
-
-  @m_updateScheduled.GET
-  def _getM_updateScheduled(self) -> bool:
-    """
-    Reads Qt's data member 'bool QWaylandQuickOutput::m_updateScheduled'.
-    """
-    #  reads the data member bool QWaylandQuickOutput::m_updateScheduled
-    return self.uglySide.call(
-        'ritual_get_19QWaylandQuickOutput17m_updateScheduled',
-    )
-
-  @m_automaticFrameCallback.GET
-  def _getM_automaticFrameCallback(self) -> bool:
-    """
-    Reads Qt's data member 'bool
-    QWaylandQuickOutput::m_automaticFrameCallback'.
-    """
-    #  reads the data member bool
-    #      QWaylandQuickOutput::m_automaticFrameCallback
-    return self.uglySide.call(
-        'ritual_get_19QWaylandQuickOutput24m_automaticFrameCallback',
-    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -377,51 +333,6 @@ class QWaylandQuickOutput(QWaylandOutput):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_children.SET
-  def _setM_children(self, value: QList[QObject]) -> None:
-    """
-    Writes Qt's data member 'QList<QObject *>
-    QWaylandQuickOutput::m_children'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if isinstance(value, (list, tuple)):
-      value = QList[QObject](value)
-    if not isinstance(value, QList[QObject]):
-      raise TypeException('m_children', value, QList[QObject])
-    #  writes the data member QList<QObject *>
-    #      QWaylandQuickOutput::m_children
-    self.uglySide.call(
-        'ritual_set_19QWaylandQuickOutput10m_children', self._valueOf(value),
-    )
-
-  @m_updateScheduled.SET
-  def _setM_updateScheduled(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool QWaylandQuickOutput::m_updateScheduled'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_updateScheduled', value, bool)
-    #  writes the data member bool QWaylandQuickOutput::m_updateScheduled
-    self.uglySide.call(
-        'ritual_set_19QWaylandQuickOutput17m_updateScheduled', value,
-    )
-
-  @m_automaticFrameCallback.SET
-  def _setM_automaticFrameCallback(self, value: bool) -> None:
-    """
-    Writes Qt's data member 'bool
-    QWaylandQuickOutput::m_automaticFrameCallback'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, bool):
-      raise TypeException('m_automaticFrameCallback', value, bool)
-    #  writes the data member bool
-    #      QWaylandQuickOutput::m_automaticFrameCallback
-    self.uglySide.call(
-        'ritual_set_19QWaylandQuickOutput24m_automaticFrameCallback', value,
-    )
 
   @overload(bool)
   def setAutomaticFrameCallback(self, automatic: bool) -> None:
@@ -566,7 +477,7 @@ class QWaylandQuickOutput(QWaylandOutput):
     #      &position)
     address = self.uglySide.call(
         'ritual_ZN19QWaylandQuickOutput17pickClickableItemERK7QPointF',
-        self._valueOf(position, 'QPointF'),
+        self._valueOf(position),
     )
     from ..QtQuick import QQuickItem
     return QQuickItem._cuteAt(address)
@@ -631,16 +542,6 @@ class QWaylandQuickOutput(QWaylandOutput):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QWaylandQuickOutput17componentCompleteEv'
     self.uglySide.call(ritual)
-
-  def doFrameCallbacks(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQuickOutput::doFrameCallbacks()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandquickoutput.html#doFrameCallbacks
-    """
-    #  void QWaylandQuickOutput::doFrameCallbacks()
-    self.uglySide.call('ritual_ZN19QWaylandQuickOutput16doFrameCallbacksEv')
 
   def data(self) -> QQmlListProperty:
     """

@@ -37,19 +37,22 @@ class QResource(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QResource that has a ritual and that Python can call
-  so far, 18 names in all: 'setFileName', 'fileName', 'absoluteFilePath',
+  so far, 17 names in all: 'setFileName', 'fileName', 'absoluteFilePath',
   'setLocale', 'locale', 'isValid', 'compressionAlgorithm', 'size', 'data',
   'uncompressedSize', 'uncompressedData', 'lastModified', 'registerResource',
-  'unregisterResource', 'isDir', 'isFile', 'children', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'unregisterResource', 'isDir', 'isFile', 'children'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QResource::~QResource()': the destructor: Python never removes a
     C++ QResource.
-  - Qt's 'const QResourcePrivate *QResource::d_func() const': takes in Python
-    what 'QResourcePrivate *QResource::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  2 of the 23 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -505,19 +508,3 @@ class QResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QResourcePrivate *QResource::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qresource.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QResourcePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QResourcePrivate *QResource::d_func()
-    return self.uglySide.call('ritual_ZN9QResource6d_funcEv')

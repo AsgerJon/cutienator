@@ -22,16 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
-  from ..QtGui import QRhi, QRhiResourceUpdateBatch, QRhiTexture
-  from . import QSGTexturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
-  QRhi = WAIT['QRhi']
-  QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
-  QSGTexturePrivate = WAIT['QSGTexturePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -197,6 +192,24 @@ class QSGTexture(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGTexture'
 
+  #  The functions Qt calls itself that QSGTexture is the first to declare
+  #  and that cannot be handed to Python yet, each as Qt declares it. A class
+  #  of a program that writes one of them anew is refused, since Qt would
+  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'rhiTexture': (
+          'QRhiTexture *QSGTexture::rhiTexture() const',
+      ),
+      'removedFromAtlas': (
+          'QSGTexture '
+          '*QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch *) const',
+      ),
+      'commitTextureOperations': (
+          'void QSGTexture::commitTextureOperations(QRhi *, '
+          'QRhiResourceUpdateBatch *)',
+      ),
+  }
+
   #  The functions Qt calls itself that QSGTexture is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -205,11 +218,6 @@ class QSGTexture(QObject):
       'comparisonKey': (
           ('_ZNK10QSGTexture13comparisonKeyEv',
            ('long long', 'number', ''),
-           ()),
-      ),
-      'rhiTexture': (
-          ('_ZNK10QSGTexture10rhiTextureEv',
-           ('address', 'address', 'QtGui:QRhiTexture'),
            ()),
       ),
       'textureSize': (
@@ -236,22 +244,6 @@ class QSGTexture(QObject):
           ('_ZNK10QSGTexture14isAtlasTextureEv',
            ('bool', 'number', ''),
            ()),
-      ),
-      'removedFromAtlas': (
-          ('_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpdateBatch',
-           ('address', 'address', 'QtQuick:QSGTexture'),
-           (
-               ('address', 'address', 'QtGui:QRhiResourceUpdateBatch'),
-           )),
-      ),
-      'commitTextureOperations': (
-          ('_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhiResourceU'
-           'pdateBatch',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address', 'QtGui:QRhi'),
-               ('address', 'address', 'QtGui:QRhiResourceUpdateBatch'),
-           )),
       ),
   }
 
@@ -295,27 +287,6 @@ class QSGTexture(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#comparisonKey
     """
-
-  def rhiTexture(self) -> Optional[QRhiTexture]:
-    """
-    Calls Qt's 'QRhiTexture *QSGTexture::rhiTexture() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#rhiTexture
-
-    Returns
-    -------
-
-    Optional[QRhiTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRhiTexture *QSGTexture::rhiTexture() const
-    ritual = 'ritual_ZNK10QSGTexture10rhiTextureEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK10QSGTexture10rhiTextureEv'
-    address = self.uglySide.call(ritual)
-    from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
 
   @abstract
   def textureSize(self) -> QSize:
@@ -386,46 +357,6 @@ class QSGTexture(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QSGTexture14isAtlasTextureEv'
     return self.uglySide.call(ritual)
-
-  @overload()
-  @overload(QRhiResourceUpdateBatch)
-  @overload(NoneType)
-  def removedFromAtlas(
-      self,
-      resourceUpdates: Optional[QRhiResourceUpdateBatch] = None,
-  ) -> Optional[QSGTexture]:
-    """
-    Calls Qt's 'QSGTexture
-    *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch *resourceUpdates)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#removedFromAtlas
-
-    Parameters
-    ----------
-
-    resourceUpdates : Optional[QRhiResourceUpdateBatch]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-
-    Returns
-    -------
-
-    Optional[QSGTexture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSGTexture *QSGTexture::removedFromAtlas(QRhiResourceUpdateBatch
-    #      *resourceUpdates) const
-    ritual = (
-        'ritual_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpdateBatc'
-        'h')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK10QSGTexture16removedFromAtlasEP23QRhiResourceUpda'
-          'teBatch')
-    address = self.uglySide.call(ritual, self._addressOf(resourceUpdates))
-    return QSGTexture._cuteAt(address)
 
   def mipmapFiltering(self) -> Filtering:
     """
@@ -711,27 +642,6 @@ class QSGTexture(QObject):
         'QtQuick', 'ritual_ZN10QSGTextureC1Ev',
     ))
 
-  @overload(QSGTexturePrivate)
-  def __init__(self, dd: QSGTexturePrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QSGTexture::QSGTexture(QSGTexturePrivate
-    &dd)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#QSGTexture
-
-    Parameters
-    ----------
-
-    dd : QSGTexturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QSGTexture::QSGTexture(QSGTexturePrivate &dd)
-    self._noteCreation(QSGTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGTextureC1ER17QSGTexturePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,64 +661,6 @@ class QSGTexture(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSGTexturePrivate]:
-    """
-    Calls Qt's 'QSGTexturePrivate *QSGTexture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSGTexturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSGTexturePrivate *QSGTexture::d_func()
-    address = self.uglySide.call('ritual_ZN10QSGTexture6d_funcEv')
-    from . import QSGTexturePrivate
-    return QSGTexturePrivate._cuteAt(address)
-
-  @overload(QRhi, QRhiResourceUpdateBatch)
-  @overload(QRhi, NoneType)
-  @overload(NoneType, QRhiResourceUpdateBatch)
-  @overload(NoneType, NoneType)
-  def commitTextureOperations(
-      self,
-      rhi: Optional[QRhi],
-      resourceUpdates: Optional[QRhiResourceUpdateBatch],
-  ) -> None:
-    """
-    Calls Qt's 'void QSGTexture::commitTextureOperations(QRhi *rhi,
-    QRhiResourceUpdateBatch *resourceUpdates)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsgtexture.html#commitTextureOperations
-
-    Parameters
-    ----------
-
-    rhi : Optional[QRhi]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    resourceUpdates : Optional[QRhiResourceUpdateBatch]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QSGTexture::commitTextureOperations(QRhi *rhi,
-    #      QRhiResourceUpdateBatch *resourceUpdates)
-    ritual = (
-        'ritual_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhiResour'
-        'ceUpdateBatch')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN10QSGTexture23commitTextureOperationsEP4QRhiP23QRhi'
-          'ResourceUpdateBatch')
-    self.uglySide.call(
-        ritual, self._addressOf(rhi), self._addressOf(resourceUpdates),
-    )
 
   def nativeInterface(self, cls: type) -> Optional[Any]:
     """
@@ -885,47 +737,3 @@ class QSGTexture(QObject):
       raise TypeError(' '.join((infoSpec % (known, cls)).split()))
     address = self.uglySide.call(rituals[name])
     return cls._cuteAt(address)
-
-
-#  Qt's 'QList<QSGTexture *>': the list of QSGTexture, which
-#  'QList[QSGTexture]' gives. It is made here, so that there is one as soon
-#  as there can be a QSGTexture.
-QList.createSpecialization(
-    QSGTexture, 'address',
-    make='ritual_list_make_QSGTexture_ptr',
-    add='ritual_list_add_QSGTexture_ptr',
-    size='ritual_list_size_QSGTexture_ptr',
-    at='ritual_list_at_QSGTexture_ptr',
-    drop='ritual_list_drop_QSGTexture_ptr',
-)
-
-
-#  Qt's 'QSet<QSGTexture *>': the set of QSGTexture, which 'QSet[QSGTexture]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QSGTexture.
-QSet.createSpecialization(
-    QSGTexture, 'address',
-    make='ritual_qset_make_QSGTexture_ptr',
-    add='ritual_qset_add_QSGTexture_ptr',
-    size='ritual_qset_size_QSGTexture_ptr',
-    at='ritual_qset_at_QSGTexture_ptr',
-    drop='ritual_qset_drop_QSGTexture_ptr',
-)
-
-
-#  Qt's 'QHash<QObject *, QSGTexture *>', which 'QHash[QObject, QSGTexture]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-from ..QtCore import QObject
-QHash.createSpecialization(
-    QObject, QSGTexture, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QObject_ptr_QSGTexture_ptr',
-    put='ritual_map_put_QHash_QObject_ptr_QSGTexture_ptr',
-    size='ritual_map_size_QHash_QObject_ptr_QSGTexture_ptr',
-    key='ritual_map_key_QHash_QObject_ptr_QSGTexture_ptr',
-    value='ritual_map_value_QHash_QObject_ptr_QSGTexture_ptr',
-    has='ritual_map_has_QHash_QObject_ptr_QSGTexture_ptr',
-    get='ritual_map_get_QHash_QObject_ptr_QSGTexture_ptr',
-    drop='ritual_map_drop_QHash_QObject_ptr_QSGTexture_ptr',
-)

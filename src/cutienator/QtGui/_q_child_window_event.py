@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,9 +48,7 @@ class QChildWindowEvent(QEvent):
 
   Every function of Qt's QChildWindowEvent that has a ritual and that Python
   can call so far, 2 names in all: 'clone', 'child'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QChildWindowEvent that Python can read are attributes, 1 in all: 'c'; see
-  the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,28 +105,12 @@ class QChildWindowEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QChildWindowEvent, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @c.GET
-  def _getC(self) -> Optional[QWindow]:
-    """
-    Reads Qt's data member 'QWindow * QChildWindowEvent::c'.
-    """
-    #  reads the data member QWindow * QChildWindowEvent::c
-    address = self.uglySide.call('ritual_get_17QChildWindowEvent1c')
-    from . import QWindow
-    return QWindow._cuteAt(address)
 
   def clone(self) -> Optional[QChildWindowEvent]:
     """
@@ -173,20 +153,6 @@ class QChildWindowEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @c.SET
-  def _setC(self, value: QWindow) -> None:
-    """
-    Writes Qt's data member 'QWindow * QChildWindowEvent::c'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QWindow
-    if not isinstance(value, (QWindow, NoneType)):
-      raise TypeException('c', value, QWindow, NoneType)
-    #  writes the data member QWindow * QChildWindowEvent::c
-    self.uglySide.call(
-        'ritual_set_17QChildWindowEvent1c', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

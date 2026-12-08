@@ -20,11 +20,6 @@
       "address", "address"
     ],
     "ritual_ZN10Qt3DRender13QPickingProxyD1Ev": ["nothing", "address"],
-    "ritual_ZN10Qt3DRender13QPickingProxyC1ERNS_20QPickingProxyPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QPickingProxy6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender13QPickingProxy6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QPickingProxy": [
       "bool", "address", "chars", "address"
     ],

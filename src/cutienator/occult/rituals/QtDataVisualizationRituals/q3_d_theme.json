@@ -164,9 +164,6 @@
     "ritual_ZN8Q3DTheme17colorStyleChangedENS_10ColorStyleE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN8Q3DThemeC1EP15Q3DThemePrivateNS_5ThemeEP7QObject": [
-      "address", "address", "int", "address"
-    ],
     "ritual_take_Q3DTheme": ["bool", "address", "chars", "address"],
     "ritual_method_list_Q3DTheme": ["address"],
     "ritual_list_make_Q3DTheme_ptr": ["address"],

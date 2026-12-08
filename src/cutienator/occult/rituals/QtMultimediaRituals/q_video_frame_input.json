@@ -28,14 +28,6 @@
     "ritual_ZN16QVideoFrameInput21readyToSendVideoFrameEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QVideoFrameInput17setCaptureSessionEP20QMediaCaptureSession": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK16QVideoFrameInput23platformVideoFrameInputEv": [
-      "address", "address"
-    ],
-    "ritual_ZN16QVideoFrameInput6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QVideoFrameInput6d_funcEv": ["address", "address"],
     "ritual_take_QVideoFrameInput": ["bool", "address", "chars", "address"],
     "ritual_method_list_QVideoFrameInput": ["address"]
   }

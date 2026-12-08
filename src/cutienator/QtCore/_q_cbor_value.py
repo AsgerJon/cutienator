@@ -411,52 +411,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     )
     return QCborValue._cuteOwning(address)
 
-  @staticmethod
-  @overload(QCborSimpleType)
-  def type_helper(st: QCborSimpleType) -> Type:
-    """
-    Calls Qt's 'Type QCborValue::type_helper(QCborSimpleType st)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#type_helper
-
-    Parameters
-    ----------
-
-    st : QCborSimpleType
-      Passed on as its number.
-
-    Returns
-    -------
-
-    Type
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'Type(number)' gives.
-    """
-    #  Type QCborValue::type_helper(QCborSimpleType st)
-    return QCborValue.Type(Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValue11type_helperE15QCborSimpleType',
-        st.value,
-    ))
-
-  @staticmethod
-  @overload(Type)
-  def isTag_helper(tt: Type) -> bool:
-    """
-    Calls Qt's 'bool QCborValue::isTag_helper(Type tt)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#isTag_helper
-
-    Parameters
-    ----------
-
-    tt : Type
-      Passed on as its number.
-    """
-    #  bool QCborValue::isTag_helper(Type tt)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValue12isTag_helperENS_4TypeE', tt.value,
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,46 +439,12 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCborValue, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  n = Field()
-  container = Field()
-  t = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @n.GET
-  def _getN(self) -> int:
-    """
-    Reads Qt's data member 'qint64 QCborValue::n'.
-    """
-    #  reads the data member qint64 QCborValue::n
-    return self.uglySide.call('ritual_get_10QCborValue1n')
-
-  @container.GET
-  def _getContainer(self) -> Optional[QCborContainerPrivate]:
-    """
-    Reads Qt's data member 'QCborContainerPrivate * QCborValue::container'.
-    """
-    #  reads the data member QCborContainerPrivate * QCborValue::container
-    address = self.uglySide.call('ritual_get_10QCborValue9container')
-    from . import QCborContainerPrivate
-    return QCborContainerPrivate._cuteAt(address)
-
-  @t.GET
-  def _getT(self) -> Type:
-    """
-    Reads Qt's data member 'QCborValue::Type QCborValue::t'.
-    """
-    #  reads the data member Type QCborValue::t
-    return QCborValue.Type(self.uglySide.call('ritual_get_10QCborValue1t'))
 
   def type(self) -> Type:
     """
@@ -1340,64 +1260,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
         opts.value,
     )
 
-  def value_helper(self) -> int:
-    """
-    Calls Qt's 'qint64 QCborValue::value_helper() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#value_helper
-    """
-    #  qint64 QCborValue::value_helper() const
-    return self.uglySide.call('ritual_ZNK10QCborValue12value_helperEv')
-
-  def fp_helper(self) -> float:
-    """
-    Calls Qt's 'double QCborValue::fp_helper() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#fp_helper
-    """
-    #  double QCborValue::fp_helper() const
-    return self.uglySide.call('ritual_ZNK10QCborValue9fp_helperEv')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @n.SET
-  def _setN(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qint64 QCborValue::n'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('n', value, int)
-    #  writes the data member qint64 QCborValue::n
-    self.uglySide.call('ritual_set_10QCborValue1n', value)
-
-  @container.SET
-  def _setContainer(self, value: QCborContainerPrivate) -> None:
-    """
-    Writes Qt's data member 'QCborContainerPrivate * QCborValue::container'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QCborContainerPrivate
-    if not isinstance(value, (QCborContainerPrivate, NoneType)):
-      raise TypeException(
-          'container', value, QCborContainerPrivate, NoneType)
-    #  writes the data member QCborContainerPrivate * QCborValue::container
-    self.uglySide.call(
-        'ritual_set_10QCborValue9container', self._addressOf(value),
-    )
-
-  @t.SET
-  def _setT(self, value: Type) -> None:
-    """
-    Writes Qt's data member 'QCborValue::Type QCborValue::t'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QCborValue.Type):
-      raise TypeException('t', value, QCborValue.Type)
-    #  writes the data member Type QCborValue::t
-    self.uglySide.call('ritual_set_10QCborValue1t', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2106,15 +1971,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QCborValue4swapERS_', self._addressOf(other),
     )
-
-  def dispose(self) -> None:
-    """
-    Calls Qt's 'void QCborValue::dispose()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#dispose
-    """
-    #  void QCborValue::dispose()
-    self.uglySide.call('ritual_ZN10QCborValue7disposeEv')
 
   @overload()
   @overload(int)

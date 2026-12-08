@@ -3,6 +3,7 @@
 #include <Qt3DRender/qtextureimagedata.h>
 #include <QtGui/qimage.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 #include <QtCore/QByteArray>
 #include <functional>
 
@@ -259,33 +260,6 @@ QByteArray *ritual_ZNK10Qt3DRender17QTextureImageData4dataEiii(
   return new QByteArray(self->data(layer, face, mipmapLevel));
 }
 
-//  Qt3DRender::QTextureImageData::QTextureImageData(QTextureImageDataPrivate
-//      &dd)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureImageData *ritual_ZN10Qt3DRender17QTextureImageDataC1ERNS_24QTextureImageDataPrivateE(
-    Qt3DRender::QTextureImageDataPrivate *dd) {
-  return new Qt3DRender::QTextureImageData(*dd);
-}
-
-//  QTextureImageDataPrivate *Qt3DRender::QTextureImageData::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureImageDataPrivate *ritual_ZN10Qt3DRender17QTextureImageData6d_funcEv(
-    Qt3DRender::QTextureImageData *self) {
-  return self->d_func();
-}
-
-//  const QTextureImageDataPrivate *Qt3DRender::QTextureImageData::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTextureImageDataPrivate *ritual_ZNK10Qt3DRender17QTextureImageData6d_funcEv(
-    const Qt3DRender::QTextureImageData *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  Qt3DRender::QTextureImageData::QTextureImageData(const
 //      Qt3DRender::QTextureImageData &other)
 extern "C" Q_DECL_EXPORT
@@ -293,29 +267,6 @@ Qt3DRender::QTextureImageData *ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_(
     const Qt3DRender::QTextureImageData *other) {
   return new Qt3DRender::QTextureImageData(*other);
 }
-
-//  reads the data member QTextureImageDataPrivate *
-//      Qt3DRender::QTextureImageData::d_ptr
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureImageDataPrivate *ritual_get_10Qt3DRender17QTextureImageData5d_ptr(
-    Qt3DRender::QTextureImageData *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QTextureImageDataPrivate *
-//      Qt3DRender::QTextureImageData::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_10Qt3DRender17QTextureImageData5d_ptr(
-    Qt3DRender::QTextureImageData *self,
-    Qt3DRender::QTextureImageDataPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DRender::QTextureImageData, as QMetaType::fromType
 //      gives it

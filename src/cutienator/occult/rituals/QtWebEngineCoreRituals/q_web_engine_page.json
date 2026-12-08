@@ -284,11 +284,6 @@
     "ritual_ZN14QWebEnginePage23acceptNavigationRequestERK4QUrlNS_14NavigationTypeEb": [
       "bool", "address", "address", "int", "bool"
     ],
-    "ritual_ZN14QWebEnginePage6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWebEnginePage6d_funcEv": ["address", "address"],
-    "ritual_ZN14QWebEnginePage17runJavaScriptImplERK7QStringjPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "text", "unsigned int", "address"
-    ],
     "ritual_take_QWebEnginePage": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWebEnginePage": ["address"],
     "ritual_own_ZN14QWebEnginePage13triggerActionENS_9WebActionEb": [
@@ -329,9 +324,6 @@
     ],
     "ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges": [
       "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjectBaseERK11QPageLayoutRK11QPageRanges": [
-      "nothing", "address", "address", "address", "address"
     ]
   }
 }

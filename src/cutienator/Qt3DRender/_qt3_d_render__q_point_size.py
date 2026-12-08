@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
@@ -40,9 +40,9 @@ class QPointSize(Qt3DRender.QRenderState):
   -----------
 
   Every function of Qt's Qt3DRender::QPointSize that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'sizeMode',
-  'value', 'setSizeMode', 'setValue', 'sizeModeChanged', 'valueChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'sizeMode',
+  'value', 'setSizeMode', 'setValue', 'sizeModeChanged', 'valueChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,14 +53,11 @@ class QPointSize(Qt3DRender.QRenderState):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPointSize::~QPointSize()': the destructor: Python
     never removes a C++ Qt3DRender::QPointSize.
-  - Qt's 'const QPointSizePrivate *Qt3DRender::QPointSize::d_func() const':
-    takes in Python what 'QPointSizePrivate
-    *Qt3DRender::QPointSize::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -354,22 +351,3 @@ class QPointSize(Qt3DRender.QRenderState):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QPointSize12valueChangedEf', value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QPointSizePrivate]:
-    """
-    Calls Qt's 'QPointSizePrivate *Qt3DRender::QPointSize::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qpointsize.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QPointSizePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPointSizePrivate *Qt3DRender::QPointSize::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QPointSize6d_funcEv',
-    )
-    return Qt3DRender.QPointSizePrivate._cuteAt(address)

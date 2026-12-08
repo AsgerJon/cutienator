@@ -131,35 +131,8 @@ void ritual_ZNK13QPdfSelection15copyToClipboardEN10QClipboard4ModeE(
 }
 #endif  // QT_CONFIG(clipboard)
 
-//  QPdfSelection::QPdfSelection()
-extern "C" Q_DECL_EXPORT
-QPdfSelection *ritual_ZN13QPdfSelectionC1Ev() {
-  return new QPdfSelection();
-}
 
-//  QPdfSelection::QPdfSelection(const QString &text, QList<QPolygonF>
-//      bounds, QRectF boundingRect, int startIndex, int endIndex)
-extern "C" Q_DECL_EXPORT
-QPdfSelection *ritual_ZN13QPdfSelectionC1ERK7QString5QListI9QPolygonFE6QRectFii(
-    const QString *text,
-    const QList<QPolygonF> *bounds,
-    const QRectF *boundingRect,
-    int startIndex,
-    int endIndex) {
-  return new QPdfSelection(
-      *text,
-      *bounds,
-      *boundingRect,
-      startIndex,
-      endIndex);
-}
 
-//  QPdfSelection::QPdfSelection(QPdfSelectionPrivate *d)
-extern "C" Q_DECL_EXPORT
-QPdfSelection *ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate(
-    QPdfSelectionPrivate *d) {
-  return new QPdfSelection(d);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -22,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF
-  from . import QScrollerPrivate, QScrollerProperties
+  from . import QScrollerProperties
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,15 +46,14 @@ class QScroller(QObject):
   -----------
 
   Every function of Qt's QScroller that has a ritual and that Python can call
-  so far, 25 names in all: 'metaObject', 'tr', 'hasScroller', 'scroller',
+  so far, 24 names in all: 'metaObject', 'tr', 'hasScroller', 'scroller',
   'grabGesture', 'grabbedGesture', 'ungrabGesture', 'activeScrollers',
   'target', 'state', 'handleInput', 'stop', 'velocity', 'finalPosition',
   'pixelPerMeter', 'scrollerProperties', 'setSnapPositionsX',
   'setSnapPositionsY', 'setScrollerProperties', 'scrollTo', 'ensureVisible',
-  'resendPrepareEvent', 'stateChanged', 'scrollerPropertiesChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QScroller that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  'resendPrepareEvent', 'stateChanged', 'scrollerPropertiesChanged'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,15 +64,11 @@ class QScroller(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QScroller *QScroller::scroller(const QObject *target)': takes
     in Python what 'QScroller *QScroller::scroller(QObject *target)' takes.
-  - Qt's 'QScroller::~QScroller()': the destructor: Python never removes a
-    C++ QScroller.
-  - Qt's 'const QScrollerPrivate *QScroller::d_func() const': takes in Python
-    what 'QScrollerPrivate *QScroller::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 39 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -186,7 +179,7 @@ class QScroller(QObject):
     #  bool QScroller::hasScroller(QObject *target)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller11hasScrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._addressOf(target),
     )
 
   @staticmethod
@@ -215,7 +208,7 @@ class QScroller(QObject):
     #  QScroller *QScroller::scroller(QObject *target)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller8scrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._addressOf(target),
     )
     return QScroller._cuteAt(address)
 
@@ -259,7 +252,7 @@ class QScroller(QObject):
         'QtWidgets',
         'ritual_ZN9QScroller11grabGestureEP7QObjectNS_19ScrollerGestureType'
         'E',
-        CuteMixin._addressOf(target, 'QObject'), gestureType.value,
+        CuteMixin._addressOf(target), gestureType.value,
     ))
 
   @staticmethod
@@ -289,7 +282,7 @@ class QScroller(QObject):
     #  Qt::GestureType QScroller::grabbedGesture(QObject *target)
     return Qt.GestureType(Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller14grabbedGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._addressOf(target),
     ))
 
   @staticmethod
@@ -311,7 +304,7 @@ class QScroller(QObject):
     #  void QScroller::ungrabGesture(QObject *target)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller13ungrabGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._addressOf(target),
     )
 
   @staticmethod
@@ -344,39 +337,17 @@ class QScroller(QObject):
   #  'Signal'.
   __qt_signals__ = ('stateChanged', 'scrollerPropertiesChanged')
 
-  #  What C++ makes a QScroller of, unasked, where a QScroller is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QScroller is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QObject',)
-
   #  Fallback Variables
 
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QScroller, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QScrollerPrivate]:
-    """
-    Reads Qt's data member 'QScrollerPrivate * QScroller::d_ptr'.
-    """
-    #  reads the data member QScrollerPrivate * QScroller::d_ptr
-    address = self.uglySide.call('ritual_get_9QScroller5d_ptr')
-    from . import QScrollerPrivate
-    return QScrollerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -506,18 +477,6 @@ class QScroller(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QScrollerPrivate) -> None:
-    """
-    Writes Qt's data member 'QScrollerPrivate * QScroller::d_ptr'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QScrollerPrivate
-    if not isinstance(value, (QScrollerPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QScrollerPrivate, NoneType)
-    #  writes the data member QScrollerPrivate * QScroller::d_ptr
-    self.uglySide.call('ritual_set_9QScroller5d_ptr', self._addressOf(value))
-
   @overload(QList[float])
   def setSnapPositionsX(self, positions: QList[float]) -> None:
     """
@@ -640,28 +599,6 @@ class QScroller(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, target: Optional[QObject]) -> None:
-    """
-    Notes what was given, for Qt's 'QScroller::QScroller(QObject *target)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscroller.html#QScroller
-
-    Parameters
-    ----------
-
-    target : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QScroller::QScroller(QObject *target)
-    self._noteCreation(QScroller, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QScrollerC1EP7QObject',
-        self._addressOf(target, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,7 +650,7 @@ class QScroller(QObject):
     #      qint64 timestamp)
     return self.uglySide.call(
         'ritual_ZN9QScroller11handleInputENS_5InputERK7QPointFx',
-        input.value, self._valueOf(position, 'QPointF'), timestamp,
+        input.value, self._valueOf(position), timestamp,
     )
 
   def stop(self) -> None:
@@ -741,8 +678,7 @@ class QScroller(QObject):
     """
     #  void QScroller::scrollTo(const QPointF &pos)
     self.uglySide.call(
-        'ritual_ZN9QScroller8scrollToERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZN9QScroller8scrollToERK7QPointF', self._valueOf(pos),
     )
 
   @overload(QPointF, int)
@@ -766,7 +702,7 @@ class QScroller(QObject):
     #  void QScroller::scrollTo(const QPointF &pos, int scrollTime)
     self.uglySide.call(
         'ritual_ZN9QScroller8scrollToERK7QPointFi',
-        self._valueOf(pos, 'QPointF'), scrollTime,
+        self._valueOf(pos), scrollTime,
     )
 
   @overload(QRectF, float, float)
@@ -889,24 +825,6 @@ class QScroller(QObject):
         'ties',
         self._valueOf(a0),
     )
-
-  def d_func(self) -> Optional[QScrollerPrivate]:
-    """
-    Calls Qt's 'QScrollerPrivate *QScroller::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscroller.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScrollerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScrollerPrivate *QScroller::d_func()
-    address = self.uglySide.call('ritual_ZN9QScroller6d_funcEv')
-    from . import QScrollerPrivate
-    return QScrollerPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QScroller *>': the list of QScroller, which 'QList[QScroller]'

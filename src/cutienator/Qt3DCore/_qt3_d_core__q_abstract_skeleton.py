@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from . import Qt3DCore
 
@@ -38,9 +38,9 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractSkeleton that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'jointCount', 'jointCountChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  that Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'jointCount', 'jointCountChanged'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QAbstractSkeleton(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAbstractSkeleton::~QAbstractSkeleton()': the destructor:
     Python never removes a C++ Qt3DCore::QAbstractSkeleton.
-  - Qt's 'const QAbstractSkeletonPrivate
-    *Qt3DCore::QAbstractSkeleton::d_func() const': takes in Python what
-    'QAbstractSkeletonPrivate *Qt3DCore::QAbstractSkeleton::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  5 of the 12 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -135,13 +132,6 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('jointCountChanged',)
 
-  #  What C++ makes a Qt3DCore::QAbstractSkeleton of, unasked, where a
-  #  Qt3DCore::QAbstractSkeleton is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a Qt3DCore::QAbstractSkeleton is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('Qt3DCore.QAbstractSkeletonPrivate',)
-
   #  A C++ Qt3DCore::QAbstractSkeleton Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -209,42 +199,6 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'])
-  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QAbstractSkeletonPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(QAbstractSkeletonPrivate
-    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractskeleton.html#QAbstractSkeleton
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QAbstractSkeletonPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(
-    #      QAbstractSkeletonPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractSkeleton, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore17QAbstractSkeletonC1ERNS_24QAbstractSkeletonPri'
-        'vateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,24 +239,3 @@ class QAbstractSkeleton(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore17QAbstractSkeleton17jointCountChangedEi',
         jointCount,
     )
-
-  def d_func(self) -> Optional[Qt3DCore.QAbstractSkeletonPrivate]:
-    """
-    Calls Qt's 'QAbstractSkeletonPrivate
-    *Qt3DCore::QAbstractSkeleton::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractskeleton.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QAbstractSkeletonPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractSkeletonPrivate *Qt3DCore::QAbstractSkeleton::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore17QAbstractSkeleton6d_funcEv',
-    )
-    return Qt3DCore.QAbstractSkeletonPrivate._cuteAt(address)

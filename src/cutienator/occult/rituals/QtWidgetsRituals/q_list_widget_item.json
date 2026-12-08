@@ -98,7 +98,6 @@
     ],
     "ritual_ZN15QListWidgetItemaSERKS_": ["address", "address", "address"],
     "ritual_ZNK15QListWidgetItem4typeEv": ["int", "address"],
-    "ritual_ZNK15QListWidgetItem9listModelEv": ["address", "address"],
     "ritual_take_QListWidgetItem": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK15QListWidgetItem5cloneEv": ["address", "address"],
     "ritual_own_ZNK15QListWidgetItem4dataEi": ["address", "address", "int"],
@@ -112,14 +111,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QListWidgetItem_ptr": ["nothing", "address"],
-    "ritual_get_15QListWidgetItem4rtti": ["int", "address"],
-    "ritual_set_15QListWidgetItem4rtti": ["nothing", "address", "int"],
-    "ritual_get_15QListWidgetItem4view": ["address", "address"],
-    "ritual_set_15QListWidgetItem4view": ["nothing", "address", "address"],
-    "ritual_get_15QListWidgetItem1d": ["address", "address"],
-    "ritual_set_15QListWidgetItem1d": ["nothing", "address", "address"],
-    "ritual_get_15QListWidgetItem9itemFlags": ["int", "address"],
-    "ritual_set_15QListWidgetItem9itemFlags": ["nothing", "address", "int"],
     "ritual_own_ZN15QListWidgetItem4readER11QDataStream": [
       "nothing", "address", "address"
     ],

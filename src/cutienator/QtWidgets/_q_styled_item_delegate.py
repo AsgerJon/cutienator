@@ -55,11 +55,11 @@ class QStyledItemDelegate(QAbstractItemDelegate):
   -----------
 
   Every function of Qt's QStyledItemDelegate that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'paint',
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'paint',
   'sizeHint', 'createEditor', 'setEditorData', 'setModelData',
   'updateEditorGeometry', 'itemEditorFactory', 'setItemEditorFactory',
-  'displayText', 'initStyleOption', 'eventFilter', 'editorEvent', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'displayText', 'initStyleOption', 'eventFilter', 'editorEvent'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,14 +70,11 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QStyledItemDelegate::~QStyledItemDelegate()': the destructor:
     Python never removes a C++ QStyledItemDelegate.
-  - Qt's 'const QStyledItemDelegatePrivate *QStyledItemDelegate::d_func()
-    const': takes in Python what 'QStyledItemDelegatePrivate
-    *QStyledItemDelegate::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 24 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -518,7 +515,7 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     #  QStyledItemDelegate::QStyledItemDelegate(QObject *parent)
     self._noteCreation(QStyledItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QStyledItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -701,7 +698,7 @@ class QStyledItemDelegate(QAbstractItemDelegate):
           'ritual_own_ZN19QStyledItemDelegate11eventFilterEP7QObjectP6QEven'
           't')
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
 
   @overload(QEvent, QAbstractItemModel, QStyleOptionViewItem, QModelIndex)
@@ -757,19 +754,3 @@ class QStyledItemDelegate(QAbstractItemDelegate):
         self._addressOf(event), self._addressOf(model),
         self._valueOf(option), self._valueOf(index),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QStyledItemDelegatePrivate *QStyledItemDelegate::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstyleditemdelegate.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QStyledItemDelegatePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QStyledItemDelegatePrivate *QStyledItemDelegate::d_func()
-    return self.uglySide.call('ritual_ZN19QStyledItemDelegate6d_funcEv')

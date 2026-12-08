@@ -60,14 +60,6 @@ bool ritual_ZNK40QWebEngineRegisterProtocolHandlerRequestneERKS_(
   return self->operator!=(*that);
 }
 
-//  QWebEngineRegisterProtocolHandlerRequest::QWebEngineRegisterProtocolHandl
-//      erRequest(QSharedPointer<QtWebEngineCore::RegisterProtocolHandlerRequ
-//      estController> a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineRegisterProtocolHandlerRequest *ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1E14QSharedPointerIN15QtWebEngineCore40RegisterProtocolHandlerRequestControllerEE(
-    const QSharedPointer<QtWebEngineCore::RegisterProtocolHandlerRequestController> *a0) {
-  return new QWebEngineRegisterProtocolHandlerRequest(*a0);
-}
 
 //  QWebEngineRegisterProtocolHandlerRequest::~QWebEngineRegisterProtocolHand
 //      lerRequest()

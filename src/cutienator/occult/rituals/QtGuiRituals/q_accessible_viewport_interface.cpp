@@ -6,6 +6,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleViewportInterface that Python can take functions over in. Every QAccessibleViewportInterface
 //  Python makes is one. Each function below asks the Python
@@ -68,12 +69,12 @@ public:
   //  QSizeF QAccessibleViewportInterface::contentSize() const
   QSizeF contentSize() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleViewportInterfaceCall0 call = reinterpret_cast<CuteQAccessibleViewportInterfaceCall0>(taken[0]);
-      const QSizeF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleViewportInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleViewportInterfaceCall0>(taken[0]);
+      const QSizeF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSizeF();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -81,12 +82,12 @@ public:
   //  QPointF QAccessibleViewportInterface::position() const
   QPointF position() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleViewportInterfaceCall1 call = reinterpret_cast<CuteQAccessibleViewportInterfaceCall1>(taken[1]);
-      const QPointF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleViewportInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleViewportInterfaceCall1>(taken[1]);
+      const QPointF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QPointF();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -94,12 +95,12 @@ public:
   //  QSizeF QAccessibleViewportInterface::viewportSize() const
   QSizeF viewportSize() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleViewportInterfaceCall2 call = reinterpret_cast<CuteQAccessibleViewportInterfaceCall2>(taken[2]);
-      const QSizeF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleViewportInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleViewportInterfaceCall2>(taken[2]);
+      const QSizeF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSizeF();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -107,12 +108,12 @@ public:
   //  bool QAccessibleViewportInterface::isIndexed() const
   bool isIndexed() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleViewportInterfaceCall3 call = reinterpret_cast<CuteQAccessibleViewportInterfaceCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleViewportInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleViewportInterfaceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -120,10 +121,10 @@ public:
   //  void QAccessibleViewportInterface::setPosition(QPointF position)
   void setPosition(QPointF position) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleViewportInterfaceCall4 call = reinterpret_cast<CuteQAccessibleViewportInterfaceCall4>(taken[4]);
-      call(this, &position, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleViewportInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleViewportInterfaceCall4>(taken[4]);
+      cuteCall(this, &position, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -187,16 +188,6 @@ bool ritual_take_QAccessibleViewportInterface(
     void *call) {
   return static_cast<CuteQAccessibleViewportInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleViewportInterface, as QMetaType::fromType
 //      gives it

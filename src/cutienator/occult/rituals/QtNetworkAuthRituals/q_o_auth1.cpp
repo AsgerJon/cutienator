@@ -377,17 +377,7 @@ QByteArray *ritual_ZN7QOAuth127generateAuthorizationHeaderERK4QMapI7QString8QVar
   return new QByteArray(QOAuth1::generateAuthorizationHeader(*oauthParams));
 }
 
-//  QOAuth1Private *QOAuth1::d_func()
-extern "C" Q_DECL_EXPORT
-QOAuth1Private *ritual_ZN7QOAuth16d_funcEv(QOAuth1 *self) {
-  return self->d_func();
-}
 
-//  const QOAuth1Private *QOAuth1::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOAuth1Private *ritual_ZNK7QOAuth16d_funcEv(const QOAuth1 *self) {
-  return self->d_func();
-}
 
 //  void QOAuth1::prepareRequest(QNetworkRequest *request, const QByteArray
 //      &verb, const QByteArray &body)

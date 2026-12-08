@@ -1,16 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qobjectdefs.h>
-
-//  QMetaObject::Data::~Data()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QMetaObject4DataD1Ev(QMetaObject::Data *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
+#include <QtCore/qmetatype.h>
 
 //  QMetaObject::Data::Data()
 extern "C" Q_DECL_EXPORT
@@ -23,6 +14,12 @@ extern "C" Q_DECL_EXPORT
 QMetaObject::Data *ritual_ZN11QMetaObject4DataC1ERKS0_(
     const QMetaObject::Data *other) {
   return new QMetaObject::Data(*other);
+}
+
+//  QMetaObject::Data::~Data()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QMetaObject4DataD1Ev(QMetaObject::Data *self) {
+  delete self;
 }
 
 //  reads the data member SuperData QMetaObject::Data::superdata
@@ -103,23 +100,6 @@ void ritual_set_11QMetaObject4Data18relatedMetaObjects(
   self->relatedMetaObjects = value;
 }
 
-//  reads the data member const QtPrivate::QMetaTypeInterface *const *
-//      QMetaObject::Data::metaTypes
-extern "C" Q_DECL_EXPORT
-const QtPrivate::QMetaTypeInterface *const *ritual_get_11QMetaObject4Data9metaTypes(
-    QMetaObject::Data *self) {
-  return self->metaTypes;
-}
-
-//  writes the data member const QtPrivate::QMetaTypeInterface *const *
-//      QMetaObject::Data::metaTypes
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QMetaObject4Data9metaTypes(
-    QMetaObject::Data *self,
-    const QtPrivate::QMetaTypeInterface *const *value) {
-  self->metaTypes = value;
-}
-
 //  reads the data member void * QMetaObject::Data::extradata
 extern "C" Q_DECL_EXPORT
 void *ritual_get_11QMetaObject4Data9extradata(QMetaObject::Data *self) {
@@ -133,12 +113,6 @@ void ritual_set_11QMetaObject4Data9extradata(
     void *value) {
   self->extradata = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QMetaObject::Data, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

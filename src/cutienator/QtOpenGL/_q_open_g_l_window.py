@@ -47,12 +47,12 @@ class QOpenGLWindow(QPaintDeviceWindow):
   -----------
 
   Every function of Qt's QOpenGLWindow that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'd_func',
-  'updateBehavior', 'isValid', 'makeCurrent', 'doneCurrent', 'context',
-  'shareContext', 'defaultFramebufferObject', 'grabFramebuffer',
-  'frameSwapped', 'initializeGL', 'resizeGL', 'paintGL', 'paintUnderGL',
-  'paintOverGL', 'paintEvent', 'resizeEvent', 'metric', 'redirected'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 20 names in all: 'metaObject', 'tr', 'updateBehavior',
+  'isValid', 'makeCurrent', 'doneCurrent', 'context', 'shareContext',
+  'defaultFramebufferObject', 'grabFramebuffer', 'frameSwapped',
+  'initializeGL', 'resizeGL', 'paintGL', 'paintUnderGL', 'paintOverGL',
+  'paintEvent', 'resizeEvent', 'metric', 'redirected'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +61,13 @@ class QOpenGLWindow(QPaintDeviceWindow):
     inner workings.
   - Qt's 'int QOpenGLWindow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpenGLWindowPrivate *QOpenGLWindow::d_func() const': takes
-    in Python what 'QOpenGLWindowPrivate *QOpenGLWindow::d_func()' takes.
   - Qt's 'QOpenGLWindow::~QOpenGLWindow()': the destructor: Python never
     removes a C++ QOpenGLWindow.
 
   What has no ritual
   ------------------
 
-  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 31 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -473,22 +471,6 @@ class QOpenGLWindow(QPaintDeviceWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLWindowPrivate *QOpenGLWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLWindowPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QOpenGLWindowPrivate *QOpenGLWindow::d_func()
-    return self.uglySide.call('ritual_ZN13QOpenGLWindow6d_funcEv')
 
   def makeCurrent(self) -> None:
     """

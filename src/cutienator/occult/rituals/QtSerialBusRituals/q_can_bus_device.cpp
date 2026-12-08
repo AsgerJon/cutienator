@@ -443,19 +443,7 @@ QString *ritual_ZN13QCanBusDevice2trEPKcS1_i(
   return new QString(QCanBusDevice::tr(s, c, n));
 }
 
-//  QCanBusDevicePrivate *QCanBusDevice::d_func()
-extern "C" Q_DECL_EXPORT
-QCanBusDevicePrivate *ritual_ZN13QCanBusDevice6d_funcEv(
-    QCanBusDevice *self) {
-  return self->d_func();
-}
 
-//  const QCanBusDevicePrivate *QCanBusDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCanBusDevicePrivate *ritual_ZNK13QCanBusDevice6d_funcEv(
-    const QCanBusDevice *self) {
-  return self->d_func();
-}
 
 //  QCanBusDevice::QCanBusDevice(QObject *parent)
 extern "C" Q_DECL_EXPORT

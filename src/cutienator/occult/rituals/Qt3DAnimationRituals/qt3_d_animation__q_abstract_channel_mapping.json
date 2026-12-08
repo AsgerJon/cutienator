@@ -20,15 +20,6 @@
     "ritual_ZN13Qt3DAnimation23QAbstractChannelMappingD1Ev": [
       "nothing", "address"
     ],
-    "ritual_ZN13Qt3DAnimation23QAbstractChannelMappingC1ERNS_30QAbstractChannelMappingPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation23QAbstractChannelMapping6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation23QAbstractChannelMapping6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAbstractChannelMapping": [
       "bool", "address", "chars", "address"
     ],

@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QBoxPlotModelMapperPrivate, QBoxPlotSeries
+  from . import QBoxPlotSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,13 +44,11 @@ class QBoxPlotModelMapper(QObject):
   -----------
 
   Every function of Qt's QBoxPlotModelMapper that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'model',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'model',
   'setModel', 'series', 'setSeries', 'first', 'setFirst', 'count',
   'setCount', 'firstBoxSetSection', 'setFirstBoxSetSection',
   'lastBoxSetSection', 'setLastBoxSetSection', 'orientation',
-  'setOrientation', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QBoxPlotModelMapper that Python can
-  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'setOrientation'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +57,11 @@ class QBoxPlotModelMapper(QObject):
     Qt's own inner workings.
   - Qt's 'int QBoxPlotModelMapper::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBoxPlotModelMapperPrivate *QBoxPlotModelMapper::d_func()
-    const': takes in Python what 'QBoxPlotModelMapperPrivate
-    *QBoxPlotModelMapper::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  4 of the 23 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -150,30 +144,12 @@ class QBoxPlotModelMapper(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBoxPlotModelMapper, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBoxPlotModelMapperPrivate]:
-    """
-    Reads Qt's data member 'QBoxPlotModelMapperPrivate *
-    QBoxPlotModelMapper::d_ptr'.
-    """
-    #  reads the data member QBoxPlotModelMapperPrivate *const
-    #      QBoxPlotModelMapper::d_ptr
-    address = self.uglySide.call('ritual_get_19QBoxPlotModelMapper5d_ptr')
-    from . import QBoxPlotModelMapperPrivate
-    return QBoxPlotModelMapperPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -471,7 +447,7 @@ class QBoxPlotModelMapper(QObject):
     #  QBoxPlotModelMapper::QBoxPlotModelMapper(QObject *parent)
     self._noteCreation(QBoxPlotModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN19QBoxPlotModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,21 +469,3 @@ class QBoxPlotModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBoxPlotModelMapperPrivate]:
-    """
-    Calls Qt's 'QBoxPlotModelMapperPrivate *QBoxPlotModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qboxplotmodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBoxPlotModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBoxPlotModelMapperPrivate *QBoxPlotModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN19QBoxPlotModelMapper6d_funcEv')
-    from . import QBoxPlotModelMapperPrivate
-    return QBoxPlotModelMapperPrivate._cuteAt(address)

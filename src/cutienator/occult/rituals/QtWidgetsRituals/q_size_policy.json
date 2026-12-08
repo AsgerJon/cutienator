@@ -52,11 +52,6 @@
     "ritual_ZrsR11QDataStreamR11QSizePolicy": [
       "address", "address", "address"
     ],
-    "ritual_ZN11QSizePolicyC1Ei": ["address", "int"],
-    "ritual_ZN11QSizePolicyC1ENS_4BitsE": ["address", "address"],
-    "ritual_ZN11QSizePolicy23toControlTypeFieldValueENS_11ControlTypeE": [
-      "unsigned int", "int"
-    ],
     "ritual_ZN11QSizePolicyD1Ev": ["nothing", "address"],
     "ritual_ZN11QSizePolicyC1ERKS_": ["address", "address"],
     "ritual_meta_type_QSizePolicy": ["address"],

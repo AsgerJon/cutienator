@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QQuickImageResponsePrivate, QQuickTextureFactory
+  from . import QQuickTextureFactory
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,9 +38,9 @@ class QQuickImageResponse(QObject):
   -----------
 
   Every function of Qt's QQuickImageResponse that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'textureFactory', 'errorString', 'cancel', 'finished', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'textureFactory', 'errorString', 'cancel', 'finished'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QQuickImageResponse(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickImageResponse::~QQuickImageResponse()': the destructor:
     Python never removes a C++ QQuickImageResponse.
-  - Qt's 'const QQuickImageResponsePrivate *QQuickImageResponse::d_func()
-    const': takes in Python what 'QQuickImageResponsePrivate
-    *QQuickImageResponse::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  4 of the 14 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -303,21 +300,3 @@ class QQuickImageResponse(QObject):
     """
     #  void QQuickImageResponse::finished()
     self.uglySide.call('ritual_ZN19QQuickImageResponse8finishedEv')
-
-  def d_func(self) -> Optional[QQuickImageResponsePrivate]:
-    """
-    Calls Qt's 'QQuickImageResponsePrivate *QQuickImageResponse::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickimageresponse.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickImageResponsePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickImageResponsePrivate *QQuickImageResponse::d_func()
-    address = self.uglySide.call('ritual_ZN19QQuickImageResponse6d_funcEv')
-    from . import QQuickImageResponsePrivate
-    return QQuickImageResponsePrivate._cuteAt(address)

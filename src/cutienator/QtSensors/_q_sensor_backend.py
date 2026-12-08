@@ -312,49 +312,6 @@ class QSensorBackend(QObject):
         'ritual_ZN14QSensorBackend14setDescriptionERK7QString', description,
     )
 
-  @overload(QSensorReading, QSensorReading, QSensorReading)
-  @overload(QSensorReading, QSensorReading, NoneType)
-  @overload(QSensorReading, NoneType, QSensorReading)
-  @overload(QSensorReading, NoneType, NoneType)
-  @overload(NoneType, QSensorReading, QSensorReading)
-  @overload(NoneType, QSensorReading, NoneType)
-  @overload(NoneType, NoneType, QSensorReading)
-  @overload(NoneType, NoneType, NoneType)
-  def setReadings(
-      self,
-      device: Optional[QSensorReading],
-      filter: Optional[QSensorReading],
-      cache: Optional[QSensorReading],
-  ) -> None:
-    """
-    Calls Qt's 'void QSensorBackend::setReadings(QSensorReading *device,
-    QSensorReading *filter, QSensorReading *cache)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#setReadings
-
-    Parameters
-    ----------
-
-    device : Optional[QSensorReading]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    filter : Optional[QSensorReading]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    cache : Optional[QSensorReading]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QSensorBackend::setReadings(QSensorReading *device,
-    #      QSensorReading *filter, QSensorReading *cache)
-    self.uglySide.call(
-        'ritual_ZN14QSensorBackend11setReadingsEP14QSensorReadingS1_S1_',
-        self._addressOf(device), self._addressOf(filter),
-        self._addressOf(cache),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,7 +355,7 @@ class QSensorBackend(QObject):
     #  QSensorBackend::QSensorBackend(QSensor *sensor, QObject *parent)
     self._noteCreation(QSensorBackend, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QSensorBackendC1EP7QSensorP7QObject',
-        self._addressOf(sensor), self._addressOf(parent, 'QObject'),
+        self._addressOf(sensor), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,22 +494,6 @@ class QSensorBackend(QObject):
     """
     #  void QSensorBackend::sensorError(int error)
     self.uglySide.call('ritual_ZN14QSensorBackend11sensorErrorEi', error)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSensorBackendPrivate *QSensorBackend::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSensorBackendPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QSensorBackendPrivate *QSensorBackend::d_func()
-    return self.uglySide.call('ritual_ZN14QSensorBackend6d_funcEv')
 
   @overload(QSensorReading)
   def setReading(self, readingClass: QSensorReading) -> QSensorReading:

@@ -35,12 +35,6 @@
     "ritual_ZN5QTest19QTouchEventSequence20pointOrPreviousPointEi": [
       "address", "address", "int"
     ],
-    "ritual_take_QTest_QTouchEventSequence": [
-      "bool", "address", "chars", "address"
-    ],
-    "ritual_own_ZN5QTest19QTouchEventSequence6commitEb": [
-      "bool", "address", "bool"
-    ],
     "ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_": ["address", "address"],
     "ritual_get_5QTest19QTouchEventSequence14previousPoints": [
       "address", "address"
@@ -68,6 +62,12 @@
     "ritual_set_5QTest19QTouchEventSequence19commitWhenDestroyed": [
       "nothing", "address", "bool"
     ],
-    "ritual_meta_type_QTest_QTouchEventSequence": ["address"]
+    "ritual_take_QTest_QTouchEventSequence": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QTest_QTouchEventSequence": ["address"],
+    "ritual_own_ZN5QTest19QTouchEventSequence6commitEb": [
+      "bool", "address", "bool"
+    ]
   }
 }

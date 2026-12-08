@@ -11,8 +11,8 @@
     "ritual_ZNK10QException5raiseEv": ["nothing", "address"],
     "ritual_ZNK10QException5cloneEv": ["address", "address"],
     "ritual_take_QException": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QException": ["address"],
     "ritual_own_ZNK10QException5raiseEv": ["nothing", "address"],
-    "ritual_own_ZNK10QException5cloneEv": ["address", "address"],
-    "ritual_meta_type_QException": ["address"]
+    "ritual_own_ZNK10QException5cloneEv": ["address", "address"]
   }
 }

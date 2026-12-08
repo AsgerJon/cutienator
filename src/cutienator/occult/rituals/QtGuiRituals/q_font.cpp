@@ -611,17 +611,7 @@ int ritual_ZNK5QFont12legacyWeightEv(const QFont *self) {
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0)
 
-//  QFont::QFont(QFontPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QFont *ritual_ZN5QFontC1EP12QFontPrivate(QFontPrivate *a0) {
-  return new QFont(a0);
-}
 
-//  void QFont::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN5QFont6detachEv(QFont *self) {
-  self->detach();
-}
 
 #if !defined(QT_NO_DATASTREAM)
 //  QDataStream &operator<<(QDataStream &a0, const QFont &a1)
@@ -659,17 +649,7 @@ void ritual_drop_QFont__QList_QFont_Tag(QList<QFont::Tag> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member uint QFont::resolve_mask
-extern "C" Q_DECL_EXPORT
-uint ritual_get_5QFont12resolve_mask(QFont *self) {
-  return self->resolve_mask;
-}
 
-//  writes the data member uint QFont::resolve_mask
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QFont12resolve_mask(QFont *self, uint value) {
-  self->resolve_mask = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

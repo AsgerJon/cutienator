@@ -273,22 +273,6 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandTextInputPrivate *QWaylandTextInput::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandtextinput.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandTextInputPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandTextInputPrivate *QWaylandTextInput::d_func()
-    return self.uglySide.call('ritual_ZN17QWaylandTextInput6d_funcEv')
-
   def add(self, client: int, id: int, version: int) -> None:
     """
     Calls Qt's 'void QWaylandTextInput::add(::wl_client *client, uint32_t

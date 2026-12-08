@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QRotationReading, QRotationSensorPrivate
+  from . import QRotationReading
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +39,9 @@ class QRotationSensor(QSensor):
   -----------
 
   Every function of Qt's QRotationSensor that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'reading', 'hasZ',
-  'setHasZ', 'hasZChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'reading', 'hasZ',
+  'setHasZ', 'hasZChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,14 +52,11 @@ class QRotationSensor(QSensor):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRotationSensor::~QRotationSensor()': the destructor: Python never
     removes a C++ QRotationSensor.
-  - Qt's 'const QRotationSensorPrivate *QRotationSensor::d_func() const':
-    takes in Python what 'QRotationSensorPrivate *QRotationSensor::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -250,7 +247,7 @@ class QRotationSensor(QSensor):
     #  QRotationSensor::QRotationSensor(QObject *parent)
     self._noteCreation(QRotationSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN15QRotationSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,21 +285,3 @@ class QRotationSensor(QSensor):
     """
     #  void QRotationSensor::hasZChanged(bool hasZ)
     self.uglySide.call('ritual_ZN15QRotationSensor11hasZChangedEb', hasZ)
-
-  def d_func(self) -> Optional[QRotationSensorPrivate]:
-    """
-    Calls Qt's 'QRotationSensorPrivate *QRotationSensor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qrotationsensor.html#d_func
-
-    Returns
-    -------
-
-    Optional[QRotationSensorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRotationSensorPrivate *QRotationSensor::d_func()
-    address = self.uglySide.call('ritual_ZN15QRotationSensor6d_funcEv')
-    from . import QRotationSensorPrivate
-    return QRotationSensorPrivate._cuteAt(address)

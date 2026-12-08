@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QColor, QImage
-  from . import QSurface3DSeriesPrivate, QSurfaceDataProxy
+  from . import QSurfaceDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -30,7 +30,6 @@ else:
   QColor = WAIT['QColor']
   QImage = WAIT['QImage']
   QPoint = WAIT['QPoint']
-  QSurface3DSeriesPrivate = WAIT['QtDataVisualization:QSurface3DSeriesPrivate']
   QSurfaceDataProxy = WAIT['QtDataVisualization:QSurfaceDataProxy']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +49,7 @@ class QSurface3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QSurface3DSeries that has a ritual and that Python
-  can call so far, 28 names in all: 'metaObject', 'tr', 'setDataProxy',
+  can call so far, 26 names in all: 'metaObject', 'tr', 'setDataProxy',
   'dataProxy', 'setSelectedPoint', 'selectedPoint',
   'invalidSelectionPosition', 'setFlatShadingEnabled',
   'isFlatShadingEnabled', 'setDrawMode', 'drawMode',
@@ -58,8 +57,8 @@ class QSurface3DSeries(QAbstract3DSeries):
   'textureFile', 'setWireframeColor', 'wireframeColor', 'dataProxyChanged',
   'selectedPointChanged', 'flatShadingEnabledChanged',
   'flatShadingSupportedChanged', 'drawModeChanged', 'textureChanged',
-  'textureFileChanged', 'wireframeColorChanged', 'dptr', 'dptrc'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'textureFileChanged', 'wireframeColorChanged'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,7 +73,7 @@ class QSurface3DSeries(QAbstract3DSeries):
   What has no ritual
   ------------------
 
-  4 of the 38 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 38 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -364,25 +363,6 @@ class QSurface3DSeries(QAbstract3DSeries):
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
-  def dptrc(self) -> Optional[QSurface3DSeriesPrivate]:
-    """
-    Calls Qt's 'const QSurface3DSeriesPrivate *QSurface3DSeries::dptrc()
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurface3dseries.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QSurface3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QSurface3DSeriesPrivate *QSurface3DSeries::dptrc() const
-    address = self.uglySide.call('ritual_ZNK16QSurface3DSeries5dptrcEv')
-    from . import QSurface3DSeriesPrivate
-    return QSurface3DSeriesPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,42 +557,7 @@ class QSurface3DSeries(QAbstract3DSeries):
     self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QSurface3DSeriesC1EP17QSurfaceDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QSurface3DSeriesPrivate)
-  @overload(QSurface3DSeriesPrivate, QObject)
-  @overload(QSurface3DSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      d: Optional[QSurface3DSeriesPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate *d, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsurface3dseries.html#QSurface3DSeries
-
-    Parameters
-    ----------
-
-    d : Optional[QSurface3DSeriesPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate *d, QObject
-    #      *parent)
-    self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN16QSurface3DSeriesC1EP23QSurface3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -637,7 +582,7 @@ class QSurface3DSeries(QAbstract3DSeries):
     #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
     self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QSurface3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,24 +776,6 @@ class QSurface3DSeries(QAbstract3DSeries):
         'ritual_ZN16QSurface3DSeries21wireframeColorChangedERK6QColor',
         self._valueOf(color),
     )
-
-  def dptr(self) -> Optional[QSurface3DSeriesPrivate]:
-    """
-    Calls Qt's 'QSurface3DSeriesPrivate *QSurface3DSeries::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurface3dseries.html#dptr
-
-    Returns
-    -------
-
-    Optional[QSurface3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSurface3DSeriesPrivate *QSurface3DSeries::dptr()
-    address = self.uglySide.call('ritual_ZN16QSurface3DSeries4dptrEv')
-    from . import QSurface3DSeriesPrivate
-    return QSurface3DSeriesPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QSurface3DSeries *>': the list of QSurface3DSeries, which

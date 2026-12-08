@@ -6,6 +6,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTextObjectInterface that Python can take functions over in. Every QTextObjectInterface
 //  Python makes is one. Each function below asks the Python
@@ -36,12 +37,12 @@ public:
       int posInDocument,
       const QTextFormat &format) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTextObjectInterfaceCall0 call = reinterpret_cast<CuteQTextObjectInterfaceCall0>(taken[0]);
-      const QSizeF * given = call(this, doc, posInDocument, &format, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTextObjectInterfaceCall0 cuteCall = reinterpret_cast<CuteQTextObjectInterfaceCall0>(taken[0]);
+      const QSizeF * cuteGiven = cuteCall(this, doc, posInDocument, &format, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSizeF();
   }
 
   //  void QTextObjectInterface::drawObject(QPainter *painter, const QRectF
@@ -54,10 +55,10 @@ public:
       int posInDocument,
       const QTextFormat &format) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTextObjectInterfaceCall1 call = reinterpret_cast<CuteQTextObjectInterfaceCall1>(taken[1]);
-      call(this, painter, &rect, doc, posInDocument, &format, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextObjectInterfaceCall1 cuteCall = reinterpret_cast<CuteQTextObjectInterfaceCall1>(taken[1]);
+      cuteCall(this, painter, &rect, doc, posInDocument, &format, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -93,6 +94,12 @@ void ritual_ZN20QTextObjectInterface10drawObjectEP8QPainterRK6QRectFP13QTextDocu
   self->drawObject(painter, *rect, doc, posInDocument, *format);
 }
 
+//  QTextObjectInterface::QTextObjectInterface()
+extern "C" Q_DECL_EXPORT
+QTextObjectInterface *ritual_ZN20QTextObjectInterfaceC1Ev() {
+  return new CuteQTextObjectInterface();
+}
+
 //  a Python function taken by a CuteQTextObjectInterface, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -102,22 +109,6 @@ bool ritual_take_QTextObjectInterface(
     void *call) {
   return static_cast<CuteQTextObjectInterface *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QTextObjectInterface::QTextObjectInterface()
-extern "C" Q_DECL_EXPORT
-QTextObjectInterface *ritual_ZN20QTextObjectInterfaceC1Ev() {
-  return new CuteQTextObjectInterface();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QTextObjectInterface, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

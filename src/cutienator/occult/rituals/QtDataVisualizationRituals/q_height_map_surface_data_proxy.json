@@ -111,11 +111,6 @@
     "ritual_ZN26QHeightMapSurfaceDataProxy17autoScaleYChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN26QHeightMapSurfaceDataProxyC1EP33QHeightMapSurfaceDataProxyPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN26QHeightMapSurfaceDataProxy4dptrEv": ["address", "address"],
-    "ritual_ZNK26QHeightMapSurfaceDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QHeightMapSurfaceDataProxy": [
       "bool", "address", "chars", "address"
     ],

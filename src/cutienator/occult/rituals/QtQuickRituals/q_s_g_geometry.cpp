@@ -302,194 +302,34 @@ uint *ritual_ZN11QSGGeometry15indexDataAsUIntEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member int QSGGeometry::m_drawing_mode
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QSGGeometry14m_drawing_mode(QSGGeometry *self) {
-  return self->m_drawing_mode;
-}
 
-//  writes the data member int QSGGeometry::m_drawing_mode
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry14m_drawing_mode(QSGGeometry *self, int value) {
-  self->m_drawing_mode = value;
-}
 
-//  reads the data member int QSGGeometry::m_vertex_count
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QSGGeometry14m_vertex_count(QSGGeometry *self) {
-  return self->m_vertex_count;
-}
 
-//  writes the data member int QSGGeometry::m_vertex_count
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry14m_vertex_count(QSGGeometry *self, int value) {
-  self->m_vertex_count = value;
-}
 
-//  reads the data member int QSGGeometry::m_index_count
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QSGGeometry13m_index_count(QSGGeometry *self) {
-  return self->m_index_count;
-}
 
-//  writes the data member int QSGGeometry::m_index_count
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry13m_index_count(QSGGeometry *self, int value) {
-  self->m_index_count = value;
-}
 
-//  reads the data member int QSGGeometry::m_index_type
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QSGGeometry12m_index_type(QSGGeometry *self) {
-  return self->m_index_type;
-}
 
-//  writes the data member int QSGGeometry::m_index_type
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry12m_index_type(QSGGeometry *self, int value) {
-  self->m_index_type = value;
-}
 
-//  reads the data member const AttributeSet & QSGGeometry::m_attributes
-extern "C" Q_DECL_EXPORT
-QSGGeometry::AttributeSet *ritual_get_11QSGGeometry12m_attributes(
-    QSGGeometry *self) {
-  return new QSGGeometry::AttributeSet(self->m_attributes);
-}
 
-//  reads the data member void * QSGGeometry::m_data
-extern "C" Q_DECL_EXPORT
-void *ritual_get_11QSGGeometry6m_data(QSGGeometry *self) {
-  return self->m_data;
-}
 
-//  writes the data member void * QSGGeometry::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry6m_data(QSGGeometry *self, void *value) {
-  self->m_data = value;
-}
 
-//  reads the data member int QSGGeometry::m_index_data_offset
-extern "C" Q_DECL_EXPORT
-int ritual_get_11QSGGeometry19m_index_data_offset(QSGGeometry *self) {
-  return self->m_index_data_offset;
-}
 
-//  writes the data member int QSGGeometry::m_index_data_offset
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry19m_index_data_offset(
-    QSGGeometry *self,
-    int value) {
-  self->m_index_data_offset = value;
-}
 
-//  reads the data member QSGGeometryData * QSGGeometry::m_server_data
-extern "C" Q_DECL_EXPORT
-QSGGeometryData *ritual_get_11QSGGeometry13m_server_data(QSGGeometry *self) {
-  return self->m_server_data;
-}
 
-//  writes the data member QSGGeometryData * QSGGeometry::m_server_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry13m_server_data(
-    QSGGeometry *self,
-    QSGGeometryData *value) {
-  self->m_server_data = value;
-}
 
-//  reads the data member uint QSGGeometry::m_owns_data
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry11m_owns_data(QSGGeometry *self) {
-  return self->m_owns_data;
-}
 
-//  writes the data member uint QSGGeometry::m_owns_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry11m_owns_data(QSGGeometry *self, uint value) {
-  self->m_owns_data = value;
-}
 
-//  reads the data member uint QSGGeometry::m_index_usage_pattern
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry21m_index_usage_pattern(QSGGeometry *self) {
-  return self->m_index_usage_pattern;
-}
 
-//  writes the data member uint QSGGeometry::m_index_usage_pattern
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry21m_index_usage_pattern(
-    QSGGeometry *self,
-    uint value) {
-  self->m_index_usage_pattern = value;
-}
 
-//  reads the data member uint QSGGeometry::m_vertex_usage_pattern
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry22m_vertex_usage_pattern(QSGGeometry *self) {
-  return self->m_vertex_usage_pattern;
-}
 
-//  writes the data member uint QSGGeometry::m_vertex_usage_pattern
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry22m_vertex_usage_pattern(
-    QSGGeometry *self,
-    uint value) {
-  self->m_vertex_usage_pattern = value;
-}
 
-//  reads the data member uint QSGGeometry::m_dirty_index_data
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry18m_dirty_index_data(QSGGeometry *self) {
-  return self->m_dirty_index_data;
-}
 
-//  writes the data member uint QSGGeometry::m_dirty_index_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry18m_dirty_index_data(
-    QSGGeometry *self,
-    uint value) {
-  self->m_dirty_index_data = value;
-}
 
-//  reads the data member uint QSGGeometry::m_dirty_vertex_data
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry19m_dirty_vertex_data(QSGGeometry *self) {
-  return self->m_dirty_vertex_data;
-}
 
-//  writes the data member uint QSGGeometry::m_dirty_vertex_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry19m_dirty_vertex_data(
-    QSGGeometry *self,
-    uint value) {
-  self->m_dirty_vertex_data = value;
-}
 
-//  reads the data member uint QSGGeometry::m_reserved_bits
-extern "C" Q_DECL_EXPORT
-uint ritual_get_11QSGGeometry15m_reserved_bits(QSGGeometry *self) {
-  return self->m_reserved_bits;
-}
 
-//  writes the data member uint QSGGeometry::m_reserved_bits
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry15m_reserved_bits(
-    QSGGeometry *self,
-    uint value) {
-  self->m_reserved_bits = value;
-}
 
-//  reads the data member float QSGGeometry::m_line_width
-extern "C" Q_DECL_EXPORT
-float ritual_get_11QSGGeometry12m_line_width(QSGGeometry *self) {
-  return self->m_line_width;
-}
 
-//  writes the data member float QSGGeometry::m_line_width
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QSGGeometry12m_line_width(QSGGeometry *self, float value) {
-  self->m_line_width = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

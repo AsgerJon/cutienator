@@ -152,8 +152,6 @@
     "ritual_ZN14QWebEngineView9dropEventEP10QDropEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QWebEngineView6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QWebEngineView6d_funcEv": ["address", "address"],
     "ritual_take_QWebEngineView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWebEngineView": ["address"],
     "ritual_own_ZNK14QWebEngineView8sizeHintEv": ["address", "address"],

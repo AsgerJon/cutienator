@@ -47,18 +47,6 @@ QString *ritual_ZN17QGrpcClientStream2trEPKcS1_i(
   return new QString(QGrpcClientStream::tr(s, c, n));
 }
 
-//  QGrpcClientStream::QGrpcClientStream(QLatin1StringView service,
-//      QLatin1StringView method, const QGrpcCallOptions &options,
-//      std::weak_ptr<QAbstractGrpcChannel> channel, PrivateConstructor a4)
-extern "C" Q_DECL_EXPORT
-QGrpcClientStream *ritual_ZN17QGrpcClientStreamC1E13QLatin1StringS0_RK16QGrpcCallOptionsSt8weak_ptrI20QAbstractGrpcChannelENS_18PrivateConstructorE(
-    const QLatin1String *service,
-    const QLatin1String *method,
-    const QGrpcCallOptions *options,
-    const std::weak_ptr<QAbstractGrpcChannel> *channel,
-    const QGrpcClientStream::PrivateConstructor *a4) {
-  return new QGrpcClientStream(*service, *method, *options, *channel, *a4);
-}
 
 //  QGrpcClientStream::~QGrpcClientStream()
 extern "C" Q_DECL_EXPORT

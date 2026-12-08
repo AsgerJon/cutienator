@@ -12,11 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN12QOpcUaClient2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN12QOpcUaClient6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QOpcUaClient6d_funcEv": ["address", "address"],
-    "ritual_ZN12QOpcUaClientC1EP16QOpcUaClientImplP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN12QOpcUaClientD1Ev": ["nothing", "address"],
     "ritual_ZN12QOpcUaClient22setApplicationIdentityERK25QOpcUaApplicationIdentity": [
       "nothing", "address", "address"

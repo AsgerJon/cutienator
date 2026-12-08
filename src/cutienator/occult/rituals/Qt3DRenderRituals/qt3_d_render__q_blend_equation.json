@@ -30,10 +30,6 @@
     "ritual_ZN10Qt3DRender14QBlendEquation20blendFunctionChangedENS0_13BlendFunctionE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender14QBlendEquation6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QBlendEquation6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QBlendEquation": [
       "bool", "address", "chars", "address"
     ],

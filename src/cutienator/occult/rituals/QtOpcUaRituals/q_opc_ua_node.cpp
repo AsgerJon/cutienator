@@ -265,18 +265,7 @@ QString *ritual_ZN10QOpcUaNode2trEPKcS1_i(
   return new QString(QOpcUaNode::tr(s, c, n));
 }
 
-//  QOpcUaNodePrivate *QOpcUaNode::d_func()
-extern "C" Q_DECL_EXPORT
-QOpcUaNodePrivate *ritual_ZN10QOpcUaNode6d_funcEv(QOpcUaNode *self) {
-  return self->d_func();
-}
 
-//  const QOpcUaNodePrivate *QOpcUaNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpcUaNodePrivate *ritual_ZNK10QOpcUaNode6d_funcEv(
-    const QOpcUaNode *self) {
-  return self->d_func();
-}
 
 //  QOpcUa::NodeAttributes QOpcUaNode::mandatoryBaseAttributes()
 extern "C" Q_DECL_EXPORT
@@ -290,15 +279,6 @@ int ritual_ZN10QOpcUaNode17allBaseAttributesEv() {
   return static_cast<int>(QOpcUaNode::allBaseAttributes().toInt());
 }
 
-//  QOpcUaNode::QOpcUaNode(QOpcUaNodeImpl *impl, QOpcUaClient *client,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QOpcUaNode *ritual_ZN10QOpcUaNodeC1EP14QOpcUaNodeImplP12QOpcUaClientP7QObject(
-    QOpcUaNodeImpl *impl,
-    QOpcUaClient *client,
-    QObject *parent) {
-  return new CuteQOpcUaNode(impl, client, parent);
-}
 
 //  QOpcUaNode::~QOpcUaNode()
 extern "C" Q_DECL_EXPORT

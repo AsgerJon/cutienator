@@ -21,8 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from ..QtGraphs import QQuickGraphsScatter, QScatter3DSeries, QValue3DAxis
-  from . import Q3DScatterWidgetItemPrivate
+  from ..QtGraphs import QScatter3DSeries, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,12 +47,12 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
   -----------
 
   Every function of Qt's Q3DScatterWidgetItem that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'addSeries',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'addSeries',
   'removeSeries', 'seriesList', 'axisX', 'axisY', 'axisZ', 'addAxis',
   'releaseAxis', 'axes', 'selectedSeries', 'setAxisX', 'setAxisY',
   'setAxisZ', 'event', 'axisXChanged', 'axisYChanged', 'axisZChanged',
-  'selectedSeriesChanged', 'd_func', 'graphScatter'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'selectedSeriesChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,17 +63,11 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DScatterWidgetItem::~Q3DScatterWidgetItem()': the destructor:
     Python never removes a C++ Q3DScatterWidgetItem.
-  - Qt's 'const Q3DScatterWidgetItemPrivate *Q3DScatterWidgetItem::d_func()
-    const': takes in Python what 'Q3DScatterWidgetItemPrivate
-    *Q3DScatterWidgetItem::d_func()' takes.
-  - Qt's 'const QQuickGraphsScatter *Q3DScatterWidgetItem::graphScatter()
-    const': takes in Python what 'QQuickGraphsScatter
-    *Q3DScatterWidgetItem::graphScatter()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 32 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 32 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -406,7 +399,7 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DScatterWidgetItem::Q3DScatterWidgetItem(QObject *parent)
     self._noteCreation(Q3DScatterWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DScatterWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,42 +625,3 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
         '3DSeries',
         self._addressOf(series),
     )
-
-  def d_func(self) -> Optional[Q3DScatterWidgetItemPrivate]:
-    """
-    Calls Qt's 'Q3DScatterWidgetItemPrivate *Q3DScatterWidgetItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dscatterwidgetitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[Q3DScatterWidgetItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DScatterWidgetItemPrivate *Q3DScatterWidgetItem::d_func()
-    address = self.uglySide.call('ritual_ZN20Q3DScatterWidgetItem6d_funcEv')
-    from . import Q3DScatterWidgetItemPrivate
-    return Q3DScatterWidgetItemPrivate._cuteAt(address)
-
-  def graphScatter(self) -> Optional[QQuickGraphsScatter]:
-    """
-    Calls Qt's 'QQuickGraphsScatter *Q3DScatterWidgetItem::graphScatter()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/q3dscatterwidgetitem.html#graphScatter
-
-    Returns
-    -------
-
-    Optional[QQuickGraphsScatter]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickGraphsScatter *Q3DScatterWidgetItem::graphScatter()
-    address = self.uglySide.call(
-        'ritual_ZN20Q3DScatterWidgetItem12graphScatterEv',
-    )
-    from ..QtGraphs import QQuickGraphsScatter
-    return QQuickGraphsScatter._cuteAt(address)

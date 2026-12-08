@@ -3,6 +3,12 @@
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(toolbutton)
 #include <QtWidgets/qstyleoption.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qpoint.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qmetatype.h>
 
 //  QStyleOptionToolButton::QStyleOptionToolButton()
 extern "C" Q_DECL_EXPORT
@@ -38,19 +44,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QStyleOptionToolButtonD1Ev(QStyleOptionToolButton *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(toolbutton)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(toolbutton)
-#include <QtGui/qicon.h>
-#include <QtCore/qsize.h>
-#include <QtCore/qstring.h>
-#include <QtCore/qpoint.h>
-#include <QtGui/qfont.h>
 
 //  reads the data member ToolButtonFeatures QStyleOptionToolButton::features
 extern "C" Q_DECL_EXPORT
@@ -174,16 +167,6 @@ void ritual_set_22QStyleOptionToolButton4font(
     const QFont *value) {
   self->font = *value;
 }
-
-#endif  // QT_CONFIG(toolbutton)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(toolbutton)
 
 //  the QMetaType of QStyleOptionToolButton, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

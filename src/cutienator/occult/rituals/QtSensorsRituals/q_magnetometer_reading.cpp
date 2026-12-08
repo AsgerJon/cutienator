@@ -88,10 +88,10 @@ public:
   //  void QMagnetometerReading::copyValuesFrom(QSensorReading *other)
   void copyValuesFrom(QSensorReading *other) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall0 call = reinterpret_cast<CuteQMagnetometerReadingCall0>(taken[0]);
-      call(this, other, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall0 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall0>(taken[0]);
+      cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return;
     }
     QMagnetometerReading::copyValuesFrom(other);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall1 call = reinterpret_cast<CuteQMagnetometerReadingCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall1 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -113,10 +113,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall2 call = reinterpret_cast<CuteQMagnetometerReadingCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall2 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall3 call = reinterpret_cast<CuteQMagnetometerReadingCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall3 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall4 call = reinterpret_cast<CuteQMagnetometerReadingCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall4 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall5 call = reinterpret_cast<CuteQMagnetometerReadingCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall5 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall6 call = reinterpret_cast<CuteQMagnetometerReadingCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall6 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -178,10 +178,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQMagnetometerReadingCall7 call = reinterpret_cast<CuteQMagnetometerReadingCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMagnetometerReadingCall7 cuteCall = reinterpret_cast<CuteQMagnetometerReadingCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

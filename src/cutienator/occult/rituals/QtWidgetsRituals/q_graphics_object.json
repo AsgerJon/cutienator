@@ -35,9 +35,6 @@
     "ritual_ZN15QGraphicsObject15childrenChangedEv": ["nothing", "address"],
     "ritual_ZN15QGraphicsObject12widthChangedEv": ["nothing", "address"],
     "ritual_ZN15QGraphicsObject13heightChangedEv": ["nothing", "address"],
-    "ritual_ZN15QGraphicsObjectC1ER20QGraphicsItemPrivateP13QGraphicsItem": [
-      "address", "address", "address"
-    ],
     "ritual_ZN15QGraphicsObject5eventEP6QEvent": [
       "bool", "address", "address"
     ],

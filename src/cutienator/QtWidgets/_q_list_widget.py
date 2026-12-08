@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
   from ..QtCore import QModelIndex, QPoint, QRect
   from ..QtGui import QDropEvent
-  from . import QListWidgetItem, QListWidgetPrivate
+  from . import QListWidgetItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +52,7 @@ class QListWidget(QListView):
   -----------
 
   Every function of Qt's QListWidget that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'setSelectionModel',
+  call so far, 53 names in all: 'metaObject', 'tr', 'setSelectionModel',
   'item', 'row', 'insertItem', 'insertItems', 'addItem', 'addItems',
   'takeItem', 'count', 'currentItem', 'setCurrentItem', 'currentRow',
   'setCurrentRow', 'itemAt', 'visualItemRect', 'sortItems',
@@ -65,8 +65,7 @@ class QListWidget(QListView):
   'itemActivated', 'itemEntered', 'itemChanged', 'currentItemChanged',
   'currentTextChanged', 'currentRowChanged', 'itemSelectionChanged', 'event',
   'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
-  'setModel', 'sortOrder', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'setModel'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,13 +76,11 @@ class QListWidget(QListView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QListWidget::~QListWidget()': the destructor: Python never removes
     a C++ QListWidget.
-  - Qt's 'const QListWidgetPrivate *QListWidget::d_func() const': takes in
-    Python what 'QListWidgetPrivate *QListWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 69 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -696,25 +693,6 @@ class QListWidget(QListView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QListWidget20supportedDropActionsEv'
     return Qt.DropActions(self.uglySide.call(ritual))
-
-  def sortOrder(self) -> Qt.SortOrder:
-    """
-    Calls Qt's 'Qt::SortOrder QListWidget::sortOrder() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistwidget.html#sortOrder
-
-    Returns
-    -------
-
-    Qt.SortOrder
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'Qt.SortOrder(number)'
-      gives.
-    """
-    #  Qt::SortOrder QListWidget::sortOrder() const
-    return Qt.SortOrder(self.uglySide.call(
-        'ritual_ZNK11QListWidget9sortOrderEv',
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1591,21 +1569,3 @@ class QListWidget(QListView):
     return self.uglySide.call(
         ritual, index, self._addressOf(data), action.value,
     )
-
-  def d_func(self) -> Optional[QListWidgetPrivate]:
-    """
-    Calls Qt's 'QListWidgetPrivate *QListWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QListWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QListWidgetPrivate *QListWidget::d_func()
-    address = self.uglySide.call('ritual_ZN11QListWidget6d_funcEv')
-    from . import QListWidgetPrivate
-    return QListWidgetPrivate._cuteAt(address)

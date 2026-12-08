@@ -85,10 +85,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall0 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -98,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall1 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall1 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -111,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall2 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall2 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -124,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall3 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall3 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -137,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall4 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall4 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall5 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall5 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_QStencilOperationArgumentsCall6 call = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_QStencilOperationArgumentsCall6 cuteCall = reinterpret_cast<CuteQt3DRender_QStencilOperationArgumentsCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -359,31 +359,6 @@ void ritual_ZN10Qt3DRender26QStencilOperationArguments15faceModeChangedENS0_8Fac
     Qt3DRender::QStencilOperationArguments *self,
     Qt3DRender::QStencilOperationArguments::FaceMode faceMode) {
   self->faceModeChanged(faceMode);
-}
-
-//  Qt3DRender::QStencilOperationArguments::QStencilOperationArguments(FaceMo
-//      de mode, QObject *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QStencilOperationArguments *ritual_ZN10Qt3DRender26QStencilOperationArgumentsC1ENS0_8FaceModeEP7QObject(
-    Qt3DRender::QStencilOperationArguments::FaceMode mode,
-    QObject *parent) {
-  return new CuteQt3DRender_QStencilOperationArguments(mode, parent);
-}
-
-//  QStencilOperationArgumentsPrivate
-//      *Qt3DRender::QStencilOperationArguments::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QStencilOperationArgumentsPrivate *ritual_ZN10Qt3DRender26QStencilOperationArguments6d_funcEv(
-    Qt3DRender::QStencilOperationArguments *self) {
-  return self->d_func();
-}
-
-//  const QStencilOperationArgumentsPrivate
-//      *Qt3DRender::QStencilOperationArguments::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QStencilOperationArgumentsPrivate *ritual_ZNK10Qt3DRender26QStencilOperationArguments6d_funcEv(
-    const Qt3DRender::QStencilOperationArguments *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQt3DRender_QStencilOperationArguments,

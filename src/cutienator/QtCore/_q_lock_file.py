@@ -19,7 +19,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
-  from . import QLockFilePrivate, QString
+  from . import QString
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,10 +40,10 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLockFile that has a ritual and that Python can call
-  so far, 12 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
+  so far, 11 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
   'setStaleLockTime', 'staleLockTime', 'staleLockTimeAsDuration', 'isLocked',
-  'getLockInfo', 'removeStaleLockFile', 'error', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'getLockInfo', 'removeStaleLockFile', 'error'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,13 +54,11 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     in Python what 'bool QLockFile::tryLock(int timeout)' takes.
   - Qt's 'void QLockFile::setStaleLockTime(std::chrono::milliseconds value)':
     takes in Python what 'void QLockFile::setStaleLockTime(int a0)' takes.
-  - Qt's 'const QLockFilePrivate *QLockFile::d_func() const': takes in Python
-    what 'QLockFilePrivate *QLockFile::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 forbidden.
+  4 of the 19 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -339,21 +337,3 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLockFile::removeStaleLockFile()
     return self.uglySide.call('ritual_ZN9QLockFile19removeStaleLockFileEv')
-
-  def d_func(self) -> Optional[QLockFilePrivate]:
-    """
-    Calls Qt's 'QLockFilePrivate *QLockFile::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlockfile.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLockFilePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLockFilePrivate *QLockFile::d_func()
-    address = self.uglySide.call('ritual_ZN9QLockFile6d_funcEv')
-    from . import QLockFilePrivate
-    return QLockFilePrivate._cuteAt(address)

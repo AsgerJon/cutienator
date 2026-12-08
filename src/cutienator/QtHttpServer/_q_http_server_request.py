@@ -18,16 +18,12 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QDebug, QUrl, QUrlQuery
   from ..QtNetwork import QHostAddress, QHttpHeaders, QSslConfiguration
-  from . import QHttpServerParser
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QDebug = WAIT['QDebug']
-  QHostAddress = WAIT['QHostAddress']
-  QHttpServerParser = WAIT['QHttpServerParser']
-  QSslConfiguration = WAIT['QSslConfiguration']
 
 
 class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
@@ -43,10 +39,10 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRequest that has a ritual and that Python
-  can call so far, 14 names in all: 'swap', 'value', 'url', 'query',
+  can call so far, 13 names in all: 'swap', 'value', 'url', 'query',
   'method', 'headers', 'body', 'remoteAddress', 'remotePort', 'localAddress',
-  'localPort', 'sslConfiguration', '__rlshift__', 'create'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  'localPort', 'sslConfiguration', '__rlshift__'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +61,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 4 not a gap.
+  8 of the 27 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -109,78 +105,6 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QHttpServerParser)
-  def create(parser: QHttpServerParser) -> QHttpServerRequest:
-    """
-    Calls Qt's 'QHttpServerRequest QHttpServerRequest::create(const
-    QHttpServerParser &parser)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrequest.html#create
-
-    Parameters
-    ----------
-
-    parser : QHttpServerParser
-      Passed on as a value: Qt reads the C++ QHttpServerParser, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QHttpServerRequest
-      A new cute QHttpServerRequest around the copy Qt gave back. Python owns
-      it.
-    """
-    #  QHttpServerRequest QHttpServerRequest::create(const QHttpServerParser
-    #      &parser)
-    address = Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN18QHttpServerRequest6createERK17QHttpServerParser',
-        CuteMixin._valueOf(parser),
-    )
-    return QHttpServerRequest._cuteOwning(address)
-
-  @staticmethod
-  @overload(QHttpServerParser, QSslConfiguration)
-  def create(
-      parser: QHttpServerParser,
-      configuration: QSslConfiguration,
-  ) -> QHttpServerRequest:
-    """
-    Calls Qt's 'QHttpServerRequest QHttpServerRequest::create(const
-    QHttpServerParser &parser, const QSslConfiguration &configuration)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrequest.html#create
-
-    Parameters
-    ----------
-
-    parser : QHttpServerParser
-      Passed on as a value: Qt reads the C++ QHttpServerParser, which stays
-      Python's own.
-
-    configuration : QSslConfiguration
-      Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QHttpServerRequest
-      A new cute QHttpServerRequest around the copy Qt gave back. Python owns
-      it.
-    """
-    #  QHttpServerRequest QHttpServerRequest::create(const QHttpServerParser
-    #      &parser, const QSslConfiguration &configuration)
-    address = Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN18QHttpServerRequest6createERK17QHttpServerParserRK17QSsl'
-        'Configuration',
-        CuteMixin._valueOf(parser), CuteMixin._valueOf(configuration),
-    )
-    return QHttpServerRequest._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,103 +429,6 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN18QHttpServerRequestC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QHostAddress, int, QHostAddress, int)
-  def __init__(
-      self,
-      remoteAddress: QHostAddress,
-      remotePort: int,
-      localAddress: QHostAddress,
-      localPort: int,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHttpServerRequest::QHttpServerRequest(const QHostAddress
-    &remoteAddress, quint16 remotePort, const QHostAddress &localAddress,
-    quint16 localPort)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverrequest.html#QHttpServerRequest
-
-    Parameters
-    ----------
-
-    remoteAddress : QHostAddress
-      Passed on as a value: Qt reads the C++ QHostAddress, which stays
-      Python's own.
-
-    remotePort : int
-      Passed on as it is.
-
-    localAddress : QHostAddress
-      Passed on as a value: Qt reads the C++ QHostAddress, which stays
-      Python's own.
-
-    localPort : int
-      Passed on as it is.
-    """
-    #  QHttpServerRequest::QHttpServerRequest(const QHostAddress
-    #      &remoteAddress, quint16 remotePort, const QHostAddress
-    #      &localAddress, quint16 localPort)
-    self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_t',
-        self._valueOf(remoteAddress), remotePort,
-        self._valueOf(localAddress), localPort,
-    ))
-
-  @overload(QHostAddress, int, QHostAddress, int, QSslConfiguration)
-  def __init__(
-      self,
-      remoteAddress: QHostAddress,
-      remotePort: int,
-      localAddress: QHostAddress,
-      localPort: int,
-      sslConfiguration: QSslConfiguration,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHttpServerRequest::QHttpServerRequest(const QHostAddress
-    &remoteAddress, quint16 remotePort, const QHostAddress &localAddress,
-    quint16 localPort, const QSslConfiguration &sslConfiguration)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverrequest.html#QHttpServerRequest
-
-    Parameters
-    ----------
-
-    remoteAddress : QHostAddress
-      Passed on as a value: Qt reads the C++ QHostAddress, which stays
-      Python's own.
-
-    remotePort : int
-      Passed on as it is.
-
-    localAddress : QHostAddress
-      Passed on as a value: Qt reads the C++ QHostAddress, which stays
-      Python's own.
-
-    localPort : int
-      Passed on as it is.
-
-    sslConfiguration : QSslConfiguration
-      Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
-      Python's own.
-    """
-    #  QHttpServerRequest::QHttpServerRequest(const QHostAddress
-    #      &remoteAddress, quint16 remotePort, const QHostAddress
-    #      &localAddress, quint16 localPort, const QSslConfiguration
-    #      &sslConfiguration)
-    self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_tRK17QSslConfi'
-        'guration',
-        self._valueOf(remoteAddress), remotePort,
-        self._valueOf(localAddress), localPort,
-        self._valueOf(sslConfiguration),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

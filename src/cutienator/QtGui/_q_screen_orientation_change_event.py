@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,10 +49,7 @@ class QScreenOrientationChangeEvent(QEvent):
 
   Every function of Qt's QScreenOrientationChangeEvent that has a ritual and
   that Python can call so far, 3 names in all: 'clone', 'screen',
-  'orientation'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QScreenOrientationChangeEvent that Python can read are
-  attributes, 2 in all: 'm_screen', 'm_orientation'; see the section
-  'NAMESPACE'.
+  'orientation'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,45 +108,12 @@ class QScreenOrientationChangeEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QScreenOrientationChangeEvent, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  m_screen = Field()
-  m_orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_screen.GET
-  def _getM_screen(self) -> Optional[QScreen]:
-    """
-    Reads Qt's data member 'QScreen *
-    QScreenOrientationChangeEvent::m_screen'.
-    """
-    #  reads the data member QScreen *
-    #      QScreenOrientationChangeEvent::m_screen
-    address = self.uglySide.call(
-        'ritual_get_29QScreenOrientationChangeEvent8m_screen',
-    )
-    from . import QScreen
-    return QScreen._cuteAt(address)
-
-  @m_orientation.GET
-  def _getM_orientation(self) -> Qt.ScreenOrientation:
-    """
-    Reads Qt's data member 'Qt::ScreenOrientation
-    QScreenOrientationChangeEvent::m_orientation'.
-    """
-    #  reads the data member Qt::ScreenOrientation
-    #      QScreenOrientationChangeEvent::m_orientation
-    return Qt.ScreenOrientation(self.uglySide.call(
-        'ritual_get_29QScreenOrientationChangeEvent13m_orientation',
-    ))
 
   def clone(self) -> Optional[QScreenOrientationChangeEvent]:
     """
@@ -222,39 +184,6 @@ class QScreenOrientationChangeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_screen.SET
-  def _setM_screen(self, value: QScreen) -> None:
-    """
-    Writes Qt's data member 'QScreen *
-    QScreenOrientationChangeEvent::m_screen'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QScreen
-    if not isinstance(value, (QScreen, NoneType)):
-      raise TypeException('m_screen', value, QScreen, NoneType)
-    #  writes the data member QScreen *
-    #      QScreenOrientationChangeEvent::m_screen
-    self.uglySide.call(
-        'ritual_set_29QScreenOrientationChangeEvent8m_screen',
-        self._addressOf(value),
-    )
-
-  @m_orientation.SET
-  def _setM_orientation(self, value: Qt.ScreenOrientation) -> None:
-    """
-    Writes Qt's data member 'Qt::ScreenOrientation
-    QScreenOrientationChangeEvent::m_orientation'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, Qt.ScreenOrientation):
-      raise TypeException('m_orientation', value, Qt.ScreenOrientation)
-    #  writes the data member Qt::ScreenOrientation
-    #      QScreenOrientationChangeEvent::m_orientation
-    self.uglySide.call(
-        'ritual_set_29QScreenOrientationChangeEvent13m_orientation',
-        value.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

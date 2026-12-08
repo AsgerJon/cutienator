@@ -39,9 +39,9 @@ class QQuickAttachedPropertyPropagator(QObject):
   -----------
 
   Every function of Qt's QQuickAttachedPropertyPropagator that has a ritual
-  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'attachedChildren', 'attachedParent', 'initialize', 'attachedParentChange',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'attachedChildren', 'attachedParent', 'initialize', 'attachedParentChange'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +57,11 @@ class QQuickAttachedPropertyPropagator(QObject):
   - Qt's 'QDebug operator<<(QDebug debug, const
     QQuickAttachedPropertyPropagator *propagator)': an operator between other
     classes, written inside this one.
-  - Qt's 'const QQuickAttachedPropertyPropagatorPrivate
-    *QQuickAttachedPropertyPropagator::d_func() const': takes in Python what
-    'QQuickAttachedPropertyPropagatorPrivate
-    *QQuickAttachedPropertyPropagator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 not a gap.
+  4 of the 15 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -283,7 +279,7 @@ class QQuickAttachedPropertyPropagator(QObject):
         QQuickAttachedPropertyPropagator, lambda: Rituals.callFrom(
             'QtQuickControls2',
             'ritual_ZN32QQuickAttachedPropertyPropagatorC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,27 +354,6 @@ class QQuickAttachedPropertyPropagator(QObject):
           'hangeEPS_S0_')
     self.uglySide.call(
         ritual, self._addressOf(newParent), self._addressOf(oldParent),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QQuickAttachedPropertyPropagatorPrivate
-    *QQuickAttachedPropertyPropagator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qquickattachedpropertypropagator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QQuickAttachedPropertyPropagatorPrivate
-      *', as a number; None when Qt gave back no address.
-    """
-    #  QQuickAttachedPropertyPropagatorPrivate
-    #      *QQuickAttachedPropertyPropagator::d_func()
-    return self.uglySide.call(
-        'ritual_ZN32QQuickAttachedPropertyPropagator6d_funcEv',
     )
 
 

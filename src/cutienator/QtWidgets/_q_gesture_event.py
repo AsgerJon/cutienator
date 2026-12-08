@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,9 +53,7 @@ class QGestureEvent(QEvent):
   call so far, 11 names in all: 'gestures', 'gesture', 'activeGestures',
   'canceledGestures', 'setAccepted', 'accept', 'ignore', 'isAccepted',
   'setWidget', 'widget', 'mapToGraphicsScene'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QGestureEvent that Python
-  can read are attributes, 2 in all: 'm_gestures', 'm_widget'; see the
-  section 'NAMESPACE'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,42 +102,12 @@ class QGestureEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGestureEvent, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_gestures = Field()
-  m_widget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_gestures.GET
-  def _getM_gestures(self) -> QList[QGesture]:
-    """
-    Reads Qt's data member 'QList<QGesture *> QGestureEvent::m_gestures' in
-    place: what it gives stands for the member itself, and a change made
-    through it changes this QGestureEvent. It keeps this object alive while
-    it is held.
-    """
-    #  reads the data member QList<QGesture *> QGestureEvent::m_gestures
-    address = self.uglySide.call('ritual_get_13QGestureEvent10m_gestures')
-    from . import QGesture
-    return QList[QGesture]._cuteInside(address, self)
-
-  @m_widget.GET
-  def _getM_widget(self) -> Optional[QWidget]:
-    """
-    Reads Qt's data member 'QWidget * QGestureEvent::m_widget'.
-    """
-    #  reads the data member QWidget * QGestureEvent::m_widget
-    address = self.uglySide.call('ritual_get_13QGestureEvent8m_widget')
-    from . import QWidget
-    return QWidget._cuteAt(address)
 
   def gestures(self) -> QList[QGesture]:
     """
@@ -310,7 +276,7 @@ class QGestureEvent(QEvent):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK13QGestureEvent18mapToGraphicsSceneERK7QPointF',
-        self._valueOf(gesturePoint, 'QPointF'),
+        self._valueOf(gesturePoint),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -318,36 +284,6 @@ class QGestureEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_gestures.SET
-  def _setM_gestures(self, value: QList[QGesture]) -> None:
-    """
-    Writes Qt's data member 'QList<QGesture *> QGestureEvent::m_gestures'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QGesture
-    if isinstance(value, (list, tuple)):
-      value = QList[QGesture](value)
-    if not isinstance(value, QList[QGesture]):
-      raise TypeException('m_gestures', value, QList[QGesture])
-    #  writes the data member QList<QGesture *> QGestureEvent::m_gestures
-    self.uglySide.call(
-        'ritual_set_13QGestureEvent10m_gestures', self._valueOf(value),
-    )
-
-  @m_widget.SET
-  def _setM_widget(self, value: QWidget) -> None:
-    """
-    Writes Qt's data member 'QWidget * QGestureEvent::m_widget'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QWidget
-    if not isinstance(value, (QWidget, NoneType)):
-      raise TypeException('m_widget', value, QWidget, NoneType)
-    #  writes the data member QWidget * QGestureEvent::m_widget
-    self.uglySide.call(
-        'ritual_set_13QGestureEvent8m_widget', self._addressOf(value),
-    )
 
   @overload(QGesture, bool)
   @overload(NoneType, bool)

@@ -5,6 +5,7 @@
 #include <QtMultimediaWidgets/qvideowidget.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1063,19 +1064,6 @@ void ritual_ZN12QVideoWidget9moveEventEP10QMoveEvent(
   self->moveEvent(event);
 }
 
-//  QVideoWidgetPrivate *QVideoWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QVideoWidgetPrivate *ritual_ZN12QVideoWidget6d_funcEv(QVideoWidget *self) {
-  return self->d_func();
-}
-
-//  const QVideoWidgetPrivate *QVideoWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVideoWidgetPrivate *ritual_ZNK12QVideoWidget6d_funcEv(
-    const QVideoWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQVideoWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1137,22 +1125,4 @@ void ritual_own_ZN12QVideoWidget9moveEventEP10QMoveEvent(
     QVideoWidget *self,
     QMoveEvent *event) {
   static_cast<OwnQVideoWidget *>(self)->OwnQVideoWidget::moveEvent(event);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
-extern "C" Q_DECL_EXPORT
-QVideoWidgetPrivate *ritual_get_12QVideoWidget5d_ptr(QVideoWidget *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QVideoWidget5d_ptr(
-    QVideoWidget *self,
-    QVideoWidgetPrivate *value) {
-  self->d_ptr = value;
 }

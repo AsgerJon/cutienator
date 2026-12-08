@@ -1,115 +1,28 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_q_partial_ordering_Less,
+//  ritual_cute_q_partial_ordering_Equivalent,
+//  ritual_cute_q_partial_ordering_Greater,
+//  ritual_cute_q_partial_ordering_Unordered,
+//  ritual_cute_q_partial_ordering_less,
+//  ritual_cute_q_partial_ordering_equivalent,
+//  ritual_cute_q_partial_ordering_greater,
+//  ritual_cute_q_partial_ordering_unordered, written by hand on 2026-12-08
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qcompare.h>
 #include <QtCore/qflags.h>
 
-//  bool operator==(QPartialOrdering lhs,
-//      QtPrivate::CompareAgainstLiteralZero a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zeq16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator==(*lhs, *a1);
-}
 
-//  bool operator!=(QPartialOrdering lhs,
-//      QtPrivate::CompareAgainstLiteralZero a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zne16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator!=(*lhs, *a1);
-}
 
-//  bool operator<(QPartialOrdering lhs, QtPrivate::CompareAgainstLiteralZero
-//      a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zlt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator<(*lhs, *a1);
-}
 
-//  bool operator<=(QPartialOrdering lhs,
-//      QtPrivate::CompareAgainstLiteralZero a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zle16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator<=(*lhs, *a1);
-}
 
-//  bool operator>(QPartialOrdering lhs, QtPrivate::CompareAgainstLiteralZero
-//      a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zgt16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator>(*lhs, *a1);
-}
 
-//  bool operator>=(QPartialOrdering lhs,
-//      QtPrivate::CompareAgainstLiteralZero a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_Zge16QPartialOrderingN9QtPrivate25CompareAgainstLiteralZeroE(
-    const QPartialOrdering *lhs,
-    const QtPrivate::CompareAgainstLiteralZero *a1) {
-  return operator>=(*lhs, *a1);
-}
 
-//  bool operator==(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZeqN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator==(*a0, *rhs);
-}
 
-//  bool operator!=(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZneN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator!=(*a0, *rhs);
-}
 
-//  bool operator<(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZltN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator<(*a0, *rhs);
-}
 
-//  bool operator<=(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZleN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator<=(*a0, *rhs);
-}
 
-//  bool operator>(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZgtN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator>(*a0, *rhs);
-}
 
-//  bool operator>=(QtPrivate::CompareAgainstLiteralZero a0, QPartialOrdering
-//      rhs)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZgeN9QtPrivate25CompareAgainstLiteralZeroE16QPartialOrdering(
-    const QtPrivate::CompareAgainstLiteralZero *a0,
-    const QPartialOrdering *rhs) {
-  return operator>=(*a0, *rhs);
-}
 
 //  bool operator==(QPartialOrdering lhs, QPartialOrdering rhs)
 extern "C" Q_DECL_EXPORT
@@ -187,25 +100,8 @@ bool ritual_ZneN2Qt16partial_orderingE16QPartialOrdering(
   return operator!=(*lhs, *rhs);
 }
 
-//  QPartialOrdering::QPartialOrdering(QtPrivate::Ordering order)
-extern "C" Q_DECL_EXPORT
-QPartialOrdering *ritual_ZN16QPartialOrderingC1EN9QtPrivate8OrderingE(
-    QtPrivate::Ordering order) {
-  return new QPartialOrdering(order);
-}
 
-//  QPartialOrdering::QPartialOrdering(QtPrivate::LegacyUncomparable order)
-extern "C" Q_DECL_EXPORT
-QPartialOrdering *ritual_ZN16QPartialOrderingC1EN9QtPrivate18LegacyUncomparableE(
-    QtPrivate::LegacyUncomparable order) {
-  return new QPartialOrdering(order);
-}
 
-//  bool QPartialOrdering::isOrdered() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK16QPartialOrdering9isOrderedEv(const QPartialOrdering *self) {
-  return self->isOrdered();
-}
 
 //  QPartialOrdering::~QPartialOrdering()
 extern "C" Q_DECL_EXPORT
@@ -224,22 +120,7 @@ QPartialOrdering *ritual_ZN16QPartialOrderingC1ERKS_(
   return new QPartialOrdering(*other);
 }
 
-//  reads the data member QtPrivate::CompareUnderlyingType
-//      QPartialOrdering::m_order
-extern "C" Q_DECL_EXPORT
-QtPrivate::CompareUnderlyingType ritual_get_16QPartialOrdering7m_order(
-    QPartialOrdering *self) {
-  return self->m_order;
-}
 
-//  writes the data member QtPrivate::CompareUnderlyingType
-//      QPartialOrdering::m_order
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QPartialOrdering7m_order(
-    QPartialOrdering *self,
-    QtPrivate::CompareUnderlyingType value) {
-  self->m_order = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -251,4 +132,48 @@ void ritual_set_16QPartialOrdering7m_order(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QPartialOrdering() {
   return new QMetaType(QMetaType::fromType<QPartialOrdering>());
+}
+
+//  Written by hand on 2026-12-08, for the public constants of QPartialOrdering:
+//  each ritual gives a copy of one, which Python owns. Qt declares them
+//  'static const' and defines them in qcompare.h, so C++ reads them
+//  there; the constructor they are made with is Qt's private one.
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_Less() {
+  return new QPartialOrdering(QPartialOrdering::Less);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_Equivalent() {
+  return new QPartialOrdering(QPartialOrdering::Equivalent);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_Greater() {
+  return new QPartialOrdering(QPartialOrdering::Greater);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_Unordered() {
+  return new QPartialOrdering(QPartialOrdering::Unordered);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_less() {
+  return new QPartialOrdering(QPartialOrdering::less);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_equivalent() {
+  return new QPartialOrdering(QPartialOrdering::equivalent);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_greater() {
+  return new QPartialOrdering(QPartialOrdering::greater);
+}
+
+extern "C" Q_DECL_EXPORT
+QPartialOrdering *ritual_cute_q_partial_ordering_unordered() {
+  return new QPartialOrdering(QPartialOrdering::unordered);
 }

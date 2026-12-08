@@ -149,7 +149,7 @@ class QLinearGradient(QGradient):
     #  void QLinearGradient::setStart(const QPointF &start)
     self.uglySide.call(
         'ritual_ZN15QLinearGradient8setStartERK7QPointF',
-        self._valueOf(start, 'QPointF'),
+        self._valueOf(start),
     )
 
   @overload(float, float)
@@ -188,7 +188,7 @@ class QLinearGradient(QGradient):
     #  void QLinearGradient::setFinalStop(const QPointF &stop)
     self.uglySide.call(
         'ritual_ZN15QLinearGradient12setFinalStopERK7QPointF',
-        self._valueOf(stop, 'QPointF'),
+        self._valueOf(stop),
     )
 
   @overload(float, float)
@@ -273,7 +273,7 @@ class QLinearGradient(QGradient):
     #      &finalStop)
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QLinearGradientC1ERK7QPointFS2_',
-        self._valueOf(start, 'QPointF'), self._valueOf(finalStop, 'QPointF'),
+        self._valueOf(start), self._valueOf(finalStop),
     ))
 
   @overload(float, float, float, float)

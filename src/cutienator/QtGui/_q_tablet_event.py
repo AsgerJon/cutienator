@@ -549,10 +549,9 @@ class QTabletEvent(QSinglePointEvent):
         'ritual_ZN12QTabletEventC1EN6QEvent4TypeEPK15QPointingDeviceRK7QPoi'
         'ntFS7_dfffdf6QFlagsIN2Qt16KeyboardModifierEENS9_11MouseButtonES8_I'
         'SC_E',
-        t.value, self._addressOf(device), self._valueOf(pos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), pressure, xTilt, yTilt,
-        tangentialPressure, rotation, z, keyState.value, button.value,
-        buttons.value,
+        t.value, self._addressOf(device), self._valueOf(pos),
+        self._valueOf(globalPos), pressure, xTilt, yTilt, tangentialPressure,
+        rotation, z, keyState.value, button.value, buttons.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

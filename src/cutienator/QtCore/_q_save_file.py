@@ -18,7 +18,7 @@ from . import QFileDevice, QIODeviceBase, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QMetaObject, QSaveFilePrivate
+  from . import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,8 +37,8 @@ class QSaveFile(QFileDevice):
   -----------
 
   Every function of Qt's QSaveFile that has a ritual and that Python can call
-  so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'fileName',
-  'setFileName', 'open', 'commit', 'cancelWriting', 'setDirectWriteFallback',
+  so far, 12 names in all: 'metaObject', 'tr', 'fileName', 'setFileName',
+  'open', 'commit', 'cancelWriting', 'setDirectWriteFallback',
   'directWriteFallback', 'filesystemFileName', 'writeData', 'close'. It can
   be made from Python, in 2 ways; see '__init__'.
 
@@ -49,15 +49,13 @@ class QSaveFile(QFileDevice):
     inner workings.
   - Qt's 'int QSaveFile::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSaveFilePrivate *QSaveFile::d_func() const': takes in Python
-    what 'QSaveFilePrivate *QSaveFile::d_func()' takes.
   - Qt's 'QSaveFile::~QSaveFile()': the destructor: Python never removes a
     C++ QSaveFile.
 
   What has no ritual
   ------------------
 
-  6 of the 25 functions Qt declares: 2 not a gap; 2 a template; 2 forbidden.
+  8 of the 25 functions Qt declares: 4 not a gap; 2 a template; 2 forbidden.
 
   What to expect
   --------------
@@ -277,8 +275,7 @@ class QSaveFile(QFileDevice):
     """
     #  QSaveFile::QSaveFile(QObject *parent)
     self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSaveFileC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtCore', 'ritual_ZN9QSaveFileC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(str)
@@ -304,7 +301,7 @@ class QSaveFile(QFileDevice):
     #  QSaveFile::QSaveFile(const QString &name, QObject *parent)
     self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSaveFileC1ERK7QStringP7QObject',
-        name, self._addressOf(parent, 'QObject'),
+        name, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,24 +323,6 @@ class QSaveFile(QFileDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QSaveFilePrivate]:
-    """
-    Calls Qt's 'QSaveFilePrivate *QSaveFile::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsavefile.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSaveFilePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSaveFilePrivate *QSaveFile::d_func()
-    address = self.uglySide.call('ritual_ZN9QSaveFile6d_funcEv')
-    from . import QSaveFilePrivate
-    return QSaveFilePrivate._cuteAt(address)
 
   @overload(QIODeviceBase.OpenMode)
   def open(self, flags: QIODeviceBase.OpenMode) -> bool:

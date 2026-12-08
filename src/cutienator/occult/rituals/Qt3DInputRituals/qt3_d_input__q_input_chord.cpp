@@ -316,19 +316,7 @@ void ritual_ZN9Qt3DInput11QInputChord14timeoutChangedEi(
   self->timeoutChanged(timeout);
 }
 
-//  QInputChordPrivate *Qt3DInput::QInputChord::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QInputChordPrivate *ritual_ZN9Qt3DInput11QInputChord6d_funcEv(
-    Qt3DInput::QInputChord *self) {
-  return self->d_func();
-}
 
-//  const QInputChordPrivate *Qt3DInput::QInputChord::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QInputChordPrivate *ritual_ZNK9Qt3DInput11QInputChord6d_funcEv(
-    const Qt3DInput::QInputChord *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QInputChord, for the function
 //      named by the key

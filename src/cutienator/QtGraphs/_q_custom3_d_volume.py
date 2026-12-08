@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QQuaternion, QVector3D
-  from . import QCustom3DVolumePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,13 +48,13 @@ class QCustom3DVolume(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DVolume that has a ritual and that Python
-  can call so far, 63 names in all: 'metaObject', 'tr', 'd_func',
-  'setTextureWidth', 'textureWidth', 'setTextureHeight', 'textureHeight',
-  'setTextureDepth', 'textureDepth', 'setTextureDimensions',
-  'textureDataWidth', 'setSliceIndexX', 'sliceIndexX', 'setSliceIndexY',
-  'sliceIndexY', 'setSliceIndexZ', 'sliceIndexZ', 'setSliceIndices',
-  'setColorTable', 'colorTable', 'setTextureData', 'createTextureData',
-  'textureData', 'setSubTextureData', 'setTextureFormat', 'textureFormat',
+  can call so far, 62 names in all: 'metaObject', 'tr', 'setTextureWidth',
+  'textureWidth', 'setTextureHeight', 'textureHeight', 'setTextureDepth',
+  'textureDepth', 'setTextureDimensions', 'textureDataWidth',
+  'setSliceIndexX', 'sliceIndexX', 'setSliceIndexY', 'sliceIndexY',
+  'setSliceIndexZ', 'sliceIndexZ', 'setSliceIndices', 'setColorTable',
+  'colorTable', 'setTextureData', 'createTextureData', 'textureData',
+  'setSubTextureData', 'setTextureFormat', 'textureFormat',
   'setAlphaMultiplier', 'alphaMultiplier', 'setPreserveOpacity',
   'preserveOpacity', 'setUseHighDefShader', 'useHighDefShader',
   'setDrawSlices', 'drawSlices', 'setDrawSliceFrames', 'drawSliceFrames',
@@ -78,16 +77,13 @@ class QCustom3DVolume(QCustom3DItem):
     own inner workings.
   - Qt's 'int QCustom3DVolume::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCustom3DVolumePrivate *QCustom3DVolume::d_func() const':
-    takes in Python what 'QCustom3DVolumePrivate *QCustom3DVolume::d_func()'
-    takes.
   - Qt's 'QCustom3DVolume::~QCustom3DVolume()': the destructor: Python never
     removes a C++ QCustom3DVolume.
 
   What has no ritual
   ------------------
 
-  4 of the 74 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 74 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -979,7 +975,7 @@ class QCustom3DVolume(QCustom3DItem):
     #  QCustom3DVolume::QCustom3DVolume(QObject *parent)
     self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCustom3DVolumeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(
@@ -1082,7 +1078,7 @@ class QCustom3DVolume(QCustom3DItem):
         self._valueOf(position), self._valueOf(scaling),
         self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
         textureData, textureFormat.value, self._valueOf(colorTable),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,24 +1100,6 @@ class QCustom3DVolume(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QCustom3DVolumePrivate]:
-    """
-    Calls Qt's 'QCustom3DVolumePrivate *QCustom3DVolume::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCustom3DVolumePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCustom3DVolumePrivate *QCustom3DVolume::d_func()
-    address = self.uglySide.call('ritual_ZN15QCustom3DVolume6d_funcEv')
-    from . import QCustom3DVolumePrivate
-    return QCustom3DVolumePrivate._cuteAt(address)
 
   @overload(QList[QImage])
   def createTextureData(self, images: QList[QImage]) -> Optional[int]:

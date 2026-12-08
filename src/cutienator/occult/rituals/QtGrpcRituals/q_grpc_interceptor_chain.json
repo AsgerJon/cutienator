@@ -21,27 +21,16 @@
     "ritual_ZNK21QGrpcInterceptorChain13hasHandlerForEN6QtGrpc21InterceptorCapabilityE": [
       "bool", "address", "unsigned long long"
     ],
-    "ritual_ZN21QGrpcInterceptorChain7addImplEPvPFvS0_E5QSpanIKN13QtGrpcPrivate28InterceptorCapabilityBindingELm18446744073709551615EE": [
-      "bool", "address", "address", "address", "address"
-    ],
-    "ritual_ZNK21QGrpcInterceptorChain19warnNullInterceptorExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN21QGrpcInterceptorChain6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QGrpcInterceptorChain6d_funcEv": ["address", "address"],
     "ritual_ZNK21QGrpcInterceptorChain12capabilitiesEv": [
       "unsigned long long", "address"
     ],
     "ritual_ZNK21QGrpcInterceptorChain14capabilitiesAtEx": [
       "unsigned long long", "address", "long long"
     ],
-    "ritual_cute_chain_add": [
-      "bool", "address", "address", "address", "address", "long long"
+    "ritual_cute_chain_add_interceptor": [
+      "bool", "address", "unsigned int", "address", "address", "address"
     ],
-    "ritual_get_21QGrpcInterceptorChain5d_ptr": ["address", "address"],
-    "ritual_set_21QGrpcInterceptorChain5d_ptr": [
-      "nothing", "address", "address"
-    ],
+    "ritual_cute_chain_add_none": ["bool", "address"],
     "ritual_meta_type_QGrpcInterceptorChain": ["address"]
   }
 }

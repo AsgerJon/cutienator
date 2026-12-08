@@ -19,20 +19,6 @@
 #include <QtScxml/QScxmlInvokableService>
 #include <QtScxml/QScxmlTableData>
 
-//  QScxmlStateMachinePrivate *QScxmlStateMachine::d_func()
-extern "C" Q_DECL_EXPORT
-QScxmlStateMachinePrivate *ritual_ZN18QScxmlStateMachine6d_funcEv(
-    QScxmlStateMachine *self) {
-  return self->d_func();
-}
-
-//  const QScxmlStateMachinePrivate *QScxmlStateMachine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScxmlStateMachinePrivate *ritual_ZNK18QScxmlStateMachine6d_funcEv(
-    const QScxmlStateMachine *self) {
-  return self->d_func();
-}
-
 //  const QMetaObject *QScxmlStateMachine::metaObject() const
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_ZNK18QScxmlStateMachine10metaObjectEv(
@@ -75,15 +61,6 @@ QScxmlStateMachine *ritual_ZN18QScxmlStateMachineC1EPK11QMetaObjectP7QObject(
     const QMetaObject *metaObject,
     QObject *parent) {
   return new QScxmlStateMachine(metaObject, parent);
-}
-
-//  QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QScxmlStateMachine *ritual_ZN18QScxmlStateMachineC1ER25QScxmlStateMachinePrivateP7QObject(
-    QScxmlStateMachinePrivate *dd,
-    QObject *parent) {
-  return new QScxmlStateMachine(*dd, parent);
 }
 
 //  QScxmlStateMachine *QScxmlStateMachine::fromFile(const QString &fileName)
@@ -496,46 +473,6 @@ bool ritual_ZNK18QScxmlStateMachine8isActiveEi(
     const QScxmlStateMachine *self,
     int stateIndex) {
   return self->isActive(stateIndex);
-}
-
-//  QMetaObject::Connection QScxmlStateMachine::connectToStateImpl(const
-//      QString &scxmlStateName, const QObject *receiver, void **slot,
-//      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
-extern "C" Q_DECL_EXPORT
-QMetaObject::Connection *ritual_ZN18QScxmlStateMachine18connectToStateImplERK7QStringPK7QObjectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE(
-    QScxmlStateMachine *self,
-    const QString *scxmlStateName,
-    const QObject *receiver,
-    void **slot,
-    QtPrivate::QSlotObjectBase *slotObj,
-    Qt::ConnectionType type) {
-  return new QMetaObject::Connection(
-      self->connectToStateImpl(
-          *scxmlStateName,
-          receiver,
-          slot,
-          slotObj,
-          type));
-}
-
-//  QMetaObject::Connection QScxmlStateMachine::connectToEventImpl(const
-//      QString &scxmlEventSpec, const QObject *receiver, void **slot,
-//      QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type)
-extern "C" Q_DECL_EXPORT
-QMetaObject::Connection *ritual_ZN18QScxmlStateMachine18connectToEventImplERK7QStringPK7QObjectPPvPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeE(
-    QScxmlStateMachine *self,
-    const QString *scxmlEventSpec,
-    const QObject *receiver,
-    void **slot,
-    QtPrivate::QSlotObjectBase *slotObj,
-    Qt::ConnectionType type) {
-  return new QMetaObject::Connection(
-      self->connectToEventImpl(
-          *scxmlEventSpec,
-          receiver,
-          slot,
-          slotObj,
-          type));
 }
 
 //  a QBindable<bool> a ritual of QScxmlStateMachine gave

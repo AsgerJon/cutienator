@@ -125,12 +125,6 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's Qt3DCore::QAspectJob, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
@@ -138,34 +132,9 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[Qt3DCore.QAspectJobPrivate]:
-    """
-    Reads Qt's data member 'Qt3DCore::QAspectJobPrivate *
-    Qt3DCore::QAspectJob::d_ptr'.
-    """
-    #  reads the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
-    address = self.uglySide.call('ritual_get_8Qt3DCore10QAspectJob5d_ptr')
-    return Qt3DCore.QAspectJobPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: Qt3DCore.QAspectJobPrivate) -> None:
-    """
-    Writes Qt's data member 'Qt3DCore::QAspectJobPrivate *
-    Qt3DCore::QAspectJob::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, (Qt3DCore.QAspectJobPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, Qt3DCore.QAspectJobPrivate, NoneType)
-    #  writes the data member QAspectJobPrivate * Qt3DCore::QAspectJob::d_ptr
-    self.uglySide.call(
-        'ritual_set_8Qt3DCore10QAspectJob5d_ptr', self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,30 +160,6 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QAspectJob::QAspectJob()
     self._noteCreation(QAspectJob, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QAspectJobC1Ev',
-    ))
-
-  @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
-  def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#QAspectJob
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QAspectJobPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)
-    self._noteCreation(QAspectJob, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore10QAspectJobC1ERNS_17QAspectJobPrivateE',
-        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,23 +288,6 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8Qt3DCore10QAspectJob10isRequiredEv'
     return self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[Qt3DCore.QAspectJobPrivate]:
-    """
-    Calls Qt's 'QAspectJobPrivate *Qt3DCore::QAspectJob::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QAspectJobPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAspectJobPrivate *Qt3DCore::QAspectJob::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore10QAspectJob6d_funcEv')
-    return Qt3DCore.QAspectJobPrivate._cuteAt(address)
 
   def dependencies(self) -> list:
     """

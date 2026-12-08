@@ -494,7 +494,7 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
             'QtGui',
             'ritual_ZN32QAccessibleTableModelChangeEventC1EP7QObjectNS_15Mo'
             'delChangeTypeE',
-            self._addressOf(obj, 'QObject'), changeType.value,
+            self._addressOf(obj), changeType.value,
         ))
 
   @overload(QAccessibleInterface, ModelChangeType)
@@ -530,7 +530,7 @@ class QAccessibleTableModelChangeEvent(QAccessibleEvent):
             'QtGui',
             'ritual_ZN32QAccessibleTableModelChangeEventC1EP20QAccessibleIn'
             'terfaceNS_15ModelChangeTypeE',
-            self._addressOf(iface, 'QAccessibleInterface'), changeType.value,
+            self._addressOf(iface), changeType.value,
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QValue3DAxisFormatter, QValue3DAxisPrivate
+  from . import QValue3DAxisFormatter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -44,14 +44,14 @@ class QValue3DAxis(QAbstract3DAxis):
   -----------
 
   Every function of Qt's QValue3DAxis that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'd_func',
-  'setSegmentCount', 'segmentCount', 'setSubSegmentCount', 'subSegmentCount',
-  'setLabelFormat', 'labelFormat', 'setFormatter', 'formatter',
-  'setReversed', 'reversed', 'recalculate', 'gridSize', 'subGridSize',
-  'gridPositionAt', 'subGridPositionAt', 'labelPositionAt', 'positionAt',
-  'stringForValue', 'segmentCountChanged', 'subSegmentCountChanged',
-  'labelFormatChanged', 'formatterChanged', 'reversedChanged',
-  'formatterDirty'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 26 names in all: 'metaObject', 'tr', 'setSegmentCount',
+  'segmentCount', 'setSubSegmentCount', 'subSegmentCount', 'setLabelFormat',
+  'labelFormat', 'setFormatter', 'formatter', 'setReversed', 'reversed',
+  'recalculate', 'gridSize', 'subGridSize', 'gridPositionAt',
+  'subGridPositionAt', 'labelPositionAt', 'positionAt', 'stringForValue',
+  'segmentCountChanged', 'subSegmentCountChanged', 'labelFormatChanged',
+  'formatterChanged', 'reversedChanged', 'formatterDirty'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +60,13 @@ class QValue3DAxis(QAbstract3DAxis):
     inner workings.
   - Qt's 'int QValue3DAxis::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QValue3DAxisPrivate *QValue3DAxis::d_func() const': takes in
-    Python what 'QValue3DAxisPrivate *QValue3DAxis::d_func()' takes.
   - Qt's 'QValue3DAxis::~QValue3DAxis()': the destructor: Python never
     removes a C++ QValue3DAxis.
 
   What has no ritual
   ------------------
 
-  4 of the 36 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 36 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -371,7 +369,7 @@ class QValue3DAxis(QAbstract3DAxis):
     #  QValue3DAxis::QValue3DAxis(QObject *parent)
     self._noteCreation(QValue3DAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QValue3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,24 +391,6 @@ class QValue3DAxis(QAbstract3DAxis):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QValue3DAxisPrivate]:
-    """
-    Calls Qt's 'QValue3DAxisPrivate *QValue3DAxis::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalue3daxis.html#d_func
-
-    Returns
-    -------
-
-    Optional[QValue3DAxisPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QValue3DAxisPrivate *QValue3DAxis::d_func()
-    address = self.uglySide.call('ritual_ZN12QValue3DAxis6d_funcEv')
-    from . import QValue3DAxisPrivate
-    return QValue3DAxisPrivate._cuteAt(address)
 
   def recalculate(self) -> None:
     """

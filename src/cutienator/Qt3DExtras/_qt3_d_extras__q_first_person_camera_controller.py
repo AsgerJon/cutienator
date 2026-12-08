@@ -41,8 +41,8 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
   -----------
 
   Every function of Qt's Qt3DExtras::QFirstPersonCameraController that has a
-  ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'moveCamera'. It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 2 names in all: 'metaObject', 'tr'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +60,7 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -241,39 +241,3 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(Qt3DExtras.QAbstractCameraController.InputState, float)
-  def moveCamera(
-      self,
-      state: Qt3DExtras.QAbstractCameraController.InputState,
-      dt: float,
-  ) -> None:
-    """
-    Calls Qt's 'void
-    Qt3DExtras::QFirstPersonCameraController::moveCamera(const
-    QAbstractCameraController::InputState &state, float dt)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qfirstpersoncameracontroller.html
-
-    Parameters
-    ----------
-
-    state : Qt3DExtras.QAbstractCameraController.InputState
-      Passed on as a value: Qt reads the C++
-      Qt3DExtras::QAbstractCameraController::InputState, which stays Python's
-      own.
-
-    dt : float
-      Passed on as it is.
-    """
-    #  void Qt3DExtras::QFirstPersonCameraController::moveCamera(const
-    #      QAbstractCameraController::InputState &state, float dt)
-    ritual = (
-        'ritual_ZN10Qt3DExtras28QFirstPersonCameraController10moveCameraERK'
-        'NS_25QAbstractCameraController10InputStateEf')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN10Qt3DExtras28QFirstPersonCameraController10moveCam'
-          'eraERKNS_25QAbstractCameraController10InputStateEf')
-    self.uglySide.call(ritual, self._valueOf(state), dt)

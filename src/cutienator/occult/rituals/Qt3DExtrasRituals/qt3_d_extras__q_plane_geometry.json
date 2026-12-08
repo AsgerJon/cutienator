@@ -72,13 +72,6 @@
     "ritual_ZN10Qt3DExtras14QPlaneGeometry15mirroredChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DExtras14QPlaneGeometryC1ERNS_21QPlaneGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras14QPlaneGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DExtras14QPlaneGeometry6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QPlaneGeometry": [
       "bool", "address", "chars", "address"
     ],

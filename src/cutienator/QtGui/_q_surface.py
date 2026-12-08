@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QSize
-  from . import QPlatformSurface, QSurfaceFormat
+  from . import QSurfaceFormat
 
 
 class QSurface(CuteMixin, metaclass=MetaCute):
@@ -33,11 +33,10 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSurface that has a ritual and that Python can call
-  so far, 6 names in all: 'surfaceClass', 'format', 'surfaceHandle',
-  'surfaceType', 'supportsOpenGL', 'size'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QSurface that Python can read
-  are attributes, 2 in all: 'm_type', 'm_reserved'; see the section
-  'NAMESPACE'.
+  so far, 5 names in all: 'surfaceClass', 'format', 'surfaceType',
+  'supportsOpenGL', 'size'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSurface that Python can read are
+  attributes, 2 in all: 'm_type', 'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +49,7 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 3 not a gap.
+  4 of the 11 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -105,6 +104,16 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSurface'
 
+  #  The functions Qt calls itself that QSurface is the first to declare and
+  #  that cannot be handed to Python yet, each as Qt declares it. A class of
+  #  a program that writes one of them anew is refused, since Qt would never
+  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'surfaceHandle': (
+          'QPlatformSurface *QSurface::surfaceHandle() const',
+      ),
+  }
+
   #  The functions Qt calls itself that QSurface is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -113,11 +122,6 @@ class QSurface(CuteMixin, metaclass=MetaCute):
       'format': (
           ('_ZNK8QSurface6formatEv',
            ('address', 'value', 'QtGui:QSurfaceFormat'),
-           ()),
-      ),
-      'surfaceHandle': (
-          ('_ZNK8QSurface13surfaceHandleEv',
-           ('address', 'address', 'QtGui:QPlatformSurface'),
            ()),
       ),
       'surfaceType': (
@@ -202,24 +206,6 @@ class QSurface(CuteMixin, metaclass=MetaCute):
 
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
-    """
-
-  @abstract
-  def surfaceHandle(self) -> Optional[QPlatformSurface]:
-    """
-    Qt's 'QPlatformSurface *QSurface::surfaceHandle() const', an abstract
-    method: a class built on QSurface writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsurface.html#surfaceHandle
-
-    Returns
-    -------
-
-    Optional[QPlatformSurface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
     """
 
   @abstract

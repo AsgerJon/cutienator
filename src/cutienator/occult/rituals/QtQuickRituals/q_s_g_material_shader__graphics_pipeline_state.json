@@ -5,12 +5,12 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateD1Ev": [
-      "nothing", "address"
-    ],
     "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev": ["address"],
     "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_ZN17QSGMaterialShader21GraphicsPipelineStateD1Ev": [
+      "nothing", "address"
     ],
     "ritual_get_17QSGMaterialShader21GraphicsPipelineState11blendEnable": [
       "bool", "address"

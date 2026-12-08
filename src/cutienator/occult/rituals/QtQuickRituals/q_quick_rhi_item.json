@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QQuickRhiItem2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QQuickRhiItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QQuickRhiItem6d_funcEv": ["address", "address"],
     "ritual_ZN13QQuickRhiItemC1EP10QQuickItem": ["address", "address"],
     "ritual_ZN13QQuickRhiItemD1Ev": ["nothing", "address"],
     "ritual_ZNK13QQuickRhiItem11sampleCountEv": ["int", "address"],
@@ -71,9 +69,6 @@
     "ritual_ZN13QQuickRhiItem31effectiveColorBufferSizeChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN13QQuickRhiItemC1ER20QQuickRhiItemPrivateP10QQuickItem": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QQuickRhiItem14createRendererEv": ["address", "address"],
     "ritual_ZNK13QQuickRhiItem25isAutoRenderTargetEnabledEv": [
       "bool", "address"
@@ -91,9 +86,6 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN13QQuickRhiItem16releaseResourcesEv": ["nothing", "address"],
-    "ritual_ZN13QQuickRhiItem20invalidateSceneGraphEv": [
-      "nothing", "address"
-    ],
     "ritual_take_QQuickRhiItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickRhiItem": ["address"],
     "ritual_own_ZNK13QQuickRhiItem17isTextureProviderEv": [

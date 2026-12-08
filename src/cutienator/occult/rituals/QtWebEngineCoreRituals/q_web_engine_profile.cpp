@@ -878,37 +878,9 @@ void ritual_ZN17QWebEngineProfile23clearHttpCacheCompletedEv(
   self->clearHttpCacheCompleted();
 }
 
-//  QWebEngineProfilePrivate *QWebEngineProfile::d_func()
-extern "C" Q_DECL_EXPORT
-QWebEngineProfilePrivate *ritual_ZN17QWebEngineProfile6d_funcEv(
-    QWebEngineProfile *self) {
-  return self->d_func();
-}
 
-//  const QWebEngineProfilePrivate *QWebEngineProfile::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWebEngineProfilePrivate *ritual_ZNK17QWebEngineProfile6d_funcEv(
-    const QWebEngineProfile *self) {
-  return self->d_func();
-}
 
-//  QWebEngineProfile::QWebEngineProfile(QWebEngineProfilePrivate *a0,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QWebEngineProfile *ritual_ZN17QWebEngineProfileC1EP24QWebEngineProfilePrivateP7QObject(
-    QWebEngineProfilePrivate *a0,
-    QObject *parent) {
-  return new CuteQWebEngineProfile(a0, parent);
-}
 
-//  std::function<void (std::unique_ptr<QWebEngineNotification>)>
-//      QWebEngineProfile::notificationPresenter()
-extern "C" Q_DECL_EXPORT
-std::function<void (std::unique_ptr<QWebEngineNotification>)> *ritual_ZN17QWebEngineProfile21notificationPresenterEv(
-    QWebEngineProfile *self) {
-  return new std::function<void (std::unique_ptr<QWebEngineNotification>)>(
-      self->notificationPresenter());
-}
 
 //  a Python function taken by a CuteQWebEngineProfile, for the function
 //      named by the key

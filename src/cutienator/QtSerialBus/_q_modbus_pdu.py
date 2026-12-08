@@ -183,41 +183,12 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModbusPdu, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_code = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_code.GET
-  def _getM_code(self) -> FunctionCode:
-    """
-    Reads Qt's data member 'QModbusPdu::FunctionCode QModbusPdu::m_code'.
-    """
-    #  reads the data member FunctionCode QModbusPdu::m_code
-    return QModbusPdu.FunctionCode(self.uglySide.call(
-        'ritual_get_10QModbusPdu6m_code',
-    ))
-
-  @m_data.GET
-  def _getM_data(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray QModbusPdu::m_data' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QModbusPdu. It keeps this object alive while it is held.
-    """
-    #  reads the data member QByteArray QModbusPdu::m_data
-    address = self.uglySide.call('ritual_get_10QModbusPdu6m_data')
-    from ..QtCore import QByteArray
-    return QByteArray._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -313,31 +284,6 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_code.SET
-  def _setM_code(self, value: FunctionCode) -> None:
-    """
-    Writes Qt's data member 'QModbusPdu::FunctionCode QModbusPdu::m_code'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QModbusPdu.FunctionCode):
-      raise TypeException('m_code', value, QModbusPdu.FunctionCode)
-    #  writes the data member FunctionCode QModbusPdu::m_code
-    self.uglySide.call('ritual_set_10QModbusPdu6m_code', value.value)
-
-  @m_data.SET
-  def _setM_data(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray QModbusPdu::m_data'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('m_data', value, QByteArray)
-    #  writes the data member QByteArray QModbusPdu::m_data
-    self.uglySide.call(
-        'ritual_set_10QModbusPdu6m_data', self._valueOf(value),
-    )
 
   @overload(FunctionCode)
   def setFunctionCode(self, code: FunctionCode) -> None:

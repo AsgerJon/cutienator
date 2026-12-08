@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QLocale, QMetaObject, QRectF, QVariant
-  from . import QInputMethodPrivate, QTransform
+  from . import QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,17 +46,16 @@ class QInputMethod(QObject):
   -----------
 
   Every function of Qt's QInputMethod that has a ritual and that Python can
-  call so far, 31 names in all: 'metaObject', 'tr', 'd_func',
-  'inputItemTransform', 'setInputItemTransform', 'inputItemRectangle',
-  'setInputItemRectangle', 'cursorRectangle', 'anchorRectangle',
-  'keyboardRectangle', 'inputItemClipRectangle', 'isVisible', 'setVisible',
-  'isAnimating', 'locale', 'inputDirection', 'queryFocusObject', 'show',
-  'hide', 'update', 'reset', 'commit', 'invokeAction',
-  'cursorRectangleChanged', 'anchorRectangleChanged',
-  'keyboardRectangleChanged', 'inputItemClipRectangleChanged',
-  'visibleChanged', 'animatingChanged', 'localeChanged',
-  'inputDirectionChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 30 names in all: 'metaObject', 'tr', 'inputItemTransform',
+  'setInputItemTransform', 'inputItemRectangle', 'setInputItemRectangle',
+  'cursorRectangle', 'anchorRectangle', 'keyboardRectangle',
+  'inputItemClipRectangle', 'isVisible', 'setVisible', 'isAnimating',
+  'locale', 'inputDirection', 'queryFocusObject', 'show', 'hide', 'update',
+  'reset', 'commit', 'invokeAction', 'cursorRectangleChanged',
+  'anchorRectangleChanged', 'keyboardRectangleChanged',
+  'inputItemClipRectangleChanged', 'visibleChanged', 'animatingChanged',
+  'localeChanged', 'inputDirectionChanged'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,15 +64,11 @@ class QInputMethod(QObject):
     inner workings.
   - Qt's 'int QInputMethod::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QInputMethodPrivate *QInputMethod::d_func() const': takes in
-    Python what 'QInputMethodPrivate *QInputMethod::d_func()' takes.
-  - Qt's 'QInputMethod::~QInputMethod()': the destructor: Python never
-    removes a C++ QInputMethod.
 
   What has no ritual
   ------------------
 
-  2 of the 38 functions Qt declares: 2 not a gap.
+  6 of the 38 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -482,19 +477,6 @@ class QInputMethod(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
-    """
-    Notes what was given, for Qt's 'QInputMethod::QInputMethod()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qinputmethod.html#QInputMethod
-    """
-    #  QInputMethod::QInputMethod()
-    self._noteCreation(QInputMethod, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QInputMethodC1Ev',
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,24 +496,6 @@ class QInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QInputMethodPrivate]:
-    """
-    Calls Qt's 'QInputMethodPrivate *QInputMethod::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qinputmethod.html#d_func
-
-    Returns
-    -------
-
-    Optional[QInputMethodPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QInputMethodPrivate *QInputMethod::d_func()
-    address = self.uglySide.call('ritual_ZN12QInputMethod6d_funcEv')
-    from . import QInputMethodPrivate
-    return QInputMethodPrivate._cuteAt(address)
 
   def show(self) -> None:
     """

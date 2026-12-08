@@ -6,6 +6,7 @@
 #include <QtNetwork/qocspresponse.h>
 #include <QtNetwork/qsslcertificate.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 #include <QtNetwork/QSslCertificate>
 
 //  QOcspResponse::QOcspResponse()
@@ -84,14 +85,6 @@ void ritual_ZN13QOcspResponse4swapERS_(
   self->swap(*other);
 }
 
-//  bool QOcspResponse::isEqual(const QOcspResponse &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK13QOcspResponse7isEqualERKS_(
-    const QOcspResponse *self,
-    const QOcspResponse *other) {
-  return self->isEqual(*other);
-}
-
 //  bool operator==(const QOcspResponse &lhs, const QOcspResponse &rhs)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZeqRK13QOcspResponseS1_(
@@ -106,6 +99,12 @@ bool ritual_ZneRK13QOcspResponseS1_(
     const QOcspResponse *lhs,
     const QOcspResponse *rhs) {
   return operator!=(*lhs, *rhs);
+}
+
+//  the QMetaType of QOcspResponse, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOcspResponse() {
+  return new QMetaType(QMetaType::fromType<QOcspResponse>());
 }
 
 //  QList<QOcspResponse>::QList()
@@ -142,31 +141,6 @@ void ritual_list_drop_QOcspResponse(QList<QOcspResponse> *self) {
   delete self;
 }
 
-//  a class QSslCertificate a ritual of QOcspResponse gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QOcspResponse__class_QSslCertificate(
-    class QSslCertificate *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(ssl)
-#endif  // QT_CONFIG(ssl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(ssl)
-#if QT_CONFIG(ssl)
-
-//  the QMetaType of QOcspResponse, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOcspResponse() {
-  return new QMetaType(QMetaType::fromType<QOcspResponse>());
-}
-
 //  the QMetaType of QList<QOcspResponse>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_list_meta_type_QOcspResponse() {
@@ -178,6 +152,13 @@ QMetaType *ritual_list_meta_type_QOcspResponse() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QOcspResponse() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QOcspResponse>>());
+}
+
+//  a class QSslCertificate a ritual of QOcspResponse gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QOcspResponse__class_QSslCertificate(
+    class QSslCertificate *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(ssl)

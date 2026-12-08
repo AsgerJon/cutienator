@@ -257,19 +257,7 @@ QString *ritual_ZN10QtTaskTree9QTaskTree2trEPKcS2_i(
   return new QString(QtTaskTree::QTaskTree::tr(s, c, n));
 }
 
-//  QTaskTreePrivate *QtTaskTree::QTaskTree::d_func()
-extern "C" Q_DECL_EXPORT
-QtTaskTree::QTaskTreePrivate *ritual_ZN10QtTaskTree9QTaskTree6d_funcEv(
-    QtTaskTree::QTaskTree *self) {
-  return self->d_func();
-}
 
-//  const QTaskTreePrivate *QtTaskTree::QTaskTree::d_func() const
-extern "C" Q_DECL_EXPORT
-const QtTaskTree::QTaskTreePrivate *ritual_ZNK10QtTaskTree9QTaskTree6d_funcEv(
-    const QtTaskTree::QTaskTree *self) {
-  return self->d_func();
-}
 
 //  QtTaskTree::QTaskTree::QTaskTree()
 extern "C" Q_DECL_EXPORT
@@ -471,17 +459,6 @@ QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupERK
 }
 #endif  // QT_CONFIG(future)
 
-//  void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
-//      &storage, const StorageBase::StorageHandler &setupHandler, const
-//      StorageBase::StorageHandler &doneHandler)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKSt8functionIFvPvEES9_(
-    QtTaskTree::QTaskTree *self,
-    const QtTaskTree::StorageBase *storage,
-    const QtTaskTree::StorageBase::StorageHandler *setupHandler,
-    const QtTaskTree::StorageBase::StorageHandler *doneHandler) {
-  self->setupStorageHandler(*storage, *setupHandler, *doneHandler);
-}
 
 //  void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
 //      &storage, const StorageBase::StorageHandler &setupHandler, const

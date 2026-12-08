@@ -55,7 +55,7 @@ class QMessageBox(QDialog):
   -----------
 
   Every function of Qt's QMessageBox that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'addButton',
+  call so far, 54 names in all: 'metaObject', 'tr', 'addButton',
   'removeButton', 'open', 'buttons', 'buttonRole', 'setStandardButtons',
   'standardButtons', 'standardButton', 'button', 'defaultButton',
   'setDefaultButton', 'escapeButton', 'setEscapeButton', 'clickedButton',
@@ -67,8 +67,7 @@ class QMessageBox(QDialog):
   'informativeText', 'setInformativeText', 'detailedText', 'setDetailedText',
   'setWindowTitle', 'setWindowModality', 'standardIcon', 'buttonClicked',
   'event', 'resizeEvent', 'showEvent', 'closeEvent', 'keyPressEvent',
-  'changeEvent', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'changeEvent'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,13 +99,11 @@ class QMessageBox(QDialog):
     takes in Python what 'StandardButton QMessageBox::critical(QWidget
     *parent, const QString &title, const QString &text, StandardButtons
     buttons, StandardButton defaultButton)' takes.
-  - Qt's 'const QMessageBoxPrivate *QMessageBox::d_func() const': takes in
-    Python what 'QMessageBoxPrivate *QMessageBox::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 82 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 82 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -2162,7 +2159,7 @@ class QMessageBox(QDialog):
     #  void QMessageBox::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN11QMessageBox4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(QAbstractButton)
@@ -2311,19 +2308,3 @@ class QMessageBox(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QMessageBox11changeEventEP6QEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QMessageBoxPrivate *QMessageBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmessagebox.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QMessageBoxPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QMessageBoxPrivate *QMessageBox::d_func()
-    return self.uglySide.call('ritual_ZN11QMessageBox6d_funcEv')

@@ -256,62 +256,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(QChar)
-  @overload(NoneType)
-  def lengthHelperPointer(str: Optional[QChar]) -> int:
-    """
-    Calls Qt's 'qsizetype QStringView::lengthHelperPointer(const QChar
-    *str)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringview.html#lengthHelperPointer
-
-    Parameters
-    ----------
-
-    str : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  qsizetype QStringView::lengthHelperPointer(const QChar *str)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView19lengthHelperPointerEPK5QChar',
-        CuteMixin._addressOf(str),
-    )
-
-  @staticmethod
-  @overload(object)
-  def castHelper(str: object) -> Optional[int]:
-    """
-    Calls Qt's 'const storage_type *QStringView::castHelper(const
-    storage_type *str)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#castHelper
-
-    Parameters
-    ----------
-
-    str : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'const QStringView::storage_type *', as a
-      number; None when Qt gave back no address.
-    """
-    #  const storage_type *QStringView::castHelper(const storage_type *str)
-    str = CuteMixin._memoryOf(str, ctypes.c_ushort, False)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView10castHelperEPKDs', str[0],
-    )
-
-  @staticmethod
   def maxSize() -> int:
     """
     Calls Qt's 'qsizetype QStringView::maxSize()'.
@@ -320,58 +264,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QStringView::maxSize()
     return Rituals.callFrom('QtCore', 'ritual_ZN11QStringView7maxSizeEv')
-
-  @staticmethod
-  @overload(str, bytes)
-  def equal_helper(sv: str, data: bytes) -> bool:
-    """
-    Calls Qt's 'bool QStringView::equal_helper(QStringView sv, const char
-    *data, qsizetype len)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#equal_helper
-
-    Parameters
-    ----------
-
-    sv : str
-      Passed on as it is: a QString is made of it for the call.
-
-    data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
-    """
-    #  bool QStringView::equal_helper(QStringView sv, const char *data,
-    #      qsizetype len)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView12equal_helperES_PKcx',
-        sv, data, len(data),
-    )
-
-  @staticmethod
-  @overload(str, bytes)
-  def compare_helper(sv: str, data: bytes) -> int:
-    """
-    Calls Qt's 'int QStringView::compare_helper(QStringView sv, const char
-    *data, qsizetype len)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#compare_helper
-
-    Parameters
-    ----------
-
-    sv : str
-      Passed on as it is: a QString is made of it for the call.
-
-    data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
-    """
-    #  int QStringView::compare_helper(QStringView sv, const char *data,
-    #      qsizetype len)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView14compare_helperES_PKcx',
-        sv, data, len(data),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,36 +288,12 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QStringView, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_size = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_size.GET
-  def _getM_size(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QStringView::m_size'.
-    """
-    #  reads the data member qsizetype QStringView::m_size
-    return self.uglySide.call('ritual_get_11QStringView6m_size')
-
-  @m_data.GET
-  def _getM_data(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'const QStringView::storage_type *
-    QStringView::m_data'.
-    """
-    #  reads the data member const storage_type * QStringView::m_data
-    return self.uglySide.call('ritual_get_11QStringView6m_data')
 
   def toString(self) -> str:
     """
@@ -2384,40 +2252,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  qsizetype QStringView::length() const
     return self.uglySide.call('ritual_ZNK11QStringView6lengthEv')
 
-  @overload(int)
-  def compare_single_char_helper(self, diff: int) -> int:
-    """
-    Calls Qt's 'int QStringView::compare_single_char_helper(int diff) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringview.html#compare_single_char_helper
-
-    Parameters
-    ----------
-
-    diff : int
-      Passed on as it is.
-    """
-    #  int QStringView::compare_single_char_helper(int diff) const
-    return self.uglySide.call(
-        'ritual_ZNK11QStringView26compare_single_char_helperEi', diff,
-    )
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_size.SET
-  def _setM_size(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QStringView::m_size'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_size', value, int)
-    #  writes the data member qsizetype QStringView::m_size
-    self.uglySide.call('ritual_set_11QStringView6m_size', value)
-
   def __str__(self) -> str:
     """
     Gives the text the view reads as a str of Python, as
@@ -2458,6 +2292,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  C++'s 'char16_t' keeps its low byte first where the machine does.
     order = 'le' if sys.byteorder == 'little' else 'be'
     return units.decode('utf-16-%s' % order, 'surrogatepass')
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2699,27 +2537,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN11QStringView5sliceExx', pos, n)
     return QStringView._cuteAt(address)
 
-  @overload()
-  @overload(int)
-  @overload(int, int)
-  def verify(self, pos: int = 0, n: int = 1) -> None:
-    """
-    Calls Qt's 'void QStringView::verify(qsizetype pos, qsizetype n) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#verify
-
-    Parameters
-    ----------
-
-    pos : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-
-    n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
-    """
-    #  void QStringView::verify(qsizetype pos, qsizetype n) const
-    self.uglySide.call('ritual_ZNK11QStringView6verifyExx', pos, n)
-
   def arg(self, *args: object) -> str:
     """
     Gives the text of this view with its place markers, as '%1' and '%2',
@@ -2774,6 +2591,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     from . import QAnyStringView
     return QAnyStringView._argToQStringDispatch(
         'QStringView::arg', self, args)
+
+  @staticmethod
+  def castHelper(*__, **_) -> Never:
+    """
+    Qt's 'QStringView::castHelper': a template: a pattern and no single
+    function.
+    """
+    raise NotImplementedError(
+        "'QStringView.castHelper' has no cute function yet. Qt's "
+        "'QStringView::castHelper': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def crbegin(*__, **_) -> Never:
@@ -2862,6 +2690,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     view = QStringView._cuteOwning(made)
     view.__kept_bytes__ = (keeper,)
     return view
+
+  @staticmethod
+  def lengthHelperPointer(*__, **_) -> Never:
+    """
+    Qt's 'QStringView::lengthHelperPointer': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QStringView.lengthHelperPointer' has no cute function yet. Qt's "
+        "'QStringView::lengthHelperPointer': a template: a pattern and no "
+        "single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

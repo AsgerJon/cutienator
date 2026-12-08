@@ -15,8 +15,6 @@
     "ritual_ZN20QTransposeProxyModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN20QTransposeProxyModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QTransposeProxyModel6d_funcEv": ["address", "address"],
     "ritual_ZN20QTransposeProxyModelC1EP7QObject": ["address", "address"],
     "ritual_ZN20QTransposeProxyModelD1Ev": ["nothing", "address"],
     "ritual_ZN20QTransposeProxyModel14setSourceModelEP18QAbstractItemModel": [
@@ -76,9 +74,6 @@
     "ritual_ZN20QTransposeProxyModel4sortEiN2Qt9SortOrderE": [
       "nothing", "address", "int", "int"
     ],
-    "ritual_ZN20QTransposeProxyModelC1ER27QTransposeProxyModelPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QTransposeProxyModel": [
       "bool", "address", "chars", "address"
     ],
@@ -98,7 +93,13 @@
     "ritual_own_ZN20QTransposeProxyModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti": [
       "bool", "address", "int", "int", "address", "int"
     ],
+    "ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
+      "bool", "address", "address", "address"
+    ],
     "ritual_own_ZNK20QTransposeProxyModel4spanERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex": [
       "address", "address", "address"
     ],
     "ritual_own_ZNK20QTransposeProxyModel13mapFromSourceERK11QModelIndex": [
@@ -133,12 +134,6 @@
     ],
     "ritual_own_ZN20QTransposeProxyModel4sortEiN2Qt9SortOrderE": [
       "nothing", "address", "int", "int"
-    ],
-    "ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
-      "bool", "address", "address", "address"
-    ],
-    "ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex": [
-      "address", "address", "address"
     ]
   }
 }

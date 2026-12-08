@@ -73,9 +73,6 @@
     "ritual_ZN19QAbstractScrollArea19setSizeAdjustPolicyENS_16SizeAdjustPolicyE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN19QAbstractScrollAreaC1ER26QAbstractScrollAreaPrivateP7QWidget": [
-      "address", "address", "address"
-    ],
     "ritual_ZN19QAbstractScrollArea18setViewportMarginsEiiii": [
       "nothing", "address", "int", "int", "int", "int"
     ],
@@ -139,8 +136,6 @@
     "ritual_ZNK19QAbstractScrollArea16viewportSizeHintEv": [
       "address", "address"
     ],
-    "ritual_ZN19QAbstractScrollArea6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QAbstractScrollArea6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractScrollArea": [
       "bool", "address", "chars", "address"
     ],

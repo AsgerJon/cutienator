@@ -59,11 +59,13 @@ class QRect(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRect::QRect(Representation aleft, Representation atop,
-    Representation awidth, Representation aheight)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QRect::~QRect()': the destructor: Python removes its C++ QRect by
     it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 79 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -633,8 +635,7 @@ class QRect(CuteMixin, metaclass=MetaCute):
     """
     #  QRect QRect::marginsAdded(const QMargins &margins) const
     address = self.uglySide.call(
-        'ritual_ZNK5QRect12marginsAddedERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        'ritual_ZNK5QRect12marginsAddedERK8QMargins', self._valueOf(margins),
     )
     return QRect._cuteOwning(address)
 
@@ -661,7 +662,7 @@ class QRect(CuteMixin, metaclass=MetaCute):
     #  QRect QRect::marginsRemoved(const QMargins &margins) const
     address = self.uglySide.call(
         'ritual_ZNK5QRect14marginsRemovedERK8QMargins',
-        self._valueOf(margins, 'QMargins'),
+        self._valueOf(margins),
     )
     return QRect._cuteOwning(address)
 
@@ -1107,7 +1108,7 @@ class QRect(CuteMixin, metaclass=MetaCute):
     """
     #  QRect &QRect::operator+=(const QMargins &margins)
     self.uglySide.call(
-        'ritual_ZN5QRectpLERK8QMargins', self._valueOf(margins, 'QMargins'),
+        'ritual_ZN5QRectpLERK8QMargins', self._valueOf(margins),
     )
     return self
 
@@ -1136,7 +1137,7 @@ class QRect(CuteMixin, metaclass=MetaCute):
     """
     #  QRect &QRect::operator-=(const QMargins &margins)
     self.uglySide.call(
-        'ritual_ZN5QRectmIERK8QMargins', self._valueOf(margins, 'QMargins'),
+        'ritual_ZN5QRectmIERK8QMargins', self._valueOf(margins),
     )
     return self
 

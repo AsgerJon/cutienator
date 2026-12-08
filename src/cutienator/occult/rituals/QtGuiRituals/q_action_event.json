@@ -14,11 +14,7 @@
     "ritual_ZNK12QActionEvent6actionEv": ["address", "address"],
     "ritual_ZNK12QActionEvent6beforeEv": ["address", "address"],
     "ritual_take_QActionEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QActionEvent5cloneEv": ["address", "address"],
-    "ritual_get_12QActionEvent8m_action": ["address", "address"],
-    "ritual_set_12QActionEvent8m_action": ["nothing", "address", "address"],
-    "ritual_get_12QActionEvent8m_before": ["address", "address"],
-    "ritual_set_12QActionEvent8m_before": ["nothing", "address", "address"],
-    "ritual_meta_type_QActionEvent": ["address"]
+    "ritual_meta_type_QActionEvent": ["address"],
+    "ritual_own_ZNK12QActionEvent5cloneEv": ["address", "address"]
   }
 }

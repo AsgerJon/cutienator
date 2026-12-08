@@ -3,6 +3,7 @@
 #include <QtDesigner/abstractlanguage.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerLanguageExtension that Python can take functions over in. Every QDesignerLanguageExtension
 //  Python makes is one. Each function below asks the Python
@@ -69,16 +70,16 @@ public:
   //  QString QDesignerLanguageExtension::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall0 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall0 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QDialog *QDesignerLanguageExtension::createFormWindowSettingsDialog(Q
@@ -87,12 +88,12 @@ public:
       QDesignerFormWindowInterface *formWindow,
       QWidget *parentWidget) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall1 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall1>(taken[1]);
-      void * given = call(this, formWindow, parentWidget, &handled);
-      if (handled) return static_cast<QDialog *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall1 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, formWindow, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QDialog *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QDesignerResourceBrowserInterface
@@ -101,12 +102,12 @@ public:
   QDesignerResourceBrowserInterface *createResourceBrowser(
       QWidget *parentWidget) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall2 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall2>(taken[2]);
-      void * given = call(this, parentWidget, &handled);
-      if (handled) return static_cast<QDesignerResourceBrowserInterface *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall2 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerResourceBrowserInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QDialog *QDesignerLanguageExtension::createPromotionDialog(QDesignerF
@@ -115,12 +116,12 @@ public:
       QDesignerFormEditorInterface *formEditor,
       QWidget *parentWidget) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall3 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall3>(taken[3]);
-      void * given = call(this, formEditor, parentWidget, &handled);
-      if (handled) return static_cast<QDialog *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall3 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, formEditor, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QDialog *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QDialog *QDesignerLanguageExtension::createPromotionDialog(QDesignerF
@@ -133,40 +134,40 @@ public:
       QString *promoteToClassName,
       QWidget *parentWidget) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall4 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall4>(taken[4]);
-      void * given = call(this, formEditor, &promotableWidgetClassName, promoteToClassName, parentWidget, &handled);
-      if (handled) return static_cast<QDialog *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall4 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, formEditor, &promotableWidgetClassName, promoteToClassName, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QDialog *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QDesignerLanguageExtension::isLanguageResource(const QString
   //      &path) const
   bool isLanguageResource(const QString &path) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall5 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall5>(taken[5]);
-      bool given = call(this, &path, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall5 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QDesignerLanguageExtension::classNameOf(QObject *object)
   //      const
   QString classNameOf(QObject *object) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall6 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall6>(taken[6]);
-      QString * given = call(this, object, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall6 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, object, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  bool QDesignerLanguageExtension::signalMatchesSlot(const QString
@@ -175,42 +176,42 @@ public:
       const QString &signal,
       const QString &slot) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall7 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall7>(taken[7]);
-      bool given = call(this, &signal, &slot, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall7 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &signal, &slot, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QDesignerLanguageExtension::widgetBoxContents() const
   QString widgetBoxContents() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall8 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall8>(taken[8]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall8 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall8>(taken[8]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerLanguageExtension::uiExtension() const
   QString uiExtension() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerLanguageExtensionCall9 call = reinterpret_cast<CuteQDesignerLanguageExtensionCall9>(taken[9]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerLanguageExtensionCall9 cuteCall = reinterpret_cast<CuteQDesignerLanguageExtensionCall9>(taken[9]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -331,12 +332,6 @@ bool ritual_take_QDesignerLanguageExtension(
     void *call) {
   return static_cast<CuteQDesignerLanguageExtension *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerLanguageExtension, as QMetaType::fromType gives
 //      it

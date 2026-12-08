@@ -2,6 +2,7 @@
 //  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
 #include <QtNetwork/qhttpheaders.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  bool QHttpHeaderRangeSpec::isValid() const
 extern "C" Q_DECL_EXPORT
@@ -38,16 +39,6 @@ bool ritual_ZneRK20QHttpHeaderRangeSpecS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QHttpHeaderRangeSpec::~QHttpHeaderRangeSpec()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN20QHttpHeaderRangeSpecD1Ev(QHttpHeaderRangeSpec *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QHttpHeaderRangeSpec::QHttpHeaderRangeSpec()
 extern "C" Q_DECL_EXPORT
 QHttpHeaderRangeSpec *ritual_ZN20QHttpHeaderRangeSpecC1Ev() {
@@ -62,9 +53,11 @@ QHttpHeaderRangeSpec *ritual_ZN20QHttpHeaderRangeSpecC1ERKS_(
   return new QHttpHeaderRangeSpec(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
+//  QHttpHeaderRangeSpec::~QHttpHeaderRangeSpec()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QHttpHeaderRangeSpecD1Ev(QHttpHeaderRangeSpec *self) {
+  delete self;
+}
 
 //  reads the data member std::optional<qint64> QHttpHeaderRangeSpec::start
 extern "C" Q_DECL_EXPORT
@@ -105,12 +98,6 @@ void ritual_set_20QHttpHeaderRangeSpec3end(
     const long long *value) {
   self->end = value ? std::optional<qint64>(static_cast<qint64>(*value)) : std::optional<qint64>();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QHttpHeaderRangeSpec, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

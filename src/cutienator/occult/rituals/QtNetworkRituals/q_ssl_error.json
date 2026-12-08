@@ -20,13 +20,13 @@
     "ritual_ZNK9QSslError11errorStringEv": ["text", "address"],
     "ritual_ZNK9QSslError11certificateEv": ["address", "address"],
     "ritual_Zls6QDebugN9QSslError8SslErrorE": ["address", "address", "int"],
+    "ritual_meta_type_QSslError": ["address"],
+    "ritual_method_list_QSslError": ["address"],
     "ritual_list_make_QSslError": ["address"],
     "ritual_list_add_QSslError": ["nothing", "address", "address"],
     "ritual_list_size_QSslError": ["long long", "address"],
     "ritual_list_at_QSslError": ["address", "address", "long long"],
     "ritual_list_drop_QSslError": ["nothing", "address"],
-    "ritual_meta_type_QSslError": ["address"],
-    "ritual_method_list_QSslError": ["address"],
     "ritual_list_meta_type_QSslError": ["address"],
     "ritual_list_meta_sequence_QSslError": ["address"]
   }

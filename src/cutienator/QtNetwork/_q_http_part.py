@@ -14,7 +14,6 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -394,16 +393,3 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QHttpPart4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QList<QHttpPart>': the list of QHttpPart, which 'QList[QHttpPart]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QHttpPart.
-QList.createSpecialization(
-    QHttpPart, 'value',
-    make='ritual_list_make_QHttpPart',
-    add='ritual_list_add_QHttpPart',
-    size='ritual_list_size_QHttpPart',
-    at='ritual_list_at_QHttpPart',
-    drop='ritual_list_drop_QHttpPart',
-)

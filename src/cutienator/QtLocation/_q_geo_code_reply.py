@@ -10,9 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -51,9 +49,7 @@ class QGeoCodeReply(QObject):
   'errorString', 'viewport', 'locations', 'limit', 'offset', 'abort',
   'finished', 'aborted', 'errorOccurred', 'setError', 'setFinished',
   'setViewport', 'addLocation', 'setLocations', 'setLimit', 'setOffset'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QGeoCodeReply that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,28 +178,12 @@ class QGeoCodeReply(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QGeoCodeReply, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QGeoCodeReplyPrivate]:
-    """
-    Reads Qt's data member 'QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr'.
-    """
-    #  reads the data member QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr
-    address = self.uglySide.call('ritual_get_13QGeoCodeReply5d_ptr')
-    from . import QGeoCodeReplyPrivate
-    return QGeoCodeReplyPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -320,20 +300,6 @@ class QGeoCodeReply(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QGeoCodeReplyPrivate) -> None:
-    """
-    Writes Qt's data member 'QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QGeoCodeReplyPrivate
-    if not isinstance(value, (QGeoCodeReplyPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QGeoCodeReplyPrivate, NoneType)
-    #  writes the data member QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr
-    self.uglySide.call(
-        'ritual_set_13QGeoCodeReply5d_ptr', self._addressOf(value),
-    )
 
   @overload(Error, str)
   def setError(self, error: Error, errorString: str) -> None:
@@ -494,7 +460,7 @@ class QGeoCodeReply(QObject):
     self._noteCreation(QGeoCodeReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN13QGeoCodeReplyC1ENS_5ErrorERK7QStringP7QObject',
-        error.value, errorString, self._addressOf(parent, 'QObject'),
+        error.value, errorString, self._addressOf(parent),
     ))
 
   @overload()
@@ -517,7 +483,7 @@ class QGeoCodeReply(QObject):
     #  QGeoCodeReply::QGeoCodeReply(QObject *parent)
     self._noteCreation(QGeoCodeReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN13QGeoCodeReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

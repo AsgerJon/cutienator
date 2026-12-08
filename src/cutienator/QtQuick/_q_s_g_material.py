@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -39,16 +37,13 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSGMaterial that has a ritual and that Python can
   call so far, 6 names in all: 'type', 'createShader', 'compare', 'flags',
   'setFlag', 'viewCount'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSGMaterial that Python can read are
-  attributes, 2 in all: 'm_flags', 'm_reserved'; see the section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGMaterial::~QSGMaterial()': the destructor: Python never removes
     a C++ QSGMaterial.
-  - Qt's 'writes the data member void * QSGMaterial::m_reserved': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,37 +133,12 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGMaterial, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_flags = Field()
-  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_flags.GET
-  def _getM_flags(self) -> Flags:
-    """
-    Reads Qt's data member 'QSGMaterial::Flags QSGMaterial::m_flags'.
-    """
-    #  reads the data member Flags QSGMaterial::m_flags
-    return QSGMaterial.Flags(self.uglySide.call(
-        'ritual_get_11QSGMaterial7m_flags',
-    ))
-
-  @m_reserved.GET
-  def _getM_reserved(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QSGMaterial::m_reserved'.
-    """
-    #  reads the data member void * QSGMaterial::m_reserved
-    return self.uglySide.call('ritual_get_11QSGMaterial10m_reserved')
 
   @abstract
   def type(self) -> Optional[QSGMaterialType]:
@@ -267,17 +237,6 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_flags.SET
-  def _setM_flags(self, value: Flags) -> None:
-    """
-    Writes Qt's data member 'QSGMaterial::Flags QSGMaterial::m_flags'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QSGMaterial.Flags):
-      raise TypeException('m_flags', value, QSGMaterial.Flags)
-    #  writes the data member Flags QSGMaterial::m_flags
-    self.uglySide.call('ritual_set_11QSGMaterial7m_flags', value.value)
 
   @overload(Flags)
   @overload(Flags, bool)

@@ -19,7 +19,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QSet, QSysInfo
+from . import QSet, QSysInfo, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -370,39 +370,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     return QUuid._cuteOwning(address)
 
   @staticmethod
-  @overload(THIS, THIS)
-  def compareThreeWay_helper(lhs: QUuid, rhs: QUuid) -> Qt.strong_ordering:
-    """
-    Calls Qt's 'Qt::strong_ordering QUuid::compareThreeWay_helper(const QUuid
-    &lhs, const QUuid &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/quuid.html#compareThreeWay_helper
-
-    Parameters
-    ----------
-
-    lhs : QUuid
-      Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
-
-    rhs : QUuid
-      Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
-
-    Returns
-    -------
-
-    Qt.strong_ordering
-      A new cute Qt::strong_ordering around the copy Qt gave back. Python
-      owns it.
-    """
-    #  Qt::strong_ordering QUuid::compareThreeWay_helper(const QUuid &lhs,
-    #      const QUuid &rhs)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QUuid22compareThreeWay_helperERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-    return Qt.strong_ordering._cuteOwning(address)
-
-  @staticmethod
   def createUuid() -> QUuid:
     """
     Calls Qt's 'QUuid QUuid::createUuid()'.
@@ -499,25 +466,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     #  QUuid QUuid::createUuidV7()
     address = Rituals.callFrom('QtCore', 'ritual_ZN5QUuid12createUuidV7Ev')
     return QUuid._cuteOwning(address)
-
-  @staticmethod
-  @overload(Version)
-  def isKnownVersion(v: Version) -> bool:
-    """
-    Calls Qt's 'bool QUuid::isKnownVersion(Version v)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/quuid.html#isKnownVersion
-
-    Parameters
-    ----------
-
-    v : Version
-      Passed on as its number.
-    """
-    #  bool QUuid::isKnownVersion(Version v)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QUuid14isKnownVersionENS_7VersionE', v.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -985,25 +933,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(Qt.Initialization)
-  def __init__(self, text: Qt.Initialization) -> None:
-    """
-    Notes what was given, for Qt's 'QUuid::QUuid(Qt::Initialization a0)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/quuid.html#QUuid
-
-    Parameters
-    ----------
-
-    text : Qt.Initialization
-      Passed on as its number.
-    """
-    #  QUuid::QUuid(Qt::Initialization a0)
-    self._noteCreation(QUuid, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QUuidC1EN2Qt14InitializationE', text.value,
-    ))
-
   @overload()
   def __init__(self) -> None:
     """
@@ -1191,15 +1120,3 @@ class QUuid(CuteMixin, metaclass=MetaCute):
         "'QUuid.toUInt128' has no cute function yet. Qt's 'quint128 "
         "QUuid::toUInt128(QSysInfo::Endian order) const': gives a type "
         "Python has no way to take yet.")
-
-
-#  Qt's 'QSet<QUuid>': the set of QUuid, which 'QSet[QUuid]' gives. It is
-#  made here, so that there is one as soon as there can be a QUuid.
-QSet.createSpecialization(
-    QUuid, 'value',
-    make='ritual_qset_make_QUuid',
-    add='ritual_qset_add_QUuid',
-    size='ritual_qset_size_QUuid',
-    at='ritual_qset_at_QUuid',
-    drop='ritual_qset_drop_QUuid',
-)

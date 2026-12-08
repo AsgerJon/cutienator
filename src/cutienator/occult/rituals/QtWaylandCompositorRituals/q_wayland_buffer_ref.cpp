@@ -141,19 +141,7 @@ void ritual_ZN17QWaylandBufferRef18unlockNativeBufferEy(
   self->unlockNativeBuffer(handle);
 }
 
-//  QWaylandBufferRef::QWaylandBufferRef(QtWayland::ClientBuffer *buffer)
-extern "C" Q_DECL_EXPORT
-QWaylandBufferRef *ritual_ZN17QWaylandBufferRefC1EPN9QtWayland12ClientBufferE(
-    QtWayland::ClientBuffer *buffer) {
-  return new QWaylandBufferRef(buffer);
-}
 
-//  QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const
-extern "C" Q_DECL_EXPORT
-QtWayland::ClientBuffer *ritual_ZNK17QWaylandBufferRef6bufferEv(
-    const QWaylandBufferRef *self) {
-  return self->buffer();
-}
 
 //  bool operator==(const QWaylandBufferRef &lhs, const QWaylandBufferRef
 //      &rhs)
@@ -177,13 +165,6 @@ bool ritual_ZneRK17QWaylandBufferRefS1_(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member class QWaylandBufferRefPrivate *const
-//      QWaylandBufferRef::d
-extern "C" Q_DECL_EXPORT
-class QWaylandBufferRefPrivate *ritual_get_17QWaylandBufferRef1d(
-    QWaylandBufferRef *self) {
-  return self->d;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

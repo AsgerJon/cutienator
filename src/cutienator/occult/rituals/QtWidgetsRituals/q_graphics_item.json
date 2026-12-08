@@ -478,16 +478,11 @@
     "ritual_ZNK13QGraphicsItem9extensionERK8QVariant": [
       "address", "address", "address"
     ],
-    "ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_": [
-      "address", "address", "address"
-    ],
     "ritual_ZN13QGraphicsItem10addToIndexEv": ["nothing", "address"],
     "ritual_ZN13QGraphicsItem15removeFromIndexEv": ["nothing", "address"],
     "ritual_ZN13QGraphicsItem21prepareGeometryChangeEv": [
       "nothing", "address"
     ],
-    "ritual_ZN13QGraphicsItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QGraphicsItem6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsItem": ["bool", "address", "chars", "address"],
     "ritual_own_ZN13QGraphicsItem7advanceEi": ["nothing", "address", "int"],
     "ritual_own_ZNK13QGraphicsItem5shapeEv": ["address", "address"],

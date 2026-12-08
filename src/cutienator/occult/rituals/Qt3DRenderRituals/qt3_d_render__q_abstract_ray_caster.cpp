@@ -359,29 +359,8 @@ void ritual_ZN10Qt3DRender18QAbstractRayCaster17filterModeChangedENS0_10FilterMo
   self->filterModeChanged(filterMode);
 }
 
-//  Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(QAbstractRayCasterPriv
-//      ate &dd, QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAbstractRayCaster *ritual_ZN10Qt3DRender18QAbstractRayCasterC1ERNS_25QAbstractRayCasterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QAbstractRayCasterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QAbstractRayCaster(*dd, parent);
-}
 
-//  QAbstractRayCasterPrivate *Qt3DRender::QAbstractRayCaster::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAbstractRayCasterPrivate *ritual_ZN10Qt3DRender18QAbstractRayCaster6d_funcEv(
-    Qt3DRender::QAbstractRayCaster *self) {
-  return self->d_func();
-}
 
-//  const QAbstractRayCasterPrivate *Qt3DRender::QAbstractRayCaster::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QAbstractRayCasterPrivate *ritual_ZNK10Qt3DRender18QAbstractRayCaster6d_funcEv(
-    const Qt3DRender::QAbstractRayCaster *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QAbstractRayCaster, for the
 //      function named by the key

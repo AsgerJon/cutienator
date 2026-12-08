@@ -5,12 +5,6 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN35QOpcUaX509CertificateSigningRequest6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK35QOpcUaX509CertificateSigningRequest6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN35QOpcUaX509CertificateSigningRequestC1Ev": ["address"],
     "ritual_ZN35QOpcUaX509CertificateSigningRequestD1Ev": [
       "nothing", "address"
@@ -44,12 +38,6 @@
     ],
     "ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_": [
       "address", "address"
-    ],
-    "ritual_get_35QOpcUaX509CertificateSigningRequest5d_ptr": [
-      "address", "address"
-    ],
-    "ritual_set_35QOpcUaX509CertificateSigningRequest5d_ptr": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QOpcUaX509CertificateSigningRequest": ["address"]
   }

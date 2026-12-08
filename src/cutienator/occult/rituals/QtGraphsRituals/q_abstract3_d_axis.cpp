@@ -8,6 +8,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAbstract3DAxis that Python can take functions over in. Every QAbstract3DAxis
 //  Python makes is one. Each function below asks the Python
@@ -88,10 +89,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall0 call = reinterpret_cast<CuteQAbstract3DAxisCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall0 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +102,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall1 call = reinterpret_cast<CuteQAbstract3DAxisCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall1 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +115,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall2 call = reinterpret_cast<CuteQAbstract3DAxisCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall2 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +128,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall3 call = reinterpret_cast<CuteQAbstract3DAxisCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall3 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +141,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall4 call = reinterpret_cast<CuteQAbstract3DAxisCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall4 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +154,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall5 call = reinterpret_cast<CuteQAbstract3DAxisCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall5 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +167,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstract3DAxisCall6 call = reinterpret_cast<CuteQAbstract3DAxisCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstract3DAxisCall6 cuteCall = reinterpret_cast<CuteQAbstract3DAxisCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -256,36 +257,6 @@ QString *ritual_ZN15QAbstract3DAxis2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QAbstract3DAxis::tr(s, c, n));
-}
-
-//  QAbstract3DAxisPrivate *QAbstract3DAxis::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstract3DAxisPrivate *ritual_ZN15QAbstract3DAxis6d_funcEv(
-    QAbstract3DAxis *self) {
-  return self->d_func();
-}
-
-//  const QAbstract3DAxisPrivate *QAbstract3DAxis::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstract3DAxisPrivate *ritual_ZNK15QAbstract3DAxis6d_funcEv(
-    const QAbstract3DAxis *self) {
-  return self->d_func();
-}
-
-//  void QAbstract3DAxis::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QAbstract3DAxis24qt_qmlMarker_uncreatableEv(
-    QAbstract3DAxis *self) {
-  self->qt_qmlMarker_uncreatable();
-}
-
-//  QAbstract3DAxis::QAbstract3DAxis(QAbstract3DAxisPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstract3DAxis *ritual_ZN15QAbstract3DAxisC1ER22QAbstract3DAxisPrivateP7QObject(
-    QAbstract3DAxisPrivate *d,
-    QObject *parent) {
-  return new CuteQAbstract3DAxis(*d, parent);
 }
 
 //  QAbstract3DAxis::~QAbstract3DAxis()
@@ -652,16 +623,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QAbstract3DAxis_ptr(QList<QAbstract3DAxis *> *self) {
   delete self;
 }
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
 
 //  the QMetaType of QList<QAbstract3DAxis *>, as QMetaType::fromType gives
 //      it

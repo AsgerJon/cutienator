@@ -4,6 +4,7 @@
 #include <QtGui/qcolor.h>
 #include <QtGui/qbrush.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qmetatype.h>
 
 //  QPalette::QPalette()
 extern "C" Q_DECL_EXPORT
@@ -434,121 +435,6 @@ void ritual_ZN8QPalette14setResolveMaskEy(
   self->setResolveMask(mask);
 }
 
-//  void QPalette::setColorGroup(ColorGroup cr, const QBrush &windowText,
-//      const QBrush &button, const QBrush &light, const QBrush &dark, const
-//      QBrush &mid, const QBrush &text, const QBrush &bright_text, const
-//      QBrush &base, const QBrush &alternate_base, const QBrush &window,
-//      const QBrush &midlight, const QBrush &button_text, const QBrush
-//      &shadow, const QBrush &highlight, const QBrush &highlighted_text,
-//      const QBrush &link, const QBrush &link_visited)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QPalette13setColorGroupENS_10ColorGroupERK6QBrushS3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_(
-    QPalette *self,
-    QPalette::ColorGroup cr,
-    const QBrush *windowText,
-    const QBrush *button,
-    const QBrush *light,
-    const QBrush *dark,
-    const QBrush *mid,
-    const QBrush *text,
-    const QBrush *bright_text,
-    const QBrush *base,
-    const QBrush *alternate_base,
-    const QBrush *window,
-    const QBrush *midlight,
-    const QBrush *button_text,
-    const QBrush *shadow,
-    const QBrush *highlight,
-    const QBrush *highlighted_text,
-    const QBrush *link,
-    const QBrush *link_visited) {
-  self->setColorGroup(
-      cr,
-      *windowText,
-      *button,
-      *light,
-      *dark,
-      *mid,
-      *text,
-      *bright_text,
-      *base,
-      *alternate_base,
-      *window,
-      *midlight,
-      *button_text,
-      *shadow,
-      *highlight,
-      *highlighted_text,
-      *link,
-      *link_visited);
-}
-
-//  void QPalette::setColorGroup(ColorGroup cr, const QBrush &windowText,
-//      const QBrush &button, const QBrush &light, const QBrush &dark, const
-//      QBrush &mid, const QBrush &text, const QBrush &bright_text, const
-//      QBrush &base, const QBrush &alternate_base, const QBrush &window,
-//      const QBrush &midlight, const QBrush &button_text, const QBrush
-//      &shadow, const QBrush &highlight, const QBrush &highlighted_text,
-//      const QBrush &link, const QBrush &link_visited, const QBrush
-//      &toolTipBase, const QBrush &toolTipText)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QPalette13setColorGroupENS_10ColorGroupERK6QBrushS3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_S3_(
-    QPalette *self,
-    QPalette::ColorGroup cr,
-    const QBrush *windowText,
-    const QBrush *button,
-    const QBrush *light,
-    const QBrush *dark,
-    const QBrush *mid,
-    const QBrush *text,
-    const QBrush *bright_text,
-    const QBrush *base,
-    const QBrush *alternate_base,
-    const QBrush *window,
-    const QBrush *midlight,
-    const QBrush *button_text,
-    const QBrush *shadow,
-    const QBrush *highlight,
-    const QBrush *highlighted_text,
-    const QBrush *link,
-    const QBrush *link_visited,
-    const QBrush *toolTipBase,
-    const QBrush *toolTipText) {
-  self->setColorGroup(
-      cr,
-      *windowText,
-      *button,
-      *light,
-      *dark,
-      *mid,
-      *text,
-      *bright_text,
-      *base,
-      *alternate_base,
-      *window,
-      *midlight,
-      *button_text,
-      *shadow,
-      *highlight,
-      *highlighted_text,
-      *link,
-      *link_visited,
-      *toolTipBase,
-      *toolTipText);
-}
-
-//  void QPalette::init()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QPalette4initEv(QPalette *self) {
-  self->init();
-}
-
-//  void QPalette::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QPalette6detachEv(QPalette *self) {
-  self->detach();
-}
-
 //  QDataStream &operator<<(QDataStream &s, const QPalette &p)
 extern "C" Q_DECL_EXPORT
 QDataStream *ritual_ZlsR11QDataStreamRK8QPalette(
@@ -556,42 +442,6 @@ QDataStream *ritual_ZlsR11QDataStreamRK8QPalette(
     const QPalette *p) {
   return &(operator<<(*s, *p));
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QPalettePrivate * QPalette::d
-extern "C" Q_DECL_EXPORT
-QPalettePrivate *ritual_get_8QPalette1d(QPalette *self) {
-  return self->d;
-}
-
-//  writes the data member QPalettePrivate * QPalette::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_8QPalette1d(QPalette *self, QPalettePrivate *value) {
-  self->d = value;
-}
-
-//  reads the data member ColorGroup QPalette::currentGroup
-extern "C" Q_DECL_EXPORT
-QPalette::ColorGroup ritual_get_8QPalette12currentGroup(QPalette *self) {
-  return self->currentGroup;
-}
-
-//  writes the data member ColorGroup QPalette::currentGroup
-extern "C" Q_DECL_EXPORT
-void ritual_set_8QPalette12currentGroup(
-    QPalette *self,
-    QPalette::ColorGroup value) {
-  self->currentGroup = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QPalette, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

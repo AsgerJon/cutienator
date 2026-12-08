@@ -304,35 +304,9 @@ Qt3DCore::QEntity *ritual_ZNK8Qt3DCore7QEntity12parentEntityEv(
   return self->parentEntity();
 }
 
-//  Qt3DCore::QEntity::QEntity(QEntityPrivate &dd, QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QEntity *ritual_ZN8Qt3DCore7QEntityC1ERNS_14QEntityPrivateEPNS_5QNodeE(
-    Qt3DCore::QEntityPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DCore_QEntity(*dd, parent);
-}
 
-//  void Qt3DCore::QEntity::onParentChanged(QObject *a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore7QEntity15onParentChangedEP7QObject(
-    Qt3DCore::QEntity *self,
-    QObject *a0) {
-  self->onParentChanged(a0);
-}
 
-//  QEntityPrivate *Qt3DCore::QEntity::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QEntityPrivate *ritual_ZN8Qt3DCore7QEntity6d_funcEv(
-    Qt3DCore::QEntity *self) {
-  return self->d_func();
-}
 
-//  const QEntityPrivate *Qt3DCore::QEntity::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QEntityPrivate *ritual_ZNK8Qt3DCore7QEntity6d_funcEv(
-    const Qt3DCore::QEntity *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QEntity, for the function named
 //      by the key

@@ -78,12 +78,6 @@ bool ritual_ZNK13QCameraFormatneERKS_(
   return self->operator!=(*other);
 }
 
-//  QCameraFormat::QCameraFormat(QCameraFormatPrivate *p)
-extern "C" Q_DECL_EXPORT
-QCameraFormat *ritual_ZN13QCameraFormatC1EP20QCameraFormatPrivate(
-    QCameraFormatPrivate *p) {
-  return new QCameraFormat(p);
-}
 
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug a0, const QCameraFormat &a1)

@@ -940,40 +940,8 @@ bool ritual_ZgePKcRK10QStringRef(const char *s1, const QStringRef *s2) {
 }
 #endif
 
-//  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-//      const QChar *data2, qsizetype length2, Qt::CaseSensitivity cs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN10QStringRef14compare_helperEPK5QCharxS2_xN2Qt15CaseSensitivityE(
-    const QChar *data1,
-    qsizetype length1,
-    const QChar *data2,
-    qsizetype length2,
-    Qt::CaseSensitivity cs) {
-  return QStringRef::compare_helper(data1, length1, data2, length2, cs);
-}
 
-//  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-//      const char *data2, qsizetype length2, Qt::CaseSensitivity cs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN10QStringRef14compare_helperEPK5QCharxPKcxN2Qt15CaseSensitivityE(
-    const QChar *data1,
-    qsizetype length1,
-    const char *data2,
-    qsizetype length2,
-    Qt::CaseSensitivity cs) {
-  return QStringRef::compare_helper(data1, length1, data2, length2, cs);
-}
 
-//  int QStringRef::compare_helper(const QChar *data1, qsizetype length1,
-//      QLatin1String s2, Qt::CaseSensitivity cs)
-extern "C" Q_DECL_EXPORT
-int ritual_ZN10QStringRef14compare_helperEPK5QCharx13QLatin1StringN2Qt15CaseSensitivityE(
-    const QChar *data1,
-    qsizetype length1,
-    const QLatin1String *s2,
-    Qt::CaseSensitivity cs) {
-  return QStringRef::compare_helper(data1, length1, *s2, cs);
-}
 
 //  QStringRef::~QStringRef()
 extern "C" Q_DECL_EXPORT
@@ -1038,43 +1006,11 @@ QStringRef *ritual_ZN10QStringRefC1ERKS_(const QStringRef *other) {
   return new QStringRef(*other);
 }
 
-//  reads the data member const QString * QStringRef::m_string
-extern "C" Q_DECL_EXPORT
-const QString *ritual_get_10QStringRef8m_string(QStringRef *self) {
-  return self->m_string;
-}
 
-//  writes the data member const QString * QStringRef::m_string
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QStringRef8m_string(
-    QStringRef *self,
-    const QString *value) {
-  self->m_string = value;
-}
 
-//  reads the data member int QStringRef::m_position
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QStringRef10m_position(QStringRef *self) {
-  return self->m_position;
-}
 
-//  writes the data member int QStringRef::m_position
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QStringRef10m_position(QStringRef *self, int value) {
-  self->m_position = value;
-}
 
-//  reads the data member int QStringRef::m_size
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QStringRef6m_size(QStringRef *self) {
-  return self->m_size;
-}
 
-//  writes the data member int QStringRef::m_size
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QStringRef6m_size(QStringRef *self, int value) {
-  self->m_size = value;
-}
 
 //  Added by hand on 2026-12-07, for QStringView.__init__: the QStringView
 //  Qt's 'QStringView QStringRef::operator QStringView() const' gives,

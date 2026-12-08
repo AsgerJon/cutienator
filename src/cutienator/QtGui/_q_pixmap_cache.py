@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -85,8 +83,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPixmapCache::Key that has a ritual and that
-    Python can call so far, 5 names in all: '__eq__', '__ne__', 'swap',
-    'isValid', 'hash'. It can be made from Python, in 2 ways; see '__init__'.
+    Python can call so far, 4 names in all: '__eq__', '__ne__', 'swap',
+    'isValid'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -99,9 +97,11 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       C++ QPixmapCache::Key by it, and has no other use for it.
     - Qt's 'Key &QPixmapCache::Key::operator=(const Key &other)': assignment:
       Python binds a name and has no operator for it.
-    - Qt's 'reads the data member KeyData * QPixmapCache::Key::d': gives
-      'QPixmapCache::KeyData', which stands beside this class inside
-      'QPixmapCache' and cannot be named from here.
+
+    What has no ritual
+    ------------------
+
+    1 of the 11 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -154,22 +154,6 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       """
       #  bool QPixmapCache::Key::isValid() const
       return self.uglySide.call('ritual_ZNK12QPixmapCache3Key7isValidEv')
-
-    @overload(int)
-    def hash(self, seed: int) -> int:
-      """
-      Calls Qt's 'size_t QPixmapCache::Key::hash(size_t seed) const'.
-
-      Qt's own words: https://doc.qt.io/qt-6/qpixmapcache-key.html#hash
-
-      Parameters
-      ----------
-
-      seed : int
-        Passed on as it is.
-      """
-      #  size_t QPixmapCache::Key::hash(size_t seed) const
-      return self.uglySide.call('ritual_ZNK12QPixmapCache3Key4hashEm', seed)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,246 +311,6 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_ZN12QPixmapCache3Key4swapERS0_', self._addressOf(other),
       )
-
-  class KeyData(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QPixmapCache::KeyData: a plain Python object
-    standing in front of one C++ QPixmapCache::KeyData.
-
-    C++ hands a QPixmapCache::KeyData around as a copy, so every C++
-    QPixmapCache::KeyData behind a cute one is Python's own: it is removed,
-    by the ritual named in '__delete_ritual__', when the cute object goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QPixmapCache::KeyData yet. It can be made from
-    Python, in 2 ways; see '__init__'. The data members of Qt's
-    QPixmapCache::KeyData that Python can read are attributes, 4 in all:
-    'stringKey', 'isValid', 'key', 'ref'; see the section 'NAMESPACE'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QPixmapCache::KeyData::~KeyData()': the destructor: Python
-      removes its C++ QPixmapCache::KeyData by it, and has no other use for
-      it.
-
-    What to expect
-    --------------
-
-    - The C++ QPixmapCache::KeyData is created at the first use, not by
-      'QPixmapCache::KeyData(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QPixmapCache::KeyData back gives a copy the ritual
-      made for Python, in a new cute QPixmapCache::KeyData.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QPixmapCache::KeyData'
-
-    #  Qt's '~QPixmapCache::KeyData()'. Naming it makes this a value class:
-    #  Python owns every C++ QPixmapCache::KeyData behind a cute one, and
-    #  removes it by this ritual.
-    __delete_ritual__ = 'ritual_ZN12QPixmapCache7KeyDataD1Ev'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-    #  The data members of Qt's QPixmapCache::KeyData, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    stringKey = Field()
-    isValid = Field()
-    key = Field()
-    ref = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @stringKey.GET
-    def _getStringKey(self) -> str:
-      """
-      Reads Qt's data member 'QString QPixmapCache::KeyData::stringKey'.
-      """
-      #  reads the data member QString QPixmapCache::KeyData::stringKey
-      return self.uglySide.call(
-          'ritual_get_12QPixmapCache7KeyData9stringKey',
-      )
-
-    @isValid.GET
-    def _getIsValid(self) -> bool:
-      """
-      Reads Qt's data member 'bool QPixmapCache::KeyData::isValid'.
-      """
-      #  reads the data member bool QPixmapCache::KeyData::isValid
-      return self.uglySide.call('ritual_get_12QPixmapCache7KeyData7isValid')
-
-    @key.GET
-    def _getKey(self) -> int:
-      """
-      Reads Qt's data member 'int QPixmapCache::KeyData::key'.
-      """
-      #  reads the data member int QPixmapCache::KeyData::key
-      return self.uglySide.call('ritual_get_12QPixmapCache7KeyData3key')
-
-    @ref.GET
-    def _getRef(self) -> int:
-      """
-      Reads Qt's data member 'int QPixmapCache::KeyData::ref'.
-      """
-      #  reads the data member int QPixmapCache::KeyData::ref
-      return self.uglySide.call('ritual_get_12QPixmapCache7KeyData3ref')
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @stringKey.SET
-    def _setStringKey(self, value: str) -> None:
-      """
-      Writes Qt's data member 'QString QPixmapCache::KeyData::stringKey'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, str):
-        raise TypeException('stringKey', value, str)
-      #  writes the data member QString QPixmapCache::KeyData::stringKey
-      self.uglySide.call(
-          'ritual_set_12QPixmapCache7KeyData9stringKey', value,
-      )
-
-    @isValid.SET
-    def _setIsValid(self, value: bool) -> None:
-      """
-      Writes Qt's data member 'bool QPixmapCache::KeyData::isValid'. Anything
-      but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, bool):
-        raise TypeException('isValid', value, bool)
-      #  writes the data member bool QPixmapCache::KeyData::isValid
-      self.uglySide.call('ritual_set_12QPixmapCache7KeyData7isValid', value)
-
-    @key.SET
-    def _setKey(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int QPixmapCache::KeyData::key'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('key', value, int)
-      #  writes the data member int QPixmapCache::KeyData::key
-      self.uglySide.call('ritual_set_12QPixmapCache7KeyData3key', value)
-
-    @ref.SET
-    def _setRef(self, value: int) -> None:
-      """
-      Writes Qt's data member 'int QPixmapCache::KeyData::ref'. Anything but
-      what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('ref', value, int)
-      #  writes the data member int QPixmapCache::KeyData::ref
-      self.uglySide.call('ritual_set_12QPixmapCache7KeyData3ref', value)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> KeyData:
-      """
-      Gives a new QPixmapCache::KeyData made by Qt's copy constructor: a C++
-      QPixmapCache::KeyData of its own, which Python owns, holding what this
-      one holds.
-      """
-      return QPixmapCache.KeyData(self)
-
-    def __deepcopy__(self, memo: dict) -> KeyData:
-      """As '__copy__': C++ copies a QPixmapCache::KeyData whole."""
-      return QPixmapCache.KeyData(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's 'QPixmapCache::KeyData::KeyData()',
-      which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qpixmapcache-keydata.html#KeyData
-      """
-      #  QPixmapCache::KeyData::KeyData()
-      self._noteCreation(QPixmapCache.KeyData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN12QPixmapCache7KeyDataC1Ev',
-      ))
-
-    @overload(THIS)
-    def __init__(self, other: QPixmapCache.KeyData) -> None:
-      """
-      Notes what was given, for Qt's 'QPixmapCache::KeyData::KeyData(const
-      KeyData &other)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qpixmapcache-keydata.html#KeyData
-
-      Parameters
-      ----------
-
-      other : QPixmapCache.KeyData
-        Passed on as a value: Qt reads the C++ QPixmapCache::KeyData, which
-        stays Python's own.
-      """
-      #  QPixmapCache::KeyData::KeyData(const KeyData &other)
-      self._noteCreation(QPixmapCache.KeyData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN12QPixmapCache7KeyDataC1ERKS0_',
-          self._valueOf(other),
-      ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

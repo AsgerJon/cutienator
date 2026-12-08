@@ -45,12 +45,12 @@ class QLCDNumber(QFrame):
   -----------
 
   Every function of Qt's QLCDNumber that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'smallDecimalPoint',
+  call so far, 22 names in all: 'metaObject', 'tr', 'smallDecimalPoint',
   'digitCount', 'setDigitCount', 'checkOverflow', 'mode', 'setMode',
   'segmentStyle', 'setSegmentStyle', 'value', 'intValue', 'sizeHint',
   'display', 'setHexMode', 'setDecMode', 'setOctMode', 'setBinMode',
-  'setSmallDecimalPoint', 'overflow', 'event', 'paintEvent', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'setSmallDecimalPoint', 'overflow', 'event', 'paintEvent'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +61,11 @@ class QLCDNumber(QFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLCDNumber::~QLCDNumber()': the destructor: Python never removes a
     C++ QLCDNumber.
-  - Qt's 'const QLCDNumberPrivate *QLCDNumber::d_func() const': takes in
-    Python what 'QLCDNumberPrivate *QLCDNumber::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 36 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 36 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -612,19 +610,3 @@ class QLCDNumber(QFrame):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QLCDNumber10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QLCDNumberPrivate *QLCDNumber::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlcdnumber.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QLCDNumberPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QLCDNumberPrivate *QLCDNumber::d_func()
-    return self.uglySide.call('ritual_ZN10QLCDNumber6d_funcEv')

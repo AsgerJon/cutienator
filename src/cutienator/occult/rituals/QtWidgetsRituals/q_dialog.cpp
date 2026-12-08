@@ -7,6 +7,7 @@
 #include <QtWidgets/qdialog.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1231,15 +1232,6 @@ void ritual_ZN7QDialog6rejectEv(QDialog *self) {
   self->reject();
 }
 
-//  QDialog::QDialog(QDialogPrivate &a0, QWidget *parent, Qt::WindowFlags f)
-extern "C" Q_DECL_EXPORT
-QDialog *ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QDialogPrivate *a0,
-    QWidget *parent,
-    int f) {
-  return new CuteQDialog(*a0, parent, QFlags<Qt::WindowType>::fromInt(f));
-}
-
 //  void QDialog::keyPressEvent(QKeyEvent *a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN7QDialog13keyPressEventEP9QKeyEvent(
@@ -1297,18 +1289,6 @@ void ritual_ZN7QDialog14adjustPositionEP7QWidget(
     QDialog *self,
     QWidget *a0) {
   self->adjustPosition(a0);
-}
-
-//  QDialogPrivate *QDialog::d_func()
-extern "C" Q_DECL_EXPORT
-QDialogPrivate *ritual_ZN7QDialog6d_funcEv(QDialog *self) {
-  return self->d_func();
-}
-
-//  const QDialogPrivate *QDialog::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDialogPrivate *ritual_ZNK7QDialog6d_funcEv(const QDialog *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQDialog, for the function named by the

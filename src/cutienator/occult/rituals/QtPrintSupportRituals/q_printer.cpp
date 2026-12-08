@@ -252,17 +252,7 @@ public:
   }
 };
 
-//  QPrinterPrivate *QPrinter::d_func()
-extern "C" Q_DECL_EXPORT
-QPrinterPrivate *ritual_ZN8QPrinter6d_funcEv(QPrinter *self) {
-  return self->d_func();
-}
 
-//  const QPrinterPrivate *QPrinter::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPrinterPrivate *ritual_ZNK8QPrinter6d_funcEv(const QPrinter *self) {
-  return self->d_func();
-}
 
 //  QPrinter::QPrinter(PrinterMode mode)
 extern "C" Q_DECL_EXPORT

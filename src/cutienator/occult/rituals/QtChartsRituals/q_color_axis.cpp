@@ -89,10 +89,10 @@ public:
   //  AxisType QColorAxis::type() const
   QAbstractAxis::AxisType type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQColorAxisCall0 call = reinterpret_cast<CuteQColorAxisCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAbstractAxis::AxisType>(given);
+      int cuteHandled = 0;
+      CuteQColorAxisCall0 cuteCall = reinterpret_cast<CuteQColorAxisCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractAxis::AxisType>(cuteGiven);
     }
     return QColorAxis::type();
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQColorAxisCall1 call = reinterpret_cast<CuteQColorAxisCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQColorAxisCall1 cuteCall = reinterpret_cast<CuteQColorAxisCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -114,10 +114,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQColorAxisCall2 call = reinterpret_cast<CuteQColorAxisCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQColorAxisCall2 cuteCall = reinterpret_cast<CuteQColorAxisCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQColorAxisCall3 call = reinterpret_cast<CuteQColorAxisCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQColorAxisCall3 cuteCall = reinterpret_cast<CuteQColorAxisCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQColorAxisCall4 call = reinterpret_cast<CuteQColorAxisCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQColorAxisCall4 cuteCall = reinterpret_cast<CuteQColorAxisCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQColorAxisCall5 call = reinterpret_cast<CuteQColorAxisCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQColorAxisCall5 cuteCall = reinterpret_cast<CuteQColorAxisCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQColorAxisCall6 call = reinterpret_cast<CuteQColorAxisCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQColorAxisCall6 cuteCall = reinterpret_cast<CuteQColorAxisCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -179,10 +179,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQColorAxisCall7 call = reinterpret_cast<CuteQColorAxisCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQColorAxisCall7 cuteCall = reinterpret_cast<CuteQColorAxisCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -424,27 +424,6 @@ void ritual_ZN10QColorAxis16autoRangeChangedEb(
     QColorAxis *self,
     bool autoRange) {
   self->autoRangeChanged(autoRange);
-}
-
-//  QColorAxis::QColorAxis(QColorAxisPrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QColorAxis *ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject(
-    QColorAxisPrivate *d,
-    QObject *parent) {
-  return new CuteQColorAxis(*d, parent);
-}
-
-//  QColorAxisPrivate *QColorAxis::d_func()
-extern "C" Q_DECL_EXPORT
-QColorAxisPrivate *ritual_ZN10QColorAxis6d_funcEv(QColorAxis *self) {
-  return self->d_func();
-}
-
-//  const QColorAxisPrivate *QColorAxis::d_func() const
-extern "C" Q_DECL_EXPORT
-const QColorAxisPrivate *ritual_ZNK10QColorAxis6d_funcEv(
-    const QColorAxis *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQColorAxis, for the function named by

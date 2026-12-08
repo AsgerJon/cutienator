@@ -467,20 +467,7 @@ QString *ritual_ZN26QAbstractEventDispatcherV22trEPKcS1_i(
   return new QString(QAbstractEventDispatcherV2::tr(s, c, n));
 }
 
-//  QAbstractEventDispatcherPrivate *QAbstractEventDispatcherV2::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractEventDispatcherPrivate *ritual_ZN26QAbstractEventDispatcherV26d_funcEv(
-    QAbstractEventDispatcherV2 *self) {
-  return self->d_func();
-}
 
-//  const QAbstractEventDispatcherPrivate
-//      *QAbstractEventDispatcherV2::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractEventDispatcherPrivate *ritual_ZNK26QAbstractEventDispatcherV26d_funcEv(
-    const QAbstractEventDispatcherV2 *self) {
-  return self->d_func();
-}
 
 //  QAbstractEventDispatcherV2::~QAbstractEventDispatcherV2()
 extern "C" Q_DECL_EXPORT

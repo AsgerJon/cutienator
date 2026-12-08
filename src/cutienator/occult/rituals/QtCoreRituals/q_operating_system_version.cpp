@@ -52,11 +52,6 @@ bool ritual_ZNK23QOperatingSystemVersion11isAnyOfTypeESt16initializer_listINS_6O
   return self->isAnyOfType(*types);
 }
 
-//  QOperatingSystemVersion::QOperatingSystemVersion()
-extern "C" Q_DECL_EXPORT
-QOperatingSystemVersion *ritual_ZN23QOperatingSystemVersionC1Ev() {
-  return new QOperatingSystemVersion();
-}
 
 //  QOperatingSystemVersion::~QOperatingSystemVersion()
 extern "C" Q_DECL_EXPORT

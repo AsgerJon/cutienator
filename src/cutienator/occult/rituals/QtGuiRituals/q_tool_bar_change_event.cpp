@@ -4,6 +4,7 @@
 #if !defined(QT_NO_TOOLBAR)
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QToolBarChangeEvent that Python can take functions over in. Every QToolBarChangeEvent
 //  Python makes is one. Each function below asks the Python
@@ -36,10 +37,10 @@ public:
   //  QToolBarChangeEvent *QToolBarChangeEvent::clone() const
   QToolBarChangeEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQToolBarChangeEventCall0 call = reinterpret_cast<CuteQToolBarChangeEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QToolBarChangeEvent *>(given);
+      int cuteHandled = 0;
+      CuteQToolBarChangeEventCall0 cuteCall = reinterpret_cast<CuteQToolBarChangeEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QToolBarChangeEvent *>(cuteGiven);
     }
     return QToolBarChangeEvent::clone();
   }
@@ -48,10 +49,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQToolBarChangeEventCall1 call = reinterpret_cast<CuteQToolBarChangeEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQToolBarChangeEventCall1 cuteCall = reinterpret_cast<CuteQToolBarChangeEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -109,49 +110,17 @@ bool ritual_take_QToolBarChangeEvent(
   return static_cast<CuteQToolBarChangeEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QToolBarChangeEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QToolBarChangeEvent() {
+  return new QMetaType(QMetaType::fromType<QToolBarChangeEvent>());
+}
+
 //  QToolBarChangeEvent *QToolBarChangeEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QToolBarChangeEvent *ritual_own_ZNK19QToolBarChangeEvent5cloneEv(
     const QToolBarChangeEvent *self) {
   return self->QToolBarChangeEvent::clone();
-}
-
-#endif  // !defined(QT_NO_TOOLBAR)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_TOOLBAR)
-
-//  reads the data member bool QToolBarChangeEvent::m_toggle
-extern "C" Q_DECL_EXPORT
-bool ritual_get_19QToolBarChangeEvent8m_toggle(QToolBarChangeEvent *self) {
-  return self->m_toggle;
-}
-
-//  writes the data member bool QToolBarChangeEvent::m_toggle
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QToolBarChangeEvent8m_toggle(
-    QToolBarChangeEvent *self,
-    bool value) {
-  self->m_toggle = value;
-}
-
-#endif  // !defined(QT_NO_TOOLBAR)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_TOOLBAR)
-
-//  the QMetaType of QToolBarChangeEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QToolBarChangeEvent() {
-  return new QMetaType(QMetaType::fromType<QToolBarChangeEvent>());
 }
 
 #endif  // !defined(QT_NO_TOOLBAR)

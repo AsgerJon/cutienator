@@ -47,9 +47,9 @@ class QPrintPreviewWidget(QWidget):
   -----------
 
   Every function of Qt's QPrintPreviewWidget that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'tr', 'd_func',
-  'zoomFactor', 'orientation', 'viewMode', 'zoomMode', 'currentPage',
-  'pageCount', 'setVisible', 'print', 'zoomIn', 'zoomOut', 'setZoomFactor',
+  Python can call so far, 27 names in all: 'metaObject', 'tr', 'zoomFactor',
+  'orientation', 'viewMode', 'zoomMode', 'currentPage', 'pageCount',
+  'setVisible', 'print', 'zoomIn', 'zoomOut', 'setZoomFactor',
   'setOrientation', 'setViewMode', 'setZoomMode', 'setCurrentPage',
   'fitToWidth', 'fitInView', 'setLandscapeOrientation',
   'setPortraitOrientation', 'setSinglePageViewMode',
@@ -64,16 +64,13 @@ class QPrintPreviewWidget(QWidget):
     Qt's own inner workings.
   - Qt's 'int QPrintPreviewWidget::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()
-    const': takes in Python what 'QPrintPreviewWidgetPrivate
-    *QPrintPreviewWidget::d_func()' takes.
   - Qt's 'QPrintPreviewWidget::~QPrintPreviewWidget()': the destructor:
     Python never removes a C++ QPrintPreviewWidget.
 
   What has no ritual
   ------------------
 
-  2 of the 36 functions Qt declares: 2 not a gap.
+  4 of the 36 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -602,22 +599,6 @@ class QPrintPreviewWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprintpreviewwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPrintPreviewWidgetPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QPrintPreviewWidgetPrivate *QPrintPreviewWidget::d_func()
-    return self.uglySide.call('ritual_ZN19QPrintPreviewWidget6d_funcEv')
 
   def print(self) -> None:
     """

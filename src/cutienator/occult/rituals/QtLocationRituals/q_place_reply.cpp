@@ -93,10 +93,10 @@ public:
   //  Type QPlaceReply::type() const
   QPlaceReply::Type type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlaceReplyCall0 call = reinterpret_cast<CuteQPlaceReplyCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QPlaceReply::Type>(given);
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall0 cuteCall = reinterpret_cast<CuteQPlaceReplyCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceReply::Type>(cuteGiven);
     }
     return QPlaceReply::type();
   }
@@ -104,10 +104,10 @@ public:
   //  void QPlaceReply::abort()
   void abort() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlaceReplyCall1 call = reinterpret_cast<CuteQPlaceReplyCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall1 cuteCall = reinterpret_cast<CuteQPlaceReplyCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlaceReply::abort();
   }
@@ -116,10 +116,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlaceReplyCall2 call = reinterpret_cast<CuteQPlaceReplyCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall2 cuteCall = reinterpret_cast<CuteQPlaceReplyCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -129,10 +129,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlaceReplyCall3 call = reinterpret_cast<CuteQPlaceReplyCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall3 cuteCall = reinterpret_cast<CuteQPlaceReplyCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -142,10 +142,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlaceReplyCall4 call = reinterpret_cast<CuteQPlaceReplyCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall4 cuteCall = reinterpret_cast<CuteQPlaceReplyCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -155,10 +155,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlaceReplyCall5 call = reinterpret_cast<CuteQPlaceReplyCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall5 cuteCall = reinterpret_cast<CuteQPlaceReplyCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -168,10 +168,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlaceReplyCall6 call = reinterpret_cast<CuteQPlaceReplyCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall6 cuteCall = reinterpret_cast<CuteQPlaceReplyCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -181,10 +181,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlaceReplyCall7 call = reinterpret_cast<CuteQPlaceReplyCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall7 cuteCall = reinterpret_cast<CuteQPlaceReplyCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -194,10 +194,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlaceReplyCall8 call = reinterpret_cast<CuteQPlaceReplyCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlaceReplyCall8 cuteCall = reinterpret_cast<CuteQPlaceReplyCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -356,14 +356,6 @@ void ritual_ZN11QPlaceReply13errorOccurredENS_5ErrorERK7QString(
   self->errorOccurred(error, *errorString);
 }
 
-//  QPlaceReply::QPlaceReply(QPlaceReplyPrivate *a0, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QPlaceReply *ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject(
-    QPlaceReplyPrivate *a0,
-    QObject *parent) {
-  return new CuteQPlaceReply(a0, parent);
-}
-
 //  void QPlaceReply::setFinished(bool finished)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QPlaceReply11setFinishedEb(
@@ -410,22 +402,4 @@ QPlaceReply::Type ritual_own_ZNK11QPlaceReply4typeEv(
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QPlaceReply5abortEv(QPlaceReply *self) {
   self->QPlaceReply::abort();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
-extern "C" Q_DECL_EXPORT
-QPlaceReplyPrivate *ritual_get_11QPlaceReply5d_ptr(QPlaceReply *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QPlaceReplyPrivate * QPlaceReply::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QPlaceReply5d_ptr(
-    QPlaceReply *self,
-    QPlaceReplyPrivate *value) {
-  self->d_ptr = value;
 }

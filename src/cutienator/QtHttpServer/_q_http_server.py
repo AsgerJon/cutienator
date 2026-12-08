@@ -5,7 +5,7 @@ QHttpServer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtHttpServer/qhttpserver.h, Qt 6.12.0. Changes made here are lost, save
-#  '_createCallableObject', '_findSpecials', 'addAfterRequestHandler',
+#  '_createFunctor', '_findSpecials', 'addAfterRequestHandler',
 #  'createRouteHandler', 'responseImpl', 'route', 'routeImpl',
 #  'sendResponse', 'setMissingHandler', written by hand on 2026-12-06 and
 #  kept by hand; see bin/dev_tooling/by_hand.txt.
@@ -17,15 +17,14 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QtPrivate
+from ..QtCore import QObject
 from . import QAbstractHttpServer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
-  from . import QHttpServerPrivate, QHttpServerRequest, QHttpServerResponder
-  from . import QHttpServerRouter
+  from . import QHttpServerRequest, QHttpServerResponder, QHttpServerRouter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -210,42 +209,6 @@ class QHttpServer(QAbstractHttpServer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(QObject, NoneType)
-  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(NoneType, NoneType)
-  def setMissingHandlerImpl(
-      self,
-      context: Optional[QObject],
-      handler: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QHttpServer::setMissingHandlerImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *handler)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserver.html#setMissingHandlerImpl
-
-    Parameters
-    ----------
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    handler : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QHttpServer::setMissingHandlerImpl(const QObject *context,
-    #      QtPrivate::QSlotObjectBase *handler)
-    self.uglySide.call(
-        'ritual_ZN11QHttpServer21setMissingHandlerImplEPK7QObjectPN9QtPriva'
-        'te15QSlotObjectBaseE',
-        self._addressOf(context, 'QObject'), self._addressOf(handler,
-        'QtPrivate::QSlotObjectBase'),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +241,7 @@ class QHttpServer(QAbstractHttpServer):
     #  QHttpServer::QHttpServer(QObject *parent)
     self._noteCreation(QHttpServer, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN11QHttpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,24 +263,6 @@ class QHttpServer(QAbstractHttpServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHttpServerPrivate]:
-    """
-    Calls Qt's 'QHttpServerPrivate *QHttpServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpServerPrivate *QHttpServer::d_func()
-    address = self.uglySide.call('ritual_ZN11QHttpServer6d_funcEv')
-    from . import QHttpServerPrivate
-    return QHttpServerPrivate._cuteAt(address)
 
   def router(self) -> Optional[QHttpServerRouter]:
     """
@@ -346,42 +291,6 @@ class QHttpServer(QAbstractHttpServer):
     """
     #  void QHttpServer::clearMissingHandler()
     self.uglySide.call('ritual_ZN11QHttpServer19clearMissingHandlerEv')
-
-  @overload(QObject, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(QObject, NoneType)
-  @overload(NoneType, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(NoneType, NoneType)
-  def addAfterRequestHandlerImpl(
-      self,
-      context: Optional[QObject],
-      handler: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject
-    *context, QtPrivate::QSlotObjectBase *handler)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserver.html#addAfterRequestHandlerImpl
-
-    Parameters
-    ----------
-
-    context : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    handler : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QHttpServer::addAfterRequestHandlerImpl(const QObject *context,
-    #      QtPrivate::QSlotObjectBase *handler)
-    self.uglySide.call(
-        'ritual_ZN11QHttpServer26addAfterRequestHandlerImplEPK7QObjectPN9Qt'
-        'Private15QSlotObjectBaseE',
-        self._addressOf(context, 'QObject'), self._addressOf(handler,
-        'QtPrivate::QSlotObjectBase'),
-    )
 
   @overload(QHttpServerRequest, QHttpServerResponder)
   def handleRequest(
@@ -455,8 +364,8 @@ class QHttpServer(QAbstractHttpServer):
     Adds a handler Qt calls with each response before it is sent, as Qt's
     template 'void QHttpServer::addAfterRequestHandler(const ContextType
     *context, Handler &&handler)' does. Written by hand, as Qt's:
-    'addAfterRequestHandlerImpl' with a slot object that calls the
-    handler; see '_createCallableObject'.
+    a functor of C++ that calls the handler, on Qt's public template;
+    see '_createFunctor'.
 
     Qt calls the handler with the QHttpServerRequest and the
     QHttpServerResponse, which the handler changes in place:
@@ -506,35 +415,46 @@ class QHttpServer(QAbstractHttpServer):
       with the request and the response, or with the first of them.
       Nothing reaches C++ then.
     """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
     #  Asked first: a server or a context Qt has removed raises here,
-    #  before a slot object is made that Qt would never take.
+    #  before a functor is made that Qt would never take.
     self.uglySide.getAddress()
     context.uglySide.getAddress()
-    slot = QHttpServer._createCallableObject(
+    call, drop, key = QHttpServer._createFunctor(
         context, handler, ('request', 'response'))
     try:
-      self.addAfterRequestHandlerImpl(context, slot)
+      self.uglySide.call(
+          'ritual_cute_http_server_add_after_request_handler',
+          CuteMixin._addressOf(context, 'QObject'), call,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
     except NotImplementedError:
       #  No ritual here: Qt took nothing, and never lets go of it.
-      slot.destroyIfLastRef()
+      drop(key)
       raise
 
   @staticmethod
-  def _createCallableObject(
+  def _createFunctor(
       context: Optional[QObject],
       handler: Callable,
       shapes: Tuple[str, ...],
-  ) -> QtPrivate.QSlotObjectBase:
+  ) -> Tuple[int, Any, int]:
     """
-    Gives a new slot object of Qt that calls a function of Python, as Qt's
-    'QtPrivate::makeCallableObject<Prototype>(handler)' gives one that
-    calls a functor of C++. Written by hand, for 'setMissingHandler',
-    'addAfterRequestHandler' and 'routeImpl', on no ritual of its own: the
-    slot object is a QSlotObjectBase of Qt around one function of C, which
-    'ctypes' makes of a function of Python, once for all of them.
+    Holds a function of Python for a functor of C++ that Qt keeps, under a
+    new key, and gives what the hand rituals of 'setMissingHandler',
+    'addAfterRequestHandler' and QHttpServerRouterRule's constructor take
+    for it: the address of the function of C the functor calls, with the
+    key and what Qt hands the functor, laid out as for a slot; the function
+    of C that lets go of it, called with the key when the last copy of the
+    functor goes; and the key. Each ritual hands Qt's public template a
+    functor of C++ around these, as C++ hands it a lambda. Written by hand
+    on 2026-12-06, on a slot object of Qt, and on 2026-12-08 on Qt's public
+    templates (his decision of the day: Qt's public API alone); the two
+    functions of C are made once for all of them.
 
-    'shapes' says the prototype, what Qt hands the slot object in order,
-    and so what the handler is handed:
+    'shapes' says the prototype, what Qt hands the functor in order, and
+    so what the handler is handed:
 
     - 'match': a copy of Qt's QRegularExpressionMatch, which Python owns.
     - 'request': a copy of Qt's QHttpServerRequest, which Python owns.
@@ -552,11 +472,10 @@ class QHttpServer(QAbstractHttpServer):
     'context', read through the class as C++ writes '&Receiver::slot', or
     read through the context, is called on the context.
 
-    Qt owns the slot object once Qt is handed it, and Python holds the
-    handler exactly as long as Qt keeps the slot object: Qt says when it
-    removes it. The context is not held: as C++ holds the address of the
-    receiver, the slot object holds the address of the context, and finds
-    its cute object at each call. Qt calls a handler only while its
+    Python holds the handler exactly as long as Qt keeps the functor: the
+    last copy says when it goes. The context is not held: as C++ holds
+    the address of the receiver, Python holds the address of the context,
+    and finds its cute object at each call. Qt calls a handler only while its
     context lives. What the handler raises is kept by
     'Rituals.keepException' and raised where Python was; while an
     exception is kept, no handler is called.
@@ -573,6 +492,7 @@ class QHttpServer(QAbstractHttpServer):
     """
     import ctypes
     import inspect
+    import itertools
     from collections.abc import Callable
     import weakref
     from worktoy.waitaminute import TypeException
@@ -618,7 +538,7 @@ class QHttpServer(QAbstractHttpServer):
     del handler
 
     def call(args: int) -> None:
-      """Hands the handler what Qt hands the slot object: 'args' is where
+      """Hands the handler what Qt hands the functor: 'args' is where
       the addresses of it stand, after the place of a return value."""
       from ..QtCore import QRegularExpressionMatch
       from . import QHttpServerRequest, QHttpServerResponder
@@ -664,47 +584,40 @@ class QHttpServer(QAbstractHttpServer):
             #  Kept, to answer later: Python's own from here on.
             responder.uglySide.setDeleteRitual(dropRitual)
 
-    state = globals().get('__callable_objects__', None)
+    state = globals().get('__callable_functors__', None)
     if state is None:
       #  Made once and kept by the module, as C++ holds only addresses:
-      #  what each slot object calls, by the address of the slot object,
-      #  and the one function of C all of them have.
+      #  what each functor calls, by its key, the two functions of C all
+      #  of them have, and the counter the keys come from.
       held = dict()
 
-      def run(which: int, this: int, receiver: int, args: int,
-              ret: int) -> None:
-        """Qt's 'ImplFn' of every slot object made here: called with 0
-        to remove the slot object at 'this', with 1 to call it, and with
-        2 to compare it."""
+      def callForQt(key: int, args: int) -> None:
+        """Calls what the functor of 'key' stands for, with what Qt
+        hands it at 'args'; not while an exception is kept."""
         try:
-          if which == 1:
-            if not Rituals.hasKeptException():
-              held[this](args)
-          elif which == 0:
-            held.pop(this, None)
-            Rituals.callFrom(
-                'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev', this)
-          elif which == 2 and ret:
-            #  Qt compares slot objects to end a connection by a function
-            #  of C++, which none of these is.
-            ctypes.c_bool.from_address(ret).value = False
+          if not Rituals.hasKeptException():
+            run = held.get(key, None)
+            if run is not None:
+              run(args)
         except BaseException as exception:
           Rituals.keepException(exception)
 
-      implShape = ctypes.CFUNCTYPE(
-          None, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,
-          ctypes.c_void_p, ctypes.c_void_p)
+      def dropForQt(key: int) -> None:
+        """Lets go of what the functor of 'key' stands for, when its
+        last copy goes."""
+        held.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
       #  Of two threads asking at once, the second takes what the first
-      #  made.
-      state = globals().setdefault(
-          '__callable_objects__', (held, implShape(run)))
-    held, run = state
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE',
-        ctypes.cast(run, ctypes.c_void_p).value)
-    held[address] = call
-    return QtPrivate.QSlotObjectBase._cuteAt(address)
+      #  made: no function of C goes while Qt may hold its address.
+      state = globals().setdefault('__callable_functors__', (
+          held, callShape(callForQt), dropShape(dropForQt),
+          itertools.count(1)))
+    held, callForQt, dropForQt, keys = state
+    key = next(keys)
+    held[key] = call
+    return ctypes.cast(callForQt, ctypes.c_void_p).value, dropForQt, key
 
   @staticmethod
   def _findSpecials(viewTraits: Tuple[type, ...]) -> Tuple[type, ...]:
@@ -1002,7 +915,7 @@ class QHttpServer(QAbstractHttpServer):
     QHttpServerResponse, or what Qt makes one of, as text. One taking the
     responder answers by it and gives nothing; it may keep the responder
     and answer later. The request is a copy Python owns. See
-    'responseImpl' and '_createCallableObject'.
+    'responseImpl' and '_createFunctor'.
 
     Python holds the handler as long as Qt keeps the rule, which is until
     Qt removes the server; Qt calls it while the context lives. What it
@@ -1147,8 +1060,8 @@ class QHttpServer(QAbstractHttpServer):
     &pathPattern, QHttpServerRequest::Methods method, const ContextType
     *context, ViewHandler &&viewHandler)' does, the inner step of 'route'.
     Written by hand, in Python as Qt's lines: 'createRouteHandler', a
-    rule of 'Rule' made with a slot object that calls what that gave, see
-    '_createCallableObject', and 'addRule' of the router.
+    rule of 'Rule' made by Qt's public template constructor with what
+    that gave, see '_createFunctor', and 'addRule' of the router.
 
     The class of the rule and the classes of the parameters of the
     handler, which C++ writes as 'Rule' and 'ViewTraits' in angle
@@ -1173,8 +1086,9 @@ class QHttpServer(QAbstractHttpServer):
 
     Rule : type
       The class of the rule made: QHttpServerRouterRule, or a class
-      built on it, made as 'Rule(pathPattern, method, context, slot)'
-      with the QtPrivate.QSlotObjectBase Qt calls.
+      built on it, made as 'Rule(pathPattern, method, context, handler)'
+      with the handler 'createRouteHandler' gives, by Qt's public
+      template constructor.
 
     viewTraits : Tuple[type, ...]
       The class of each parameter of the handler, in order.
@@ -1204,33 +1118,25 @@ class QHttpServer(QAbstractHttpServer):
       or of a class built on it, and '%s' is neither."""
       raise TypeError(' '.join((infoSpec % Rule.__name__).split()))
     routerHandler = self.createRouteHandler(context, viewHandler, viewTraits)
-    #  Asked first, before a slot object is made that Qt would never
-    #  take: a parameter Qt reads no type of (Qt's static_assert
-    #  "ViewHandler arguments are in the wrong order or not supported"),
-    #  and a server or a context Qt has removed, raise here.
+    #  Asked first, before a functor is made that Qt would never take: a
+    #  parameter Qt reads no type of (Qt's static_assert "ViewHandler
+    #  arguments are in the wrong order or not supported"), and a server
+    #  or a context Qt has removed, raise here.
     for cls in viewTraits:
       QHttpServerRouterRule._findMetaType(cls)
     router = self.router()
     context.uglySide.getAddress()
-    slot = QHttpServer._createCallableObject(
-        None, routerHandler, ('match', 'request', 'responder'))
-    try:
-      #  As Qt's 'std::make_unique<Rule>(pathPattern, method, context,
-      #  std::move(routerHandler))'. The C++ rule is made at the second
-      #  line, and the slot object is its own from there on.
-      rule = Rule(pathPattern, method, context, slot)
-      ruleAddress = rule.uglySide.getAddress()
-    except BaseException:
-      #  No rule was made: Qt took no slot object, and never lets go of
-      #  it.
-      slot.destroyIfLastRef()
-      raise
+    #  As Qt's 'std::make_unique<Rule>(pathPattern, method, context,
+    #  std::move(routerHandler))', on Qt's public template constructor,
+    #  which makes the C++ rule at once; it holds the handler from there.
+    rule = Rule(pathPattern, method, context, routerHandler)
+    ruleAddress = rule.uglySide.getAddress()
     try:
       return router.addRule(rule, viewHandler, viewTraits)
     except (NotImplementedError, ValueError):
       #  No ritual here, or more parameters than it takes: raised before
-      #  Qt took the rule. The one made above goes, and its slot object
-      #  and the handler with it.
+      #  Qt took the rule. The one made above goes, and its functor and
+      #  the handler with it.
       Rituals.callFrom(
           'QtHttpServer', 'ritual_ZN21QHttpServerRouterRuleD1Ev',
           ruleAddress)
@@ -1367,8 +1273,8 @@ class QHttpServer(QAbstractHttpServer):
     Sets the handler of the requests no route takes, as Qt's template
     'void QHttpServer::setMissingHandler(const ContextType *context,
     Handler &&handler)' does. Written by hand, as Qt's:
-    'setMissingHandlerImpl' with a slot object that calls the handler; see
-    '_createCallableObject'.
+    a functor of C++ that calls the handler, on Qt's public template; see
+    '_createFunctor'.
 
     Qt calls the handler with the QHttpServerRequest and the
     QHttpServerResponder, by which the handler answers:
@@ -1416,15 +1322,21 @@ class QHttpServer(QAbstractHttpServer):
       with the request and the responder, or with the first of them.
       Nothing reaches C++ then.
     """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
     #  Asked first: a server or a context Qt has removed raises here,
-    #  before a slot object is made that Qt would never take.
+    #  before a functor is made that Qt would never take.
     self.uglySide.getAddress()
     context.uglySide.getAddress()
-    slot = QHttpServer._createCallableObject(
+    call, drop, key = QHttpServer._createFunctor(
         context, handler, ('request', 'responder'))
     try:
-      self.setMissingHandlerImpl(context, slot)
+      self.uglySide.call(
+          'ritual_cute_http_server_set_missing_handler',
+          CuteMixin._addressOf(context, 'QObject'), call,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
     except NotImplementedError:
       #  No ritual here: Qt took nothing, and never lets go of it.
-      slot.destroyIfLastRef()
+      drop(key)
       raise

@@ -42,6 +42,7 @@
     ],
     "ritual_ZN11QIconEngineC1ERKS_": ["address", "address"],
     "ritual_take_QIconEngine": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QIconEngine": ["address"],
     "ritual_own_ZN11QIconEngine10actualSizeERK5QSizeN5QIcon4ModeENS3_5StateE": [
       "address", "address", "address", "int", "int"
     ],
@@ -55,14 +56,6 @@
       "nothing", "address", "text", "address", "int", "int"
     ],
     "ritual_own_ZNK11QIconEngine3keyEv": ["text", "address"],
-    "ritual_own_ZN11QIconEngine8iconNameEv": ["text", "address"],
-    "ritual_own_ZN11QIconEngine6isNullEv": ["bool", "address"],
-    "ritual_own_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd": [
-      "address", "address", "address", "int", "int", "double"
-    ],
-    "ritual_own_ZN11QIconEngine12virtual_hookEiPv": [
-      "nothing", "address", "int", "address"
-    ],
     "ritual_own_ZN11QIconEngine4readER11QDataStream": [
       "bool", "address", "address"
     ],
@@ -72,6 +65,13 @@
     "ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
       "address", "address", "int", "int"
     ],
-    "ritual_meta_type_QIconEngine": ["address"]
+    "ritual_own_ZN11QIconEngine8iconNameEv": ["text", "address"],
+    "ritual_own_ZN11QIconEngine6isNullEv": ["bool", "address"],
+    "ritual_own_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd": [
+      "address", "address", "address", "int", "int", "double"
+    ],
+    "ritual_own_ZN11QIconEngine12virtual_hookEiPv": [
+      "nothing", "address", "int", "address"
+    ]
   }
 }

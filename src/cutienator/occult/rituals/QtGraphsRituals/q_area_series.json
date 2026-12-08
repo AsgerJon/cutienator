@@ -48,14 +48,6 @@
     "ritual_ZN11QAreaSeries14setLowerSeriesEP9QXYSeries": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK11QAreaSeries8gradientEv": ["address", "address"],
-    "ritual_ZN11QAreaSeries11setGradientEP19QQuickShapeGradient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZNK11QAreaSeries16selectedGradientEv": ["address", "address"],
-    "ritual_ZN11QAreaSeries19setSelectedGradientEP19QQuickShapeGradient": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN11QAreaSeries12colorChangedE6QColor": [
       "nothing", "address", "address"
     ],
@@ -72,12 +64,6 @@
     "ritual_ZN11QAreaSeries15selectedChangedEv": ["nothing", "address"],
     "ritual_ZN11QAreaSeries18upperSeriesChangedEv": ["nothing", "address"],
     "ritual_ZN11QAreaSeries18lowerSeriesChangedEv": ["nothing", "address"],
-    "ritual_ZN11QAreaSeries15gradientChangedEP19QQuickShapeGradient": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN11QAreaSeries23selectedGradientChangedEP19QQuickShapeGradient": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN11QAreaSeries7clickedE6QPoint": [
       "nothing", "address", "address"
     ],
@@ -90,11 +76,6 @@
     "ritual_ZN11QAreaSeries8releasedE6QPoint": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QAreaSeriesC1ER18QAreaSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN11QAreaSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QAreaSeries6d_funcEv": ["address", "address"],
     "ritual_take_QAreaSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAreaSeries": ["address"],
     "ritual_own_ZNK11QAreaSeries4typeEv": ["int", "address"]

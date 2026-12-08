@@ -4,7 +4,6 @@
     "QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev": ["address"],
     "ritual_ZN10QQuickItem19UpdatePaintNodeDataD1Ev": ["nothing", "address"],
     "ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_": [
       "address", "address"

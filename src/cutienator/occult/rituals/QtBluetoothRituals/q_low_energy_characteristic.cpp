@@ -117,37 +117,9 @@ bool ritual_ZNK24QLowEnergyCharacteristic7isValidEv(
   return self->isValid();
 }
 
-//  QLowEnergyHandle QLowEnergyCharacteristic::handle() const
-extern "C" Q_DECL_EXPORT
-QLowEnergyHandle ritual_ZNK24QLowEnergyCharacteristic6handleEv(
-    const QLowEnergyCharacteristic *self) {
-  return self->handle();
-}
 
-//  QLowEnergyHandle QLowEnergyCharacteristic::attributeHandle() const
-extern "C" Q_DECL_EXPORT
-QLowEnergyHandle ritual_ZNK24QLowEnergyCharacteristic15attributeHandleEv(
-    const QLowEnergyCharacteristic *self) {
-  return self->attributeHandle();
-}
 
-//  QLowEnergyCharacteristic::QLowEnergyCharacteristic(QSharedPointer<QLowEne
-//      rgyServicePrivate> p, QLowEnergyHandle handle)
-extern "C" Q_DECL_EXPORT
-QLowEnergyCharacteristic *ritual_ZN24QLowEnergyCharacteristicC1E14QSharedPointerI24QLowEnergyServicePrivateEt(
-    const QSharedPointer<QLowEnergyServicePrivate> *p,
-    QLowEnergyHandle handle) {
-  return new QLowEnergyCharacteristic(*p, handle);
-}
 
-//  bool QLowEnergyCharacteristic::equals(const QLowEnergyCharacteristic &a,
-//      const QLowEnergyCharacteristic &b)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QLowEnergyCharacteristic6equalsERKS_S1_(
-    const QLowEnergyCharacteristic *a,
-    const QLowEnergyCharacteristic *b) {
-  return QLowEnergyCharacteristic::equals(*a, *b);
-}
 
 //  QList<QLowEnergyCharacteristic>::QList()
 extern "C" Q_DECL_EXPORT
@@ -191,22 +163,7 @@ void ritual_list_drop_QLowEnergyCharacteristic(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QLowEnergyCharacteristicPrivate *
-//      QLowEnergyCharacteristic::data
-extern "C" Q_DECL_EXPORT
-QLowEnergyCharacteristicPrivate *ritual_get_24QLowEnergyCharacteristic4data(
-    QLowEnergyCharacteristic *self) {
-  return self->data;
-}
 
-//  writes the data member QLowEnergyCharacteristicPrivate *
-//      QLowEnergyCharacteristic::data
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QLowEnergyCharacteristic4data(
-    QLowEnergyCharacteristic *self,
-    QLowEnergyCharacteristicPrivate *value) {
-  self->data = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -215,22 +172,7 @@ void ritual_set_24QLowEnergyCharacteristic4data(
 #include <QtBluetooth/QtBluetooth>
 #include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
-//  reads the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyCharacteristic::d_ptr
-extern "C" Q_DECL_EXPORT
-QSharedPointer<QLowEnergyServicePrivate> *ritual_get_24QLowEnergyCharacteristic5d_ptr(
-    QLowEnergyCharacteristic *self) {
-  return new QSharedPointer<QLowEnergyServicePrivate>(self->d_ptr);
-}
 
-//  writes the data member QSharedPointer<QLowEnergyServicePrivate>
-//      QLowEnergyCharacteristic::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QLowEnergyCharacteristic5d_ptr(
-    QLowEnergyCharacteristic *self,
-    const QSharedPointer<QLowEnergyServicePrivate> *value) {
-  self->d_ptr = value ? *value : QSharedPointer<QLowEnergyServicePrivate>();
-}
 
 //  a QSharedPointer<QLowEnergyServicePrivate> Python holds (get)
 extern "C" Q_DECL_EXPORT

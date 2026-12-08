@@ -41,12 +41,12 @@ class QRenderTargetOutput(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderTargetOutput that has a ritual
-  and that Python can call so far, 18 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 17 names in all: 'metaObject', 'tr',
   'attachmentPoint', 'texture', 'mipLevel', 'layer', 'face',
   'setAttachmentPoint', 'setTexture', 'setMipLevel', 'setLayer', 'setFace',
   'attachmentPointChanged', 'textureChanged', 'mipLevelChanged',
-  'layerChanged', 'faceChanged', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'layerChanged', 'faceChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +57,11 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderTargetOutput::~QRenderTargetOutput()': the
     destructor: Python never removes a C++ Qt3DRender::QRenderTargetOutput.
-  - Qt's 'const QRenderTargetOutputPrivate
-    *Qt3DRender::QRenderTargetOutput::d_func() const': takes in Python what
-    'QRenderTargetOutputPrivate *Qt3DRender::QRenderTargetOutput::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  5 of the 26 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -114,19 +110,6 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     DepthStencil = Kee[int](18)
     Left = Kee[int](19)
     Right = Kee[int](20)
-
-  #  Qt's 'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>': the list
-  #  of Qt3DRender::QRenderTargetOutput::AttachmentPoint, which
-  #  'QList[AttachmentPoint]' gives. It is made here, so that there is one as
-  #  soon as there can be a Qt3DRender::QRenderTargetOutput::AttachmentPoint.
-  QList.createSpecialization(
-      AttachmentPoint, 'enum',
-      make='ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
-      add='ritual_list_add_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
-      size='ritual_list_size_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
-      at='ritual_list_at_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
-      drop='ritual_list_drop_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
-  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,43 +461,6 @@ class QRenderTargetOutput(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'])
-  @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QRenderTargetOutputPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(
-    QRenderTargetOutputPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendertargetoutput.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QRenderTargetOutputPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(
-    #      QRenderTargetOutputPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QRenderTargetOutput, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender19QRenderTargetOutputC1ERNS_26QRenderTargetOu'
-        'tputPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -655,27 +601,6 @@ class QRenderTargetOutput(Qt3DCore.QNode):
         'ractTexture11CubeMapFaceE',
         face.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QRenderTargetOutputPrivate]:
-    """
-    Calls Qt's 'QRenderTargetOutputPrivate
-    *Qt3DRender::QRenderTargetOutput::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qrendertargetoutput.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QRenderTargetOutputPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QRenderTargetOutputPrivate *Qt3DRender::QRenderTargetOutput::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender19QRenderTargetOutput6d_funcEv',
-    )
-    return Qt3DRender.QRenderTargetOutputPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DRender::QRenderTargetOutput *>': the list of

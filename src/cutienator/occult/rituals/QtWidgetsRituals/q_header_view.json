@@ -191,9 +191,6 @@
     "ritual_ZN11QHeaderView24sectionsAboutToBeRemovedERK11QModelIndexii": [
       "nothing", "address", "address", "int", "int"
     ],
-    "ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7QWidget": [
-      "address", "address", "int", "address"
-    ],
     "ritual_ZN11QHeaderView10initializeEv": ["nothing", "address"],
     "ritual_ZN11QHeaderView18initializeSectionsEv": ["nothing", "address"],
     "ritual_ZN11QHeaderView18initializeSectionsEii": [
@@ -269,8 +266,6 @@
     "ritual_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QHeaderView6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QHeaderView6d_funcEv": ["address", "address"],
     "ritual_take_QHeaderView": ["bool", "address", "chars", "address"],
     "ritual_method_list_QHeaderView": ["address"],
     "ritual_own_ZN11QHeaderView8setModelEP18QAbstractItemModel": [
@@ -318,6 +313,9 @@
     "ritual_own_ZN11QHeaderView16scrollContentsByEii": [
       "nothing", "address", "int", "int"
     ],
+    "ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
+    ],
     "ritual_own_ZN11QHeaderView12rowsInsertedERK11QModelIndexii": [
       "nothing", "address", "address", "int", "int"
     ],
@@ -333,6 +331,9 @@
     "ritual_own_ZNK11QHeaderView13isIndexHiddenERK11QModelIndex": [
       "bool", "address", "address"
     ],
+    "ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "address", "address", "int", "int"
+    ],
     "ritual_own_ZN11QHeaderView12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE": [
       "nothing", "address", "address", "int"
     ],
@@ -344,12 +345,6 @@
     ],
     "ritual_own_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame": [
       "nothing", "address", "address"
-    ],
-    "ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
-      "address", "address", "int", "int"
-    ],
-    "ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
-      "nothing", "address", "address", "address", "address"
     ]
   }
 }

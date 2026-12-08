@@ -9,25 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
-
-from ..cute import WAIT
-from ..occult import Rituals
 from ..QtCore import QObject
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDBusAbstractInterfacePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDBusAbstractInterfacePrivate = WAIT['QDBusAbstractInterfacePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDBusAbstractInterfaceBase(QObject):
@@ -41,19 +23,19 @@ class QDBusAbstractInterfaceBase(QObject):
   What exists
   -----------
 
-  Every function of Qt's QDBusAbstractInterfaceBase that has a ritual and
-  that Python can call so far, 1 name in all: 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  No function of Qt's QDBusAbstractInterfaceBase yet. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'int QDBusAbstractInterfaceBase::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QDBusAbstractInterfacePrivate
-    *QDBusAbstractInterfaceBase::d_func() const': takes in Python what
-    'QDBusAbstractInterfacePrivate *QDBusAbstractInterfaceBase::d_func()'
-    takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 4 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,42 +93,6 @@ class QDBusAbstractInterfaceBase(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QDBusAbstractInterfacePrivate, QObject)
-  @overload(QDBusAbstractInterfacePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QDBusAbstractInterfacePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusAbstractInterfaceBase::QDBusAbstractInterfaceBase(
-    QDBusAbstractInterfacePrivate &dd, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusabstractinterfacebase.html
-
-    Parameters
-    ----------
-
-    dd : QDBusAbstractInterfacePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusAbstractInterfaceBase::QDBusAbstractInterfaceBase(
-    #      QDBusAbstractInterfacePrivate &dd, QObject *parent)
-    self._noteCreation(QDBusAbstractInterfaceBase, lambda: Rituals.callFrom(
-        'QtDBus',
-        'ritual_ZN26QDBusAbstractInterfaceBaseC1ER29QDBusAbstractInterfaceP'
-        'rivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,25 +112,3 @@ class QDBusAbstractInterfaceBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QDBusAbstractInterfacePrivate]:
-    """
-    Calls Qt's 'QDBusAbstractInterfacePrivate
-    *QDBusAbstractInterfaceBase::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusabstractinterfacebase.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDBusAbstractInterfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDBusAbstractInterfacePrivate *QDBusAbstractInterfaceBase::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QDBusAbstractInterfaceBase6d_funcEv',
-    )
-    from . import QDBusAbstractInterfacePrivate
-    return QDBusAbstractInterfacePrivate._cuteAt(address)

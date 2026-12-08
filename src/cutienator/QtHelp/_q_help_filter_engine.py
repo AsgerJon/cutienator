@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,12 +19,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QVersionNumber
-  from . import QHelpCollectionHandler, QHelpEngineCore, QHelpFilterData
+  from . import QHelpEngineCore, QHelpFilterData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QHelpCollectionHandler = WAIT['QHelpCollectionHandler']
   QHelpEngineCore = WAIT['QHelpEngineCore']
   QHelpFilterData = WAIT['QHelpFilterData']
 
@@ -46,14 +44,12 @@ class QHelpFilterEngine(QObject):
   -----------
 
   Every function of Qt's QHelpFilterEngine that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr',
+  can call so far, 15 names in all: 'metaObject', 'tr',
   'namespaceToComponent', 'namespaceToVersion', 'filters', 'activeFilter',
   'setActiveFilter', 'availableComponents', 'availableVersions',
   'filterData', 'setFilterData', 'removeFilter', 'namespacesForFilter',
-  'indices', 'filterActivated', 'setCollectionHandler'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QHelpFilterEngine that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  'indices', 'filterActivated'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +60,11 @@ class QHelpFilterEngine(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpFilterEngine::~QHelpFilterEngine()': the destructor: Python
     never removes a C++ QHelpFilterEngine.
-  - Qt's 'writes the data member QHelpFilterEnginePrivate *
-    QHelpFilterEngine::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  3 of the 23 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -157,26 +150,12 @@ class QHelpFilterEngine(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHelpFilterEngine, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QHelpFilterEnginePrivate * QHelpFilterEngine::d'.
-    """
-    #  reads the data member QHelpFilterEnginePrivate * QHelpFilterEngine::d
-    return self.uglySide.call('ritual_get_17QHelpFilterEngine1d')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -470,35 +449,6 @@ class QHelpFilterEngine(QObject):
         'ritual_ZN17QHelpFilterEngine13setFilterDataERK7QStringRK15QHelpFil'
         'terData',
         filterName, self._valueOf(filterData),
-    )
-
-  @overload(QHelpCollectionHandler)
-  @overload(NoneType)
-  def setCollectionHandler(
-      self,
-      collectionHandler: Optional[QHelpCollectionHandler],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QHelpFilterEngine::setCollectionHandler(QHelpCollectionHandler
-    *collectionHandler)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpfilterengine.html#setCollectionHandler
-
-    Parameters
-    ----------
-
-    collectionHandler : Optional[QHelpCollectionHandler]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QHelpFilterEngine::setCollectionHandler(QHelpCollectionHandler
-    #      *collectionHandler)
-    self.uglySide.call(
-        'ritual_ZN17QHelpFilterEngine20setCollectionHandlerEP22QHelpCollect'
-        'ionHandler',
-        self._addressOf(collectionHandler),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

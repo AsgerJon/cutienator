@@ -3,8 +3,6 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender12QTextureData6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender12QTextureData6d_funcEv": ["address", "address"],
     "ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_": ["address", "address"],
     "ritual_ZN10Qt3DRender12QTextureDataC1Ev": ["address"],
     "ritual_ZN10Qt3DRender12QTextureDataD1Ev": ["nothing", "address"],

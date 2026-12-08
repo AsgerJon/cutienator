@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream
-  from . import QGeoCirclePrivate, QGeoCoordinate
+  from . import QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,9 +45,9 @@ class QGeoCircle(QGeoShape):
   -----------
 
   Every function of Qt's QGeoCircle that has a ritual and that Python can
-  call so far, 10 names in all: 'setCenter', 'center', 'setRadius', 'radius',
-  'translate', 'translated', 'extendCircle', 'toString', 'd_func',
-  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
+  call so far, 9 names in all: 'setCenter', 'center', 'setRadius', 'radius',
+  'translate', 'translated', 'extendCircle', 'toString', '__rlshift__'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,15 +56,13 @@ class QGeoCircle(QGeoShape):
     QGeoCircle by it, and has no other use for it.
   - Qt's 'QGeoCircle &QGeoCircle::operator=(const QGeoCircle &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QGeoCirclePrivate *QGeoCircle::d_func() const': takes in
-    Python what 'QGeoCirclePrivate *QGeoCircle::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoCircle &circle)':
     an operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  3 of the 21 functions Qt declares: 3 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -439,21 +437,3 @@ class QGeoCircle(QGeoShape):
         'ritual_ZN10QGeoCircle12extendCircleERK14QGeoCoordinate',
         self._valueOf(coordinate),
     )
-
-  def d_func(self) -> Optional[QGeoCirclePrivate]:
-    """
-    Calls Qt's 'QGeoCirclePrivate *QGeoCircle::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoCirclePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoCirclePrivate *QGeoCircle::d_func()
-    address = self.uglySide.call('ritual_ZN10QGeoCircle6d_funcEv')
-    from . import QGeoCirclePrivate
-    return QGeoCirclePrivate._cuteAt(address)

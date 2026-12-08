@@ -781,19 +781,7 @@ QByteArray *ritual_ZN14QAbstractOAuth20generateRandomStringEh(
   return new QByteArray(QAbstractOAuth::generateRandomString(length));
 }
 
-//  QAbstractOAuthPrivate *QAbstractOAuth::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractOAuthPrivate *ritual_ZN14QAbstractOAuth6d_funcEv(
-    QAbstractOAuth *self) {
-  return self->d_func();
-}
 
-//  const QAbstractOAuthPrivate *QAbstractOAuth::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractOAuthPrivate *ritual_ZNK14QAbstractOAuth6d_funcEv(
-    const QAbstractOAuth *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractOAuth, for the function named
 //      by the key
@@ -848,14 +836,6 @@ void ritual_own_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiM
 
 #if !defined(QT_NO_HTTP)
 
-//  QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractOAuth *ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject(
-    QAbstractOAuthPrivate *a0,
-    QObject *parent) {
-  return new CuteQAbstractOAuth(*a0, parent);
-}
 
 #endif  // !defined(QT_NO_HTTP)
 

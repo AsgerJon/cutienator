@@ -65,11 +65,6 @@
     "ritual_ZN10Qt3DRender10QSpotLight18cutOffAngleChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DRender10QSpotLightC1ERNS_17QSpotLightPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender10QSpotLight6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QSpotLight6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QSpotLight": [
       "bool", "address", "chars", "address"
     ],

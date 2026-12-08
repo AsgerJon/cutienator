@@ -20,13 +20,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Never, Optional, Tuple
 
-  from . import QException, QMutex, QRunnable, QThreadPool
-  from . import QFutureInterfaceBasePrivate, QObject, QVariant
+  from . import QException, QMutex, QObject, QRunnable, QThreadPool, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -192,30 +190,12 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QFutureInterfaceBase, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QFutureInterfaceBasePrivate]:
-    """
-    Reads Qt's data member 'QFutureInterfaceBasePrivate *
-    QFutureInterfaceBase::d'.
-    """
-    #  reads the data member QFutureInterfaceBasePrivate *
-    #      QFutureInterfaceBase::d
-    address = self.uglySide.call('ritual_get_20QFutureInterfaceBase1d')
-    from . import QFutureInterfaceBasePrivate
-    return QFutureInterfaceBasePrivate._cuteAt(address)
 
   def threadPool(self) -> Optional[QThreadPool]:
     """
@@ -564,22 +544,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QFutureInterfaceBasePrivate) -> None:
-    """
-    Writes Qt's data member 'QFutureInterfaceBasePrivate *
-    QFutureInterfaceBase::d'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QFutureInterfaceBasePrivate
-    if not isinstance(value, (QFutureInterfaceBasePrivate, NoneType)):
-      raise TypeException('d', value, QFutureInterfaceBasePrivate, NoneType)
-    #  writes the data member QFutureInterfaceBasePrivate *
-    #      QFutureInterfaceBase::d
-    self.uglySide.call(
-        'ritual_set_20QFutureInterfaceBase1d', self._addressOf(value),
-    )
-
   @overload(QRunnable)
   @overload(NoneType)
   def setRunnable(self, runnable: Optional[QRunnable]) -> None:
@@ -599,7 +563,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #  void QFutureInterfaceBase::setRunnable(QRunnable *runnable)
     self.uglySide.call(
         'ritual_ZN20QFutureInterfaceBase11setRunnableEP9QRunnable',
-        self._addressOf(runnable, 'QRunnable'),
+        self._addressOf(runnable),
     )
 
   @overload(QThreadPool)
@@ -1239,48 +1203,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QFutureInterfaceBase18suspendIfRequestedEv',
     )
 
-  def exceptionStore(self) -> Optional[QtPrivate.ExceptionStore]:
-    """
-    Calls Qt's 'QtPrivate::ExceptionStore
-    &QFutureInterfaceBase::exceptionStore()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfutureinterfacebase.html#exceptionStore
-
-    Returns
-    -------
-
-    Optional[QtPrivate.ExceptionStore]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QtPrivate::ExceptionStore &QFutureInterfaceBase::exceptionStore()
-    address = self.uglySide.call(
-        'ritual_ZN20QFutureInterfaceBase14exceptionStoreEv',
-    )
-    return QtPrivate.ExceptionStore._cuteAt(address)
-
-  def resultStoreBase(self) -> Optional[QtPrivate.ResultStoreBase]:
-    """
-    Calls Qt's 'QtPrivate::ResultStoreBase
-    &QFutureInterfaceBase::resultStoreBase()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfutureinterfacebase.html#resultStoreBase
-
-    Returns
-    -------
-
-    Optional[QtPrivate.ResultStoreBase]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()
-    address = self.uglySide.call(
-        'ritual_ZN20QFutureInterfaceBase15resultStoreBaseEv',
-    )
-    return QtPrivate.ResultStoreBase._cuteAt(address)
-
   @overload(THIS)
   def swap(self, other: QFutureInterfaceBase) -> None:
     """
@@ -1385,7 +1307,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   def setContinuation(
       self,
       func: Callable[[QFutureInterfaceBase], Any],
-      continuationFutureData: Optional[QFutureInterfaceBasePrivate],
+      continuationFutureData: Optional[int],
       type: ContinuationType,
   ) -> None:
     """
@@ -1408,10 +1330,12 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     warns then), or until the last QFutureInterfaceBase of the future
     goes, and Python holds it exactly as long.
 
-    'continuationFutureData' is the data of the future the function
-    goes on to, Qt's 'd' of it, which Qt links to this one so that
-    'cancelChain' reaches it, and 'type' says what kind of step it is;
-    None links none.
+    'continuationFutureData' is the address of the data of the future
+    the function goes on to, which Qt takes as a bare 'void *' and links
+    to this one so that 'cancelChain' reaches it; 'type' says what kind
+    of step it is. None links none. Qt keeps that data in the private
+    member 'd' of a QFutureInterfaceBase, out of its public API, so
+    Python passes None unless it has the address from elsewhere.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfutureinterfacebase.html#setContinuation
@@ -1423,9 +1347,9 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
       The function, called with one argument. What it gives back is not
       used.
 
-    continuationFutureData : Optional[QFutureInterfaceBasePrivate]
-      The data of the future that goes on from here, as the 'd' of its
-      QFutureInterfaceBase; or None, C++'s nullptr, for none.
+    continuationFutureData : Optional[int]
+      The address of the data of the future that goes on from here, as
+      Qt's 'void *'; or None, C++'s nullptr, for none.
 
     type : ContinuationType
       Passed on as its number. Qt asserts it is not 'Unknown' where
@@ -1436,7 +1360,12 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
 
     TypeException
       'func' cannot be called, or 'continuationFutureData' is neither
-      None nor a QFutureInterfaceBasePrivate. Nothing reaches C++ then.
+      None nor a number (a bool is none). Nothing reaches C++ then.
+
+    OverflowError
+      'continuationFutureData' is a number no address can be: below 0,
+      or too large for an address of this machine. Nothing reaches C++
+      then.
 
     TypeError
       'func' cannot be called with one argument. Nothing reaches C++
@@ -1449,13 +1378,22 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file bringing in for it.
     import ctypes
-    from . import QFutureInterfaceBasePrivate as Data
-    if continuationFutureData is not None and not isinstance(
-        continuationFutureData, Data):
-      #  Checked here and not by the signature: the class is brought in
-      #  by reading 'd', which a call reads after it has found this name.
+    if continuationFutureData is not None and (
+        isinstance(continuationFutureData, bool)
+        or not isinstance(continuationFutureData, int)):
+      #  worktoy takes a bool where an int goes; C++ takes none for an
+      #  address.
       raise TypeException(
-          'continuationFutureData', continuationFutureData, Data)
+          'continuationFutureData', continuationFutureData, int,
+          NoneType)
+    if continuationFutureData is not None and (
+        continuationFutureData < 0 or continuationFutureData >> (
+            8 * ctypes.sizeof(ctypes.c_void_p))):
+      infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' takes
+      the data of the next future as an address, and %d is none on this
+      machine."""
+      raise OverflowError(
+          ' '.join((infoSpec % continuationFutureData).split()))
     unknown = QFutureInterfaceBase.ContinuationType.Unknown
     if continuationFutureData is not None and type is unknown:
       infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' asserts
@@ -1463,9 +1401,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
       not 'Unknown': 'Make sure to provide a correct continuation
       type!'."""
       raise ValueError(' '.join(infoSpec.split()))
-    data = None
-    if continuationFutureData is not None:
-      data = CuteMixin._valueOf(continuationFutureData)
+    data = continuationFutureData or None
     call, drop, key = QFutureInterfaceBase._keepForContinuation(func, 1)
     try:
       #  void QFutureInterfaceBase::setContinuation(std::function<void

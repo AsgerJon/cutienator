@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QHumidityReading, QHumiditySensorPrivate
+  from . import QHumidityReading
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,8 +39,8 @@ class QHumiditySensor(QSensor):
   -----------
 
   Every function of Qt's QHumiditySensor that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'reading', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'reading'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +51,11 @@ class QHumiditySensor(QSensor):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHumiditySensor::~QHumiditySensor()': the destructor: Python never
     removes a C++ QHumiditySensor.
-  - Qt's 'const QHumiditySensorPrivate *QHumiditySensor::d_func() const':
-    takes in Python what 'QHumiditySensorPrivate *QHumiditySensor::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 13 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 13 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -221,7 +218,7 @@ class QHumiditySensor(QSensor):
     #  QHumiditySensor::QHumiditySensor(QObject *parent)
     self._noteCreation(QHumiditySensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN15QHumiditySensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,21 +240,3 @@ class QHumiditySensor(QSensor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHumiditySensorPrivate]:
-    """
-    Calls Qt's 'QHumiditySensorPrivate *QHumiditySensor::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhumiditysensor.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHumiditySensorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHumiditySensorPrivate *QHumiditySensor::d_func()
-    address = self.uglySide.call('ritual_ZN15QHumiditySensor6d_funcEv')
-    from . import QHumiditySensorPrivate
-    return QHumiditySensorPrivate._cuteAt(address)

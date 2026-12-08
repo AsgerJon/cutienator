@@ -12,14 +12,6 @@
 #include <QtNetwork/qhttpheaders.h>
 #include <QtCore/qbytearray.h>
 
-//  QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate *qfdb,
-//      qsizetype idx)
-extern "C" Q_DECL_EXPORT
-QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilderC1EP23QFormDataBuilderPrivatex(
-    QFormDataBuilderPrivate *qfdb,
-    qsizetype idx) {
-  return new QFormDataPartBuilder(qfdb, idx);
-}
 
 //  void QFormDataPartBuilder::swap(QFormDataPartBuilder &other)
 extern "C" Q_DECL_EXPORT
@@ -74,20 +66,6 @@ QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilder10setHeadersERK12QHttpHeade
   return new QFormDataPartBuilder(self->setHeaders(*headers));
 }
 
-//  QFormDataPartBuilder QFormDataPartBuilder::setBodyHelper(const QByteArray
-//      &data, QAnyStringView fileName, QAnyStringView mimeType)
-extern "C" Q_DECL_EXPORT
-QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilder13setBodyHelperERK10QByteArray14QAnyStringViewS3_(
-    QFormDataPartBuilder *self,
-    const QByteArray *data,
-    const QString *fileName,
-    const QString *mimeType) {
-  return new QFormDataPartBuilder(
-      self->setBodyHelper(
-          *data,
-          QAnyStringView(*fileName),
-          QAnyStringView(*mimeType)));
-}
 
 //  QFormDataPartBuilder::~QFormDataPartBuilder()
 extern "C" Q_DECL_EXPORT
@@ -129,35 +107,9 @@ QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilderC1ERKS_(
   return new QFormDataPartBuilder(*other);
 }
 
-//  reads the data member QFormDataBuilderPrivate * QFormDataPartBuilder::d
-extern "C" Q_DECL_EXPORT
-QFormDataBuilderPrivate *ritual_get_20QFormDataPartBuilder1d(
-    QFormDataPartBuilder *self) {
-  return self->d;
-}
 
-//  writes the data member QFormDataBuilderPrivate * QFormDataPartBuilder::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QFormDataPartBuilder1d(
-    QFormDataPartBuilder *self,
-    QFormDataBuilderPrivate *value) {
-  self->d = value;
-}
 
-//  reads the data member size_t QFormDataPartBuilder::m_index
-extern "C" Q_DECL_EXPORT
-size_t ritual_get_20QFormDataPartBuilder7m_index(
-    QFormDataPartBuilder *self) {
-  return self->m_index;
-}
 
-//  writes the data member size_t QFormDataPartBuilder::m_index
-extern "C" Q_DECL_EXPORT
-void ritual_set_20QFormDataPartBuilder7m_index(
-    QFormDataPartBuilder *self,
-    size_t value) {
-  self->m_index = value;
-}
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

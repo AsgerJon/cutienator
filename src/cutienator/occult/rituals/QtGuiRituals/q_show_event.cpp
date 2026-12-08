@@ -2,6 +2,7 @@
 //  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qevent.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QShowEvent that Python can take functions over in. Every QShowEvent
 //  Python makes is one. Each function below asks the Python
@@ -29,10 +30,10 @@ public:
   //  QShowEvent *QShowEvent::clone() const
   QShowEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQShowEventCall0 call = reinterpret_cast<CuteQShowEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QShowEvent *>(given);
+      int cuteHandled = 0;
+      CuteQShowEventCall0 cuteCall = reinterpret_cast<CuteQShowEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QShowEvent *>(cuteGiven);
     }
     return QShowEvent::clone();
   }
@@ -40,10 +41,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQShowEventCall1 call = reinterpret_cast<CuteQShowEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQShowEventCall1 cuteCall = reinterpret_cast<CuteQShowEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -88,20 +89,14 @@ bool ritual_take_QShowEvent(QShowEvent *self, const char *key, void *call) {
   return static_cast<CuteQShowEvent *>(self)->take(key, call);
 }
 
-//  QShowEvent *QShowEvent::clone() const
-extern "C" Q_DECL_EXPORT
-QShowEvent *ritual_own_ZNK10QShowEvent5cloneEv(const QShowEvent *self) {
-  return self->QShowEvent::clone();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QShowEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QShowEvent() {
   return new QMetaType(QMetaType::fromType<QShowEvent>());
+}
+
+//  QShowEvent *QShowEvent::clone() const
+extern "C" Q_DECL_EXPORT
+QShowEvent *ritual_own_ZNK10QShowEvent5cloneEv(const QShowEvent *self) {
+  return self->QShowEvent::clone();
 }

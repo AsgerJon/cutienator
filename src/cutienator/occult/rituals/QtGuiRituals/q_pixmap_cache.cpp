@@ -3,6 +3,7 @@
 #include <QtGui/qpixmapcache.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qpixmap.h>
+#include <QtCore/qmetatype.h>
 
 //  int QPixmapCache::cacheLimit()
 extern "C" Q_DECL_EXPORT
@@ -76,16 +77,6 @@ void ritual_ZN12QPixmapCache5clearEv() {
   QPixmapCache::clear();
 }
 
-//  QPixmapCache::~QPixmapCache()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QPixmapCacheD1Ev(QPixmapCache *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QPixmapCache::QPixmapCache()
 extern "C" Q_DECL_EXPORT
 QPixmapCache *ritual_ZN12QPixmapCacheC1Ev() {
@@ -98,11 +89,11 @@ QPixmapCache *ritual_ZN12QPixmapCacheC1ERKS_(const QPixmapCache *other) {
   return new QPixmapCache(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QPixmapCache::~QPixmapCache()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QPixmapCacheD1Ev(QPixmapCache *self) {
+  delete self;
+}
 
 //  the QMetaType of QPixmapCache, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -263,28 +263,8 @@ QString *ritual_ZN28QVirtualKeyboardInputContext2trEPKcS1_i(
   return new QString(QVirtualKeyboardInputContext::tr(s, c, n));
 }
 
-//  QVirtualKeyboardInputContextPrivate
-//      *QVirtualKeyboardInputContext::d_func()
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardInputContextPrivate *ritual_ZN28QVirtualKeyboardInputContext6d_funcEv(
-    QVirtualKeyboardInputContext *self) {
-  return self->d_func();
-}
 
-//  const QVirtualKeyboardInputContextPrivate
-//      *QVirtualKeyboardInputContext::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVirtualKeyboardInputContextPrivate *ritual_ZNK28QVirtualKeyboardInputContext6d_funcEv(
-    const QVirtualKeyboardInputContext *self) {
-  return self->d_func();
-}
 
-//  void QVirtualKeyboardInputContext::qt_qmlMarker_singleton()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QVirtualKeyboardInputContext22qt_qmlMarker_singletonEv(
-    QVirtualKeyboardInputContext *self) {
-  self->qt_qmlMarker_singleton();
-}
 
 //  QVirtualKeyboardInputContext::QVirtualKeyboardInputContext(QObject
 //      *parent)
@@ -459,13 +439,6 @@ bool ritual_ZNK28QVirtualKeyboardInputContext28cursorRectIntersectsClipRectEv(
   return self->cursorRectIntersectsClipRect();
 }
 
-//  QVirtualKeyboardInputContextPrivate *QVirtualKeyboardInputContext::priv()
-//      const
-extern "C" Q_DECL_EXPORT
-QVirtualKeyboardInputContextPrivate *ritual_ZNK28QVirtualKeyboardInputContext4privEv(
-    const QVirtualKeyboardInputContext *self) {
-  return self->priv();
-}
 
 //  QVirtualKeyboardObserver
 //      *QVirtualKeyboardInputContext::keyboardObserver() const

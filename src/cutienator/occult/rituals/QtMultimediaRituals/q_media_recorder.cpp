@@ -88,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQMediaRecorderCall0 call = reinterpret_cast<CuteQMediaRecorderCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall0 cuteCall = reinterpret_cast<CuteQMediaRecorderCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQMediaRecorderCall1 call = reinterpret_cast<CuteQMediaRecorderCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall1 cuteCall = reinterpret_cast<CuteQMediaRecorderCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQMediaRecorderCall2 call = reinterpret_cast<CuteQMediaRecorderCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall2 cuteCall = reinterpret_cast<CuteQMediaRecorderCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQMediaRecorderCall3 call = reinterpret_cast<CuteQMediaRecorderCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall3 cuteCall = reinterpret_cast<CuteQMediaRecorderCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQMediaRecorderCall4 call = reinterpret_cast<CuteQMediaRecorderCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall4 cuteCall = reinterpret_cast<CuteQMediaRecorderCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQMediaRecorderCall5 call = reinterpret_cast<CuteQMediaRecorderCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall5 cuteCall = reinterpret_cast<CuteQMediaRecorderCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQMediaRecorderCall6 call = reinterpret_cast<CuteQMediaRecorderCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMediaRecorderCall6 cuteCall = reinterpret_cast<CuteQMediaRecorderCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -526,13 +526,6 @@ QMediaCaptureSession *ritual_ZNK14QMediaRecorder14captureSessionEv(
   return self->captureSession();
 }
 
-//  QPlatformMediaRecorder *QMediaRecorder::platformRecoder() const
-extern "C" Q_DECL_EXPORT
-QPlatformMediaRecorder *ritual_ZNK14QMediaRecorder15platformRecoderEv(
-    const QMediaRecorder *self) {
-  return self->platformRecoder();
-}
-
 //  void QMediaRecorder::record()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QMediaRecorder6recordEv(QMediaRecorder *self) {
@@ -671,28 +664,6 @@ void ritual_ZN14QMediaRecorder15autoStopChangedEv(QMediaRecorder *self) {
   self->autoStopChanged();
 }
 
-//  void QMediaRecorder::setCaptureSession(QMediaCaptureSession *session)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QMediaRecorder17setCaptureSessionEP20QMediaCaptureSession(
-    QMediaRecorder *self,
-    QMediaCaptureSession *session) {
-  self->setCaptureSession(session);
-}
-
-//  QMediaRecorderPrivate *QMediaRecorder::d_func()
-extern "C" Q_DECL_EXPORT
-QMediaRecorderPrivate *ritual_ZN14QMediaRecorder6d_funcEv(
-    QMediaRecorder *self) {
-  return self->d_func();
-}
-
-//  const QMediaRecorderPrivate *QMediaRecorder::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMediaRecorderPrivate *ritual_ZNK14QMediaRecorder6d_funcEv(
-    const QMediaRecorder *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQMediaRecorder, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -708,23 +679,4 @@ bool ritual_take_QMediaRecorder(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QMediaRecorder() {
   return &QMediaRecorder::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QMediaRecorderPrivate * QMediaRecorder::d_ptr
-extern "C" Q_DECL_EXPORT
-QMediaRecorderPrivate *ritual_get_14QMediaRecorder5d_ptr(
-    QMediaRecorder *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QMediaRecorderPrivate * QMediaRecorder::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_14QMediaRecorder5d_ptr(
-    QMediaRecorder *self,
-    QMediaRecorderPrivate *value) {
-  self->d_ptr = value;
 }

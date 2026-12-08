@@ -51,12 +51,6 @@ QDomNode::NodeType ritual_ZNK10QDomEntity8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomEntity::QDomEntity(QDomEntityPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomEntity *ritual_ZN10QDomEntityC1EP17QDomEntityPrivate(
-    QDomEntityPrivate *a0) {
-  return new QDomEntity(a0);
-}
 
 //  QDomEntity::~QDomEntity()
 extern "C" Q_DECL_EXPORT

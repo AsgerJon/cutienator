@@ -247,38 +247,6 @@ class QEntity(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DCore.QEntityPrivate'])
-  @overload(WAIT['Qt3DCore.QEntityPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DCore.QEntityPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DCore.QEntityPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'Qt3DCore::QEntity::QEntity(QEntityPrivate
-    &dd, QNode *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qentity.html#QEntity
-
-    Parameters
-    ----------
-
-    dd : Qt3DCore.QEntityPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DCore::QEntity::QEntity(QEntityPrivate &dd, QNode *parent)
-    self._noteCreation(QEntity, lambda: Rituals.callFrom(
-        'Qt3DCore',
-        'ritual_ZN8Qt3DCore7QEntityC1ERNS_14QEntityPrivateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,45 +309,6 @@ class QEntity(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore7QEntity15removeComponentEPNS_10QComponentE',
         self._addressOf(comp),
     )
-
-  @overload(QObject)
-  @overload(NoneType)
-  def onParentChanged(self, a0: Optional[QObject]) -> None:
-    """
-    Calls Qt's 'void Qt3DCore::QEntity::onParentChanged(QObject *a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qentity.html#onParentChanged
-
-    Parameters
-    ----------
-
-    a0 : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void Qt3DCore::QEntity::onParentChanged(QObject *a0)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore7QEntity15onParentChangedEP7QObject',
-        self._addressOf(a0, 'QObject'),
-    )
-
-  def d_func(self) -> Optional[Qt3DCore.QEntityPrivate]:
-    """
-    Calls Qt's 'QEntityPrivate *Qt3DCore::QEntity::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qentity.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DCore.QEntityPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QEntityPrivate *Qt3DCore::QEntity::d_func()
-    address = self.uglySide.call('ritual_ZN8Qt3DCore7QEntity6d_funcEv')
-    return Qt3DCore.QEntityPrivate._cuteAt(address)
 
   @overload(type)
   def componentsOfType(self, cls: type) -> List[Any]:

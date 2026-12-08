@@ -46,10 +46,10 @@ class QCommandLinkButton(QPushButton):
   -----------
 
   Every function of Qt's QCommandLinkButton that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'description',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'description',
   'setDescription', 'sizeHint', 'heightForWidth', 'minimumSizeHint',
-  'initStyleOption', 'event', 'paintEvent', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'initStyleOption', 'event', 'paintEvent'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +60,11 @@ class QCommandLinkButton(QPushButton):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QCommandLinkButton::~QCommandLinkButton()': the destructor: Python
     never removes a C++ QCommandLinkButton.
-  - Qt's 'const QCommandLinkButtonPrivate *QCommandLinkButton::d_func()
-    const': takes in Python what 'QCommandLinkButtonPrivate
-    *QCommandLinkButton::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 22 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -475,19 +472,3 @@ class QCommandLinkButton(QPushButton):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QCommandLinkButton10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QCommandLinkButtonPrivate *QCommandLinkButton::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcommandlinkbutton.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QCommandLinkButtonPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QCommandLinkButtonPrivate *QCommandLinkButton::d_func()
-    return self.uglySide.call('ritual_ZN18QCommandLinkButton6d_funcEv')

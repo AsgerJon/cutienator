@@ -10,9 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from . import QAbstract3DSeries
@@ -21,9 +20,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
-  from ..QtGui import QColor, QQuaternion
-  from . import QBar3DSeriesPrivate, QBarDataItem, QBarDataProxy
-  from . import QCategory3DAxis, QValue3DAxis
+  from ..QtGui import QColor
+  from . import QBarDataItem, QBarDataProxy, QCategory3DAxis, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,7 +31,6 @@ else:
   QCategory3DAxis = WAIT['QtGraphs:QCategory3DAxis']
   QColor = WAIT['QColor']
   QPoint = WAIT['QPoint']
-  QQuaternion = WAIT['QQuaternion']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +50,7 @@ class QBar3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QBar3DSeries that has a ritual and that Python can
-  call so far, 50 names in all: 'metaObject', 'tr', 'd_func', 'setDataProxy',
+  call so far, 47 names in all: 'metaObject', 'tr', 'setDataProxy',
   'dataProxy', 'setSelectedBar', 'selectedBar', 'invalidSelectionPosition',
   'setMeshAngle', 'meshAngle', 'rowColors', 'setRowColors',
   'isValueColoringEnabled', 'setValueColoringEnabled', 'setDataArray',
@@ -66,8 +63,7 @@ class QBar3DSeries(QAbstract3DSeries):
   'rowLabelsChanged', 'columnLabelsChanged', 'dataArrayChanged',
   'valueColoringEnabledChanged', 'customRowLabelsChanged',
   'customColumnLabelsChanged', 'rowAxisChanged', 'valueAxisChanged',
-  'columnAxisChanged', 'connectSignals', 'handleMeshRotationChanged'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'columnAxisChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,17 +72,13 @@ class QBar3DSeries(QAbstract3DSeries):
     inner workings.
   - Qt's 'int QBar3DSeries::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QBar3DSeriesPrivate *QBar3DSeries::d_func() const': takes in
-    Python what 'QBar3DSeriesPrivate *QBar3DSeries::d_func()' takes.
-  - Qt's 'void QBar3DSeries::qt_qmlMarker_uncreatable()': one of Qt's own
-    inner workings.
   - Qt's 'QBar3DSeries::~QBar3DSeries()': the destructor: Python never
     removes a C++ QBar3DSeries.
 
   What has no ritual
   ------------------
 
-  5 of the 62 functions Qt declares: 3 not a gap; 2 forbidden.
+  10 of the 62 functions Qt declares: 8 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -103,18 +95,6 @@ class QBar3DSeries(QAbstract3DSeries):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   """
-
-  #  The enums Qt writes inside QBar3DSeries, each a class in here as in C++,
-  #  and the names Qt has for the combinations of its flags enums.
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QBar3DSeries::QmlIsUncreatable' of Qt, with the 1 names Qt
-    gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -770,7 +750,7 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -793,7 +773,7 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QBar3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,24 +795,6 @@ class QBar3DSeries(QAbstract3DSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBar3DSeriesPrivate]:
-    """
-    Calls Qt's 'QBar3DSeriesPrivate *QBar3DSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBar3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBar3DSeriesPrivate *QBar3DSeries::d_func()
-    address = self.uglySide.call('ritual_ZN12QBar3DSeries6d_funcEv')
-    from . import QBar3DSeriesPrivate
-    return QBar3DSeriesPrivate._cuteAt(address)
 
   @overload(int)
   def clearRow(self, rowIndex: int) -> None:
@@ -1142,38 +1104,6 @@ class QBar3DSeries(QAbstract3DSeries):
     self.uglySide.call(
         'ritual_ZN12QBar3DSeries17columnAxisChangedEP15QCategory3DAxis',
         self._addressOf(axis),
-    )
-
-  def connectSignals(self) -> None:
-    """
-    Calls Qt's 'void QBar3DSeries::connectSignals()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#connectSignals
-    """
-    #  void QBar3DSeries::connectSignals()
-    self.uglySide.call('ritual_ZN12QBar3DSeries14connectSignalsEv')
-
-  @overload(QQuaternion)
-  def handleMeshRotationChanged(self, rotation: QQuaternion) -> None:
-    """
-    Calls Qt's 'void QBar3DSeries::handleMeshRotationChanged(const
-    QQuaternion &rotation)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbar3dseries.html#handleMeshRotationChanged
-
-    Parameters
-    ----------
-
-    rotation : QQuaternion
-      Passed on as a value: Qt reads the C++ QQuaternion, which stays
-      Python's own.
-    """
-    #  void QBar3DSeries::handleMeshRotationChanged(const QQuaternion
-    #      &rotation)
-    self.uglySide.call(
-        'ritual_ZN12QBar3DSeries25handleMeshRotationChangedERK11QQuaternion',
-        self._valueOf(rotation),
     )
 
 

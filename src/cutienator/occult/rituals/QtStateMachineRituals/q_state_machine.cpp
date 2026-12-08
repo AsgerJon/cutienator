@@ -683,19 +683,7 @@ QStateMachine *ritual_ZN13QStateMachineC1ER20QStateMachinePrivateP7QObject(
   return new CuteQStateMachine(*dd, parent);
 }
 
-//  QStateMachinePrivate *QStateMachine::d_func()
-extern "C" Q_DECL_EXPORT
-QStateMachinePrivate *ritual_ZN13QStateMachine6d_funcEv(
-    QStateMachine *self) {
-  return self->d_func();
-}
 
-//  const QStateMachinePrivate *QStateMachine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QStateMachinePrivate *ritual_ZNK13QStateMachine6d_funcEv(
-    const QStateMachine *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQStateMachine, for the function named by
 //      the key

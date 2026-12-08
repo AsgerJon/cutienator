@@ -37,12 +37,7 @@
     "ritual_ZN17QGeoCodingManager13errorOccurredEP13QGeoCodeReplyNS0_5ErrorERK7QString": [
       "nothing", "address", "address", "int", "text"
     ],
-    "ritual_ZN17QGeoCodingManagerC1EP23QGeoCodingManagerEngineP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_QGeoCodingManager": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QGeoCodingManager": ["address"],
-    "ritual_get_17QGeoCodingManager5d_ptr": ["address", "address"],
-    "ritual_set_17QGeoCodingManager5d_ptr": ["nothing", "address", "address"]
+    "ritual_method_list_QGeoCodingManager": ["address"]
   }
 }

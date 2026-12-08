@@ -47,13 +47,9 @@
     "ritual_ZNK11QDirListing8DirEntry8fileTimeEN11QFileDevice8FileTimeERK9QTimeZone": [
       "address", "address", "int", "address"
     ],
-    "ritual_ZN11QDirListing8DirEntryD1Ev": ["nothing", "address"],
     "ritual_ZN11QDirListing8DirEntryC1Ev": ["address"],
     "ritual_ZN11QDirListing8DirEntryC1ERKS0_": ["address", "address"],
-    "ritual_get_11QDirListing8DirEntry10dirListPtr": ["address", "address"],
-    "ritual_set_11QDirListing8DirEntry10dirListPtr": [
-      "nothing", "address", "address"
-    ],
+    "ritual_ZN11QDirListing8DirEntryD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDirListing_DirEntry": ["address"]
   }
 }

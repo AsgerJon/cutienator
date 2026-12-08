@@ -34,8 +34,6 @@
     "ritual_ZN9Qt3DInput11QInputChord14timeoutChangedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN9Qt3DInput11QInputChord6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput11QInputChord6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QInputChord": [
       "bool", "address", "chars", "address"
     ],

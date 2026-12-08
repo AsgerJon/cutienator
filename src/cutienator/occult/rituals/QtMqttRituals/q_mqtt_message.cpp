@@ -110,18 +110,6 @@ QMqttPublishProperties *ritual_ZNK12QMqttMessage17publishPropertiesEv(
   return new QMqttPublishProperties(self->publishProperties());
 }
 
-//  QMqttMessage::QMqttMessage(const QMqttTopicName &topic, const QByteArray
-//      &payload, quint16 id, quint8 qos, bool dup, bool retain)
-extern "C" Q_DECL_EXPORT
-QMqttMessage *ritual_ZN12QMqttMessageC1ERK14QMqttTopicNameRK10QByteArraythbb(
-    const QMqttTopicName *topic,
-    const QByteArray *payload,
-    quint16 id,
-    quint8 qos,
-    bool dup,
-    bool retain) {
-  return new QMqttMessage(*topic, *payload, id, qos, dup, retain);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

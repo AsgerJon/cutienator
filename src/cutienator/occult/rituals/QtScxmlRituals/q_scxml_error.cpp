@@ -3,6 +3,7 @@
 #include <QtScxml/qscxmlerror.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QScxmlError::QScxmlError()
 extern "C" Q_DECL_EXPORT
@@ -77,6 +78,18 @@ QString *ritual_ZNK11QScxmlError8toStringEv(const QScxmlError *self) {
   return new QString(self->toString());
 }
 
+//  the QMetaType of QScxmlError, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QScxmlError() {
+  return new QMetaType(QMetaType::fromType<QScxmlError>());
+}
+
+//  the meta-object moc wrote for QScxmlError, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QScxmlError() {
+  return &QScxmlError::staticMetaObject;
+}
+
 //  QList<QScxmlError>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QScxmlError> *ritual_list_make_QScxmlError() {
@@ -109,24 +122,6 @@ QScxmlError *ritual_list_at_QScxmlError(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScxmlError(QList<QScxmlError> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QScxmlError, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QScxmlError() {
-  return new QMetaType(QMetaType::fromType<QScxmlError>());
-}
-
-//  the meta-object moc wrote for QScxmlError, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QScxmlError() {
-  return &QScxmlError::staticMetaObject;
 }
 
 //  the QMetaType of QList<QScxmlError>, as QMetaType::fromType gives it

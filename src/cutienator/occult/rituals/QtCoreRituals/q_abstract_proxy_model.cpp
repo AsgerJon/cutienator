@@ -5,12 +5,8 @@
 #if QT_CONFIG(proxymodel)
 #include <QtCore/qabstractproxymodel.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qbytearray.h>
@@ -1734,29 +1730,6 @@ QModelIndex *ritual_ZNK19QAbstractProxyModel17createSourceIndexEiiPv(
   return new QModelIndex(self->createSourceIndex(row, col, internalPtr));
 }
 
-//  QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate &a0,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractProxyModel *ritual_ZN19QAbstractProxyModelC1ER26QAbstractProxyModelPrivateP7QObject(
-    QAbstractProxyModelPrivate *a0,
-    QObject *parent) {
-  return new CuteQAbstractProxyModel(*a0, parent);
-}
-
-//  QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractProxyModelPrivate *ritual_ZN19QAbstractProxyModel6d_funcEv(
-    QAbstractProxyModel *self) {
-  return self->d_func();
-}
-
-//  const QAbstractProxyModelPrivate *QAbstractProxyModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractProxyModelPrivate *ritual_ZNK19QAbstractProxyModel6d_funcEv(
-    const QAbstractProxyModel *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractProxyModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -1841,6 +1814,17 @@ QVariant *ritual_own_ZNK19QAbstractProxyModel10headerDataEiN2Qt11OrientationEi(
           role));
 }
 
+//  QMap<int, QVariant> QAbstractProxyModel::itemData(const QModelIndex
+//      &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex(
+    const QAbstractProxyModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(
+      self->QAbstractProxyModel::itemData(
+          *index));
+}
+
 //  Qt::ItemFlags QAbstractProxyModel::flags(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK19QAbstractProxyModel5flagsERK11QModelIndex(
@@ -1858,6 +1842,16 @@ bool ritual_own_ZN19QAbstractProxyModel7setDataERK11QModelIndexRK8QVarianti(
     const QVariant *value,
     int role) {
   return self->QAbstractProxyModel::setData(*index, *value, role);
+}
+
+//  bool QAbstractProxyModel::setItemData(const QModelIndex &index, const
+//      QMap<int, QVariant> &roles)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN19QAbstractProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QAbstractProxyModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *roles) {
+  return self->QAbstractProxyModel::setItemData(*index, *roles);
 }
 
 //  bool QAbstractProxyModel::setHeaderData(int section, Qt::Orientation
@@ -1948,6 +1942,15 @@ QModelIndex *ritual_own_ZNK19QAbstractProxyModel7siblingEiiRK11QModelIndex(
           *idx));
 }
 
+//  QMimeData *QAbstractProxyModel::mimeData(const QModelIndexList &indexes)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIndexE(
+    const QAbstractProxyModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QAbstractProxyModel::mimeData(*indexes);
+}
+
 //  bool QAbstractProxyModel::canDropMimeData(const QMimeData *data,
 //      Qt::DropAction action, int row, int column, const QModelIndex
 //      &parent) const
@@ -1986,6 +1989,13 @@ bool ritual_own_ZN19QAbstractProxyModel12dropMimeDataEPK9QMimeDataN2Qt10DropActi
       *parent);
 }
 
+//  QStringList QAbstractProxyModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK19QAbstractProxyModel9mimeTypesEv(
+    const QAbstractProxyModel *self) {
+  return new QList<QString>(self->QAbstractProxyModel::mimeTypes());
+}
+
 //  Qt::DropActions QAbstractProxyModel::supportedDragActions() const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK19QAbstractProxyModel20supportedDragActionsEv(
@@ -2002,65 +2012,18 @@ int ritual_own_ZNK19QAbstractProxyModel20supportedDropActionsEv(
       self->QAbstractProxyModel::supportedDropActions().toInt());
 }
 
-//  a QBindable<QAbstractItemModel *> a ritual of QAbstractProxyModel gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QAbstractProxyModel__QBindable_QAbstractItemModel(
-    QBindable<QAbstractItemModel *> *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(proxymodel)
-#endif  // QT_CONFIG(proxymodel)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(proxymodel)
-#if QT_CONFIG(proxymodel)
-
-//  QMap<int, QVariant> QAbstractProxyModel::itemData(const QModelIndex
-//      &index) const
-extern "C" Q_DECL_EXPORT
-QMap<int, QVariant> *ritual_own_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex(
-    const QAbstractProxyModel *self,
-    const QModelIndex *index) {
-  return new QMap<int, QVariant>(
-      self->QAbstractProxyModel::itemData(
-          *index));
-}
-
-//  bool QAbstractProxyModel::setItemData(const QModelIndex &index, const
-//      QMap<int, QVariant> &roles)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN19QAbstractProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
-    QAbstractProxyModel *self,
-    const QModelIndex *index,
-    const QMap<int, QVariant> *roles) {
-  return self->QAbstractProxyModel::setItemData(*index, *roles);
-}
-
-//  QMimeData *QAbstractProxyModel::mimeData(const QModelIndexList &indexes)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIndexE(
-    const QAbstractProxyModel *self,
-    const QList<QModelIndex> *indexes) {
-  return self->QAbstractProxyModel::mimeData(*indexes);
-}
-
-//  QStringList QAbstractProxyModel::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK19QAbstractProxyModel9mimeTypesEv(
-    const QAbstractProxyModel *self) {
-  return new QList<QString>(self->QAbstractProxyModel::mimeTypes());
-}
-
 //  QHash<int, QByteArray> QAbstractProxyModel::roleNames() const
 extern "C" Q_DECL_EXPORT
 QHash<int, QByteArray> *ritual_own_ZNK19QAbstractProxyModel9roleNamesEv(
     const QAbstractProxyModel *self) {
   return new QHash<int, QByteArray>(self->QAbstractProxyModel::roleNames());
+}
+
+//  a QBindable<QAbstractItemModel *> a ritual of QAbstractProxyModel gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAbstractProxyModel__QBindable_QAbstractItemModel(
+    QBindable<QAbstractItemModel *> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(proxymodel)

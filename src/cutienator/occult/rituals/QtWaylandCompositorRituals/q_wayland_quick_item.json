@@ -15,8 +15,6 @@
     "ritual_ZN17QWaylandQuickItem2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN17QWaylandQuickItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QWaylandQuickItem6d_funcEv": ["address", "address"],
     "ritual_ZN17QWaylandQuickItemC1EP10QQuickItem": ["address", "address"],
     "ritual_ZN17QWaylandQuickItemD1Ev": ["nothing", "address"],
     "ritual_ZNK17QWaylandQuickItem10compositorEv": ["address", "address"],
@@ -135,44 +133,6 @@
     "ritual_ZN17QWaylandQuickItem18sendMouseMoveEventERK7QPointFP12QWaylandSeat": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN17QWaylandQuickItem20surfaceMappedChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem20handleSurfaceChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem25handleBufferLockedChangedEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem13parentChangedEP15QWaylandSurfaceS1_": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem10updateSizeEv": ["nothing", "address"],
-    "ritual_ZN17QWaylandQuickItem12updateBufferEb": [
-      "nothing", "address", "bool"
-    ],
-    "ritual_ZN17QWaylandQuickItem12updateWindowEv": ["nothing", "address"],
-    "ritual_ZN17QWaylandQuickItem12updateOutputEv": ["nothing", "address"],
-    "ritual_ZN17QWaylandQuickItem10beforeSyncEv": ["nothing", "address"],
-    "ritual_ZN17QWaylandQuickItem21handleSubsurfaceAddedEP15QWaylandSurface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem24handleSubsurfacePositionERK6QPoint": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem16handlePlaceAboveEP15QWaylandSurface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem16handlePlaceBelowEP15QWaylandSurface": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem17handleDragStartedEP12QWaylandDrag": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItem17updateInputMethodE6QFlagsIN2Qt16InputMethodQueryEE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN17QWaylandQuickItem11updateFocusEv": ["nothing", "address"],
     "ritual_ZN17QWaylandQuickItem14surfaceChangedEv": ["nothing", "address"],
     "ritual_ZN17QWaylandQuickItem17compositorChangedEv": [
       "nothing", "address"
@@ -209,9 +169,6 @@
     ],
     "ritual_ZN17QWaylandQuickItem15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
       "address", "address", "address", "address"
-    ],
-    "ritual_ZN17QWaylandQuickItemC1ER24QWaylandQuickItemPrivateP10QQuickItem": [
-      "address", "address", "address"
     ],
     "ritual_take_QWaylandQuickItem": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWaylandQuickItem": ["address"],

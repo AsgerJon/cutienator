@@ -3,6 +3,7 @@
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlDTDHandler that Python can take functions over in. Every QXmlDTDHandler
 //  Python makes is one. Each function below asks the Python
@@ -38,12 +39,12 @@ public:
       const QString &publicId,
       const QString &systemId) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlDTDHandlerCall0 call = reinterpret_cast<CuteQXmlDTDHandlerCall0>(taken[0]);
-      bool given = call(this, &name, &publicId, &systemId, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlDTDHandlerCall0 cuteCall = reinterpret_cast<CuteQXmlDTDHandlerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &name, &publicId, &systemId, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QXmlDTDHandler::unparsedEntityDecl(const QString &name, const
@@ -55,27 +56,27 @@ public:
       const QString &systemId,
       const QString &notationName) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlDTDHandlerCall1 call = reinterpret_cast<CuteQXmlDTDHandlerCall1>(taken[1]);
-      bool given = call(this, &name, &publicId, &systemId, &notationName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlDTDHandlerCall1 cuteCall = reinterpret_cast<CuteQXmlDTDHandlerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &name, &publicId, &systemId, &notationName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QXmlDTDHandler::errorString() const
   QString errorString() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQXmlDTDHandlerCall2 call = reinterpret_cast<CuteQXmlDTDHandlerCall2>(taken[2]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQXmlDTDHandlerCall2 cuteCall = reinterpret_cast<CuteQXmlDTDHandlerCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -120,6 +121,12 @@ QString *ritual_ZNK14QXmlDTDHandler11errorStringEv(
   return new QString(self->errorString());
 }
 
+//  QXmlDTDHandler::QXmlDTDHandler()
+extern "C" Q_DECL_EXPORT
+QXmlDTDHandler *ritual_ZN14QXmlDTDHandlerC1Ev() {
+  return new CuteQXmlDTDHandler();
+}
+
 //  a Python function taken by a CuteQXmlDTDHandler, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -129,22 +136,6 @@ bool ritual_take_QXmlDTDHandler(
     void *call) {
   return static_cast<CuteQXmlDTDHandler *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QXmlDTDHandler::QXmlDTDHandler()
-extern "C" Q_DECL_EXPORT
-QXmlDTDHandler *ritual_ZN14QXmlDTDHandlerC1Ev() {
-  return new CuteQXmlDTDHandler();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlDTDHandler, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

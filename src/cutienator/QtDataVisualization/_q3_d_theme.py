@@ -21,12 +21,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QFont, QLinearGradient
-  from . import Q3DThemePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  Q3DThemePrivate = WAIT['Q3DThemePrivate']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QLinearGradient = WAIT['QLinearGradient']
@@ -72,7 +70,7 @@ class Q3DTheme(QObject):
   'highlightLightStrengthChanged', 'labelBorderEnabledChanged',
   'fontChanged', 'backgroundEnabledChanged', 'gridEnabledChanged',
   'labelBackgroundEnabledChanged', 'colorStyleChanged'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,7 +85,7 @@ class Q3DTheme(QObject):
   What has no ritual
   ------------------
 
-  4 of the 78 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 78 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1036,7 +1034,7 @@ class Q3DTheme(QObject):
     #  Q3DTheme::Q3DTheme(QObject *parent)
     self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DThemeC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(Theme)
@@ -1066,48 +1064,7 @@ class Q3DTheme(QObject):
     #  Q3DTheme::Q3DTheme(Theme themeType, QObject *parent)
     self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DThemeC1ENS_5ThemeEP7QObject',
-        themeType.value, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(Q3DThemePrivate, Theme)
-  @overload(NoneType, Theme)
-  @overload(Q3DThemePrivate, Theme, QObject)
-  @overload(Q3DThemePrivate, Theme, NoneType)
-  @overload(NoneType, Theme, QObject)
-  @overload(NoneType, Theme, NoneType)
-  def __init__(
-      self,
-      d: Optional[Q3DThemePrivate],
-      themeType: Theme,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'Q3DTheme::Q3DTheme(Q3DThemePrivate *d,
-    Theme themeType, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dtheme.html#Q3DTheme
-
-    Parameters
-    ----------
-
-    d : Optional[Q3DThemePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    themeType : Theme
-      Passed on as its number.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Q3DTheme::Q3DTheme(Q3DThemePrivate *d, Theme themeType, QObject
-    #      *parent)
-    self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN8Q3DThemeC1EP15Q3DThemePrivateNS_5ThemeEP7QObject',
-        self._addressOf(d), themeType.value, self._addressOf(parent,
-        'QObject'),
+        themeType.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

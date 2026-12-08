@@ -273,18 +273,7 @@ QString *ritual_ZN9QShortcut2trEPKcS1_i(
   return new QString(QShortcut::tr(s, c, n));
 }
 
-//  QShortcutPrivate *QShortcut::d_func()
-extern "C" Q_DECL_EXPORT
-QShortcutPrivate *ritual_ZN9QShortcut6d_funcEv(QShortcut *self) {
-  return self->d_func();
-}
 
-//  const QShortcutPrivate *QShortcut::d_func() const
-extern "C" Q_DECL_EXPORT
-const QShortcutPrivate *ritual_ZNK9QShortcut6d_funcEv(
-    const QShortcut *self) {
-  return self->d_func();
-}
 
 //  QShortcut::QShortcut(QObject *parent)
 extern "C" Q_DECL_EXPORT

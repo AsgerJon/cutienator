@@ -4,6 +4,7 @@
 #include <QtQuick/qsgmaterialshader.h>
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qmetatype.h>
 
 //  DirtyStates QSGMaterialShader::RenderState::dirtyStates() const
 extern "C" Q_DECL_EXPORT
@@ -114,32 +115,6 @@ QByteArray *ritual_ZN17QSGMaterialShader11RenderState11uniformDataEv(
   return self->uniformData();
 }
 
-//  QRhiResourceUpdateBatch
-//      *QSGMaterialShader::RenderState::resourceUpdateBatch()
-extern "C" Q_DECL_EXPORT
-QRhiResourceUpdateBatch *ritual_ZN17QSGMaterialShader11RenderState19resourceUpdateBatchEv(
-    QSGMaterialShader::RenderState *self) {
-  return self->resourceUpdateBatch();
-}
-
-//  QRhi *QSGMaterialShader::RenderState::rhi()
-extern "C" Q_DECL_EXPORT
-QRhi *ritual_ZN17QSGMaterialShader11RenderState3rhiEv(
-    QSGMaterialShader::RenderState *self) {
-  return self->rhi();
-}
-
-//  QSGMaterialShader::RenderState::~RenderState()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSGMaterialShader11RenderStateD1Ev(
-    QSGMaterialShader::RenderState *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QSGMaterialShader::RenderState::RenderState()
 extern "C" Q_DECL_EXPORT
 QSGMaterialShader::RenderState *ritual_ZN17QSGMaterialShader11RenderStateC1Ev() {
@@ -154,43 +129,12 @@ QSGMaterialShader::RenderState *ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0
   return new QSGMaterialShader::RenderState(*other);
 }
 
-//  reads the data member DirtyStates QSGMaterialShader::RenderState::m_dirty
+//  QSGMaterialShader::RenderState::~RenderState()
 extern "C" Q_DECL_EXPORT
-int ritual_get_17QSGMaterialShader11RenderState7m_dirty(
+void ritual_ZN17QSGMaterialShader11RenderStateD1Ev(
     QSGMaterialShader::RenderState *self) {
-  return static_cast<int>(self->m_dirty.toInt());
+  delete self;
 }
-
-//  writes the data member DirtyStates
-//      QSGMaterialShader::RenderState::m_dirty
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QSGMaterialShader11RenderState7m_dirty(
-    QSGMaterialShader::RenderState *self,
-    int value) {
-  self->m_dirty = QFlags<QSGMaterialShader::RenderState::DirtyState>::fromInt(value);
-}
-
-//  reads the data member const void * QSGMaterialShader::RenderState::m_data
-extern "C" Q_DECL_EXPORT
-const void *ritual_get_17QSGMaterialShader11RenderState6m_data(
-    QSGMaterialShader::RenderState *self) {
-  return self->m_data;
-}
-
-//  writes the data member const void *
-//      QSGMaterialShader::RenderState::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QSGMaterialShader11RenderState6m_data(
-    QSGMaterialShader::RenderState *self,
-    const void *value) {
-  self->m_data = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGMaterialShader::RenderState, as QMetaType::fromType
 //      gives it

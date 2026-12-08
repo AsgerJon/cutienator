@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QMagnetometerPrivate, QMagnetometerReading
+  from . import QMagnetometerReading
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +39,9 @@ class QMagnetometer(QSensor):
   -----------
 
   Every function of Qt's QMagnetometer that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'reading',
-  'returnGeoValues', 'setReturnGeoValues', 'returnGeoValuesChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'reading',
+  'returnGeoValues', 'setReturnGeoValues', 'returnGeoValuesChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +52,11 @@ class QMagnetometer(QSensor):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMagnetometer::~QMagnetometer()': the destructor: Python never
     removes a C++ QMagnetometer.
-  - Qt's 'const QMagnetometerPrivate *QMagnetometer::d_func() const': takes
-    in Python what 'QMagnetometerPrivate *QMagnetometer::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 16 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -252,7 +250,7 @@ class QMagnetometer(QSensor):
     #  QMagnetometer::QMagnetometer(QObject *parent)
     self._noteCreation(QMagnetometer, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN13QMagnetometerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,21 +293,3 @@ class QMagnetometer(QSensor):
         'ritual_ZN13QMagnetometer22returnGeoValuesChangedEb',
         returnGeoValues,
     )
-
-  def d_func(self) -> Optional[QMagnetometerPrivate]:
-    """
-    Calls Qt's 'QMagnetometerPrivate *QMagnetometer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmagnetometer.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMagnetometerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMagnetometerPrivate *QMagnetometer::d_func()
-    address = self.uglySide.call('ritual_ZN13QMagnetometer6d_funcEv')
-    from . import QMagnetometerPrivate
-    return QMagnetometerPrivate._cuteAt(address)

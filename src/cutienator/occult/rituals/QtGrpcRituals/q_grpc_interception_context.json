@@ -20,12 +20,6 @@
     "ritual_ZNK24QGrpcInterceptionContext11operationIdEv": [
       "unsigned long long", "address"
     ],
-    "ritual_ZN24QGrpcInterceptionContextC1ERK20QAbstractGrpcChannelR21QGrpcOperationContext": [
-      "address", "address", "address"
-    ],
-    "ritual_get_24QGrpcInterceptionContext9m_version": [
-      "unsigned int", "address"
-    ],
     "ritual_get_24QGrpcInterceptionContext9m_channel": ["address", "address"],
     "ritual_set_24QGrpcInterceptionContext9m_channel": [
       "nothing", "address", "address"

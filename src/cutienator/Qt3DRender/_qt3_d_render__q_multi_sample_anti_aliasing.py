@@ -58,8 +58,7 @@ class QMultiSampleAntiAliasing(Qt3DRender.QRenderState):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 10 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

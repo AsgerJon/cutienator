@@ -217,7 +217,7 @@ class QTiltSensor(QSensor):
     #  QTiltSensor::QTiltSensor(QObject *parent)
     self._noteCreation(QTiltSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN11QTiltSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

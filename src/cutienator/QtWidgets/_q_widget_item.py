@@ -119,7 +119,7 @@ class QWidgetItem(QLayoutItem):
     Reads Qt's data member 'QWidget * QWidgetItem::wid'.
     """
     #  reads the data member QWidget * QWidgetItem::wid
-    address = self._callAs('QWidgetItem', 'ritual_get_11QWidgetItem3wid')
+    address = self.uglySide.call('ritual_get_11QWidgetItem3wid')
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -139,7 +139,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem8sizeHintEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem8sizeHintEv'
-    address = self._callAs('QWidgetItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -159,7 +159,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem11minimumSizeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem11minimumSizeEv'
-    address = self._callAs('QWidgetItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -179,7 +179,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem11maximumSizeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem11maximumSizeEv'
-    address = self._callAs('QWidgetItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -200,7 +200,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem19expandingDirectionsEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem19expandingDirectionsEv'
-    return Qt.Orientations(self._callAs('QWidgetItem', ritual))
+    return Qt.Orientations(self.uglySide.call(ritual))
 
   def isEmpty(self) -> bool:
     """
@@ -212,7 +212,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem7isEmptyEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem7isEmptyEv'
-    return self._callAs('QWidgetItem', ritual)
+    return self.uglySide.call(ritual)
 
   def geometry(self) -> QRect:
     """
@@ -230,7 +230,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem8geometryEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem8geometryEv'
-    address = self._callAs('QWidgetItem', ritual)
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -251,7 +251,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem6widgetEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem6widgetEv'
-    address = self._callAs('QWidgetItem', ritual)
+    address = self.uglySide.call(ritual)
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -265,7 +265,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem17hasHeightForWidthEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem17hasHeightForWidthEv'
-    return self._callAs('QWidgetItem', ritual)
+    return self.uglySide.call(ritual)
 
   @overload(int)
   def heightForWidth(self, w: int) -> int:
@@ -284,7 +284,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem14heightForWidthEi'
-    return self._callAs('QWidgetItem', ritual, w)
+    return self.uglySide.call(ritual, w)
 
   @overload(int)
   def minimumHeightForWidth(self, w: int) -> int:
@@ -304,7 +304,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem21minimumHeightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem21minimumHeightForWidthEi'
-    return self._callAs('QWidgetItem', ritual, w)
+    return self.uglySide.call(ritual, w)
 
   def controlTypes(self) -> QSizePolicy.ControlTypes:
     """
@@ -322,7 +322,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZNK11QWidgetItem12controlTypesEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem12controlTypesEv'
-    return QSizePolicy.ControlTypes(self._callAs('QWidgetItem', ritual))
+    return QSizePolicy.ControlTypes(self.uglySide.call(ritual))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,9 +338,8 @@ class QWidgetItem(QLayoutItem):
     if not isinstance(value, (QWidget, NoneType)):
       raise TypeException('wid', value, QWidget, NoneType)
     #  writes the data member QWidget * QWidgetItem::wid
-    self._callAs(
-        'QWidgetItem', 'ritual_set_11QWidgetItem3wid',
-        self._addressOf(value),
+    self.uglySide.call(
+        'ritual_set_11QWidgetItem3wid', self._addressOf(value),
     )
 
   @overload(QRect)
@@ -360,7 +359,7 @@ class QWidgetItem(QLayoutItem):
     ritual = 'ritual_ZN11QWidgetItem11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QWidgetItem11setGeometryERK5QRect'
-    self._callAs('QWidgetItem', ritual, self._valueOf(rect))
+    self.uglySide.call(ritual, self._valueOf(rect))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

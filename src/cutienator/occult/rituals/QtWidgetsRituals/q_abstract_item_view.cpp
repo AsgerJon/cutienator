@@ -3307,19 +3307,7 @@ QSize *ritual_ZNK17QAbstractItemView16viewportSizeHintEv(
   return new QSize(self->viewportSizeHint());
 }
 
-//  QAbstractItemViewPrivate *QAbstractItemView::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractItemViewPrivate *ritual_ZN17QAbstractItemView6d_funcEv(
-    QAbstractItemView *self) {
-  return self->d_func();
-}
 
-//  const QAbstractItemViewPrivate *QAbstractItemView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractItemViewPrivate *ritual_ZNK17QAbstractItemView6d_funcEv(
-    const QAbstractItemView *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractItemView, for the function
 //      named by the key
@@ -3856,14 +3844,6 @@ QAbstractItemView *ritual_ZN17QAbstractItemViewC1EP7QWidget(
   return new CuteQAbstractItemView(parent);
 }
 
-//  QAbstractItemView::QAbstractItemView(QAbstractItemViewPrivate &a0,
-//      QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractItemView *ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidget(
-    QAbstractItemViewPrivate *a0,
-    QWidget *parent) {
-  return new CuteQAbstractItemView(*a0, parent);
-}
 
 //  void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const
 //      QModelIndex &bottomRight, const QList<int> &roles)

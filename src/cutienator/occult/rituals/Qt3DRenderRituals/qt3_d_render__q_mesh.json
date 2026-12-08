@@ -36,11 +36,6 @@
     "ritual_ZN10Qt3DRender5QMesh13statusChangedENS0_6StatusE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender5QMeshC1ERNS_12QMeshPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender5QMesh6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender5QMesh6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QMesh": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DRender_QMesh": ["address"]
   }

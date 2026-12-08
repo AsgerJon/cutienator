@@ -212,7 +212,7 @@ class QStylePlugin(QObject):
     #  QStylePlugin::QStylePlugin(QObject *parent)
     self._noteCreation(QStylePlugin, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QStylePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

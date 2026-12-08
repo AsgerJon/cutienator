@@ -16,6 +16,7 @@
     ],
     "ritual_ZN17QAccessibleObjectD1Ev": ["nothing", "address"],
     "ritual_take_QAccessibleObject": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QAccessibleObject": ["address"],
     "ritual_own_ZNK17QAccessibleObject7isValidEv": ["bool", "address"],
     "ritual_own_ZNK17QAccessibleObject6objectEv": ["address", "address"],
     "ritual_own_ZNK17QAccessibleObject4rectEv": ["address", "address"],
@@ -24,9 +25,6 @@
     ],
     "ritual_own_ZNK17QAccessibleObject7childAtEii": [
       "address", "address", "int", "int"
-    ],
-    "ritual_get_17QAccessibleObject1d": ["address", "address"],
-    "ritual_set_17QAccessibleObject1d": ["nothing", "address", "address"],
-    "ritual_meta_type_QAccessibleObject": ["address"]
+    ]
   }
 }

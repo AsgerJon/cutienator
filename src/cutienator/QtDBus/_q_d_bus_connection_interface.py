@@ -28,10 +28,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaMethod, QMetaObject
   from . import QDBusConnection, QDBusError, QDBusMessage
 else:
+  QDBusConnection = WAIT['QDBusConnection']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDBusConnection = WAIT['QDBusConnection']
   QDBusError = WAIT['QDBusError']
   QDBusMessage = WAIT['QDBusMessage']
   QMetaMethod = WAIT['QMetaMethod']
@@ -203,27 +203,6 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
-  @staticmethod
-  def staticInterfaceName() -> Optional[str]:
-    """
-    Calls Qt's 'const char *QDBusConnectionInterface::staticInterfaceName()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusconnectioninterface.html#staticInterfaceName
-
-    Returns
-    -------
-
-    Optional[str]
-      The text Qt gave back. None when Qt gave back no text.
-    """
-    #  const char *QDBusConnectionInterface::staticInterfaceName()
-    chars = Rituals.callFrom(
-        'QtDBus',
-        'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv',
-    )
-    return None if not chars else ctypes.string_at(chars).decode()
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,40 +267,6 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QDBusConnection, QObject)
-  @overload(QDBusConnection, NoneType)
-  def __init__(
-      self,
-      connection: QDBusConnection,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusConnectionInterface::QDBusConnectionInterface(const QDBusConnection
-    &connection, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusconnectioninterface.html
-
-    Parameters
-    ----------
-
-    connection : QDBusConnection
-      Passed on as a value: Qt reads the C++ QDBusConnection, which stays
-      Python's own.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusConnectionInterface::QDBusConnectionInterface(const
-    #      QDBusConnection &connection, QObject *parent)
-    self._noteCreation(QDBusConnectionInterface, lambda: Rituals.callFrom(
-        'QtDBus',
-        'ritual_ZN24QDBusConnectionInterfaceC1ERK15QDBusConnectionP7QObject',
-        self._valueOf(connection), self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

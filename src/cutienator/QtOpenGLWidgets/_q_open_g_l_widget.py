@@ -51,14 +51,14 @@ class QOpenGLWidget(QWidget):
   -----------
 
   Every function of Qt's QOpenGLWidget that has a ritual and that Python can
-  call so far, 29 names in all: 'metaObject', 'tr', 'd_func',
-  'setUpdateBehavior', 'updateBehavior', 'setFormat', 'format',
-  'textureFormat', 'setTextureFormat', 'isValid', 'makeCurrent',
-  'doneCurrent', 'context', 'defaultFramebufferObject', 'grabFramebuffer',
-  'currentTargetBuffer', 'aboutToCompose', 'frameSwapped', 'aboutToResize',
-  'resized', 'initializeGL', 'resizeGL', 'paintGL', 'paintEvent',
-  'resizeEvent', 'event', 'metric', 'redirected', 'paintEngine'. It can be
-  made from Python, in 1 way; see '__init__'.
+  call so far, 28 names in all: 'metaObject', 'tr', 'setUpdateBehavior',
+  'updateBehavior', 'setFormat', 'format', 'textureFormat',
+  'setTextureFormat', 'isValid', 'makeCurrent', 'doneCurrent', 'context',
+  'defaultFramebufferObject', 'grabFramebuffer', 'currentTargetBuffer',
+  'aboutToCompose', 'frameSwapped', 'aboutToResize', 'resized',
+  'initializeGL', 'resizeGL', 'paintGL', 'paintEvent', 'resizeEvent',
+  'event', 'metric', 'redirected', 'paintEngine'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,15 +67,13 @@ class QOpenGLWidget(QWidget):
     inner workings.
   - Qt's 'int QOpenGLWidget::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpenGLWidgetPrivate *QOpenGLWidget::d_func() const': takes
-    in Python what 'QOpenGLWidgetPrivate *QOpenGLWidget::d_func()' takes.
   - Qt's 'QOpenGLWidget::~QOpenGLWidget()': the destructor: Python never
     removes a C++ QOpenGLWidget.
 
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 41 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -566,22 +564,6 @@ class QOpenGLWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QOpenGLWidgetPrivate *QOpenGLWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopenglwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QOpenGLWidgetPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QOpenGLWidgetPrivate *QOpenGLWidget::d_func()
-    return self.uglySide.call('ritual_ZN13QOpenGLWidget6d_funcEv')
 
   @overload()
   def makeCurrent(self) -> None:

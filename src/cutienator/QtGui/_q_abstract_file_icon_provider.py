@@ -16,15 +16,12 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QFileInfo
-  from . import QAbstractFileIconProviderPrivate, QIcon
+  from . import QIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractFileIconProviderPrivate = WAIT['QAbstractFileIconProviderPrivate']
   QFileInfo = WAIT['QFileInfo']
 
 
@@ -37,23 +34,19 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFileIconProvider that has a ritual and that
-  Python can call so far, 5 names in all: 'icon', 'type', 'setOptions',
-  'options', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'icon', 'type', 'setOptions',
+  'options'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFileIconProvider::~QAbstractFileIconProvider()': the
     destructor: Python never removes a C++ QAbstractFileIconProvider.
-  - Qt's 'const QAbstractFileIconProviderPrivate
-    *QAbstractFileIconProvider::d_func() const': takes in Python what
-    'QAbstractFileIconProviderPrivate *QAbstractFileIconProvider::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  5 of the 15 functions Qt declares: 3 not a gap; 2 forbidden.
+  8 of the 15 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -108,12 +101,6 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractFileIconProvider'
-
-  #  What C++ makes a QAbstractFileIconProvider of, unasked, where a
-  #  QAbstractFileIconProvider is taken: the one argument of each constructor
-  #  Qt does not declare 'explicit'. A call given one of these where a
-  #  QAbstractFileIconProvider is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractFileIconProviderPrivate',)
 
   #  A C++ QAbstractFileIconProvider Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -330,32 +317,6 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN25QAbstractFileIconProviderC1Ev',
     ))
 
-  @overload(QAbstractFileIconProviderPrivate)
-  def __init__(self, dd: QAbstractFileIconProviderPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractFileIconProvider::QAbstractFileIconProvider(
-    QAbstractFileIconProviderPrivate &dd)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractfileiconprovider.html
-
-    Parameters
-    ----------
-
-    dd : QAbstractFileIconProviderPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QAbstractFileIconProvider::QAbstractFileIconProvider(
-    #      QAbstractFileIconProviderPrivate &dd)
-    self._noteCreation(QAbstractFileIconProvider, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN25QAbstractFileIconProviderC1ER32QAbstractFileIconProvide'
-        'rPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,25 +336,3 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractFileIconProviderPrivate]:
-    """
-    Calls Qt's 'QAbstractFileIconProviderPrivate
-    *QAbstractFileIconProvider::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractfileiconprovider.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractFileIconProviderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractFileIconProviderPrivate *QAbstractFileIconProvider::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN25QAbstractFileIconProvider6d_funcEv',
-    )
-    from . import QAbstractFileIconProviderPrivate
-    return QAbstractFileIconProviderPrivate._cuteAt(address)

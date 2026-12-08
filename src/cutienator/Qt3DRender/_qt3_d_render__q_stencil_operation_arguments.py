@@ -13,10 +13,9 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -42,14 +41,14 @@ class QStencilOperationArguments(QObject):
   -----------
 
   Every function of Qt's Qt3DRender::QStencilOperationArguments that has a
-  ritual and that Python can call so far, 14 names in all: 'metaObject',
+  ritual and that Python can call so far, 13 names in all: 'metaObject',
   'tr', 'faceMode', 'stencilTestFailureOperation',
   'depthTestFailureOperation', 'allTestsPassOperation',
   'setStencilTestFailureOperation', 'setDepthTestFailureOperation',
   'setAllTestsPassOperation', 'stencilTestFailureOperationChanged',
   'depthTestFailureOperationChanged', 'allTestsPassOperationChanged',
-  'faceModeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'faceModeChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +62,11 @@ class QStencilOperationArguments(QObject):
     'Qt3DRender::QStencilOperationArguments::~QStencilOperationArguments()':
     the destructor: Python never removes a C++
     Qt3DRender::QStencilOperationArguments.
-  - Qt's 'const QStencilOperationArgumentsPrivate
-    *Qt3DRender::QStencilOperationArguments::d_func() const': takes in Python
-    what 'QStencilOperationArgumentsPrivate
-    *Qt3DRender::QStencilOperationArguments::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -402,41 +397,6 @@ class QStencilOperationArguments(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(FaceMode)
-  @overload(FaceMode, QObject)
-  @overload(FaceMode, NoneType)
-  def __init__(
-      self,
-      mode: FaceMode,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QStencilOperationArguments::QStencilOperationArguments(
-    FaceMode mode, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstenciloperationarguments.html
-
-    Parameters
-    ----------
-
-    mode : FaceMode
-      Passed on as its number.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QStencilOperationArguments::
-    #      QStencilOperationArguments(FaceMode mode, QObject *parent)
-    self._noteCreation(QStencilOperationArguments, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender26QStencilOperationArgumentsC1ENS0_8FaceModeE'
-        'P7QObject',
-        mode.value, self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,25 +517,3 @@ class QStencilOperationArguments(QObject):
         'ENS0_8FaceModeE',
         faceMode.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QStencilOperationArgumentsPrivate]:
-    """
-    Calls Qt's 'QStencilOperationArgumentsPrivate
-    *Qt3DRender::QStencilOperationArguments::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstenciloperationarguments.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QStencilOperationArgumentsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStencilOperationArgumentsPrivate
-    #      *Qt3DRender::QStencilOperationArguments::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender26QStencilOperationArguments6d_funcEv',
-    )
-    return Qt3DRender.QStencilOperationArgumentsPrivate._cuteAt(address)

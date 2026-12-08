@@ -102,11 +102,6 @@
     "ritual_ZNK13QDBusArgument11endMapEntryEv": ["nothing", "address"],
     "ritual_ZNK13QDBusArgument5atEndEv": ["bool", "address"],
     "ritual_ZNK13QDBusArgument9asVariantEv": ["address", "address"],
-    "ritual_ZN13QDBusArgumentC1EP20QDBusArgumentPrivate": [
-      "address", "address"
-    ],
-    "ritual_get_13QDBusArgument1d": ["address", "address"],
-    "ritual_set_13QDBusArgument1d": ["nothing", "address", "address"],
     "ritual_meta_type_QDBusArgument": ["address"]
   }
 }

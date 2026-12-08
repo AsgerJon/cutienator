@@ -2,19 +2,8 @@
 //  QtWebEngineCore/qwebenginecookiestore.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtWebEngineCore/qwebenginecookiestore.h>
-
-//  QWebEngineCookieStore::FilterRequest::~FilterRequest()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QWebEngineCookieStore13FilterRequestD1Ev(
-    QWebEngineCookieStore::FilterRequest *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtCore/qurl.h>
+#include <QtCore/qmetatype.h>
 
 //  QWebEngineCookieStore::FilterRequest::FilterRequest()
 extern "C" Q_DECL_EXPORT
@@ -28,6 +17,13 @@ extern "C" Q_DECL_EXPORT
 QWebEngineCookieStore::FilterRequest *ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_(
     const QWebEngineCookieStore::FilterRequest *other) {
   return new QWebEngineCookieStore::FilterRequest(*other);
+}
+
+//  QWebEngineCookieStore::FilterRequest::~FilterRequest()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QWebEngineCookieStore13FilterRequestD1Ev(
+    QWebEngineCookieStore::FilterRequest *self) {
+  delete self;
 }
 
 //  reads the data member QUrl
@@ -112,12 +108,6 @@ void ritual_set_21QWebEngineCookieStore13FilterRequest13_reservedType(
     ushort value) {
   self->_reservedType = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QWebEngineCookieStore::FilterRequest, as
 //      QMetaType::fromType gives it

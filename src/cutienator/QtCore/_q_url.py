@@ -558,26 +558,12 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QUrl, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QUrlPrivate * QUrl::d'.
-    """
-    #  reads the data member QUrlPrivate * QUrl::d
-    return self.uglySide.call('ritual_get_4QUrl1d')
 
   def isValid(self) -> bool:
     """
@@ -1678,15 +1664,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  void QUrl::detach()
     self.uglySide.call('ritual_ZN4QUrl6detachEv')
 
-  def detachToClear(self) -> None:
-    """
-    Calls Qt's 'void QUrl::detachToClear()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qurl.html#detachToClear
-    """
-    #  void QUrl::detachToClear()
-    self.uglySide.call('ritual_ZN4QUrl13detachToClearEv')
-
   def adjusted(self, options: Any) -> QUrl:
     """
     Calls Qt's 'QUrl QUrl::adjusted(FormattingOptions options) const'.
@@ -1928,18 +1905,6 @@ QList.createSpecialization(
 )
 
 
-#  Qt's 'QSet<QUrl>': the set of QUrl, which 'QSet[QUrl]' gives. It is made
-#  here, so that there is one as soon as there can be a QUrl.
-QSet.createSpecialization(
-    QUrl, 'value',
-    make='ritual_qset_make_QUrl',
-    add='ritual_qset_add_QUrl',
-    size='ritual_qset_size_QUrl',
-    at='ritual_qset_at_QUrl',
-    drop='ritual_qset_drop_QUrl',
-)
-
-
 #  Qt's 'QMultiMap<QString, QUrl>', which 'QMultiMap[str, QUrl]' gives. It is
 #  completed here, in the file of the class whose rituals it has.
 QMultiMap.createSpecialization(
@@ -1952,20 +1917,4 @@ QMultiMap.createSpecialization(
     has='ritual_map_has_QMultiMap_QString_QUrl',
     get='ritual_map_get_QMultiMap_QString_QUrl',
     drop='ritual_map_drop_QMultiMap_QString_QUrl',
-)
-
-
-#  Qt's 'QHash<QUrl, quint32>', which 'QHash[QUrl, 'quint32']' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QUrl, 'quint32', 'number',
-    keyCrossing='value',
-    make='ritual_map_make_QHash_QUrl_quint32',
-    put='ritual_map_put_QHash_QUrl_quint32',
-    size='ritual_map_size_QHash_QUrl_quint32',
-    key='ritual_map_key_QHash_QUrl_quint32',
-    value='ritual_map_value_QHash_QUrl_quint32',
-    has='ritual_map_has_QHash_QUrl_quint32',
-    get='ritual_map_get_QHash_QUrl_quint32',
-    drop='ritual_map_drop_QHash_QUrl_quint32',
 )

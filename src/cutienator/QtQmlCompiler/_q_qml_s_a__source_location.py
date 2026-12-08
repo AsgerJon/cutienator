@@ -30,10 +30,10 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::SourceLocation that has a ritual and that
-  Python can call so far, 13 names in all: 'isValid', 'begin', 'end',
+  Python can call so far, 12 names in all: 'isValid', 'begin', 'end',
   'offset', 'length', 'startLine', 'startColumn', 'startZeroLengthLocation',
-  'endZeroLengthLocation', '__eq__', '__ne__', 'documentOrigin', 'qHashImpl'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'endZeroLengthLocation', '__eq__', '__ne__', 'documentOrigin'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +48,11 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlSA::SourceLocation::~SourceLocation()': the destructor: Python
     removes its C++ QQmlSA::SourceLocation by it, and has no other use for
     it.
-  - Qt's 'bool QQmlSA::SourceLocation::operatorEqualsImpl(const
-    SourceLocation &a0, const SourceLocation &a1)': an operator Python has no
-    name for.
+
+  What has no ritual
+  ------------------
+
+  2 of the 20 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -91,33 +93,6 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlSA14SourceLocation14documentOriginEv',
     )
     return SourceLocation._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, int)
-  def qHashImpl(location: SourceLocation, seed: int) -> int:
-    """
-    Calls Qt's 'qsizetype QQmlSA::SourceLocation::qHashImpl(const
-    SourceLocation &location, qsizetype seed)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlsa-sourcelocation.html#qHashImpl
-
-    Parameters
-    ----------
-
-    location : SourceLocation
-      Passed on as a value: Qt reads the C++ QQmlSA::SourceLocation, which
-      stays Python's own.
-
-    seed : int
-      Passed on as it is.
-    """
-    #  qsizetype QQmlSA::SourceLocation::qHashImpl(const SourceLocation
-    #      &location, qsizetype seed)
-    return Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA14SourceLocation9qHashImplERKS0_x',
-        CuteMixin._valueOf(location), seed,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

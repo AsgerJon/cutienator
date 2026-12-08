@@ -5,6 +5,7 @@
 #include <QtCore/qrect.h>
 #include <QtGui/qcolor.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGRectangleNode that Python can take functions over in. Every QSGRectangleNode
 //  Python makes is one. Each function below asks the Python
@@ -51,52 +52,52 @@ public:
   //  void QSGRectangleNode::setRect(const QRectF &rect)
   void setRect(const QRectF &rect) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall0 call = reinterpret_cast<CuteQSGRectangleNodeCall0>(taken[0]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall0 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall0>(taken[0]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QRectF QSGRectangleNode::rect() const
   QRectF rect() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall1 call = reinterpret_cast<CuteQSGRectangleNodeCall1>(taken[1]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall1 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall1>(taken[1]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QRectF();
   }
 
   //  void QSGRectangleNode::setColor(const QColor &color)
   void setColor(const QColor &color) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall2 call = reinterpret_cast<CuteQSGRectangleNodeCall2>(taken[2]);
-      call(this, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall2 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall2>(taken[2]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QColor QSGRectangleNode::color() const
   QColor color() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall3 call = reinterpret_cast<CuteQSGRectangleNodeCall3>(taken[3]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall3 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall3>(taken[3]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QColor();
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall4 call = reinterpret_cast<CuteQSGRectangleNodeCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall4 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -104,10 +105,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGRectangleNodeCall5 call = reinterpret_cast<CuteQSGRectangleNodeCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRectangleNodeCall5 cuteCall = reinterpret_cast<CuteQSGRectangleNodeCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -158,6 +159,12 @@ QColor *ritual_ZNK16QSGRectangleNode5colorEv(const QSGRectangleNode *self) {
   return new QColor(self->color());
 }
 
+//  QSGRectangleNode::QSGRectangleNode()
+extern "C" Q_DECL_EXPORT
+QSGRectangleNode *ritual_ZN16QSGRectangleNodeC1Ev() {
+  return new CuteQSGRectangleNode();
+}
+
 //  a Python function taken by a CuteQSGRectangleNode, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -167,22 +174,6 @@ bool ritual_take_QSGRectangleNode(
     void *call) {
   return static_cast<CuteQSGRectangleNode *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QSGRectangleNode::QSGRectangleNode()
-extern "C" Q_DECL_EXPORT
-QSGRectangleNode *ritual_ZN16QSGRectangleNodeC1Ev() {
-  return new CuteQSGRectangleNode();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSGRectangleNode, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

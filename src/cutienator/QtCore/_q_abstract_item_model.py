@@ -19,14 +19,13 @@ from . import Qt, QHash, QList, QMap, QObject, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QAbstractItemModelPrivate, QByteArray, QCollator, QDataStream
-  from . import QMetaObject, QMimeData, QModelIndex, QModelRoleDataSpan
-  from . import QPersistentModelIndex, QSize, QVariant
+  from . import QByteArray, QCollator, QDataStream, QMetaObject, QMimeData
+  from . import QModelIndex, QModelRoleDataSpan, QPersistentModelIndex, QSize
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModelPrivate = WAIT['QAbstractItemModelPrivate']
   QCollator = WAIT['QCollator']
   QDataStream = WAIT['QDataStream']
   QMimeData = WAIT['QMimeData']
@@ -52,7 +51,7 @@ class QAbstractItemModel(QObject):
   -----------
 
   Every function of Qt's QAbstractItemModel that has a ritual and that Python
-  can call so far, 88 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
+  can call so far, 86 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
   'parent', 'sibling', 'rowCount', 'columnCount', 'hasChildren', 'data',
   'setData', 'headerData', 'setHeaderData', 'itemData', 'setItemData',
   'clearItemData', 'mimeTypes', 'mimeData', 'canDropMimeData',
@@ -73,8 +72,8 @@ class QAbstractItemModel(QObject):
   'beginRemoveColumns', 'endRemoveColumns', 'beginMoveColumns',
   'endMoveColumns', 'beginResetModel', 'endResetModel',
   'changePersistentIndex', 'changePersistentIndexList',
-  'persistentIndexList', 'compareData', 'd_func', 'compareDataImpl'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'persistentIndexList', 'compareData'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,14 +84,11 @@ class QAbstractItemModel(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemModel::~QAbstractItemModel()': the destructor: Python
     never removes a C++ QAbstractItemModel.
-  - Qt's 'const QAbstractItemModelPrivate *QAbstractItemModel::d_func()
-    const': takes in Python what 'QAbstractItemModelPrivate
-    *QAbstractItemModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 100 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 100 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -269,54 +265,6 @@ class QAbstractItemModel(QObject):
     )
     return Qt.weak_ordering._cuteOwning(address)
 
-  @staticmethod
-  @overload(QVariant, QVariant, QCollator)
-  @overload(QVariant, QVariant, NoneType)
-  def compareDataImpl(
-      left: QVariant,
-      right: QVariant,
-      collator: Optional[QCollator],
-  ) -> Qt.weak_ordering:
-    """
-    Calls Qt's 'Qt::weak_ordering QAbstractItemModel::compareDataImpl(const
-    QVariant &left, const QVariant &right, const QCollator *collator)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractitemmodel.html#compareDataImpl
-
-    Parameters
-    ----------
-
-    left : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    right : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    collator : Optional[QCollator]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Qt.weak_ordering
-      A new cute Qt::weak_ordering around the copy Qt gave back. Python owns
-      it.
-    """
-    #  Qt::weak_ordering QAbstractItemModel::compareDataImpl(const QVariant
-    #      &left, const QVariant &right, const QCollator *collator)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN18QAbstractItemModel15compareDataImplERK8QVariantS2_PK9QC'
-        'ollator',
-        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-        CuteMixin._addressOf(collator),
-    )
-    return Qt.weak_ordering._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,12 +282,6 @@ class QAbstractItemModel(QObject):
       'modelAboutToBeReset', 'modelReset', 'rowsAboutToBeMoved', 'rowsMoved',
       'columnsAboutToBeMoved', 'columnsMoved',
   )
-
-  #  What C++ makes a QAbstractItemModel of, unasked, where a
-  #  QAbstractItemModel is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QAbstractItemModel is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAbstractItemModelPrivate',)
 
   #  A C++ QAbstractItemModel Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1615,43 +1557,7 @@ class QAbstractItemModel(QObject):
     #  QAbstractItemModel::QAbstractItemModel(QObject *parent)
     self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAbstractItemModelPrivate)
-  @overload(QAbstractItemModelPrivate, QObject)
-  @overload(QAbstractItemModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractItemModelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractitemmodel.html#QAbstractItemModel
-
-    Parameters
-    ----------
-
-    dd : QAbstractItemModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
-    #      QObject *parent)
-    self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObj'
-        'ect',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3441,24 +3347,6 @@ class QAbstractItemModel(QObject):
         '11QModelIndexES4_',
         self._valueOf(from_), self._valueOf(to),
     )
-
-  def d_func(self) -> Optional[QAbstractItemModelPrivate]:
-    """
-    Calls Qt's 'QAbstractItemModelPrivate *QAbstractItemModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractItemModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractItemModelPrivate *QAbstractItemModel::d_func()
-    address = self.uglySide.call('ritual_ZN18QAbstractItemModel6d_funcEv')
-    from . import QAbstractItemModelPrivate
-    return QAbstractItemModelPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QAbstractItemModel *>': the list of QAbstractItemModel, which

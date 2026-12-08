@@ -25,11 +25,6 @@
     "ritual_ZN10Qt3DRender6QLayer16recursiveChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10Qt3DRender6QLayerC1ERNS_13QLayerPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender6QLayer6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender6QLayer6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QLayer": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DRender_QLayer": ["address"],
     "ritual_list_make_Qt3DRender__QLayer_ptr": ["address"],

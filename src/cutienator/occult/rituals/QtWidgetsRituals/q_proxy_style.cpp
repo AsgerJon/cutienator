@@ -316,10 +316,10 @@ public:
       QPainter *painter,
       const QWidget *widget) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQProxyStyleCall0 call = reinterpret_cast<CuteQProxyStyleCall0>(taken[0]);
-      call(this, static_cast<int>(element), option, painter, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall0 cuteCall = reinterpret_cast<CuteQProxyStyleCall0>(taken[0]);
+      cuteCall(this, static_cast<int>(element), option, painter, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::drawPrimitive(element, option, painter, widget);
   }
@@ -335,10 +335,10 @@ public:
       QPainter *painter,
       const QWidget *widget) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQProxyStyleCall1 call = reinterpret_cast<CuteQProxyStyleCall1>(taken[1]);
-      call(this, static_cast<int>(element), option, painter, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall1 cuteCall = reinterpret_cast<CuteQProxyStyleCall1>(taken[1]);
+      cuteCall(this, static_cast<int>(element), option, painter, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::drawControl(element, option, painter, widget);
   }
@@ -354,10 +354,10 @@ public:
       QPainter *painter,
       const QWidget *widget) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQProxyStyleCall2 call = reinterpret_cast<CuteQProxyStyleCall2>(taken[2]);
-      call(this, static_cast<int>(control), option, painter, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall2 cuteCall = reinterpret_cast<CuteQProxyStyleCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(control), option, painter, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::drawComplexControl(control, option, painter, widget);
   }
@@ -376,10 +376,10 @@ public:
       const QString &text,
       QPalette::ColorRole textRole) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQProxyStyleCall3 call = reinterpret_cast<CuteQProxyStyleCall3>(taken[3]);
-      call(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall3 cuteCall = reinterpret_cast<CuteQProxyStyleCall3>(taken[3]);
+      cuteCall(this, painter, &rect, flags, &pal, enabled, &text, static_cast<int>(textRole), &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::drawItemText(painter, rect, flags, pal, enabled, text, textRole);
   }
@@ -394,10 +394,10 @@ public:
       int alignment,
       const QPixmap &pixmap) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQProxyStyleCall4 call = reinterpret_cast<CuteQProxyStyleCall4>(taken[4]);
-      call(this, painter, &rect, alignment, &pixmap, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall4 cuteCall = reinterpret_cast<CuteQProxyStyleCall4>(taken[4]);
+      cuteCall(this, painter, &rect, alignment, &pixmap, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::drawItemPixmap(painter, rect, alignment, pixmap);
   }
@@ -413,10 +413,10 @@ public:
       const QSize &size,
       const QWidget *widget) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQProxyStyleCall5 call = reinterpret_cast<CuteQProxyStyleCall5>(taken[5]);
-      const QSize * given = call(this, static_cast<int>(type), option, &size, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall5 cuteCall = reinterpret_cast<CuteQProxyStyleCall5>(taken[5]);
+      const QSize * cuteGiven = cuteCall(this, static_cast<int>(type), option, &size, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::sizeFromContents(type, option, size, widget);
   }
@@ -430,10 +430,10 @@ public:
       const QStyleOption *option,
       const QWidget *widget) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQProxyStyleCall6 call = reinterpret_cast<CuteQProxyStyleCall6>(taken[6]);
-      const QRect * given = call(this, static_cast<int>(element), option, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall6 cuteCall = reinterpret_cast<CuteQProxyStyleCall6>(taken[6]);
+      const QRect * cuteGiven = cuteCall(this, static_cast<int>(element), option, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::subElementRect(element, option, widget);
   }
@@ -449,10 +449,10 @@ public:
       QStyle::SubControl sc,
       const QWidget *widget) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQProxyStyleCall7 call = reinterpret_cast<CuteQProxyStyleCall7>(taken[7]);
-      const QRect * given = call(this, static_cast<int>(cc), opt, static_cast<int>(sc), widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall7 cuteCall = reinterpret_cast<CuteQProxyStyleCall7>(taken[7]);
+      const QRect * cuteGiven = cuteCall(this, static_cast<int>(cc), opt, static_cast<int>(sc), widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::subControlRect(cc, opt, sc, widget);
   }
@@ -468,10 +468,10 @@ public:
       bool enabled,
       const QString &text) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQProxyStyleCall8 call = reinterpret_cast<CuteQProxyStyleCall8>(taken[8]);
-      const QRect * given = call(this, &fm, &r, flags, enabled, &text, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall8 cuteCall = reinterpret_cast<CuteQProxyStyleCall8>(taken[8]);
+      const QRect * cuteGiven = cuteCall(this, &fm, &r, flags, enabled, &text, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::itemTextRect(fm, r, flags, enabled, text);
   }
@@ -485,10 +485,10 @@ public:
       int flags,
       const QPixmap &pixmap) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQProxyStyleCall9 call = reinterpret_cast<CuteQProxyStyleCall9>(taken[9]);
-      const QRect * given = call(this, &r, flags, &pixmap, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall9 cuteCall = reinterpret_cast<CuteQProxyStyleCall9>(taken[9]);
+      const QRect * cuteGiven = cuteCall(this, &r, flags, &pixmap, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::itemPixmapRect(r, flags, pixmap);
   }
@@ -504,10 +504,10 @@ public:
       const QPoint &pos,
       const QWidget *widget) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQProxyStyleCall10 call = reinterpret_cast<CuteQProxyStyleCall10>(taken[10]);
-      int given = call(this, static_cast<int>(control), option, &pos, widget, &handled);
-      if (handled) return static_cast<QStyle::SubControl>(given);
+      int cuteHandled = 0;
+      CuteQProxyStyleCall10 cuteCall = reinterpret_cast<CuteQProxyStyleCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, static_cast<int>(control), option, &pos, widget, &cuteHandled);
+      if (cuteHandled) return static_cast<QStyle::SubControl>(cuteGiven);
     }
     return QProxyStyle::hitTestComplexControl(control, option, pos, widget);
   }
@@ -523,10 +523,10 @@ public:
       const QWidget *widget,
       QStyleHintReturn *returnData) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQProxyStyleCall11 call = reinterpret_cast<CuteQProxyStyleCall11>(taken[11]);
-      int given = call(this, static_cast<int>(hint), option, widget, returnData, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall11 cuteCall = reinterpret_cast<CuteQProxyStyleCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, static_cast<int>(hint), option, widget, returnData, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
   }
@@ -540,10 +540,10 @@ public:
       const QStyleOption *option,
       const QWidget *widget) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQProxyStyleCall12 call = reinterpret_cast<CuteQProxyStyleCall12>(taken[12]);
-      int given = call(this, static_cast<int>(metric), option, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall12 cuteCall = reinterpret_cast<CuteQProxyStyleCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), option, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QProxyStyle::pixelMetric(metric, option, widget);
   }
@@ -560,10 +560,10 @@ public:
       const QStyleOption *option,
       const QWidget *widget) const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQProxyStyleCall13 call = reinterpret_cast<CuteQProxyStyleCall13>(taken[13]);
-      int given = call(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall13 cuteCall = reinterpret_cast<CuteQProxyStyleCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, static_cast<int>(control1), static_cast<int>(control2), static_cast<int>(orientation), option, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QProxyStyle::layoutSpacing(control1, control2, orientation, option, widget);
   }
@@ -577,10 +577,10 @@ public:
       const QStyleOption *option,
       const QWidget *widget) const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQProxyStyleCall14 call = reinterpret_cast<CuteQProxyStyleCall14>(taken[14]);
-      const QIcon * given = call(this, static_cast<int>(standardIcon), option, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall14 cuteCall = reinterpret_cast<CuteQProxyStyleCall14>(taken[14]);
+      const QIcon * cuteGiven = cuteCall(this, static_cast<int>(standardIcon), option, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::standardIcon(standardIcon, option, widget);
   }
@@ -594,10 +594,10 @@ public:
       const QStyleOption *opt,
       const QWidget *widget) const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQProxyStyleCall15 call = reinterpret_cast<CuteQProxyStyleCall15>(taken[15]);
-      const QPixmap * given = call(this, static_cast<int>(standardPixmap), opt, widget, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall15 cuteCall = reinterpret_cast<CuteQProxyStyleCall15>(taken[15]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(standardPixmap), opt, widget, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::standardPixmap(standardPixmap, opt, widget);
   }
@@ -611,10 +611,10 @@ public:
       const QPixmap &pixmap,
       const QStyleOption *opt) const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQProxyStyleCall16 call = reinterpret_cast<CuteQProxyStyleCall16>(taken[16]);
-      const QPixmap * given = call(this, static_cast<int>(iconMode), &pixmap, opt, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall16 cuteCall = reinterpret_cast<CuteQProxyStyleCall16>(taken[16]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(iconMode), &pixmap, opt, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::generatedIconPixmap(iconMode, pixmap, opt);
   }
@@ -624,10 +624,10 @@ public:
   //  QPalette QProxyStyle::standardPalette() const
   QPalette standardPalette() const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQProxyStyleCall17 call = reinterpret_cast<CuteQProxyStyleCall17>(taken[17]);
-      const QPalette * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall17 cuteCall = reinterpret_cast<CuteQProxyStyleCall17>(taken[17]);
+      const QPalette * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProxyStyle::standardPalette();
   }
@@ -637,10 +637,10 @@ public:
   //  void QProxyStyle::polish(QWidget *widget)
   void polish(QWidget *widget) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQProxyStyleCall18 call = reinterpret_cast<CuteQProxyStyleCall18>(taken[18]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall18 cuteCall = reinterpret_cast<CuteQProxyStyleCall18>(taken[18]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::polish(widget);
   }
@@ -650,10 +650,10 @@ public:
   //  void QProxyStyle::polish(QPalette &pal)
   void polish(QPalette &pal) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQProxyStyleCall19 call = reinterpret_cast<CuteQProxyStyleCall19>(taken[19]);
-      call(this, &pal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall19 cuteCall = reinterpret_cast<CuteQProxyStyleCall19>(taken[19]);
+      cuteCall(this, &pal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::polish(pal);
   }
@@ -663,10 +663,10 @@ public:
   //  void QProxyStyle::polish(QApplication *app)
   void polish(QApplication *app) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQProxyStyleCall20 call = reinterpret_cast<CuteQProxyStyleCall20>(taken[20]);
-      call(this, app, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall20 cuteCall = reinterpret_cast<CuteQProxyStyleCall20>(taken[20]);
+      cuteCall(this, app, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::polish(app);
   }
@@ -676,10 +676,10 @@ public:
   //  void QProxyStyle::unpolish(QWidget *widget)
   void unpolish(QWidget *widget) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQProxyStyleCall21 call = reinterpret_cast<CuteQProxyStyleCall21>(taken[21]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall21 cuteCall = reinterpret_cast<CuteQProxyStyleCall21>(taken[21]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::unpolish(widget);
   }
@@ -689,10 +689,10 @@ public:
   //  void QProxyStyle::unpolish(QApplication *app)
   void unpolish(QApplication *app) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQProxyStyleCall22 call = reinterpret_cast<CuteQProxyStyleCall22>(taken[22]);
-      call(this, app, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall22 cuteCall = reinterpret_cast<CuteQProxyStyleCall22>(taken[22]);
+      cuteCall(this, app, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProxyStyle::unpolish(app);
   }
@@ -703,10 +703,10 @@ public:
   //  bool QProxyStyle::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQProxyStyleCall23 call = reinterpret_cast<CuteQProxyStyleCall23>(taken[23]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall23 cuteCall = reinterpret_cast<CuteQProxyStyleCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QProxyStyle::event(e);
   }
@@ -717,10 +717,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQProxyStyleCall24 call = reinterpret_cast<CuteQProxyStyleCall24>(taken[24]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall24 cuteCall = reinterpret_cast<CuteQProxyStyleCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -730,10 +730,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQProxyStyleCall25 call = reinterpret_cast<CuteQProxyStyleCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall25 cuteCall = reinterpret_cast<CuteQProxyStyleCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -743,10 +743,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQProxyStyleCall26 call = reinterpret_cast<CuteQProxyStyleCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall26 cuteCall = reinterpret_cast<CuteQProxyStyleCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -756,10 +756,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQProxyStyleCall27 call = reinterpret_cast<CuteQProxyStyleCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall27 cuteCall = reinterpret_cast<CuteQProxyStyleCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -769,10 +769,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQProxyStyleCall28 call = reinterpret_cast<CuteQProxyStyleCall28>(taken[28]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall28 cuteCall = reinterpret_cast<CuteQProxyStyleCall28>(taken[28]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -782,10 +782,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQProxyStyleCall29 call = reinterpret_cast<CuteQProxyStyleCall29>(taken[29]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProxyStyleCall29 cuteCall = reinterpret_cast<CuteQProxyStyleCall29>(taken[29]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1171,19 +1171,6 @@ bool ritual_ZN11QProxyStyle5eventEP6QEvent(QProxyStyle *self, QEvent *e) {
   return self->event(e);
 }
 
-//  QProxyStylePrivate *QProxyStyle::d_func()
-extern "C" Q_DECL_EXPORT
-QProxyStylePrivate *ritual_ZN11QProxyStyle6d_funcEv(QProxyStyle *self) {
-  return self->d_func();
-}
-
-//  const QProxyStylePrivate *QProxyStyle::d_func() const
-extern "C" Q_DECL_EXPORT
-const QProxyStylePrivate *ritual_ZNK11QProxyStyle6d_funcEv(
-    const QProxyStyle *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQProxyStyle, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1466,6 +1453,14 @@ void ritual_own_ZN11QProxyStyle6polishEP7QWidget(
   self->QProxyStyle::polish(widget);
 }
 
+//  void QProxyStyle::polish(QPalette &pal)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN11QProxyStyle6polishER8QPalette(
+    QProxyStyle *self,
+    QPalette *pal) {
+  self->QProxyStyle::polish(*pal);
+}
+
 //  void QProxyStyle::polish(QApplication *app)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QProxyStyle6polishEP12QApplication(
@@ -1496,22 +1491,6 @@ bool ritual_own_ZN11QProxyStyle5eventEP6QEvent(
     QProxyStyle *self,
     QEvent *e) {
   return static_cast<OwnQProxyStyle *>(self)->OwnQProxyStyle::event(e);
-}
-
-#endif  // !defined(QT_NO_STYLE_PROXY)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if !defined(QT_NO_STYLE_PROXY)
-
-//  void QProxyStyle::polish(QPalette &pal)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN11QProxyStyle6polishER8QPalette(
-    QProxyStyle *self,
-    QPalette *pal) {
-  self->QProxyStyle::polish(*pal);
 }
 
 #endif  // !defined(QT_NO_STYLE_PROXY)

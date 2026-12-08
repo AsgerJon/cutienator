@@ -43,10 +43,6 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QWebEngineRegisterProtocolHandlerRequest::
-    QWebEngineRegisterProtocolHandlerRequest(
-    QSharedPointer<QtWebEngineCore::RegisterProtocolHandlerRequestController>
-    a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'QWebEngineRegisterProtocolHandlerRequest::
     ~QWebEngineRegisterProtocolHandlerRequest()': the destructor: Python
     removes its C++ QWebEngineRegisterProtocolHandlerRequest by it, and has
     no other use for it.
@@ -54,7 +50,7 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 13 functions Qt declares: 3 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------

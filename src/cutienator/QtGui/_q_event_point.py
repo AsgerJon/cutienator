@@ -914,8 +914,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     #      &scenePosition, const QPointF &globalPosition)
     self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QEventPointC1EiNS_5StateERK7QPointFS3_',
-        pointId, state.value, self._valueOf(scenePosition, 'QPointF'),
-        self._valueOf(globalPosition, 'QPointF'),
+        pointId, state.value, self._valueOf(scenePosition),
+        self._valueOf(globalPosition),
     ))
 
   @overload(THIS)

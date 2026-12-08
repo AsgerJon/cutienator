@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QBindable, QMetaObject
-  from . import QLocalServerPrivate, QLocalSocket
+  from . import QLocalSocket
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -482,7 +482,7 @@ class QLocalServer(QObject):
     #  QLocalServer::QLocalServer(QObject *parent)
     self._noteCreation(QLocalServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,24 +504,6 @@ class QLocalServer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QLocalServerPrivate]:
-    """
-    Calls Qt's 'QLocalServerPrivate *QLocalServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocalserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QLocalServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QLocalServerPrivate *QLocalServer::d_func()
-    address = self.uglySide.call('ritual_ZN12QLocalServer6d_funcEv')
-    from . import QLocalServerPrivate
-    return QLocalServerPrivate._cuteAt(address)
 
   def newConnection(self) -> None:
     """

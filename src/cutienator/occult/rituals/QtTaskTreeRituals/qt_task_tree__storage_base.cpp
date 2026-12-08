@@ -24,20 +24,6 @@ void ritual_ZN10QtTaskTree11StorageBase4swapERS0_(
   self->swap(*other);
 }
 
-//  QtTaskTree::StorageBase::StorageBase(const StorageCreator &creator)
-extern "C" Q_DECL_EXPORT
-QtTaskTree::StorageBase *ritual_ZN10QtTaskTree11StorageBaseC1ERKSt8functionIFSt10shared_ptrIvEvEE(
-    const QtTaskTree::StorageBase::StorageCreator *creator) {
-  return new QtTaskTree::StorageBase(*creator);
-}
-
-//  void *QtTaskTree::StorageBase::activeStorageVoid() const
-extern "C" Q_DECL_EXPORT
-void *ritual_ZNK10QtTaskTree11StorageBase17activeStorageVoidEv(
-    const QtTaskTree::StorageBase *self) {
-  return self->activeStorageVoid();
-}
-
 //  bool operator==(const StorageBase &first, const StorageBase &second)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QtTaskTreeeqERKNS_11StorageBaseES2_(

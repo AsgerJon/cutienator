@@ -25,14 +25,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QDateTime, QEvent, QFileInfo, QMetaObject
   from ..QtCore import QMimeData, QModelIndex, QTimeZone, QTimerEvent
   from ..QtCore import QVariant
-  from . import QAbstractFileIconProvider, QFileSystemModelPrivate, QIcon
+  from . import QAbstractFileIconProvider, QIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractFileIconProvider = WAIT['QAbstractFileIconProvider']
   QEvent = WAIT['QEvent']
-  QFileSystemModelPrivate = WAIT['QFileSystemModelPrivate']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
   QTimeZone = WAIT['QTimeZone']
@@ -1528,42 +1527,7 @@ class QFileSystemModel(QAbstractItemModel):
     #  QFileSystemModel::QFileSystemModel(QObject *parent)
     self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QFileSystemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QFileSystemModelPrivate)
-  @overload(QFileSystemModelPrivate, QObject)
-  @overload(QFileSystemModelPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QFileSystemModelPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfilesystemmodel.html#QFileSystemModel
-
-    Parameters
-    ----------
-
-    dd : QFileSystemModelPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0,
-    #      QObject *parent)
-    self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1867,21 +1831,3 @@ class QFileSystemModel(QAbstractItemModel):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QFileSystemModel5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QFileSystemModelPrivate]:
-    """
-    Calls Qt's 'QFileSystemModelPrivate *QFileSystemModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFileSystemModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFileSystemModelPrivate *QFileSystemModel::d_func()
-    address = self.uglySide.call('ritual_ZN16QFileSystemModel6d_funcEv')
-    from . import QFileSystemModelPrivate
-    return QFileSystemModelPrivate._cuteAt(address)

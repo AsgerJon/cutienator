@@ -59,10 +59,6 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QExtensionManager::~QExtensionManager()': the destructor: Python
     never removes a C++ QExtensionManager.
-  - Qt's 'reads the data member FactoryList
-    QExtensionManager::m_globalExtension': a list of
-    'QAbstractExtensionFactory', whose class has no rituals of that list, so
-    its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -222,9 +218,7 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK17QExtensionManager9extensionEP7QObjectRK7QString')
-    address = self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), iid,
-    )
+    address = self.uglySide.call(ritual, self._addressOf(object), iid)
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +259,7 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     #  QExtensionManager::QExtensionManager(QObject *parent)
     self._noteCreation(QExtensionManager, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN17QExtensionManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

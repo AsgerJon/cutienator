@@ -389,35 +389,9 @@ void ritual_ZN14QScreenCapture23maximumFrameRateChangedEv(
   self->maximumFrameRateChanged();
 }
 
-//  void QScreenCapture::setCaptureSession(QMediaCaptureSession
-//      *captureSession)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QScreenCapture17setCaptureSessionEP20QMediaCaptureSession(
-    QScreenCapture *self,
-    QMediaCaptureSession *captureSession) {
-  self->setCaptureSession(captureSession);
-}
 
-//  QPlatformSurfaceCapture *QScreenCapture::platformScreenCapture() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurfaceCapture *ritual_ZNK14QScreenCapture21platformScreenCaptureEv(
-    const QScreenCapture *self) {
-  return self->platformScreenCapture();
-}
 
-//  QScreenCapturePrivate *QScreenCapture::d_func()
-extern "C" Q_DECL_EXPORT
-QScreenCapturePrivate *ritual_ZN14QScreenCapture6d_funcEv(
-    QScreenCapture *self) {
-  return self->d_func();
-}
 
-//  const QScreenCapturePrivate *QScreenCapture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScreenCapturePrivate *ritual_ZNK14QScreenCapture6d_funcEv(
-    const QScreenCapture *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQScreenCapture, for the function named
 //      by the key

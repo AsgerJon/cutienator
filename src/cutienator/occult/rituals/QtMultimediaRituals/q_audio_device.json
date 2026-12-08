@@ -33,10 +33,6 @@
     "ritual_ZNK12QAudioDevice20channelConfigurationEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZNK12QAudioDevice6handleEv": ["address", "address"],
-    "ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate": [
-      "address", "address"
-    ],
     "ritual_list_make_QAudioDevice": ["address"],
     "ritual_list_add_QAudioDevice": ["nothing", "address", "address"],
     "ritual_list_size_QAudioDevice": ["long long", "address"],

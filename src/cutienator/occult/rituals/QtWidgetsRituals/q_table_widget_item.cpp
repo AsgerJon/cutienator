@@ -13,6 +13,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QTableWidgetItem that Python can take functions over in. Every QTableWidgetItem
 //  Python makes is one. Each function below asks the Python
@@ -84,10 +85,10 @@ public:
   //  QTableWidgetItem *QTableWidgetItem::clone() const
   QTableWidgetItem *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTableWidgetItemCall0 call = reinterpret_cast<CuteQTableWidgetItemCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QTableWidgetItem *>(given);
+      int cuteHandled = 0;
+      CuteQTableWidgetItemCall0 cuteCall = reinterpret_cast<CuteQTableWidgetItemCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QTableWidgetItem *>(cuteGiven);
     }
     return QTableWidgetItem::clone();
   }
@@ -97,10 +98,10 @@ public:
   //  QVariant QTableWidgetItem::data(int role) const
   QVariant data(int role) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTableWidgetItemCall1 call = reinterpret_cast<CuteQTableWidgetItemCall1>(taken[1]);
-      const QVariant * given = call(this, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTableWidgetItemCall1 cuteCall = reinterpret_cast<CuteQTableWidgetItemCall1>(taken[1]);
+      const QVariant * cuteGiven = cuteCall(this, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableWidgetItem::data(role);
   }
@@ -110,10 +111,10 @@ public:
   //  void QTableWidgetItem::setData(int role, const QVariant &value)
   void setData(int role, const QVariant &value) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTableWidgetItemCall2 call = reinterpret_cast<CuteQTableWidgetItemCall2>(taken[2]);
-      call(this, role, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableWidgetItemCall2 cuteCall = reinterpret_cast<CuteQTableWidgetItemCall2>(taken[2]);
+      cuteCall(this, role, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableWidgetItem::setData(role, value);
   }
@@ -124,10 +125,10 @@ public:
   //  void QTableWidgetItem::read(QDataStream &in)
   void read(QDataStream &in) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTableWidgetItemCall3 call = reinterpret_cast<CuteQTableWidgetItemCall3>(taken[3]);
-      call(this, &in, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableWidgetItemCall3 cuteCall = reinterpret_cast<CuteQTableWidgetItemCall3>(taken[3]);
+      cuteCall(this, &in, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableWidgetItem::read(in);
   }
@@ -139,10 +140,10 @@ public:
   //  void QTableWidgetItem::write(QDataStream &out) const
   void write(QDataStream &out) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTableWidgetItemCall4 call = reinterpret_cast<CuteQTableWidgetItemCall4>(taken[4]);
-      call(this, &out, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableWidgetItemCall4 cuteCall = reinterpret_cast<CuteQTableWidgetItemCall4>(taken[4]);
+      cuteCall(this, &out, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableWidgetItem::write(out);
   }
@@ -494,13 +495,6 @@ int ritual_ZNK16QTableWidgetItem4typeEv(const QTableWidgetItem *self) {
   return self->type();
 }
 
-//  QTableModel *QTableWidgetItem::tableModel() const
-extern "C" Q_DECL_EXPORT
-QTableModel *ritual_ZNK16QTableWidgetItem10tableModelEv(
-    const QTableWidgetItem *self) {
-  return self->tableModel();
-}
-
 //  a Python function taken by a CuteQTableWidgetItem, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -509,6 +503,12 @@ bool ritual_take_QTableWidgetItem(
     const char *key,
     void *call) {
   return static_cast<CuteQTableWidgetItem *>(self)->take(key, call);
+}
+
+//  the QMetaType of QTableWidgetItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTableWidgetItem() {
+  return new QMetaType(QMetaType::fromType<QTableWidgetItem>());
 }
 
 //  QTableWidgetItem *QTableWidgetItem::clone() const
@@ -534,6 +534,26 @@ void ritual_own_ZN16QTableWidgetItem7setDataEiRK8QVariant(
     const QVariant *value) {
   self->QTableWidgetItem::setData(role, *value);
 }
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QTableWidgetItem::read(QDataStream &in)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN16QTableWidgetItem4readER11QDataStream(
+    QTableWidgetItem *self,
+    QDataStream *in) {
+  self->QTableWidgetItem::read(*in);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
+
+#if !defined(QT_NO_DATASTREAM)
+//  void QTableWidgetItem::write(QDataStream &out) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK16QTableWidgetItem5writeER11QDataStream(
+    const QTableWidgetItem *self,
+    QDataStream *out) {
+  self->QTableWidgetItem::write(*out);
+}
+#endif  // !defined(QT_NO_DATASTREAM)
 
 //  QList<QTableWidgetItem *>::QList()
 extern "C" Q_DECL_EXPORT
@@ -569,136 +589,6 @@ QTableWidgetItem *ritual_list_at_QTableWidgetItem_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTableWidgetItem_ptr(QList<QTableWidgetItem *> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-#include <QtWidgets/QtWidgets>
-#include <QtWidgets/private/qwidgetitemdata_p.h>
-
-//  reads the data member int QTableWidgetItem::rtti
-extern "C" Q_DECL_EXPORT
-int ritual_get_16QTableWidgetItem4rtti(QTableWidgetItem *self) {
-  return self->rtti;
-}
-
-//  writes the data member int QTableWidgetItem::rtti
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QTableWidgetItem4rtti(QTableWidgetItem *self, int value) {
-  self->rtti = value;
-}
-
-//  reads the data member QList<QWidgetItemData> QTableWidgetItem::values
-extern "C" Q_DECL_EXPORT
-QList<QWidgetItemData> *ritual_get_16QTableWidgetItem6values(
-    QTableWidgetItem *self) {
-  return &self->values;
-}
-
-//  writes the data member QList<QWidgetItemData> QTableWidgetItem::values
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QTableWidgetItem6values(
-    QTableWidgetItem *self,
-    const QList<QWidgetItemData> *value) {
-  self->values = *value;
-}
-
-//  reads the data member QTableWidget * QTableWidgetItem::view
-extern "C" Q_DECL_EXPORT
-QTableWidget *ritual_get_16QTableWidgetItem4view(QTableWidgetItem *self) {
-  return self->view;
-}
-
-//  writes the data member QTableWidget * QTableWidgetItem::view
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QTableWidgetItem4view(
-    QTableWidgetItem *self,
-    QTableWidget *value) {
-  self->view = value;
-}
-
-//  reads the data member QTableWidgetItemPrivate * QTableWidgetItem::d
-extern "C" Q_DECL_EXPORT
-QTableWidgetItemPrivate *ritual_get_16QTableWidgetItem1d(
-    QTableWidgetItem *self) {
-  return self->d;
-}
-
-//  writes the data member QTableWidgetItemPrivate * QTableWidgetItem::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QTableWidgetItem1d(
-    QTableWidgetItem *self,
-    QTableWidgetItemPrivate *value) {
-  self->d = value;
-}
-
-//  reads the data member Qt::ItemFlags QTableWidgetItem::itemFlags
-extern "C" Q_DECL_EXPORT
-int ritual_get_16QTableWidgetItem9itemFlags(QTableWidgetItem *self) {
-  return static_cast<int>(self->itemFlags.toInt());
-}
-
-//  writes the data member Qt::ItemFlags QTableWidgetItem::itemFlags
-extern "C" Q_DECL_EXPORT
-void ritual_set_16QTableWidgetItem9itemFlags(
-    QTableWidgetItem *self,
-    int value) {
-  self->itemFlags = QFlags<Qt::ItemFlag>::fromInt(value);
-}
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-
-#if !defined(QT_NO_DATASTREAM)
-//  void QTableWidgetItem::read(QDataStream &in)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN16QTableWidgetItem4readER11QDataStream(
-    QTableWidgetItem *self,
-    QDataStream *in) {
-  self->QTableWidgetItem::read(*in);
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
-#if !defined(QT_NO_DATASTREAM)
-//  void QTableWidgetItem::write(QDataStream &out) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK16QTableWidgetItem5writeER11QDataStream(
-    const QTableWidgetItem *self,
-    QDataStream *out) {
-  self->QTableWidgetItem::write(*out);
-}
-#endif  // !defined(QT_NO_DATASTREAM)
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-
-//  the QMetaType of QTableWidgetItem, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTableWidgetItem() {
-  return new QMetaType(QMetaType::fromType<QTableWidgetItem>());
 }
 
 //  the QMetaType of QList<QTableWidgetItem *>, as QMetaType::fromType gives

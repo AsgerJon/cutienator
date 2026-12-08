@@ -45,8 +45,6 @@
     "ritual_ZN9Qt3DInput12QAxisSetting13smoothChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN9Qt3DInput12QAxisSetting6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput12QAxisSetting6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QAxisSetting": [
       "bool", "address", "chars", "address"
     ],

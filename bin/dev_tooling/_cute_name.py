@@ -163,6 +163,26 @@ class CuteName:
     for a class that has, or is about to get, a cute class."""
     return self.getViewer()._isCute(self.getName())
 
+  def _findClosedReason(self) -> Optional[str]:
+    """
+    Gives the reason a function naming this class is no gap, when the
+    class has no cute class because Qt keeps it out of its public API
+    (see 'DependencyTree.isPublicClass'); cutienator covers that alone
+    (his decision of 2026-12-08). None for any other class with no
+    cute class, and for a name that is no class of the tree.
+    """
+    viewer = self.getViewer()
+    tree, partName = viewer.getDependencyTree(), viewer.getPartName()
+    try:
+      public = tree.isPublicClass(self.getName(), partName)
+    except LookupError:
+      return None
+    if public:
+      return None
+    infoSpec = """not a gap: names '%s', which Qt keeps out of its public
+    API, and cutienator covers that alone"""
+    return ' '.join((infoSpec % self.getName()).split())
+
   def findClassEntry(self) -> Optional[Record]:
     """
     Says how the body of the viewer names the cute class of the class
@@ -188,7 +208,7 @@ class CuteName:
           entry='THIS', name=name, late=False, bring='', hint='',
           holder=name)
     if not self.isCute():
-      return None
+      return self._findClosedReason()
     mine = viewer.getCuteName().getTopClassName()
     theirs = self.getTopClassName()
     if className.startswith('%s::' % otherName):

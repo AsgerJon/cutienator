@@ -26,12 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGraphs import Q3DScene, QAbstract3DAxis, QAbstract3DSeries
   from ..QtGraphs import QCustom3DItem, QGraphsTheme
   from ..QtQuickWidgets import QQuickWidget
-  from . import Q3DGraphsWidgetItemPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  Q3DGraphsWidgetItemPrivate = WAIT['Q3DGraphsWidgetItemPrivate']
   QAbstract3DSeries = WAIT['QtGraphs:QAbstract3DSeries']
   QColor = WAIT['QColor']
   QCustom3DItem = WAIT['QtGraphs:QCustom3DItem']
@@ -63,7 +61,7 @@ class Q3DGraphsWidgetItem(QObject):
   -----------
 
   Every function of Qt's Q3DGraphsWidgetItem that has a ritual and that
-  Python can call so far, 165 names in all: 'metaObject', 'tr', 'addTheme',
+  Python can call so far, 164 names in all: 'metaObject', 'tr', 'addTheme',
   'releaseTheme', 'activeTheme', 'themes', 'transparencyTechnique',
   'shadowQuality', 'selectionMode', 'scene', 'measureFps', 'currentFps',
   'isOrthoProjection', 'selectedElement', 'aspectRatio', 'optimizationHint',
@@ -115,8 +113,8 @@ class Q3DGraphsWidgetItem(QObject):
   'rotationEnabledChanged', 'panEnabledChanged', 'dragModeChanged',
   'selectionEnabledChanged', 'ambientLightStrengthChanged',
   'lightStrengthChanged', 'shadowStrengthChanged', 'lightColorChanged',
-  'gridLineTypeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'gridLineTypeChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,14 +134,11 @@ class Q3DGraphsWidgetItem(QObject):
   - Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
     QtGraphs3D::GridLineType &gridLineType)': names
     'QtGraphs3D::GridLineType', which has no cute class yet.
-  - Qt's 'const Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func()
-    const': takes in Python what 'Q3DGraphsWidgetItemPrivate
-    *Q3DGraphsWidgetItem::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 179 functions Qt declares: 4 forbidden; 2 not a gap.
+  9 of the 179 functions Qt declares: 5 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -1980,46 +1975,6 @@ class Q3DGraphsWidgetItem(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(Q3DGraphsWidgetItemPrivate, QObject, str)
-  @overload(Q3DGraphsWidgetItemPrivate, NoneType, str)
-  def __init__(
-      self,
-      dd: Q3DGraphsWidgetItemPrivate,
-      parent: Optional[QObject],
-      graph: str,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate &dd,
-    QObject *parent, const QString &graph)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#Q3DGraphsWidgetItem
-
-    Parameters
-    ----------
-
-    dd : Q3DGraphsWidgetItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    graph : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate
-    #      &dd, QObject *parent, const QString &graph)
-    self._noteCreation(Q3DGraphsWidgetItem, lambda: Rituals.callFrom(
-        'QtGraphsWidgets',
-        'ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QO'
-        'bjectRK7QString',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'), graph,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2356,7 +2311,7 @@ class Q3DGraphsWidgetItem(QObject):
           'ritual_own_ZN19Q3DGraphsWidgetItem11eventFilterEP7QObjectP6QEven'
           't')
     return self.uglySide.call(
-        ritual, self._addressOf(obj, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(obj), self._addressOf(event),
     )
 
   @overload(QGraphsTheme)
@@ -3368,24 +3323,6 @@ class Q3DGraphsWidgetItem(QObject):
     self.uglySide.call(
         'ritual_ZN19Q3DGraphsWidgetItem19gridLineTypeChangedEv',
     )
-
-  def d_func(self) -> Optional[Q3DGraphsWidgetItemPrivate]:
-    """
-    Calls Qt's 'Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[Q3DGraphsWidgetItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func()
-    address = self.uglySide.call('ritual_ZN19Q3DGraphsWidgetItem6d_funcEv')
-    from . import Q3DGraphsWidgetItemPrivate
-    return Q3DGraphsWidgetItemPrivate._cuteAt(address)
 
   @staticmethod
   def setGridLineType(*__, **_) -> Never:

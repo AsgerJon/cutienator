@@ -25,12 +25,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkAccessManager, QNetworkReply
   from ..QtNetwork import QNetworkRequest
-  from . import QAbstractOAuthPrivate, QAbstractOAuthReplyHandler
+  from . import QAbstractOAuthReplyHandler
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractOAuthPrivate = WAIT['QAbstractOAuthPrivate']
   QAbstractOAuthReplyHandler = WAIT['QAbstractOAuthReplyHandler']
   QByteArray = WAIT['QByteArray']
   QNetworkAccessManager = WAIT['QNetworkAccessManager']
@@ -795,40 +794,6 @@ class QAbstractOAuth(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractOAuthPrivate)
-  @overload(QAbstractOAuthPrivate, QObject)
-  @overload(QAbstractOAuthPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QAbstractOAuthPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#QAbstractOAuth
-
-    Parameters
-    ----------
-
-    dd : QAbstractOAuthPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
-    #      *parent)
-    self._noteCreation(QAbstractOAuth, lambda: Rituals.callFrom(
-        'QtNetworkAuth',
-        'ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1292,24 +1257,6 @@ class QAbstractOAuth(QObject):
           'ritual_own_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUr'
           'lRK9QMultiMapI7QString8QVariantE')
     self.uglySide.call(ritual, self._valueOf(url), self._valueOf(parameters))
-
-  def d_func(self) -> Optional[QAbstractOAuthPrivate]:
-    """
-    Calls Qt's 'QAbstractOAuthPrivate *QAbstractOAuth::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractOAuthPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractOAuthPrivate *QAbstractOAuth::d_func()
-    address = self.uglySide.call('ritual_ZN14QAbstractOAuth6d_funcEv')
-    from . import QAbstractOAuthPrivate
-    return QAbstractOAuthPrivate._cuteAt(address)
 
   def modifyParametersFunction(self) -> Optional[Callable]:
     """

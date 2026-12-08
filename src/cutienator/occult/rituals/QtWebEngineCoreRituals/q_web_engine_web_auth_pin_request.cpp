@@ -2,17 +2,7 @@
 //  QtWebEngineCore/qwebenginewebauthuxrequest.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtWebEngineCore/qwebenginewebauthuxrequest.h>
-
-//  QWebEngineWebAuthPinRequest::~QWebEngineWebAuthPinRequest()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN27QWebEngineWebAuthPinRequestD1Ev(
-    QWebEngineWebAuthPinRequest *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
+#include <QtCore/qmetatype.h>
 
 //  QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest()
 extern "C" Q_DECL_EXPORT
@@ -26,6 +16,13 @@ extern "C" Q_DECL_EXPORT
 QWebEngineWebAuthPinRequest *ritual_ZN27QWebEngineWebAuthPinRequestC1ERKS_(
     const QWebEngineWebAuthPinRequest *other) {
   return new QWebEngineWebAuthPinRequest(*other);
+}
+
+//  QWebEngineWebAuthPinRequest::~QWebEngineWebAuthPinRequest()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QWebEngineWebAuthPinRequestD1Ev(
+    QWebEngineWebAuthPinRequest *self) {
+  delete self;
 }
 
 //  reads the data member QWebEngineWebAuthUxRequest::PinEntryReason
@@ -91,12 +88,6 @@ void ritual_set_27QWebEngineWebAuthPinRequest17remainingAttempts(
     int value) {
   self->remainingAttempts = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QWebEngineWebAuthPinRequest, as QMetaType::fromType
 //      gives it

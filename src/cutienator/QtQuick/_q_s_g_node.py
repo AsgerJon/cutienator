@@ -11,23 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QSGNodePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QSGNodePrivate = WAIT['QSGNodePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,23 +33,24 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGNode that has a ritual and that Python can call
-  so far, 25 names in all: 'parent', 'removeChildNode',
+  so far, 23 names in all: 'parent', 'removeChildNode',
   'removeAllChildNodes', 'prependChildNode', 'appendChildNode',
   'insertChildNodeBefore', 'insertChildNodeAfter', 'reparentChildNodesTo',
   'childCount', 'childAtIndex', 'firstChild', 'lastChild', 'nextSibling',
   'previousSibling', 'type', 'clearDirty', 'markDirty', 'dirtyState',
-  'isSubtreeBlocked', 'flags', 'setFlag', 'setFlags', 'preprocess', 'init',
-  'destroy'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QSGNode that Python can read are attributes, 8 in all:
-  'm_parent', 'm_type', 'm_firstChild', 'm_lastChild', 'm_nextSibling',
-  'm_previousSibling', 'm_subtreeRenderableCount', 'm_nodeFlags'; see the
-  section 'NAMESPACE'.
+  'isSubtreeBlocked', 'flags', 'setFlag', 'setFlags', 'preprocess'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGNode::~QSGNode()': the destructor: Python never removes a C++
     QSGNode.
+
+  What has no ritual
+  ------------------
+
+  3 of the 29 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -168,102 +159,12 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QSGNode, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  m_parent = Field()
-  m_type = Field()
-  m_firstChild = Field()
-  m_lastChild = Field()
-  m_nextSibling = Field()
-  m_previousSibling = Field()
-  m_subtreeRenderableCount = Field()
-  m_nodeFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_parent.GET
-  def _getM_parent(self) -> Optional[QSGNode]:
-    """
-    Reads Qt's data member 'QSGNode * QSGNode::m_parent'.
-    """
-    #  reads the data member QSGNode * QSGNode::m_parent
-    address = self._callAs('QSGNode', 'ritual_get_7QSGNode8m_parent')
-    return QSGNode._cuteAt(address)
-
-  @m_type.GET
-  def _getM_type(self) -> NodeType:
-    """
-    Reads Qt's data member 'QSGNode::NodeType QSGNode::m_type'.
-    """
-    #  reads the data member NodeType QSGNode::m_type
-    return QSGNode.NodeType(self._callAs(
-        'QSGNode', 'ritual_get_7QSGNode6m_type',
-    ))
-
-  @m_firstChild.GET
-  def _getM_firstChild(self) -> Optional[QSGNode]:
-    """
-    Reads Qt's data member 'QSGNode * QSGNode::m_firstChild'.
-    """
-    #  reads the data member QSGNode * QSGNode::m_firstChild
-    address = self._callAs('QSGNode', 'ritual_get_7QSGNode12m_firstChild')
-    return QSGNode._cuteAt(address)
-
-  @m_lastChild.GET
-  def _getM_lastChild(self) -> Optional[QSGNode]:
-    """
-    Reads Qt's data member 'QSGNode * QSGNode::m_lastChild'.
-    """
-    #  reads the data member QSGNode * QSGNode::m_lastChild
-    address = self._callAs('QSGNode', 'ritual_get_7QSGNode11m_lastChild')
-    return QSGNode._cuteAt(address)
-
-  @m_nextSibling.GET
-  def _getM_nextSibling(self) -> Optional[QSGNode]:
-    """
-    Reads Qt's data member 'QSGNode * QSGNode::m_nextSibling'.
-    """
-    #  reads the data member QSGNode * QSGNode::m_nextSibling
-    address = self._callAs('QSGNode', 'ritual_get_7QSGNode13m_nextSibling')
-    return QSGNode._cuteAt(address)
-
-  @m_previousSibling.GET
-  def _getM_previousSibling(self) -> Optional[QSGNode]:
-    """
-    Reads Qt's data member 'QSGNode * QSGNode::m_previousSibling'.
-    """
-    #  reads the data member QSGNode * QSGNode::m_previousSibling
-    address = self._callAs(
-        'QSGNode', 'ritual_get_7QSGNode17m_previousSibling',
-    )
-    return QSGNode._cuteAt(address)
-
-  @m_subtreeRenderableCount.GET
-  def _getM_subtreeRenderableCount(self) -> int:
-    """
-    Reads Qt's data member 'int QSGNode::m_subtreeRenderableCount'.
-    """
-    #  reads the data member int QSGNode::m_subtreeRenderableCount
-    return self._callAs(
-        'QSGNode', 'ritual_get_7QSGNode24m_subtreeRenderableCount',
-    )
-
-  @m_nodeFlags.GET
-  def _getM_nodeFlags(self) -> Flags:
-    """
-    Reads Qt's data member 'QSGNode::Flags QSGNode::m_nodeFlags'.
-    """
-    #  reads the data member Flags QSGNode::m_nodeFlags
-    return QSGNode.Flags(self._callAs(
-        'QSGNode', 'ritual_get_7QSGNode11m_nodeFlags',
-    ))
 
   def parent(self) -> Optional[QSGNode]:
     """
@@ -279,7 +180,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::parent() const
-    address = self._callAs('QSGNode', 'ritual_ZNK7QSGNode6parentEv')
+    address = self.uglySide.call('ritual_ZNK7QSGNode6parentEv')
     return QSGNode._cuteAt(address)
 
   def childCount(self) -> int:
@@ -289,7 +190,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#childCount
     """
     #  int QSGNode::childCount() const
-    return self._callAs('QSGNode', 'ritual_ZNK7QSGNode10childCountEv')
+    return self.uglySide.call('ritual_ZNK7QSGNode10childCountEv')
 
   @overload(int)
   def childAtIndex(self, i: int) -> Optional[QSGNode]:
@@ -312,9 +213,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::childAtIndex(int i) const
-    address = self._callAs(
-        'QSGNode', 'ritual_ZNK7QSGNode12childAtIndexEi', i,
-    )
+    address = self.uglySide.call('ritual_ZNK7QSGNode12childAtIndexEi', i)
     return QSGNode._cuteAt(address)
 
   def firstChild(self) -> Optional[QSGNode]:
@@ -331,7 +230,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::firstChild() const
-    address = self._callAs('QSGNode', 'ritual_ZNK7QSGNode10firstChildEv')
+    address = self.uglySide.call('ritual_ZNK7QSGNode10firstChildEv')
     return QSGNode._cuteAt(address)
 
   def lastChild(self) -> Optional[QSGNode]:
@@ -348,7 +247,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::lastChild() const
-    address = self._callAs('QSGNode', 'ritual_ZNK7QSGNode9lastChildEv')
+    address = self.uglySide.call('ritual_ZNK7QSGNode9lastChildEv')
     return QSGNode._cuteAt(address)
 
   def nextSibling(self) -> Optional[QSGNode]:
@@ -365,7 +264,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::nextSibling() const
-    address = self._callAs('QSGNode', 'ritual_ZNK7QSGNode11nextSiblingEv')
+    address = self.uglySide.call('ritual_ZNK7QSGNode11nextSiblingEv')
     return QSGNode._cuteAt(address)
 
   def previousSibling(self) -> Optional[QSGNode]:
@@ -382,9 +281,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QSGNode *QSGNode::previousSibling() const
-    address = self._callAs(
-        'QSGNode', 'ritual_ZNK7QSGNode15previousSiblingEv',
-    )
+    address = self.uglySide.call('ritual_ZNK7QSGNode15previousSiblingEv')
     return QSGNode._cuteAt(address)
 
   def type(self) -> NodeType:
@@ -401,9 +298,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'NodeType(number)' gives.
     """
     #  NodeType QSGNode::type() const
-    return QSGNode.NodeType(self._callAs(
-        'QSGNode', 'ritual_ZNK7QSGNode4typeEv',
-    ))
+    return QSGNode.NodeType(self.uglySide.call('ritual_ZNK7QSGNode4typeEv'))
 
   def dirtyState(self) -> DirtyState:
     """
@@ -418,8 +313,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  DirtyState QSGNode::dirtyState() const
-    return QSGNode.DirtyState(self._callAs(
-        'QSGNode', 'ritual_ZNK7QSGNode10dirtyStateEv',
+    return QSGNode.DirtyState(self.uglySide.call(
+        'ritual_ZNK7QSGNode10dirtyStateEv',
     ))
 
   def isSubtreeBlocked(self) -> bool:
@@ -432,7 +327,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK7QSGNode16isSubtreeBlockedEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QSGNode16isSubtreeBlockedEv'
-    return self._callAs('QSGNode', ritual)
+    return self.uglySide.call(ritual)
 
   def flags(self) -> Flags:
     """
@@ -447,118 +342,11 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       The value standing for the combination Qt gave back.
     """
     #  Flags QSGNode::flags() const
-    return QSGNode.Flags(self._callAs(
-        'QSGNode', 'ritual_ZNK7QSGNode5flagsEv',
-    ))
+    return QSGNode.Flags(self.uglySide.call('ritual_ZNK7QSGNode5flagsEv'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_parent.SET
-  def _setM_parent(self, value: QSGNode) -> None:
-    """
-    Writes Qt's data member 'QSGNode * QSGNode::m_parent'. Anything but what
-    the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QSGNode, NoneType)):
-      raise TypeException('m_parent', value, QSGNode, NoneType)
-    #  writes the data member QSGNode * QSGNode::m_parent
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode8m_parent',
-        self._addressOf(value, 'QSGNode'),
-    )
-
-  @m_type.SET
-  def _setM_type(self, value: NodeType) -> None:
-    """
-    Writes Qt's data member 'QSGNode::NodeType QSGNode::m_type'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QSGNode.NodeType):
-      raise TypeException('m_type', value, QSGNode.NodeType)
-    #  writes the data member NodeType QSGNode::m_type
-    self._callAs('QSGNode', 'ritual_set_7QSGNode6m_type', value.value)
-
-  @m_firstChild.SET
-  def _setM_firstChild(self, value: QSGNode) -> None:
-    """
-    Writes Qt's data member 'QSGNode * QSGNode::m_firstChild'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QSGNode, NoneType)):
-      raise TypeException('m_firstChild', value, QSGNode, NoneType)
-    #  writes the data member QSGNode * QSGNode::m_firstChild
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode12m_firstChild',
-        self._addressOf(value, 'QSGNode'),
-    )
-
-  @m_lastChild.SET
-  def _setM_lastChild(self, value: QSGNode) -> None:
-    """
-    Writes Qt's data member 'QSGNode * QSGNode::m_lastChild'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QSGNode, NoneType)):
-      raise TypeException('m_lastChild', value, QSGNode, NoneType)
-    #  writes the data member QSGNode * QSGNode::m_lastChild
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode11m_lastChild',
-        self._addressOf(value, 'QSGNode'),
-    )
-
-  @m_nextSibling.SET
-  def _setM_nextSibling(self, value: QSGNode) -> None:
-    """
-    Writes Qt's data member 'QSGNode * QSGNode::m_nextSibling'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QSGNode, NoneType)):
-      raise TypeException('m_nextSibling', value, QSGNode, NoneType)
-    #  writes the data member QSGNode * QSGNode::m_nextSibling
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode13m_nextSibling',
-        self._addressOf(value, 'QSGNode'),
-    )
-
-  @m_previousSibling.SET
-  def _setM_previousSibling(self, value: QSGNode) -> None:
-    """
-    Writes Qt's data member 'QSGNode * QSGNode::m_previousSibling'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (QSGNode, NoneType)):
-      raise TypeException('m_previousSibling', value, QSGNode, NoneType)
-    #  writes the data member QSGNode * QSGNode::m_previousSibling
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode17m_previousSibling',
-        self._addressOf(value, 'QSGNode'),
-    )
-
-  @m_subtreeRenderableCount.SET
-  def _setM_subtreeRenderableCount(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QSGNode::m_subtreeRenderableCount'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_subtreeRenderableCount', value, int)
-    #  writes the data member int QSGNode::m_subtreeRenderableCount
-    self._callAs(
-        'QSGNode', 'ritual_set_7QSGNode24m_subtreeRenderableCount', value,
-    )
-
-  @m_nodeFlags.SET
-  def _setM_nodeFlags(self, value: Flags) -> None:
-    """
-    Writes Qt's data member 'QSGNode::Flags QSGNode::m_nodeFlags'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QSGNode.Flags):
-      raise TypeException('m_nodeFlags', value, QSGNode.Flags)
-    #  writes the data member Flags QSGNode::m_nodeFlags
-    self._callAs('QSGNode', 'ritual_set_7QSGNode11m_nodeFlags', value.value)
 
   @overload(Flag)
   @overload(Flag, bool)
@@ -578,8 +366,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QSGNode::setFlag(Flag a0, bool a1)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode7setFlagENS_4FlagEb', f.value, enabled,
+    self.uglySide.call(
+        'ritual_ZN7QSGNode7setFlagENS_4FlagEb', f.value, enabled,
     )
 
   @overload(Flags)
@@ -600,9 +388,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QSGNode::setFlags(Flags a0, bool a1)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode8setFlagsE6QFlagsINS_4FlagEEb',
-        f.value, enabled,
+    self.uglySide.call(
+        'ritual_ZN7QSGNode8setFlagsE6QFlagsINS_4FlagEEb', f.value, enabled,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,30 +436,6 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
         'QtQuick', 'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value,
     ))
 
-  @overload(QSGNodePrivate, NodeType)
-  def __init__(self, dd: QSGNodePrivate, type: NodeType) -> None:
-    """
-    Notes what was given, for Qt's 'QSGNode::QSGNode(QSGNodePrivate &dd,
-    NodeType type)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#QSGNode
-
-    Parameters
-    ----------
-
-    dd : QSGNodePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    type : NodeType
-      Passed on as its number.
-    """
-    #  QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)
-    self._noteCreation(QSGNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE',
-        self._addressOf(dd), type.value,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,9 +472,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::removeChildNode(QSGNode *node)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode15removeChildNodeEPS_',
-        self._addressOf(node, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode15removeChildNodeEPS_', self._addressOf(node),
     )
 
   def removeAllChildNodes(self) -> None:
@@ -721,7 +483,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#removeAllChildNodes
     """
     #  void QSGNode::removeAllChildNodes()
-    self._callAs('QSGNode', 'ritual_ZN7QSGNode19removeAllChildNodesEv')
+    self.uglySide.call('ritual_ZN7QSGNode19removeAllChildNodesEv')
 
   @overload(THIS)
   @overload(NoneType)
@@ -739,9 +501,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::prependChildNode(QSGNode *node)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode16prependChildNodeEPS_',
-        self._addressOf(node, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode16prependChildNodeEPS_', self._addressOf(node),
     )
 
   @overload(THIS)
@@ -760,9 +521,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::appendChildNode(QSGNode *node)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode15appendChildNodeEPS_',
-        self._addressOf(node, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode15appendChildNodeEPS_', self._addressOf(node),
     )
 
   @overload(THIS, THIS)
@@ -792,9 +552,9 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::insertChildNodeBefore(QSGNode *node, QSGNode *before)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode21insertChildNodeBeforeEPS_S0_',
-        self._addressOf(node, 'QSGNode'), self._addressOf(before, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode21insertChildNodeBeforeEPS_S0_',
+        self._addressOf(node), self._addressOf(before),
     )
 
   @overload(THIS, THIS)
@@ -824,9 +584,9 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::insertChildNodeAfter(QSGNode *node, QSGNode *after)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode20insertChildNodeAfterEPS_S0_',
-        self._addressOf(node, 'QSGNode'), self._addressOf(after, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode20insertChildNodeAfterEPS_S0_',
+        self._addressOf(node), self._addressOf(after),
     )
 
   @overload(THIS)
@@ -845,9 +605,9 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QSGNode::reparentChildNodesTo(QSGNode *newParent)
-    self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode20reparentChildNodesToEPS_',
-        self._addressOf(newParent, 'QSGNode'),
+    self.uglySide.call(
+        'ritual_ZN7QSGNode20reparentChildNodesToEPS_',
+        self._addressOf(newParent),
     )
 
   def clearDirty(self) -> None:
@@ -857,7 +617,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#clearDirty
     """
     #  void QSGNode::clearDirty()
-    self._callAs('QSGNode', 'ritual_ZN7QSGNode10clearDirtyEv')
+    self.uglySide.call('ritual_ZN7QSGNode10clearDirtyEv')
 
   @overload(DirtyState)
   def markDirty(self, bits: DirtyState) -> None:
@@ -873,8 +633,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QSGNode::markDirty(DirtyState bits)
-    self._callAs(
-        'QSGNode',
+    self.uglySide.call(
         'ritual_ZN7QSGNode9markDirtyE6QFlagsINS_13DirtyStateBitEE',
         bits.value,
     )
@@ -889,47 +648,4 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN7QSGNode10preprocessEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QSGNode10preprocessEv'
-    self._callAs('QSGNode', ritual)
-
-  def init(self) -> None:
-    """
-    Calls Qt's 'void QSGNode::init()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#init
-    """
-    #  void QSGNode::init()
-    self._callAs('QSGNode', 'ritual_ZN7QSGNode4initEv')
-
-  def destroy(self) -> None:
-    """
-    Calls Qt's 'void QSGNode::destroy()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#destroy
-    """
-    #  void QSGNode::destroy()
-    self._callAs('QSGNode', 'ritual_ZN7QSGNode7destroyEv')
-
-
-#  Qt's 'QSet<QSGNode *>': the set of QSGNode, which 'QSet[QSGNode]' gives.
-#  It is made here, so that there is one as soon as there can be a QSGNode.
-QSet.createSpecialization(
-    QSGNode, 'address',
-    make='ritual_qset_make_QSGNode_ptr',
-    add='ritual_qset_add_QSGNode_ptr',
-    size='ritual_qset_size_QSGNode_ptr',
-    at='ritual_qset_at_QSGNode_ptr',
-    drop='ritual_qset_drop_QSGNode_ptr',
-)
-
-
-#  Qt's 'QList<QSGNode *>': the list of QSGNode, which 'QList[QSGNode]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QSGNode.
-QList.createSpecialization(
-    QSGNode, 'address',
-    make='ritual_list_make_QSGNode_ptr',
-    add='ritual_list_add_QSGNode_ptr',
-    size='ritual_list_size_QSGNode_ptr',
-    at='ritual_list_at_QSGNode_ptr',
-    drop='ritual_list_drop_QSGNode_ptr',
-)
+    self.uglySide.call(ritual)

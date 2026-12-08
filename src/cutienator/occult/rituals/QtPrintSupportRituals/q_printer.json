@@ -4,8 +4,6 @@
     "QtPrintSupport/qprinter.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QPrinter6d_funcEv": ["address", "address"],
-    "ritual_ZNK8QPrinter6d_funcEv": ["address", "address"],
     "ritual_ZN8QPrinterC1ENS_11PrinterModeE": ["address", "int"],
     "ritual_ZN8QPrinterC1ERK12QPrinterInfoNS_11PrinterModeE": [
       "address", "address", "int"

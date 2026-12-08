@@ -309,12 +309,3 @@ class TestStubsByHandG18QtLocationMore(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QGeoRoute.d, QGeoRoute.const_d   # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def test_inner_data_stays_a_stub(self) -> None:
-    """Qt's pointer to the inner data of QGeoRoute is the inside of the
-    class, which Python does not hand out: both stay stubs."""
-    from cutienator.QtLocation import QGeoRoute
-    route = QGeoRoute()
-    for name in ('d', 'const_d'):
-      with self.assertRaises(NotImplementedError):
-        getattr(route, name)()

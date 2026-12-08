@@ -11,21 +11,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy import desc
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QByteArray
-  from . import QBluetoothAddress, QBluetoothDeviceInfoPrivate
-  from . import QBluetoothUuid
+  from . import QBluetoothAddress, QBluetoothUuid
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,10 +27,6 @@ else:
   QBluetoothAddress = WAIT['QBluetoothAddress']
   QBluetoothUuid = WAIT['QBluetoothUuid']
   QByteArray = WAIT['QByteArray']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
@@ -52,16 +42,14 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothDeviceInfo that has a ritual and that
-  Python can call so far, 27 names in all: 'isValid', 'isCached',
+  Python can call so far, 25 names in all: 'isValid', 'isCached',
   'setCached', '__eq__', '__ne__', 'address', 'name', 'setName',
   'serviceClasses', 'majorDeviceClass', 'minorDeviceClass', 'rssi',
   'setRssi', 'serviceUuids', 'setServiceUuids', 'manufacturerIds',
   'manufacturerData', 'setManufacturerData', 'serviceIds', 'serviceData',
   'setServiceData', 'setCoreConfigurations', 'coreConfigurations',
-  'setDeviceUuid', 'deviceUuid', 'equals', 'd_func'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's
-  QBluetoothDeviceInfo that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  'setDeviceUuid', 'deviceUuid'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +60,11 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothDeviceInfo &QBluetoothDeviceInfo::operator=(const
     QBluetoothDeviceInfo &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'const QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func()
-    const': takes in Python what 'QBluetoothDeviceInfoPrivate
-    *QBluetoothDeviceInfo::d_func()' takes.
+
+  What has no ritual
+  ------------------
+
+  3 of the 36 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -309,33 +299,6 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(a: QBluetoothDeviceInfo, b: QBluetoothDeviceInfo) -> bool:
-    """
-    Calls Qt's 'bool QBluetoothDeviceInfo::equals(const QBluetoothDeviceInfo
-    &a, const QBluetoothDeviceInfo &b)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#equals
-
-    Parameters
-    ----------
-
-    a : QBluetoothDeviceInfo
-      Passed on as a value: Qt reads the C++ QBluetoothDeviceInfo, which
-      stays Python's own.
-
-    b : QBluetoothDeviceInfo
-      Passed on as a value: Qt reads the C++ QBluetoothDeviceInfo, which
-      stays Python's own.
-    """
-    #  bool QBluetoothDeviceInfo::equals(const QBluetoothDeviceInfo &a, const
-    #      QBluetoothDeviceInfo &b)
-    return Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,30 +317,12 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothDeviceInfo, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = desc.Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QBluetoothDeviceInfoPrivate]:
-    """
-    Reads Qt's data member 'QBluetoothDeviceInfoPrivate *
-    QBluetoothDeviceInfo::d_ptr'.
-    """
-    #  reads the data member QBluetoothDeviceInfoPrivate *
-    #      QBluetoothDeviceInfo::d_ptr
-    address = self.uglySide.call('ritual_get_20QBluetoothDeviceInfo5d_ptr')
-    from . import QBluetoothDeviceInfoPrivate
-    return QBluetoothDeviceInfoPrivate._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -704,23 +649,6 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.SET
-  def _setD_ptr(self, value: QBluetoothDeviceInfoPrivate) -> None:
-    """
-    Writes Qt's data member 'QBluetoothDeviceInfoPrivate *
-    QBluetoothDeviceInfo::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QBluetoothDeviceInfoPrivate
-    if not isinstance(value, (QBluetoothDeviceInfoPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QBluetoothDeviceInfoPrivate, NoneType)
-    #  writes the data member QBluetoothDeviceInfoPrivate *
-    #      QBluetoothDeviceInfo::d_ptr
-    self.uglySide.call(
-        'ritual_set_20QBluetoothDeviceInfo5d_ptr', self._addressOf(value),
-    )
 
   @overload(bool)
   def setCached(self, cached: bool) -> None:
@@ -1127,24 +1055,6 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QBluetoothDeviceInfoPrivate]:
-    """
-    Calls Qt's 'QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#d_func
-
-    Returns
-    -------
-
-    Optional[QBluetoothDeviceInfoPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func()
-    address = self.uglySide.call('ritual_ZN20QBluetoothDeviceInfo6d_funcEv')
-    from . import QBluetoothDeviceInfoPrivate
-    return QBluetoothDeviceInfoPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QBluetoothDeviceInfo>': the list of QBluetoothDeviceInfo,

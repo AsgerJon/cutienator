@@ -9,20 +9,7 @@
 //  and QTextureData.imageData.
 #include <Qt3DRender/qtexturedata.h>
 
-//  Qt3DRender::QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTextureDataPrivate *ritual_ZN10Qt3DRender12QTextureData6d_funcEv(
-    Qt3DRender::QTextureData *self) {
-  return self->d_func();
-}
 
-//  const Qt3DRender::QTextureDataPrivate
-//      *Qt3DRender::QTextureData::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTextureDataPrivate *ritual_ZNK10Qt3DRender12QTextureData6d_funcEv(
-    const Qt3DRender::QTextureData *self) {
-  return self->d_func();
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists

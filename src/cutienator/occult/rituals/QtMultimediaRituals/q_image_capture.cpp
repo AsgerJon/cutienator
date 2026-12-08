@@ -509,34 +509,9 @@ void ritual_ZN13QImageCapture10imageSavedEiRK7QString(
   self->imageSaved(id, *fileName);
 }
 
-//  class QPlatformImageCapture *QImageCapture::platformImageCapture()
-extern "C" Q_DECL_EXPORT
-class QPlatformImageCapture *ritual_ZN13QImageCapture20platformImageCaptureEv(
-    QImageCapture *self) {
-  return self->platformImageCapture();
-}
 
-//  void QImageCapture::setCaptureSession(QMediaCaptureSession *session)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QImageCapture17setCaptureSessionEP20QMediaCaptureSession(
-    QImageCapture *self,
-    QMediaCaptureSession *session) {
-  self->setCaptureSession(session);
-}
 
-//  QImageCapturePrivate *QImageCapture::d_func()
-extern "C" Q_DECL_EXPORT
-QImageCapturePrivate *ritual_ZN13QImageCapture6d_funcEv(
-    QImageCapture *self) {
-  return self->d_func();
-}
 
-//  const QImageCapturePrivate *QImageCapture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QImageCapturePrivate *ritual_ZNK13QImageCapture6d_funcEv(
-    const QImageCapture *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQImageCapture, for the function named by
 //      the key
@@ -566,19 +541,7 @@ void ritual_drop_QImageCapture__QList_QImageCapture_FileFormat(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QImageCapturePrivate * QImageCapture::d_ptr
-extern "C" Q_DECL_EXPORT
-QImageCapturePrivate *ritual_get_13QImageCapture5d_ptr(QImageCapture *self) {
-  return self->d_ptr;
-}
 
-//  writes the data member QImageCapturePrivate * QImageCapture::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QImageCapture5d_ptr(
-    QImageCapture *self,
-    QImageCapturePrivate *value) {
-  self->d_ptr = value;
-}
 
 //  QList<QImageCapture::FileFormat>::QList()
 extern "C" Q_DECL_EXPORT

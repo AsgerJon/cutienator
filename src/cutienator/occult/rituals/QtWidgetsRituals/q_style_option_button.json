@@ -12,11 +12,15 @@
     "ritual_ZN18QStyleOptionButtonC1Ei": ["address", "int"],
     "ritual_ZN18QStyleOptionButtonD1Ev": ["nothing", "address"],
     "ritual_get_18QStyleOptionButton8features": ["int", "address"],
-    "ritual_set_18QStyleOptionButton8features": ["nothing", "address", "int"],
+    "ritual_set_18QStyleOptionButton8features": [
+      "nothing", "address", "int"
+    ],
     "ritual_get_18QStyleOptionButton4text": ["text", "address"],
     "ritual_set_18QStyleOptionButton4text": ["nothing", "address", "text"],
     "ritual_get_18QStyleOptionButton4icon": ["address", "address"],
-    "ritual_set_18QStyleOptionButton4icon": ["nothing", "address", "address"],
+    "ritual_set_18QStyleOptionButton4icon": [
+      "nothing", "address", "address"
+    ],
     "ritual_get_18QStyleOptionButton8iconSize": ["address", "address"],
     "ritual_set_18QStyleOptionButton8iconSize": [
       "nothing", "address", "address"

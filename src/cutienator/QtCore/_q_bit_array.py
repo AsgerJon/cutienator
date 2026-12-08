@@ -180,30 +180,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBitArray, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> QByteArray:
-    """
-    Reads Qt's data member 'QByteArray QBitArray::d' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QBitArray. It keeps this object alive while it is held.
-    """
-    #  reads the data member QByteArray QBitArray::d
-    address = self.uglySide.call('ritual_get_9QBitArray1d')
-    from . import QByteArray
-    return QByteArray._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -347,18 +329,6 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray QBitArray::d'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from . import QByteArray
-    if not isinstance(value, QByteArray):
-      raise TypeException('d', value, QByteArray)
-    #  writes the data member QByteArray QBitArray::d
-    self.uglySide.call('ritual_set_9QBitArray1d', self._valueOf(value))
 
   @overload(int)
   def setBit(self, i: int) -> None:
@@ -1077,16 +1047,3 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     address = handed.uglySide.call(
         'ritual_ZNO9QBitArray16inverted_inplaceEv')
     return QBitArray._cuteOwning(address)
-
-
-#  Qt's 'QList<QBitArray>': the list of QBitArray, which 'QList[QBitArray]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QBitArray.
-QList.createSpecialization(
-    QBitArray, 'value',
-    make='ritual_list_make_QBitArray',
-    add='ritual_list_add_QBitArray',
-    size='ritual_list_size_QBitArray',
-    at='ritual_list_at_QBitArray',
-    drop='ritual_list_drop_QBitArray',
-)

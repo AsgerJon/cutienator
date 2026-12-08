@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN10QSqlDriver2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN10QSqlDriver6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QSqlDriver6d_funcEv": ["address", "address"],
     "ritual_ZN10QSqlDriverC1EP7QObject": ["address", "address"],
     "ritual_ZN10QSqlDriverD1Ev": ["nothing", "address"],
     "ritual_ZNK10QSqlDriver6isOpenEv": ["bool", "address"],
@@ -77,9 +75,6 @@
     "ritual_ZN10QSqlDriver12notificationERK7QStringNS_18NotificationSourceERK8QVariant": [
       "nothing", "address", "text", "int", "address"
     ],
-    "ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10QSqlDriver7setOpenEb": ["nothing", "address", "bool"],
     "ritual_ZN10QSqlDriver12setOpenErrorEb": ["nothing", "address", "bool"],
     "ritual_ZN10QSqlDriver12setLastErrorERK9QSqlError": [
@@ -91,6 +86,9 @@
     "ritual_own_ZN10QSqlDriver16beginTransactionEv": ["bool", "address"],
     "ritual_own_ZN10QSqlDriver17commitTransactionEv": ["bool", "address"],
     "ritual_own_ZN10QSqlDriver19rollbackTransactionEv": ["bool", "address"],
+    "ritual_own_ZNK10QSqlDriver6tablesEN4QSql9TableTypeE": [
+      "address", "address", "int"
+    ],
     "ritual_own_ZNK10QSqlDriver12primaryIndexERK7QString": [
       "address", "address", "text"
     ],
@@ -113,6 +111,9 @@
     "ritual_own_ZN10QSqlDriver27unsubscribeFromNotificationERK7QString": [
       "bool", "address", "text"
     ],
+    "ritual_own_ZNK10QSqlDriver25subscribedToNotificationsEv": [
+      "address", "address"
+    ],
     "ritual_own_ZNK10QSqlDriver19isIdentifierEscapedERK7QStringNS_14IdentifierTypeE": [
       "bool", "address", "text", "int"
     ],
@@ -129,12 +130,6 @@
     ],
     "ritual_own_ZN10QSqlDriver12setLastErrorERK9QSqlError": [
       "nothing", "address", "address"
-    ],
-    "ritual_own_ZNK10QSqlDriver6tablesEN4QSql9TableTypeE": [
-      "address", "address", "int"
-    ],
-    "ritual_own_ZNK10QSqlDriver25subscribedToNotificationsEv": [
-      "address", "address"
     ]
   }
 }

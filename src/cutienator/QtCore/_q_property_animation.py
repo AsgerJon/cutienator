@@ -20,8 +20,7 @@ from . import QAbstractAnimation, QObject, QVariantAnimation
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QEvent, QMetaObject, QPropertyAnimationPrivate
-  from . import QBindable, QVariant
+  from . import QBindable, QByteArray, QEvent, QMetaObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -251,7 +250,7 @@ class QPropertyAnimation(QVariantAnimation):
     #  void QPropertyAnimation::setTargetObject(QObject *target)
     self.uglySide.call(
         'ritual_ZN18QPropertyAnimation15setTargetObjectEP7QObject',
-        self._addressOf(target, 'QObject'),
+        self._addressOf(target),
     )
 
   @overload(QByteArray)
@@ -311,7 +310,7 @@ class QPropertyAnimation(QVariantAnimation):
     #  QPropertyAnimation::QPropertyAnimation(QObject *parent)
     self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QPropertyAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QObject, QByteArray)
@@ -354,8 +353,8 @@ class QPropertyAnimation(QVariantAnimation):
     self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QPropertyAnimationC1EP7QObjectRK10QByteArrayS1_',
-        self._addressOf(target, 'QObject'), self._valueOf(propertyName),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(target), self._valueOf(propertyName),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,24 +455,6 @@ class QPropertyAnimation(QVariantAnimation):
           'ritual_own_ZN18QPropertyAnimation11updateStateEN18QAbstractAnima'
           'tion5StateES1_')
     self.uglySide.call(ritual, newState.value, oldState.value)
-
-  def d_func(self) -> Optional[QPropertyAnimationPrivate]:
-    """
-    Calls Qt's 'QPropertyAnimationPrivate *QPropertyAnimation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpropertyanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPropertyAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPropertyAnimationPrivate *QPropertyAnimation::d_func()
-    address = self.uglySide.call('ritual_ZN18QPropertyAnimation6d_funcEv')
-    from . import QPropertyAnimationPrivate
-    return QPropertyAnimationPrivate._cuteAt(address)
 
   def bindablePropertyName(self) -> QBindable:
     """

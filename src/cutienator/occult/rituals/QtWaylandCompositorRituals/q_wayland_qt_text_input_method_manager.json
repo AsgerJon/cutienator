@@ -17,12 +17,6 @@
     "ritual_ZN32QWaylandQtTextInputMethodManager2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN32QWaylandQtTextInputMethodManager6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK32QWaylandQtTextInputMethodManager6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_ZN32QWaylandQtTextInputMethodManagerC1Ev": ["address"],
     "ritual_ZN32QWaylandQtTextInputMethodManagerC1EP18QWaylandCompositor": [
       "address", "address"
@@ -37,10 +31,10 @@
     "ritual_take_QWaylandQtTextInputMethodManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QWaylandQtTextInputMethodManager": ["address"],
+    "ritual_method_list_QWaylandQtTextInputMethodManager": ["address"],
     "ritual_own_ZN32QWaylandQtTextInputMethodManager10initializeEv": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QWaylandQtTextInputMethodManager": ["address"],
-    "ritual_method_list_QWaylandQtTextInputMethodManager": ["address"]
+    ]
   }
 }

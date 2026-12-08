@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug
-  from . import QGeoCoordinate, QGeoRectangle, QGeoShapePrivate
+  from . import QGeoCoordinate, QGeoRectangle
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -28,11 +28,6 @@ else:
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QGeoCoordinate = WAIT['QGeoCoordinate']
-  QGeoShapePrivate = WAIT['QGeoShapePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QGeoShape(CuteMixin, metaclass=MetaCute):
@@ -48,10 +43,9 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoShape that has a ritual and that Python can call
-  so far, 15 names in all: 'type', 'isValid', 'isEmpty', 'contains',
-  'boundingGeoRectangle', 'center', '__eq__', '__ne__', 'toString', 'equals',
-  'd_func', '__rlshift__', 'debugStreaming', 'dataStreamOut', 'dataStreamIn'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  so far, 10 names in all: 'type', 'isValid', 'isEmpty', 'contains',
+  'boundingGeoRectangle', 'center', '__eq__', '__ne__', 'toString',
+  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +54,13 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     QGeoShape by it, and has no other use for it.
   - Qt's 'QGeoShape &QGeoShape::operator=(const QGeoShape &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QGeoShapePrivate *QGeoShape::d_func() const': takes in Python
-    what 'QGeoShapePrivate *QGeoShape::d_func()' takes.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoShape &shape)': an
     operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 3 not a gap.
+  10 of the 26 functions Qt declares: 10 not a gap.
 
   What to expect
   --------------
@@ -101,146 +93,6 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoShape, rhs: QGeoShape) -> bool:
-    """
-    Calls Qt's 'bool QGeoShape::equals(const QGeoShape &lhs, const QGeoShape
-    &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoShape
-      Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
-      own.
-
-    rhs : QGeoShape
-      Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
-      own.
-    """
-    #  bool QGeoShape::equals(const QGeoShape &lhs, const QGeoShape &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN9QGeoShape6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, shape: QGeoShape) -> QDebug:
-    """
-    Calls Qt's 'QDebug QGeoShape::debugStreaming(QDebug dbg, const QGeoShape
-    &shape)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    shape : QGeoShape
-      Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QGeoShape::debugStreaming(QDebug dbg, const QGeoShape &shape)
-    address = Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN9QGeoShape14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(shape),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamOut(
-      stream: QDataStream,
-      shape: QGeoShape,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoShape::dataStreamOut(QDataStream &stream,
-    const QGeoShape &shape)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#dataStreamOut
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    shape : QGeoShape
-      Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoShape::dataStreamOut(QDataStream &stream, const
-    #      QGeoShape &shape)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN9QGeoShape13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(shape),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamIn(
-      stream: QDataStream,
-      shape: QGeoShape,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoShape::dataStreamIn(QDataStream &stream,
-    QGeoShape &shape)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#dataStreamIn
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    shape : QGeoShape
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoShape::dataStreamIn(QDataStream &stream, QGeoShape
-    #      &shape)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN9QGeoShape12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(shape),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,12 +100,6 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoShape'
-
-  #  What C++ makes a QGeoShape of, unasked, where a QGeoShape is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QGeoShape is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QGeoShapePrivate',)
 
   #  Qt's '~QGeoShape()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoShape behind a cute one, and removes it by this ritual.
@@ -565,28 +411,6 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
         'QtPositioning', 'ritual_ZN9QGeoShapeC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QGeoShapePrivate)
-  @overload(NoneType)
-  def __init__(self, d: Optional[QGeoShapePrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QGeoShape::QGeoShape(QGeoShapePrivate
-    *d)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#QGeoShape
-
-    Parameters
-    ----------
-
-    d : Optional[QGeoShapePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QGeoShape::QGeoShape(QGeoShapePrivate *d)
-    self._noteCreation(QGeoShape, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN9QGeoShapeC1EP16QGeoShapePrivate',
-        self._addressOf(d),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,21 +430,3 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QGeoShapePrivate]:
-    """
-    Calls Qt's 'QGeoShapePrivate *QGeoShape::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGeoShapePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGeoShapePrivate *QGeoShape::d_func()
-    address = self.uglySide.call('ritual_ZN9QGeoShape6d_funcEv')
-    from . import QGeoShapePrivate
-    return QGeoShapePrivate._cuteAt(address)

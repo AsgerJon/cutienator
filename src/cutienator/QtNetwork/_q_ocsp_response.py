@@ -36,9 +36,9 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOcspResponse that has a ritual and that Python can
-  call so far, 7 names in all: 'certificateStatus', 'revocationReason',
-  'subject', 'swap', 'isEqual', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 6 names in all: 'certificateStatus', 'revocationReason',
+  'subject', 'swap', '__eq__', '__ne__'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +53,11 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
     type Python has no way to take yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 14 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -159,26 +164,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK13QOcspResponse7subjectEv')
     from . import QSslCertificate
     return QSslCertificate._cuteOwning(address)
-
-  @overload(THIS)
-  def isEqual(self, other: QOcspResponse) -> bool:
-    """
-    Calls Qt's 'bool QOcspResponse::isEqual(const QOcspResponse &other)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qocspresponse.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QOcspResponse
-      Passed on as a value: Qt reads the C++ QOcspResponse, which stays
-      Python's own.
-    """
-    #  bool QOcspResponse::isEqual(const QOcspResponse &other) const
-    return self.uglySide.call(
-        'ritual_ZNK13QOcspResponse7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

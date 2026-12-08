@@ -3,6 +3,7 @@
 #include <QtCore/qline.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLine::QLine()
 extern "C" Q_DECL_EXPORT
@@ -162,10 +163,22 @@ bool ritual_ZneRK5QLineS1_(const QLine *lhs, const QLine *rhs) {
 }
 #endif  // !QT_CORE_REMOVED_SINCE(6, 8)
 
+//  QLine::QLine(const QLine &other)
+extern "C" Q_DECL_EXPORT
+QLine *ritual_ZN5QLineC1ERKS_(const QLine *other) {
+  return new QLine(*other);
+}
+
 //  QLine::~QLine()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN5QLineD1Ev(QLine *self) {
   delete self;
+}
+
+//  the QMetaType of QLine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLine() {
+  return new QMetaType(QMetaType::fromType<QLine>());
 }
 
 //  QList<QLine>::QList()
@@ -196,52 +209,6 @@ QLine *ritual_list_at_QLine(const QList<QLine> *self, long long index) {
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLine(QList<QLine> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QLine::QLine(const QLine &other)
-extern "C" Q_DECL_EXPORT
-QLine *ritual_ZN5QLineC1ERKS_(const QLine *other) {
-  return new QLine(*other);
-}
-
-//  reads the data member QPoint QLine::pt1
-extern "C" Q_DECL_EXPORT
-QPoint *ritual_get_5QLine3pt1(QLine *self) {
-  return &self->pt1;
-}
-
-//  writes the data member QPoint QLine::pt1
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QLine3pt1(QLine *self, const QPoint *value) {
-  self->pt1 = *value;
-}
-
-//  reads the data member QPoint QLine::pt2
-extern "C" Q_DECL_EXPORT
-QPoint *ritual_get_5QLine3pt2(QLine *self) {
-  return &self->pt2;
-}
-
-//  writes the data member QPoint QLine::pt2
-extern "C" Q_DECL_EXPORT
-void ritual_set_5QLine3pt2(QLine *self, const QPoint *value) {
-  self->pt2 = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QLine, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QLine() {
-  return new QMetaType(QMetaType::fromType<QLine>());
 }
 
 //  the QMetaType of QList<QLine>, as QMetaType::fromType gives it

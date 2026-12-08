@@ -11,23 +11,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
-
-  from ..QtGui import QOpenGLContext
-  from . import QOpenGLVersionProfile
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QOpenGLContext = WAIT['QOpenGLContext']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +36,7 @@ class QOpenGLFunctions_1_4(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_4 that has a ritual and that
-  Python can call so far, 468 names in all: 'initializeOpenGLFunctions',
+  Python can call so far, 466 names in all: 'initializeOpenGLFunctions',
   'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetTexLevelParameteriv',
   'glGetTexLevelParameterfv', 'glGetTexParameteriv', 'glGetTexParameterfv',
   'glGetTexImage', 'glGetString', 'glGetIntegerv', 'glGetFloatv',
@@ -170,18 +159,19 @@ class QOpenGLFunctions_1_4(QAbstractOpenGLFunctions):
   'glSecondaryColor3i', 'glSecondaryColor3fv', 'glSecondaryColor3f',
   'glSecondaryColor3dv', 'glSecondaryColor3d', 'glSecondaryColor3bv',
   'glSecondaryColor3b', 'glFogCoordPointer', 'glFogCoorddv', 'glFogCoordd',
-  'glFogCoordfv', 'glFogCoordf', 'isContextCompatible', 'versionProfile'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLFunctions_1_4 that Python can read are attributes, 10 in all:
-  'd_1_0_Core', 'd_1_1_Core', 'd_1_2_Core', 'd_1_3_Core', 'd_1_4_Core',
-  'd_1_0_Deprecated', 'd_1_1_Deprecated', 'd_1_2_Deprecated',
-  'd_1_3_Deprecated', 'd_1_4_Deprecated'; see the section 'NAMESPACE'.
+  'glFogCoordfv', 'glFogCoordf'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLFunctions_1_4::~QOpenGLFunctions_1_4()': the destructor:
     Python never removes a C++ QOpenGLFunctions_1_4.
+
+  What has no ritual
+  ------------------
+
+  2 of the 470 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -199,56 +189,6 @@ class QOpenGLFunctions_1_4(QAbstractOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QOpenGLContext)
-  @overload(NoneType)
-  def isContextCompatible(context: Optional[QOpenGLContext]) -> bool:
-    """
-    Calls Qt's 'bool QOpenGLFunctions_1_4::isContextCompatible(QOpenGLContext
-    *context)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglfunctions_1_4.html#isContextCompatible
-
-    Parameters
-    ----------
-
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  bool QOpenGLFunctions_1_4::isContextCompatible(QOpenGLContext
-    #      *context)
-    return Rituals.callFrom(
-        'QtOpenGL',
-        'ritual_ZN20QOpenGLFunctions_1_419isContextCompatibleEP14QOpenGLCon'
-        'text',
-        CuteMixin._addressOf(context),
-    )
-
-  @staticmethod
-  def versionProfile() -> QOpenGLVersionProfile:
-    """
-    Calls Qt's 'QOpenGLVersionProfile
-    QOpenGLFunctions_1_4::versionProfile()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglfunctions_1_4.html#versionProfile
-
-    Returns
-    -------
-
-    QOpenGLVersionProfile
-      A new cute QOpenGLVersionProfile around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QOpenGLVersionProfile QOpenGLFunctions_1_4::versionProfile()
-    address = Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_1_414versionProfileEv',
-    )
-    from . import QOpenGLVersionProfile
-    return QOpenGLVersionProfile._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,21 +208,6 @@ class QOpenGLFunctions_1_4(QAbstractOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpenGLFunctions_1_4, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_1_0_Core = Field()
-  d_1_1_Core = Field()
-  d_1_2_Core = Field()
-  d_1_3_Core = Field()
-  d_1_4_Core = Field()
-  d_1_0_Deprecated = Field()
-  d_1_1_Deprecated = Field()
-  d_1_2_Deprecated = Field()
-  d_1_3_Deprecated = Field()
-  d_1_4_Deprecated = Field()
 
   #  Virtual Variables
 
@@ -290,354 +215,9 @@ class QOpenGLFunctions_1_4(QAbstractOpenGLFunctions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_1_0_Core.GET
-  def _getD_1_0_Core(self) -> Optional[QOpenGLFunctions_1_0_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_0_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_0_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_0_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_410d_1_0_Core',
-    )
-    from . import QOpenGLFunctions_1_0_CoreBackend
-    return QOpenGLFunctions_1_0_CoreBackend._cuteAt(address)
-
-  @d_1_1_Core.GET
-  def _getD_1_1_Core(self) -> Optional[QOpenGLFunctions_1_1_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_1_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_1_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_1_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_1_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_410d_1_1_Core',
-    )
-    from . import QOpenGLFunctions_1_1_CoreBackend
-    return QOpenGLFunctions_1_1_CoreBackend._cuteAt(address)
-
-  @d_1_2_Core.GET
-  def _getD_1_2_Core(self) -> Optional[QOpenGLFunctions_1_2_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_2_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_2_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_2_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_2_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_410d_1_2_Core',
-    )
-    from . import QOpenGLFunctions_1_2_CoreBackend
-    return QOpenGLFunctions_1_2_CoreBackend._cuteAt(address)
-
-  @d_1_3_Core.GET
-  def _getD_1_3_Core(self) -> Optional[QOpenGLFunctions_1_3_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_3_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_3_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_3_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_3_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_410d_1_3_Core',
-    )
-    from . import QOpenGLFunctions_1_3_CoreBackend
-    return QOpenGLFunctions_1_3_CoreBackend._cuteAt(address)
-
-  @d_1_4_Core.GET
-  def _getD_1_4_Core(self) -> Optional[QOpenGLFunctions_1_4_CoreBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_4_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_4_Core'.
-    """
-    #  reads the data member QOpenGLFunctions_1_4_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_4_Core
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_410d_1_4_Core',
-    )
-    from . import QOpenGLFunctions_1_4_CoreBackend
-    return QOpenGLFunctions_1_4_CoreBackend._cuteAt(address)
-
-  @d_1_0_Deprecated.GET
-  def _getD_1_0_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_0_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_0_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_0_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_416d_1_0_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_0_DeprecatedBackend
-    return QOpenGLFunctions_1_0_DeprecatedBackend._cuteAt(address)
-
-  @d_1_1_Deprecated.GET
-  def _getD_1_1_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_1_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_1_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_1_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_1_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_1_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_416d_1_1_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_1_DeprecatedBackend
-    return QOpenGLFunctions_1_1_DeprecatedBackend._cuteAt(address)
-
-  @d_1_2_Deprecated.GET
-  def _getD_1_2_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_2_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_2_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_2_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_2_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_2_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_416d_1_2_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_2_DeprecatedBackend
-    return QOpenGLFunctions_1_2_DeprecatedBackend._cuteAt(address)
-
-  @d_1_3_Deprecated.GET
-  def _getD_1_3_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_3_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_3_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_3_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_3_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_3_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_416d_1_3_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_3_DeprecatedBackend
-    return QOpenGLFunctions_1_3_DeprecatedBackend._cuteAt(address)
-
-  @d_1_4_Deprecated.GET
-  def _getD_1_4_Deprecated(
-      self,
-  ) -> Optional[QOpenGLFunctions_1_4_DeprecatedBackend]:
-    """
-    Reads Qt's data member 'QOpenGLFunctions_1_4_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_4_Deprecated'.
-    """
-    #  reads the data member QOpenGLFunctions_1_4_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_4_Deprecated
-    address = self.uglySide.call(
-        'ritual_get_20QOpenGLFunctions_1_416d_1_4_Deprecated',
-    )
-    from . import QOpenGLFunctions_1_4_DeprecatedBackend
-    return QOpenGLFunctions_1_4_DeprecatedBackend._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_1_0_Core.SET
-  def _setD_1_0_Core(self, value: QOpenGLFunctions_1_0_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_0_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_0_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_0_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_0_Core', value, QOpenGLFunctions_1_0_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_0_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_0_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_410d_1_0_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_1_Core.SET
-  def _setD_1_1_Core(self, value: QOpenGLFunctions_1_1_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_1_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_1_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_1_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_1_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_1_Core', value, QOpenGLFunctions_1_1_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_1_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_1_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_410d_1_1_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_2_Core.SET
-  def _setD_1_2_Core(self, value: QOpenGLFunctions_1_2_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_2_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_2_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_2_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_2_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_2_Core', value, QOpenGLFunctions_1_2_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_2_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_2_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_410d_1_2_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_3_Core.SET
-  def _setD_1_3_Core(self, value: QOpenGLFunctions_1_3_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_3_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_3_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_3_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_3_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_3_Core', value, QOpenGLFunctions_1_3_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_3_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_3_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_410d_1_3_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_4_Core.SET
-  def _setD_1_4_Core(self, value: QOpenGLFunctions_1_4_CoreBackend) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_4_CoreBackend *
-    QOpenGLFunctions_1_4::d_1_4_Core'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_4_CoreBackend
-    if not isinstance(value, (QOpenGLFunctions_1_4_CoreBackend, NoneType)):
-      raise TypeException(
-          'd_1_4_Core', value, QOpenGLFunctions_1_4_CoreBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_4_CoreBackend *
-    #      QOpenGLFunctions_1_4::d_1_4_Core
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_410d_1_4_Core',
-        self._addressOf(value),
-    )
-
-  @d_1_0_Deprecated.SET
-  def _setD_1_0_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_0_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_0_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_0_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_0_Deprecated', value, QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_0_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_416d_1_0_Deprecated',
-        self._addressOf(value),
-    )
-
-  @d_1_1_Deprecated.SET
-  def _setD_1_1_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_1_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_1_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_1_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_1_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_1_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_1_Deprecated', value, QOpenGLFunctions_1_1_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_1_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_1_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_416d_1_1_Deprecated',
-        self._addressOf(value),
-    )
-
-  @d_1_2_Deprecated.SET
-  def _setD_1_2_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_2_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_2_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_2_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_2_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_2_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_2_Deprecated', value, QOpenGLFunctions_1_2_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_2_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_2_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_416d_1_2_Deprecated',
-        self._addressOf(value),
-    )
-
-  @d_1_3_Deprecated.SET
-  def _setD_1_3_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_3_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_3_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_3_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_3_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_3_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_3_Deprecated', value, QOpenGLFunctions_1_3_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_3_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_3_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_416d_1_3_Deprecated',
-        self._addressOf(value),
-    )
-
-  @d_1_4_Deprecated.SET
-  def _setD_1_4_Deprecated(
-      self,
-      value: QOpenGLFunctions_1_4_DeprecatedBackend,
-  ) -> None:
-    """
-    Writes Qt's data member 'QOpenGLFunctions_1_4_DeprecatedBackend *
-    QOpenGLFunctions_1_4::d_1_4_Deprecated'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from . import QOpenGLFunctions_1_4_DeprecatedBackend
-    if not isinstance(value, (QOpenGLFunctions_1_4_DeprecatedBackend, NoneType)):
-      raise TypeException(
-          'd_1_4_Deprecated', value, QOpenGLFunctions_1_4_DeprecatedBackend, NoneType)
-    #  writes the data member QOpenGLFunctions_1_4_DeprecatedBackend *
-    #      QOpenGLFunctions_1_4::d_1_4_Deprecated
-    self.uglySide.call(
-        'ritual_set_20QOpenGLFunctions_1_416d_1_4_Deprecated',
-        self._addressOf(value),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

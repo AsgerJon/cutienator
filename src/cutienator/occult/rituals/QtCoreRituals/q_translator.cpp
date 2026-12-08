@@ -394,18 +394,7 @@ bool ritual_ZN11QTranslator4loadEPKhiRK7QString(
   return self->load(data, len, *directory);
 }
 
-//  QTranslatorPrivate *QTranslator::d_func()
-extern "C" Q_DECL_EXPORT
-QTranslatorPrivate *ritual_ZN11QTranslator6d_funcEv(QTranslator *self) {
-  return self->d_func();
-}
 
-//  const QTranslatorPrivate *QTranslator::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTranslatorPrivate *ritual_ZNK11QTranslator6d_funcEv(
-    const QTranslator *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQTranslator, for the function named by
 //      the key

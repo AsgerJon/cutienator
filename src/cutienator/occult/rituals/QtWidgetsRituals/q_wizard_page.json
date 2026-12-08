@@ -56,8 +56,6 @@
       "nothing", "address", "text", "address", "chars", "chars"
     ],
     "ritual_ZNK11QWizardPage6wizardEv": ["address", "address"],
-    "ritual_ZN11QWizardPage6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QWizardPage6d_funcEv": ["address", "address"],
     "ritual_take_QWizardPage": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWizardPage": ["address"],
     "ritual_own_ZN11QWizardPage14initializePageEv": ["nothing", "address"],

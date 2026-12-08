@@ -73,33 +73,9 @@ QTextStreamManipulator *ritual_ZN22QTextStreamManipulatorC1ERKS_(
   return new QTextStreamManipulator(*other);
 }
 
-//  reads the data member int QTextStreamManipulator::arg
-extern "C" Q_DECL_EXPORT
-int ritual_get_22QTextStreamManipulator3arg(QTextStreamManipulator *self) {
-  return self->arg;
-}
 
-//  writes the data member int QTextStreamManipulator::arg
-extern "C" Q_DECL_EXPORT
-void ritual_set_22QTextStreamManipulator3arg(
-    QTextStreamManipulator *self,
-    int value) {
-  self->arg = value;
-}
 
-//  reads the data member QChar QTextStreamManipulator::ch
-extern "C" Q_DECL_EXPORT
-QChar *ritual_get_22QTextStreamManipulator2ch(QTextStreamManipulator *self) {
-  return &self->ch;
-}
 
-//  writes the data member QChar QTextStreamManipulator::ch
-extern "C" Q_DECL_EXPORT
-void ritual_set_22QTextStreamManipulator2ch(
-    QTextStreamManipulator *self,
-    const QChar *value) {
-  self->ch = *value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

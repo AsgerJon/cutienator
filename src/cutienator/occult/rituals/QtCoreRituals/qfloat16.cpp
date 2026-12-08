@@ -164,11 +164,6 @@ qfloat16 *ritual_ZN8qfloat16mmEv(qfloat16 *self) {
   return &(self->operator--());
 }
 
-//  qfloat16::qfloat16(Wrap nibble)
-extern "C" Q_DECL_EXPORT
-qfloat16 *ritual_ZN8qfloat16C1ENS_4WrapE(const qfloat16::Wrap *nibble) {
-  return new qfloat16(*nibble);
-}
 
 //  qfloat16 operator+(qfloat16 a)
 extern "C" Q_DECL_EXPORT

@@ -19,25 +19,22 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QMetaProperty, QMetaType, QObject
-  from . import QPropertyBindingSourceLocation, QPropertyObserver
-  from . import QUntypedPropertyBinding, QUntypedPropertyData
+  from . import QMetaType, QPropertyBindingSourceLocation, QPropertyObserver
+  from . import QMetaProperty, QObject, QUntypedPropertyBinding
   from . import QPropertyChangeHandler
 else:
+  QMetaProperty = WAIT['QMetaProperty']
+  QObject = WAIT['QObject']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QMetaProperty = WAIT['QMetaProperty']
-  QObject = WAIT['QObject']
   QPropertyBindingSourceLocation = WAIT['QPropertyBindingSourceLocation']
   QPropertyObserver = WAIT['QPropertyObserver']
   QUntypedPropertyBinding = WAIT['QUntypedPropertyBinding']
-  QUntypedPropertyData = WAIT['QUntypedPropertyData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -113,40 +110,12 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QUntypedBindable, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  data = Field()
-  iface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @data.GET
-  def _getData(self) -> Optional[QUntypedPropertyData]:
-    """
-    Reads Qt's data member 'QUntypedPropertyData * QUntypedBindable::data'.
-    """
-    #  reads the data member QUntypedPropertyData * QUntypedBindable::data
-    address = self.uglySide.call('ritual_get_16QUntypedBindable4data')
-    from . import QUntypedPropertyData
-    return QUntypedPropertyData._cuteAt(address)
-
-  @iface.GET
-  def _getIface(self) -> Optional[QtPrivate.QBindableInterface]:
-    """
-    Reads Qt's data member 'const QtPrivate::QBindableInterface *
-    QUntypedBindable::iface'.
-    """
-    #  reads the data member const QtPrivate::QBindableInterface *
-    #      QUntypedBindable::iface
-    address = self.uglySide.call('ritual_get_16QUntypedBindable5iface')
-    return QtPrivate.QBindableInterface._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -258,36 +227,6 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @data.SET
-  def _setData(self, value: QUntypedPropertyData) -> None:
-    """
-    Writes Qt's data member 'QUntypedPropertyData * QUntypedBindable::data'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QUntypedPropertyData
-    if not isinstance(value, (QUntypedPropertyData, NoneType)):
-      raise TypeException('data', value, QUntypedPropertyData, NoneType)
-    #  writes the data member QUntypedPropertyData * QUntypedBindable::data
-    self.uglySide.call(
-        'ritual_set_16QUntypedBindable4data', self._addressOf(value),
-    )
-
-  @iface.SET
-  def _setIface(self, value: QtPrivate.QBindableInterface) -> None:
-    """
-    Writes Qt's data member 'const QtPrivate::QBindableInterface *
-    QUntypedBindable::iface'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    if not isinstance(value, (QtPrivate.QBindableInterface, NoneType)):
-      raise TypeException(
-          'iface', value, QtPrivate.QBindableInterface, NoneType)
-    #  writes the data member const QtPrivate::QBindableInterface *
-    #      QUntypedBindable::iface
-    self.uglySide.call(
-        'ritual_set_16QUntypedBindable5iface', self._addressOf(value),
-    )
-
   @overload(QUntypedPropertyBinding)
   def setBinding(self, binding: QUntypedPropertyBinding) -> bool:
     """
@@ -334,134 +273,6 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QUntypedPropertyData, WAIT['QtPrivate.QBindableInterface'])
-  @overload(QUntypedPropertyData, NoneType)
-  @overload(NoneType, WAIT['QtPrivate.QBindableInterface'])
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QUntypedPropertyData],
-      i: Optional[QtPrivate.QBindableInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QUntypedBindable::QUntypedBindable(QUntypedPropertyData *d, const
-    QtPrivate::QBindableInterface *i)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
-
-    Parameters
-    ----------
-
-    d : Optional[QUntypedPropertyData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    i : Optional[QtPrivate.QBindableInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QUntypedBindable::QUntypedBindable(QUntypedPropertyData *d, const
-    #      QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QUntypedBindableC1EP20QUntypedPropertyDataPKN9QtPrivate'
-        '18QBindableInterfaceE',
-        self._addressOf(d), self._addressOf(i),
-    ))
-
-  @overload(QObject, QMetaProperty, WAIT['QtPrivate.QBindableInterface'])
-  @overload(QObject, QMetaProperty, NoneType)
-  @overload(NoneType, QMetaProperty, WAIT['QtPrivate.QBindableInterface'])
-  @overload(NoneType, QMetaProperty, NoneType)
-  def __init__(
-      self,
-      obj: Optional[QObject],
-      property: QMetaProperty,
-      i: Optional[QtPrivate.QBindableInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QUntypedBindable::QUntypedBindable(QObject *obj, const QMetaProperty
-    &property, const QtPrivate::QBindableInterface *i)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
-
-    Parameters
-    ----------
-
-    obj : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    property : QMetaProperty
-      Passed on as a value: Qt reads the C++ QMetaProperty, which stays
-      Python's own.
-
-    i : Optional[QtPrivate.QBindableInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QUntypedBindable::QUntypedBindable(QObject *obj, const QMetaProperty
-    #      &property, const QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QUntypedBindableC1EP7QObjectRK13QMetaPropertyPKN9QtPriv'
-        'ate18QBindableInterfaceE',
-        self._addressOf(obj, 'QObject'), self._valueOf(property),
-        self._addressOf(i),
-    ))
-
-  @overload(QObject, str, WAIT['QtPrivate.QBindableInterface'])
-  @overload(QObject, str, NoneType)
-  @overload(QObject, NoneType, WAIT['QtPrivate.QBindableInterface'])
-  @overload(QObject, NoneType, NoneType)
-  @overload(NoneType, str, WAIT['QtPrivate.QBindableInterface'])
-  @overload(NoneType, str, NoneType)
-  @overload(NoneType, NoneType, WAIT['QtPrivate.QBindableInterface'])
-  @overload(NoneType, NoneType, NoneType)
-  def __init__(
-      self,
-      obj: Optional[QObject],
-      property: Optional[str],
-      i: Optional[QtPrivate.QBindableInterface],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QUntypedBindable::QUntypedBindable(QObject *obj, const char *property,
-    const QtPrivate::QBindableInterface *i)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
-
-    Parameters
-    ----------
-
-    obj : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    property : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    i : Optional[QtPrivate.QBindableInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QUntypedBindable::QUntypedBindable(QObject *obj, const char *property,
-    #      const QtPrivate::QBindableInterface *i)
-    self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN16QUntypedBindableC1EP7QObjectPKcPKN9QtPrivate18QBindable'
-        'InterfaceE',
-        self._addressOf(obj, 'QObject'), self._bytesOf(property),
-        self._addressOf(i),
-    ))
 
   @overload()
   def __init__(self) -> None:

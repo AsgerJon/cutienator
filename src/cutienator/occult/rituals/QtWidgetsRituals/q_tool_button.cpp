@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1400,19 +1401,6 @@ void ritual_ZNK11QToolButton15initStyleOptionEP22QStyleOptionToolButton(
     const QToolButton *self,
     QStyleOptionToolButton *option) {
   self->initStyleOption(option);
-}
-
-//  QToolButtonPrivate *QToolButton::d_func()
-extern "C" Q_DECL_EXPORT
-QToolButtonPrivate *ritual_ZN11QToolButton6d_funcEv(QToolButton *self) {
-  return self->d_func();
-}
-
-//  const QToolButtonPrivate *QToolButton::d_func() const
-extern "C" Q_DECL_EXPORT
-const QToolButtonPrivate *ritual_ZNK11QToolButton6d_funcEv(
-    const QToolButton *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQToolButton, for the function named by

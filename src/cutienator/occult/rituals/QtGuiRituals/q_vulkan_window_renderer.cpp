@@ -6,6 +6,7 @@
 #include <QtGui/QtGui>
 #include <QtGui/qvulkanwindow.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QVulkanWindowRenderer that Python can take functions over in. Every QVulkanWindowRenderer
 //  Python makes is one. Each function below asks the Python
@@ -112,10 +113,10 @@ public:
   //  void QVulkanWindowRenderer::preInitResources()
   void preInitResources() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall0 call = reinterpret_cast<CuteQVulkanWindowRendererCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall0 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::preInitResources();
   }
@@ -126,10 +127,10 @@ public:
   //  void QVulkanWindowRenderer::initResources()
   void initResources() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall1 call = reinterpret_cast<CuteQVulkanWindowRendererCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall1 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::initResources();
   }
@@ -140,10 +141,10 @@ public:
   //  void QVulkanWindowRenderer::initSwapChainResources()
   void initSwapChainResources() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall2 call = reinterpret_cast<CuteQVulkanWindowRendererCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall2 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::initSwapChainResources();
   }
@@ -154,10 +155,10 @@ public:
   //  void QVulkanWindowRenderer::releaseSwapChainResources()
   void releaseSwapChainResources() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall3 call = reinterpret_cast<CuteQVulkanWindowRendererCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall3 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::releaseSwapChainResources();
   }
@@ -168,10 +169,10 @@ public:
   //  void QVulkanWindowRenderer::releaseResources()
   void releaseResources() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall4 call = reinterpret_cast<CuteQVulkanWindowRendererCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall4 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::releaseResources();
   }
@@ -182,10 +183,10 @@ public:
   //  void QVulkanWindowRenderer::startNextFrame()
   void startNextFrame() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall5 call = reinterpret_cast<CuteQVulkanWindowRendererCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall5 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif
@@ -195,10 +196,10 @@ public:
   //  void QVulkanWindowRenderer::physicalDeviceLost()
   void physicalDeviceLost() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall6 call = reinterpret_cast<CuteQVulkanWindowRendererCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall6 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::physicalDeviceLost();
   }
@@ -209,10 +210,10 @@ public:
   //  void QVulkanWindowRenderer::logicalDeviceLost()
   void logicalDeviceLost() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQVulkanWindowRendererCall7 call = reinterpret_cast<CuteQVulkanWindowRendererCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVulkanWindowRendererCall7 cuteCall = reinterpret_cast<CuteQVulkanWindowRendererCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVulkanWindowRenderer::logicalDeviceLost();
   }
@@ -281,6 +282,12 @@ void ritual_ZN21QVulkanWindowRenderer17logicalDeviceLostEv(
   self->logicalDeviceLost();
 }
 
+//  QVulkanWindowRenderer::QVulkanWindowRenderer()
+extern "C" Q_DECL_EXPORT
+QVulkanWindowRenderer *ritual_ZN21QVulkanWindowRendererC1Ev() {
+  return new CuteQVulkanWindowRenderer();
+}
+
 //  a Python function taken by a CuteQVulkanWindowRenderer, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -289,6 +296,12 @@ bool ritual_take_QVulkanWindowRenderer(
     const char *key,
     void *call) {
   return static_cast<CuteQVulkanWindowRenderer *>(self)->take(key, call);
+}
+
+//  the QMetaType of QVulkanWindowRenderer, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVulkanWindowRenderer() {
+  return new QMetaType(QMetaType::fromType<QVulkanWindowRenderer>());
 }
 
 //  void QVulkanWindowRenderer::preInitResources()
@@ -338,40 +351,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN21QVulkanWindowRenderer17logicalDeviceLostEv(
     QVulkanWindowRenderer *self) {
   self->QVulkanWindowRenderer::logicalDeviceLost();
-}
-
-#endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(vulkan)
-#if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
-
-//  QVulkanWindowRenderer::QVulkanWindowRenderer()
-extern "C" Q_DECL_EXPORT
-QVulkanWindowRenderer *ritual_ZN21QVulkanWindowRendererC1Ev() {
-  return new CuteQVulkanWindowRenderer();
-}
-
-#endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(vulkan)
-#if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
-
-//  the QMetaType of QVulkanWindowRenderer, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QVulkanWindowRenderer() {
-  return new QMetaType(QMetaType::fromType<QVulkanWindowRenderer>());
 }
 
 #endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)

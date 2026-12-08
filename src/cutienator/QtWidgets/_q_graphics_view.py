@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent, QMouseEvent
   from ..QtGui import QPaintEvent, QPainterPath, QPolygon, QPolygonF
   from ..QtGui import QResizeEvent, QShowEvent, QTransform, QWheelEvent
-  from . import QGraphicsItem, QGraphicsViewPrivate, QStyleOptionGraphicsItem
+  from . import QGraphicsItem, QStyleOptionGraphicsItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +43,6 @@ else:
   QEvent = WAIT['QEvent']
   QFocusEvent = WAIT['QFocusEvent']
   QGraphicsItem = WAIT['QGraphicsItem']
-  QGraphicsViewPrivate = WAIT['QGraphicsViewPrivate']
   QInputMethodEvent = WAIT['QInputMethodEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
@@ -78,7 +77,7 @@ class QGraphicsView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QGraphicsView that has a ritual and that Python can
-  call so far, 84 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 83 names in all: 'metaObject', 'tr', 'sizeHint',
   'renderHints', 'setRenderHint', 'setRenderHints', 'alignment',
   'setAlignment', 'transformationAnchor', 'setTransformationAnchor',
   'resizeAnchor', 'setResizeAnchor', 'viewportUpdateMode',
@@ -99,8 +98,8 @@ class QGraphicsView(QAbstractScrollArea):
   'keyReleaseEvent', 'mouseDoubleClickEvent', 'mousePressEvent',
   'mouseMoveEvent', 'mouseReleaseEvent', 'wheelEvent', 'paintEvent',
   'resizeEvent', 'scrollContentsBy', 'showEvent', 'inputMethodEvent',
-  'drawBackground', 'drawForeground', 'drawItems', 'd_func'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'drawBackground', 'drawForeground', 'drawItems'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,13 +110,11 @@ class QGraphicsView(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsView::~QGraphicsView()': the destructor: Python never
     removes a C++ QGraphicsView.
-  - Qt's 'const QGraphicsViewPrivate *QGraphicsView::d_func() const': takes
-    in Python what 'QGraphicsViewPrivate *QGraphicsView::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 119 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 119 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -263,7 +260,7 @@ class QGraphicsView(QAbstractScrollArea):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QGraphicsView is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QWidget', 'QGraphicsScene', 'QGraphicsViewPrivate',)
+  __implicit_from__ = ('QWidget', 'QGraphicsScene',)
 
   #  A C++ QGraphicsView Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1133,7 +1130,7 @@ class QGraphicsView(QAbstractScrollArea):
     #  QPoint QGraphicsView::mapFromScene(const QPointF &point) const
     address = self.uglySide.call(
         'ritual_ZNK13QGraphicsView12mapFromSceneERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
@@ -1837,40 +1834,6 @@ class QGraphicsView(QAbstractScrollArea):
         self._addressOf(scene), self._addressOf(parent),
     ))
 
-  @overload(QGraphicsViewPrivate)
-  @overload(QGraphicsViewPrivate, QWidget)
-  @overload(QGraphicsViewPrivate, NoneType)
-  def __init__(
-      self,
-      a0: QGraphicsViewPrivate,
-      parent: Optional[QWidget] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsview.html#QGraphicsView
-
-    Parameters
-    ----------
-
-    a0 : QGraphicsViewPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
-    #      *parent)
-    self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN13QGraphicsViewC1ER20QGraphicsViewPrivateP7QWidget',
-        self._addressOf(a0), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1999,8 +1962,7 @@ class QGraphicsView(QAbstractScrollArea):
     """
     #  void QGraphicsView::centerOn(const QPointF &pos)
     self.uglySide.call(
-        'ritual_ZN13QGraphicsView8centerOnERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZN13QGraphicsView8centerOnERK7QPointF', self._valueOf(pos),
     )
 
   @overload(float, float)
@@ -2438,8 +2400,8 @@ class QGraphicsView(QAbstractScrollArea):
     #      fromScenePoint, QPointF toScenePoint)
     self.uglySide.call(
         'ritual_ZN13QGraphicsView17rubberBandChangedE5QRect7QPointFS1_',
-        self._valueOf(viewportRect), self._valueOf(fromScenePoint,
-        'QPointF'), self._valueOf(toScenePoint, 'QPointF'),
+        self._valueOf(viewportRect), self._valueOf(fromScenePoint),
+        self._valueOf(toScenePoint),
     )
 
   @overload(QWidget)
@@ -3063,24 +3025,6 @@ class QGraphicsView(QAbstractScrollArea):
         self._addressOf(painter), numItems, items[0],
         self._addressOf(options),
     )
-
-  def d_func(self) -> Optional[QGraphicsViewPrivate]:
-    """
-    Calls Qt's 'QGraphicsViewPrivate *QGraphicsView::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsview.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsViewPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsViewPrivate *QGraphicsView::d_func()
-    address = self.uglySide.call('ritual_ZN13QGraphicsView6d_funcEv')
-    from . import QGraphicsViewPrivate
-    return QGraphicsViewPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QGraphicsView *>': the list of QGraphicsView, which

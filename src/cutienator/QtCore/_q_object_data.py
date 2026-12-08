@@ -37,12 +37,11 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   call so far, 1 name in all: 'dynamicMetaObject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QObjectData that Python can read are attributes,
-  19 in all: 'q_ptr', 'parent', 'children', 'isWidget', 'blockSig',
+  18 in all: 'q_ptr', 'parent', 'children', 'isWidget', 'blockSig',
   'wasDeleted', 'isDeletingChildren', 'sendChildEvents',
   'receiveChildEvents', 'isWindow', 'deleteLaterCalled', 'isQuickItem',
   'willBeWidget', 'wasWidget', 'receiveParentEvents', 'unused',
-  'postedEvents', 'metaObject', 'bindingStorage'; see the section
-  'NAMESPACE'.
+  'postedEvents', 'bindingStorage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,7 +111,6 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
   receiveParentEvents = Field()
   unused = Field()
   postedEvents = Field()
-  metaObject = Field()
   bindingStorage = Field()
 
   #  Virtual Variables
@@ -127,7 +125,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'QObject * QObjectData::q_ptr'.
     """
     #  reads the data member QObject * QObjectData::q_ptr
-    address = self._callAs('QObjectData', 'ritual_get_11QObjectData5q_ptr')
+    address = self.uglySide.call('ritual_get_11QObjectData5q_ptr')
     from . import QObject
     return QObject._cuteAt(address)
 
@@ -137,7 +135,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'QObject * QObjectData::parent'.
     """
     #  reads the data member QObject * QObjectData::parent
-    address = self._callAs('QObjectData', 'ritual_get_11QObjectData6parent')
+    address = self.uglySide.call('ritual_get_11QObjectData6parent')
     from . import QObject
     return QObject._cuteAt(address)
 
@@ -149,9 +147,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     changes this QObjectData. It keeps this object alive while it is held.
     """
     #  reads the data member QObjectList QObjectData::children
-    address = self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData8children',
-    )
+    address = self.uglySide.call('ritual_get_11QObjectData8children')
     from . import QObject
     return QList[QObject]._cuteInside(address, self)
 
@@ -161,7 +157,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::isWidget'.
     """
     #  reads the data member uint QObjectData::isWidget
-    return self._callAs('QObjectData', 'ritual_get_11QObjectData8isWidget')
+    return self.uglySide.call('ritual_get_11QObjectData8isWidget')
 
   @blockSig.GET
   def _getBlockSig(self) -> int:
@@ -169,7 +165,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::blockSig'.
     """
     #  reads the data member uint QObjectData::blockSig
-    return self._callAs('QObjectData', 'ritual_get_11QObjectData8blockSig')
+    return self.uglySide.call('ritual_get_11QObjectData8blockSig')
 
   @wasDeleted.GET
   def _getWasDeleted(self) -> int:
@@ -177,9 +173,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::wasDeleted'.
     """
     #  reads the data member uint QObjectData::wasDeleted
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData10wasDeleted',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData10wasDeleted')
 
   @isDeletingChildren.GET
   def _getIsDeletingChildren(self) -> int:
@@ -187,9 +181,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::isDeletingChildren'.
     """
     #  reads the data member uint QObjectData::isDeletingChildren
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData18isDeletingChildren',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData18isDeletingChildren')
 
   @sendChildEvents.GET
   def _getSendChildEvents(self) -> int:
@@ -197,9 +189,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::sendChildEvents'.
     """
     #  reads the data member uint QObjectData::sendChildEvents
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData15sendChildEvents',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData15sendChildEvents')
 
   @receiveChildEvents.GET
   def _getReceiveChildEvents(self) -> int:
@@ -207,9 +197,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::receiveChildEvents'.
     """
     #  reads the data member uint QObjectData::receiveChildEvents
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData18receiveChildEvents',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData18receiveChildEvents')
 
   @isWindow.GET
   def _getIsWindow(self) -> int:
@@ -217,7 +205,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::isWindow'.
     """
     #  reads the data member uint QObjectData::isWindow
-    return self._callAs('QObjectData', 'ritual_get_11QObjectData8isWindow')
+    return self.uglySide.call('ritual_get_11QObjectData8isWindow')
 
   @deleteLaterCalled.GET
   def _getDeleteLaterCalled(self) -> int:
@@ -225,9 +213,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::deleteLaterCalled'.
     """
     #  reads the data member uint QObjectData::deleteLaterCalled
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData17deleteLaterCalled',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData17deleteLaterCalled')
 
   @isQuickItem.GET
   def _getIsQuickItem(self) -> int:
@@ -235,9 +221,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::isQuickItem'.
     """
     #  reads the data member uint QObjectData::isQuickItem
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData11isQuickItem',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData11isQuickItem')
 
   @willBeWidget.GET
   def _getWillBeWidget(self) -> int:
@@ -245,9 +229,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::willBeWidget'.
     """
     #  reads the data member uint QObjectData::willBeWidget
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData12willBeWidget',
-    )
+    return self.uglySide.call('ritual_get_11QObjectData12willBeWidget')
 
   @wasWidget.GET
   def _getWasWidget(self) -> int:
@@ -255,7 +237,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::wasWidget'.
     """
     #  reads the data member uint QObjectData::wasWidget
-    return self._callAs('QObjectData', 'ritual_get_11QObjectData9wasWidget')
+    return self.uglySide.call('ritual_get_11QObjectData9wasWidget')
 
   @receiveParentEvents.GET
   def _getReceiveParentEvents(self) -> int:
@@ -263,8 +245,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::receiveParentEvents'.
     """
     #  reads the data member uint QObjectData::receiveParentEvents
-    return self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData19receiveParentEvents',
+    return self.uglySide.call(
+        'ritual_get_11QObjectData19receiveParentEvents',
     )
 
   @unused.GET
@@ -273,7 +255,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     Reads Qt's data member 'uint QObjectData::unused'.
     """
     #  reads the data member uint QObjectData::unused
-    return self._callAs('QObjectData', 'ritual_get_11QObjectData6unused')
+    return self.uglySide.call('ritual_get_11QObjectData6unused')
 
   @postedEvents.GET
   def _getPostedEvents(self) -> QAtomicInt:
@@ -283,24 +265,9 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     changes this QObjectData. It keeps this object alive while it is held.
     """
     #  reads the data member QAtomicInt QObjectData::postedEvents
-    address = self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData12postedEvents',
-    )
+    address = self.uglySide.call('ritual_get_11QObjectData12postedEvents')
     from . import QAtomicInt
     return QAtomicInt._cuteInside(address, self)
-
-  @metaObject.GET
-  def _getMetaObject(self) -> Optional[QDynamicMetaObjectData]:
-    """
-    Reads Qt's data member 'QDynamicMetaObjectData *
-    QObjectData::metaObject'.
-    """
-    #  reads the data member QDynamicMetaObjectData * QObjectData::metaObject
-    address = self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData10metaObject',
-    )
-    from . import QDynamicMetaObjectData
-    return QDynamicMetaObjectData._cuteAt(address)
 
   @bindingStorage.GET
   def _getBindingStorage(self) -> QBindingStorage:
@@ -311,9 +278,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     is held.
     """
     #  reads the data member QBindingStorage QObjectData::bindingStorage
-    address = self._callAs(
-        'QObjectData', 'ritual_get_11QObjectData14bindingStorage',
-    )
+    address = self.uglySide.call('ritual_get_11QObjectData14bindingStorage')
     from . import QBindingStorage
     return QBindingStorage._cuteInside(address, self)
 
@@ -331,8 +296,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  const QMetaObject *QObjectData::dynamicMetaObject() const
-    address = self._callAs(
-        'QObjectData', 'ritual_ZNK11QObjectData17dynamicMetaObjectEv',
+    address = self.uglySide.call(
+        'ritual_ZNK11QObjectData17dynamicMetaObjectEv',
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
@@ -351,9 +316,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, (QObject, NoneType)):
       raise TypeException('q_ptr', value, QObject, NoneType)
     #  writes the data member QObject * QObjectData::q_ptr
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData5q_ptr',
-        self._addressOf(value, 'QObject'),
+    self.uglySide.call(
+        'ritual_set_11QObjectData5q_ptr', self._addressOf(value),
     )
 
   @parent.SET
@@ -366,9 +330,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, (QObject, NoneType)):
       raise TypeException('parent', value, QObject, NoneType)
     #  writes the data member QObject * QObjectData::parent
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData6parent',
-        self._addressOf(value, 'QObject'),
+    self.uglySide.call(
+        'ritual_set_11QObjectData6parent', self._addressOf(value),
     )
 
   @children.SET
@@ -383,9 +346,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, QList[QObject]):
       raise TypeException('children', value, QList[QObject])
     #  writes the data member QObjectList QObjectData::children
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData8children',
-        self._valueOf(value),
+    self.uglySide.call(
+        'ritual_set_11QObjectData8children', self._valueOf(value),
     )
 
   @isWidget.SET
@@ -397,7 +359,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('isWidget', value, int)
     #  writes the data member uint QObjectData::isWidget
-    self._callAs('QObjectData', 'ritual_set_11QObjectData8isWidget', value)
+    self.uglySide.call('ritual_set_11QObjectData8isWidget', value)
 
   @blockSig.SET
   def _setBlockSig(self, value: int) -> None:
@@ -408,7 +370,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('blockSig', value, int)
     #  writes the data member uint QObjectData::blockSig
-    self._callAs('QObjectData', 'ritual_set_11QObjectData8blockSig', value)
+    self.uglySide.call('ritual_set_11QObjectData8blockSig', value)
 
   @wasDeleted.SET
   def _setWasDeleted(self, value: int) -> None:
@@ -419,9 +381,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('wasDeleted', value, int)
     #  writes the data member uint QObjectData::wasDeleted
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData10wasDeleted', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData10wasDeleted', value)
 
   @isDeletingChildren.SET
   def _setIsDeletingChildren(self, value: int) -> None:
@@ -432,9 +392,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('isDeletingChildren', value, int)
     #  writes the data member uint QObjectData::isDeletingChildren
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData18isDeletingChildren', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData18isDeletingChildren', value)
 
   @sendChildEvents.SET
   def _setSendChildEvents(self, value: int) -> None:
@@ -445,9 +403,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('sendChildEvents', value, int)
     #  writes the data member uint QObjectData::sendChildEvents
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData15sendChildEvents', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData15sendChildEvents', value)
 
   @receiveChildEvents.SET
   def _setReceiveChildEvents(self, value: int) -> None:
@@ -458,9 +414,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('receiveChildEvents', value, int)
     #  writes the data member uint QObjectData::receiveChildEvents
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData18receiveChildEvents', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData18receiveChildEvents', value)
 
   @isWindow.SET
   def _setIsWindow(self, value: int) -> None:
@@ -471,7 +425,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('isWindow', value, int)
     #  writes the data member uint QObjectData::isWindow
-    self._callAs('QObjectData', 'ritual_set_11QObjectData8isWindow', value)
+    self.uglySide.call('ritual_set_11QObjectData8isWindow', value)
 
   @deleteLaterCalled.SET
   def _setDeleteLaterCalled(self, value: int) -> None:
@@ -482,9 +436,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('deleteLaterCalled', value, int)
     #  writes the data member uint QObjectData::deleteLaterCalled
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData17deleteLaterCalled', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData17deleteLaterCalled', value)
 
   @isQuickItem.SET
   def _setIsQuickItem(self, value: int) -> None:
@@ -495,9 +447,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('isQuickItem', value, int)
     #  writes the data member uint QObjectData::isQuickItem
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData11isQuickItem', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData11isQuickItem', value)
 
   @willBeWidget.SET
   def _setWillBeWidget(self, value: int) -> None:
@@ -508,9 +458,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('willBeWidget', value, int)
     #  writes the data member uint QObjectData::willBeWidget
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData12willBeWidget', value,
-    )
+    self.uglySide.call('ritual_set_11QObjectData12willBeWidget', value)
 
   @wasWidget.SET
   def _setWasWidget(self, value: int) -> None:
@@ -521,7 +469,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('wasWidget', value, int)
     #  writes the data member uint QObjectData::wasWidget
-    self._callAs('QObjectData', 'ritual_set_11QObjectData9wasWidget', value)
+    self.uglySide.call('ritual_set_11QObjectData9wasWidget', value)
 
   @receiveParentEvents.SET
   def _setReceiveParentEvents(self, value: int) -> None:
@@ -532,9 +480,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('receiveParentEvents', value, int)
     #  writes the data member uint QObjectData::receiveParentEvents
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData19receiveParentEvents',
-        value,
+    self.uglySide.call(
+        'ritual_set_11QObjectData19receiveParentEvents', value,
     )
 
   @unused.SET
@@ -546,7 +493,7 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, int):
       raise TypeException('unused', value, int)
     #  writes the data member uint QObjectData::unused
-    self._callAs('QObjectData', 'ritual_set_11QObjectData6unused', value)
+    self.uglySide.call('ritual_set_11QObjectData6unused', value)
 
   @postedEvents.SET
   def _setPostedEvents(self, value: QAtomicInt) -> None:
@@ -558,27 +505,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, QAtomicInt):
       raise TypeException('postedEvents', value, QAtomicInt)
     #  writes the data member QAtomicInt QObjectData::postedEvents
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData12postedEvents',
-        self._valueOf(value),
-    )
-
-  @metaObject.SET
-  def _setMetaObject(self, value: QDynamicMetaObjectData) -> None:
-    """
-    Writes Qt's data member 'QDynamicMetaObjectData *
-    QObjectData::metaObject'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QDynamicMetaObjectData
-    if not isinstance(value, (QDynamicMetaObjectData, NoneType)):
-      raise TypeException(
-          'metaObject', value, QDynamicMetaObjectData, NoneType)
-    #  writes the data member QDynamicMetaObjectData *
-    #      QObjectData::metaObject
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData10metaObject',
-        self._addressOf(value, 'QDynamicMetaObjectData'),
+    self.uglySide.call(
+        'ritual_set_11QObjectData12postedEvents', self._valueOf(value),
     )
 
   @bindingStorage.SET
@@ -591,9 +519,8 @@ class QObjectData(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, QBindingStorage):
       raise TypeException('bindingStorage', value, QBindingStorage)
     #  writes the data member QBindingStorage QObjectData::bindingStorage
-    self._callAs(
-        'QObjectData', 'ritual_set_11QObjectData14bindingStorage',
-        self._valueOf(value),
+    self.uglySide.call(
+        'ritual_set_11QObjectData14bindingStorage', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

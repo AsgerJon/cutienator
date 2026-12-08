@@ -4,6 +4,8 @@
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopenglversionfunctions.h>
+#include <QtCore/qatomic.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(QOpenGLCon
 //      text *ctx)
@@ -13,28 +15,19 @@ QOpenGLVersionFunctionsBackend *ritual_ZN30QOpenGLVersionFunctionsBackendC1EP14Q
   return new QOpenGLVersionFunctionsBackend(ctx);
 }
 
-//  QOpenGLVersionFunctionsBackend::~QOpenGLVersionFunctionsBackend()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN30QOpenGLVersionFunctionsBackendD1Ev(
-    QOpenGLVersionFunctionsBackend *self) {
-  delete self;
-}
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
-#include <QtCore/qatomic.h>
-
 //  QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(const
 //      QOpenGLVersionFunctionsBackend &other)
 extern "C" Q_DECL_EXPORT
 QOpenGLVersionFunctionsBackend *ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_(
     const QOpenGLVersionFunctionsBackend *other) {
   return new QOpenGLVersionFunctionsBackend(*other);
+}
+
+//  QOpenGLVersionFunctionsBackend::~QOpenGLVersionFunctionsBackend()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QOpenGLVersionFunctionsBackendD1Ev(
+    QOpenGLVersionFunctionsBackend *self) {
+  delete self;
 }
 
 //  reads the data member QOpenGLContext *
@@ -68,16 +61,6 @@ void ritual_set_30QOpenGLVersionFunctionsBackend4refs(
     const QAtomicInt *value) {
   self->refs = *value;
 }
-
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
 
 //  the QMetaType of QOpenGLVersionFunctionsBackend, as QMetaType::fromType
 //      gives it

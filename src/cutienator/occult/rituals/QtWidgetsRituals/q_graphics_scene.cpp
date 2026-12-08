@@ -1756,19 +1756,7 @@ void ritual_ZN14QGraphicsScene16focusItemChangedEP13QGraphicsItemS1_N2Qt11FocusR
   self->focusItemChanged(newFocus, oldFocus, reason);
 }
 
-//  QGraphicsScenePrivate *QGraphicsScene::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsScenePrivate *ritual_ZN14QGraphicsScene6d_funcEv(
-    QGraphicsScene *self) {
-  return self->d_func();
-}
 
-//  const QGraphicsScenePrivate *QGraphicsScene::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsScenePrivate *ritual_ZNK14QGraphicsScene6d_funcEv(
-    const QGraphicsScene *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQGraphicsScene, for the function named
 //      by the key

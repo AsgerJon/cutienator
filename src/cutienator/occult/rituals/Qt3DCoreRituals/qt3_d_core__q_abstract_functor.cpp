@@ -2,6 +2,7 @@
 //  Qt3DCore/qabstractfunctor.h, Qt 6.12.0. Changes made here are lost.
 #include <Qt3DCore/qabstractfunctor.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A Qt3DCore::QAbstractFunctor that Python can take functions over in. Every Qt3DCore::QAbstractFunctor
 //  Python makes is one. Each function below asks the Python
@@ -23,12 +24,12 @@ public:
   //  qintptr Qt3DCore::QAbstractFunctor::id() const
   qintptr id() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractFunctorCall0 call = reinterpret_cast<CuteQt3DCore_QAbstractFunctorCall0>(taken[0]);
-      qintptr given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractFunctorCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractFunctorCall0>(taken[0]);
+      qintptr cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return qintptr();
   }
 };
 
@@ -61,12 +62,6 @@ bool ritual_take_Qt3DCore_QAbstractFunctor(
     void *call) {
   return static_cast<CuteQt3DCore_QAbstractFunctor *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of Qt3DCore::QAbstractFunctor, as QMetaType::fromType gives
 //      it

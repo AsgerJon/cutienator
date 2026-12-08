@@ -66,6 +66,8 @@
     "ritual_ZN25QOpcUaEndpointDescription16setSecurityLevelEh": [
       "nothing", "address", "unsigned char"
     ],
+    "ritual_meta_type_QOpcUaEndpointDescription": ["address"],
+    "ritual_method_list_QOpcUaEndpointDescription": ["address"],
     "ritual_list_make_QOpcUaEndpointDescription": ["address"],
     "ritual_list_add_QOpcUaEndpointDescription": [
       "nothing", "address", "address"
@@ -75,8 +77,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaEndpointDescription": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaEndpointDescription": ["address"],
-    "ritual_method_list_QOpcUaEndpointDescription": ["address"],
     "ritual_list_meta_type_QOpcUaEndpointDescription": ["address"],
     "ritual_list_meta_sequence_QOpcUaEndpointDescription": ["address"]
   }

@@ -7,13 +7,6 @@
 #include <QtCore/QList>
 #include <QtGui/QTextLayout>
 
-//  QTextBlock::QTextBlock(QTextDocumentPrivate *priv, int b)
-extern "C" Q_DECL_EXPORT
-QTextBlock *ritual_ZN10QTextBlockC1EP20QTextDocumentPrivatei(
-    QTextDocumentPrivate *priv,
-    int b) {
-  return new QTextBlock(priv, b);
-}
 
 //  QTextBlock::QTextBlock()
 extern "C" Q_DECL_EXPORT
@@ -313,31 +306,9 @@ void ritual_drop_QTextBlock__QList_QTextLayout_FormatRange(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QTextDocumentPrivate * QTextBlock::p
-extern "C" Q_DECL_EXPORT
-QTextDocumentPrivate *ritual_get_10QTextBlock1p(QTextBlock *self) {
-  return self->p;
-}
 
-//  writes the data member QTextDocumentPrivate * QTextBlock::p
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock1p(
-    QTextBlock *self,
-    QTextDocumentPrivate *value) {
-  self->p = value;
-}
 
-//  reads the data member int QTextBlock::n
-extern "C" Q_DECL_EXPORT
-int ritual_get_10QTextBlock1n(QTextBlock *self) {
-  return self->n;
-}
 
-//  writes the data member int QTextBlock::n
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QTextBlock1n(QTextBlock *self, int value) {
-  self->n = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

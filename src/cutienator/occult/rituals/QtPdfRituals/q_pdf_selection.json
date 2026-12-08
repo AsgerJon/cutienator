@@ -19,13 +19,6 @@
     "ritual_ZNK13QPdfSelection15copyToClipboardEN10QClipboard4ModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN13QPdfSelectionC1Ev": ["address"],
-    "ritual_ZN13QPdfSelectionC1ERK7QString5QListI9QPolygonFE6QRectFii": [
-      "address", "text", "address", "address", "int", "int"
-    ],
-    "ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate": [
-      "address", "address"
-    ],
     "ritual_meta_type_QPdfSelection": ["address"],
     "ritual_method_list_QPdfSelection": ["address"]
   }

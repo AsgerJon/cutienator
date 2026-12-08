@@ -1479,19 +1479,7 @@ void ritual_ZN15QCalendarWidget18currentPageChangedEii(
   self->currentPageChanged(year, month);
 }
 
-//  QCalendarWidgetPrivate *QCalendarWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QCalendarWidgetPrivate *ritual_ZN15QCalendarWidget6d_funcEv(
-    QCalendarWidget *self) {
-  return self->d_func();
-}
 
-//  const QCalendarWidgetPrivate *QCalendarWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCalendarWidgetPrivate *ritual_ZNK15QCalendarWidget6d_funcEv(
-    const QCalendarWidget *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQCalendarWidget, for the function named
 //      by the key

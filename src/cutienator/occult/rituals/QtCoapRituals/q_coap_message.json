@@ -59,11 +59,6 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN12QCoapMessage12clearOptionsEv": ["nothing", "address"],
-    "ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN12QCoapMessage6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QCoapMessage6d_funcEv": ["address", "address"],
     "ritual_meta_type_QCoapMessage": ["address"]
   }
 }

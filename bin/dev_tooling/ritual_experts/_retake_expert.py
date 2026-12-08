@@ -247,6 +247,36 @@ class RetakeExpert(RitualExpert):
           name, path))
     return text
 
+  @classmethod
+  def takeOut(cls, text: str, jsonText: str, names: List[str],
+              path: str) -> Tuple[str, str]:
+    """
+    Gives the ritual file and the sigil file without the rituals
+    'names', each from the comment above its 'extern' line to its
+    closing '}', and without their sigils.
+
+    Raises
+    ------
+
+    ValueError
+      A ritual is not in the file, or a sigil did not come out right.
+    """
+    for name in names:
+      start, end = cls.findRitual(text, name, path)
+      if text[end:end + 1] == '\n':
+        end += 1
+      text = text[:start] + text[end:]
+      pattern = re.compile(
+          r',?\s*\n\s*"%s": \[[^\]]*\]' % re.escape(name))
+      jsonText, count = pattern.subn('', jsonText, count=1)
+      if count != 1:
+        raise ValueError('the sigil of %s is not in %s' % (name, path))
+    jsonText = re.sub(r'\{\s*,', '{', jsonText)
+    sigils = json.loads(jsonText)['sigils']
+    if any(name in sigils for name in names):
+      raise ValueError('the sigils of %s did not come out right' % path)
+    return text, jsonText
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +323,30 @@ class RetakeExpert(RitualExpert):
       text = file.read()
     with open(jsonPath) as file:
       jsonText = file.read()
+    #  Qt's public API alone (his decision of 2026-12-08): a file no
+    #  hand has worked on is written whole, as RitualGenerator writes it
+    #  now, without what is out of the public API and without the code
+    #  taken from Qt's source for that. A file holds hand work where its
+    #  heading says so, where 'by_hand.txt' names it, and wherever it
+    #  ships a ritual RitualGenerator neither writes nor leaves out of
+    #  the public API now: one a hand added, as 'QLatin1Char's
+    #  'operator char16_t' of 2026-12-07, whose line names the class file.
+    ownNames = {plan['ritualName'] for plan in generator.getWritten()}
+    ownNames.update(generator.getClosedRituals())
+    extra = set(json.loads(jsonText).get('sigils', {})) - ownNames
+    if not done.get('byHand') and not self.isByHand(text) and not extra:
+      generator.setWorkFolder(folder)
+      generator.write()
+      return dict(done, did='anew')
+    #  A file a hand has worked on keeps the hand's work, and loses the
+    #  rituals RitualGenerator now leaves out of Qt's public API.
     shipped = json.loads(jsonText).get('sigils', {})
+    closed = [n for n in generator.getClosedRituals() if n in shipped]
+    if closed:
+      text, jsonText = self.takeOut(text, jsonText, closed, cppPath)
+      for name in closed:
+        shipped.pop(name)
+      done['closed'] = closed
     newKeys = [f['key'] for f in cute.getOverridable()] if (
         cute.hasCuteClass()) else []
     cuteName = generator.getCuteClassName()
@@ -338,6 +391,9 @@ class RetakeExpert(RitualExpert):
           and plan['ritualName'] not in shipped]
     if (set(newKeys) == set(oldKeys) and not changed and not newCtors
         and not newLists):
+      if done.get('closed'):
+        return self._write(done, cppPath, text, jsonPath, jsonText, [], [],
+                           [])
       if done.get('byHand') or not self._bringCopies(text, cppPath)[1]:
         return dict(done, did='same')
       return self._write(done, cppPath, text, jsonPath, jsonText, [], [],

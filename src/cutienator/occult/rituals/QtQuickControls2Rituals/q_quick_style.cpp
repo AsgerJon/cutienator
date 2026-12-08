@@ -3,6 +3,7 @@
 #include <QtQuickControls2/QtQuickControls2>
 #include <QtQuickControls2/qquickstyle.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QString QQuickStyle::name()
 extern "C" Q_DECL_EXPORT
@@ -23,16 +24,6 @@ void ritual_ZN11QQuickStyle16setFallbackStyleERK7QString(
   QQuickStyle::setFallbackStyle(*style);
 }
 
-//  QQuickStyle::~QQuickStyle()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN11QQuickStyleD1Ev(QQuickStyle *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QQuickStyle::QQuickStyle()
 extern "C" Q_DECL_EXPORT
 QQuickStyle *ritual_ZN11QQuickStyleC1Ev() {
@@ -45,11 +36,11 @@ QQuickStyle *ritual_ZN11QQuickStyleC1ERKS_(const QQuickStyle *other) {
   return new QQuickStyle(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QQuickStyle::~QQuickStyle()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQuickStyleD1Ev(QQuickStyle *self) {
+  delete self;
+}
 
 //  the QMetaType of QQuickStyle, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

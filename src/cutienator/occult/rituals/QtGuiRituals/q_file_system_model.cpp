@@ -1762,14 +1762,6 @@ bool ritual_ZN16QFileSystemModel6removeERK11QModelIndex(
   return self->remove(*index);
 }
 
-//  QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QFileSystemModel *ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject(
-    QFileSystemModelPrivate *a0,
-    QObject *parent) {
-  return new CuteQFileSystemModel(*a0, parent);
-}
 
 //  void QFileSystemModel::timerEvent(QTimerEvent *event)
 extern "C" Q_DECL_EXPORT
@@ -1787,19 +1779,7 @@ bool ritual_ZN16QFileSystemModel5eventEP6QEvent(
   return self->event(event);
 }
 
-//  QFileSystemModelPrivate *QFileSystemModel::d_func()
-extern "C" Q_DECL_EXPORT
-QFileSystemModelPrivate *ritual_ZN16QFileSystemModel6d_funcEv(
-    QFileSystemModel *self) {
-  return self->d_func();
-}
 
-//  const QFileSystemModelPrivate *QFileSystemModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QFileSystemModelPrivate *ritual_ZNK16QFileSystemModel6d_funcEv(
-    const QFileSystemModel *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQFileSystemModel, for the function named
 //      by the key

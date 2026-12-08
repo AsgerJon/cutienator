@@ -2,11 +2,6 @@
 //  Qt3DCore/qnodeid.h, Qt 6.12.0. Changes made here are lost.
 #include <Qt3DCore/qnodeid.h>
 
-//  Qt3DCore::QNodeId::QNodeId(quint64 i)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QNodeId *ritual_ZN8Qt3DCore7QNodeIdC1Ey(quint64 i) {
-  return new Qt3DCore::QNodeId(i);
-}
 
 //  Qt3DCore::QNodeId::QNodeId()
 extern "C" Q_DECL_EXPORT
@@ -89,19 +84,7 @@ Qt3DCore::QNodeId *ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_(
   return new Qt3DCore::QNodeId(*other);
 }
 
-//  reads the data member quint64 Qt3DCore::QNodeId::m_id
-extern "C" Q_DECL_EXPORT
-quint64 ritual_get_8Qt3DCore7QNodeId4m_id(Qt3DCore::QNodeId *self) {
-  return self->m_id;
-}
 
-//  writes the data member quint64 Qt3DCore::QNodeId::m_id
-extern "C" Q_DECL_EXPORT
-void ritual_set_8Qt3DCore7QNodeId4m_id(
-    Qt3DCore::QNodeId *self,
-    quint64 value) {
-  self->m_id = value;
-}
 
 //  QList<Qt3DCore::QNodeId>::QList()
 extern "C" Q_DECL_EXPORT

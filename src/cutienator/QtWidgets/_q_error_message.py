@@ -42,7 +42,7 @@ class QErrorMessage(QDialog):
   -----------
 
   Every function of Qt's QErrorMessage that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'qtHandler',
+  call so far, 6 names in all: 'metaObject', 'tr', 'qtHandler',
   'showMessage', 'done', 'changeEvent'. It can be made from Python, in 1 way;
   see '__init__'.
 
@@ -53,15 +53,13 @@ class QErrorMessage(QDialog):
     inner workings.
   - Qt's 'int QErrorMessage::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QErrorMessagePrivate *QErrorMessage::d_func() const': takes
-    in Python what 'QErrorMessagePrivate *QErrorMessage::d_func()' takes.
   - Qt's 'QErrorMessage::~QErrorMessage()': the destructor: Python never
     removes a C++ QErrorMessage.
 
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 17 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -247,22 +245,6 @@ class QErrorMessage(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QErrorMessagePrivate *QErrorMessage::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qerrormessage.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QErrorMessagePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QErrorMessagePrivate *QErrorMessage::d_func()
-    return self.uglySide.call('ritual_ZN13QErrorMessage6d_funcEv')
 
   @overload(str)
   def showMessage(self, message: str) -> None:

@@ -2,6 +2,7 @@
 //  QtDataVisualization/qbardataitem.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtDataVisualization/qbardataitem.h>
+#include <QtCore/qmetatype.h>
 
 //  QBarDataItem::QBarDataItem()
 extern "C" Q_DECL_EXPORT
@@ -72,54 +73,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QBarDataItem15createExtraDataEv(QBarDataItem *self) {
   self->createExtraData();
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QBarDataItemPrivate * QBarDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-QBarDataItemPrivate *ritual_get_12QBarDataItem5d_ptr(QBarDataItem *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QBarDataItemPrivate * QBarDataItem::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QBarDataItem5d_ptr(
-    QBarDataItem *self,
-    QBarDataItemPrivate *value) {
-  self->d_ptr = value;
-}
-
-//  reads the data member float QBarDataItem::m_value
-extern "C" Q_DECL_EXPORT
-float ritual_get_12QBarDataItem7m_value(QBarDataItem *self) {
-  return self->m_value;
-}
-
-//  writes the data member float QBarDataItem::m_value
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QBarDataItem7m_value(QBarDataItem *self, float value) {
-  self->m_value = value;
-}
-
-//  reads the data member float QBarDataItem::m_angle
-extern "C" Q_DECL_EXPORT
-float ritual_get_12QBarDataItem7m_angle(QBarDataItem *self) {
-  return self->m_angle;
-}
-
-//  writes the data member float QBarDataItem::m_angle
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QBarDataItem7m_angle(QBarDataItem *self, float value) {
-  self->m_angle = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QBarDataItem, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

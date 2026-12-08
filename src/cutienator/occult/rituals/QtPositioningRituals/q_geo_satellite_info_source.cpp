@@ -131,10 +131,10 @@ public:
   //  void QGeoSatelliteInfoSource::setUpdateInterval(int msec)
   void setUpdateInterval(int msec) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall0 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall0>(taken[0]);
-      call(this, msec, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall0 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall0>(taken[0]);
+      cuteCall(this, msec, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoSatelliteInfoSource::setUpdateInterval(msec);
   }
@@ -142,23 +142,23 @@ public:
   //  int QGeoSatelliteInfoSource::minimumUpdateInterval() const
   int minimumUpdateInterval() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall1 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall1 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  Error QGeoSatelliteInfoSource::error() const
   QGeoSatelliteInfoSource::Error error() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall2 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QGeoSatelliteInfoSource::Error>(given);
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall2 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoSatelliteInfoSource::Error>(cuteGiven);
     }
-    return {};
+    return QGeoSatelliteInfoSource::Error();
   }
 
   //  bool QGeoSatelliteInfoSource::setBackendProperty(const QString &name,
@@ -167,10 +167,10 @@ public:
       const QString &name,
       const QVariant &value) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall3 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall3>(taken[3]);
-      bool given = call(this, &name, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall3 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoSatelliteInfoSource::setBackendProperty(name, value);
   }
@@ -179,10 +179,10 @@ public:
   //      &name) const
   QVariant backendProperty(const QString &name) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall4 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall4>(taken[4]);
-      const QVariant * given = call(this, &name, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall4 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall4>(taken[4]);
+      const QVariant * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGeoSatelliteInfoSource::backendProperty(name);
   }
@@ -190,30 +190,30 @@ public:
   //  void QGeoSatelliteInfoSource::startUpdates()
   void startUpdates() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall5 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall5 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGeoSatelliteInfoSource::stopUpdates()
   void stopUpdates() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall6 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall6 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGeoSatelliteInfoSource::requestUpdate(int timeout)
   void requestUpdate(int timeout) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall7 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall7>(taken[7]);
-      call(this, timeout, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall7 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall7>(taken[7]);
+      cuteCall(this, timeout, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -221,10 +221,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall8 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall8 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -234,10 +234,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall9 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall9 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -247,10 +247,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall10 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall10 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -260,10 +260,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall11 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall11 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -273,10 +273,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall12 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall12 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -286,10 +286,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall13 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall13 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -299,10 +299,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGeoSatelliteInfoSourceCall14 call = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoSatelliteInfoSourceCall14 cuteCall = reinterpret_cast<CuteQGeoSatelliteInfoSourceCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -561,30 +561,6 @@ void ritual_ZN23QGeoSatelliteInfoSource13errorOccurredENS_5ErrorE(
     QGeoSatelliteInfoSource *self,
     QGeoSatelliteInfoSource::Error a0) {
   self->errorOccurred(a0);
-}
-
-//  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(QGeoSatelliteInfoSourceP
-//      rivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGeoSatelliteInfoSource *ritual_ZN23QGeoSatelliteInfoSourceC1ER30QGeoSatelliteInfoSourcePrivateP7QObject(
-    QGeoSatelliteInfoSourcePrivate *dd,
-    QObject *parent) {
-  return new CuteQGeoSatelliteInfoSource(*dd, parent);
-}
-
-//  QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()
-extern "C" Q_DECL_EXPORT
-QGeoSatelliteInfoSourcePrivate *ritual_ZN23QGeoSatelliteInfoSource6d_funcEv(
-    QGeoSatelliteInfoSource *self) {
-  return self->d_func();
-}
-
-//  const QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QGeoSatelliteInfoSourcePrivate *ritual_ZNK23QGeoSatelliteInfoSource6d_funcEv(
-    const QGeoSatelliteInfoSource *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQGeoSatelliteInfoSource, for the

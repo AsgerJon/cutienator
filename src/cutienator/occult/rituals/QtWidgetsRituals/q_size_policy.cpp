@@ -192,24 +192,8 @@ QDataStream *ritual_ZrsR11QDataStreamR11QSizePolicy(
 }
 #endif  // !defined(QT_NO_DATASTREAM)
 
-//  QSizePolicy::QSizePolicy(int i)
-extern "C" Q_DECL_EXPORT
-QSizePolicy *ritual_ZN11QSizePolicyC1Ei(int i) {
-  return new QSizePolicy(i);
-}
 
-//  QSizePolicy::QSizePolicy(Bits b)
-extern "C" Q_DECL_EXPORT
-QSizePolicy *ritual_ZN11QSizePolicyC1ENS_4BitsE(const QSizePolicy::Bits *b) {
-  return new QSizePolicy(*b);
-}
 
-//  quint32 QSizePolicy::toControlTypeFieldValue(ControlType type)
-extern "C" Q_DECL_EXPORT
-quint32 ritual_ZN11QSizePolicy23toControlTypeFieldValueENS_11ControlTypeE(
-    QSizePolicy::ControlType type) {
-  return QSizePolicy::toControlTypeFieldValue(type);
-}
 
 //  QSizePolicy::~QSizePolicy()
 extern "C" Q_DECL_EXPORT

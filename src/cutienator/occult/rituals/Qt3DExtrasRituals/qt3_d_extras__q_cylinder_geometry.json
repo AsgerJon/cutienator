@@ -71,15 +71,6 @@
     "ritual_ZN10Qt3DExtras17QCylinderGeometry13lengthChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras17QCylinderGeometryC1ERNS_24QCylinderGeometryPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DExtras17QCylinderGeometry6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DExtras17QCylinderGeometry6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DExtras_QCylinderGeometry": [
       "bool", "address", "chars", "address"
     ],

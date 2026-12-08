@@ -6,6 +6,7 @@
 #include <QtNetwork/qdnslookup.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QDnsMailExchangeRecord::QDnsMailExchangeRecord()
 extern "C" Q_DECL_EXPORT
@@ -81,6 +82,12 @@ quint32 ritual_ZNK22QDnsMailExchangeRecord10timeToLiveEv(
   return self->timeToLive();
 }
 
+//  the QMetaType of QDnsMailExchangeRecord, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDnsMailExchangeRecord() {
+  return new QMetaType(QMetaType::fromType<QDnsMailExchangeRecord>());
+}
+
 //  QList<QDnsMailExchangeRecord>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDnsMailExchangeRecord> *ritual_list_make_QDnsMailExchangeRecord() {
@@ -117,24 +124,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDnsMailExchangeRecord(
     QList<QDnsMailExchangeRecord> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(dnslookup)
-#endif  // QT_CONFIG(dnslookup)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(dnslookup)
-#if QT_CONFIG(dnslookup)
-
-//  the QMetaType of QDnsMailExchangeRecord, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QDnsMailExchangeRecord() {
-  return new QMetaType(QMetaType::fromType<QDnsMailExchangeRecord>());
 }
 
 //  the QMetaType of QList<QDnsMailExchangeRecord>, as QMetaType::fromType

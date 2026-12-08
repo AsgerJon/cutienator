@@ -40,11 +40,11 @@ class QAxisAccumulator(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DInput::QAxisAccumulator that has a ritual and
-  that Python can call so far, 16 names in all: 'metaObject', 'tr',
+  that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'sourceAxis', 'sourceAxisType', 'value', 'velocity', 'scale',
   'setSourceAxis', 'setSourceAxisType', 'setScale', 'sourceAxisChanged',
-  'sourceAxisTypeChanged', 'valueChanged', 'velocityChanged', 'scaleChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'sourceAxisTypeChanged', 'valueChanged', 'velocityChanged', 'scaleChanged'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QAxisAccumulator(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAxisAccumulator::~QAxisAccumulator()': the destructor:
     Python never removes a C++ Qt3DInput::QAxisAccumulator.
-  - Qt's 'const QAxisAccumulatorPrivate
-    *Qt3DInput::QAxisAccumulator::d_func() const': takes in Python what
-    'QAxisAccumulatorPrivate *Qt3DInput::QAxisAccumulator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  4 of the 23 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -516,24 +513,3 @@ class QAxisAccumulator(Qt3DCore.QComponent):
     self.uglySide.call(
         'ritual_ZN9Qt3DInput16QAxisAccumulator12scaleChangedEf', scale,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QAxisAccumulatorPrivate]:
-    """
-    Calls Qt's 'QAxisAccumulatorPrivate
-    *Qt3DInput::QAxisAccumulator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qaxisaccumulator.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QAxisAccumulatorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAxisAccumulatorPrivate *Qt3DInput::QAxisAccumulator::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput16QAxisAccumulator6d_funcEv',
-    )
-    return Qt3DInput.QAxisAccumulatorPrivate._cuteAt(address)

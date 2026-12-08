@@ -15,8 +15,6 @@
     "ritual_ZN20QWaylandQuickSurface2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN20QWaylandQuickSurface6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QWaylandQuickSurface6d_funcEv": ["address", "address"],
     "ritual_ZN20QWaylandQuickSurface4dataEv": ["address", "address"],
     "ritual_ZN20QWaylandQuickSurface14appendFunctionEP16QQmlListPropertyI7QObjectEPS1_": [
       "nothing", "address", "address"
@@ -53,10 +51,6 @@
     "ritual_method_list_QWaylandQuickSurface": ["address"],
     "ritual_drop_QWaylandQuickSurface__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_get_20QWaylandQuickSurface10m_children": ["address", "address"],
-    "ritual_set_20QWaylandQuickSurface10m_children": [
-      "nothing", "address", "address"
     ]
   }
 }

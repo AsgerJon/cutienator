@@ -223,33 +223,6 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner12resetCurrentEv',
     )
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QSequentialTaskTreeRunnerPrivate
-      *QtTaskTree::QSequentialTaskTreeRunner::d_func()': the compiler refuses
-      its ritual as it would be written here: unknown type name
-      'QSequentialTaskTreeRunnerPrivate'; did you mean
-      'QtTaskTree::QSequentialTaskTreeRunnerPrivate'?.
-    - Qt's 'const QSequentialTaskTreeRunnerPrivate
-      *QtTaskTree::QSequentialTaskTreeRunner::d_func() const': the compiler
-      refuses its ritual as it would be written here: unknown type name
-      'QSequentialTaskTreeRunnerPrivate'; did you mean
-      'QtTaskTree::QSequentialTaskTreeRunnerPrivate'?.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QSequentialTaskTreeRunner.d_func' has no cute function "
-        "yet. Qt's 'QSequentialTaskTreeRunnerPrivate "
-        "*QtTaskTree::QSequentialTaskTreeRunner::d_func()': the compiler "
-        "refuses its ritual as it would be written here: unknown type name "
-        "'QSequentialTaskTreeRunnerPrivate'; did you mean "
-        "'QtTaskTree::QSequentialTaskTreeRunnerPrivate'?. Qt's 'const "
-        "QSequentialTaskTreeRunnerPrivate "
-        "*QtTaskTree::QSequentialTaskTreeRunner::d_func() const': the "
-        "compiler refuses its ritual as it would be written here: unknown "
-        "type name 'QSequentialTaskTreeRunnerPrivate'; did you mean "
-        "'QtTaskTree::QSequentialTaskTreeRunnerPrivate'?.")
-
   @overload(WAIT['QtTaskTree.Group'])
   @overload(WAIT['QtTaskTree.Group'], object)
   @overload(WAIT['QtTaskTree.Group'], object, object)

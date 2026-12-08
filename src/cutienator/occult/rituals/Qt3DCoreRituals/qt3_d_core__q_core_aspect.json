@@ -19,24 +19,6 @@
     "ritual_ZNK8Qt3DCore11QCoreAspect26calculateBoundingVolumeJobEv": [
       "address", "address"
     ],
-    "ritual_ZN8Qt3DCore11QCoreAspect6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore11QCoreAspect6d_funcEv": ["address", "address"],
-    "ritual_ZN8Qt3DCore11QCoreAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore11QCoreAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore11QCoreAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore11QCoreAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8Qt3DCore11QCoreAspect9frameDoneEv": ["nothing", "address"],
     "ritual_take_Qt3DCore_QCoreAspect": [
       "bool", "address", "chars", "address"
     ],

@@ -20,7 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
-  from . import QQmlApplicationEnginePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +45,10 @@ class QQmlApplicationEngine(QQmlEngine):
   -----------
 
   Every function of Qt's QQmlApplicationEngine that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'rootObjects',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'rootObjects',
   'load', 'loadFromModule', 'setInitialProperties', 'setExtraFileSelectors',
-  'loadData', 'objectCreated', 'objectCreationFailed', 'd_func'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  'loadData', 'objectCreated', 'objectCreationFailed'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QQmlApplicationEngine(QQmlEngine):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlApplicationEngine::~QQmlApplicationEngine()': the destructor:
     Python never removes a C++ QQmlApplicationEngine.
-  - Qt's 'const QQmlApplicationEnginePrivate *QQmlApplicationEngine::d_func()
-    const': takes in Python what 'QQmlApplicationEnginePrivate
-    *QQmlApplicationEngine::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 24 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 24 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -298,7 +294,7 @@ class QQmlApplicationEngine(QQmlEngine):
     #  QQmlApplicationEngine::QQmlApplicationEngine(QObject *parent)
     self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlApplicationEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QUrl)
@@ -327,7 +323,7 @@ class QQmlApplicationEngine(QQmlEngine):
     #      *parent)
     self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlApplicationEngineC1ERK4QUrlP7QObject',
-        self._valueOf(url), self._addressOf(parent, 'QObject'),
+        self._valueOf(url), self._addressOf(parent),
     ))
 
   @overload(str, str)
@@ -366,7 +362,7 @@ class QQmlApplicationEngine(QQmlEngine):
     self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN21QQmlApplicationEngineC1E14QAnyStringViewS0_P7QObject',
-        uri, typeName, self._addressOf(parent, 'QObject'),
+        uri, typeName, self._addressOf(parent),
     ))
 
   @overload(str)
@@ -399,7 +395,7 @@ class QQmlApplicationEngine(QQmlEngine):
     #      QObject *parent)
     self._noteCreation(QQmlApplicationEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlApplicationEngineC1ERK7QStringP7QObject',
-        filePath, self._addressOf(parent, 'QObject'),
+        filePath, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,7 +535,7 @@ class QQmlApplicationEngine(QQmlEngine):
     #      &url)
     self.uglySide.call(
         'ritual_ZN21QQmlApplicationEngine13objectCreatedEP7QObjectRK4QUrl',
-        self._addressOf(object, 'QObject'), self._valueOf(url),
+        self._addressOf(object), self._valueOf(url),
     )
 
   @overload(QUrl)
@@ -562,22 +558,3 @@ class QQmlApplicationEngine(QQmlEngine):
         'ritual_ZN21QQmlApplicationEngine20objectCreationFailedERK4QUrl',
         self._valueOf(url),
     )
-
-  def d_func(self) -> Optional[QQmlApplicationEnginePrivate]:
-    """
-    Calls Qt's 'QQmlApplicationEnginePrivate
-    *QQmlApplicationEngine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmlapplicationengine.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQmlApplicationEnginePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQmlApplicationEnginePrivate *QQmlApplicationEngine::d_func()
-    address = self.uglySide.call('ritual_ZN21QQmlApplicationEngine6d_funcEv')
-    from . import QQmlApplicationEnginePrivate
-    return QQmlApplicationEnginePrivate._cuteAt(address)

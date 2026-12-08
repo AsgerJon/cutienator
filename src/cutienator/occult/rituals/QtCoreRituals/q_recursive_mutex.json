@@ -16,10 +16,6 @@
     "ritual_ZN15QRecursiveMutex12try_lock_forIlSt5ratioILl1ELl1000EEEEbNSt6chrono8durationIT_T0_EE": [
       "bool", "address", "long long"
     ],
-    "ritual_get_15QRecursiveMutex5count": ["unsigned int", "address"],
-    "ritual_set_15QRecursiveMutex5count": [
-      "nothing", "address", "unsigned int"
-    ],
     "ritual_meta_type_QRecursiveMutex": ["address"]
   }
 }

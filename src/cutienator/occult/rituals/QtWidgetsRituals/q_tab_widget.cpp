@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1589,25 +1590,6 @@ void ritual_ZNK10QTabWidget15initStyleOptionEP26QStyleOptionTabWidgetFrame(
     const QTabWidget *self,
     QStyleOptionTabWidgetFrame *option) {
   self->initStyleOption(option);
-}
-
-//  QTabWidgetPrivate *QTabWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QTabWidgetPrivate *ritual_ZN10QTabWidget6d_funcEv(QTabWidget *self) {
-  return self->d_func();
-}
-
-//  const QTabWidgetPrivate *QTabWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTabWidgetPrivate *ritual_ZNK10QTabWidget6d_funcEv(
-    const QTabWidget *self) {
-  return self->d_func();
-}
-
-//  void QTabWidget::setUpLayout(bool a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QTabWidget11setUpLayoutEb(QTabWidget *self, bool a0) {
-  self->setUpLayout(a0);
 }
 
 //  a Python function taken by a CuteQTabWidget, for the function named by

@@ -11,26 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QAuthenticator(CuteMixin, metaclass=MetaCute):
@@ -49,8 +41,7 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
   call so far, 14 names in all: '__eq__', '__ne__', 'user', 'setUser',
   'password', 'setPassword', 'realm', 'setRealm', 'option', 'options',
   'setOption', 'isNull', 'detach', 'clear'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QAuthenticator that Python
-  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,28 +92,12 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAuthenticator, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QAuthenticatorPrivate]:
-    """
-    Reads Qt's data member 'QAuthenticatorPrivate * QAuthenticator::d'.
-    """
-    #  reads the data member QAuthenticatorPrivate * QAuthenticator::d
-    address = self.uglySide.call('ritual_get_14QAuthenticator1d')
-    from . import QAuthenticatorPrivate
-    return QAuthenticatorPrivate._cuteAt(address)
 
   def user(self) -> str:
     """
@@ -224,20 +199,6 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QAuthenticatorPrivate) -> None:
-    """
-    Writes Qt's data member 'QAuthenticatorPrivate * QAuthenticator::d'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QAuthenticatorPrivate
-    if not isinstance(value, (QAuthenticatorPrivate, NoneType)):
-      raise TypeException('d', value, QAuthenticatorPrivate, NoneType)
-    #  writes the data member QAuthenticatorPrivate * QAuthenticator::d
-    self.uglySide.call(
-        'ritual_set_14QAuthenticator1d', self._addressOf(value),
-    )
 
   @overload(str)
   def setUser(self, user: str) -> None:

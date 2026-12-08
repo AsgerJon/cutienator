@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from ..QtGui import QPaintEngine
-  from . import QPrintEngine, QPrinterInfo, QPrinterPrivate
+  from . import QPrintEngine, QPrinterInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,33 +48,30 @@ class QPrinter(QPagedPaintDevice):
   -----------
 
   Every function of Qt's QPrinter that has a ritual and that Python can call
-  so far, 53 names in all: 'd_func', 'devType', 'setOutputFormat',
-  'outputFormat', 'setPdfVersion', 'pdfVersion', 'setPrinterName',
-  'printerName', 'isValid', 'setOutputFileName', 'outputFileName',
-  'setPrintProgram', 'printProgram', 'setDocName', 'docName', 'setCreator',
-  'creator', 'setPageOrder', 'pageOrder', 'setResolution', 'resolution',
-  'setColorMode', 'colorMode', 'setCollateCopies', 'collateCopies',
-  'setFullPage', 'fullPage', 'setCopyCount', 'copyCount',
-  'supportsMultipleCopies', 'setPaperSource', 'paperSource', 'setDuplex',
-  'duplex', 'supportedResolutions', 'setFontEmbeddingEnabled',
-  'fontEmbeddingEnabled', 'paperRect', 'pageRect', 'printerSelectionOption',
-  'setPrinterSelectionOption', 'newPage', 'abort', 'printerState',
-  'paintEngine', 'printEngine', 'setFromTo', 'fromPage', 'toPage',
-  'setPrintRange', 'printRange', 'metric', 'setEngines'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  so far, 52 names in all: 'devType', 'setOutputFormat', 'outputFormat',
+  'setPdfVersion', 'pdfVersion', 'setPrinterName', 'printerName', 'isValid',
+  'setOutputFileName', 'outputFileName', 'setPrintProgram', 'printProgram',
+  'setDocName', 'docName', 'setCreator', 'creator', 'setPageOrder',
+  'pageOrder', 'setResolution', 'resolution', 'setColorMode', 'colorMode',
+  'setCollateCopies', 'collateCopies', 'setFullPage', 'fullPage',
+  'setCopyCount', 'copyCount', 'supportsMultipleCopies', 'setPaperSource',
+  'paperSource', 'setDuplex', 'duplex', 'supportedResolutions',
+  'setFontEmbeddingEnabled', 'fontEmbeddingEnabled', 'paperRect', 'pageRect',
+  'printerSelectionOption', 'setPrinterSelectionOption', 'newPage', 'abort',
+  'printerState', 'paintEngine', 'printEngine', 'setFromTo', 'fromPage',
+  'toPage', 'setPrintRange', 'printRange', 'metric', 'setEngines'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QPrinterPrivate *QPrinter::d_func() const': takes in Python
-    what 'QPrinterPrivate *QPrinter::d_func()' takes.
   - Qt's 'QPrinter::~QPrinter()': the destructor: Python never removes a C++
     QPrinter.
 
   What has no ritual
   ------------------
 
-  2 of the 59 functions Qt declares: 2 forbidden.
+  4 of the 59 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1079,8 +1076,7 @@ class QPrinter(QPagedPaintDevice):
     #      *paintEngine)
     self.uglySide.call(
         'ritual_ZN8QPrinter10setEnginesEP12QPrintEngineP12QPaintEngine',
-        self._addressOf(printEngine, 'QPrintEngine'),
-        self._addressOf(paintEngine),
+        self._addressOf(printEngine), self._addressOf(paintEngine),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1170,24 +1166,6 @@ class QPrinter(QPagedPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QPrinterPrivate]:
-    """
-    Calls Qt's 'QPrinterPrivate *QPrinter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qprinter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPrinterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPrinterPrivate *QPrinter::d_func()
-    address = self.uglySide.call('ritual_ZN8QPrinter6d_funcEv')
-    from . import QPrinterPrivate
-    return QPrinterPrivate._cuteAt(address)
 
   def newPage(self) -> bool:
     """

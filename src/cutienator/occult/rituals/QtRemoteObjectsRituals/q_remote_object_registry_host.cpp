@@ -106,10 +106,10 @@ public:
   //      &registryUrl)
   bool setRegistryUrl(const QUrl &registryUrl) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall0 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall0>(taken[0]);
-      bool given = call(this, &registryUrl, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &registryUrl, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRemoteObjectRegistryHost::setRegistryUrl(registryUrl);
   }
@@ -117,10 +117,10 @@ public:
   //  void QRemoteObjectHostBase::setName(const QString &name)
   void setName(const QString &name) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall1 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall1>(taken[1]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall1 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall1>(taken[1]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRemoteObjectHostBase::setName(name);
   }
@@ -128,10 +128,10 @@ public:
   //  QUrl QRemoteObjectHostBase::hostUrl() const
   QUrl hostUrl() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall2 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall2>(taken[2]);
-      const QUrl * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall2 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall2>(taken[2]);
+      const QUrl * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRemoteObjectHostBase::hostUrl();
   }
@@ -142,10 +142,10 @@ public:
       const QUrl &hostAddress,
       QRemoteObjectHostBase::AllowedSchemas allowedSchemas) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall3 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall3>(taken[3]);
-      bool given = call(this, &hostAddress, static_cast<int>(allowedSchemas), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall3 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &hostAddress, static_cast<int>(allowedSchemas), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRemoteObjectHostBase::setHostUrl(hostAddress, allowedSchemas);
   }
@@ -154,10 +154,10 @@ public:
   //  void QRemoteObjectNode::timerEvent(QTimerEvent *a0)
   void timerEvent(QTimerEvent *a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall4 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall4 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRemoteObjectNode::timerEvent(a0);
   }
@@ -167,10 +167,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall5 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall5 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -180,10 +180,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall6 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall6 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -193,10 +193,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall7 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall7 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -206,10 +206,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall8 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall8 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -219,10 +219,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall9 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall9 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -232,10 +232,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostCall10 call = reinterpret_cast<CuteQRemoteObjectRegistryHostCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostCall10 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -348,30 +348,6 @@ bool ritual_ZN25QRemoteObjectRegistryHost14setRegistryUrlERK4QUrl(
     QRemoteObjectRegistryHost *self,
     const QUrl *registryUrl) {
   return self->setRegistryUrl(*registryUrl);
-}
-
-//  QRemoteObjectRegistryHost::QRemoteObjectRegistryHost(QRemoteObjectRegistr
-//      yHostPrivate &a0, QObject *a1)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectRegistryHost *ritual_ZN25QRemoteObjectRegistryHostC1ER32QRemoteObjectRegistryHostPrivateP7QObject(
-    QRemoteObjectRegistryHostPrivate *a0,
-    QObject *a1) {
-  return new CuteQRemoteObjectRegistryHost(*a0, a1);
-}
-
-//  QRemoteObjectRegistryHostPrivate *QRemoteObjectRegistryHost::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectRegistryHostPrivate *ritual_ZN25QRemoteObjectRegistryHost6d_funcEv(
-    QRemoteObjectRegistryHost *self) {
-  return self->d_func();
-}
-
-//  const QRemoteObjectRegistryHostPrivate
-//      *QRemoteObjectRegistryHost::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectRegistryHostPrivate *ritual_ZNK25QRemoteObjectRegistryHost6d_funcEv(
-    const QRemoteObjectRegistryHost *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQRemoteObjectRegistryHost, for the

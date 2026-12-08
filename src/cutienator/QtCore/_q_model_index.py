@@ -19,21 +19,20 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt, QList
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QAbstractItemModel, QModelRoleDataSpan, QVariant
 else:
+  QAbstractItemModel = WAIT['QAbstractItemModel']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModel = WAIT['QAbstractItemModel']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QModelIndex(CuteMixin, metaclass=MetaCute):
@@ -111,44 +110,12 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QModelIndex, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  r = Field()
-  c = Field()
-  i = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @r.GET
-  def _getR(self) -> int:
-    """
-    Reads Qt's data member 'int QModelIndex::r'.
-    """
-    #  reads the data member int QModelIndex::r
-    return self.uglySide.call('ritual_get_11QModelIndex1r')
-
-  @c.GET
-  def _getC(self) -> int:
-    """
-    Reads Qt's data member 'int QModelIndex::c'.
-    """
-    #  reads the data member int QModelIndex::c
-    return self.uglySide.call('ritual_get_11QModelIndex1c')
-
-  @i.GET
-  def _getI(self) -> int:
-    """
-    Reads Qt's data member 'quintptr QModelIndex::i'.
-    """
-    #  reads the data member quintptr QModelIndex::i
-    return self.uglySide.call('ritual_get_11QModelIndex1i')
 
   def row(self) -> int:
     """
@@ -425,39 +392,6 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @r.SET
-  def _setR(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QModelIndex::r'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('r', value, int)
-    #  writes the data member int QModelIndex::r
-    self.uglySide.call('ritual_set_11QModelIndex1r', value)
-
-  @c.SET
-  def _setC(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QModelIndex::c'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('c', value, int)
-    #  writes the data member int QModelIndex::c
-    self.uglySide.call('ritual_set_11QModelIndex1c', value)
-
-  @i.SET
-  def _setI(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quintptr QModelIndex::i'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('i', value, int)
-    #  writes the data member quintptr QModelIndex::i
-    self.uglySide.call('ritual_set_11QModelIndex1i', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

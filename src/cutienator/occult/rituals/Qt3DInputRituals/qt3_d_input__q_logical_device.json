@@ -34,8 +34,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK9Qt3DInput14QLogicalDevice4axesEv": ["address", "address"],
-    "ritual_ZN9Qt3DInput14QLogicalDevice6d_funcEv": ["address", "address"],
-    "ritual_ZNK9Qt3DInput14QLogicalDevice6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QLogicalDevice": [
       "bool", "address", "chars", "address"
     ],

@@ -221,7 +221,7 @@ class QTaskInterface(QObject):
     #  QtTaskTree::QTaskInterface::QTaskInterface(QObject *parent)
     self._noteCreation(QTaskInterface, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree14QTaskInterfaceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

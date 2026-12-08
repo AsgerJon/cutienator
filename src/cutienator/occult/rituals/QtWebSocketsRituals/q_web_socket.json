@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN10QWebSocket2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN10QWebSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QWebSocket6d_funcEv": ["address", "address"],
     "ritual_ZN10QWebSocketC1ERK7QStringN18QWebSocketProtocol7VersionEP7QObject": [
       "address", "text", "int", "address"
     ],
@@ -166,9 +164,6 @@
     ],
     "ritual_ZN10QWebSocket27handshakeInterruptedOnErrorERK9QSslError": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN10QWebSocketC1EP10QTcpSocketN18QWebSocketProtocol7VersionEP7QObject": [
-      "address", "address", "int", "address"
     ],
     "ritual_take_QWebSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWebSocket": ["address"]

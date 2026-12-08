@@ -10,8 +10,6 @@
     "ritual_ZN10QtTaskTree9QTaskTree2trEPKcS2_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN10QtTaskTree9QTaskTree6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QtTaskTree9QTaskTree6d_funcEv": ["address", "address"],
     "ritual_ZN10QtTaskTree9QTaskTreeC1Ev": ["address"],
     "ritual_ZNK10QtTaskTree9QTaskTree15progressMaximumEv": [
       "long long", "address"
@@ -66,9 +64,6 @@
     ],
     "ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupERK7QFutureIvE": [
       "int", "address", "address"
-    ],
-    "ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKSt8functionIFvPvEES9_": [
-      "nothing", "address", "address", "address", "address"
     ],
     "ritual_cute_setup_storage_handler": [
       "nothing", "address", "address", "address", "address", "address",

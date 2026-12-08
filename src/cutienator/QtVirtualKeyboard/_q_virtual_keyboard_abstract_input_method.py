@@ -11,9 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap, QObject
 from . import QVirtualKeyboardInputEngine, QVirtualKeyboardSelectionListModel
@@ -22,14 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QVirtualKeyboardAbstractInputMethodPrivate
   from . import QVirtualKeyboardInputContext, QVirtualKeyboardTrace
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
-  QVirtualKeyboardAbstractInputMethodPrivate = WAIT['QVirtualKeyboardAbstractInputMethodPrivate']
   QVirtualKeyboardTrace = WAIT['QVirtualKeyboardTrace']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,15 +47,15 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardAbstractInputMethod that has a
-  ritual and that Python can call so far, 25 names in all: 'metaObject',
-  'tr', 'd_func', 'inputContext', 'inputEngine', 'inputModes',
-  'setInputMode', 'setTextCase', 'keyEvent', 'selectionLists',
-  'selectionListItemCount', 'selectionListData', 'selectionListItemSelected',
+  ritual and that Python can call so far, 23 names in all: 'metaObject',
+  'tr', 'inputContext', 'inputEngine', 'inputModes', 'setInputMode',
+  'setTextCase', 'keyEvent', 'selectionLists', 'selectionListItemCount',
+  'selectionListData', 'selectionListItemSelected',
   'selectionListRemoveItem', 'patternRecognitionModes', 'traceBegin',
   'traceEnd', 'clickPreeditText', 'selectionListChanged',
   'selectionListActiveItemChanged', 'selectionListsChanged', 'reset',
-  'update', 'clearInputMode', 'setInputEngine'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'update', 'clearInputMode'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,13 +65,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   - Qt's 'int
     QVirtualKeyboardAbstractInputMethod::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVirtualKeyboardAbstractInputMethodPrivate
-    *QVirtualKeyboardAbstractInputMethod::d_func() const': takes in Python
-    what 'QVirtualKeyboardAbstractInputMethodPrivate
-    *QVirtualKeyboardAbstractInputMethod::d_func()' takes.
-  - Qt's 'void
-    QVirtualKeyboardAbstractInputMethod::qt_qmlMarker_anonymous()': one of
-    Qt's own inner workings.
   - Qt's 'QVirtualKeyboardAbstractInputMethod::
     ~QVirtualKeyboardAbstractInputMethod()': the destructor: Python never
     removes a C++ QVirtualKeyboardAbstractInputMethod.
@@ -86,7 +76,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 2 not a gap.
+  7 of the 35 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -106,19 +96,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     function yet, 'reselect', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
-
-  #  The enums Qt writes inside QVirtualKeyboardAbstractInputMethod, each a
-  #  class in here as in C++, and the names Qt has for the combinations of
-  #  its flags enums.
-
-  class QmlIsAnonymous(CuteNum, scoped=True):
-    """
-    The enum 'QVirtualKeyboardAbstractInputMethod::QmlIsAnonymous' of Qt,
-    with the 1 names Qt gives in it. C++ keeps these names inside the enum,
-    so the class that holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,13 +160,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
       'selectionListChanged', 'selectionListActiveItemChanged',
       'selectionListsChanged',
   )
-
-  #  What C++ makes a QVirtualKeyboardAbstractInputMethod of, unasked, where
-  #  a QVirtualKeyboardAbstractInputMethod is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a QVirtualKeyboardAbstractInputMethod is taken makes one of it;
-  #  see 'CuteSpace'.
-  __implicit_from__ = ('QVirtualKeyboardAbstractInputMethodPrivate',)
 
   #  A C++ QVirtualKeyboardAbstractInputMethod Python makes is of a Cute++
   #  class, in which Python can take functions over. This ritual hands one
@@ -513,34 +483,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
       Passed on as its number.
     """
 
-  @overload(QVirtualKeyboardInputEngine)
-  @overload(NoneType)
-  def setInputEngine(
-      self,
-      inputEngine: Optional[QVirtualKeyboardInputEngine],
-  ) -> None:
-    """
-    Calls Qt's 'void QVirtualKeyboardAbstractInputMethod::setInputEngine(
-    QVirtualKeyboardInputEngine *inputEngine)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
-
-    Parameters
-    ----------
-
-    inputEngine : Optional[QVirtualKeyboardInputEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QVirtualKeyboardAbstractInputMethod::setInputEngine(
-    #      QVirtualKeyboardInputEngine *inputEngine)
-    self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod14setInputEngineEP27'
-        'QVirtualKeyboardInputEngine',
-        self._addressOf(inputEngine),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,45 +494,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QVirtualKeyboardAbstractInputMethodPrivate)
-  @overload(QVirtualKeyboardAbstractInputMethodPrivate, QObject)
-  @overload(QVirtualKeyboardAbstractInputMethodPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QVirtualKeyboardAbstractInputMethodPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QVirtualKeyboardAbstractInputMethod::
-    QVirtualKeyboardAbstractInputMethod(
-    QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
-
-    Parameters
-    ----------
-
-    dd : QVirtualKeyboardAbstractInputMethodPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QVirtualKeyboardAbstractInputMethod::
-    #      QVirtualKeyboardAbstractInputMethod(
-    #      QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)
-    self._noteCreation(
-        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
-            'QtVirtualKeyboard',
-            'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKe'
-            'yboardAbstractInputMethodPrivateP7QObject',
-            self._addressOf(dd), self._addressOf(parent, 'QObject'),
-        ))
 
   @overload()
   @overload(QObject)
@@ -617,7 +520,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
         QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,29 +542,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QVirtualKeyboardAbstractInputMethodPrivate]:
-    """
-    Calls Qt's 'QVirtualKeyboardAbstractInputMethodPrivate
-    *QVirtualKeyboardAbstractInputMethod::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html#d_func
-
-    Returns
-    -------
-
-    Optional[QVirtualKeyboardAbstractInputMethodPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVirtualKeyboardAbstractInputMethodPrivate
-    #      *QVirtualKeyboardAbstractInputMethod::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod6d_funcEv',
-    )
-    from . import QVirtualKeyboardAbstractInputMethodPrivate
-    return QVirtualKeyboardAbstractInputMethodPrivate._cuteAt(address)
 
   @overload(str)
   @abstract

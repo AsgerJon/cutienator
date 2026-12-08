@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QList
+from . import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator, Never, Optional, Tuple
@@ -184,63 +184,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(bytes)
-  def lengthHelperCharArray(data: bytes) -> int:
-    """
-    Calls Qt's 'qsizetype QByteArrayView::lengthHelperCharArray(const char
-    *data, size_t size)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbytearrayview.html#lengthHelperCharArray
-
-    Parameters
-    ----------
-
-    data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
-    """
-    #  qsizetype QByteArrayView::lengthHelperCharArray(const char *data,
-    #      size_t size)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QByteArrayView21lengthHelperCharArrayEPKcm',
-        data, len(data),
-    )
-
-  @staticmethod
-  @overload(object)
-  def castHelper(data: object) -> Optional[int]:
-    """
-    Calls Qt's 'const storage_type *QByteArrayView::castHelper(const
-    storage_type *data)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#castHelper
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A str is passed on as its
-      bytes in UTF-8, with a zero byte after them. An int is taken as an
-      address and passed on as it is, and None as no address.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'const QByteArrayView::storage_type *', as
-      a number; None when Qt gave back no address.
-    """
-    #  const storage_type *QByteArrayView::castHelper(const storage_type
-    #      *data)
-    data = CuteMixin._memoryOf(data, ctypes.c_char, False)
-    return Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QByteArrayView10castHelperEPKc', data[0],
-    )
-
-  @staticmethod
   def maxSize() -> int:
     """
     Calls Qt's 'qsizetype QByteArrayView::maxSize()'.
@@ -268,36 +211,12 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QByteArrayView, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_size = Field()
-  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_size.GET
-  def _getM_size(self) -> int:
-    """
-    Reads Qt's data member 'qsizetype QByteArrayView::m_size'.
-    """
-    #  reads the data member qsizetype QByteArrayView::m_size
-    return self.uglySide.call('ritual_get_14QByteArrayView6m_size')
-
-  @m_data.GET
-  def _getM_data(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'const QByteArrayView::storage_type *
-    QByteArrayView::m_data'.
-    """
-    #  reads the data member const storage_type * QByteArrayView::m_data
-    return self.uglySide.call('ritual_get_14QByteArrayView6m_data')
 
   def toByteArray(self) -> QByteArray:
     """
@@ -1354,17 +1273,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_size.SET
-  def _setM_size(self, value: int) -> None:
-    """
-    Writes Qt's data member 'qsizetype QByteArrayView::m_size'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_size', value, int)
-    #  writes the data member qsizetype QByteArrayView::m_size
-    self.uglySide.call('ritual_set_14QByteArrayView6m_size', value)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2173,27 +2081,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  void QByteArrayView::chop(qsizetype n)
     self.uglySide.call('ritual_ZN14QByteArrayView4chopEx', n)
 
-  @overload()
-  @overload(int)
-  @overload(int, int)
-  def verify(self, pos: int = 0, n: int = 1) -> None:
+  @staticmethod
+  def castHelper(*__, **_) -> Never:
     """
-    Calls Qt's 'void QByteArrayView::verify(qsizetype pos, qsizetype n)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#verify
-
-    Parameters
-    ----------
-
-    pos : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-
-    n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+    Qt's 'QByteArrayView::castHelper': a template: a pattern and no single
+    function.
     """
-    #  void QByteArrayView::verify(qsizetype pos, qsizetype n) const
-    self.uglySide.call('ritual_ZNK14QByteArrayView6verifyExx', pos, n)
+    raise NotImplementedError(
+        "'QByteArrayView.castHelper' has no cute function yet. Qt's "
+        "'QByteArrayView::castHelper': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def crbegin(*__, **_) -> Never:
@@ -2371,17 +2268,3 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
         "has no cute class: Python goes through it backwards with "
         "reversed(x).")
-
-
-#  Qt's 'QList<QByteArrayView>': the list of QByteArrayView, which
-#  'QList[QByteArrayView]' gives. It is made here, so that there is one as
-#  soon as there can be a QByteArrayView. Qt has a name of its own for it.
-QSSGUserShaderFragmentOutputs = QList.createSpecialization(
-    QByteArrayView, 'value',
-    name='QSSGUserShaderFragmentOutputs',
-    make='ritual_list_make_QByteArrayView',
-    add='ritual_list_add_QByteArrayView',
-    size='ritual_list_size_QByteArrayView',
-    at='ritual_list_at_QByteArrayView',
-    drop='ritual_list_drop_QByteArrayView',
-)

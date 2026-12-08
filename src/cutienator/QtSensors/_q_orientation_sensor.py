@@ -221,7 +221,7 @@ class QOrientationSensor(QSensor):
     #  QOrientationSensor::QOrientationSensor(QObject *parent)
     self._noteCreation(QOrientationSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN18QOrientationSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

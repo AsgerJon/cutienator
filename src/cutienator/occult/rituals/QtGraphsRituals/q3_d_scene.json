@@ -13,9 +13,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN8Q3DScene2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN8Q3DScene6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Q3DScene6d_funcEv": ["address", "address"],
-    "ritual_ZN8Q3DScene24qt_qmlMarker_uncreatableEv": ["nothing", "address"],
     "ritual_ZN8Q3DSceneC1EP7QObject": ["address", "address"],
     "ritual_ZN8Q3DSceneD1Ev": ["nothing", "address"],
     "ritual_ZNK8Q3DScene8viewportEv": ["address", "address"],

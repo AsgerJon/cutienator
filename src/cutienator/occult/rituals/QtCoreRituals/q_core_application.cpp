@@ -330,19 +330,7 @@ QString *ritual_ZN16QCoreApplication2trEPKcS1_i(
 }
 #endif  // !defined(QT_NO_QOBJECT)
 
-//  QCoreApplicationPrivate *QCoreApplication::d_func()
-extern "C" Q_DECL_EXPORT
-QCoreApplicationPrivate *ritual_ZN16QCoreApplication6d_funcEv(
-    QCoreApplication *self) {
-  return self->d_func();
-}
 
-//  const QCoreApplicationPrivate *QCoreApplication::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCoreApplicationPrivate *ritual_ZNK16QCoreApplication6d_funcEv(
-    const QCoreApplication *self) {
-  return self->d_func();
-}
 
 //  QCoreApplication::QCoreApplication(int &argc, char **argv, int a2)
 extern "C" Q_DECL_EXPORT
@@ -817,71 +805,20 @@ bool ritual_ZN16QCoreApplication5eventEP6QEvent(
 
 #if !defined(QT_NO_QOBJECT)
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  bool QCoreApplication::compressEvent(QEvent *a0, QObject *receiver,
-//      QPostEventList *a2)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPostEventList(
-    QCoreApplication *self,
-    QEvent *a0,
-    QObject *receiver,
-    QPostEventList *a2) {
-  return self->compressEvent(a0, receiver, a2);
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #endif  // !defined(QT_NO_QOBJECT)
 
-//  QCoreApplication::QCoreApplication(QCoreApplicationPrivate &p)
-extern "C" Q_DECL_EXPORT
-QCoreApplication *ritual_ZN16QCoreApplicationC1ER23QCoreApplicationPrivate(
-    QCoreApplicationPrivate *p) {
-  return new CuteQCoreApplication(*p);
-}
 
 #if !defined(QT_NO_QOBJECT)
-//  bool QCoreApplication::sendSpontaneousEvent(QObject *receiver, QEvent
-//      *event)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN16QCoreApplication20sendSpontaneousEventEP7QObjectP6QEvent(
-    QObject *receiver,
-    QEvent *event) {
-  return QCoreApplication::sendSpontaneousEvent(receiver, event);
-}
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_QOBJECT)
-//  bool QCoreApplication::notifyInternal2(QObject *receiver, QEvent *a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN16QCoreApplication15notifyInternal2EP7QObjectP6QEvent(
-    QObject *receiver,
-    QEvent *a1) {
-  return QCoreApplication::notifyInternal2(receiver, a1);
-}
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_QOBJECT)
-//  bool QCoreApplication::forwardEvent(QObject *receiver, QEvent *event,
-//      QEvent *originatingEvent)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN16QCoreApplication12forwardEventEP7QObjectP6QEventS3_(
-    QObject *receiver,
-    QEvent *event,
-    QEvent *originatingEvent) {
-  return QCoreApplication::forwardEvent(receiver, event, originatingEvent);
-}
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_QOBJECT)
-//  void QCoreApplication::requestPermissionImpl(const QPermission
-//      &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
-//      *context)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QCoreApplication21requestPermissionImplERK11QPermissionPN9QtPrivate15QSlotObjectBaseEPK7QObject(
-    QCoreApplication *self,
-    const QPermission *permission,
-    QtPrivate::QSlotObjectBase *slotObj,
-    const QObject *context) {
-  self->requestPermissionImpl(*permission, slotObj, context);
-}
 #endif  // !defined(QT_NO_QOBJECT)
 
 //  a Python function taken by a CuteQCoreApplication, for the function named

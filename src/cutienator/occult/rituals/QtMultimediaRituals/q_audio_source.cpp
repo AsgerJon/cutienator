@@ -443,13 +443,6 @@ void ritual_ZN12QAudioSource12stateChangedEN6QAudio5StateE(
 }
 #endif  // !(defined(Q_QDOC))
 
-//  void QAudioSource::startABIImpl(QtAudioPrivate::AudioSourceCallback &&a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QAudioSource12startABIImplEOSt7variantIJSt8functionIFv5QSpanIKfLm18446744073709551615EEEES1_IFvS2_IKhLm18446744073709551615EEEES1_IFvS2_IKsLm18446744073709551615EEEES1_IFvS2_IKiLm18446744073709551615EEEEEE(
-    QAudioSource *self,
-    QtAudioPrivate::AudioSourceCallback *a0) {
-  self->startABIImpl(std::move(*a0));
-}
 
 //  a Python function taken by a CuteQAudioSource, for the function named by
 //      the key
@@ -472,19 +465,7 @@ const QMetaObject *ritual_method_list_QAudioSource() {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member QPlatformAudioSource * QAudioSource::d
-extern "C" Q_DECL_EXPORT
-QPlatformAudioSource *ritual_get_12QAudioSource1d(QAudioSource *self) {
-  return self->d;
-}
 
-//  writes the data member QPlatformAudioSource * QAudioSource::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioSource1d(
-    QAudioSource *self,
-    QPlatformAudioSource *value) {
-  self->d = value;
-}
 
 //  QAudioSource::startImpl<T>(callback), written by hand on 2026-12-06,
 //  for QAudioSource.startImpl: Qt's template with a functor of C++ around

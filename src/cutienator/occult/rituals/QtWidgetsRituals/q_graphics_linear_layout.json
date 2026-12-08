@@ -70,11 +70,10 @@
     "ritual_ZNK21QGraphicsLinearLayout4dumpEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN21QGraphicsLinearLayout6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QGraphicsLinearLayout6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsLinearLayout": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QGraphicsLinearLayout": ["address"],
     "ritual_own_ZN21QGraphicsLinearLayout8removeAtEi": [
       "nothing", "address", "int"
     ],
@@ -90,7 +89,6 @@
     ],
     "ritual_own_ZNK21QGraphicsLinearLayout8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
-    ],
-    "ritual_meta_type_QGraphicsLinearLayout": ["address"]
+    ]
   }
 }

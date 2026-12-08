@@ -273,29 +273,9 @@ QSizeF *ritual_ZN6QSizeFC1ERKS_(const QSizeF *other) {
   return new QSizeF(*other);
 }
 
-//  reads the data member qreal QSizeF::wd
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QSizeF2wd(QSizeF *self) {
-  return self->wd;
-}
 
-//  writes the data member qreal QSizeF::wd
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QSizeF2wd(QSizeF *self, qreal value) {
-  self->wd = value;
-}
 
-//  reads the data member qreal QSizeF::ht
-extern "C" Q_DECL_EXPORT
-qreal ritual_get_6QSizeF2ht(QSizeF *self) {
-  return self->ht;
-}
 
-//  writes the data member qreal QSizeF::ht
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QSizeF2ht(QSizeF *self, qreal value) {
-  self->ht = value;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

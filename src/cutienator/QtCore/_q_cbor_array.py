@@ -19,26 +19,24 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 from . import QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator, Optional
 
-  from . import QCborContainerPrivate, QCborValue, QCborValueConstRef
-  from . import QCborValueRef, QJsonArray, QVariant
+  from . import QCborValue, QCborValueConstRef, QCborValueRef, QJsonArray
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborValue = WAIT['QCborValue']
   QCborValueConstRef = WAIT['QCborValueConstRef']
   QJsonArray = WAIT['QJsonArray']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCborArray(CuteMixin, metaclass=MetaCute):
@@ -162,13 +160,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCborArray::ConstIterator that has a ritual and
-    that Python can call so far, 13 names in all: '__getitem__', '__iadd__',
-    '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
-    '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's QCborArray::ConstIterator that
-    Python can read are attributes, 1 in all: 'item'; see the section
-    'NAMESPACE'.
+    that Python can call so far, 11 names in all: '__getitem__', '__iadd__',
+    '__isub__', '__add__', '__sub__', '__eq__', '__ne__', '__lt__', '__gt__',
+    '__le__', '__ge__'. It can be made from Python, in 2 ways; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -192,6 +187,11 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       Python removes its C++ QCborArray::ConstIterator by it, and has no
       other use for it.
 
+    What has no ritual
+    ------------------
+
+    3 of the 25 functions Qt declares: 3 not a gap.
+
     What to expect
     --------------
 
@@ -205,16 +205,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     - A function giving a QCborArray::ConstIterator back gives a copy the
       ritual made for Python, in a new cute QCborArray::ConstIterator.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QCborContainerPrivate = WAIT['QCborContainerPrivate']
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
     @overload(THIS, THIS)
@@ -293,6 +283,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -305,11 +299,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  one, and removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN10QCborArray13ConstIteratorD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QCborArray::ConstIterator, each read and
     #  written by rituals of its own. A member that is a value of a class is
     #  read in place: what reading it gives stands for the member itself, so
@@ -317,12 +306,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     item = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @item.GET
     def _getItem(self) -> QCborValueConstRef:
@@ -339,6 +322,18 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       )
       from . import QCborValueConstRef
       return QCborValueConstRef._cuteInside(address, self)
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,35 +733,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(QCborContainerPrivate, int)
-    @overload(NoneType, int)
-    def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-      """
-      Notes what was given, for Qt's
-      'QCborArray::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
-      qsizetype ii)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-constiterator.html#ConstIterator
-
-      Parameters
-      ----------
-
-      dd : Optional[QCborContainerPrivate]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-
-      ii : int
-        Passed on as it is.
-      """
-      #  QCborArray::ConstIterator::ConstIterator(QCborContainerPrivate *dd,
-      #      qsizetype ii)
-      self._noteCreation(QCborArray.ConstIterator, lambda: Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray13ConstIteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
-
     @overload()
     def __init__(self) -> None:
       """
@@ -838,12 +804,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QCborArray::Iterator that has a ritual and that
-    Python can call so far, 13 names in all: '__getitem__', '__iadd__',
-    '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
-    'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
-    '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'. The data members of Qt's QCborArray::Iterator that Python can
-    read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
+    Python can call so far, 11 names in all: '__getitem__', '__iadd__',
+    '__isub__', '__add__', '__sub__', '__eq__', '__ne__', '__lt__', '__gt__',
+    '__le__', '__ge__'. It can be made from Python, in 2 ways; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -864,14 +828,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       has no name for.
     - Qt's 'Iterator QCborArray::Iterator::operator--(int a0)': an operator
       Python has no name for.
-    - Qt's 'bool QCborArray::Iterator::comparesEqual_helper(const Iterator
-      &lhs, const ConstIterator &rhs)': names 'QCborArray::ConstIterator',
-      which stands beside this class inside 'QCborArray' and cannot be named
-      from here.
-    - Qt's 'Qt::strong_ordering
-      QCborArray::Iterator::compareThreeWay_helper(const Iterator &lhs, const
-      ConstIterator &rhs)': names 'QCborArray::ConstIterator', which stands
-      beside this class inside 'QCborArray' and cannot be named from here.
     - Qt's 'bool operator==(const Iterator &lhs, const ConstIterator &rhs)':
       names 'QCborArray::ConstIterator', which stands beside this class
       inside 'QCborArray' and cannot be named from here.
@@ -912,6 +868,11 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       removes its C++ QCborArray::Iterator by it, and has no other use for
       it.
 
+    What has no ritual
+    ------------------
+
+    5 of the 40 functions Qt declares: 5 not a gap.
+
     What to expect
     --------------
 
@@ -925,16 +886,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     - A function giving a QCborArray::Iterator back gives a copy the ritual
       made for Python, in a new cute QCborArray::Iterator.
     """
-
-    #  The cute classes this class names and is not built on. Each waits
-    #  until it is made; see 'WAIT'. A type checker reads the imports at the
-    #  top of the file instead.
-    if not TYPE_CHECKING:
-      QCborContainerPrivate = WAIT['QCborContainerPrivate']
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @staticmethod
     @overload(THIS, THIS)
@@ -1011,6 +962,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -1023,23 +978,12 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  removes it by this ritual.
     __delete_ritual__ = 'ritual_ZN10QCborArray8IteratorD1Ev'
 
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
     #  The data members of Qt's QCborArray::Iterator, each read and written
     #  by rituals of its own. A member that is a value of a class is read in
     #  place: what reading it gives stands for the member itself, so a change
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
     item = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @item.GET
     def _getItem(self) -> QCborValueRef:
@@ -1054,10 +998,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       from . import QCborValueRef
       return QCborValueRef._cuteInside(address, self)
 
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
     @item.SET
     def _setItem(self, value: QCborValueRef) -> None:
       """
@@ -1071,6 +1011,22 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_10QCborArray8Iterator4item', self._valueOf(value),
       )
+
+    #  Fallback Variables
+
+    #  Private Variables
+
+    #  Public Variables
+
+    #  Virtual Variables
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1448,35 +1404,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(QCborContainerPrivate, int)
-    @overload(NoneType, int)
-    def __init__(self, dd: Optional[QCborContainerPrivate], ii: int) -> None:
-      """
-      Notes what was given, for Qt's
-      'QCborArray::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype
-      ii)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qcborarray-iterator.html#Iterator
-
-      Parameters
-      ----------
-
-      dd : Optional[QCborContainerPrivate]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
-
-      ii : int
-        Passed on as it is.
-      """
-      #  QCborArray::Iterator::Iterator(QCborContainerPrivate *dd, qsizetype
-      #      ii)
-      self._noteCreation(QCborArray.Iterator, lambda: Rituals.callFrom(
-          'QtCore',
-          'ritual_ZN10QCborArray8IteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii,
-      ))
-
     @overload()
     def __init__(self) -> None:
       """
@@ -1626,146 +1553,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(array),
     )
     return QCborArray._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, QCborValue)
-  def comparesEqual_helper(lhs: QCborArray, rhs: QCborValue) -> bool:
-    """
-    Calls Qt's 'bool QCborArray::comparesEqual_helper(const QCborArray &lhs,
-    const QCborValue &rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborarray.html#comparesEqual_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborArray
-      Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
-      own.
-
-    rhs : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-    """
-    #  bool QCborArray::comparesEqual_helper(const QCborArray &lhs, const
-    #      QCborValue &rhs)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN10QCborArray20comparesEqual_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(THIS, QCborValueConstRef)
-  def comparesEqual_helper(lhs: QCborArray, rhs: QCborValueConstRef) -> bool:
-    """
-    Calls Qt's 'bool QCborArray::comparesEqual_helper(const QCborArray &lhs,
-    QCborValueConstRef rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborarray.html#comparesEqual_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborArray
-      Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
-      own.
-
-    rhs : QCborValueConstRef
-      Passed on as a value: Qt reads the C++ QCborValueConstRef, which stays
-      Python's own.
-    """
-    #  bool QCborArray::comparesEqual_helper(const QCborArray &lhs,
-    #      QCborValueConstRef rhs)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN10QCborArray20comparesEqual_helperERKS_18QCborValueConstR'
-        'ef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(THIS, QCborValue)
-  def compareThreeWay_helper(
-      lhs: QCborArray,
-      rhs: QCborValue,
-  ) -> Qt.strong_ordering:
-    """
-    Calls Qt's 'Qt::strong_ordering QCborArray::compareThreeWay_helper(const
-    QCborArray &lhs, const QCborValue &rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborarray.html#compareThreeWay_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborArray
-      Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
-      own.
-
-    rhs : QCborValue
-      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    Qt.strong_ordering
-      A new cute Qt::strong_ordering around the copy Qt gave back. Python
-      owns it.
-    """
-    #  Qt::strong_ordering QCborArray::compareThreeWay_helper(const
-    #      QCborArray &lhs, const QCborValue &rhs)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN10QCborArray22compareThreeWay_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-    return Qt.strong_ordering._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, QCborValueConstRef)
-  def compareThreeWay_helper(
-      lhs: QCborArray,
-      rhs: QCborValueConstRef,
-  ) -> Qt.strong_ordering:
-    """
-    Calls Qt's 'Qt::strong_ordering QCborArray::compareThreeWay_helper(const
-    QCborArray &lhs, QCborValueConstRef rhs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcborarray.html#compareThreeWay_helper
-
-    Parameters
-    ----------
-
-    lhs : QCborArray
-      Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
-      own.
-
-    rhs : QCborValueConstRef
-      Passed on as a value: Qt reads the C++ QCborValueConstRef, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Qt.strong_ordering
-      A new cute Qt::strong_ordering around the copy Qt gave back. Python
-      owns it.
-    """
-    #  Qt::strong_ordering QCborArray::compareThreeWay_helper(const
-    #      QCborArray &lhs, QCborValueConstRef rhs)
-    address = Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN10QCborArray22compareThreeWay_helperERKS_18QCborValueCons'
-        'tRef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-    return Qt.strong_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2659,28 +2446,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN10QCborArrayC1ERKS_', self._valueOf(other),
     ))
 
-  @overload(QCborContainerPrivate)
-  def __init__(self, dd: QCborContainerPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCborArray::QCborArray(QCborContainerPrivate &dd)', which is called at
-    the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#QCborArray
-
-    Parameters
-    ----------
-
-    dd : QCborContainerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QCborArray::QCborArray(QCborContainerPrivate &dd)
-    self._noteCreation(QCborArray, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborArrayC1ER21QCborContainerPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3148,33 +2913,3 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QCborArray::pop_back()
     self.uglySide.call('ritual_ZN10QCborArray8pop_backEv')
-
-  @overload()
-  @overload(int)
-  def detach(self, reserve: int = 0) -> None:
-    """
-    Calls Qt's 'void QCborArray::detach(qsizetype reserve)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#detach
-
-    Parameters
-    ----------
-
-    reserve : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  void QCborArray::detach(qsizetype reserve)
-    self.uglySide.call('ritual_ZN10QCborArray6detachEx', reserve)
-
-
-#  Qt's 'QList<QCborArray>': the list of QCborArray, which
-#  'QList[QCborArray]' gives. It is made here, so that there is one as soon
-#  as there can be a QCborArray.
-QList.createSpecialization(
-    QCborArray, 'value',
-    make='ritual_list_make_QCborArray',
-    add='ritual_list_add_QCborArray',
-    size='ritual_list_size_QCborArray',
-    at='ritual_list_at_QCborArray',
-    drop='ritual_list_drop_QCborArray',
-)

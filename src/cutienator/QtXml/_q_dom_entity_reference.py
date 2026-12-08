@@ -12,23 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
 from ..occult import Rituals
 from . import QDomNode
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomEntityReferencePrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDomEntityReferencePrivate = WAIT['QDomEntityReferencePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomEntityReference(QDomNode):
@@ -48,7 +33,7 @@ class QDomEntityReference(QDomNode):
 
   Every function of Qt's QDomEntityReference that has a ritual and that
   Python can call so far, 1 name in all: 'nodeType'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +44,11 @@ class QDomEntityReference(QDomNode):
   - Qt's 'QDomEntityReference::~QDomEntityReference()': the destructor:
     Python removes its C++ QDomEntityReference by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -85,12 +75,6 @@ class QDomEntityReference(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomEntityReference'
-
-  #  What C++ makes a QDomEntityReference of, unasked, where a
-  #  QDomEntityReference is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  QDomEntityReference is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomEntityReferencePrivate',)
 
   #  Qt's '~QDomEntityReference()'. Naming it makes this a value class:
   #  Python owns every C++ QDomEntityReference behind a cute one, and removes
@@ -193,32 +177,6 @@ class QDomEntityReference(QDomNode):
     self._noteCreation(QDomEntityReference, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN19QDomEntityReferenceC1ERKS_',
         self._valueOf(entityReference),
-    ))
-
-  @overload(QDomEntityReferencePrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomEntityReferencePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomEntityReference::QDomEntityReference(QDomEntityReferencePrivate
-    *a0)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomentityreference.html#QDomEntityReference
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomEntityReferencePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomEntityReference::QDomEntityReference(QDomEntityReferencePrivate
-    #      *a0)
-    self._noteCreation(QDomEntityReference, lambda: Rituals.callFrom(
-        'QtXml',
-        'ritual_ZN19QDomEntityReferenceC1EP26QDomEntityReferencePrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

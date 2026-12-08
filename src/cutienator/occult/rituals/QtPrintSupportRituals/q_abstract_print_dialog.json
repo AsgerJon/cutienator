@@ -5,8 +5,6 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QAbstractPrintDialog6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QAbstractPrintDialog6d_funcEv": ["address", "address"],
     "ritual_ZNK20QAbstractPrintDialog10metaObjectEv": ["address", "address"],
     "ritual_ZN20QAbstractPrintDialog11qt_metacastEPKc": [
       "address", "address", "chars"
@@ -39,9 +37,6 @@
     "ritual_ZNK20QAbstractPrintDialog8fromPageEv": ["int", "address"],
     "ritual_ZNK20QAbstractPrintDialog6toPageEv": ["int", "address"],
     "ritual_ZNK20QAbstractPrintDialog7printerEv": ["address", "address"],
-    "ritual_ZN20QAbstractPrintDialogC1ER27QAbstractPrintDialogPrivateP8QPrinterP7QWidget": [
-      "address", "address", "address", "address"
-    ],
     "ritual_take_QAbstractPrintDialog": [
       "bool", "address", "chars", "address"
     ],

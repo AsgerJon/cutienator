@@ -28,7 +28,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtNetwork import QSslError, QSslPreSharedKeyAuthenticator
   from ..QtNetwork import QSslSocket, QTcpSocket
   from . import QWebSocket, QWebSocketCorsAuthenticator
-  from . import QWebSocketServerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -749,7 +748,7 @@ class QWebSocketServer(QObject):
     self._noteCreation(QWebSocketServer, lambda: Rituals.callFrom(
         'QtWebSockets',
         'ritual_ZN16QWebSocketServerC1ERK7QStringNS_7SslModeEP7QObject',
-        serverName, secureMode.value, self._addressOf(parent, 'QObject'),
+        serverName, secureMode.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -771,24 +770,6 @@ class QWebSocketServer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QWebSocketServerPrivate]:
-    """
-    Calls Qt's 'QWebSocketServerPrivate *QWebSocketServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebsocketserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWebSocketServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWebSocketServerPrivate *QWebSocketServer::d_func()
-    address = self.uglySide.call('ritual_ZN16QWebSocketServer6d_funcEv')
-    from . import QWebSocketServerPrivate
-    return QWebSocketServerPrivate._cuteAt(address)
 
   @overload(QHostAddress)
   @overload(QHostAddress, int)

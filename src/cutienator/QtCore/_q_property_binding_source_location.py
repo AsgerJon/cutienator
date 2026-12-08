@@ -7,6 +7,7 @@ QPropertyBindingSourceLocation binding of the Qt C++
 #  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS

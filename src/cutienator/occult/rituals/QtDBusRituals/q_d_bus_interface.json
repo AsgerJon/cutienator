@@ -11,8 +11,6 @@
     "ritual_ZN14QDBusInterface11qt_metacastEPKc": [
       "address", "address", "chars"
     ],
-    "ritual_ZN14QDBusInterface6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QDBusInterface6d_funcEv": ["address", "address"],
     "ritual_take_QDBusInterface": ["bool", "address", "chars", "address"],
     "ritual_method_list_QDBusInterface": ["address"],
     "ritual_ZN14QDBusInterface11qt_metacallEN11QMetaObject4CallEiPPv": [

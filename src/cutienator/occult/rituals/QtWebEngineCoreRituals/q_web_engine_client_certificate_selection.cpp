@@ -65,13 +65,6 @@ QList<QSslCertificate> *ritual_ZNK36QWebEngineClientCertificateSelection12certif
   return new QList<QSslCertificate>(self->certificates());
 }
 
-//  QWebEngineClientCertificateSelection::QWebEngineClientCertificateSelectio
-//      n(QSharedPointer<QtWebEngineCore::ClientCertSelectController> a0)
-extern "C" Q_DECL_EXPORT
-QWebEngineClientCertificateSelection *ritual_ZN36QWebEngineClientCertificateSelectionC1E14QSharedPointerIN15QtWebEngineCore26ClientCertSelectControllerEE(
-    const QSharedPointer<QtWebEngineCore::ClientCertSelectController> *a0) {
-  return new QWebEngineClientCertificateSelection(*a0);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

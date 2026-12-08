@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlexecutablecontent.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
 #include <cstring>
 
 //  A QScxmlInvokableServiceFactory that Python can take functions over in. Every QScxmlInvokableServiceFactory
@@ -92,22 +93,22 @@ public:
   QScxmlInvokableService *invoke(
       QScxmlStateMachine *parentStateMachine) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall0 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall0>(taken[0]);
-      void * given = call(this, parentStateMachine, &handled);
-      if (handled) return static_cast<QScxmlInvokableService *>(given);
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall0 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, parentStateMachine, &cuteHandled);
+      if (cuteHandled) return static_cast<QScxmlInvokableService *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall1 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall1 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -117,10 +118,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall2 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall2 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -130,10 +131,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall3 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall3 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -143,10 +144,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall4 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall4 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -156,10 +157,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall5 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall5 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -169,10 +170,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall6 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall6 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -182,10 +183,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQScxmlInvokableServiceFactoryCall7 call = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQScxmlInvokableServiceFactoryCall7 cuteCall = reinterpret_cast<CuteQScxmlInvokableServiceFactoryCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -276,22 +277,6 @@ QString *ritual_ZN29QScxmlInvokableServiceFactory2trEPKcS1_i(
   return new QString(QScxmlInvokableServiceFactory::tr(s, c, n));
 }
 
-//  QScxmlInvokableServiceFactoryPrivate
-//      *QScxmlInvokableServiceFactory::d_func()
-extern "C" Q_DECL_EXPORT
-QScxmlInvokableServiceFactoryPrivate *ritual_ZN29QScxmlInvokableServiceFactory6d_funcEv(
-    QScxmlInvokableServiceFactory *self) {
-  return self->d_func();
-}
-
-//  const QScxmlInvokableServiceFactoryPrivate
-//      *QScxmlInvokableServiceFactory::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScxmlInvokableServiceFactoryPrivate *ritual_ZNK29QScxmlInvokableServiceFactory6d_funcEv(
-    const QScxmlInvokableServiceFactory *self) {
-  return self->d_func();
-}
-
 //  QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(const
 //      QScxmlExecutableContent::InvokeInfo &invokeInfo, const
 //      QList<QScxmlExecutableContent::StringId> &names, const
@@ -331,26 +316,18 @@ QScxmlExecutableContent::InvokeInfo *ritual_ZNK29QScxmlInvokableServiceFactory10
 //  const QList<QScxmlExecutableContent::ParameterInfo>
 //      &QScxmlInvokableServiceFactory::parameters() const
 extern "C" Q_DECL_EXPORT
-const QList<QScxmlExecutableContent::ParameterInfo> *ritual_ZNK29QScxmlInvokableServiceFactory10parametersEv(
+QList<QScxmlExecutableContent::ParameterInfo> *ritual_ZNK29QScxmlInvokableServiceFactory10parametersEv(
     const QScxmlInvokableServiceFactory *self) {
-  return &(self->parameters());
+  return new QList<QScxmlExecutableContent::ParameterInfo>(
+      self->parameters());
 }
 
 //  const QList<QScxmlExecutableContent::StringId>
 //      &QScxmlInvokableServiceFactory::names() const
 extern "C" Q_DECL_EXPORT
-const QList<QScxmlExecutableContent::StringId> *ritual_ZNK29QScxmlInvokableServiceFactory5namesEv(
+QList<QScxmlExecutableContent::StringId> *ritual_ZNK29QScxmlInvokableServiceFactory5namesEv(
     const QScxmlInvokableServiceFactory *self) {
-  return &(self->names());
-}
-
-//  QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(QScxmlInvoka
-//      bleServiceFactoryPrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QScxmlInvokableServiceFactory *ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableServiceFactoryPrivateP7QObject(
-    QScxmlInvokableServiceFactoryPrivate *dd,
-    QObject *parent) {
-  return new CuteQScxmlInvokableServiceFactory(*dd, parent);
+  return new QList<QScxmlExecutableContent::StringId>(self->names());
 }
 
 //  a Python function taken by a CuteQScxmlInvokableServiceFactory, for the

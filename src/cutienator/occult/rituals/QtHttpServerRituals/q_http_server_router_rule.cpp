@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/qhttpserverrouterrule.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save ritual_cute_http_rule_new, written by hand on 2026-12-08 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 //  Edited by hand on 2026-12-06: ritual_cute_http_rule_create_path_regexp,
 //  for QHttpServerRouterRule.createPathRegexp.
 #include <QtHttpServer/qhttpserverrouterrule.h>
@@ -51,35 +52,8 @@ public:
   }
 };
 
-//  QHttpServerRouterRulePrivate *QHttpServerRouterRule::d_func()
-extern "C" Q_DECL_EXPORT
-QHttpServerRouterRulePrivate *ritual_ZN21QHttpServerRouterRule6d_funcEv(
-    QHttpServerRouterRule *self) {
-  return self->d_func();
-}
 
-//  const QHttpServerRouterRulePrivate *QHttpServerRouterRule::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHttpServerRouterRulePrivate *ritual_ZNK21QHttpServerRouterRule6d_funcEv(
-    const QHttpServerRouterRule *self) {
-  return self->d_func();
-}
 
-//  QHttpServerRouterRule::QHttpServerRouterRule(const QString &pathPattern,
-//      const QHttpServerRequest::Methods methods, const QObject *context,
-//      QtPrivate::QSlotObjectBase *slotObjRaw)
-extern "C" Q_DECL_EXPORT
-QHttpServerRouterRule *ritual_ZN21QHttpServerRouterRuleC1ERK7QString6QFlagsIN18QHttpServerRequest6MethodEEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    const QString *pathPattern,
-    int methods,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slotObjRaw) {
-  return new CuteQHttpServerRouterRule(
-      *pathPattern,
-      QFlags<QHttpServerRequest::Method>::fromInt(methods),
-      context,
-      slotObjRaw);
-}
 
 //  const QObject *QHttpServerRouterRule::contextObject() const
 extern "C" Q_DECL_EXPORT
@@ -132,13 +106,6 @@ bool ritual_ZNK21QHttpServerRouterRule7matchesERK18QHttpServerRequestP23QRegular
   return self->matches(*request, match);
 }
 
-//  QHttpServerRouterRule::QHttpServerRouterRule(QHttpServerRouterRulePrivate
-//      *d)
-extern "C" Q_DECL_EXPORT
-QHttpServerRouterRule *ritual_ZN21QHttpServerRouterRuleC1EP28QHttpServerRouterRulePrivate(
-    QHttpServerRouterRulePrivate *d) {
-  return new CuteQHttpServerRouterRule(d);
-}
 
 //  a Python function taken by a CuteQHttpServerRouterRule, for the function
 //      named by the key
@@ -240,4 +207,38 @@ bool ritual_cute_http_rule_create_path_regexp(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QHttpServerRouterRule() {
   return new QMetaType(QMetaType::fromType<QHttpServerRouterRule>());
+}
+
+//  Written by hand on 2026-12-08, for QHttpServerRouterRule(pathPattern,
+//  methods, context, handler) with a handler of Python: Qt's public
+//  template constructor, which the Cute++ class takes over with every
+//  other, with a functor of C++ that calls 'call' with 'key' and what Qt
+//  hands it, laid out as Qt lays out the arguments of a slot: 'args[0]'
+//  no place of a return value, then the match, the request and the
+//  responder. 'drop' is called with 'key' when the last copy of the
+//  functor goes, with the rule, as the shared pointer counts the copies.
+#include <QtCore/qregularexpression.h>
+#include <QtHttpServer/qhttpserverresponder.h>
+#include <memory>
+
+extern "C" Q_DECL_EXPORT
+QHttpServerRouterRule *ritual_cute_http_rule_new(
+    const QString *pathPattern,
+    int methods,
+    const QObject *context,
+    void (*call)(void *, void **),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return new CuteQHttpServerRouterRule(
+      *pathPattern, QFlags<QHttpServerRequest::Method>::fromInt(methods),
+      context,
+      [call, held](const QRegularExpressionMatch &match,
+                   const QHttpServerRequest &request,
+                   QHttpServerResponder &responder) {
+        void *args[] = {
+            nullptr, const_cast<QRegularExpressionMatch *>(&match),
+            const_cast<QHttpServerRequest *>(&request), &responder};
+        call(held.get(), args);
+      });
 }

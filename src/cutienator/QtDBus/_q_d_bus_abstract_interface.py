@@ -24,13 +24,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional
 
   from ..QtCore import QMetaMethod, QMetaObject, QVariant
-  from . import QDBusAbstractInterfacePrivate, QDBusConnection, QDBusError
-  from . import QDBusMessage, QDBusPendingCall
+  from . import QDBusConnection, QDBusError, QDBusMessage, QDBusPendingCall
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDBusAbstractInterfacePrivate = WAIT['QDBusAbstractInterfacePrivate']
   QDBusConnection = WAIT['QDBusConnection']
   QMetaMethod = WAIT['QMetaMethod']
   QVariant = WAIT['QVariant']
@@ -503,43 +501,7 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
         'ritual_ZN22QDBusAbstractInterfaceC1ERK7QStringS2_PKcRK15QDBusConne'
         'ctionP7QObject',
         service, path, self._bytesOf(interface), self._valueOf(connection),
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QDBusAbstractInterfacePrivate, QObject)
-  @overload(QDBusAbstractInterfacePrivate, NoneType)
-  def __init__(
-      self,
-      d: QDBusAbstractInterfacePrivate,
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusAbstractInterface::QDBusAbstractInterface(
-    QDBusAbstractInterfacePrivate &a0, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusabstractinterface.html#QDBusAbstractInterface
-
-    Parameters
-    ----------
-
-    d : QDBusAbstractInterfacePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusAbstractInterface::QDBusAbstractInterface(
-    #      QDBusAbstractInterfacePrivate &a0, QObject *parent)
-    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.callFrom(
-        'QtDBus',
-        'ritual_ZN22QDBusAbstractInterfaceC1ER29QDBusAbstractInterfacePriva'
-        'teP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,116 +861,3 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
         'ritual_ZN22QDBusAbstractInterface15internalPropSetEPKcRK8QVariant',
         self._bytesOf(propname), self._valueOf(value),
     )
-
-  @overload(QDBus.CallMode, str, QVariant, int)
-  @overload(QDBus.CallMode, str, NoneType, int)
-  def doCall(
-      self,
-      mode: QDBus.CallMode,
-      method: str,
-      args: Optional[QVariant],
-      numArgs: int,
-  ) -> QDBusMessage:
-    """
-    Calls Qt's 'QDBusMessage QDBusAbstractInterface::doCall(QDBus::CallMode
-    mode, const QString &method, const QVariant *args, size_t numArgs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusabstractinterface.html#doCall
-
-    Parameters
-    ----------
-
-    mode : QDBus.CallMode
-      Passed on as its number.
-
-    method : str
-      Passed on as it is: a QString is made of it for the call.
-
-    args : Optional[QVariant]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    numArgs : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QDBusMessage
-      A new cute QDBusMessage around the copy Qt gave back. Python owns it.
-    """
-    #  QDBusMessage QDBusAbstractInterface::doCall(QDBus::CallMode mode,
-    #      const QString &method, const QVariant *args, size_t numArgs)
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface6doCallEN5QDBus8CallModeERK7QStri'
-        'ngPK8QVariantm',
-        mode.value, method, self._addressOf(args), numArgs,
-    )
-    from . import QDBusMessage
-    return QDBusMessage._cuteOwning(address)
-
-  @overload(str, QVariant, int)
-  @overload(str, NoneType, int)
-  def doAsyncCall(
-      self,
-      method: str,
-      args: Optional[QVariant],
-      numArgs: int,
-  ) -> QDBusPendingCall:
-    """
-    Calls Qt's 'QDBusPendingCall QDBusAbstractInterface::doAsyncCall(const
-    QString &method, const QVariant *args, size_t numArgs)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdbusabstractinterface.html#doAsyncCall
-
-    Parameters
-    ----------
-
-    method : str
-      Passed on as it is: a QString is made of it for the call.
-
-    args : Optional[QVariant]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    numArgs : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QDBusPendingCall
-      A new cute QDBusPendingCall around the copy Qt gave back. Python owns
-      it.
-    """
-    #  QDBusPendingCall QDBusAbstractInterface::doAsyncCall(const QString
-    #      &method, const QVariant *args, size_t numArgs)
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface11doAsyncCallERK7QStringPK8QVaria'
-        'ntm',
-        method, self._addressOf(args), numArgs,
-    )
-    from . import QDBusPendingCall
-    return QDBusPendingCall._cuteOwning(address)
-
-  def d_func(self) -> Optional[QDBusAbstractInterfacePrivate]:
-    """
-    Calls Qt's 'QDBusAbstractInterfacePrivate
-    *QDBusAbstractInterface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusabstractinterface.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDBusAbstractInterfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDBusAbstractInterfacePrivate *QDBusAbstractInterface::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN22QDBusAbstractInterface6d_funcEv',
-    )
-    from . import QDBusAbstractInterfacePrivate
-    return QDBusAbstractInterfacePrivate._cuteAt(address)

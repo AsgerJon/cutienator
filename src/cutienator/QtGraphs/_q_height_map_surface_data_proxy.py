@@ -22,12 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QImage
-  from . import QHeightMapSurfaceDataProxyPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QHeightMapSurfaceDataProxyPrivate = WAIT['QtGraphs:QHeightMapSurfaceDataProxyPrivate']
   QImage = WAIT['QImage']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,7 +46,7 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
   -----------
 
   Every function of Qt's QHeightMapSurfaceDataProxy that has a ritual and
-  that Python can call so far, 32 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 31 names in all: 'metaObject', 'tr',
   'setHeightMap', 'heightMap', 'setHeightMapFile', 'heightMapFile',
   'setValueRanges', 'setMinXValue', 'minXValue', 'setMaxXValue', 'maxXValue',
   'setMinZValue', 'minZValue', 'setMaxZValue', 'maxZValue', 'setMinYValue',
@@ -56,7 +54,7 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
   'heightMapChanged', 'heightMapFileChanged', 'minXValueChanged',
   'maxXValueChanged', 'minZValueChanged', 'maxZValueChanged',
   'minYValueChanged', 'maxYValueChanged', 'autoScaleYChanged',
-  'handlePendingResolve'. It can be made from Python, in 4 ways; see
+  'handlePendingResolve'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -66,17 +64,13 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     of Qt's own inner workings.
   - Qt's 'int QHeightMapSurfaceDataProxy::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QHeightMapSurfaceDataProxyPrivate
-    *QHeightMapSurfaceDataProxy::d_func() const': takes in Python what
-    'QHeightMapSurfaceDataProxyPrivate *QHeightMapSurfaceDataProxy::d_func()'
-    takes.
   - Qt's 'QHeightMapSurfaceDataProxy::~QHeightMapSurfaceDataProxy()': the
     destructor: Python never removes a C++ QHeightMapSurfaceDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 44 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 44 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -574,7 +568,7 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     #      *parent)
     self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN26QHeightMapSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QImage)
@@ -609,7 +603,7 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1ERK6QImageP7QObject',
-        self._valueOf(image), self._addressOf(parent, 'QObject'),
+        self._valueOf(image), self._addressOf(parent),
     ))
 
   @overload(str)
@@ -643,44 +637,7 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
     self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN26QHeightMapSurfaceDataProxyC1ERK7QStringP7QObject',
-        filename, self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QHeightMapSurfaceDataProxyPrivate)
-  @overload(QHeightMapSurfaceDataProxyPrivate, QObject)
-  @overload(QHeightMapSurfaceDataProxyPrivate, NoneType)
-  def __init__(
-      self,
-      d: QHeightMapSurfaceDataProxyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(
-    QHeightMapSurfaceDataProxyPrivate &d, QObject *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qheightmapsurfacedataproxy.html
-
-    Parameters
-    ----------
-
-    d : QHeightMapSurfaceDataProxyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(
-    #      QHeightMapSurfaceDataProxyPrivate &d, QObject *parent)
-    self._noteCreation(QHeightMapSurfaceDataProxy, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN26QHeightMapSurfaceDataProxyC1ER33QHeightMapSurfaceDataPr'
-        'oxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        filename, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -702,29 +659,6 @@ class QHeightMapSurfaceDataProxy(QSurfaceDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHeightMapSurfaceDataProxyPrivate]:
-    """
-    Calls Qt's 'QHeightMapSurfaceDataProxyPrivate
-    *QHeightMapSurfaceDataProxy::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qheightmapsurfacedataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHeightMapSurfaceDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHeightMapSurfaceDataProxyPrivate
-    #      *QHeightMapSurfaceDataProxy::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN26QHeightMapSurfaceDataProxy6d_funcEv',
-    )
-    from . import QHeightMapSurfaceDataProxyPrivate
-    return QHeightMapSurfaceDataProxyPrivate._cuteAt(address)
 
   @overload(QImage)
   def heightMapChanged(self, image: QImage) -> None:

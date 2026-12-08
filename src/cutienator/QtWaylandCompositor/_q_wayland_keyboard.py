@@ -48,13 +48,12 @@ class QWaylandKeyboard(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandKeyboard that has a ritual and that Python
-  can call so far, 22 names in all: 'metaObject', 'tr', 'd_func', 'seat',
-  'compositor', 'repeatRate', 'setRepeatRate', 'repeatDelay',
-  'setRepeatDelay', 'setFocus', 'sendKeyModifiers', 'sendKeyPressEvent',
-  'sendKeyReleaseEvent', 'focus', 'focusClient', 'addClient',
-  'keyToScanCode', 'focusChanged', 'repeatRateChanged', 'repeatDelayChanged',
-  'focusDestroyed', 'updateKeymap'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 19 names in all: 'metaObject', 'tr', 'seat', 'compositor',
+  'repeatRate', 'setRepeatRate', 'repeatDelay', 'setRepeatDelay', 'setFocus',
+  'sendKeyModifiers', 'sendKeyPressEvent', 'sendKeyReleaseEvent', 'focus',
+  'focusClient', 'addClient', 'keyToScanCode', 'focusChanged',
+  'repeatRateChanged', 'repeatDelayChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +62,11 @@ class QWaylandKeyboard(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandKeyboard::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandKeyboardPrivate *QWaylandKeyboard::d_func() const':
-    takes in Python what 'QWaylandKeyboardPrivate
-    *QWaylandKeyboard::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 not a gap.
+  6 of the 28 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -452,7 +448,7 @@ class QWaylandKeyboard(QWaylandObject):
     self._noteCreation(QWaylandKeyboard, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN16QWaylandKeyboardC1EP12QWaylandSeatP7QObject',
-        self._addressOf(seat), self._addressOf(parent, 'QObject'),
+        self._addressOf(seat), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,22 +470,6 @@ class QWaylandKeyboard(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeyboard.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandKeyboardPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandKeyboardPrivate *QWaylandKeyboard::d_func()
-    return self.uglySide.call('ritual_ZN16QWaylandKeyboard6d_funcEv')
 
   @overload(QWaylandClient, int)
   @overload(NoneType, int)
@@ -661,36 +641,3 @@ class QWaylandKeyboard(QWaylandObject):
     self.uglySide.call(
         'ritual_ZN16QWaylandKeyboard18repeatDelayChangedEj', repeatDelay,
     )
-
-  @overload(object)
-  def focusDestroyed(self, data: object) -> None:
-    """
-    Calls Qt's 'void QWaylandKeyboard::focusDestroyed(void *data)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandkeyboard.html#focusDestroyed
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-    """
-    #  void QWaylandKeyboard::focusDestroyed(void *data)
-    data = self._memoryOf(data, None, True)
-    self.uglySide.call(
-        'ritual_ZN16QWaylandKeyboard14focusDestroyedEPv', data[0],
-    )
-
-  def updateKeymap(self) -> None:
-    """
-    Calls Qt's 'void QWaylandKeyboard::updateKeymap()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeyboard.html#updateKeymap
-    """
-    #  void QWaylandKeyboard::updateKeymap()
-    self.uglySide.call('ritual_ZN16QWaylandKeyboard12updateKeymapEv')

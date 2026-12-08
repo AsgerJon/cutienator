@@ -2,6 +2,7 @@
 //  QtCore/qlockfile.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qlockfile.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QLockFile::QLockFile(const QString &fileName)
 extern "C" Q_DECL_EXPORT
@@ -102,25 +103,6 @@ extern "C" Q_DECL_EXPORT
 QLockFile::LockError ritual_ZNK9QLockFile5errorEv(const QLockFile *self) {
   return self->error();
 }
-
-//  QLockFilePrivate *QLockFile::d_func()
-extern "C" Q_DECL_EXPORT
-QLockFilePrivate *ritual_ZN9QLockFile6d_funcEv(QLockFile *self) {
-  return self->d_func();
-}
-
-//  const QLockFilePrivate *QLockFile::d_func() const
-extern "C" Q_DECL_EXPORT
-const QLockFilePrivate *ritual_ZNK9QLockFile6d_funcEv(
-    const QLockFile *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QLockFile, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

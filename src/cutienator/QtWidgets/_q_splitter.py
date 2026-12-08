@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QChildEvent, QEvent, QMetaObject, QSize
   from ..QtGui import QResizeEvent
-  from . import QSplitterHandle, QSplitterPrivate
+  from . import QSplitterHandle
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,7 +49,7 @@ class QSplitter(QFrame):
   -----------
 
   Every function of Qt's QSplitter that has a ritual and that Python can call
-  so far, 38 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
+  so far, 37 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
   'replaceWidget', 'setOrientation', 'orientation', 'setChildrenCollapsible',
   'childrenCollapsible', 'setCollapsible', 'isCollapsible',
   'setOpaqueResize', 'opaqueResize', 'refresh', 'sizeHint',
@@ -57,8 +57,8 @@ class QSplitter(QFrame):
   'handleWidth', 'setHandleWidth', 'indexOf', 'widget', 'count', 'getRange',
   'handle', 'setStretchFactor', 'splitterMoved', 'createHandle',
   'childEvent', 'event', 'resizeEvent', 'changeEvent', 'moveSplitter',
-  'setRubberBand', 'closestLegalPosition', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'setRubberBand', 'closestLegalPosition'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +69,11 @@ class QSplitter(QFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplitter::~QSplitter()': the destructor: Python never removes a
     C++ QSplitter.
-  - Qt's 'const QSplitterPrivate *QSplitter::d_func() const': takes in Python
-    what 'QSplitterPrivate *QSplitter::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 48 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 48 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -949,21 +947,3 @@ class QSplitter(QFrame):
     return self.uglySide.call(
         'ritual_ZN9QSplitter20closestLegalPositionEii', pos, index,
     )
-
-  def d_func(self) -> Optional[QSplitterPrivate]:
-    """
-    Calls Qt's 'QSplitterPrivate *QSplitter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QSplitterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSplitterPrivate *QSplitter::d_func()
-    address = self.uglySide.call('ritual_ZN9QSplitter6d_funcEv')
-    from . import QSplitterPrivate
-    return QSplitterPrivate._cuteAt(address)

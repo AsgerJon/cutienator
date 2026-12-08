@@ -28,9 +28,6 @@
       "nothing", "address", "text"
     ],
     "ritual_ZNK17QDomCharacterData8nodeTypeEv": ["int", "address"],
-    "ritual_ZN17QDomCharacterDataC1EP24QDomCharacterDataPrivate": [
-      "address", "address"
-    ],
     "ritual_ZN17QDomCharacterDataD1Ev": ["nothing", "address"],
     "ritual_meta_type_QDomCharacterData": ["address"]
   }

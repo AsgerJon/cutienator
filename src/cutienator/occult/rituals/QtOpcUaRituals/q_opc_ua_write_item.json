@@ -47,12 +47,12 @@
     "ritual_ZN15QOpcUaWriteItem13setStatusCodeEN6QOpcUa12UaStatusCodeE": [
       "nothing", "address", "unsigned int"
     ],
+    "ritual_meta_type_QOpcUaWriteItem": ["address"],
     "ritual_list_make_QOpcUaWriteItem": ["address"],
     "ritual_list_add_QOpcUaWriteItem": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaWriteItem": ["long long", "address"],
     "ritual_list_at_QOpcUaWriteItem": ["address", "address", "long long"],
     "ritual_list_drop_QOpcUaWriteItem": ["nothing", "address"],
-    "ritual_meta_type_QOpcUaWriteItem": ["address"],
     "ritual_list_meta_type_QOpcUaWriteItem": ["address"],
     "ritual_list_meta_sequence_QOpcUaWriteItem": ["address"]
   }

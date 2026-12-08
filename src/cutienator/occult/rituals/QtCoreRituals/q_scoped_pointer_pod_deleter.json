@@ -8,9 +8,9 @@
     "ritual_ZNK24QScopedPointerPodDeleterclEPv": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN24QScopedPointerPodDeleterD1Ev": ["nothing", "address"],
     "ritual_ZN24QScopedPointerPodDeleterC1Ev": ["address"],
     "ritual_ZN24QScopedPointerPodDeleterC1ERKS_": ["address", "address"],
+    "ritual_ZN24QScopedPointerPodDeleterD1Ev": ["nothing", "address"],
     "ritual_meta_type_QScopedPointerPodDeleter": ["address"]
   }
 }

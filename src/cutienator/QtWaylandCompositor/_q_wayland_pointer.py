@@ -50,14 +50,13 @@ class QWaylandPointer(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandPointer that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'd_func', 'seat',
-  'compositor', 'output', 'setOutput', 'sendMousePressEvent',
-  'sendMouseReleaseEvent', 'sendMouseMoveEvent', 'sendMouseWheelEvent',
-  'mouseFocus', 'currentLocalPosition', 'currentSpacePosition',
-  'isButtonPressed', 'addClient', 'focusResource', 'toWaylandButton',
-  'sendButton', 'outputChanged', 'buttonPressedChanged',
-  'enteredSurfaceDestroyed', 'pointerFocusChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 20 names in all: 'metaObject', 'tr', 'seat', 'compositor',
+  'output', 'setOutput', 'sendMousePressEvent', 'sendMouseReleaseEvent',
+  'sendMouseMoveEvent', 'sendMouseWheelEvent', 'mouseFocus',
+  'currentLocalPosition', 'currentSpacePosition', 'isButtonPressed',
+  'addClient', 'focusResource', 'toWaylandButton', 'sendButton',
+  'outputChanged', 'buttonPressedChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,14 +65,11 @@ class QWaylandPointer(QWaylandObject):
     own inner workings.
   - Qt's 'int QWaylandPointer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandPointerPrivate *QWaylandPointer::d_func() const':
-    takes in Python what 'QWaylandPointerPrivate *QWaylandPointer::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  6 of the 29 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -467,7 +463,7 @@ class QWaylandPointer(QWaylandObject):
     self._noteCreation(QWaylandPointer, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandPointerC1EP12QWaylandSeatP7QObject',
-        self._addressOf(seat), self._addressOf(parent, 'QObject'),
+        self._addressOf(seat), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,22 +485,6 @@ class QWaylandPointer(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandPointerPrivate *QWaylandPointer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandpointer.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandPointerPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWaylandPointerPrivate *QWaylandPointer::d_func()
-    return self.uglySide.call('ritual_ZN15QWaylandPointer6d_funcEv')
 
   @overload(Qt.MouseButton)
   def sendMousePressEvent(self, button: Qt.MouseButton) -> int:
@@ -596,8 +576,8 @@ class QWaylandPointer(QWaylandObject):
           'ewRK7QPointFS4_')
     self.uglySide.call(
         ritual,
-        self._addressOf(view), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(outputSpacePos, 'QPointF'),
+        self._addressOf(view), self._valueOf(localPos),
+        self._valueOf(outputSpacePos),
     )
 
   @overload(Qt.Orientation, int)
@@ -725,61 +705,3 @@ class QWaylandPointer(QWaylandObject):
     """
     #  void QWaylandPointer::buttonPressedChanged()
     self.uglySide.call('ritual_ZN15QWaylandPointer20buttonPressedChangedEv')
-
-  @overload(object)
-  def enteredSurfaceDestroyed(self, data: object) -> None:
-    """
-    Calls Qt's 'void QWaylandPointer::enteredSurfaceDestroyed(void *data)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandpointer.html#enteredSurfaceDestroyed
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-    """
-    #  void QWaylandPointer::enteredSurfaceDestroyed(void *data)
-    data = self._memoryOf(data, None, True)
-    self.uglySide.call(
-        'ritual_ZN15QWaylandPointer23enteredSurfaceDestroyedEPv', data[0],
-    )
-
-  @overload(QWaylandView, QWaylandView)
-  @overload(QWaylandView, NoneType)
-  @overload(NoneType, QWaylandView)
-  @overload(NoneType, NoneType)
-  def pointerFocusChanged(
-      self,
-      newFocus: Optional[QWaylandView],
-      oldFocus: Optional[QWaylandView],
-  ) -> None:
-    """
-    Calls Qt's 'void QWaylandPointer::pointerFocusChanged(QWaylandView
-    *newFocus, QWaylandView *oldFocus)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandpointer.html#pointerFocusChanged
-
-    Parameters
-    ----------
-
-    newFocus : Optional[QWaylandView]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    oldFocus : Optional[QWaylandView]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWaylandPointer::pointerFocusChanged(QWaylandView *newFocus,
-    #      QWaylandView *oldFocus)
-    self.uglySide.call(
-        'ritual_ZN15QWaylandPointer19pointerFocusChangedEP12QWaylandViewS1_',
-        self._addressOf(newFocus), self._addressOf(oldFocus),
-    )

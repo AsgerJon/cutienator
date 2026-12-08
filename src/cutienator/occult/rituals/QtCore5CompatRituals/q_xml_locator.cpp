@@ -2,6 +2,7 @@
 //  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore5Compat/qxml.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QXmlLocator that Python can take functions over in. Every QXmlLocator
 //  Python makes is one. Each function below asks the Python
@@ -28,23 +29,23 @@ public:
   //  int QXmlLocator::columnNumber() const
   int columnNumber() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQXmlLocatorCall0 call = reinterpret_cast<CuteQXmlLocatorCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLocatorCall0 cuteCall = reinterpret_cast<CuteQXmlLocatorCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int QXmlLocator::lineNumber() const
   int lineNumber() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQXmlLocatorCall1 call = reinterpret_cast<CuteQXmlLocatorCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQXmlLocatorCall1 cuteCall = reinterpret_cast<CuteQXmlLocatorCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 };
 
@@ -81,12 +82,6 @@ bool ritual_take_QXmlLocator(
     void *call) {
   return static_cast<CuteQXmlLocator *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QXmlLocator, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

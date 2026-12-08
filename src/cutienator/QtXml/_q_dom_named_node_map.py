@@ -11,26 +11,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from . import QDomNamedNodeMapPrivate, QDomNode
+  from . import QDomNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDomNamedNodeMapPrivate = WAIT['QDomNamedNodeMapPrivate']
   QDomNode = WAIT['QDomNode']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
@@ -49,9 +40,7 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   can call so far, 14 names in all: '__eq__', '__ne__', 'namedItem',
   'setNamedItem', 'removeNamedItem', 'item', 'namedItemNS', 'setNamedItemNS',
   'removeNamedItemNS', 'length', 'count', 'size', 'isEmpty', 'contains'. It
-  can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QDomNamedNodeMap that Python can read are attributes, 1 in all:
-  'impl'; see the section 'NAMESPACE'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +50,11 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QDomNamedNodeMap::~QDomNamedNodeMap()': the destructor: Python
     removes its C++ QDomNamedNodeMap by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 19 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -88,12 +82,6 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNamedNodeMap'
 
-  #  What C++ makes a QDomNamedNodeMap of, unasked, where a QDomNamedNodeMap
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QDomNamedNodeMap is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QDomNamedNodeMapPrivate',)
-
   #  Qt's '~QDomNamedNodeMap()'. Naming it makes this a value class: Python
   #  owns every C++ QDomNamedNodeMap behind a cute one, and removes it by
   #  this ritual.
@@ -104,29 +92,12 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDomNamedNodeMap, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @impl.GET
-  def _getImpl(self) -> Optional[QDomNamedNodeMapPrivate]:
-    """
-    Reads Qt's data member 'QDomNamedNodeMapPrivate *
-    QDomNamedNodeMap::impl'.
-    """
-    #  reads the data member QDomNamedNodeMapPrivate * QDomNamedNodeMap::impl
-    address = self.uglySide.call('ritual_get_16QDomNamedNodeMap4impl')
-    from . import QDomNamedNodeMapPrivate
-    return QDomNamedNodeMapPrivate._cuteAt(address)
 
   @overload(str)
   def namedItem(self, name: str) -> QDomNode:
@@ -270,22 +241,6 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @impl.SET
-  def _setImpl(self, value: QDomNamedNodeMapPrivate) -> None:
-    """
-    Writes Qt's data member 'QDomNamedNodeMapPrivate *
-    QDomNamedNodeMap::impl'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QDomNamedNodeMapPrivate
-    if not isinstance(value, (QDomNamedNodeMapPrivate, NoneType)):
-      raise TypeException('impl', value, QDomNamedNodeMapPrivate, NoneType)
-    #  writes the data member QDomNamedNodeMapPrivate *
-    #      QDomNamedNodeMap::impl
-    self.uglySide.call(
-        'ritual_set_16QDomNamedNodeMap4impl', self._addressOf(value),
-    )
 
   @overload(QDomNode)
   def setNamedItem(self, newNode: QDomNode) -> QDomNode:
@@ -463,30 +418,6 @@ class QDomNamedNodeMap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomNamedNodeMap, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN16QDomNamedNodeMapC1ERKS_',
         self._valueOf(namedNodeMap),
-    ))
-
-  @overload(QDomNamedNodeMapPrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomNamedNodeMapPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDomNamedNodeMap::QDomNamedNodeMap(QDomNamedNodeMapPrivate *a0)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdomnamednodemap.html#QDomNamedNodeMap
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomNamedNodeMapPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomNamedNodeMap::QDomNamedNodeMap(QDomNamedNodeMapPrivate *a0)
-    self._noteCreation(QDomNamedNodeMap, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

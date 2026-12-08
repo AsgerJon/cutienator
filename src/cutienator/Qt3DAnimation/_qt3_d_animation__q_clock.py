@@ -11,10 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -38,9 +37,9 @@ class QClock(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QClock that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'playbackRate',
-  'setPlaybackRate', 'playbackRateChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'playbackRate',
+  'setPlaybackRate', 'playbackRateChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,13 +50,11 @@ class QClock(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QClock::~QClock()': the destructor: Python never
     removes a C++ Qt3DAnimation::QClock.
-  - Qt's 'const QClockPrivate *Qt3DAnimation::QClock::d_func() const': takes
-    in Python what 'QClockPrivate *Qt3DAnimation::QClock::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -132,12 +129,6 @@ class QClock(Qt3DCore.QNode):
   #  The signals Qt declares in Qt3DAnimation::QClock, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('playbackRateChanged',)
-
-  #  What C++ makes a Qt3DAnimation::QClock of, unasked, where a
-  #  Qt3DAnimation::QClock is taken: the one argument of each constructor Qt
-  #  does not declare 'explicit'. A call given one of these where a
-  #  Qt3DAnimation::QClock is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DAnimation.QClockPrivate',)
 
   #  A C++ Qt3DAnimation::QClock Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -251,41 +242,6 @@ class QClock(Qt3DCore.QNode):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QClockPrivate'])
-  @overload(WAIT['Qt3DAnimation.QClockPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DAnimation.QClockPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QClockPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3danimation-qclock.html#QClock
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QClockPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QClock, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation6QClockC1ERNS_13QClockPrivateEPN8Qt3DCore5'
-        'QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,20 +282,3 @@ class QClock(Qt3DCore.QNode):
         'ritual_ZN13Qt3DAnimation6QClock19playbackRateChangedEd',
         playbackRate,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QClockPrivate]:
-    """
-    Calls Qt's 'QClockPrivate *Qt3DAnimation::QClock::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3danimation-qclock.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QClockPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QClockPrivate *Qt3DAnimation::QClock::d_func()
-    address = self.uglySide.call('ritual_ZN13Qt3DAnimation6QClock6d_funcEv')
-    return Qt3DAnimation.QClockPrivate._cuteAt(address)

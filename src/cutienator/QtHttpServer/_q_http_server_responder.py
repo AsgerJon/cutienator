@@ -12,28 +12,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
 from ..QtCore import QList
 from ..QtNetwork import QHttpHeaders
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QJsonDocument
-  from . import QHttpServerResponderPrivate, QHttpServerResponse
-  from . import QHttpServerStream
+  from . import QHttpServerResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QHttpServerResponse = WAIT['QHttpServerResponse']
-  QHttpServerStream = WAIT['QHttpServerStream']
   QIODevice = WAIT['QIODevice']
   QJsonDocument = WAIT['QJsonDocument']
 
@@ -51,18 +46,14 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerResponder that has a ritual and that
-  Python can call so far, 8 names in all: 'd_func', 'swap', 'write',
-  'sendResponse', 'writeBeginChunked', 'writeChunk', 'writeEndChunked',
-  'isResponseCanceled'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QHttpServerResponder that Python can read are
-  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'swap', 'write', 'sendResponse',
+  'writeBeginChunked', 'writeChunk', 'writeEndChunked', 'isResponseCanceled'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QHttpServerResponderPrivate *QHttpServerResponder::d_func()
-    const': takes in Python what 'QHttpServerResponderPrivate
-    *QHttpServerResponder::d_func()' takes.
   - Qt's 'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
     &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpServerResponder
@@ -74,7 +65,7 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 28 functions Qt declares: 3 not a gap; 2 forbidden.
+  8 of the 28 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -87,6 +78,9 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHttpServerResponder.
+  - Each name of Qt's QHttpServerResponder that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerResponder, each a class in here as
@@ -178,30 +172,12 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QHttpServerResponder, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QHttpServerResponderPrivate]:
-    """
-    Reads Qt's data member 'QHttpServerResponderPrivate *
-    QHttpServerResponder::d_ptr'.
-    """
-    #  reads the data member QHttpServerResponderPrivate *
-    #      QHttpServerResponder::d_ptr
-    address = self.uglySide.call('ritual_get_20QHttpServerResponder5d_ptr')
-    from . import QHttpServerResponderPrivate
-    return QHttpServerResponderPrivate._cuteAt(address)
 
   def isResponseCanceled(self) -> bool:
     """
@@ -219,23 +195,6 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QHttpServerResponderPrivate) -> None:
-    """
-    Writes Qt's data member 'QHttpServerResponderPrivate *
-    QHttpServerResponder::d_ptr'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    from . import QHttpServerResponderPrivate
-    if not isinstance(value, (QHttpServerResponderPrivate, NoneType)):
-      raise TypeException(
-          'd_ptr', value, QHttpServerResponderPrivate, NoneType)
-    #  writes the data member QHttpServerResponderPrivate *
-    #      QHttpServerResponder::d_ptr
-    self.uglySide.call(
-        'ritual_set_20QHttpServerResponder5d_ptr', self._addressOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,30 +207,16 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QHttpServerStream)
-  @overload(NoneType)
-  def __init__(self, stream: Optional[QHttpServerStream]) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QHttpServerResponder::QHttpServerResponder(QHttpServerStream *stream)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpserverresponder.html#QHttpServerResponder
-
-    Parameters
-    ----------
-
-    stream : Optional[QHttpServerStream]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Qt's 'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder
+    &&other)': takes a type Python has no way to hand over yet.
     """
-    #  QHttpServerResponder::QHttpServerResponder(QHttpServerStream *stream)
-    self._noteCreation(QHttpServerResponder, lambda: Rituals.callFrom(
-        'QtHttpServer',
-        'ritual_ZN20QHttpServerResponderC1EP17QHttpServerStream',
-        self._addressOf(stream),
-    ))
+    raise NotImplementedError(
+        "'QHttpServerResponder.__init__' has no cute function yet. Qt's "
+        "'QHttpServerResponder::QHttpServerResponder(QHttpServerResponder "
+        "&&other)': takes a type Python has no way to hand over yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,24 +237,6 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QHttpServerResponderPrivate]:
-    """
-    Calls Qt's 'QHttpServerResponderPrivate *QHttpServerResponder::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qhttpserverresponder.html#d_func
-
-    Returns
-    -------
-
-    Optional[QHttpServerResponderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QHttpServerResponderPrivate *QHttpServerResponder::d_func()
-    address = self.uglySide.call('ritual_ZN20QHttpServerResponder6d_funcEv')
-    from . import QHttpServerResponderPrivate
-    return QHttpServerResponderPrivate._cuteAt(address)
 
   @overload(THIS)
   def swap(self, other: QHttpServerResponder) -> None:

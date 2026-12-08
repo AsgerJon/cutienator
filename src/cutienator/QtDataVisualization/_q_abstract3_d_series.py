@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from . import Q3DTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -23,12 +23,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QLinearGradient, QQuaternion, QVector3D
-  from . import QAbstract3DSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstract3DSeriesPrivate = WAIT['QtDataVisualization:QAbstract3DSeriesPrivate']
   QColor = WAIT['QColor']
   QLinearGradient = WAIT['QLinearGradient']
   QQuaternion = WAIT['QQuaternion']
@@ -66,8 +64,9 @@ class QAbstract3DSeries(QObject):
   'colorStyleChanged', 'baseColorChanged', 'baseGradientChanged',
   'singleHighlightColorChanged', 'singleHighlightGradientChanged',
   'multiHighlightColorChanged', 'multiHighlightGradientChanged',
-  'nameChanged', 'itemLabelChanged', 'itemLabelVisibilityChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'nameChanged', 'itemLabelChanged', 'itemLabelVisibilityChanged'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,7 +81,7 @@ class QAbstract3DSeries(QObject):
   What has no ritual
   ------------------
 
-  4 of the 59 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 59 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -888,45 +887,6 @@ class QAbstract3DSeries(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstract3DSeriesPrivate)
-  @overload(NoneType)
-  @overload(QAbstract3DSeriesPrivate, QObject)
-  @overload(QAbstract3DSeriesPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QAbstract3DSeriesPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate *d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstract3dseries.html#QAbstract3DSeries
-
-    Parameters
-    ----------
-
-    d : Optional[QAbstract3DSeriesPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate *d,
-    #      QObject *parent)
-    self._noteCreation(QAbstract3DSeries, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN17QAbstract3DSeriesC1EP24QAbstract3DSeriesPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1294,16 +1254,3 @@ class QAbstract3DSeries(QObject):
         'ritual_ZN17QAbstract3DSeries26itemLabelVisibilityChangedEb',
         visible,
     )
-
-
-#  Qt's 'QList<QAbstract3DSeries *>': the list of QAbstract3DSeries, which
-#  'QList[QAbstract3DSeries]' gives. It is made here, so that there is one as
-#  soon as there can be a QAbstract3DSeries.
-QList.createSpecialization(
-    QAbstract3DSeries, 'address',
-    make='ritual_list_make_QAbstract3DSeries_ptr',
-    add='ritual_list_add_QAbstract3DSeries_ptr',
-    size='ritual_list_size_QAbstract3DSeries_ptr',
-    at='ritual_list_at_QAbstract3DSeries_ptr',
-    drop='ritual_list_drop_QAbstract3DSeries_ptr',
-)

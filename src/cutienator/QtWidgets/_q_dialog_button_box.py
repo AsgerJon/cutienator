@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QKeySequence
-  from . import QAbstractButton, QDialogButtonBoxPrivate, QPushButton
+  from . import QAbstractButton, QPushButton
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,13 +47,13 @@ class QDialogButtonBox(QWidget):
   -----------
 
   Every function of Qt's QDialogButtonBox that has a ritual and that Python
-  can call so far, 24 names in all: 'metaObject', 'tr', 'setOrientation',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'setOrientation',
   'orientation', 'addButton', 'removeButton', 'clear', 'buttons',
   'buttonRole', 'setStandardButtons', 'standardButtons', 'standardButton',
   'button', 'setCenterButtons', 'centerButtons', 'standardButtonText',
   'standardButtonShortcut', 'clicked', 'accepted', 'helpRequested',
-  'rejected', 'changeEvent', 'event', 'd_func'. It can be made from Python,
-  in 4 ways; see '__init__'.
+  'rejected', 'changeEvent', 'event'. It can be made from Python, in 4 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +64,11 @@ class QDialogButtonBox(QWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDialogButtonBox::~QDialogButtonBox()': the destructor: Python
     never removes a C++ QDialogButtonBox.
-  - Qt's 'const QDialogButtonBoxPrivate *QDialogButtonBox::d_func() const':
-    takes in Python what 'QDialogButtonBoxPrivate
-    *QDialogButtonBox::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 38 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 38 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -923,21 +920,3 @@ class QDialogButtonBox(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QDialogButtonBox5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QDialogButtonBoxPrivate]:
-    """
-    Calls Qt's 'QDialogButtonBoxPrivate *QDialogButtonBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdialogbuttonbox.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDialogButtonBoxPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDialogButtonBoxPrivate *QDialogButtonBox::d_func()
-    address = self.uglySide.call('ritual_ZN16QDialogButtonBox6d_funcEv')
-    from . import QDialogButtonBoxPrivate
-    return QDialogButtonBoxPrivate._cuteAt(address)

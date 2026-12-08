@@ -289,7 +289,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor18enterTransformNodeEP16QSGTransfor'
           'mNode')
-    self.uglySide.call(ritual, self._addressOf(t, 'QSGTransformNode'))
+    self.uglySide.call(ritual, self._addressOf(t))
 
   @overload(QSGTransformNode)
   @overload(NoneType)
@@ -315,7 +315,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor18leaveTransformNodeEP16QSGTransfor'
           'mNode')
-    self.uglySide.call(ritual, self._addressOf(t, 'QSGTransformNode'))
+    self.uglySide.call(ritual, self._addressOf(t))
 
   @overload(QSGClipNode)
   @overload(NoneType)
@@ -382,7 +382,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor17enterGeometryNodeEP15QSGGeometryN'
           'ode')
-    self.uglySide.call(ritual, self._addressOf(g, 'QSGGeometryNode'))
+    self.uglySide.call(ritual, self._addressOf(g))
 
   @overload(QSGGeometryNode)
   @overload(NoneType)
@@ -407,7 +407,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor17leaveGeometryNodeEP15QSGGeometryN'
           'ode')
-    self.uglySide.call(ritual, self._addressOf(g, 'QSGGeometryNode'))
+    self.uglySide.call(ritual, self._addressOf(g))
 
   @overload(QSGOpacityNode)
   @overload(NoneType)
@@ -476,7 +476,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN14QSGNodeVisitor9visitNodeEP7QSGNode'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSGNodeVisitor9visitNodeEP7QSGNode'
-    self.uglySide.call(ritual, self._addressOf(n, 'QSGNode'))
+    self.uglySide.call(ritual, self._addressOf(n))
 
   @overload(QSGNode)
   @overload(NoneType)
@@ -497,4 +497,4 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode'
-    self.uglySide.call(ritual, self._addressOf(n, 'QSGNode'))
+    self.uglySide.call(ritual, self._addressOf(n))

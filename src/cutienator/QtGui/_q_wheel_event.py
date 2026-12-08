@@ -475,7 +475,7 @@ class QWheelEvent(QSinglePointEvent):
         'ritual_ZN11QWheelEventC1ERK7QPointFS2_6QPointS3_6QFlagsIN2Qt11Mous'
         'eButtonEES4_INS5_16KeyboardModifierEENS5_11ScrollPhaseEbNS5_16Mous'
         'eEventSourceEPK15QPointingDevice',
-        self._valueOf(pos, 'QPointF'), self._valueOf(globalPos, 'QPointF'),
+        self._valueOf(pos), self._valueOf(globalPos),
         self._valueOf(pixelDelta), self._valueOf(angleDelta), buttons.value,
         modifiers.value, phase.value, inverted, source.value,
         self._addressOf(device),

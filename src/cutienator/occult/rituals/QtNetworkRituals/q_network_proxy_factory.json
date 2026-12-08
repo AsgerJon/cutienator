@@ -4,6 +4,7 @@
     "QtNetwork/qnetworkproxy.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN20QNetworkProxyFactoryC1Ev": ["address"],
     "ritual_ZN20QNetworkProxyFactoryD1Ev": ["nothing", "address"],
     "ritual_ZN20QNetworkProxyFactory10queryProxyERK18QNetworkProxyQuery": [
       "address", "address", "address"
@@ -21,7 +22,6 @@
     "ritual_ZN20QNetworkProxyFactory19systemProxyForQueryERK18QNetworkProxyQuery": [
       "address", "address"
     ],
-    "ritual_ZN20QNetworkProxyFactoryC1Ev": ["address"],
     "ritual_take_QNetworkProxyFactory": [
       "bool", "address", "chars", "address"
     ],

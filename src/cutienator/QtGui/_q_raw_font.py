@@ -391,7 +391,7 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     glyphIndexes = self._memoryOf(glyphIndexes, ctypes.c_uint, False)
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi',
-        glyphIndexes[0], self._addressOf(advances, 'QPointF'), numGlyphs,
+        glyphIndexes[0], self._addressOf(advances), numGlyphs,
     )
 
   @overload(object, QPointF, int, LayoutFlags)
@@ -437,7 +437,7 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi6QFlagsI'
         'NS_10LayoutFlagEE',
-        glyphIndexes[0], self._addressOf(advances, 'QPointF'), numGlyphs,
+        glyphIndexes[0], self._addressOf(advances), numGlyphs,
         layoutFlags.value,
     )
 

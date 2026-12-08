@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QRasterWindow2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QRasterWindow6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QRasterWindow6d_funcEv": ["address", "address"],
     "ritual_ZN13QRasterWindowC1EP7QWindow": ["address", "address"],
     "ritual_ZN13QRasterWindowD1Ev": ["nothing", "address"],
     "ritual_ZNK13QRasterWindow6metricEN12QPaintDevice17PaintDeviceMetricE": [

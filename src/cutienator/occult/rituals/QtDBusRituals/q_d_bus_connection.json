@@ -96,11 +96,6 @@
     "ritual_ZN15QDBusConnection14localMachineIdEv": ["address"],
     "ritual_ZN15QDBusConnection10sessionBusEv": ["address"],
     "ritual_ZN15QDBusConnection9systemBusEv": ["address"],
-    "ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate": [
-      "address", "address"
-    ],
-    "ritual_get_15QDBusConnection1d": ["address", "address"],
-    "ritual_set_15QDBusConnection1d": ["nothing", "address", "address"],
     "ritual_meta_type_QDBusConnection": ["address"],
     "ritual_method_list_QDBusConnection": ["address"]
   }

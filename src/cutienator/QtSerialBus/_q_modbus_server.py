@@ -22,13 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QModbusPdu, QModbusResponse, QModbusServerPrivate
+  from . import QModbusPdu, QModbusResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModbusPdu = WAIT['QModbusPdu']
-  QModbusServerPrivate = WAIT['QModbusServerPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,11 +47,11 @@ class QModbusServer(QModbusDevice):
   -----------
 
   Every function of Qt's QModbusServer that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
-  'serverAddress', 'setServerAddress', 'setMap', 'processesBroadcast',
-  'value', 'setValue', 'data', 'setData', 'dataWritten', 'writeData',
-  'readData', 'processRequest', 'processPrivateRequest'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 15 names in all: 'metaObject', 'tr', 'serverAddress',
+  'setServerAddress', 'setMap', 'processesBroadcast', 'value', 'setValue',
+  'data', 'setData', 'dataWritten', 'writeData', 'readData',
+  'processRequest', 'processPrivateRequest'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +60,13 @@ class QModbusServer(QModbusDevice):
     inner workings.
   - Qt's 'int QModbusServer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QModbusServerPrivate *QModbusServer::d_func() const': takes
-    in Python what 'QModbusServerPrivate *QModbusServer::d_func()' takes.
   - Qt's 'QModbusServer::~QModbusServer()': the destructor: Python never
     removes a C++ QModbusServer.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  5 of the 26 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -163,12 +160,6 @@ class QModbusServer(QModbusDevice):
   #  The signals Qt declares in QModbusServer, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('dataWritten',)
-
-  #  What C++ makes a QModbusServer of, unasked, where a QModbusServer is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QModbusServer is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QModbusServerPrivate',)
 
   #  A C++ QModbusServer Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -558,41 +549,7 @@ class QModbusServer(QModbusDevice):
     #  QModbusServer::QModbusServer(QObject *parent)
     self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusServerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QModbusServerPrivate)
-  @overload(QModbusServerPrivate, QObject)
-  @overload(QModbusServerPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QModbusServerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#QModbusServer
-
-    Parameters
-    ----------
-
-    dd : QModbusServerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
-    #      *parent)
-    self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
-        'QtSerialBus',
-        'ritual_ZN13QModbusServerC1ER20QModbusServerPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -614,24 +571,6 @@ class QModbusServer(QModbusDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QModbusServerPrivate]:
-    """
-    Calls Qt's 'QModbusServerPrivate *QModbusServer::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#d_func
-
-    Returns
-    -------
-
-    Optional[QModbusServerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QModbusServerPrivate *QModbusServer::d_func()
-    address = self.uglySide.call('ritual_ZN13QModbusServer6d_funcEv')
-    from . import QModbusServerPrivate
-    return QModbusServerPrivate._cuteAt(address)
 
   @overload(QModbusDataUnit.RegisterType, int, int)
   def dataWritten(

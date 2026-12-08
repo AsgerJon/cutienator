@@ -16,7 +16,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,12 +46,12 @@ class QNormalDiffuseMapMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QNormalDiffuseMapMaterial that has a
-  ritual and that Python can call so far, 21 names in all: 'metaObject',
+  ritual and that Python can call so far, 20 names in all: 'metaObject',
   'tr', 'ambient', 'specular', 'diffuse', 'normal', 'shininess',
   'textureScale', 'setAmbient', 'setSpecular', 'setDiffuse', 'setNormal',
   'setShininess', 'setTextureScale', 'ambientChanged', 'diffuseChanged',
   'normalChanged', 'specularChanged', 'shininessChanged',
-  'textureScaleChanged', 'd_func'. It can be made from Python, in 2 ways; see
+  'textureScaleChanged'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -67,15 +66,11 @@ class QNormalDiffuseMapMaterial(Qt3DRender.QMaterial):
     'Qt3DExtras::QNormalDiffuseMapMaterial::~QNormalDiffuseMapMaterial()':
     the destructor: Python never removes a C++
     Qt3DExtras::QNormalDiffuseMapMaterial.
-  - Qt's 'const QNormalDiffuseMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapMaterial::d_func() const': takes in Python
-    what 'QNormalDiffuseMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  5 of the 29 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -157,13 +152,6 @@ class QNormalDiffuseMapMaterial(Qt3DRender.QMaterial):
       'ambientChanged', 'diffuseChanged', 'normalChanged', 'specularChanged',
       'shininessChanged', 'textureScaleChanged',
   )
-
-  #  What C++ makes a Qt3DExtras::QNormalDiffuseMapMaterial of, unasked,
-  #  where a Qt3DExtras::QNormalDiffuseMapMaterial is taken: the one argument
-  #  of each constructor Qt does not declare 'explicit'. A call given one of
-  #  these where a Qt3DExtras::QNormalDiffuseMapMaterial is taken makes one
-  #  of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DExtras.QNormalDiffuseMapMaterialPrivate',)
 
   #  A C++ Qt3DExtras::QNormalDiffuseMapMaterial Python makes is of a Cute++
   #  class, in which Python can take functions over. This ritual hands one
@@ -510,45 +498,6 @@ class QNormalDiffuseMapMaterial(Qt3DRender.QMaterial):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QNormalDiffuseMapMaterialPrivate'])
-  @overload(
-      WAIT['Qt3DExtras.QNormalDiffuseMapMaterialPrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DExtras.QNormalDiffuseMapMaterialPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QNormalDiffuseMapMaterialPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QNormalDiffuseMapMaterial::QNormalDiffuseMapMaterial(
-    QNormalDiffuseMapMaterialPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusemapmaterial.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QNormalDiffuseMapMaterialPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QNormalDiffuseMapMaterial::QNormalDiffuseMapMaterial(
-    #      QNormalDiffuseMapMaterialPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QNormalDiffuseMapMaterial, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras25QNormalDiffuseMapMaterialC1ERNS_32QNormalDi'
-        'ffuseMapMaterialPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,25 +673,3 @@ class QNormalDiffuseMapMaterial(Qt3DRender.QMaterial):
         'gedEf',
         textureScale,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QNormalDiffuseMapMaterialPrivate]:
-    """
-    Calls Qt's 'QNormalDiffuseMapMaterialPrivate
-    *Qt3DExtras::QNormalDiffuseMapMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusemapmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QNormalDiffuseMapMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNormalDiffuseMapMaterialPrivate
-    #      *Qt3DExtras::QNormalDiffuseMapMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras25QNormalDiffuseMapMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QNormalDiffuseMapMaterialPrivate._cuteAt(address)

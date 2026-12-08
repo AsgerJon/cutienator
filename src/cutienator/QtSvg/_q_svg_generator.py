@@ -48,7 +48,7 @@ class QSvgGenerator(QPaintDevice):
   -----------
 
   Every function of Qt's QSvgGenerator that has a ritual and that Python can
-  call so far, 20 names in all: 'd_func', 'title', 'setTitle', 'description',
+  call so far, 19 names in all: 'title', 'setTitle', 'description',
   'setDescription', 'size', 'setSize', 'viewBox', 'viewBoxF', 'setViewBox',
   'fileName', 'setFileName', 'outputDevice', 'setOutputDevice',
   'setResolution', 'resolution', 'svgVersion', 'paintEngine', 'metric',
@@ -57,10 +57,13 @@ class QSvgGenerator(QPaintDevice):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QSvgGeneratorPrivate *QSvgGenerator::d_func() const': takes
-    in Python what 'QSvgGeneratorPrivate *QSvgGenerator::d_func()' takes.
   - Qt's 'QSvgGenerator::~QSvgGenerator()': the destructor: Python never
     removes a C++ QSvgGenerator.
+
+  What has no ritual
+  ------------------
+
+  2 of the 25 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -521,22 +524,6 @@ class QSvgGenerator(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSvgGeneratorPrivate *QSvgGenerator::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsvggenerator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSvgGeneratorPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QSvgGeneratorPrivate *QSvgGenerator::d_func()
-    return self.uglySide.call('ritual_ZN13QSvgGenerator6d_funcEv')
 
   @overload(QPainter)
   @overload(NoneType)

@@ -22,17 +22,6 @@
     "ritual_ZNK6QVoice8languageEv": ["unsigned short", "address"],
     "ritual_ZN6QVoice10genderNameENS_6GenderE": ["text", "int"],
     "ritual_ZN6QVoice7ageNameENS_3AgeE": ["text", "int"],
-    "ritual_ZN6QVoiceC1ERK7QStringRK7QLocaleNS_6GenderENS_3AgeERK8QVariant": [
-      "address", "text", "address", "int", "int", "address"
-    ],
-    "ritual_ZNK6QVoice7isEqualERKS_": ["bool", "address", "address"],
-    "ritual_ZNK6QVoice7writeToER11QDataStream": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN6QVoice8readFromER11QDataStream": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK6QVoice4dataEv": ["address", "address"],
     "ritual_Zls6QDebugRK6QVoice": ["address", "address", "address"],
     "ritual_list_make_QVoice": ["address"],
     "ritual_list_add_QVoice": ["nothing", "address", "address"],

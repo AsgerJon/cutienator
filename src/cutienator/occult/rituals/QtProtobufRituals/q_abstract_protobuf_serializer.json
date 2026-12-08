@@ -19,12 +19,6 @@
     "ritual_ZNK27QAbstractProtobufSerializer15lastErrorStringEv": [
       "text", "address"
     ],
-    "ritual_ZNK27QAbstractProtobufSerializer16serializeMessageEPK16QProtobufMessage": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK27QAbstractProtobufSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView": [
-      "bool", "address", "address", "address"
-    ],
     "ritual_take_QAbstractProtobufSerializer": [
       "bool", "address", "chars", "address"
     ],

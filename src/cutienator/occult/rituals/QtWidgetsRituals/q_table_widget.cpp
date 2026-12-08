@@ -6,17 +6,14 @@
 #if QT_CONFIG(tablewidget)
 #include <QtWidgets/qtablewidget.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -3050,19 +3047,6 @@ void ritual_ZN12QTableWidget8setModelEP18QAbstractItemModel(
   self->setModel(model);
 }
 
-//  QTableWidgetPrivate *QTableWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QTableWidgetPrivate *ritual_ZN12QTableWidget6d_funcEv(QTableWidget *self) {
-  return self->d_func();
-}
-
-//  const QTableWidgetPrivate *QTableWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTableWidgetPrivate *ritual_ZNK12QTableWidget6d_funcEv(
-    const QTableWidget *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQTableWidget, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -3086,6 +3070,24 @@ bool ritual_own_ZN12QTableWidget5eventEP6QEvent(
     QTableWidget *self,
     QEvent *e) {
   return static_cast<OwnQTableWidget *>(self)->OwnQTableWidget::event(e);
+}
+
+//  QStringList QTableWidget::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK12QTableWidget9mimeTypesEv(
+    const QTableWidget *self) {
+  return new QList<QString>(
+      static_cast<const OwnQTableWidget *>(self)->OwnQTableWidget::mimeTypes());
+}
+
+//  QMimeData *QTableWidget::mimeData(const QList<QTableWidgetItem *> &items)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK12QTableWidget8mimeDataERK5QListIP16QTableWidgetItemE(
+    const QTableWidget *self,
+    const QList<QTableWidgetItem *> *items) {
+  return static_cast<const OwnQTableWidget *>(self)->OwnQTableWidget::mimeData(
+      *items);
 }
 
 //  bool QTableWidget::dropMimeData(int row, int column, const QMimeData
@@ -3128,34 +3130,6 @@ void ritual_own_ZN12QTableWidget8setModelEP18QAbstractItemModel(
     QTableWidget *self,
     QAbstractItemModel *model) {
   self->QTableWidget::setModel(model);
-}
-
-#endif  // QT_CONFIG(tablewidget)
-#endif  // QT_CONFIG(tablewidget)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(tablewidget)
-#if QT_CONFIG(tablewidget)
-
-//  QStringList QTableWidget::mimeTypes() const
-extern "C" Q_DECL_EXPORT
-QList<QString> *ritual_own_ZNK12QTableWidget9mimeTypesEv(
-    const QTableWidget *self) {
-  return new QList<QString>(
-      static_cast<const OwnQTableWidget *>(self)->OwnQTableWidget::mimeTypes());
-}
-
-//  QMimeData *QTableWidget::mimeData(const QList<QTableWidgetItem *> &items)
-//      const
-extern "C" Q_DECL_EXPORT
-QMimeData *ritual_own_ZNK12QTableWidget8mimeDataERK5QListIP16QTableWidgetItemE(
-    const QTableWidget *self,
-    const QList<QTableWidgetItem *> *items) {
-  return static_cast<const OwnQTableWidget *>(self)->OwnQTableWidget::mimeData(
-      *items);
 }
 
 #endif  // QT_CONFIG(tablewidget)

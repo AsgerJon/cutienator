@@ -7,13 +7,10 @@
 #if QT_CONFIG(dialogbuttonbox)
 #include <QtWidgets/qdialogbuttonbox.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(abstractbutton)
 #include <QtWidgets/qabstractbutton.h>
-#endif
-#if QT_CONFIG(shortcut)
 #include <QtGui/qkeysequence.h>
-#endif
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1202,20 +1199,6 @@ bool ritual_ZN16QDialogButtonBox5eventEP6QEvent(
     QDialogButtonBox *self,
     QEvent *event) {
   return self->event(event);
-}
-
-//  QDialogButtonBoxPrivate *QDialogButtonBox::d_func()
-extern "C" Q_DECL_EXPORT
-QDialogButtonBoxPrivate *ritual_ZN16QDialogButtonBox6d_funcEv(
-    QDialogButtonBox *self) {
-  return self->d_func();
-}
-
-//  const QDialogButtonBoxPrivate *QDialogButtonBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QDialogButtonBoxPrivate *ritual_ZNK16QDialogButtonBox6d_funcEv(
-    const QDialogButtonBox *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQDialogButtonBox, for the function named

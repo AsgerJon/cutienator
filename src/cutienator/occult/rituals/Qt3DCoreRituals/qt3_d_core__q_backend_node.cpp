@@ -3,6 +3,7 @@
 #include <Qt3DCore/qbackendnode.h>
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A Qt3DCore::QBackendNode that Python can take functions over in. Every Qt3DCore::QBackendNode
 //  Python makes is one. Each function below asks the Python
@@ -27,10 +28,10 @@ public:
       const Qt3DCore::QNode *frontEnd,
       bool firstTime) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QBackendNodeCall0 call = reinterpret_cast<CuteQt3DCore_QBackendNodeCall0>(taken[0]);
-      call(this, frontEnd, firstTime, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QBackendNodeCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QBackendNodeCall0>(taken[0]);
+      cuteCall(this, frontEnd, firstTime, &cuteHandled);
+      if (cuteHandled) return;
     }
     Qt3DCore::QBackendNode::syncFromFrontEnd(frontEnd, firstTime);
   }
@@ -88,35 +89,6 @@ void ritual_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb(
   self->syncFromFrontEnd(frontEnd, firstTime);
 }
 
-//  QBackendNodePrivate *Qt3DCore::QBackendNode::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QBackendNodePrivate *ritual_ZN8Qt3DCore12QBackendNode6d_funcEv(
-    Qt3DCore::QBackendNode *self) {
-  return self->d_func();
-}
-
-//  const QBackendNodePrivate *Qt3DCore::QBackendNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QBackendNodePrivate *ritual_ZNK8Qt3DCore12QBackendNode6d_funcEv(
-    const Qt3DCore::QBackendNode *self) {
-  return self->d_func();
-}
-
-//  Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QBackendNode *ritual_ZN8Qt3DCore12QBackendNodeC1ERNS_19QBackendNodePrivateE(
-    Qt3DCore::QBackendNodePrivate *dd) {
-  return new CuteQt3DCore_QBackendNode(*dd);
-}
-
-//  void Qt3DCore::QBackendNode::setPeerId(QNodeId id)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8Qt3DCore12QBackendNode9setPeerIdENS_7QNodeIdE(
-    Qt3DCore::QBackendNode *self,
-    const Qt3DCore::QNodeId *id) {
-  self->setPeerId(*id);
-}
-
 //  a Python function taken by a CuteQt3DCore_QBackendNode, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -127,6 +99,12 @@ bool ritual_take_Qt3DCore_QBackendNode(
   return static_cast<CuteQt3DCore_QBackendNode *>(self)->take(key, call);
 }
 
+//  the QMetaType of Qt3DCore::QBackendNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DCore_QBackendNode() {
+  return new QMetaType(QMetaType::fromType<Qt3DCore::QBackendNode>());
+}
+
 //  void Qt3DCore::QBackendNode::syncFromFrontEnd(const QNode *frontEnd, bool
 //      firstTime)
 extern "C" Q_DECL_EXPORT
@@ -135,36 +113,4 @@ void ritual_own_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb(
     const Qt3DCore::QNode *frontEnd,
     bool firstTime) {
   self->Qt3DCore::QBackendNode::syncFromFrontEnd(frontEnd, firstTime);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QBackendNodePrivate * Qt3DCore::QBackendNode::d_ptr
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QBackendNodePrivate *ritual_get_8Qt3DCore12QBackendNode5d_ptr(
-    Qt3DCore::QBackendNode *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QBackendNodePrivate *
-//      Qt3DCore::QBackendNode::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_8Qt3DCore12QBackendNode5d_ptr(
-    Qt3DCore::QBackendNode *self,
-    Qt3DCore::QBackendNodePrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of Qt3DCore::QBackendNode, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_Qt3DCore_QBackendNode() {
-  return new QMetaType(QMetaType::fromType<Qt3DCore::QBackendNode>());
 }

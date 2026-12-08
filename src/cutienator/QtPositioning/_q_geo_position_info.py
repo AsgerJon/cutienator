@@ -15,13 +15,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDateTime, QDebug
-  from . import QGeoCoordinate, QGeoPositionInfoPrivate
+  from . import QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -30,7 +29,6 @@ else:
   QDateTime = WAIT['QDateTime']
   QDebug = WAIT['QDebug']
   QGeoCoordinate = WAIT['QGeoCoordinate']
-  QGeoPositionInfoPrivate = WAIT['QGeoPositionInfoPrivate']
 
 
 class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
@@ -46,11 +44,10 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoPositionInfo that has a ritual and that Python
-  can call so far, 18 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  can call so far, 14 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'setTimestamp', 'timestamp', 'setCoordinate', 'coordinate', 'setAttribute',
-  'attribute', 'removeAttribute', 'hasAttribute', 'detach', 'equals',
-  '__rlshift__', 'debugStreaming', 'dataStreamOut', 'dataStreamIn'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  'attribute', 'removeAttribute', 'hasAttribute', 'detach', '__rlshift__'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +69,11 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &stream,
     QGeoPositionInfo::Attribute &attr)': an operator between other classes,
     written inside this one.
-  - Qt's 'QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream &stream,
-    QGeoPositionInfo::Attribute &attr)': names 'QGeoPositionInfo::Attribute',
-    which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  7 of the 32 functions Qt declares: 7 not a gap.
 
   What to expect
   --------------
@@ -111,192 +110,6 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  @overload(THIS, THIS)
-  def equals(lhs: QGeoPositionInfo, rhs: QGeoPositionInfo) -> bool:
-    """
-    Calls Qt's 'bool QGeoPositionInfo::equals(const QGeoPositionInfo &lhs,
-    const QGeoPositionInfo &rhs)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeopositioninfo.html#equals
-
-    Parameters
-    ----------
-
-    lhs : QGeoPositionInfo
-      Passed on as a value: Qt reads the C++ QGeoPositionInfo, which stays
-      Python's own.
-
-    rhs : QGeoPositionInfo
-      Passed on as a value: Qt reads the C++ QGeoPositionInfo, which stays
-      Python's own.
-    """
-    #  bool QGeoPositionInfo::equals(const QGeoPositionInfo &lhs, const
-    #      QGeoPositionInfo &rhs)
-    return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN16QGeoPositionInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-    )
-
-  @staticmethod
-  @overload(QDebug, THIS)
-  def debugStreaming(dbg: QDebug, info: QGeoPositionInfo) -> QDebug:
-    """
-    Calls Qt's 'QDebug QGeoPositionInfo::debugStreaming(QDebug dbg, const
-    QGeoPositionInfo &info)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeopositioninfo.html#debugStreaming
-
-    Parameters
-    ----------
-
-    dbg : QDebug
-      Passed on as a value: Qt reads the C++ QDebug, which stays Python's
-      own.
-
-    info : QGeoPositionInfo
-      Passed on as a value: Qt reads the C++ QGeoPositionInfo, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    QDebug
-      A new cute QDebug around the copy Qt gave back. Python owns it.
-    """
-    #  QDebug QGeoPositionInfo::debugStreaming(QDebug dbg, const
-    #      QGeoPositionInfo &info)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN16QGeoPositionInfo14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
-    )
-    from ..QtCore import QDebug
-    return QDebug._cuteOwning(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamOut(
-      stream: QDataStream,
-      info: QGeoPositionInfo,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream
-    &stream, const QGeoPositionInfo &info)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeopositioninfo.html#dataStreamOut
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    info : QGeoPositionInfo
-      Passed on as a value: Qt reads the C++ QGeoPositionInfo, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream,
-    #      const QGeoPositionInfo &info)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(info),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDataStream, Attribute)
-  def dataStreamOut(
-      stream: QDataStream,
-      attr: Attribute,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream
-    &stream, QGeoPositionInfo::Attribute attr)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeopositioninfo.html#dataStreamOut
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    attr : Attribute
-      Passed on as its number.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoPositionInfo::dataStreamOut(QDataStream &stream,
-    #      QGeoPositionInfo::Attribute attr)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN16QGeoPositionInfo13dataStreamOutER11QDataStreamNS_9Attri'
-        'buteE',
-        CuteMixin._addressOf(stream), attr.value,
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
-  @staticmethod
-  @overload(QDataStream, THIS)
-  def dataStreamIn(
-      stream: QDataStream,
-      info: QGeoPositionInfo,
-  ) -> Optional[QDataStream]:
-    """
-    Calls Qt's 'QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream
-    &stream, QGeoPositionInfo &info)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgeopositioninfo.html#dataStreamIn
-
-    Parameters
-    ----------
-
-    stream : QDataStream
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    info : QGeoPositionInfo
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    Optional[QDataStream]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
-    """
-    #  QDataStream &QGeoPositionInfo::dataStreamIn(QDataStream &stream,
-    #      QGeoPositionInfo &info)
-    address = Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(info),
-    )
-    from ..QtCore import QDataStream
-    return QDataStream._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,12 +117,6 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPositionInfo'
-
-  #  What C++ makes a QGeoPositionInfo of, unasked, where a QGeoPositionInfo
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QGeoPositionInfo is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QGeoPositionInfoPrivate',)
 
   #  Qt's '~QGeoPositionInfo()'. Naming it makes this a value class: Python
   #  owns every C++ QGeoPositionInfo behind a cute one, and removes it by
@@ -706,30 +513,6 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  @overload(QGeoPositionInfoPrivate)
-  def __init__(self, dd: QGeoPositionInfoPrivate) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGeoPositionInfo::QGeoPositionInfo(QGeoPositionInfoPrivate &dd)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgeopositioninfo.html#QGeoPositionInfo
-
-    Parameters
-    ----------
-
-    dd : QGeoPositionInfoPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QGeoPositionInfo::QGeoPositionInfo(QGeoPositionInfoPrivate &dd)
-    self._noteCreation(QGeoPositionInfo, lambda: Rituals.callFrom(
-        'QtPositioning',
-        'ritual_ZN16QGeoPositionInfoC1ER23QGeoPositionInfoPrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,20 +580,3 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoPositionInfo::detach()
     self.uglySide.call('ritual_ZN16QGeoPositionInfo6detachEv')
-
-
-#  Qt's 'QHash<QGeoPositionInfo::Attribute, qreal>', which
-#  'QHash[QGeoPositionInfo.Attribute, float]' gives. It is completed here, in
-#  the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QGeoPositionInfo.Attribute, float, 'number',
-    keyCrossing='enum',
-    make='ritual_map_make_QHash_QGeoPositionInfo__Attribute_qreal',
-    put='ritual_map_put_QHash_QGeoPositionInfo__Attribute_qreal',
-    size='ritual_map_size_QHash_QGeoPositionInfo__Attribute_qreal',
-    key='ritual_map_key_QHash_QGeoPositionInfo__Attribute_qreal',
-    value='ritual_map_value_QHash_QGeoPositionInfo__Attribute_qreal',
-    has='ritual_map_has_QHash_QGeoPositionInfo__Attribute_qreal',
-    get='ritual_map_get_QHash_QGeoPositionInfo__Attribute_qreal',
-    drop='ritual_map_drop_QHash_QGeoPositionInfo__Attribute_qreal',
-)

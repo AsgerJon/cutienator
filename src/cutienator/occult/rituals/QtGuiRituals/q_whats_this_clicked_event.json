@@ -15,11 +15,7 @@
     "ritual_take_QWhatsThisClickedEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK22QWhatsThisClickedEvent5cloneEv": ["address", "address"],
-    "ritual_get_22QWhatsThisClickedEvent6m_href": ["text", "address"],
-    "ritual_set_22QWhatsThisClickedEvent6m_href": [
-      "nothing", "address", "text"
-    ],
-    "ritual_meta_type_QWhatsThisClickedEvent": ["address"]
+    "ritual_meta_type_QWhatsThisClickedEvent": ["address"],
+    "ritual_own_ZNK22QWhatsThisClickedEvent5cloneEv": ["address", "address"]
   }
 }

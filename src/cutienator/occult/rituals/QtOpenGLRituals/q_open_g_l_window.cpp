@@ -8,6 +8,7 @@
 #include <QtGui/qimage.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -918,20 +919,6 @@ QString *ritual_ZN13QOpenGLWindow2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QOpenGLWindow::tr(s, c, n));
-}
-
-//  QOpenGLWindowPrivate *QOpenGLWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLWindowPrivate *ritual_ZN13QOpenGLWindow6d_funcEv(
-    QOpenGLWindow *self) {
-  return self->d_func();
-}
-
-//  const QOpenGLWindowPrivate *QOpenGLWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLWindowPrivate *ritual_ZNK13QOpenGLWindow6d_funcEv(
-    const QOpenGLWindow *self) {
-  return self->d_func();
 }
 
 //  QOpenGLWindow::QOpenGLWindow(UpdateBehavior updateBehavior, QWindow

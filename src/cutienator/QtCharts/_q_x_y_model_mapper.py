@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QXYModelMapperPrivate, QXYSeries
+  from . import QXYSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,12 +44,10 @@ class QXYModelMapper(QObject):
   -----------
 
   Every function of Qt's QXYModelMapper that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'model', 'setModel',
+  call so far, 16 names in all: 'metaObject', 'tr', 'model', 'setModel',
   'series', 'setSeries', 'first', 'setFirst', 'count', 'setCount',
   'orientation', 'setOrientation', 'xSection', 'setXSection', 'ySection',
-  'setYSection', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QXYModelMapper that Python can read
-  are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'setYSection'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,13 +56,11 @@ class QXYModelMapper(QObject):
     inner workings.
   - Qt's 'int QXYModelMapper::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QXYModelMapperPrivate *QXYModelMapper::d_func() const': takes
-    in Python what 'QXYModelMapperPrivate *QXYModelMapper::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 not a gap.
+  4 of the 23 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -150,29 +145,12 @@ class QXYModelMapper(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXYModelMapper, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QXYModelMapperPrivate]:
-    """
-    Reads Qt's data member 'QXYModelMapperPrivate * QXYModelMapper::d_ptr'.
-    """
-    #  reads the data member QXYModelMapperPrivate *const
-    #      QXYModelMapper::d_ptr
-    address = self.uglySide.call('ritual_get_14QXYModelMapper5d_ptr')
-    from . import QXYModelMapperPrivate
-    return QXYModelMapperPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -445,7 +423,7 @@ class QXYModelMapper(QObject):
     #  QXYModelMapper::QXYModelMapper(QObject *parent)
     self._noteCreation(QXYModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QXYModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,21 +445,3 @@ class QXYModelMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QXYModelMapperPrivate]:
-    """
-    Calls Qt's 'QXYModelMapperPrivate *QXYModelMapper::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxymodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXYModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXYModelMapperPrivate *QXYModelMapper::d_func()
-    address = self.uglySide.call('ritual_ZN14QXYModelMapper6d_funcEv')
-    from . import QXYModelMapperPrivate
-    return QXYModelMapperPrivate._cuteAt(address)

@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtGui import QColor, QImage
-  from . import QOpenGLPixelTransferOptions, QOpenGLTexturePrivate
+  from . import QOpenGLPixelTransferOptions
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -3007,24 +3007,6 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         baseLevel, resetBaseLevel,
     )
 
-  def d_func(self) -> Optional[QOpenGLTexturePrivate]:
-    """
-    Calls Qt's 'QOpenGLTexturePrivate *QOpenGLTexture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopengltexture.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOpenGLTexturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOpenGLTexturePrivate *QOpenGLTexture::d_func()
-    address = self.uglySide.call('ritual_ZN14QOpenGLTexture6d_funcEv')
-    from . import QOpenGLTexturePrivate
-    return QOpenGLTexturePrivate._cuteAt(address)
-
   def levelOfDetailRange(self) -> Tuple[float, float]:
     """
     Calls Qt's 'std::pair<float, float> QOpenGLTexture::levelOfDetailRange()
@@ -3116,21 +3098,3 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         ctypes.addressof(baseLevel), ctypes.addressof(maxLevel),
     )
     return (baseLevel.value, maxLevel.value)
-
-
-#  Qt's 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>', which
-#  'QMultiHash[QOpenGLContext, QOpenGLTexture]' gives. It is completed here,
-#  in the file of the class whose rituals it has.
-from ..QtGui import QOpenGLContext
-QMultiHash.createSpecialization(
-    QOpenGLContext, QOpenGLTexture, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    put='ritual_map_put_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    size='ritual_map_size_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    key='ritual_map_key_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    value='ritual_map_value_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    has='ritual_map_has_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    get='ritual_map_get_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-    drop='ritual_map_drop_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
-)

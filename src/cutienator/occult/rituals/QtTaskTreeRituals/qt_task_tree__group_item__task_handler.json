@@ -5,14 +5,17 @@
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1Ev": ["address"],
+    "ritual_ZN10QtTaskTree9GroupItem11TaskHandlerC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree9GroupItem11TaskHandlerD1Ev": [
+      "nothing", "address"
+    ],
     "ritual_get_10QtTaskTree9GroupItem11TaskHandler15m_callDoneFlags": [
       "int", "address"
     ],
     "ritual_set_10QtTaskTree9GroupItem11TaskHandler15m_callDoneFlags": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN10QtTaskTree9GroupItem11TaskHandlerD1Ev": [
-      "nothing", "address"
     ],
     "ritual_meta_type_QtTaskTree_GroupItem_TaskHandler": ["address"]
   }

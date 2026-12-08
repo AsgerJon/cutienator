@@ -313,7 +313,7 @@ class QMagnetometerReading(QSensorReading):
     #  QMagnetometerReading::QMagnetometerReading(QObject *parent)
     self._noteCreation(QMagnetometerReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN20QMagnetometerReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

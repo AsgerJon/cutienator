@@ -24,9 +24,6 @@
     "ritual_ZNK40QWebEngineRegisterProtocolHandlerRequestneERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1E14QSharedPointerIN15QtWebEngineCore40RegisterProtocolHandlerRequestControllerEE": [
-      "address", "address"
-    ],
     "ritual_ZN40QWebEngineRegisterProtocolHandlerRequestD1Ev": [
       "nothing", "address"
     ],

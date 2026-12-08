@@ -145,8 +145,6 @@
     "ritual_drop_QHelpEngineCore__QFuture_QStringList": [
       "nothing", "address"
     ],
-    "ritual_get_15QHelpEngineCore1d": ["address", "address"],
-    "ritual_set_15QHelpEngineCore1d": ["nothing", "address", "address"],
     "ritual_cute_future_base_help_index": ["address", "address"],
     "ritual_cute_future_result_at_help_index": [
       "address", "address", "int"

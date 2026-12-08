@@ -594,19 +594,3 @@ class QSplashScreen(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QSplashScreen15mousePressEventEP11QMouseEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSplashScreenPrivate *QSplashScreen::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSplashScreenPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QSplashScreenPrivate *QSplashScreen::d_func()
-    return self.uglySide.call('ritual_ZN13QSplashScreen6d_funcEv')

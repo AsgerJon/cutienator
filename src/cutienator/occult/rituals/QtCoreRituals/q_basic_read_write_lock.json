@@ -42,18 +42,6 @@
     "ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv": [
       "unsigned long long", "address"
     ],
-    "ritual_ZN19QBasicReadWriteLock19describeLockForTSanEP21QReadWriteLockPrivatej": [
-      "unsigned int", "address", "unsigned int"
-    ],
-    "ritual_ZN19QBasicReadWriteLockC1EP21QReadWriteLockPrivate": [
-      "address", "address"
-    ],
-    "ritual_ZN19QBasicReadWriteLock18fastTryLockForReadERP21QReadWriteLockPrivate": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN19QBasicReadWriteLock19fastTryLockForWriteERP21QReadWriteLockPrivate": [
-      "bool", "address", "address"
-    ],
     "ritual_meta_type_QBasicReadWriteLock": ["address"]
   }
 }

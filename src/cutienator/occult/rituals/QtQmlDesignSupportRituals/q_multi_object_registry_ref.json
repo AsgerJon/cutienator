@@ -17,8 +17,6 @@
     "ritual_ZN23QMultiObjectRegistryRef2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN23QMultiObjectRegistryRef6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QMultiObjectRegistryRef6d_funcEv": ["address", "address"],
     "ritual_ZN23QMultiObjectRegistryRefC1EP7QObject": ["address", "address"],
     "ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineP7QObject": [
       "address", "address", "address"

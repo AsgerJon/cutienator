@@ -11,10 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 
@@ -33,10 +31,7 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlStreamAttribute that has a ritual and that
   Python can call so far, 8 names in all: 'namespaceUri', 'name',
   'qualifiedName', 'prefix', 'value', 'isDefault', '__eq__', '__ne__'. It can
-  be made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QXmlStreamAttribute that Python can read are attributes, 5 in all:
-  'm_name', 'm_namespaceUri', 'm_qualifiedName', 'm_value', 'm_isDefault';
-  see the section 'NAMESPACE'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,88 +76,12 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QXmlStreamAttribute, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_name = Field()
-  m_namespaceUri = Field()
-  m_qualifiedName = Field()
-  m_value = Field()
-  m_isDefault = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_name.GET
-  def _getM_name(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_name' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QXmlStreamAttribute. It keeps this object alive while it is held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_name
-    address = self.uglySide.call('ritual_get_19QXmlStreamAttribute6m_name')
-    return QtPrivate.QXmlString._cuteInside(address, self)
-
-  @m_namespaceUri.GET
-  def _getM_namespaceUri(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_namespaceUri' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QXmlStreamAttribute. It keeps this object alive while it is held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_namespaceUri
-    address = self.uglySide.call(
-        'ritual_get_19QXmlStreamAttribute14m_namespaceUri',
-    )
-    return QtPrivate.QXmlString._cuteInside(address, self)
-
-  @m_qualifiedName.GET
-  def _getM_qualifiedName(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_qualifiedName' in place: what it gives stands for
-    the member itself, and a change made through it changes this
-    QXmlStreamAttribute. It keeps this object alive while it is held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_qualifiedName
-    address = self.uglySide.call(
-        'ritual_get_19QXmlStreamAttribute15m_qualifiedName',
-    )
-    return QtPrivate.QXmlString._cuteInside(address, self)
-
-  @m_value.GET
-  def _getM_value(self) -> QtPrivate.QXmlString:
-    """
-    Reads Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_value' in place: what it gives stands for the
-    member itself, and a change made through it changes this
-    QXmlStreamAttribute. It keeps this object alive while it is held.
-    """
-    #  reads the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_value
-    address = self.uglySide.call('ritual_get_19QXmlStreamAttribute7m_value')
-    return QtPrivate.QXmlString._cuteInside(address, self)
-
-  @m_isDefault.GET
-  def _getM_isDefault(self) -> int:
-    """
-    Reads Qt's data member 'uint QXmlStreamAttribute::m_isDefault'.
-    """
-    #  reads the data member uint QXmlStreamAttribute::m_isDefault
-    return self.uglySide.call(
-        'ritual_get_19QXmlStreamAttribute11m_isDefault',
-    )
 
   def namespaceUri(self) -> str:
     """
@@ -257,81 +176,6 @@ class QXmlStreamAttribute(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_name.SET
-  def _setM_name(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_name'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_name', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_name
-    self.uglySide.call(
-        'ritual_set_19QXmlStreamAttribute6m_name', self._valueOf(value),
-    )
-
-  @m_namespaceUri.SET
-  def _setM_namespaceUri(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_namespaceUri'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_namespaceUri', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_namespaceUri
-    self.uglySide.call(
-        'ritual_set_19QXmlStreamAttribute14m_namespaceUri',
-        self._valueOf(value),
-    )
-
-  @m_qualifiedName.SET
-  def _setM_qualifiedName(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_qualifiedName'. Anything but what the member holds
-    is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_qualifiedName', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_qualifiedName
-    self.uglySide.call(
-        'ritual_set_19QXmlStreamAttribute15m_qualifiedName',
-        self._valueOf(value),
-    )
-
-  @m_value.SET
-  def _setM_value(self, value: QtPrivate.QXmlString) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::QXmlString
-    QXmlStreamAttribute::m_value'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.QXmlString):
-      raise TypeException('m_value', value, QtPrivate.QXmlString)
-    #  writes the data member QtPrivate::QXmlString
-    #      QXmlStreamAttribute::m_value
-    self.uglySide.call(
-        'ritual_set_19QXmlStreamAttribute7m_value', self._valueOf(value),
-    )
-
-  @m_isDefault.SET
-  def _setM_isDefault(self, value: int) -> None:
-    """
-    Writes Qt's data member 'uint QXmlStreamAttribute::m_isDefault'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_isDefault', value, int)
-    #  writes the data member uint QXmlStreamAttribute::m_isDefault
-    self.uglySide.call(
-        'ritual_set_19QXmlStreamAttribute11m_isDefault', value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

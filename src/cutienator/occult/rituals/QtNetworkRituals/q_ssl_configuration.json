@@ -173,9 +173,6 @@
     "ritual_ZN17QSslConfiguration17setKeyingMaterialERK5QListI18QSslKeyingMaterialE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QSslConfigurationC1EP24QSslConfigurationPrivate": [
-      "address", "address"
-    ],
     "ritual_drop_QSslConfiguration__QMap_QByteArray_QVariant": [
       "nothing", "address"
     ],

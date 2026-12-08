@@ -144,189 +144,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
 
   #  The classes Qt writes inside QTimeZone, each a class in here as in C++.
 
-  class Data(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QTimeZone::Data: a plain Python object standing in
-    front of one C++ QTimeZone::Data.
-
-    What exists
-    -----------
-
-    Every function of Qt's QTimeZone::Data that has a ritual and that Python
-    can call so far, 2 names in all: 'swap', 'isShort'. It can be made from
-    Python, in 1 way; see '__init__'. The data members of Qt's
-    QTimeZone::Data that Python can read are attributes, 1 in all: 'd'; see
-    the section 'NAMESPACE'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QTimeZone::Data::Data(ShortData sd)': names
-      'QTimeZone::ShortData', which stands beside this class inside
-      'QTimeZone' and cannot be named from here.
-    - Qt's 'QTimeZone::Data::Data(Data &&other)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'Data &QTimeZone::Data::operator=(Data &&other)': assignment:
-      Python binds a name and has no operator for it.
-    - Qt's 'const QTimeZonePrivate *QTimeZone::Data::operator->() const': an
-      operator Python has no name for.
-    - Qt's 'QTimeZonePrivate *QTimeZone::Data::operator->()': an operator
-      Python has no name for.
-    - Qt's 'writes the data member QTimeZonePrivate * QTimeZone::Data::d': a
-      data member of a type Python has no way to hand over yet.
-    - Qt's 'reads the data member ShortData QTimeZone::Data::s': names
-      'QTimeZone::ShortData', which stands beside this class inside
-      'QTimeZone' and cannot be named from here.
-
-    What has no ritual
-    ------------------
-
-    6 of the 14 functions Qt declares: 5 Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file; 1 a
-    template.
-
-    What to expect
-    --------------
-
-    - The C++ QTimeZone::Data is created at the first use, not by
-      'QTimeZone::Data(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - Python never removes the C++ QTimeZone::Data.
-    - Each name of Qt's QTimeZone::Data that has no cute function yet,
-      'serialize', holds a function that raises 'NotImplementedError', and
-      its docstring says why.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QTimeZone::Data'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-    #  The data members of Qt's QTimeZone::Data, each read and written by
-    #  rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    d = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @d.GET
-    def _getD(self) -> Optional[int]:
-      """
-      Reads Qt's data member 'QTimeZonePrivate * QTimeZone::Data::d'.
-      """
-      #  reads the data member QTimeZonePrivate * QTimeZone::Data::d
-      return self.uglySide.call('ritual_get_9QTimeZone4Data1d')
-
-    def isShort(self) -> bool:
-      """
-      Calls Qt's 'bool QTimeZone::Data::isShort() const'.
-
-      Qt's own words: https://doc.qt.io/qt-6/qtimezone-data.html#isShort
-      """
-      #  bool QTimeZone::Data::isShort() const
-      return self.uglySide.call('ritual_ZNK9QTimeZone4Data7isShortEv')
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's 'QTimeZone::Data::Data()', which is
-      called at the first use.
-
-      Qt's own words: https://doc.qt.io/qt-6/qtimezone-data.html#Data
-      """
-      #  QTimeZone::Data::Data()
-      self._noteCreation(QTimeZone.Data, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QTimeZone4DataC1Ev',
-      ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload(THIS)
-    def swap(self, other: QTimeZone.Data) -> None:
-      """
-      Calls Qt's 'void QTimeZone::Data::swap(Data &other)'.
-
-      Qt's own words: https://doc.qt.io/qt-6/qtimezone-data.html#swap
-
-      Parameters
-      ----------
-
-      other : QTimeZone.Data
-        Passed on as the address of its C++ object, which Qt reads and may
-        change: the change is seen in the object.
-      """
-      #  void QTimeZone::Data::swap(Data &other)
-      self.uglySide.call(
-          'ritual_ZN9QTimeZone4Data4swapERS0_', self._addressOf(other),
-      )
-
-    @staticmethod
-    def serialize(*__, **_) -> Never:
-      """
-      Qt's 'QTimeZone::Data::serialize': a template: a pattern and no single
-      function.
-      """
-      raise NotImplementedError(
-          "'QTimeZone.Data.serialize' has no cute function yet. Qt's "
-          "'QTimeZone::Data::serialize': a template: a pattern and no "
-          "single function.")
-
   class OffsetData(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QTimeZone::OffsetData: a plain Python object
@@ -611,269 +428,17 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  class ShortData(CuteMixin, metaclass=MetaCute):
-    """
-    The cute side of Qt's QTimeZone::ShortData: a plain Python object
-    standing in front of one C++ QTimeZone::ShortData.
-
-    C++ hands a QTimeZone::ShortData around as a copy, so every C++
-    QTimeZone::ShortData behind a cute one is Python's own: it is removed, by
-    the ritual named in '__delete_ritual__', when the cute object goes.
-
-    What exists
-    -----------
-
-    Every function of Qt's QTimeZone::ShortData that has a ritual and that
-    Python can call so far, 2 names in all: '__eq__', 'spec'. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QTimeZone::ShortData that Python can read are attributes, 2 in all:
-    'mode', 'offset'; see the section 'NAMESPACE'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QTimeZone::ShortData::~ShortData()': the destructor: Python
-      removes its C++ QTimeZone::ShortData by it, and has no other use for
-      it.
-
-    What to expect
-    --------------
-
-    - The C++ QTimeZone::ShortData is created at the first use, not by
-      'QTimeZone::ShortData(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QTimeZone::ShortData back gives a copy the ritual
-      made for Python, in a new cute QTimeZone::ShortData.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QTimeZone::ShortData'
-
-    #  What C++ makes a QTimeZone::ShortData of, unasked, where a
-    #  QTimeZone::ShortData is taken: the one argument of each constructor Qt
-    #  does not declare 'explicit'. A call given one of these where a
-    #  QTimeZone::ShortData is taken makes one of it; see 'CuteSpace'.
-    __implicit_from__ = ('Qt.TimeSpec',)
-
-    #  Qt's '~QTimeZone::ShortData()'. Naming it makes this a value class:
-    #  Python owns every C++ QTimeZone::ShortData behind a cute one, and
-    #  removes it by this ritual.
-    __delete_ritual__ = 'ritual_ZN9QTimeZone9ShortDataD1Ev'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-    #  The data members of Qt's QTimeZone::ShortData, each read and written
-    #  by rituals of its own. A member that is a value of a class is read in
-    #  place: what reading it gives stands for the member itself, so a change
-    #  made through it changes this object, as in C++. One that cannot be
-    #  changed has no function writing it, and writing it is refused.
-    mode = Field()
-    offset = Field()
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @mode.GET
-    def _getMode(self) -> int:
-      """
-      Reads Qt's data member 'quintptr QTimeZone::ShortData::mode'.
-      """
-      #  reads the data member quintptr QTimeZone::ShortData::mode
-      return self.uglySide.call('ritual_get_9QTimeZone9ShortData4mode')
-
-    @offset.GET
-    def _getOffset(self) -> int:
-      """
-      Reads Qt's data member 'qintptr QTimeZone::ShortData::offset'.
-      """
-      #  reads the data member qintptr QTimeZone::ShortData::offset
-      return self.uglySide.call('ritual_get_9QTimeZone9ShortData6offset')
-
-    def spec(self) -> Qt.TimeSpec:
-      """
-      Calls Qt's 'Qt::TimeSpec QTimeZone::ShortData::spec() const'.
-
-      Qt's own words: https://doc.qt.io/qt-6/qtimezone-shortdata.html#spec
-
-      Returns
-      -------
-
-      Qt.TimeSpec
-        The member standing for the number Qt gave back. For a number Qt
-        gives no name it is the member without a name that
-        'Qt.TimeSpec(number)' gives.
-      """
-      #  Qt::TimeSpec QTimeZone::ShortData::spec() const
-      return Qt.TimeSpec(self.uglySide.call(
-          'ritual_ZNK9QTimeZone9ShortData4specEv',
-      ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @mode.SET
-    def _setMode(self, value: int) -> None:
-      """
-      Writes Qt's data member 'quintptr QTimeZone::ShortData::mode'. Anything
-      but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('mode', value, int)
-      #  writes the data member quintptr QTimeZone::ShortData::mode
-      self.uglySide.call('ritual_set_9QTimeZone9ShortData4mode', value)
-
-    @offset.SET
-    def _setOffset(self, value: int) -> None:
-      """
-      Writes Qt's data member 'qintptr QTimeZone::ShortData::offset'.
-      Anything but what the member holds is refused with 'TypeException'.
-      """
-      if not isinstance(value, int):
-        raise TypeException('offset', value, int)
-      #  writes the data member qintptr QTimeZone::ShortData::offset
-      self.uglySide.call('ritual_set_9QTimeZone9ShortData6offset', value)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> ShortData:
-      """
-      Gives a new QTimeZone::ShortData made by Qt's copy constructor: a C++
-      QTimeZone::ShortData of its own, which Python owns, holding what this
-      one holds.
-      """
-      return QTimeZone.ShortData(self)
-
-    def __deepcopy__(self, memo: dict) -> ShortData:
-      """As '__copy__': C++ copies a QTimeZone::ShortData whole."""
-      return QTimeZone.ShortData(self)
-
-    @overload(THIS)
-    def __eq__(self, rhs: QTimeZone.ShortData) -> bool:
-      """
-      Calls Qt's 'bool operator==(ShortData lhs, ShortData rhs)'.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qtimezone-shortdata.html#operator==
-
-      Parameters
-      ----------
-
-      rhs : QTimeZone.ShortData
-        Passed on as a value: Qt reads the C++ QTimeZone::ShortData, which
-        stays Python's own.
-      """
-      #  bool operator==(ShortData lhs, ShortData rhs)
-      return Rituals.callFrom(
-          'QtCore', 'ritual_ZeqN9QTimeZone9ShortDataES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
-      )
-
-    @overload.fallback
-    def __eq__(self, *args: object) -> object:
-      """
-      Tells Python that no function of this name takes what it was
-      handed, with Python's own word for it. Python then asks the
-      other side of the operator.
-      """
-      return NotImplemented
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload(Qt.TimeSpec)
-    @overload(Qt.TimeSpec, int)
-    def __init__(self, spec: Qt.TimeSpec, secondsAhead: int = 0) -> None:
-      """
-      Notes what was given, for Qt's
-      'QTimeZone::ShortData::ShortData(Qt::TimeSpec spec, int secondsAhead)',
-      which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qtimezone-shortdata.html#ShortData
-
-      Parameters
-      ----------
-
-      spec : Qt.TimeSpec
-        Passed on as its number.
-
-      secondsAhead : int
-        Passed on as it is. May be left out, as in Qt: it is then 0.
-      """
-      #  QTimeZone::ShortData::ShortData(Qt::TimeSpec spec, int secondsAhead)
-      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QTimeZone9ShortDataC1EN2Qt8TimeSpecEi',
-          spec.value, secondsAhead,
-      ))
-
-    @overload(THIS)
-    def __init__(self, other: QTimeZone.ShortData) -> None:
-      """
-      Notes what was given, for Qt's 'QTimeZone::ShortData::ShortData(const
-      QTimeZone::ShortData &other)', which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qtimezone-shortdata.html#ShortData
-
-      Parameters
-      ----------
-
-      other : QTimeZone.ShortData
-        Passed on as a value: Qt reads the C++ QTimeZone::ShortData, which
-        stays Python's own.
-      """
-      #  QTimeZone::ShortData::ShortData(const QTimeZone::ShortData &other)
-      self._noteCreation(QTimeZone.ShortData, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QTimeZone9ShortDataC1ERKS0_',
-          self._valueOf(other),
-      ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Qt's 'QList<QTimeZone::OffsetData>': the list of QTimeZone::OffsetData,
+  #  which 'QList[OffsetData]' gives. It is made here, so that there is one
+  #  as soon as there can be a QTimeZone::OffsetData.
+  QList.createSpecialization(
+      OffsetData, 'value',
+      make='ritual_list_make_QTimeZone__OffsetData',
+      add='ritual_list_add_QTimeZone__OffsetData',
+      size='ritual_list_size_QTimeZone__OffsetData',
+      at='ritual_list_at_QTimeZone__OffsetData',
+      drop='ritual_list_drop_QTimeZone__OffsetData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1217,7 +782,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   #  one argument of each constructor Qt does not declare 'explicit'. A call
   #  given one of these where a QTimeZone is taken makes one of it; see
   #  'CuteSpace'.
-  __implicit_from__ = ('QTimeZone.ShortData', 'QTimeZone.Initialization',)
+  __implicit_from__ = ('QTimeZone.Initialization',)
 
   #  Qt's '~QTimeZone()'. Naming it makes this a value class: Python owns
   #  every C++ QTimeZone behind a cute one, and removes it by this ritual.
@@ -1228,29 +793,12 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QTimeZone, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Data:
-    """
-    Reads Qt's data member 'QTimeZone::Data QTimeZone::d' in place: what it
-    gives stands for the member itself, and a change made through it changes
-    this QTimeZone. It keeps this object alive while it is held.
-    """
-    #  reads the data member Data QTimeZone::d
-    address = self.uglySide.call('ritual_get_9QTimeZone1d')
-    return QTimeZone.Data._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -1706,6 +1254,50 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     )
     return QTimeZone.OffsetData._cuteOwning(address)
 
+  @overload(QDateTime, QDateTime)
+  def transitions(
+      self,
+      fromDateTime: QDateTime,
+      toDateTime: QDateTime,
+  ) -> QList[QTimeZone.OffsetData]:
+    """
+    Calls Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
+    &fromDateTime, const QDateTime &toDateTime) const': the transitions of
+    this zone from the one time to the other, both included, each an
+    'OffsetData'. Written by hand: Qt's 'OffsetDataList' is the cute
+    'QList[QTimeZone.OffsetData]', on rituals of that list written by hand;
+    see '_createOffsetDataList'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#transitions
+
+    Parameters
+    ----------
+
+    fromDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    toDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[QTimeZone.OffsetData]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element read from it is a new cute QTimeZone::OffsetData around a
+      copy, which Python owns. Empty where the zone has no transitions.
+    """
+    kind = QTimeZone._createOffsetDataList()
+    #  OffsetDataList QTimeZone::transitions(const QDateTime &fromDateTime,
+    #      const QDateTime &toDateTime) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QTimeZone11transitionsERK9QDateTimeS2_',
+        self._valueOf(fromDateTime), self._valueOf(toDateTime),
+    )
+    return kind._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1858,26 +1450,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(ShortData)
-  def __init__(self, sd: ShortData) -> None:
-    """
-    Notes what was given, for Qt's 'QTimeZone::QTimeZone(ShortData sd)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#QTimeZone
-
-    Parameters
-    ----------
-
-    sd : ShortData
-      Passed on as a value: Qt reads the C++ QTimeZone::ShortData, which
-      stays Python's own.
-    """
-    #  QTimeZone::QTimeZone(ShortData sd)
-    self._noteCreation(QTimeZone, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QTimeZoneC1ENS_9ShortDataE', self._valueOf(sd),
-    ))
-
   @overload()
   def __init__(self) -> None:
     """
@@ -2028,50 +1600,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         at='ritual_cute_offset_data_list_at',
         drop='ritual_cute_offset_data_list_drop',
     )
-
-  @overload(QDateTime, QDateTime)
-  def transitions(
-      self,
-      fromDateTime: QDateTime,
-      toDateTime: QDateTime,
-  ) -> QList[QTimeZone.OffsetData]:
-    """
-    Calls Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
-    &fromDateTime, const QDateTime &toDateTime) const': the transitions of
-    this zone from the one time to the other, both included, each an
-    'OffsetData'. Written by hand: Qt's 'OffsetDataList' is the cute
-    'QList[QTimeZone.OffsetData]', on rituals of that list written by hand;
-    see '_createOffsetDataList'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#transitions
-
-    Parameters
-    ----------
-
-    fromDateTime : QDateTime
-      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
-      own.
-
-    toDateTime : QDateTime
-      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QList[QTimeZone.OffsetData]
-      A new cute list around the copy Qt gave back. Python owns it. Each
-      element read from it is a new cute QTimeZone::OffsetData around a
-      copy, which Python owns. Empty where the zone has no transitions.
-    """
-    kind = QTimeZone._createOffsetDataList()
-    #  OffsetDataList QTimeZone::transitions(const QDateTime &fromDateTime,
-    #      const QDateTime &toDateTime) const
-    address = self.uglySide.call(
-        'ritual_ZNK9QTimeZone11transitionsERK9QDateTimeS2_',
-        self._valueOf(fromDateTime), self._valueOf(toDateTime),
-    )
-    return kind._cuteOwning(address)
 
 
 #  Qt's 'QTimeZone::OffsetDataList', 'QList<QTimeZone::OffsetData>', which

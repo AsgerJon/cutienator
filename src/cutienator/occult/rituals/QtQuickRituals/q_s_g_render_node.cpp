@@ -4,6 +4,7 @@
 #include <QtQuick/qsgrendernode.h>
 #include <QtCore/qrect.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSGRenderNode that Python can take functions over in. Every QSGRenderNode
 //  Python makes is one. Each function below asks the Python
@@ -60,10 +61,10 @@ public:
   //  StateFlags QSGRenderNode::changedStates() const
   QSGRenderNode::StateFlags changedStates() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall0 call = reinterpret_cast<CuteQSGRenderNodeCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSGRenderNode::StateFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall0 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGRenderNode::StateFlag>::fromInt(cuteGiven);
     }
     return QSGRenderNode::changedStates();
   }
@@ -71,10 +72,10 @@ public:
   //  void QSGRenderNode::prepare()
   void prepare() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall1 call = reinterpret_cast<CuteQSGRenderNodeCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall1 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderNode::prepare();
   }
@@ -82,20 +83,20 @@ public:
   //  void QSGRenderNode::render(const RenderState *state)
   void render(const QSGRenderNode::RenderState *state) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall2 call = reinterpret_cast<CuteQSGRenderNodeCall2>(taken[2]);
-      call(this, state, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall2 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall2>(taken[2]);
+      cuteCall(this, state, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSGRenderNode::releaseResources()
   void releaseResources() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall3 call = reinterpret_cast<CuteQSGRenderNodeCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall3 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderNode::releaseResources();
   }
@@ -103,10 +104,10 @@ public:
   //  RenderingFlags QSGRenderNode::flags() const
   QSGRenderNode::RenderingFlags flags() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall4 call = reinterpret_cast<CuteQSGRenderNodeCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSGRenderNode::RenderingFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall4 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGRenderNode::RenderingFlag>::fromInt(cuteGiven);
     }
     return QSGRenderNode::flags();
   }
@@ -114,10 +115,10 @@ public:
   //  QRectF QSGRenderNode::rect() const
   QRectF rect() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall5 call = reinterpret_cast<CuteQSGRenderNodeCall5>(taken[5]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall5 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall5>(taken[5]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSGRenderNode::rect();
   }
@@ -125,10 +126,10 @@ public:
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall6 call = reinterpret_cast<CuteQSGRenderNodeCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall6 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -136,10 +137,10 @@ public:
   //  void QSGNode::preprocess()
   void preprocess() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSGRenderNodeCall7 call = reinterpret_cast<CuteQSGRenderNodeCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderNodeCall7 cuteCall = reinterpret_cast<CuteQSGRenderNodeCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -231,20 +232,6 @@ qreal ritual_ZNK13QSGRenderNode16inheritedOpacityEv(
   return self->inheritedOpacity();
 }
 
-//  QRhiRenderTarget *QSGRenderNode::renderTarget() const
-extern "C" Q_DECL_EXPORT
-QRhiRenderTarget *ritual_ZNK13QSGRenderNode12renderTargetEv(
-    const QSGRenderNode *self) {
-  return self->renderTarget();
-}
-
-//  QRhiCommandBuffer *QSGRenderNode::commandBuffer() const
-extern "C" Q_DECL_EXPORT
-QRhiCommandBuffer *ritual_ZNK13QSGRenderNode13commandBufferEv(
-    const QSGRenderNode *self) {
-  return self->commandBuffer();
-}
-
 //  a Python function taken by a CuteQSGRenderNode, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -253,6 +240,12 @@ bool ritual_take_QSGRenderNode(
     const char *key,
     void *call) {
   return static_cast<CuteQSGRenderNode *>(self)->take(key, call);
+}
+
+//  the QMetaType of QSGRenderNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGRenderNode() {
+  return new QMetaType(QMetaType::fromType<QSGRenderNode>());
 }
 
 //  StateFlags QSGRenderNode::changedStates() const
@@ -284,34 +277,4 @@ int ritual_own_ZNK13QSGRenderNode5flagsEv(const QSGRenderNode *self) {
 extern "C" Q_DECL_EXPORT
 QRectF *ritual_own_ZNK13QSGRenderNode4rectEv(const QSGRenderNode *self) {
   return new QRectF(self->QSGRenderNode::rect());
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QSGRenderNodePrivate * QSGRenderNode::d
-extern "C" Q_DECL_EXPORT
-QSGRenderNodePrivate *ritual_get_13QSGRenderNode1d(QSGRenderNode *self) {
-  return self->d;
-}
-
-//  writes the data member QSGRenderNodePrivate * QSGRenderNode::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_13QSGRenderNode1d(
-    QSGRenderNode *self,
-    QSGRenderNodePrivate *value) {
-  self->d = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QSGRenderNode, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QSGRenderNode() {
-  return new QMetaType(QMetaType::fromType<QSGRenderNode>());
 }

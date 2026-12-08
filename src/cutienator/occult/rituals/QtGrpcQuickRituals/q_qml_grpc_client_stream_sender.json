@@ -24,10 +24,6 @@
     "ritual_ZNK26QQmlGrpcClientStreamSender16writeMessageImplERK16QProtobufMessage": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN26QQmlGrpcClientStreamSender6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QQmlGrpcClientStreamSender6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QQmlGrpcClientStreamSender": [
       "bool", "address", "chars", "address"
     ],

@@ -249,28 +249,8 @@ void ritual_ZN13Qt3DAnimation18QMorphingAnimation13easingChangedERK12QEasingCurv
   self->easingChanged(*easing);
 }
 
-//  void Qt3DAnimation::QMorphingAnimation::updateAnimation(float position)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13Qt3DAnimation18QMorphingAnimation15updateAnimationEf(
-    Qt3DAnimation::QMorphingAnimation *self,
-    float position) {
-  self->updateAnimation(position);
-}
 
-//  QMorphingAnimationPrivate *Qt3DAnimation::QMorphingAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QMorphingAnimationPrivate *ritual_ZN13Qt3DAnimation18QMorphingAnimation6d_funcEv(
-    Qt3DAnimation::QMorphingAnimation *self) {
-  return self->d_func();
-}
 
-//  const QMorphingAnimationPrivate
-//      *Qt3DAnimation::QMorphingAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QMorphingAnimationPrivate *ritual_ZNK13Qt3DAnimation18QMorphingAnimation6d_funcEv(
-    const Qt3DAnimation::QMorphingAnimation *self) {
-  return self->d_func();
-}
 
 //  a QVector<float> a ritual of Qt3DAnimation::QMorphingAnimation gave
 extern "C" Q_DECL_EXPORT

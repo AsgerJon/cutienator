@@ -23,8 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QAudioBufferInput, QAudioInput, QAudioOutput, QCamera
-  from . import QImageCapture, QMediaCaptureSessionPrivate, QMediaRecorder
-  from . import QPlatformMediaCaptureSession, QScreenCapture
+  from . import QImageCapture, QMediaRecorder, QScreenCapture
   from . import QVideoFrameInput, QVideoSink, QWindowCapture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -186,26 +185,12 @@ class QMediaCaptureSession(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QMediaCaptureSession, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QMediaCaptureSession::unused'.
-    """
-    #  reads the data member void * QMediaCaptureSession::unused
-    return self.uglySide.call('ritual_get_20QMediaCaptureSession6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -393,29 +378,6 @@ class QMediaCaptureSession(QObject):
     from . import QAudioOutput
     return QAudioOutput._cuteAt(address)
 
-  def platformSession(self) -> Optional[QPlatformMediaCaptureSession]:
-    """
-    Calls Qt's 'QPlatformMediaCaptureSession
-    *QMediaCaptureSession::platformSession() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qmediacapturesession.html#platformSession
-
-    Returns
-    -------
-
-    Optional[QPlatformMediaCaptureSession]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformMediaCaptureSession *QMediaCaptureSession::platformSession()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QMediaCaptureSession15platformSessionEv',
-    )
-    from . import QPlatformMediaCaptureSession
-    return QPlatformMediaCaptureSession._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,7 +472,7 @@ class QMediaCaptureSession(QObject):
     #  void QMediaCaptureSession::setNativeVideoSource(QObject *videoSource)
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession20setNativeVideoSourceEP7QObject',
-        self._addressOf(videoSource, 'QObject'),
+        self._addressOf(videoSource),
     )
 
   @overload(QImageCapture)
@@ -659,7 +621,7 @@ class QMediaCaptureSession(QObject):
     #  void QMediaCaptureSession::setVideoOutput(QObject *output)
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession14setVideoOutputEP7QObject',
-        self._addressOf(output, 'QObject'),
+        self._addressOf(output),
     )
 
   @overload(QVideoSink)
@@ -741,7 +703,7 @@ class QMediaCaptureSession(QObject):
     #  QMediaCaptureSession::QMediaCaptureSession(QObject *parent)
     self._noteCreation(QMediaCaptureSession, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QMediaCaptureSessionC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,24 +936,6 @@ class QMediaCaptureSession(QObject):
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession18audioOutputChangedEv',
     )
-
-  def d_func(self) -> Optional[QMediaCaptureSessionPrivate]:
-    """
-    Calls Qt's 'QMediaCaptureSessionPrivate *QMediaCaptureSession::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmediacapturesession.html#d_func
-
-    Returns
-    -------
-
-    Optional[QMediaCaptureSessionPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMediaCaptureSessionPrivate *QMediaCaptureSession::d_func()
-    address = self.uglySide.call('ritual_ZN20QMediaCaptureSession6d_funcEv')
-    from . import QMediaCaptureSessionPrivate
-    return QMediaCaptureSessionPrivate._cuteAt(address)
 
   #  The classes Qt writes 'setObject' for, as Qt names them, and for each
   #  the function of Qt that calls the template for it (by hand,

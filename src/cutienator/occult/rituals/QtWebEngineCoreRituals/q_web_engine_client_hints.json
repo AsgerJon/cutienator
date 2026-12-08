@@ -71,9 +71,6 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZN21QWebEngineClientHints8resetAllEv": ["nothing", "address"],
-    "ritual_ZN21QWebEngineClientHintsC1EPN15QtWebEngineCore14ProfileAdapterE": [
-      "address", "address"
-    ],
     "ritual_take_QWebEngineClientHints": [
       "bool", "address", "chars", "address"
     ],

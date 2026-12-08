@@ -18,11 +18,7 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QWebViewLoadingInfo',
     'QWebViewSettings',
-    'QWebViewSettingsPrivate',
     'QWebView',
-    'QWebViewPlugin',
-    'QWebViewPrivate',
-    'QWebViewFactory',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,38 +26,26 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_web_view_loading_info import QWebViewLoadingInfo
   from ._q_web_view_settings import QWebViewSettings
-  from ._q_web_view_settings_private import QWebViewSettingsPrivate
   from ._q_web_view import QWebView
-  from ._q_web_view_plugin import QWebViewPlugin
-  from ._q_web_view_private import QWebViewPrivate
-  from . import QWebViewFactory
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QWebViewLoadingInfo': '_q_web_view_loading_info',
       'QWebViewSettings': '_q_web_view_settings',
-      'QWebViewSettingsPrivate': '_q_web_view_settings_private',
       'QWebView': '_q_web_view',
-      'QWebViewPlugin': '_q_web_view_plugin',
-      'QWebViewPrivate': '_q_web_view_private',
   }
-  #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QWebViewFactory',)
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_web_view_factory__loading_info',
-       'LoadingInfo'):
-          'QWebViewFactory.LoadingInfo',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWebView import QWebViewPrivate'. Python calls
+    as by 'from cutienator.QtWebView import QWebView'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.
@@ -72,10 +56,6 @@ else:
     AttributeError
       The part has no class of that name.
     """
-    if name in __space_packages__:
-      value = importlib.import_module('.%s' % name, __name__)
-      globals()[name] = value
-      return value
     try:
       fileName = __class_files__[name]
     except KeyError:

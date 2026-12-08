@@ -22,13 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QCapturableWindow, QMediaCaptureSession
-  from . import QPlatformSurfaceCapture, QWindowCapturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCapturableWindow = WAIT['QCapturableWindow']
-  QMediaCaptureSession = WAIT['QMediaCaptureSession']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,13 +45,12 @@ class QWindowCapture(QObject):
   -----------
 
   Every function of Qt's QWindowCapture that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'capturableWindows',
+  call so far, 19 names in all: 'metaObject', 'tr', 'capturableWindows',
   'captureSession', 'setWindow', 'window', 'isActive', 'error',
   'errorString', 'setMaximumFrameRate', 'maximumFrameRate', 'setActive',
   'start', 'stop', 'activeChanged', 'windowChanged', 'errorChanged',
-  'errorOccurred', 'maximumFrameRateChanged', 'setCaptureSession',
-  'platformWindowCapture', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'errorOccurred', 'maximumFrameRateChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,13 +61,11 @@ class QWindowCapture(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWindowCapture::~QWindowCapture()': the destructor: Python never
     removes a C++ QWindowCapture.
-  - Qt's 'const QWindowCapturePrivate *QWindowCapture::d_func() const': takes
-    in Python what 'QWindowCapturePrivate *QWindowCapture::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 31 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -324,28 +319,6 @@ class QWindowCapture(QObject):
     found = ctypes.c_double.from_address(address).value
     return found
 
-  def platformWindowCapture(self) -> Optional[QPlatformSurfaceCapture]:
-    """
-    Calls Qt's 'QPlatformSurfaceCapture
-    *QWindowCapture::platformWindowCapture() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowcapture.html#platformWindowCapture
-
-    Returns
-    -------
-
-    Optional[QPlatformSurfaceCapture]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPlatformSurfaceCapture *QWindowCapture::platformWindowCapture() const
-    address = self.uglySide.call(
-        'ritual_ZNK14QWindowCapture21platformWindowCaptureEv',
-    )
-    from . import QPlatformSurfaceCapture
-    return QPlatformSurfaceCapture._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,34 +384,6 @@ class QWindowCapture(QObject):
     #  void QWindowCapture::setActive(bool active)
     self.uglySide.call('ritual_ZN14QWindowCapture9setActiveEb', active)
 
-  @overload(QMediaCaptureSession)
-  @overload(NoneType)
-  def setCaptureSession(
-      self,
-      captureSession: Optional[QMediaCaptureSession],
-  ) -> None:
-    """
-    Calls Qt's 'void QWindowCapture::setCaptureSession(QMediaCaptureSession
-    *captureSession)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwindowcapture.html#setCaptureSession
-
-    Parameters
-    ----------
-
-    captureSession : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWindowCapture::setCaptureSession(QMediaCaptureSession
-    #      *captureSession)
-    self.uglySide.call(
-        'ritual_ZN14QWindowCapture17setCaptureSessionEP20QMediaCaptureSessi'
-        'on',
-        self._addressOf(captureSession),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,7 +416,7 @@ class QWindowCapture(QObject):
     #  QWindowCapture::QWindowCapture(QObject *parent)
     self._noteCreation(QWindowCapture, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QWindowCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,21 +538,3 @@ class QWindowCapture(QObject):
     self.uglySide.call(
         'ritual_ZN14QWindowCapture23maximumFrameRateChangedEv',
     )
-
-  def d_func(self) -> Optional[QWindowCapturePrivate]:
-    """
-    Calls Qt's 'QWindowCapturePrivate *QWindowCapture::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwindowcapture.html#d_func
-
-    Returns
-    -------
-
-    Optional[QWindowCapturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QWindowCapturePrivate *QWindowCapture::d_func()
-    address = self.uglySide.call('ritual_ZN14QWindowCapture6d_funcEv')
-    from . import QWindowCapturePrivate
-    return QWindowCapturePrivate._cuteAt(address)

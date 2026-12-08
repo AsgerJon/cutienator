@@ -345,20 +345,6 @@ QString *ritual_ZN19QScxmlNullDataModel2trEPKcS1_i(
   return new QString(QScxmlNullDataModel::tr(s, c, n));
 }
 
-//  QScxmlNullDataModelPrivate *QScxmlNullDataModel::d_func()
-extern "C" Q_DECL_EXPORT
-QScxmlNullDataModelPrivate *ritual_ZN19QScxmlNullDataModel6d_funcEv(
-    QScxmlNullDataModel *self) {
-  return self->d_func();
-}
-
-//  const QScxmlNullDataModelPrivate *QScxmlNullDataModel::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScxmlNullDataModelPrivate *ritual_ZNK19QScxmlNullDataModel6d_funcEv(
-    const QScxmlNullDataModel *self) {
-  return self->d_func();
-}
-
 //  QScxmlNullDataModel::QScxmlNullDataModel(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QScxmlNullDataModel *ritual_ZN19QScxmlNullDataModelC1EP7QObject(
@@ -506,6 +492,14 @@ const QMetaObject *ritual_method_list_QScxmlNullDataModel() {
   return &QScxmlNullDataModel::staticMetaObject;
 }
 
+//  bool QScxmlNullDataModel::setup(const QVariantMap &initialDataValues)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE(
+    QScxmlNullDataModel *self,
+    const QMap<QString, QVariant> *initialDataValues) {
+  return self->QScxmlNullDataModel::setup(*initialDataValues);
+}
+
 //  void QScxmlNullDataModel::setScxmlEvent(const QScxmlEvent &event)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QScxmlNullDataModel13setScxmlEventERK11QScxmlEvent(
@@ -542,16 +536,4 @@ bool ritual_own_ZN19QScxmlNullDataModel16setScxmlPropertyERK7QStringRK8QVariantS
       *name,
       *value,
       *context);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  bool QScxmlNullDataModel::setup(const QVariantMap &initialDataValues)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE(
-    QScxmlNullDataModel *self,
-    const QMap<QString, QVariant> *initialDataValues) {
-  return self->QScxmlNullDataModel::setup(*initialDataValues);
 }

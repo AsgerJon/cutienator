@@ -237,10 +237,8 @@ class TestStubsByHandG17QtHelpMore(BaseTest):
       return 'impl %d' % number
 
     handler = server.createRouteHandler(server, page, (int,))
-    slot = server._createCallableObject(
-        None, handler, ('match', 'request', 'responder'))
     return QHttpServerRouterRule(
-        path, QHttpServerRequest.Method.Get, server, slot)
+        path, QHttpServerRequest.Method.Get, server, handler)
 
   def test_create_path_regexp(self) -> None:
     """Qt's answer for types that fill the path and for types that do

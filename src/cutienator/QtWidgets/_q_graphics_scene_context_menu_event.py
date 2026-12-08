@@ -18,8 +18,6 @@ from ..QtCore import Qt, QEvent
 from . import QGraphicsSceneEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QPoint, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,9 +40,9 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   -----------
 
   Every function of Qt's QGraphicsSceneContextMenuEvent that has a ritual and
-  that Python can call so far, 11 names in all: 'pos', 'setPos', 'scenePos',
+  that Python can call so far, 10 names in all: 'pos', 'setPos', 'scenePos',
   'setScenePos', 'screenPos', 'setScreenPos', 'modifiers', 'setModifiers',
-  'reason', 'setReason', 'd_func'. It can be made from Python, in 1 way; see
+  'reason', 'setReason'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -53,15 +51,11 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   - Qt's 'QGraphicsSceneContextMenuEvent::~QGraphicsSceneContextMenuEvent()':
     the destructor: Python never removes a C++
     QGraphicsSceneContextMenuEvent.
-  - Qt's 'const QGraphicsSceneContextMenuEventPrivate
-    *QGraphicsSceneContextMenuEvent::d_func() const': takes in Python what
-    'QGraphicsSceneContextMenuEventPrivate
-    *QGraphicsSceneContextMenuEvent::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 forbidden.
+  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -241,7 +235,7 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneContextMenuEvent::setPos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN30QGraphicsSceneContextMenuEvent6setPosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPointF)
@@ -263,7 +257,7 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
     #  void QGraphicsSceneContextMenuEvent::setScenePos(const QPointF &pos)
     self.uglySide.call(
         'ritual_ZN30QGraphicsSceneContextMenuEvent11setScenePosERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        self._valueOf(pos),
     )
 
   @overload(QPoint)
@@ -392,24 +386,3 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGraphicsSceneContextMenuEventPrivate
-    *QGraphicsSceneContextMenuEvent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsscenecontextmenuevent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGraphicsSceneContextMenuEventPrivate *',
-      as a number; None when Qt gave back no address.
-    """
-    #  QGraphicsSceneContextMenuEventPrivate
-    #      *QGraphicsSceneContextMenuEvent::d_func()
-    return self.uglySide.call(
-        'ritual_ZN30QGraphicsSceneContextMenuEvent6d_funcEv',
-    )

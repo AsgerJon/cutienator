@@ -10,8 +10,6 @@
       "address", "address", "chars"
     ],
     "ritual_ZN13QOpcUaKeyPair2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QOpcUaKeyPair6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QOpcUaKeyPair6d_funcEv": ["address", "address"],
     "ritual_ZN13QOpcUaKeyPairC1EP7QObject": ["address", "address"],
     "ritual_ZN13QOpcUaKeyPairD1Ev": ["nothing", "address"],
     "ritual_ZN13QOpcUaKeyPair15loadFromPemDataERK10QByteArray": [

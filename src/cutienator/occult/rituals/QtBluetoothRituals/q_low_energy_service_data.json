@@ -43,9 +43,6 @@
     "ritual_ZN21QLowEnergyServiceData4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QLowEnergyServiceData6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
     "ritual_meta_type_QLowEnergyServiceData": ["address"]
   }
 }

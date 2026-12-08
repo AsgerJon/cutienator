@@ -46,9 +46,8 @@ class QQmlGrpcClientStreamSender(QObject):
   -----------
 
   Every function of Qt's QQmlGrpcClientStreamSender that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'writeMessageImpl', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'writeMessageImpl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +58,11 @@ class QQmlGrpcClientStreamSender(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcClientStreamSender::~QQmlGrpcClientStreamSender()': the
     destructor: Python never removes a C++ QQmlGrpcClientStreamSender.
-  - Qt's 'const QQmlGrpcClientStreamSenderPrivate
-    *QQmlGrpcClientStreamSender::d_func() const': takes in Python what
-    'QQmlGrpcClientStreamSenderPrivate *QQmlGrpcClientStreamSender::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  6 of the 15 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 15 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -232,7 +227,7 @@ class QQmlGrpcClientStreamSender(QObject):
         'QtGrpcQuick',
         'ritual_ZN26QQmlGrpcClientStreamSenderC1EP17QGrpcClientStreamP7QObj'
         'ect',
-        self._addressOf(stream), self._addressOf(parent, 'QObject'),
+        self._addressOf(stream), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,25 +272,4 @@ class QQmlGrpcClientStreamSender(QObject):
         'ritual_ZNK26QQmlGrpcClientStreamSender16writeMessageImplERK16QProt'
         'obufMessage',
         self._valueOf(message),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QQmlGrpcClientStreamSenderPrivate
-    *QQmlGrpcClientStreamSender::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqmlgrpcclientstreamsender.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QQmlGrpcClientStreamSenderPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QQmlGrpcClientStreamSenderPrivate
-    #      *QQmlGrpcClientStreamSender::d_func()
-    return self.uglySide.call(
-        'ritual_ZN26QQmlGrpcClientStreamSender6d_funcEv',
     )

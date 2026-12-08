@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN11QQmlContext2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN11QQmlContext6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QQmlContext6d_funcEv": ["address", "address"],
     "ritual_ZN11QQmlContextC1EP10QQmlEngineP7QObject": [
       "address", "address", "address"
     ],
@@ -62,12 +60,6 @@
     "ritual_ZNK11QQmlContext7baseUrlEv": ["address", "address"],
     "ritual_ZNK11QQmlContext14importedScriptERK7QString": [
       "address", "address", "text"
-    ],
-    "ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN11QQmlContextC1EP10QQmlEngineb": [
-      "address", "address", "bool"
     ],
     "ritual_take_QQmlContext": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQmlContext": ["address"],

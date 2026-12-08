@@ -15,7 +15,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,12 +45,12 @@ class QGoochMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QGoochMaterial that has a ritual and
-  that Python can call so far, 24 names in all: 'metaObject', 'tr',
+  that Python can call so far, 23 names in all: 'metaObject', 'tr',
   'diffuse', 'specular', 'cool', 'warm', 'alpha', 'beta', 'shininess',
   'setDiffuse', 'setSpecular', 'setCool', 'setWarm', 'setAlpha', 'setBeta',
   'setShininess', 'diffuseChanged', 'specularChanged', 'coolChanged',
-  'warmChanged', 'alphaChanged', 'betaChanged', 'shininessChanged', 'd_func'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'warmChanged', 'alphaChanged', 'betaChanged', 'shininessChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,14 +61,11 @@ class QGoochMaterial(Qt3DRender.QMaterial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QGoochMaterial::~QGoochMaterial()': the destructor:
     Python never removes a C++ Qt3DExtras::QGoochMaterial.
-  - Qt's 'const QGoochMaterialPrivate *Qt3DExtras::QGoochMaterial::d_func()
-    const': takes in Python what 'QGoochMaterialPrivate
-    *Qt3DExtras::QGoochMaterial::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 not a gap.
+  5 of the 32 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -492,42 +488,6 @@ class QGoochMaterial(Qt3DRender.QMaterial):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QGoochMaterialPrivate'])
-  @overload(WAIT['Qt3DExtras.QGoochMaterialPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QGoochMaterialPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QGoochMaterialPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QGoochMaterial::QGoochMaterial(QGoochMaterialPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qgoochmaterial.html#QGoochMaterial
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QGoochMaterialPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QGoochMaterial::QGoochMaterial(QGoochMaterialPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QGoochMaterial, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras14QGoochMaterialC1ERNS_21QGoochMaterialPrivat'
-        'eEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -695,23 +655,3 @@ class QGoochMaterial(Qt3DRender.QMaterial):
         'ritual_ZN10Qt3DExtras14QGoochMaterial16shininessChangedEf',
         shininess,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QGoochMaterialPrivate]:
-    """
-    Calls Qt's 'QGoochMaterialPrivate *Qt3DExtras::QGoochMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qgoochmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QGoochMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGoochMaterialPrivate *Qt3DExtras::QGoochMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras14QGoochMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QGoochMaterialPrivate._cuteAt(address)

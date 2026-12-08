@@ -6,9 +6,7 @@
 #include <QtWidgets/qitemdelegate.h>
 #include <QtCore/qstring.h>
 #include <QtWidgets/qstyleoption.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qpixmap.h>
@@ -917,20 +915,6 @@ QRect *ritual_ZNK13QItemDelegate13textRectangleEP8QPainterRK5QRectRK5QFontRK7QSt
     const QFont *font,
     const QString *text) {
   return new QRect(self->textRectangle(painter, *rect, *font, *text));
-}
-
-//  QItemDelegatePrivate *QItemDelegate::d_func()
-extern "C" Q_DECL_EXPORT
-QItemDelegatePrivate *ritual_ZN13QItemDelegate6d_funcEv(
-    QItemDelegate *self) {
-  return self->d_func();
-}
-
-//  const QItemDelegatePrivate *QItemDelegate::d_func() const
-extern "C" Q_DECL_EXPORT
-const QItemDelegatePrivate *ritual_ZNK13QItemDelegate6d_funcEv(
-    const QItemDelegate *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQItemDelegate, for the function named by

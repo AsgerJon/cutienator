@@ -13,12 +13,6 @@
     "ritual_ZN16QEventLoopLocker4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK16QEventLoopLocker4typeEv": ["unsigned long long", "address"],
-    "ritual_ZNK16QEventLoopLocker7pointerEv": ["address", "address"],
-    "ritual_get_16QEventLoopLocker1p": ["unsigned long long", "address"],
-    "ritual_set_16QEventLoopLocker1p": [
-      "nothing", "address", "unsigned long long"
-    ],
     "ritual_meta_type_QEventLoopLocker": ["address"]
   }
 }

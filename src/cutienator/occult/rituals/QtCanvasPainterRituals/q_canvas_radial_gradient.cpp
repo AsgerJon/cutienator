@@ -223,12 +223,6 @@ void ritual_ZN21QCanvasRadialGradient14setInnerRadiusEd(
   self->setInnerRadius(radius);
 }
 
-//  QCanvasRadialGradient::QCanvasRadialGradient(const QCanvasBrush &brush)
-extern "C" Q_DECL_EXPORT
-QCanvasRadialGradient *ritual_ZN21QCanvasRadialGradientC1ERK12QCanvasBrush(
-    const QCanvasBrush *brush) {
-  return new QCanvasRadialGradient(*brush);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

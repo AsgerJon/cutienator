@@ -5,8 +5,6 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN19QHttpServerResponse6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QHttpServerResponse6d_funcEv": ["address", "address"],
     "ritual_ZN19QHttpServerResponseC1EOS_": ["address", "address"],
     "ritual_ZN19QHttpServerResponseaSEOS_": [
       "address", "address", "address"
@@ -55,13 +53,9 @@
     "ritual_ZN19QHttpServerResponse10setHeadersEO12QHttpHeaders": [
       "nothing", "address", "address"
     ],
+    "ritual_meta_type_QHttpServerResponse": ["address"],
     "ritual_drop_QHttpServerResponse__QHttpServerResponse": [
       "nothing", "address"
-    ],
-    "ritual_get_19QHttpServerResponse5d_ptr": ["address", "address"],
-    "ritual_set_19QHttpServerResponse5d_ptr": [
-      "nothing", "address", "address"
-    ],
-    "ritual_meta_type_QHttpServerResponse": ["address"]
+    ]
   }
 }

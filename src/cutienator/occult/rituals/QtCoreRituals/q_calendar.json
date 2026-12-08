@@ -55,10 +55,8 @@
       "text", "address", "text", "address", "address", "address", "address"
     ],
     "ritual_ZN9QCalendar18availableCalendarsEv": ["address"],
-    "ritual_ZN9QCalendarD1Ev": ["nothing", "address"],
     "ritual_ZN9QCalendarC1ERKS_": ["address", "address"],
-    "ritual_get_9QCalendar5d_ptr": ["address", "address"],
-    "ritual_set_9QCalendar5d_ptr": ["nothing", "address", "address"],
+    "ritual_ZN9QCalendarD1Ev": ["nothing", "address"],
     "ritual_meta_type_QCalendar": ["address"],
     "ritual_method_list_QCalendar": ["address"]
   }

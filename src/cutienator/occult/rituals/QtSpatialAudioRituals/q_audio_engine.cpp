@@ -85,10 +85,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAudioEngineCall0 call = reinterpret_cast<CuteQAudioEngineCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall0 cuteCall = reinterpret_cast<CuteQAudioEngineCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -98,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAudioEngineCall1 call = reinterpret_cast<CuteQAudioEngineCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall1 cuteCall = reinterpret_cast<CuteQAudioEngineCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -111,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAudioEngineCall2 call = reinterpret_cast<CuteQAudioEngineCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall2 cuteCall = reinterpret_cast<CuteQAudioEngineCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -124,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAudioEngineCall3 call = reinterpret_cast<CuteQAudioEngineCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall3 cuteCall = reinterpret_cast<CuteQAudioEngineCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -137,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAudioEngineCall4 call = reinterpret_cast<CuteQAudioEngineCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall4 cuteCall = reinterpret_cast<CuteQAudioEngineCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -150,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAudioEngineCall5 call = reinterpret_cast<CuteQAudioEngineCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall5 cuteCall = reinterpret_cast<CuteQAudioEngineCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -163,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAudioEngineCall6 call = reinterpret_cast<CuteQAudioEngineCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioEngineCall6 cuteCall = reinterpret_cast<CuteQAudioEngineCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -426,19 +426,6 @@ void ritual_ZN12QAudioEngine6resumeEv(QAudioEngine *self) {
   self->resume();
 }
 
-//  QAudioEnginePrivate *QAudioEngine::d_func()
-extern "C" Q_DECL_EXPORT
-QAudioEnginePrivate *ritual_ZN12QAudioEngine6d_funcEv(QAudioEngine *self) {
-  return self->d_func();
-}
-
-//  const QAudioEnginePrivate *QAudioEngine::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAudioEnginePrivate *ritual_ZNK12QAudioEngine6d_funcEv(
-    const QAudioEngine *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAudioEngine, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -454,20 +441,4 @@ bool ritual_take_QAudioEngine(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QAudioEngine() {
   return &QAudioEngine::staticMetaObject;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member void * QAudioEngine::unused
-extern "C" Q_DECL_EXPORT
-void *ritual_get_12QAudioEngine6unused(QAudioEngine *self) {
-  return self->unused;
-}
-
-//  writes the data member void * QAudioEngine::unused
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QAudioEngine6unused(QAudioEngine *self, void *value) {
-  self->unused = value;
 }

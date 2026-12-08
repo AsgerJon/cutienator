@@ -19,34 +19,8 @@
     "ritual_ZNK19QXmlStreamAttribute9isDefaultEv": ["bool", "address"],
     "ritual_ZeqRK19QXmlStreamAttributeS1_": ["bool", "address", "address"],
     "ritual_ZneRK19QXmlStreamAttributeS1_": ["bool", "address", "address"],
-    "ritual_ZN19QXmlStreamAttributeD1Ev": ["nothing", "address"],
     "ritual_ZN19QXmlStreamAttributeC1ERKS_": ["address", "address"],
-    "ritual_get_19QXmlStreamAttribute6m_name": ["address", "address"],
-    "ritual_set_19QXmlStreamAttribute6m_name": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QXmlStreamAttribute14m_namespaceUri": [
-      "address", "address"
-    ],
-    "ritual_set_19QXmlStreamAttribute14m_namespaceUri": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QXmlStreamAttribute15m_qualifiedName": [
-      "address", "address"
-    ],
-    "ritual_set_19QXmlStreamAttribute15m_qualifiedName": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QXmlStreamAttribute7m_value": ["address", "address"],
-    "ritual_set_19QXmlStreamAttribute7m_value": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_19QXmlStreamAttribute11m_isDefault": [
-      "unsigned int", "address"
-    ],
-    "ritual_set_19QXmlStreamAttribute11m_isDefault": [
-      "nothing", "address", "unsigned int"
-    ],
+    "ritual_ZN19QXmlStreamAttributeD1Ev": ["nothing", "address"],
     "ritual_meta_type_QXmlStreamAttribute": ["address"]
   }
 }

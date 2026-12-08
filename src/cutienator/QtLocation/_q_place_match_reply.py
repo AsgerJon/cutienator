@@ -45,9 +45,9 @@ class QPlaceMatchReply(QPlaceReply):
   -----------
 
   Every function of Qt's QPlaceMatchReply that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'type', 'places',
-  'request', 'setPlaces', 'setRequest', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'type', 'places',
+  'request', 'setPlaces', 'setRequest'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +58,11 @@ class QPlaceMatchReply(QPlaceReply):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlaceMatchReply::~QPlaceMatchReply()': the destructor: Python
     never removes a C++ QPlaceMatchReply.
-  - Qt's 'const QPlaceMatchReplyPrivate *QPlaceMatchReply::d_func() const':
-    takes in Python what 'QPlaceMatchReplyPrivate
-    *QPlaceMatchReply::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 17 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -311,7 +308,7 @@ class QPlaceMatchReply(QPlaceReply):
     #  QPlaceMatchReply::QPlaceMatchReply(QObject *parent)
     self._noteCreation(QPlaceMatchReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QPlaceMatchReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,19 +330,3 @@ class QPlaceMatchReply(QPlaceReply):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPlaceMatchReplyPrivate *QPlaceMatchReply::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplacematchreply.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPlaceMatchReplyPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QPlaceMatchReplyPrivate *QPlaceMatchReply::d_func()
-    return self.uglySide.call('ritual_ZN16QPlaceMatchReply6d_funcEv')

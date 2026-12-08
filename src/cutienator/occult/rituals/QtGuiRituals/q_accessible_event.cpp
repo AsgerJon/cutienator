@@ -4,6 +4,7 @@
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleEvent that Python can take functions over in. Every QAccessibleEvent
 //  Python makes is one. Each function below asks the Python
@@ -30,10 +31,10 @@ public:
   //  QAccessibleInterface *QAccessibleEvent::accessibleInterface() const
   QAccessibleInterface *accessibleInterface() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleEventCall0 call = reinterpret_cast<CuteQAccessibleEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleEventCall0 cuteCall = reinterpret_cast<CuteQAccessibleEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleEvent::accessibleInterface();
   }
@@ -105,31 +106,6 @@ QAccessibleInterface *ritual_ZNK16QAccessibleEvent19accessibleInterfaceEv(
   return self->accessibleInterface();
 }
 
-//  a Python function taken by a CuteQAccessibleEvent, for the function named
-//      by the key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QAccessibleEvent(
-    QAccessibleEvent *self,
-    const char *key,
-    void *call) {
-  return static_cast<CuteQAccessibleEvent *>(self)->take(key, call);
-}
-
-//  QAccessibleInterface *QAccessibleEvent::accessibleInterface() const
-extern "C" Q_DECL_EXPORT
-QAccessibleInterface *ritual_own_ZNK16QAccessibleEvent19accessibleInterfaceEv(
-    const QAccessibleEvent *self) {
-  return self->QAccessibleEvent::accessibleInterface();
-}
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(accessibility)
-
 //  reads the data member QAccessible::Event QAccessibleEvent::m_type
 extern "C" Q_DECL_EXPORT
 QAccessible::Event ritual_get_16QAccessibleEvent6m_type(
@@ -159,20 +135,27 @@ void ritual_set_16QAccessibleEvent8m_object(
   self->m_object = value;
 }
 
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
+//  a Python function taken by a CuteQAccessibleEvent, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAccessibleEvent(
+    QAccessibleEvent *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAccessibleEvent *>(self)->take(key, call);
+}
 
 //  the QMetaType of QAccessibleEvent, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QAccessibleEvent() {
   return new QMetaType(QMetaType::fromType<QAccessibleEvent>());
+}
+
+//  QAccessibleInterface *QAccessibleEvent::accessibleInterface() const
+extern "C" Q_DECL_EXPORT
+QAccessibleInterface *ritual_own_ZNK16QAccessibleEvent19accessibleInterfaceEv(
+    const QAccessibleEvent *self) {
+  return self->QAccessibleEvent::accessibleInterface();
 }
 
 #endif  // QT_CONFIG(accessibility)

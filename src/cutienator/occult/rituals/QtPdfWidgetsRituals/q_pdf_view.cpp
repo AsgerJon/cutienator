@@ -6,6 +6,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmargins.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1379,18 +1380,6 @@ void ritual_ZN8QPdfView10wheelEventEP11QWheelEvent(
     QPdfView *self,
     QWheelEvent *event) {
   self->wheelEvent(event);
-}
-
-//  QPdfViewPrivate *QPdfView::d_func()
-extern "C" Q_DECL_EXPORT
-QPdfViewPrivate *ritual_ZN8QPdfView6d_funcEv(QPdfView *self) {
-  return self->d_func();
-}
-
-//  const QPdfViewPrivate *QPdfView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QPdfViewPrivate *ritual_ZNK8QPdfView6d_funcEv(const QPdfView *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQPdfView, for the function named by the

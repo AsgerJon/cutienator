@@ -91,8 +91,6 @@
     "ritual_ZN14QStyleKitStyle23customThemeNamesChangedERK5QListI7QStringE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QStyleKitStyle6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QStyleKitStyle6d_funcEv": ["address", "address"],
     "ritual_take_QStyleKitStyle": ["bool", "address", "chars", "address"],
     "ritual_method_list_QStyleKitStyle": ["address"],
     "ritual_own_ZNK14QStyleKitStyle13drawPrimitiveEN6QStyle16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget": [
@@ -131,6 +129,9 @@
     "ritual_own_ZN14QStyleKitStyle6polishEP12QApplication": [
       "nothing", "address", "address"
     ],
+    "ritual_own_ZN14QStyleKitStyle6polishER8QPalette": [
+      "nothing", "address", "address"
+    ],
     "ritual_own_ZN14QStyleKitStyle8unpolishEP7QWidget": [
       "nothing", "address", "address"
     ],
@@ -142,9 +143,6 @@
     ],
     "ritual_own_ZN14QStyleKitStyle5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_own_ZN14QStyleKitStyle6polishER8QPalette": [
-      "nothing", "address", "address"
     ]
   }
 }

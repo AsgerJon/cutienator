@@ -1014,13 +1014,6 @@ void ritual_ZN12QGraphsTheme24handleBaseGradientUpdateEv(
   self->handleBaseGradientUpdate();
 }
 
-//  QGraphsTheme::QGraphsTheme(QGraphsThemePrivate &dd, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QGraphsTheme *ritual_ZN12QGraphsThemeC1ER19QGraphsThemePrivateP7QObject(
-    QGraphsThemePrivate *dd,
-    QObject *parent) {
-  return new CuteQGraphsTheme(*dd, parent);
-}
 
 //  void QGraphsTheme::classBegin()
 extern "C" Q_DECL_EXPORT
@@ -1034,250 +1027,36 @@ void ritual_ZN12QGraphsTheme17componentCompleteEv(QGraphsTheme *self) {
   self->componentComplete();
 }
 
-//  void QGraphsTheme::updateAutomaticColorScheme()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme26updateAutomaticColorSchemeEv(
-    QGraphsTheme *self) {
-  self->updateAutomaticColorScheme();
-}
 
-//  void QGraphsTheme::setColorSchemePalette()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme21setColorSchemePaletteEv(QGraphsTheme *self) {
-  self->setColorSchemePalette();
-}
 
-//  void QGraphsTheme::setThemePalette()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme15setThemePaletteEv(QGraphsTheme *self) {
-  self->setThemePalette();
-}
 
-//  QLinearGradient QGraphsTheme::createGradient(QColor color, float
-//      colorLevel)
-extern "C" Q_DECL_EXPORT
-QLinearGradient *ritual_ZN12QGraphsTheme14createGradientE6QColorf(
-    QGraphsTheme *self,
-    const QColor *color,
-    float colorLevel) {
-  return new QLinearGradient(self->createGradient(*color, colorLevel));
-}
 
-//  void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
-//      GradientQMLStyle type)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme16setThemeGradientEP14QQuickGradientNS_16GradientQMLStyleE(
-    QGraphsTheme *self,
-    QQuickGradient *gradient,
-    QGraphsTheme::GradientQMLStyle type) {
-  self->setThemeGradient(gradient, type);
-}
 
-//  QLinearGradient QGraphsTheme::convertGradient(QQuickGradient *gradient)
-extern "C" Q_DECL_EXPORT
-QLinearGradient *ritual_ZN12QGraphsTheme15convertGradientEP14QQuickGradient(
-    QGraphsTheme *self,
-    QQuickGradient *gradient) {
-  return new QLinearGradient(self->convertGradient(gradient));
-}
 
-//  QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()
-extern "C" Q_DECL_EXPORT
-QQmlListProperty<QQuickGraphsColor> *ritual_ZN12QGraphsTheme13baseColorsQMLEv(
-    QGraphsTheme *self) {
-  return new QQmlListProperty<QQuickGraphsColor>(self->baseColorsQML());
-}
 
-//  void
-//      QGraphsTheme::appendBaseColorsFunc(QQmlListProperty<QQuickGraphsColor
-//      > *list, QQuickGraphsColor *color)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme20appendBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorEPS1_(
-    QQmlListProperty<QQuickGraphsColor> *list,
-    QQuickGraphsColor *color) {
-  QGraphsTheme::appendBaseColorsFunc(list, color);
-}
 
-//  qsizetype
-//      QGraphsTheme::countBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-//      *list)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN12QGraphsTheme19countBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorE(
-    QQmlListProperty<QQuickGraphsColor> *list) {
-  return QGraphsTheme::countBaseColorsFunc(list);
-}
 
-//  QQuickGraphsColor
-//      *QGraphsTheme::atBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-//      *list, qsizetype index)
-extern "C" Q_DECL_EXPORT
-QQuickGraphsColor *ritual_ZN12QGraphsTheme16atBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorEx(
-    QQmlListProperty<QQuickGraphsColor> *list,
-    qsizetype index) {
-  return QGraphsTheme::atBaseColorsFunc(list, index);
-}
 
-//  void
-//      QGraphsTheme::clearBaseColorsFunc(QQmlListProperty<QQuickGraphsColor>
-//      *list)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme19clearBaseColorsFuncEP16QQmlListPropertyI17QQuickGraphsColorE(
-    QQmlListProperty<QQuickGraphsColor> *list) {
-  QGraphsTheme::clearBaseColorsFunc(list);
-}
 
-//  QQmlListProperty<QQuickGradient> QGraphsTheme::baseGradientsQML()
-extern "C" Q_DECL_EXPORT
-QQmlListProperty<QQuickGradient> *ritual_ZN12QGraphsTheme16baseGradientsQMLEv(
-    QGraphsTheme *self) {
-  return new QQmlListProperty<QQuickGradient>(self->baseGradientsQML());
-}
 
-//  void
-//      QGraphsTheme::appendBaseGradientsFunc(QQmlListProperty<QQuickGradient
-//      > *list, QQuickGradient *gradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme23appendBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientEPS1_(
-    QQmlListProperty<QQuickGradient> *list,
-    QQuickGradient *gradient) {
-  QGraphsTheme::appendBaseGradientsFunc(list, gradient);
-}
 
-//  qsizetype
-//      QGraphsTheme::countBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-//      *list)
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_ZN12QGraphsTheme22countBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientE(
-    QQmlListProperty<QQuickGradient> *list) {
-  return QGraphsTheme::countBaseGradientsFunc(list);
-}
 
-//  QQuickGradient
-//      *QGraphsTheme::atBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-//      *list, qsizetype index)
-extern "C" Q_DECL_EXPORT
-QQuickGradient *ritual_ZN12QGraphsTheme19atBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientEx(
-    QQmlListProperty<QQuickGradient> *list,
-    qsizetype index) {
-  return QGraphsTheme::atBaseGradientsFunc(list, index);
-}
 
-//  void
-//      QGraphsTheme::clearBaseGradientsFunc(QQmlListProperty<QQuickGradient>
-//      *list)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme22clearBaseGradientsFuncEP16QQmlListPropertyI14QQuickGradientE(
-    QQmlListProperty<QQuickGradient> *list) {
-  QGraphsTheme::clearBaseGradientsFunc(list);
-}
 
-//  QQmlListProperty<QObject> QGraphsTheme::themeChildren()
-extern "C" Q_DECL_EXPORT
-QQmlListProperty<QObject> *ritual_ZN12QGraphsTheme13themeChildrenEv(
-    QGraphsTheme *self) {
-  return new QQmlListProperty<QObject>(self->themeChildren());
-}
 
-//  void QGraphsTheme::appendThemeChildren(QQmlListProperty<QObject> *list,
-//      QObject *element)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme19appendThemeChildrenEP16QQmlListPropertyI7QObjectEPS1_(
-    QQmlListProperty<QObject> *list,
-    QObject *element) {
-  QGraphsTheme::appendThemeChildren(list, element);
-}
 
-//  void QGraphsTheme::addColor(QQuickGraphsColor *color)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme8addColorEP17QQuickGraphsColor(
-    QGraphsTheme *self,
-    QQuickGraphsColor *color) {
-  self->addColor(color);
-}
 
-//  QList<QQuickGraphsColor *> QGraphsTheme::colorList()
-extern "C" Q_DECL_EXPORT
-QList<QQuickGraphsColor *> *ritual_ZN12QGraphsTheme9colorListEv(
-    QGraphsTheme *self) {
-  return new QList<QQuickGraphsColor *>(self->colorList());
-}
 
-//  void QGraphsTheme::clearColors()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme11clearColorsEv(QGraphsTheme *self) {
-  self->clearColors();
-}
 
-//  void QGraphsTheme::clearDummyColors()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme16clearDummyColorsEv(QGraphsTheme *self) {
-  self->clearDummyColors();
-}
 
-//  void QGraphsTheme::clearGradients()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme14clearGradientsEv(QGraphsTheme *self) {
-  self->clearGradients();
-}
 
-//  QList<QQuickGradient *> QGraphsTheme::gradientList()
-extern "C" Q_DECL_EXPORT
-QList<QQuickGradient *> *ritual_ZN12QGraphsTheme12gradientListEv(
-    QGraphsTheme *self) {
-  return new QList<QQuickGradient *>(self->gradientList());
-}
 
-//  void QGraphsTheme::addGradient(QQuickGradient *gradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme11addGradientEP14QQuickGradient(
-    QGraphsTheme *self,
-    QQuickGradient *gradient) {
-  self->addGradient(gradient);
-}
 
-//  void QGraphsTheme::setSingleHighlightGradientQML(QQuickGradient
-//      *gradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme29setSingleHighlightGradientQMLEP14QQuickGradient(
-    QGraphsTheme *self,
-    QQuickGradient *gradient) {
-  self->setSingleHighlightGradientQML(gradient);
-}
 
-//  QQuickGradient *QGraphsTheme::singleHighlightGradientQML() const
-extern "C" Q_DECL_EXPORT
-QQuickGradient *ritual_ZNK12QGraphsTheme26singleHighlightGradientQMLEv(
-    const QGraphsTheme *self) {
-  return self->singleHighlightGradientQML();
-}
 
-//  void QGraphsTheme::setMultiHighlightGradientQML(QQuickGradient *gradient)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QGraphsTheme28setMultiHighlightGradientQMLEP14QQuickGradient(
-    QGraphsTheme *self,
-    QQuickGradient *gradient) {
-  self->setMultiHighlightGradientQML(gradient);
-}
 
-//  QQuickGradient *QGraphsTheme::multiHighlightGradientQML() const
-extern "C" Q_DECL_EXPORT
-QQuickGradient *ritual_ZNK12QGraphsTheme25multiHighlightGradientQMLEv(
-    const QGraphsTheme *self) {
-  return self->multiHighlightGradientQML();
-}
 
-//  QGraphsThemePrivate *QGraphsTheme::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphsThemePrivate *ritual_ZN12QGraphsTheme6d_funcEv(QGraphsTheme *self) {
-  return self->d_func();
-}
 
-//  const QGraphsThemePrivate *QGraphsTheme::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphsThemePrivate *ritual_ZNK12QGraphsTheme6d_funcEv(
-    const QGraphsTheme *self) {
-  return self->d_func();
-}
 
 //  QGraphsTheme as the QQmlParserStatus it is built on
 extern "C" Q_DECL_EXPORT

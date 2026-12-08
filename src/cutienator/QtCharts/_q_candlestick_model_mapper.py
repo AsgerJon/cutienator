@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QMetaObject
-  from . import QCandlestickModelMapperPrivate, QCandlestickSeries
+  from . import QCandlestickSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,14 +44,12 @@ class QCandlestickModelMapper(QObject):
   -----------
 
   Every function of Qt's QCandlestickModelMapper that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'tr', 'setModel',
+  Python can call so far, 23 names in all: 'metaObject', 'tr', 'setModel',
   'model', 'setSeries', 'series', 'orientation', 'modelReplaced',
   'seriesReplaced', 'setTimestamp', 'timestamp', 'setOpen', 'open',
   'setHigh', 'high', 'setLow', 'low', 'setClose', 'close',
   'setFirstSetSection', 'firstSetSection', 'setLastSetSection',
-  'lastSetSection', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QCandlestickModelMapper that Python
-  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'lastSetSection'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +58,11 @@ class QCandlestickModelMapper(QObject):
     Qt's own inner workings.
   - Qt's 'int QCandlestickModelMapper::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCandlestickModelMapperPrivate
-    *QCandlestickModelMapper::d_func() const': takes in Python what
-    'QCandlestickModelMapperPrivate *QCandlestickModelMapper::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 30 functions Qt declares: 2 not a gap.
+  4 of the 30 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -168,32 +161,12 @@ class QCandlestickModelMapper(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QCandlestickModelMapper, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QCandlestickModelMapperPrivate]:
-    """
-    Reads Qt's data member 'QCandlestickModelMapperPrivate *
-    QCandlestickModelMapper::d_ptr'.
-    """
-    #  reads the data member QCandlestickModelMapperPrivate *const
-    #      QCandlestickModelMapper::d_ptr
-    address = self.uglySide.call(
-        'ritual_get_23QCandlestickModelMapper5d_ptr',
-    )
-    from . import QCandlestickModelMapperPrivate
-    return QCandlestickModelMapperPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -565,7 +538,7 @@ class QCandlestickModelMapper(QObject):
     #  QCandlestickModelMapper::QCandlestickModelMapper(QObject *parent)
     self._noteCreation(QCandlestickModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN23QCandlestickModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,25 +582,3 @@ class QCandlestickModelMapper(QObject):
     self.uglySide.call(
         'ritual_ZN23QCandlestickModelMapper14seriesReplacedEv',
     )
-
-  def d_func(self) -> Optional[QCandlestickModelMapperPrivate]:
-    """
-    Calls Qt's 'QCandlestickModelMapperPrivate
-    *QCandlestickModelMapper::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcandlestickmodelmapper.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCandlestickModelMapperPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCandlestickModelMapperPrivate *QCandlestickModelMapper::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN23QCandlestickModelMapper6d_funcEv',
-    )
-    from . import QCandlestickModelMapperPrivate
-    return QCandlestickModelMapperPrivate._cuteAt(address)

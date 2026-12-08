@@ -16,62 +16,32 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QWebSocketConfiguration',
     'QWebSocketHandshakeOptions',
-    'QWebSocketHandshakeOptionsPrivate',
-    'QWebSocketHandshakeRequest',
     'QWebSocketCorsAuthenticator',
-    'QWebSocketCorsAuthenticatorPrivate',
     'QMaskGenerator',
-    'QWebSocketFrame',
-    'QWebSocketHandshakeResponse',
-    'QDefaultMaskGenerator',
-    'QWebSocketDataProcessor',
     'QWebSocket',
-    'QWebSocketPrivate',
     'QWebSocketServer',
-    'QWebSocketServerPrivate',
     'QWebSocketProtocol',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_web_socket_configuration import QWebSocketConfiguration
   from ._q_web_socket_handshake_options import QWebSocketHandshakeOptions
-  from ._q_web_socket_handshake_options_private import QWebSocketHandshakeOptionsPrivate
-  from ._q_web_socket_handshake_request import QWebSocketHandshakeRequest
   from ._q_web_socket_cors_authenticator import QWebSocketCorsAuthenticator
-  from ._q_web_socket_cors_authenticator_private import QWebSocketCorsAuthenticatorPrivate
   from ._q_mask_generator import QMaskGenerator
-  from ._q_web_socket_frame import QWebSocketFrame
-  from ._q_web_socket_handshake_response import QWebSocketHandshakeResponse
-  from ._q_default_mask_generator import QDefaultMaskGenerator
-  from ._q_web_socket_data_processor import QWebSocketDataProcessor
   from ._q_web_socket import QWebSocket
-  from ._q_web_socket_private import QWebSocketPrivate
   from ._q_web_socket_server import QWebSocketServer
-  from ._q_web_socket_server_private import QWebSocketServerPrivate
   from . import QWebSocketProtocol
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QWebSocketConfiguration': '_q_web_socket_configuration',
       'QWebSocketHandshakeOptions': '_q_web_socket_handshake_options',
-      'QWebSocketHandshakeOptionsPrivate': '_q_web_socket_handshake_options_private',
-      'QWebSocketHandshakeRequest': '_q_web_socket_handshake_request',
       'QWebSocketCorsAuthenticator': '_q_web_socket_cors_authenticator',
-      'QWebSocketCorsAuthenticatorPrivate': '_q_web_socket_cors_authenticator_private',
       'QMaskGenerator': '_q_mask_generator',
-      'QWebSocketFrame': '_q_web_socket_frame',
-      'QWebSocketHandshakeResponse': '_q_web_socket_handshake_response',
-      'QDefaultMaskGenerator': '_q_default_mask_generator',
-      'QWebSocketDataProcessor': '_q_web_socket_data_processor',
       'QWebSocket': '_q_web_socket',
-      'QWebSocketPrivate': '_q_web_socket_private',
       'QWebSocketServer': '_q_web_socket_server',
-      'QWebSocketServerPrivate': '_q_web_socket_server_private',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QWebSocketProtocol',)
@@ -85,7 +55,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWebSockets import QWebSocketServerPrivate'. Python calls
+    as by 'from cutienator.QtWebSockets import QWebSocketServer'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

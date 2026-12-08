@@ -4,6 +4,7 @@
     "QtDesigner/membersheet.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN29QDesignerMemberSheetExtensionC1Ev": ["address"],
     "ritual_ZN29QDesignerMemberSheetExtensionD1Ev": ["nothing", "address"],
     "ritual_ZNK29QDesignerMemberSheetExtension5countEv": ["int", "address"],
     "ritual_ZNK29QDesignerMemberSheetExtension7indexOfERK7QString": [
@@ -48,7 +49,6 @@
     "ritual_take_QDesignerMemberSheetExtension": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN29QDesignerMemberSheetExtensionC1Ev": ["address"],
     "ritual_meta_type_QDesignerMemberSheetExtension": ["address"]
   }
 }

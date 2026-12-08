@@ -3,6 +3,7 @@
 //  lost.
 #include <QtWaylandCompositor/qwaylandsurface.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qmetatype.h>
 
 //  QWaylandSurfaceRole::QWaylandSurfaceRole(const QByteArray &n)
 extern "C" Q_DECL_EXPORT
@@ -18,16 +19,6 @@ QByteArray *ritual_ZN19QWaylandSurfaceRole4nameEv(
   return new QByteArray(self->name());
 }
 
-//  QWaylandSurfaceRole::~QWaylandSurfaceRole()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QWaylandSurfaceRoleD1Ev(QWaylandSurfaceRole *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QWaylandSurfaceRole::QWaylandSurfaceRole(const QWaylandSurfaceRole
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -36,26 +27,11 @@ QWaylandSurfaceRole *ritual_ZN19QWaylandSurfaceRoleC1ERKS_(
   return new QWaylandSurfaceRole(*other);
 }
 
-//  reads the data member QByteArray QWaylandSurfaceRole::m_name
+//  QWaylandSurfaceRole::~QWaylandSurfaceRole()
 extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_19QWaylandSurfaceRole6m_name(
-    QWaylandSurfaceRole *self) {
-  return &self->m_name;
+void ritual_ZN19QWaylandSurfaceRoleD1Ev(QWaylandSurfaceRole *self) {
+  delete self;
 }
-
-//  writes the data member QByteArray QWaylandSurfaceRole::m_name
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QWaylandSurfaceRole6m_name(
-    QWaylandSurfaceRole *self,
-    const QByteArray *value) {
-  self->m_name = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QWaylandSurfaceRole, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

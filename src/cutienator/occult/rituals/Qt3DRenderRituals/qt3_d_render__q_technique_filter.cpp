@@ -318,29 +318,8 @@ QList<Qt3DRender::QParameter *> *ritual_ZNK10Qt3DRender16QTechniqueFilter10param
   return new QList<Qt3DRender::QParameter *>(self->parameters());
 }
 
-//  Qt3DRender::QTechniqueFilter::QTechniqueFilter(QTechniqueFilterPrivate
-//      &dd, Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTechniqueFilter *ritual_ZN10Qt3DRender16QTechniqueFilterC1ERNS_23QTechniqueFilterPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QTechniqueFilterPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QTechniqueFilter(*dd, parent);
-}
 
-//  QTechniqueFilterPrivate *Qt3DRender::QTechniqueFilter::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QTechniqueFilterPrivate *ritual_ZN10Qt3DRender16QTechniqueFilter6d_funcEv(
-    Qt3DRender::QTechniqueFilter *self) {
-  return self->d_func();
-}
 
-//  const QTechniqueFilterPrivate *Qt3DRender::QTechniqueFilter::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QTechniqueFilterPrivate *ritual_ZNK10Qt3DRender16QTechniqueFilter6d_funcEv(
-    const Qt3DRender::QTechniqueFilter *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QTechniqueFilter, for the
 //      function named by the key

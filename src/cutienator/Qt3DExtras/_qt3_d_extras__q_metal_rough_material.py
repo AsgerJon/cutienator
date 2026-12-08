@@ -15,7 +15,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
-from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,13 +44,13 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QMetalRoughMaterial that has a ritual
-  and that Python can call so far, 21 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 20 names in all: 'metaObject', 'tr',
   'baseColor', 'metalness', 'roughness', 'ambientOcclusion', 'normal',
   'textureScale', 'setBaseColor', 'setMetalness', 'setRoughness',
   'setAmbientOcclusion', 'setNormal', 'setTextureScale', 'baseColorChanged',
   'metalnessChanged', 'roughnessChanged', 'ambientOcclusionChanged',
-  'normalChanged', 'textureScaleChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'normalChanged', 'textureScaleChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +61,11 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QMetalRoughMaterial::~QMetalRoughMaterial()': the
     destructor: Python never removes a C++ Qt3DExtras::QMetalRoughMaterial.
-  - Qt's 'const QMetalRoughMaterialPrivate
-    *Qt3DExtras::QMetalRoughMaterial::d_func() const': takes in Python what
-    'QMetalRoughMaterialPrivate *Qt3DExtras::QMetalRoughMaterial::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 29 functions Qt declares: 2 not a gap.
+  5 of the 29 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -489,43 +484,6 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DExtras.QMetalRoughMaterialPrivate'])
-  @overload(WAIT['Qt3DExtras.QMetalRoughMaterialPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DExtras.QMetalRoughMaterialPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DExtras.QMetalRoughMaterialPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DExtras::QMetalRoughMaterial::QMetalRoughMaterial(
-    QMetalRoughMaterialPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qmetalroughmaterial.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DExtras.QMetalRoughMaterialPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DExtras::QMetalRoughMaterial::QMetalRoughMaterial(
-    #      QMetalRoughMaterialPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QMetalRoughMaterial, lambda: Rituals.callFrom(
-        'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras19QMetalRoughMaterialC1ERNS_26QMetalRoughMate'
-        'rialPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,24 +647,3 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
         'ritual_ZN10Qt3DExtras19QMetalRoughMaterial19textureScaleChangedEf',
         textureScale,
     )
-
-  def d_func(self) -> Optional[Qt3DExtras.QMetalRoughMaterialPrivate]:
-    """
-    Calls Qt's 'QMetalRoughMaterialPrivate
-    *Qt3DExtras::QMetalRoughMaterial::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dextras-qmetalroughmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DExtras.QMetalRoughMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMetalRoughMaterialPrivate *Qt3DExtras::QMetalRoughMaterial::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DExtras19QMetalRoughMaterial6d_funcEv',
-    )
-    return Qt3DExtras.QMetalRoughMaterialPrivate._cuteAt(address)

@@ -4,6 +4,7 @@
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QSurface that Python can take functions over in. Every QSurface
 //  Python makes is one. Each function below asks the Python
@@ -40,45 +41,45 @@ public:
   //  QSurfaceFormat QSurface::format() const
   QSurfaceFormat format() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSurfaceCall0 call = reinterpret_cast<CuteQSurfaceCall0>(taken[0]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSurfaceCall0 cuteCall = reinterpret_cast<CuteQSurfaceCall0>(taken[0]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSurfaceFormat();
   }
 
   //  QPlatformSurface *QSurface::surfaceHandle() const
   QPlatformSurface *surfaceHandle() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSurfaceCall1 call = reinterpret_cast<CuteQSurfaceCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformSurface *>(given);
+      int cuteHandled = 0;
+      CuteQSurfaceCall1 cuteCall = reinterpret_cast<CuteQSurfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  SurfaceType QSurface::surfaceType() const
   QSurface::SurfaceType surfaceType() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSurfaceCall2 call = reinterpret_cast<CuteQSurfaceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSurface::SurfaceType>(given);
+      int cuteHandled = 0;
+      CuteQSurfaceCall2 cuteCall = reinterpret_cast<CuteQSurfaceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSurface::SurfaceType>(cuteGiven);
     }
-    return {};
+    return QSurface::SurfaceType();
   }
 
   //  QSize QSurface::size() const
   QSize size() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSurfaceCall3 call = reinterpret_cast<CuteQSurfaceCall3>(taken[3]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSurfaceCall3 cuteCall = reinterpret_cast<CuteQSurfaceCall3>(taken[3]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSize();
   }
 };
 
@@ -99,13 +100,6 @@ QSurface::SurfaceClass ritual_ZNK8QSurface12surfaceClassEv(
 extern "C" Q_DECL_EXPORT
 QSurfaceFormat *ritual_ZNK8QSurface6formatEv(const QSurface *self) {
   return new QSurfaceFormat(self->format());
-}
-
-//  QPlatformSurface *QSurface::surfaceHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurface *ritual_ZNK8QSurface13surfaceHandleEv(
-    const QSurface *self) {
-  return self->surfaceHandle();
 }
 
 //  SurfaceType QSurface::surfaceType() const
@@ -133,17 +127,6 @@ QSurface *ritual_ZN8QSurfaceC1ENS_12SurfaceClassE(
     QSurface::SurfaceClass type) {
   return new CuteQSurface(type);
 }
-
-//  a Python function taken by a CuteQSurface, for the function named by the
-//      key
-extern "C" Q_DECL_EXPORT
-bool ritual_take_QSurface(QSurface *self, const char *key, void *call) {
-  return static_cast<CuteQSurface *>(self)->take(key, call);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
 
 //  reads the data member SurfaceClass QSurface::m_type
 extern "C" Q_DECL_EXPORT
@@ -173,11 +156,12 @@ void ritual_set_8QSurface10m_reserved(
   self->m_reserved = value;
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  a Python function taken by a CuteQSurface, for the function named by the
+//      key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSurface(QSurface *self, const char *key, void *call) {
+  return static_cast<CuteQSurface *>(self)->take(key, call);
+}
 
 //  the QMetaType of QSurface, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

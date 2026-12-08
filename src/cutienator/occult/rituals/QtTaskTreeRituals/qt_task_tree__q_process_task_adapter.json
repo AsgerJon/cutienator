@@ -7,11 +7,11 @@
     "ritual_ZNK10QtTaskTree19QProcessTaskAdapterclEP8QProcessPNS_14QTaskInterfaceE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN10QtTaskTree19QProcessTaskAdapterD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree19QProcessTaskAdapterC1Ev": ["address"],
     "ritual_ZN10QtTaskTree19QProcessTaskAdapterC1ERKS0_": [
       "address", "address"
     ],
+    "ritual_ZN10QtTaskTree19QProcessTaskAdapterD1Ev": ["nothing", "address"],
     "ritual_meta_type_QtTaskTree_QProcessTaskAdapter": ["address"]
   }
 }

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from . import QAbstractSeries, QPieSlice
@@ -21,12 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtCharts import QPieSeriesPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QPieSeriesPrivate = WAIT['QPieSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,7 +39,7 @@ class QPieSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QPieSeries that has a ritual and that Python can
-  call so far, 61 names in all: 'metaObject', 'tr', 'type', 'append',
+  call so far, 60 names in all: 'metaObject', 'tr', 'type', 'append',
   'insert', 'remove', 'clear', 'at', 'find', 'replace', 'removeMultiple',
   'take', '__lshift__', 'slices', 'count', 'isEmpty', 'sum',
   'setHorizontalPosition', 'horizontalPosition', 'setVerticalPosition',
@@ -59,8 +53,8 @@ class QPieSeries(QAbstractSeries):
   'horizontalPositionChanged', 'verticalPositionChanged', 'holeSizeChanged',
   'clicked', 'doubleClicked', 'pressed', 'released',
   'angleSpanVisibleLimitChanged', 'angleSpanLabelVisibilityChanged',
-  'sliceDataChanged', 'sliceLabelsChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'sliceDataChanged', 'sliceLabelsChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,13 +65,11 @@ class QPieSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSeries::~QPieSeries()': the destructor: Python never removes a
     C++ QPieSeries.
-  - Qt's 'const QPieSeriesPrivate *QPieSeries::d_func() const': takes in
-    Python what 'QPieSeriesPrivate *QPieSeries::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  5 of the 77 functions Qt declares: 3 not a gap; 2 forbidden.
+  8 of the 77 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -174,12 +166,6 @@ class QPieSeries(QAbstractSeries):
       'angleSpanVisibleLimitChanged', 'angleSpanLabelVisibilityChanged',
       'sliceDataChanged', 'sliceLabelsChanged',
   )
-
-  #  What C++ makes a QPieSeries of, unasked, where a QPieSeries is taken:
-  #  the one argument of each constructor Qt does not declare 'explicit'. A
-  #  call given one of these where a QPieSeries is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QPieSeriesPrivate',)
 
   #  A C++ QPieSeries Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -686,37 +672,6 @@ class QPieSeries(QAbstractSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QPieSeriesPrivate)
-  @overload(QPieSeriesPrivate, QObject)
-  @overload(QPieSeriesPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QPieSeriesPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QPieSeries::QPieSeries(QPieSeriesPrivate
-    &dd, QObject *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#QPieSeries
-
-    Parameters
-    ----------
-
-    dd : QPieSeriesPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QPieSeries::QPieSeries(QPieSeriesPrivate &dd, QObject *parent)
-    self._noteCreation(QPieSeries, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN10QPieSeriesC1ER17QPieSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -737,7 +692,7 @@ class QPieSeries(QAbstractSeries):
     #  QPieSeries::QPieSeries(QObject *parent)
     self._noteCreation(QPieSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QPieSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1395,21 +1350,3 @@ class QPieSeries(QAbstractSeries):
         'ritual_ZN10QPieSeries18sliceLabelsChangedERK5QListI7QStringE',
         self._valueOf(sliceLabels),
     )
-
-  def d_func(self) -> Optional[QPieSeriesPrivate]:
-    """
-    Calls Qt's 'QPieSeriesPrivate *QPieSeries::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#d_func
-
-    Returns
-    -------
-
-    Optional[QPieSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPieSeriesPrivate *QPieSeries::d_func()
-    address = self.uglySide.call('ritual_ZN10QPieSeries6d_funcEv')
-    from ..QtCharts import QPieSeriesPrivate
-    return QPieSeriesPrivate._cuteAt(address)

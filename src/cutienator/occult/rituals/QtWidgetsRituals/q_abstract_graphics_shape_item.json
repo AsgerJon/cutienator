@@ -25,19 +25,15 @@
     "ritual_ZN26QAbstractGraphicsShapeItemC1ER33QAbstractGraphicsShapeItemPrivateP13QGraphicsItem": [
       "address", "address", "address"
     ],
-    "ritual_ZN26QAbstractGraphicsShapeItem6d_funcEv": ["address", "address"],
-    "ritual_ZNK26QAbstractGraphicsShapeItem6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QAbstractGraphicsShapeItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QAbstractGraphicsShapeItem": ["address"],
     "ritual_own_ZNK26QAbstractGraphicsShapeItem12isObscuredByEPK13QGraphicsItem": [
       "bool", "address", "address"
     ],
     "ritual_own_ZNK26QAbstractGraphicsShapeItem10opaqueAreaEv": [
       "address", "address"
-    ],
-    "ritual_meta_type_QAbstractGraphicsShapeItem": ["address"]
+    ]
   }
 }

@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
@@ -40,11 +40,11 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   -----------
 
   Every function of Qt's Qt3DInput::QButtonAxisInput that has a ritual and
-  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'scale',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr', 'scale',
   'buttons', 'acceleration', 'deceleration', 'setScale', 'setButtons',
   'setAcceleration', 'setDeceleration', 'scaleChanged', 'buttonsChanged',
-  'accelerationChanged', 'decelerationChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'accelerationChanged', 'decelerationChanged'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QButtonAxisInput::~QButtonAxisInput()': the destructor:
     Python never removes a C++ Qt3DInput::QButtonAxisInput.
-  - Qt's 'const QButtonAxisInputPrivate
-    *Qt3DInput::QButtonAxisInput::d_func() const': takes in Python what
-    'QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 not a gap.
+  4 of the 22 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -469,24 +466,3 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
         'ritual_ZN9Qt3DInput16QButtonAxisInput19decelerationChangedEf',
         deceleration,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QButtonAxisInputPrivate]:
-    """
-    Calls Qt's 'QButtonAxisInputPrivate
-    *Qt3DInput::QButtonAxisInput::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinput.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QButtonAxisInputPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput16QButtonAxisInput6d_funcEv',
-    )
-    return Qt3DInput.QButtonAxisInputPrivate._cuteAt(address)

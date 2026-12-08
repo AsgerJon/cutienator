@@ -10,19 +10,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..occult import Rituals
 from . import QPageLayout, QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QMarginsF
-  from . import QPageRanges, QPageSize, QPagedPaintDevicePrivate
+  from . import QPageRanges, QPageSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -30,11 +25,6 @@ else:
   QMarginsF = WAIT['QMarginsF']
   QPageRanges = WAIT['QPageRanges']
   QPageSize = WAIT['QPageSize']
-  QPagedPaintDevicePrivate = WAIT['QPagedPaintDevicePrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QPagedPaintDevice(QPaintDevice):
@@ -49,17 +39,21 @@ class QPagedPaintDevice(QPaintDevice):
   -----------
 
   Every function of Qt's QPagedPaintDevice that has a ritual and that Python
-  can call so far, 9 names in all: 'newPage', 'setPageLayout', 'setPageSize',
+  can call so far, 8 names in all: 'newPage', 'setPageLayout', 'setPageSize',
   'setPageOrientation', 'setPageMargins', 'pageLayout', 'setPageRanges',
-  'pageRanges', 'dd'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QPagedPaintDevice that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'pageRanges'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPagedPaintDevice::~QPagedPaintDevice()': the destructor: Python
     never removes a C++ QPagedPaintDevice.
+
+  What has no ritual
+  ------------------
+
+  2 of the 11 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -99,12 +93,6 @@ class QPagedPaintDevice(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPagedPaintDevice'
-
-  #  What C++ makes a QPagedPaintDevice of, unasked, where a
-  #  QPagedPaintDevice is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QPagedPaintDevice is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QPagedPaintDevicePrivate',)
 
   #  A C++ QPagedPaintDevice Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -166,30 +154,12 @@ class QPagedPaintDevice(QPaintDevice):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPagedPaintDevice, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QPagedPaintDevicePrivate]:
-    """
-    Reads Qt's data member 'QPagedPaintDevicePrivate * QPagedPaintDevice::d'.
-    """
-    #  reads the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
-    address = self._callAs(
-        'QPagedPaintDevice', 'ritual_get_17QPagedPaintDevice1d',
-    )
-    from . import QPagedPaintDevicePrivate
-    return QPagedPaintDevicePrivate._cuteAt(address)
 
   def pageLayout(self) -> QPageLayout:
     """
@@ -231,22 +201,6 @@ class QPagedPaintDevice(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QPagedPaintDevicePrivate) -> None:
-    """
-    Writes Qt's data member 'QPagedPaintDevicePrivate *
-    QPagedPaintDevice::d'. Anything but what the member holds is refused with
-    'TypeException'.
-    """
-    from . import QPagedPaintDevicePrivate
-    if not isinstance(value, (QPagedPaintDevicePrivate, NoneType)):
-      raise TypeException('d', value, QPagedPaintDevicePrivate, NoneType)
-    #  writes the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
-    self._callAs(
-        'QPagedPaintDevice', 'ritual_set_17QPagedPaintDevice1d',
-        self._addressOf(value),
-    )
 
   @overload(QPageLayout)
   def setPageLayout(self, pageLayout: QPageLayout) -> bool:
@@ -394,31 +348,6 @@ class QPagedPaintDevice(QPaintDevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QPagedPaintDevicePrivate)
-  @overload(NoneType)
-  def __init__(self, dd: Optional[QPagedPaintDevicePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QPagedPaintDevice::QPagedPaintDevice(QPagedPaintDevicePrivate *dd)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpagedpaintdevice.html#QPagedPaintDevice
-
-    Parameters
-    ----------
-
-    dd : Optional[QPagedPaintDevicePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QPagedPaintDevice::QPagedPaintDevice(QPagedPaintDevicePrivate *dd)
-    self._noteCreation(QPagedPaintDevice, lambda: Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN17QPagedPaintDeviceC1EP24QPagedPaintDevicePrivate',
-        self._addressOf(dd),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,23 +378,3 @@ class QPagedPaintDevice(QPaintDevice):
 
     Qt's own words: https://doc.qt.io/qt-6/qpagedpaintdevice.html#newPage
     """
-
-  def dd(self) -> Optional[QPagedPaintDevicePrivate]:
-    """
-    Calls Qt's 'QPagedPaintDevicePrivate *QPagedPaintDevice::dd()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpagedpaintdevice.html#dd
-
-    Returns
-    -------
-
-    Optional[QPagedPaintDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QPagedPaintDevicePrivate *QPagedPaintDevice::dd()
-    address = self._callAs(
-        'QPagedPaintDevice', 'ritual_ZN17QPagedPaintDevice2ddEv',
-    )
-    from . import QPagedPaintDevicePrivate
-    return QPagedPaintDevicePrivate._cuteAt(address)

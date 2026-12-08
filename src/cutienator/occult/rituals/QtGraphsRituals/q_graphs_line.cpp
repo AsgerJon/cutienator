@@ -6,6 +6,7 @@
 #include <QtQml/qjsvalue.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qcolor.h>
+#include <QtCore/qmetatype.h>
 
 //  QVariant QGraphsLine::create(const QJSValue &params)
 extern "C" Q_DECL_EXPORT
@@ -156,12 +157,6 @@ bool ritual_ZneRK11QGraphsLineS1_(
     const QGraphsLine *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QGraphsLine, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -15,7 +15,6 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,10 +38,10 @@ class QMorphTarget(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QMorphTarget that has a ritual and
-  that Python can call so far, 10 names in all: 'metaObject', 'tr',
+  that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'attributeList', 'attributeNames', 'setAttributes', 'addAttribute',
-  'removeAttribute', 'fromGeometry', 'attributeNamesChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'removeAttribute', 'fromGeometry', 'attributeNamesChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +50,11 @@ class QMorphTarget(QObject):
     one of Qt's own inner workings.
   - Qt's 'int Qt3DAnimation::QMorphTarget::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()
-    const': takes in Python what 'QMorphTargetPrivate
-    *Qt3DAnimation::QMorphTarget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  4 of the 16 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -319,7 +315,7 @@ class QMorphTarget(QObject):
     self._noteCreation(QMorphTarget, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation12QMorphTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,26 +417,6 @@ class QMorphTarget(QObject):
         'ListI7QStringE',
         self._valueOf(attributeNames),
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QMorphTargetPrivate]:
-    """
-    Calls Qt's 'QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qmorphtarget.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QMorphTargetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation12QMorphTarget6d_funcEv',
-    )
-    return Qt3DAnimation.QMorphTargetPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DAnimation::QMorphTarget *>': the list of

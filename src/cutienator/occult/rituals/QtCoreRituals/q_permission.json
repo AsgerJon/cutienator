@@ -9,9 +9,6 @@
     "ritual_ZNK11QPermission6statusEv": ["int", "address"],
     "ritual_ZNK11QPermission4typeEv": ["address", "address"],
     "ritual_Zls6QDebugRK11QPermission": ["address", "address", "address"],
-    "ritual_ZNK11QPermission4dataE9QMetaType": [
-      "address", "address", "address"
-    ],
     "ritual_ZN11QPermissionD1Ev": ["nothing", "address"],
     "ritual_ZN11QPermissionC1I17QCameraPermissionLb1EERKT_": [
       "address", "address"
@@ -29,10 +26,6 @@
       "address", "address"
     ],
     "ritual_ZN11QPermissionC1ERKS_": ["address", "address"],
-    "ritual_get_11QPermission8m_status": ["int", "address"],
-    "ritual_set_11QPermission8m_status": ["nothing", "address", "int"],
-    "ritual_get_11QPermission6m_data": ["address", "address"],
-    "ritual_set_11QPermission6m_data": ["nothing", "address", "address"],
     "ritual_meta_type_QPermission": ["address"]
   }
 }

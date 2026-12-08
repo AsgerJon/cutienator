@@ -7,6 +7,8 @@
 #include <QtGui/qcolortransform.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QColorSpace::QColorSpace()
 extern "C" Q_DECL_EXPORT
@@ -416,14 +418,6 @@ QVariant *ritual_ZNK11QColorSpacecv8QVariantEv(const QColorSpace *self) {
   return new QVariant(self->operator QVariant());
 }
 
-//  bool QColorSpace::equals(const QColorSpace &other) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK11QColorSpace6equalsERKS_(
-    const QColorSpace *self,
-    const QColorSpace *other) {
-  return self->equals(*other);
-}
-
 #if !defined(QT_NO_DEBUG_STREAM)
 //  QDebug operator<<(QDebug dbg, const QColorSpace &colorSpace)
 extern "C" Q_DECL_EXPORT
@@ -433,12 +427,6 @@ QDebug *ritual_Zls6QDebugRK11QColorSpace(
   return new QDebug(operator<<(*dbg, *colorSpace));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QColorSpace, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QList, QObject
-from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,11 +39,11 @@ class QAbstractAnimation(QObject):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAbstractAnimation that has a ritual
-  and that Python can call so far, 13 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 12 names in all: 'metaObject', 'tr',
   'animationName', 'animationType', 'position', 'duration',
   'setAnimationName', 'setPosition', 'setDuration', 'animationNameChanged',
-  'positionChanged', 'durationChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'positionChanged', 'durationChanged'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,15 +53,11 @@ class QAbstractAnimation(QObject):
   - Qt's 'int
     Qt3DAnimation::QAbstractAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractAnimationPrivate
-    *Qt3DAnimation::QAbstractAnimation::d_func() const': takes in Python what
-    'QAbstractAnimationPrivate *Qt3DAnimation::QAbstractAnimation::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -339,43 +334,6 @@ class QAbstractAnimation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'])
-  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'], QObject)
-  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QAbstractAnimationPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
-    QAbstractAnimationPrivate &dd, QObject *parent)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractanimation.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QAbstractAnimationPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
-    #      QAbstractAnimationPrivate &dd, QObject *parent)
-    self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnim'
-        'ationPrivateEP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,27 +421,6 @@ class QAbstractAnimation(QObject):
         'ritual_ZN13Qt3DAnimation18QAbstractAnimation15durationChangedEf',
         duration,
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAbstractAnimationPrivate]:
-    """
-    Calls Qt's 'QAbstractAnimationPrivate
-    *Qt3DAnimation::QAbstractAnimation::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAbstractAnimationPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractAnimationPrivate *Qt3DAnimation::QAbstractAnimation::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation18QAbstractAnimation6d_funcEv',
-    )
-    return Qt3DAnimation.QAbstractAnimationPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DAnimation::QAbstractAnimation *>': the list of

@@ -5,19 +5,7 @@
 //  without its namespace. Kept as it is when the generator runs again.
 #include <QtQmlCompiler/qqmlsa.h>
 
-//  QQmlSA::GenericPassPrivate *QQmlSA::GenericPass::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::GenericPassPrivate *ritual_ZN6QQmlSA11GenericPass6d_funcEv(
-    QQmlSA::GenericPass *self) {
-  return self->d_func();
-}
 
-//  const QQmlSA::GenericPassPrivate *QQmlSA::GenericPass::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::GenericPassPrivate *ritual_ZNK6QQmlSA11GenericPass6d_funcEv(
-    const QQmlSA::GenericPass *self) {
-  return self->d_func();
-}
 
 //  QQmlSA::GenericPass::~GenericPass()
 extern "C" Q_DECL_EXPORT

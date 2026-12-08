@@ -8,13 +8,13 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <QtNetwork/qsslconfiguration.h>
-#if QT_CONFIG(http)
 #include <QtNetwork/qhttp1configuration.h>
-#endif
-#if QT_CONFIG(http)
 #include <QtNetwork/qhttp2configuration.h>
-#endif
 #include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QNetworkRequest::QNetworkRequest()
 extern "C" Q_DECL_EXPORT
@@ -421,33 +421,17 @@ void ritual_ZN15QNetworkRequest18setTransferTimeoutENSt6chrono8durationIlSt5rati
 }
 #endif  // QT_CONFIG(http) || defined (Q_OS_WASM)
 
-//  void
-//      QNetworkRequest::doSetIdleTimeBeforeProbes(std::chrono::duration<int>
-//      idle)
+//  the QMetaType of QNetworkRequest, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_ZN15QNetworkRequest25doSetIdleTimeBeforeProbesENSt6chrono8durationIiSt5ratioILl1ELl1EEEE(
-    QNetworkRequest *self,
-    long long idle) {
-  self->doSetIdleTimeBeforeProbes(std::chrono::duration<int>(idle));
+QMetaType *ritual_meta_type_QNetworkRequest() {
+  return new QMetaType(QMetaType::fromType<QNetworkRequest>());
 }
 
-//  void
-//      QNetworkRequest::doSetIntervalBetweenProbes(std::chrono::duration<int
-//      > interval)
+//  the meta-object moc wrote for QNetworkRequest, which Qt marks Q_GADGET
 extern "C" Q_DECL_EXPORT
-void ritual_ZN15QNetworkRequest26doSetIntervalBetweenProbesENSt6chrono8durationIiSt5ratioILl1ELl1EEEE(
-    QNetworkRequest *self,
-    long long interval) {
-  self->doSetIntervalBetweenProbes(std::chrono::duration<int>(interval));
+const QMetaObject *ritual_method_list_QNetworkRequest() {
+  return &QNetworkRequest::staticMetaObject;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmap.h>
-#include <QtCore/qhash.h>
-#include <iterator>
 
 //  QHash<QNetworkRequest::Attribute, QVariant>:
 //      QHash<QNetworkRequest::Attribute, QVariant>()
@@ -511,24 +495,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QNetworkRequest__Attribute_QVariant(
     QHash<QNetworkRequest::Attribute, QVariant> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QNetworkRequest, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QNetworkRequest() {
-  return new QMetaType(QMetaType::fromType<QNetworkRequest>());
-}
-
-//  the meta-object moc wrote for QNetworkRequest, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QNetworkRequest() {
-  return &QNetworkRequest::staticMetaObject;
 }
 
 //  the QMetaType of QHash<QNetworkRequest::Attribute, QVariant>, as

@@ -6,18 +6,15 @@
 #if QT_CONFIG(treeview)
 #include <QtWidgets/qtreeview.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtWidgets/qstyleoption.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2912,14 +2909,6 @@ void ritual_ZN9QTreeView29verticalScrollbarValueChangedEi(
   self->verticalScrollbarValueChanged(value);
 }
 
-//  QTreeView::QTreeView(QTreeViewPrivate &dd, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QTreeView *ritual_ZN9QTreeViewC1ER16QTreeViewPrivateP7QWidget(
-    QTreeViewPrivate *dd,
-    QWidget *parent) {
-  return new CuteQTreeView(*dd, parent);
-}
-
 //  void QTreeView::scrollContentsBy(int dx, int dy)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTreeView16scrollContentsByEii(
@@ -3189,27 +3178,6 @@ void ritual_ZN9QTreeView14currentChangedERK11QModelIndexS2_(
   self->currentChanged(*current, *previous);
 }
 
-//  int QTreeView::visualIndex(const QModelIndex &index) const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK9QTreeView11visualIndexERK11QModelIndex(
-    const QTreeView *self,
-    const QModelIndex *index) {
-  return self->visualIndex(*index);
-}
-
-//  QTreeViewPrivate *QTreeView::d_func()
-extern "C" Q_DECL_EXPORT
-QTreeViewPrivate *ritual_ZN9QTreeView6d_funcEv(QTreeView *self) {
-  return self->d_func();
-}
-
-//  const QTreeViewPrivate *QTreeView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTreeViewPrivate *ritual_ZNK9QTreeView6d_funcEv(
-    const QTreeView *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQTreeView, for the function named by the
 //      key
 extern "C" Q_DECL_EXPORT
@@ -3293,6 +3261,17 @@ void ritual_own_ZN9QTreeView5resetEv(QTreeView *self) {
   self->QTreeView::reset();
 }
 
+//  void QTreeView::dataChanged(const QModelIndex &topLeft, const QModelIndex
+//      &bottomRight, const QList<int> &roles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN9QTreeView11dataChangedERK11QModelIndexS2_RK5QListIiE(
+    QTreeView *self,
+    const QModelIndex *topLeft,
+    const QModelIndex *bottomRight,
+    const QList<int> *roles) {
+  self->QTreeView::dataChanged(*topLeft, *bottomRight, *roles);
+}
+
 //  void QTreeView::selectAll()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN9QTreeView9selectAllEv(QTreeView *self) {
@@ -3345,6 +3324,19 @@ void ritual_own_ZN9QTreeView20rowsAboutToBeRemovedERK11QModelIndexii(
       end);
 }
 
+//  QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
+//      Qt::KeyboardModifiers modifiers)
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_own_ZN9QTreeView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
+    QTreeView *self,
+    QAbstractItemView::CursorAction cursorAction,
+    int modifiers) {
+  return new QModelIndex(
+      static_cast<OwnQTreeView *>(self)->OwnQTreeView::moveCursor(
+          cursorAction,
+          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
+}
+
 //  int QTreeView::horizontalOffset() const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK9QTreeView16horizontalOffsetEv(const QTreeView *self) {
@@ -3378,6 +3370,14 @@ QRegion *ritual_own_ZNK9QTreeView24visualRegionForSelectionERK14QItemSelection(
   return new QRegion(
       static_cast<const OwnQTreeView *>(self)->OwnQTreeView::visualRegionForSelection(
           *selection));
+}
+
+//  QModelIndexList QTreeView::selectedIndexes() const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK9QTreeView15selectedIndexesEv(
+    const QTreeView *self) {
+  return new QList<QModelIndex>(
+      static_cast<const OwnQTreeView *>(self)->OwnQTreeView::selectedIndexes());
 }
 
 //  void QTreeView::changeEvent(QEvent *event)
@@ -3554,57 +3554,6 @@ void ritual_own_ZN9QTreeView14currentChangedERK11QModelIndexS2_(
   static_cast<OwnQTreeView *>(self)->OwnQTreeView::currentChanged(
       *current,
       *previous);
-}
-
-#endif  // QT_CONFIG(treeview)
-#endif  // QT_CONFIG(treeview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(treeview)
-#if QT_CONFIG(treeview)
-
-//  QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
-//      Qt::KeyboardModifiers modifiers)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_own_ZN9QTreeView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
-    QTreeView *self,
-    QAbstractItemView::CursorAction cursorAction,
-    int modifiers) {
-  return new QModelIndex(
-      static_cast<OwnQTreeView *>(self)->OwnQTreeView::moveCursor(
-          cursorAction,
-          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
-}
-
-#endif  // QT_CONFIG(treeview)
-#endif  // QT_CONFIG(treeview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(treeview)
-#if QT_CONFIG(treeview)
-
-//  void QTreeView::dataChanged(const QModelIndex &topLeft, const QModelIndex
-//      &bottomRight, const QList<int> &roles)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN9QTreeView11dataChangedERK11QModelIndexS2_RK5QListIiE(
-    QTreeView *self,
-    const QModelIndex *topLeft,
-    const QModelIndex *bottomRight,
-    const QList<int> *roles) {
-  self->QTreeView::dataChanged(*topLeft, *bottomRight, *roles);
-}
-
-//  QModelIndexList QTreeView::selectedIndexes() const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK9QTreeView15selectedIndexesEv(
-    const QTreeView *self) {
-  return new QList<QModelIndex>(
-      static_cast<const OwnQTreeView *>(self)->OwnQTreeView::selectedIndexes());
 }
 
 #endif  // QT_CONFIG(treeview)

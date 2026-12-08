@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,11 +38,10 @@ class QAxisSetting(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAxisSetting that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
+  Python can call so far, 11 names in all: 'metaObject', 'tr',
   'deadZoneRadius', 'axes', 'isSmoothEnabled', 'setDeadZoneRadius',
   'setAxes', 'setSmoothEnabled', 'deadZoneRadiusChanged', 'axesChanged',
-  'smoothChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'smoothChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +52,11 @@ class QAxisSetting(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAxisSetting::~QAxisSetting()': the destructor: Python
     never removes a C++ Qt3DInput::QAxisSetting.
-  - Qt's 'const QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()
-    const': takes in Python what 'QAxisSettingPrivate
-    *Qt3DInput::QAxisSetting::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -406,25 +401,6 @@ class QAxisSetting(Qt3DCore.QNode):
     self.uglySide.call(
         'ritual_ZN9Qt3DInput12QAxisSetting13smoothChangedEb', smooth,
     )
-
-  def d_func(self) -> Optional[Qt3DInput.QAxisSettingPrivate]:
-    """
-    Calls Qt's 'QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qaxissetting.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DInput.QAxisSettingPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput12QAxisSetting6d_funcEv',
-    )
-    return Qt3DInput.QAxisSettingPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DInput::QAxisSetting *>': the list of

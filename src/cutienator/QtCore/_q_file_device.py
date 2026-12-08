@@ -22,13 +22,12 @@ from . import QIODevice, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from . import QDateTime, QFileDevicePrivate, QMetaObject
+  from . import QDateTime, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
-  QFileDevicePrivate = WAIT['QFileDevicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -535,39 +534,7 @@ class QFileDevice(QIODevice):
     #  QFileDevice::QFileDevice(QObject *parent)
     self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QFileDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QFileDevicePrivate)
-  @overload(QFileDevicePrivate, QObject)
-  @overload(QFileDevicePrivate, NoneType)
-  def __init__(
-      self,
-      dd: QFileDevicePrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#QFileDevice
-
-    Parameters
-    ----------
-
-    dd : QFileDevicePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)
-    self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,24 +556,6 @@ class QFileDevice(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QFileDevicePrivate]:
-    """
-    Calls Qt's 'QFileDevicePrivate *QFileDevice::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#d_func
-
-    Returns
-    -------
-
-    Optional[QFileDevicePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QFileDevicePrivate *QFileDevice::d_func()
-    address = self.uglySide.call('ritual_ZN11QFileDevice6d_funcEv')
-    from . import QFileDevicePrivate
-    return QFileDevicePrivate._cuteAt(address)
 
   def unsetError(self) -> None:
     """

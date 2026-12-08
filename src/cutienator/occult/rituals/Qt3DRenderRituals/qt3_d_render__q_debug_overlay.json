@@ -18,8 +18,6 @@
     ],
     "ritual_ZN10Qt3DRender13QDebugOverlayC1EPN8Qt3DCore5QNodeE": [
       "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender13QDebugOverlay6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender13QDebugOverlay6d_funcEv": ["address", "address"]
+    ]
   }
 }

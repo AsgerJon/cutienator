@@ -19,12 +19,10 @@ from . import QCanvasGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
-  from . import QCanvasBrush
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasBrush = WAIT['QCanvasBrush']
   QPointF = WAIT['QPointF']
 
 
@@ -46,7 +44,7 @@ class QCanvasConicalGradient(QCanvasGradient):
   Every function of Qt's QCanvasConicalGradient that has a ritual and that
   Python can call so far, 5 names in all: 'swap', 'centerPosition',
   'setCenterPosition', 'startAngle', 'setStartAngle'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +61,11 @@ class QCanvasConicalGradient(QCanvasGradient):
   - Qt's 'QCanvasConicalGradient::~QCanvasConicalGradient()': the destructor:
     Python removes its C++ QCanvasConicalGradient by it, and has no other use
     for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 15 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -185,7 +188,7 @@ class QCanvasConicalGradient(QCanvasGradient):
     #  void QCanvasConicalGradient::setCenterPosition(QPointF center)
     self.uglySide.call(
         'ritual_ZN22QCanvasConicalGradient17setCenterPositionE7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float)
@@ -304,7 +307,7 @@ class QCanvasConicalGradient(QCanvasGradient):
     #      startAngle)
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1E7QPointFd',
-        self._valueOf(center, 'QPointF'), startAngle,
+        self._valueOf(center), startAngle,
     ))
 
   @overload(THIS)
@@ -329,31 +332,6 @@ class QCanvasConicalGradient(QCanvasGradient):
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1ERKS_',
         self._valueOf(a0),
-    ))
-
-  @overload(QCanvasBrush)
-  def __init__(self, brush: QCanvasBrush) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasConicalGradient::QCanvasConicalGradient(const QCanvasBrush
-    &brush)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasconicalgradient.html#QCanvasConicalGradient
-
-    Parameters
-    ----------
-
-    brush : QCanvasBrush
-      Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
-      Python's own.
-    """
-    #  QCanvasConicalGradient::QCanvasConicalGradient(const QCanvasBrush
-    #      &brush)
-    self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN22QCanvasConicalGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

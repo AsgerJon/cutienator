@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QModelIndex
   from ..QtCore import QRect
-  from . import QAbstractItemView, QCompleterPrivate, QWidget
+  from . import QAbstractItemView, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -870,7 +870,7 @@ class QCompleter(QObject):
     self._noteCreation(QCompleter, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN10QCompleterC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject'),
+        self._addressOf(model), self._addressOf(parent),
     ))
 
   @overload()
@@ -893,7 +893,7 @@ class QCompleter(QObject):
     #  QCompleter::QCompleter(QObject *parent)
     self._noteCreation(QCompleter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QCompleterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QStringList)
@@ -926,7 +926,7 @@ class QCompleter(QObject):
     #      *parent)
     self._noteCreation(QCompleter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QCompleterC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(completions), self._addressOf(parent, 'QObject'),
+        self._valueOf(completions), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -997,9 +997,7 @@ class QCompleter(QObject):
     ritual = 'ritual_ZN10QCompleter11eventFilterEP7QObjectP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QCompleter11eventFilterEP7QObjectP6QEvent'
-    return self.uglySide.call(
-        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
-    )
+    return self.uglySide.call(ritual, self._addressOf(o), self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
@@ -1093,21 +1091,3 @@ class QCompleter(QObject):
         'ritual_ZN10QCompleter11highlightedERK11QModelIndex',
         self._valueOf(index),
     )
-
-  def d_func(self) -> Optional[QCompleterPrivate]:
-    """
-    Calls Qt's 'QCompleterPrivate *QCompleter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCompleterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCompleterPrivate *QCompleter::d_func()
-    address = self.uglySide.call('ritual_ZN10QCompleter6d_funcEv')
-    from . import QCompleterPrivate
-    return QCompleterPrivate._cuteAt(address)

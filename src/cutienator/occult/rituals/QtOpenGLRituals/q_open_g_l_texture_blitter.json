@@ -38,9 +38,7 @@
     "ritual_ZN21QOpenGLTextureBlitter15sourceTransformERK6QRectFRK5QSizeNS_6OriginE": [
       "address", "address", "address", "int"
     ],
-    "ritual_ZN21QOpenGLTextureBlitter6d_funcEv": ["address", "address"],
-    "ritual_ZNK21QOpenGLTextureBlitter6d_funcEv": ["address", "address"],
-    "ritual_drop_QOpenGLTextureBlitter__QMatrix3x3": ["nothing", "address"],
-    "ritual_meta_type_QOpenGLTextureBlitter": ["address"]
+    "ritual_meta_type_QOpenGLTextureBlitter": ["address"],
+    "ritual_drop_QOpenGLTextureBlitter__QMatrix3x3": ["nothing", "address"]
   }
 }

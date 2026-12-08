@@ -266,7 +266,7 @@ class QHumidityReading(QSensorReading):
     #  QHumidityReading::QHumidityReading(QObject *parent)
     self._noteCreation(QHumidityReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN16QHumidityReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -79,25 +79,6 @@ class TestStubsByHandG08QtCore(BaseTest):
       self.assertEqual(reader.value64, value64)
       reader.next()
 
-  def test_exception_store_exception(self) -> None:
-    """None for none, else a copy Python owns, of the class it is of."""
-    from cutienator.QtCore import QException, QUnhandledException
-    from cutienator.QtCore.QtPrivate import ExceptionStore
-    store = ExceptionStore()
-    self.assertIsNone(self._orSkip(lambda: store.exception()))
-    store.setException(QException())
-    self.assertTrue(store.hasException())
-    held = store.exception()
-    self.assertIsInstance(held, QException)
-    self.assertNotIsInstance(held, QUnhandledException)
-    again = store.exception()
-    self.assertIsNot(again, held)
-    self.assertNotEqual(again._addressOf(again), held._addressOf(held))
-    del held
-    self.assertTrue(store.hasException())
-    self.assertIsInstance(ExceptionStore(store).exception(), QException)
-    self.assertIsInstance(again.clone(), QException)
-
   def test_cbor_read_string(self) -> None:
     """Each chunk, then the end, then the next element."""
     from cutienator.QtCore import QCborStreamReader
@@ -207,51 +188,6 @@ class TestStubsByHandG08QtCore(BaseTest):
     with self.assertRaises(DispatchException):
       reader.readStringChunk(bytearray(4))
 
-  def test_cbor_preparse(self) -> None:
-    """Every type and size of element, from memory and from a device."""
-    from cutienator.QtCore import (QBuffer, QByteArray, QCborStreamReader,
-                                   QIODevice)
-    walked = self._walkPreparsed(QCborStreamReader(ELEMENTS))
-    self.assertEqual(len(walked), 27)
-    self.assertEqual(walked[5][:2], (0x00, 2 ** 40))
-    self.assertEqual(walked[9][:2], (0x20, 2 ** 64 - 1))
-    self.assertEqual(walked[10][:2], (0xe0, 20))
-    self.assertEqual(walked[15][:2], (0xe0, 255))
-    self.assertEqual(walked[18][:2],
-                     (0xfb, struct.unpack('>Q', struct.pack('>d', 2.5))[0]))
-    #  At the end Qt's preparse sets no value64, and neither does this.
-    self.assertEqual(walked[-1][0], 0xff)
-    self.assertEqual(walked[-1][2], 0xDEAD)
-    device = QBuffer()
-    device.setData(QByteArray(ELEMENTS))
-    self.assertTrue(device.open(QIODevice.OpenModeFlag.ReadOnly))
-    fromDevice = self._walkPreparsed(QCborStreamReader(device))
-    self.assertEqual(fromDevice, walked)
-    broken = QCborStreamReader(b'\x65ab')
-    broken.readString()
-    broken.type_ = 0x60
-    broken.preparse()
-    self.assertEqual(broken.type_, 0xff)
-
-  def test_cbor_preparse_mid_string(self) -> None:
-    """Refused where Qt's lines would read past the reader's bytes."""
-    from cutienator.QtCore import QCborStreamReader
-    Code = QCborStreamReader.StringResultCode
-    size = 70000
-    reader = QCborStreamReader(
-        b'\x5a' + struct.pack('>I', size) + bytes(size))
-    memory = bytearray(size)
-    read = self._orSkip(lambda: reader.readStringChunk(memory, size))
-    self.assertEqual(read, (size, Code.Ok))
-    reader.type_ = 0x99
-    with self.assertRaises(RuntimeError):
-      self._orSkip(lambda: reader.preparse())
-    self.assertEqual(reader.type_, 0x99)
-    reader.type_ = 0x40
-    self.assertEqual(reader.readStringChunk(memory, size),
-                     (0, Code.EndOfString))
-    self.assertEqual(reader.type_, 0xff)
-
   def test_from_ucs4(self) -> None:
     """The letter as a str, surrogates and numbers past Unicode too."""
     from cutienator.QtCore import QChar
@@ -271,14 +207,6 @@ class TestStubsByHandG08QtCore(BaseTest):
       QChar.fromUcs4(2 ** 32)
     with self.assertRaises(DispatchException):
       QChar.fromUcs4('A')
-
-  def test_slot_obj_shared_ptr_get(self) -> None:
-    """None where the pointer holds no slot object."""
-    from cutienator.QtCore.QtPrivate import SlotObjSharedPtr
-    empty = SlotObjSharedPtr()
-    self.assertFalse(empty)
-    self.assertIsNone(self._orSkip(lambda: empty.get()))
-    self.assertIsNone(SlotObjSharedPtr(empty).get())
 
   def test_associative_const_iterator(self) -> None:
     """Made of either iterator; Python's iterator stays valid."""

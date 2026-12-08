@@ -11,11 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,8 +39,9 @@ class QAbstractActionInput(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractActionInput that has a ritual
-  and that Python can call so far, 2 names in all: 'metaObject', 'tr'. It can
-  be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 2 names in all: 'metaObject', 'tr'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +56,7 @@ class QAbstractActionInput(Qt3DCore.QNode):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -185,43 +185,6 @@ class QAbstractActionInput(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'])
-  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DInput.QAbstractActionInputPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DInput::QAbstractActionInput::QAbstractActionInput(
-    QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dinput-qabstractactioninput.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DInput.QAbstractActionInputPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DInput::QAbstractActionInput::QAbstractActionInput(
-    #      QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractActionInput, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput20QAbstractActionInputC1ERNS_27QAbstractActionI'
-        'nputPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

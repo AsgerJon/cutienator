@@ -21,18 +21,6 @@
       "address", "address"
     ],
     "ritual_ZN13Qt3DAnimation16QAnimationAspectD1Ev": ["nothing", "address"],
-    "ritual_ZN13Qt3DAnimation16QAnimationAspect13jobsToExecuteEx": [
-      "address", "address", "long long"
-    ],
-    "ritual_ZN13Qt3DAnimation16QAnimationAspect6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation16QAnimationAspect6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation16QAnimationAspectC1ERNS_23QAnimationAspectPrivateEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QAnimationAspect": [
       "bool", "address", "chars", "address"
     ],

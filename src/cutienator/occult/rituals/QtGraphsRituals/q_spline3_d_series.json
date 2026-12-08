@@ -17,11 +17,6 @@
     "ritual_ZN15QSpline3DSeries2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QSpline3DSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QSpline3DSeries6d_funcEv": ["address", "address"],
-    "ritual_ZN15QSpline3DSeries24qt_qmlMarker_uncreatableEv": [
-      "nothing", "address"
-    ],
     "ritual_ZN15QSpline3DSeriesC1EP7QObject": ["address", "address"],
     "ritual_ZN15QSpline3DSeriesC1EP17QScatterDataProxyP7QObject": [
       "address", "address", "address"
@@ -68,9 +63,6 @@
     ],
     "ritual_ZN15QSpline3DSeries23splineResolutionChangedEi": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN15QSpline3DSeriesC1ER22QSpline3DSeriesPrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QSpline3DSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSpline3DSeries": ["address"]

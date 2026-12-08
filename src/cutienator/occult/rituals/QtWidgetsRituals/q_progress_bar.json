@@ -60,8 +60,6 @@
     "ritual_ZNK12QProgressBar15initStyleOptionEP23QStyleOptionProgressBar": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QProgressBar6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QProgressBar6d_funcEv": ["address", "address"],
     "ritual_take_QProgressBar": ["bool", "address", "chars", "address"],
     "ritual_method_list_QProgressBar": ["address"],
     "ritual_own_ZNK12QProgressBar4textEv": ["text", "address"],

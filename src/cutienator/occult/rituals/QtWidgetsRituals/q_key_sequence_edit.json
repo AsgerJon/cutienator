@@ -47,9 +47,6 @@
     "ritual_ZN16QKeySequenceEdit18keySequenceChangedERK12QKeySequence": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QKeySequenceEditC1ER23QKeySequenceEditPrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
-      "address", "address", "address", "int"
-    ],
     "ritual_ZN16QKeySequenceEdit5eventEP6QEvent": [
       "bool", "address", "address"
     ],
@@ -65,8 +62,6 @@
     "ritual_ZN16QKeySequenceEdit13focusOutEventEP11QFocusEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QKeySequenceEdit6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QKeySequenceEdit6d_funcEv": ["address", "address"],
     "ritual_take_QKeySequenceEdit": ["bool", "address", "chars", "address"],
     "ritual_method_list_QKeySequenceEdit": ["address"],
     "ritual_own_ZN16QKeySequenceEdit5eventEP6QEvent": [

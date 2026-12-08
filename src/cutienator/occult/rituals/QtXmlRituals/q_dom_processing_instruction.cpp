@@ -58,13 +58,6 @@ QDomNode::NodeType ritual_ZNK25QDomProcessingInstruction8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomProcessingInstruction::QDomProcessingInstruction(QDomProcessingInstru
-//      ctionPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomProcessingInstruction *ritual_ZN25QDomProcessingInstructionC1EP32QDomProcessingInstructionPrivate(
-    QDomProcessingInstructionPrivate *a0) {
-  return new QDomProcessingInstruction(a0);
-}
 
 //  QDomProcessingInstruction::~QDomProcessingInstruction()
 extern "C" Q_DECL_EXPORT

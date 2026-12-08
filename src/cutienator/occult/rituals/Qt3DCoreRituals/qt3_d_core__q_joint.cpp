@@ -483,19 +483,7 @@ void ritual_ZN8Qt3DCore6QJoint11nameChangedERK7QString(
   self->nameChanged(*name);
 }
 
-//  QJointPrivate *Qt3DCore::QJoint::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QJointPrivate *ritual_ZN8Qt3DCore6QJoint6d_funcEv(
-    Qt3DCore::QJoint *self) {
-  return self->d_func();
-}
 
-//  const QJointPrivate *Qt3DCore::QJoint::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DCore::QJointPrivate *ritual_ZNK8Qt3DCore6QJoint6d_funcEv(
-    const Qt3DCore::QJoint *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DCore_QJoint, for the function named
 //      by the key

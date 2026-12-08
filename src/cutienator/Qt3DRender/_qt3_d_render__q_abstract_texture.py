@@ -46,7 +46,7 @@ class QAbstractTexture(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTexture that has a ritual and
-  that Python can call so far, 59 names in all: 'metaObject', 'tr', 'target',
+  that Python can call so far, 58 names in all: 'metaObject', 'tr', 'target',
   'format', 'generateMipMaps', 'status', 'addTextureImage',
   'removeTextureImage', 'textureImages', 'setWrapMode', 'wrapMode',
   'setSize', 'minificationFilter', 'magnificationFilter',
@@ -61,8 +61,8 @@ class QAbstractTexture(Qt3DCore.QNode):
   'maximumAnisotropyChanged', 'comparisonFunctionChanged',
   'comparisonModeChanged', 'layersChanged', 'samplesChanged',
   'handleTypeChanged', 'handleChanged', 'mipLevelsChanged', 'setStatus',
-  'setHandle', 'setHandleType', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'setHandle', 'setHandleType'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,14 +73,11 @@ class QAbstractTexture(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractTexture::~QAbstractTexture()': the destructor:
     Python never removes a C++ Qt3DRender::QAbstractTexture.
-  - Qt's 'const QAbstractTexturePrivate
-    *Qt3DRender::QAbstractTexture::d_func() const': takes in Python what
-    'QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 68 functions Qt declares: 2 not a gap.
+  5 of the 68 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -1170,42 +1167,6 @@ class QAbstractTexture(Qt3DCore.QNode):
         target.value, self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'])
-  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QAbstractTexturePrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
-    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstracttexture.html#QAbstractTexture
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QAbstractTexturePrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
-    #      &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractTexture, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender16QAbstractTextureC1ERNS_23QAbstractTexturePr'
-        'ivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1681,24 +1642,3 @@ class QAbstractTexture(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender16QAbstractTexture16mipLevelsChangedEi',
         mipLevels,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QAbstractTexturePrivate]:
-    """
-    Calls Qt's 'QAbstractTexturePrivate
-    *Qt3DRender::QAbstractTexture::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qabstracttexture.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QAbstractTexturePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender16QAbstractTexture6d_funcEv',
-    )
-    return Qt3DRender.QAbstractTexturePrivate._cuteAt(address)

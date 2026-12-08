@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QCandlestickLegendMarkerPrivate, QCandlestickSeries, QLegend
+  from . import QCandlestickSeries, QLegend
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,8 +46,8 @@ class QCandlestickLegendMarker(QLegendMarker):
   -----------
 
   Every function of Qt's QCandlestickLegendMarker that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'type',
-  'series', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'type',
+  'series'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +58,11 @@ class QCandlestickLegendMarker(QLegendMarker):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QCandlestickLegendMarker::~QCandlestickLegendMarker()': the
     destructor: Python never removes a C++ QCandlestickLegendMarker.
-  - Qt's 'const QCandlestickLegendMarkerPrivate
-    *QCandlestickLegendMarker::d_func() const': takes in Python what
-    'QCandlestickLegendMarkerPrivate *QCandlestickLegendMarker::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 14 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -244,7 +240,7 @@ class QCandlestickLegendMarker(QLegendMarker):
         'ritual_ZN24QCandlestickLegendMarkerC1EP18QCandlestickSeriesP7QLege'
         'ndP7QObject',
         self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,25 +304,3 @@ class QCandlestickLegendMarker(QLegendMarker):
     address = self.uglySide.call(ritual)
     from . import QCandlestickSeries
     return QCandlestickSeries._cuteAt(address)
-
-  def d_func(self) -> Optional[QCandlestickLegendMarkerPrivate]:
-    """
-    Calls Qt's 'QCandlestickLegendMarkerPrivate
-    *QCandlestickLegendMarker::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcandlesticklegendmarker.html#d_func
-
-    Returns
-    -------
-
-    Optional[QCandlestickLegendMarkerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCandlestickLegendMarkerPrivate *QCandlestickLegendMarker::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN24QCandlestickLegendMarker6d_funcEv',
-    )
-    from . import QCandlestickLegendMarkerPrivate
-    return QCandlestickLegendMarkerPrivate._cuteAt(address)

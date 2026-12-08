@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QSurfaceFormat
-  from . import Q3DScatterPrivate, QScatter3DSeries, QValue3DAxis
+  from . import QScatter3DSeries, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,11 +48,11 @@ class Q3DScatter(QAbstract3DGraph):
   -----------
 
   Every function of Qt's Q3DScatter that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'addSeries',
+  call so far, 19 names in all: 'metaObject', 'tr', 'addSeries',
   'removeSeries', 'seriesList', 'setAxisX', 'axisX', 'setAxisY', 'axisY',
   'setAxisZ', 'axisZ', 'addAxis', 'releaseAxis', 'axes', 'selectedSeries',
-  'axisXChanged', 'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
-  'dptr', 'dptrc'. It can be made from Python, in 1 way; see '__init__'.
+  'axisXChanged', 'axisYChanged', 'axisZChanged', 'selectedSeriesChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +67,7 @@ class Q3DScatter(QAbstract3DGraph):
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 29 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -284,24 +284,6 @@ class Q3DScatter(QAbstract3DGraph):
     address = self.uglySide.call('ritual_ZNK10Q3DScatter14selectedSeriesEv')
     from . import QScatter3DSeries
     return QScatter3DSeries._cuteAt(address)
-
-  def dptrc(self) -> Optional[Q3DScatterPrivate]:
-    """
-    Calls Qt's 'const Q3DScatterPrivate *Q3DScatter::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dscatter.html#dptrc
-
-    Returns
-    -------
-
-    Optional[Q3DScatterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const Q3DScatterPrivate *Q3DScatter::dptrc() const
-    address = self.uglySide.call('ritual_ZNK10Q3DScatter5dptrcEv')
-    from . import Q3DScatterPrivate
-    return Q3DScatterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,21 +593,3 @@ class Q3DScatter(QAbstract3DGraph):
         'ritual_ZN10Q3DScatter21selectedSeriesChangedEP16QScatter3DSeries',
         self._addressOf(series),
     )
-
-  def dptr(self) -> Optional[Q3DScatterPrivate]:
-    """
-    Calls Qt's 'Q3DScatterPrivate *Q3DScatter::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dscatter.html#dptr
-
-    Returns
-    -------
-
-    Optional[Q3DScatterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DScatterPrivate *Q3DScatter::dptr()
-    address = self.uglySide.call('ritual_ZN10Q3DScatter4dptrEv')
-    from . import Q3DScatterPrivate
-    return Q3DScatterPrivate._cuteAt(address)

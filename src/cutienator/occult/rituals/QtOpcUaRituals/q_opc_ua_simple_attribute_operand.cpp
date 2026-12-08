@@ -6,6 +6,7 @@
 #include <QtCore/qvariant.h>
 #include <QtOpcUa/qopcuaqualifiedname.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand()
 extern "C" Q_DECL_EXPORT
@@ -159,6 +160,13 @@ bool ritual_ZneRK28QOpcUaSimpleAttributeOperandS1_(
   return operator!=(*lhs, *rhs);
 }
 
+//  the QMetaType of QOpcUaSimpleAttributeOperand, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaSimpleAttributeOperand() {
+  return new QMetaType(QMetaType::fromType<QOpcUaSimpleAttributeOperand>());
+}
+
 //  QList<QOpcUaSimpleAttributeOperand>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QOpcUaSimpleAttributeOperand> *ritual_list_make_QOpcUaSimpleAttributeOperand() {
@@ -195,19 +203,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaSimpleAttributeOperand(
     QList<QOpcUaSimpleAttributeOperand> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QOpcUaSimpleAttributeOperand, as QMetaType::fromType
-//      gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QOpcUaSimpleAttributeOperand() {
-  return new QMetaType(QMetaType::fromType<QOpcUaSimpleAttributeOperand>());
 }
 
 //  the QMetaType of QList<QOpcUaSimpleAttributeOperand>, as

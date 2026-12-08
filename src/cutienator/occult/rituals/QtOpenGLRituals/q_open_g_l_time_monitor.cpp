@@ -348,19 +348,7 @@ void ritual_ZN18QOpenGLTimeMonitor5resetEv(QOpenGLTimeMonitor *self) {
   self->reset();
 }
 
-//  QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
-extern "C" Q_DECL_EXPORT
-QOpenGLTimeMonitorPrivate *ritual_ZN18QOpenGLTimeMonitor6d_funcEv(
-    QOpenGLTimeMonitor *self) {
-  return self->d_func();
-}
 
-//  const QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func() const
-extern "C" Q_DECL_EXPORT
-const QOpenGLTimeMonitorPrivate *ritual_ZNK18QOpenGLTimeMonitor6d_funcEv(
-    const QOpenGLTimeMonitor *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQOpenGLTimeMonitor, for the function
 //      named by the key

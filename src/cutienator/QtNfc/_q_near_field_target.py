@@ -11,26 +11,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSharedData
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QVariant
-  from . import QNdefMessage, QNearFieldTargetPrivate
+  from . import QNdefMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QNdefMessage = WAIT['QNdefMessage']
-  QNearFieldTargetPrivate = WAIT['QNearFieldTargetPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,14 +46,12 @@ class QNearFieldTarget(QObject):
   -----------
 
   Every function of Qt's QNearFieldTarget that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func', 'uid',
-  'type', 'accessMethods', 'disconnect', 'hasNdefMessage',
-  'readNdefMessages', 'writeNdefMessages', 'maxCommandLength', 'sendCommand',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'uid', 'type',
+  'accessMethods', 'disconnect', 'hasNdefMessage', 'readNdefMessages',
+  'writeNdefMessages', 'maxCommandLength', 'sendCommand',
   'waitForRequestCompleted', 'requestResponse', 'disconnected',
   'ndefMessageRead', 'requestCompleted', 'error'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QNearFieldTarget that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,16 +60,13 @@ class QNearFieldTarget(QObject):
     own inner workings.
   - Qt's 'int QNearFieldTarget::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QNearFieldTargetPrivate *QNearFieldTarget::d_func() const':
-    takes in Python what 'QNearFieldTargetPrivate
-    *QNearFieldTarget::d_func()' takes.
   - Qt's 'QNearFieldTarget::~QNearFieldTarget()': the destructor: Python
     never removes a C++ QNearFieldTarget.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  5 of the 26 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -167,14 +159,16 @@ class QNearFieldTarget(QObject):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QNearFieldTarget::RequestId::RequestId(RequestIdPrivate *p)':
-      names 'QNearFieldTarget::RequestIdPrivate', which stands beside this
-      class inside 'QNearFieldTarget' and cannot be named from here.
     - Qt's 'QNearFieldTarget::RequestId::~RequestId()': the destructor:
       Python removes its C++ QNearFieldTarget::RequestId by it, and has no
       other use for it.
     - Qt's 'RequestId &QNearFieldTarget::RequestId::operator=(const RequestId
       &other)': assignment: Python binds a name and has no operator for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 10 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -427,168 +421,6 @@ class QNearFieldTarget(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  class RequestIdPrivate(QSharedData):
-    """
-    The cute side of Qt's QNearFieldTarget::RequestIdPrivate: a plain Python
-    object standing in front of one C++ QNearFieldTarget::RequestIdPrivate.
-
-    It is built on the cute 'QSharedData', as Qt's
-    QNearFieldTarget::RequestIdPrivate is built on Qt's QSharedData, and has
-    everything that class has.
-
-    C++ hands a QNearFieldTarget::RequestIdPrivate around as a copy, so every
-    C++ QNearFieldTarget::RequestIdPrivate behind a cute one is Python's own:
-    it is removed, by the ritual named in '__delete_ritual__', when the cute
-    object goes.
-
-    What exists
-    -----------
-
-    No function of Qt's QNearFieldTarget::RequestIdPrivate yet. It can be
-    made from Python, in 2 ways; see '__init__'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QNearFieldTarget::RequestIdPrivate::~RequestIdPrivate()': the
-      destructor: Python removes its C++ QNearFieldTarget::RequestIdPrivate
-      by it, and has no other use for it.
-
-    What to expect
-    --------------
-
-    - The C++ QNearFieldTarget::RequestIdPrivate is created at the first use,
-      not by 'QNearFieldTarget::RequestIdPrivate(...)'.
-    - A wrong argument is refused in Python, with 'DispatchException', and
-      never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
-    - A function giving a QNearFieldTarget::RequestIdPrivate back gives a
-      copy the ritual made for Python, in a new cute
-      QNearFieldTarget::RequestIdPrivate.
-    """
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    #  Class Variables
-    #  The class of Qt this class stands for.
-    __qt_class__ = 'QNearFieldTarget::RequestIdPrivate'
-
-    #  Qt's '~QNearFieldTarget::RequestIdPrivate()'. Naming it makes this a
-    #  value class: Python owns every C++ QNearFieldTarget::RequestIdPrivate
-    #  behind a cute one, and removes it by this ritual.
-    __delete_ritual__ = 'ritual_ZN16QNearFieldTarget16RequestIdPrivateD1Ev'
-
-    #  Fallback Variables
-
-    #  Private Variables
-
-    #  Public Variables
-
-    #  Virtual Variables
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    def __copy__(self) -> RequestIdPrivate:
-      """
-      Gives a new QNearFieldTarget::RequestIdPrivate made by Qt's copy
-      constructor: a C++ QNearFieldTarget::RequestIdPrivate of its own, which
-      Python owns, holding what this one holds.
-      """
-      return QNearFieldTarget.RequestIdPrivate(self)
-
-    def __deepcopy__(self, memo: dict) -> RequestIdPrivate:
-      """As '__copy__': C++ copies a QNearFieldTarget::RequestIdPrivate whole."""
-      return QNearFieldTarget.RequestIdPrivate(self)
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QNearFieldTarget::RequestIdPrivate::RequestIdPrivate()', which is
-      called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qnearfieldtarget-requestidprivate.html
-      """
-      #  QNearFieldTarget::RequestIdPrivate::RequestIdPrivate()
-      self._noteCreation(
-          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.callFrom(
-              'QtNfc', 'ritual_ZN16QNearFieldTarget16RequestIdPrivateC1Ev',
-          ))
-
-    @overload(THIS)
-    def __init__(self, other: QNearFieldTarget.RequestIdPrivate) -> None:
-      """
-      Notes what was given, for Qt's
-      'QNearFieldTarget::RequestIdPrivate::RequestIdPrivate(const
-      QNearFieldTarget::RequestIdPrivate &other)', which is called at the
-      first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qnearfieldtarget-requestidprivate.html
-
-      Parameters
-      ----------
-
-      other : QNearFieldTarget.RequestIdPrivate
-        Passed on as a value: Qt reads the C++
-        QNearFieldTarget::RequestIdPrivate, which stays Python's own.
-      """
-      #  QNearFieldTarget::RequestIdPrivate::RequestIdPrivate(const
-      #      QNearFieldTarget::RequestIdPrivate &other)
-      self._noteCreation(
-          QNearFieldTarget.RequestIdPrivate, lambda: Rituals.callFrom(
-              'QtNfc',
-              'ritual_ZN16QNearFieldTarget16RequestIdPrivateC1ERKS0_',
-              self._valueOf(other),
-          ))
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-    # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,12 +481,6 @@ class QNearFieldTarget(QObject):
       'disconnected', 'ndefMessageRead', 'requestCompleted', 'error',
   )
 
-  #  What C++ makes a QNearFieldTarget of, unasked, where a QNearFieldTarget
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QNearFieldTarget is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QNearFieldTargetPrivate',)
-
   #  A C++ QNearFieldTarget Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -665,30 +491,12 @@ class QNearFieldTarget(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QNearFieldTarget, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[QNearFieldTargetPrivate]:
-    """
-    Reads Qt's data member 'QNearFieldTargetPrivate *
-    QNearFieldTarget::d_ptr'.
-    """
-    #  reads the data member QNearFieldTargetPrivate *
-    #      QNearFieldTarget::d_ptr
-    address = self.uglySide.call('ritual_get_16QNearFieldTarget5d_ptr')
-    from . import QNearFieldTargetPrivate
-    return QNearFieldTargetPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -809,22 +617,6 @@ class QNearFieldTarget(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d_ptr.SET
-  def _setD_ptr(self, value: QNearFieldTargetPrivate) -> None:
-    """
-    Writes Qt's data member 'QNearFieldTargetPrivate *
-    QNearFieldTarget::d_ptr'. Anything but what the member holds is refused
-    with 'TypeException'.
-    """
-    from . import QNearFieldTargetPrivate
-    if not isinstance(value, (QNearFieldTargetPrivate, NoneType)):
-      raise TypeException('d_ptr', value, QNearFieldTargetPrivate, NoneType)
-    #  writes the data member QNearFieldTargetPrivate *
-    #      QNearFieldTarget::d_ptr
-    self.uglySide.call(
-        'ritual_set_16QNearFieldTarget5d_ptr', self._addressOf(value),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -836,43 +628,6 @@ class QNearFieldTarget(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QNearFieldTargetPrivate)
-  @overload(QNearFieldTargetPrivate, QObject)
-  @overload(QNearFieldTargetPrivate, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      backend: Optional[QNearFieldTargetPrivate],
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QNearFieldTarget::QNearFieldTarget(QNearFieldTargetPrivate *backend,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnearfieldtarget.html#QNearFieldTarget
-
-    Parameters
-    ----------
-
-    backend : Optional[QNearFieldTargetPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QNearFieldTarget::QNearFieldTarget(QNearFieldTargetPrivate *backend,
-    #      QObject *parent)
-    self._noteCreation(QNearFieldTarget, lambda: Rituals.callFrom(
-        'QtNfc',
-        'ritual_ZN16QNearFieldTargetC1EP23QNearFieldTargetPrivateP7QObject',
-        self._addressOf(backend), self._addressOf(parent, 'QObject'),
-    ))
 
   @overload()
   @overload(QObject)
@@ -896,7 +651,7 @@ class QNearFieldTarget(QObject):
     #  QNearFieldTarget::QNearFieldTarget(QObject *parent)
     self._noteCreation(QNearFieldTarget, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN16QNearFieldTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,24 +673,6 @@ class QNearFieldTarget(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QNearFieldTargetPrivate]:
-    """
-    Calls Qt's 'QNearFieldTargetPrivate *QNearFieldTarget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnearfieldtarget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QNearFieldTargetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QNearFieldTargetPrivate *QNearFieldTarget::d_func()
-    address = self.uglySide.call('ritual_ZN16QNearFieldTarget6d_funcEv')
-    from . import QNearFieldTargetPrivate
-    return QNearFieldTargetPrivate._cuteAt(address)
 
   def disconnect(self) -> bool:
     """

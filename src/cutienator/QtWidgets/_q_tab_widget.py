@@ -54,7 +54,7 @@ class QTabWidget(QWidget):
   -----------
 
   Every function of Qt's QTabWidget that has a ritual and that Python can
-  call so far, 66 names in all: 'metaObject', 'tr', 'addTab', 'insertTab',
+  call so far, 64 names in all: 'metaObject', 'tr', 'addTab', 'insertTab',
   'removeTab', 'isTabEnabled', 'setTabEnabled', 'isTabVisible',
   'setTabVisible', 'tabText', 'setTabText', 'tabIcon', 'setTabIcon',
   'setTabToolTip', 'tabToolTip', 'setTabWhatsThis', 'tabWhatsThis',
@@ -68,8 +68,8 @@ class QTabWidget(QWidget):
   'tabBar', 'setCurrentIndex', 'setCurrentWidget', 'currentChanged',
   'tabCloseRequested', 'tabBarClicked', 'tabBarDoubleClicked', 'tabInserted',
   'tabRemoved', 'showEvent', 'resizeEvent', 'keyPressEvent', 'paintEvent',
-  'setTabBar', 'changeEvent', 'event', 'initStyleOption', 'd_func',
-  'setUpLayout'. It can be made from Python, in 1 way; see '__init__'.
+  'setTabBar', 'changeEvent', 'event', 'initStyleOption'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,13 +80,11 @@ class QTabWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTabWidget::~QTabWidget()': the destructor: Python never removes a
     C++ QTabWidget.
-  - Qt's 'const QTabWidgetPrivate *QTabWidget::d_func() const': takes in
-    Python what 'QTabWidgetPrivate *QTabWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 77 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 77 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1073,23 +1071,6 @@ class QTabWidget(QWidget):
         'ritual_ZN10QTabWidget9setTabBarEP7QTabBar', self._addressOf(tb),
     )
 
-  @overload()
-  @overload(bool)
-  def setUpLayout(self, onlyCheck: bool = False) -> None:
-    """
-    Calls Qt's 'void QTabWidget::setUpLayout(bool a0)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtabwidget.html#setUpLayout
-
-    Parameters
-    ----------
-
-    onlyCheck : bool
-      Passed on as it is. May be left out, as in Qt: it is then False.
-    """
-    #  void QTabWidget::setUpLayout(bool a0)
-    self.uglySide.call('ritual_ZN10QTabWidget11setUpLayoutEb', onlyCheck)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1558,19 +1539,3 @@ class QTabWidget(QWidget):
           'ritual_own_ZNK10QTabWidget15initStyleOptionEP26QStyleOptionTabWi'
           'dgetFrame')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QTabWidgetPrivate *QTabWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtabwidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QTabWidgetPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QTabWidgetPrivate *QTabWidget::d_func()
-    return self.uglySide.call('ritual_ZN10QTabWidget6d_funcEv')

@@ -40,9 +40,9 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
   -----------
 
   Every function of Qt's Qt3DAnimation::QBlendedClipAnimator that has a
-  ritual and that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'blendTree', 'setBlendTree', 'blendTreeChanged', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'blendTree', 'setBlendTree', 'blendTreeChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,15 +55,11 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
   - Qt's 'Qt3DAnimation::QBlendedClipAnimator::~QBlendedClipAnimator()': the
     destructor: Python never removes a C++
     Qt3DAnimation::QBlendedClipAnimator.
-  - Qt's 'const QBlendedClipAnimatorPrivate
-    *Qt3DAnimation::QBlendedClipAnimator::d_func() const': takes in Python
-    what 'QBlendedClipAnimatorPrivate
-    *Qt3DAnimation::QBlendedClipAnimator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  5 of the 14 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -277,45 +273,6 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DAnimation.QBlendedClipAnimatorPrivate'])
-  @overload(
-      WAIT['Qt3DAnimation.QBlendedClipAnimatorPrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DAnimation.QBlendedClipAnimatorPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QBlendedClipAnimatorPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
-    QBlendedClipAnimatorPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qblendedclipanimator.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QBlendedClipAnimatorPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
-    #      QBlendedClipAnimatorPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QBlendedClipAnimator, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation20QBlendedClipAnimatorC1ERNS_27QBlendedCli'
-        'pAnimatorPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,25 +320,3 @@ class QBlendedClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
         'NS_22QAbstractClipBlendNodeE',
         self._addressOf(blendTree),
     )
-
-  def d_func(self) -> Optional[Qt3DAnimation.QBlendedClipAnimatorPrivate]:
-    """
-    Calls Qt's 'QBlendedClipAnimatorPrivate
-    *Qt3DAnimation::QBlendedClipAnimator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qblendedclipanimator.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QBlendedClipAnimatorPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBlendedClipAnimatorPrivate
-    #      *Qt3DAnimation::QBlendedClipAnimator::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation20QBlendedClipAnimator6d_funcEv',
-    )
-    return Qt3DAnimation.QBlendedClipAnimatorPrivate._cuteAt(address)

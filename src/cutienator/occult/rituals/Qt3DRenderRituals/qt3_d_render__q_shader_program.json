@@ -99,13 +99,6 @@
     "ritual_ZN10Qt3DRender14QShaderProgram13formatChangedENS0_6FormatE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender14QShaderProgramC1ERNS_21QShaderProgramPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender14QShaderProgram6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender14QShaderProgram6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QShaderProgram": [
       "bool", "address", "chars", "address"
     ],

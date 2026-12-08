@@ -12,23 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtGui import QRhi
   from . import QCanvasPainter, QCanvasRhiPaintDriver
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QRhi = WAIT['QRhi']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
@@ -40,9 +30,8 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterFactory that has a ritual and that
-  Python can call so far, 6 names in all: 'sharedInstance', 'isValid',
-  'create', 'destroy', 'painter', 'paintDriver'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'isValid', 'destroy', 'painter',
+  'paintDriver'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +42,7 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 12 functions Qt declares: 4 forbidden.
+  6 of the 12 functions Qt declares: 4 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -71,40 +60,6 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QRhi)
-  @overload(NoneType)
-  def sharedInstance(rhi: Optional[QRhi]) -> Optional[QCanvasPainterFactory]:
-    """
-    Calls Qt's 'QCanvasPainterFactory
-    *QCanvasPainterFactory::sharedInstance(QRhi *rhi)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvaspainterfactory.html#sharedInstance
-
-    Parameters
-    ----------
-
-    rhi : Optional[QRhi]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QCanvasPainterFactory]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCanvasPainterFactory *QCanvasPainterFactory::sharedInstance(QRhi
-    #      *rhi)
-    address = Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN21QCanvasPainterFactory14sharedInstanceEP4QRhi',
-        CuteMixin._addressOf(rhi),
-    )
-    return QCanvasPainterFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,36 +140,6 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QRhi)
-  @overload(NoneType)
-  def create(self, rhi: Optional[QRhi]) -> Optional[QCanvasPainter]:
-    """
-    Calls Qt's 'QCanvasPainter *QCanvasPainterFactory::create(QRhi *rhi)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainterfactory.html#create
-
-    Parameters
-    ----------
-
-    rhi : Optional[QRhi]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QCanvasPainter]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCanvasPainter *QCanvasPainterFactory::create(QRhi *rhi)
-    address = self.uglySide.call(
-        'ritual_ZN21QCanvasPainterFactory6createEP4QRhi',
-        self._addressOf(rhi),
-    )
-    from . import QCanvasPainter
-    return QCanvasPainter._cuteAt(address)
 
   def destroy(self) -> None:
     """

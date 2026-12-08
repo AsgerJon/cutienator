@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1207,19 +1208,6 @@ void ritual_ZNK10QScrollBar15initStyleOptionEP18QStyleOptionSlider(
   self->initStyleOption(option);
 }
 
-//  QScrollBarPrivate *QScrollBar::d_func()
-extern "C" Q_DECL_EXPORT
-QScrollBarPrivate *ritual_ZN10QScrollBar6d_funcEv(QScrollBar *self) {
-  return self->d_func();
-}
-
-//  const QScrollBarPrivate *QScrollBar::d_func() const
-extern "C" Q_DECL_EXPORT
-const QScrollBarPrivate *ritual_ZNK10QScrollBar6d_funcEv(
-    const QScrollBar *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQScrollBar, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1298,6 +1286,14 @@ void ritual_own_ZN10QScrollBar9hideEventEP10QHideEvent(
   static_cast<OwnQScrollBar *>(self)->OwnQScrollBar::hideEvent(a0);
 }
 
+//  void QScrollBar::sliderChange(SliderChange change)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN10QScrollBar12sliderChangeEN15QAbstractSlider12SliderChangeE(
+    QScrollBar *self,
+    QAbstractSlider::SliderChange change) {
+  static_cast<OwnQScrollBar *>(self)->OwnQScrollBar::sliderChange(change);
+}
+
 #if !defined(QT_NO_CONTEXTMENU)
 //  void QScrollBar::contextMenuEvent(QContextMenuEvent *a0)
 extern "C" Q_DECL_EXPORT
@@ -1315,23 +1311,6 @@ void ritual_own_ZNK10QScrollBar15initStyleOptionEP18QStyleOptionSlider(
     QStyleOptionSlider *option) {
   static_cast<const OwnQScrollBar *>(self)->OwnQScrollBar::initStyleOption(
       option);
-}
-
-#endif  // QT_CONFIG(scrollbar)
-#endif  // QT_CONFIG(scrollbar)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(scrollbar)
-#if QT_CONFIG(scrollbar)
-
-//  void QScrollBar::sliderChange(SliderChange change)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN10QScrollBar12sliderChangeEN15QAbstractSlider12SliderChangeE(
-    QScrollBar *self,
-    QAbstractSlider::SliderChange change) {
-  static_cast<OwnQScrollBar *>(self)->OwnQScrollBar::sliderChange(change);
 }
 
 #endif  // QT_CONFIG(scrollbar)

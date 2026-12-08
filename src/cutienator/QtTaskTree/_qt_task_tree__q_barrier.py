@@ -62,8 +62,7 @@ class QBarrier(QObject):
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -290,7 +289,7 @@ class QBarrier(QObject):
     #  QtTaskTree::QBarrier::QBarrier(QObject *parent)
     self._noteCreation(QBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

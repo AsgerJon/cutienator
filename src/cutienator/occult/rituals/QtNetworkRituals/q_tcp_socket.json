@@ -17,14 +17,6 @@
     "ritual_ZN10QTcpSocket4bindEN12QHostAddress14SpecialAddressEt6QFlagsIN15QAbstractSocket8BindFlagEE": [
       "bool", "address", "int", "unsigned short", "int"
     ],
-    "ritual_ZN10QTcpSocketC1ER17QTcpSocketPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10QTcpSocketC1EN15QAbstractSocket10SocketTypeER17QTcpSocketPrivateP7QObject": [
-      "address", "int", "address", "address"
-    ],
-    "ritual_ZN10QTcpSocket6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QTcpSocket6d_funcEv": ["address", "address"],
     "ritual_take_QTcpSocket": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTcpSocket": ["address"],
     "ritual_list_make_QTcpSocket_ptr": ["address"],

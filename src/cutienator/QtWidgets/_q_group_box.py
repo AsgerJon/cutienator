@@ -727,19 +727,3 @@ class QGroupBox(QWidget):
           'ritual_own_ZNK9QGroupBox15initStyleOptionEP20QStyleOptionGroupBo'
           'x')
     self.uglySide.call(ritual, self._addressOf(option))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QGroupBoxPrivate *QGroupBox::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgroupbox.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QGroupBoxPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QGroupBoxPrivate *QGroupBox::d_func()
-    return self.uglySide.call('ritual_ZN9QGroupBox6d_funcEv')

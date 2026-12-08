@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 from . import QRemoteObjectPendingCall
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +43,9 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
   -----------
 
   Every function of Qt's QRemoteObjectPendingCallWatcher that has a ritual
-  and that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'isFinished', 'waitForFinished', 'finished', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'isFinished', 'waitForFinished', 'finished'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +58,11 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     'QRemoteObjectPendingCallWatcher::~QRemoteObjectPendingCallWatcher()':
     the destructor: Python never removes a C++
     QRemoteObjectPendingCallWatcher.
-  - Qt's 'const QRemoteObjectPendingCallWatcherPrivate
-    *QRemoteObjectPendingCallWatcher::d_func() const': takes in Python what
-    'QRemoteObjectPendingCallWatcherPrivate
-    *QRemoteObjectPendingCallWatcher::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  4 of the 13 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -264,7 +260,7 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
             'ritual_ZN31QRemoteObjectPendingCallWatcherC1ERK24QRemoteObject'
             'PendingCallP7QObject',
             self._valueOf(call, 'QRemoteObjectPendingCall'),
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,38 +322,3 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
         'ritual_ZN31QRemoteObjectPendingCallWatcher8finishedEPS_',
         self._addressOf(self_),
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRemoteObjectPendingCallWatcherPrivate
-    *QRemoteObjectPendingCallWatcher::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectpendingcallwatcher.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRemoteObjectPendingCallWatcherPrivate *',
-      as a number; None when Qt gave back no address.
-    """
-    #  QRemoteObjectPendingCallWatcherPrivate
-    #      *QRemoteObjectPendingCallWatcher::d_func()
-    return self.uglySide.call(
-        'ritual_ZN31QRemoteObjectPendingCallWatcher6d_funcEv',
-    )
-
-
-#  Qt's 'QList<QRemoteObjectPendingCallWatcher *>': the list of
-#  QRemoteObjectPendingCallWatcher, which
-#  'QList[QRemoteObjectPendingCallWatcher]' gives. It is made here, so that
-#  there is one as soon as there can be a QRemoteObjectPendingCallWatcher.
-QList.createSpecialization(
-    QRemoteObjectPendingCallWatcher, 'address',
-    make='ritual_list_make_QRemoteObjectPendingCallWatcher_ptr',
-    add='ritual_list_add_QRemoteObjectPendingCallWatcher_ptr',
-    size='ritual_list_size_QRemoteObjectPendingCallWatcher_ptr',
-    at='ritual_list_at_QRemoteObjectPendingCallWatcher_ptr',
-    drop='ritual_list_drop_QRemoteObjectPendingCallWatcher_ptr',
-)

@@ -69,7 +69,6 @@
     "ritual_ZNK10QSqlRecord9keyValuesERKS_": [
       "address", "address", "address"
     ],
-    "ritual_ZN10QSqlRecord6detachEv": ["nothing", "address"],
     "ritual_meta_type_QSqlRecord": ["address"]
   }
 }

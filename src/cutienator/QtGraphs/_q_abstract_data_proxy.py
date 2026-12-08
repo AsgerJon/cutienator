@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -20,12 +20,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractDataProxyPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstractDataProxyPrivate = WAIT['QtGraphs:QAbstractDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +38,9 @@ class QAbstractDataProxy(QObject):
   -----------
 
   Every function of Qt's QAbstractDataProxy that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'd_func', 'type'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'type'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,18 +49,13 @@ class QAbstractDataProxy(QObject):
     own inner workings.
   - Qt's 'int QAbstractDataProxy::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractDataProxyPrivate *QAbstractDataProxy::d_func()
-    const': takes in Python what 'QAbstractDataProxyPrivate
-    *QAbstractDataProxy::d_func()' takes.
-  - Qt's 'void QAbstractDataProxy::qt_qmlMarker_uncreatable()': one of Qt's
-    own inner workings.
   - Qt's 'QAbstractDataProxy::~QAbstractDataProxy()': the destructor: Python
     never removes a C++ QAbstractDataProxy.
 
   What has no ritual
   ------------------
 
-  4 of the 14 functions Qt declares: 2 not a gap; 2 forbidden.
+  8 of the 14 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -97,15 +87,6 @@ class QAbstractDataProxy(QObject):
     Bar = Kee[int](1)
     Scatter = Kee[int](2)
     Surface = Kee[int](3)
-
-  class QmlIsUncreatable(CuteNum, scoped=True):
-    """
-    The enum 'QAbstractDataProxy::QmlIsUncreatable' of Qt, with the 1 names
-    Qt gives in it. C++ keeps these names inside the enum, so the class that
-    holds the enum does not have them.
-    """
-
-    yes = Kee[int](1)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,42 +217,6 @@ class QAbstractDataProxy(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QAbstractDataProxyPrivate)
-  @overload(QAbstractDataProxyPrivate, QObject)
-  @overload(QAbstractDataProxyPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAbstractDataProxyPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstractdataproxy.html#QAbstractDataProxy
-
-    Parameters
-    ----------
-
-    d : QAbstractDataProxyPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QAbstractDataProxy, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN18QAbstractDataProxyC1ER25QAbstractDataProxyPrivateP7QObj'
-        'ect',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,21 +236,3 @@ class QAbstractDataProxy(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QAbstractDataProxyPrivate]:
-    """
-    Calls Qt's 'QAbstractDataProxyPrivate *QAbstractDataProxy::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qabstractdataproxy.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAbstractDataProxyPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractDataProxyPrivate *QAbstractDataProxy::d_func()
-    address = self.uglySide.call('ritual_ZN18QAbstractDataProxy6d_funcEv')
-    from . import QAbstractDataProxyPrivate
-    return QAbstractDataProxyPrivate._cuteAt(address)

@@ -12,10 +12,9 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,12 +39,12 @@ class QStencilTestArguments(QObject):
   -----------
 
   Every function of Qt's Qt3DRender::QStencilTestArguments that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'comparisonMask', 'referenceValue', 'stencilFunction', 'faceMode',
   'setComparisonMask', 'setReferenceValue', 'setStencilFunction',
   'comparisonMaskChanged', 'stencilFunctionChanged', 'referenceValueChanged',
-  'faceModeChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'faceModeChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +56,11 @@ class QStencilTestArguments(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QStencilTestArguments::~QStencilTestArguments()': the
     destructor: Python never removes a C++ Qt3DRender::QStencilTestArguments.
-  - Qt's 'const QStencilTestArgumentsPrivate
-    *Qt3DRender::QStencilTestArguments::d_func() const': takes in Python what
-    'QStencilTestArgumentsPrivate
-    *Qt3DRender::QStencilTestArguments::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -370,41 +365,6 @@ class QStencilTestArguments(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(StencilFaceMode)
-  @overload(StencilFaceMode, QObject)
-  @overload(StencilFaceMode, NoneType)
-  def __init__(
-      self,
-      face: StencilFaceMode,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QStencilTestArguments::QStencilTestArguments(StencilFaceMode
-    face, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstenciltestarguments.html
-
-    Parameters
-    ----------
-
-    face : StencilFaceMode
-      Passed on as its number.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QStencilTestArguments::QStencilTestArguments(
-    #      StencilFaceMode face, QObject *parent)
-    self._noteCreation(QStencilTestArguments, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender21QStencilTestArgumentsC1ENS0_15StencilFaceMo'
-        'deEP7QObject',
-        face.value, self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,25 +481,3 @@ class QStencilTestArguments(QObject):
         '15StencilFaceModeE',
         faceMode.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QStencilTestArgumentsPrivate]:
-    """
-    Calls Qt's 'QStencilTestArgumentsPrivate
-    *Qt3DRender::QStencilTestArguments::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qstenciltestarguments.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QStencilTestArgumentsPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QStencilTestArgumentsPrivate
-    #      *Qt3DRender::QStencilTestArguments::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender21QStencilTestArguments6d_funcEv',
-    )
-    return Qt3DRender.QStencilTestArgumentsPrivate._cuteAt(address)

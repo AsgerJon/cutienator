@@ -16,7 +16,6 @@ from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,10 +45,10 @@ class QSceneLoader(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QSceneLoader that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'source',
   'status', 'entity', 'entityNames', 'component', 'setSource',
-  'sourceChanged', 'statusChanged', 'd_func'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'sourceChanged', 'statusChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,14 +59,11 @@ class QSceneLoader(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSceneLoader::~QSceneLoader()': the destructor: Python
     never removes a C++ Qt3DRender::QSceneLoader.
-  - Qt's 'const QSceneLoaderPrivate *Qt3DRender::QSceneLoader::d_func()
-    const': takes in Python what 'QSceneLoaderPrivate
-    *Qt3DRender::QSceneLoader::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  5 of the 19 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -399,42 +395,6 @@ class QSceneLoader(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'])
-  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QSceneLoaderPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QSceneLoader::QSceneLoader(QSceneLoaderPrivate &dd,
-    Qt3DCore::QNode *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qsceneloader.html#QSceneLoader
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QSceneLoaderPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QSceneLoader::QSceneLoader(QSceneLoaderPrivate &dd,
-    #      Qt3DCore::QNode *parent)
-    self._noteCreation(QSceneLoader, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender12QSceneLoaderC1ERNS_19QSceneLoaderPrivateEPN'
-        '8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,23 +455,3 @@ class QSceneLoader(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender12QSceneLoader13statusChangedENS0_6StatusE',
         status.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QSceneLoaderPrivate]:
-    """
-    Calls Qt's 'QSceneLoaderPrivate *Qt3DRender::QSceneLoader::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qsceneloader.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QSceneLoaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QSceneLoaderPrivate *Qt3DRender::QSceneLoader::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender12QSceneLoader6d_funcEv',
-    )
-    return Qt3DRender.QSceneLoaderPrivate._cuteAt(address)

@@ -177,7 +177,7 @@ class QRadialGradient(QGradient):
     #  void QRadialGradient::setCenter(const QPointF &center)
     self.uglySide.call(
         'ritual_ZN15QRadialGradient9setCenterERK7QPointF',
-        self._valueOf(center, 'QPointF'),
+        self._valueOf(center),
     )
 
   @overload(float, float)
@@ -217,7 +217,7 @@ class QRadialGradient(QGradient):
     #  void QRadialGradient::setFocalPoint(const QPointF &focalPoint)
     self.uglySide.call(
         'ritual_ZN15QRadialGradient13setFocalPointERK7QPointF',
-        self._valueOf(focalPoint, 'QPointF'),
+        self._valueOf(focalPoint),
     )
 
   @overload(float, float)
@@ -364,8 +364,7 @@ class QRadialGradient(QGradient):
     #      const QPointF &focalPoint)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFdS2_',
-        self._valueOf(center, 'QPointF'), radius, self._valueOf(focalPoint,
-        'QPointF'),
+        self._valueOf(center), radius, self._valueOf(focalPoint),
     ))
 
   @overload(float, float, float, float, float)
@@ -432,7 +431,7 @@ class QRadialGradient(QGradient):
     #  QRadialGradient::QRadialGradient(const QPointF &center, qreal radius)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFd',
-        self._valueOf(center, 'QPointF'), radius,
+        self._valueOf(center), radius,
     ))
 
   @overload(float, float, float)
@@ -498,8 +497,8 @@ class QRadialGradient(QGradient):
     #      centerRadius, const QPointF &focalPoint, qreal focalRadius)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFdS2_d',
-        self._valueOf(center, 'QPointF'), centerRadius,
-        self._valueOf(focalPoint, 'QPointF'), focalRadius,
+        self._valueOf(center), centerRadius, self._valueOf(focalPoint),
+        focalRadius,
     ))
 
   @overload(float, float, float, float, float, float)

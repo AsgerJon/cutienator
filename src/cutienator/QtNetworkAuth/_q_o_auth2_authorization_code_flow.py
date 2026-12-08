@@ -23,7 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkAccessManager
-  from . import QOAuth2AuthorizationCodeFlowPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,12 +49,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   -----------
 
   Every function of Qt's QOAuth2AuthorizationCodeFlow that has a ritual and
-  that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'accessTokenUrl', 'setAccessTokenUrl', 'setPkceMethod', 'pkceMethod',
   'grant', 'refreshAccessToken', 'refreshTokensImplementation',
   'buildAuthenticateUrl', 'requestAccessToken', 'resourceOwnerAuthorization',
-  'accessTokenUrlChanged', 'd_func'. It can be made from Python, in 5 ways;
-  see '__init__'.
+  'accessTokenUrlChanged'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +65,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOAuth2AuthorizationCodeFlow::~QOAuth2AuthorizationCodeFlow()': the
     destructor: Python never removes a C++ QOAuth2AuthorizationCodeFlow.
-  - Qt's 'const QOAuth2AuthorizationCodeFlowPrivate
-    *QOAuth2AuthorizationCodeFlow::d_func() const': takes in Python what
-    'QOAuth2AuthorizationCodeFlowPrivate
-    *QOAuth2AuthorizationCodeFlow::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 27 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 27 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -349,7 +344,7 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
             'QtNetworkAuth',
             'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP21QNetworkAccessMan'
             'agerP7QObject',
-            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+            self._addressOf(manager), self._addressOf(parent),
         ))
 
   @overload()
@@ -377,7 +372,7 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   @overload(str, QNetworkAccessManager)
@@ -424,7 +419,7 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
             'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringP21QNetwor'
             'kAccessManagerP7QObject',
             clientIdentifier, self._addressOf(manager),
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   @overload(QUrl, QUrl, QNetworkAccessManager)
@@ -475,7 +470,7 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
             'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK4QUrlS2_P21QNetwor'
             'kAccessManagerP7QObject',
             self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
-            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+            self._addressOf(manager), self._addressOf(parent),
         ))
 
   @overload(str, QUrl, QUrl, QNetworkAccessManager)
@@ -533,7 +528,7 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
             'P21QNetworkAccessManagerP7QObject',
             clientIdentifier, self._valueOf(authorizationUrl),
             self._valueOf(accessTokenUrl), self._addressOf(manager),
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,26 +718,3 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
         'QUrl',
         self._valueOf(accessTokenUrl),
     )
-
-  def d_func(self) -> Optional[QOAuth2AuthorizationCodeFlowPrivate]:
-    """
-    Calls Qt's 'QOAuth2AuthorizationCodeFlowPrivate
-    *QOAuth2AuthorizationCodeFlow::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QOAuth2AuthorizationCodeFlowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QOAuth2AuthorizationCodeFlowPrivate
-    #      *QOAuth2AuthorizationCodeFlow::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN28QOAuth2AuthorizationCodeFlow6d_funcEv',
-    )
-    from . import QOAuth2AuthorizationCodeFlowPrivate
-    return QOAuth2AuthorizationCodeFlowPrivate._cuteAt(address)

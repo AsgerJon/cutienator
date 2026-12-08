@@ -35,7 +35,10 @@
     "ritual_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode": [
       "nothing", "address", "address"
     ],
+    "ritual_ZN14QSGNodeVisitorC1Ev": ["address"],
+    "ritual_ZN14QSGNodeVisitorC1ERKS_": ["address", "address"],
     "ritual_take_QSGNodeVisitor": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSGNodeVisitor": ["address"],
     "ritual_own_ZN14QSGNodeVisitor18enterTransformNodeEP16QSGTransformNode": [
       "nothing", "address", "address"
     ],
@@ -65,9 +68,6 @@
     ],
     "ritual_own_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN14QSGNodeVisitorC1Ev": ["address"],
-    "ritual_ZN14QSGNodeVisitorC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QSGNodeVisitor": ["address"]
+    ]
   }
 }

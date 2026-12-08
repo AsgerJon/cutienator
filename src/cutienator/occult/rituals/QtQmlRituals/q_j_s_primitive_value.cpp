@@ -292,63 +292,13 @@ bool ritual_ZgeRK17QJSPrimitiveValueS1_(
   return operator>=(*lhs, *rhs);
 }
 
-//  bool QJSPrimitiveValue::asBoolean() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK17QJSPrimitiveValue9asBooleanEv(
-    const QJSPrimitiveValue *self) {
-  return self->asBoolean();
-}
 
-//  int QJSPrimitiveValue::asInteger() const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK17QJSPrimitiveValue9asIntegerEv(
-    const QJSPrimitiveValue *self) {
-  return self->asInteger();
-}
 
-//  double QJSPrimitiveValue::asDouble() const
-extern "C" Q_DECL_EXPORT
-double ritual_ZNK17QJSPrimitiveValue8asDoubleEv(
-    const QJSPrimitiveValue *self) {
-  return self->asDouble();
-}
 
-//  QString QJSPrimitiveValue::asString() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK17QJSPrimitiveValue8asStringEv(
-    const QJSPrimitiveValue *self) {
-  return new QString(self->asString());
-}
 
-//  bool QJSPrimitiveValue::parsedEquals(const QJSPrimitiveValue &other)
-//      const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK17QJSPrimitiveValue12parsedEqualsERKS_(
-    const QJSPrimitiveValue *self,
-    const QJSPrimitiveValue *other) {
-  return self->parsedEquals(*other);
-}
 
-//  QJSPrimitiveValue QJSPrimitiveValue::numberFromString(const QString
-//      &string)
-extern "C" Q_DECL_EXPORT
-QJSPrimitiveValue *ritual_ZN17QJSPrimitiveValue16numberFromStringERK7QString(
-    const QString *string) {
-  return new QJSPrimitiveValue(QJSPrimitiveValue::numberFromString(*string));
-}
 
-//  QString QJSPrimitiveValue::toString(double d)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN17QJSPrimitiveValue8toStringEd(double d) {
-  return new QString(QJSPrimitiveValue::toString(d));
-}
 
-//  bool QJSPrimitiveValue::isNanOrUndefined() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK17QJSPrimitiveValue16isNanOrUndefinedEv(
-    const QJSPrimitiveValue *self) {
-  return self->isNanOrUndefined();
-}
 
 //  QJSPrimitiveValue::~QJSPrimitiveValue()
 extern "C" Q_DECL_EXPORT
@@ -430,20 +380,7 @@ QVariant *ritual_ZNK17QJSPrimitiveValue9toVariantEv(
   return new QVariant(self->toVariant());
 }
 
-//  reads the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
-extern "C" Q_DECL_EXPORT
-QJSPrimitiveValue::QJSPrimitiveValuePrivate *ritual_get_17QJSPrimitiveValue1d(
-    QJSPrimitiveValue *self) {
-  return &self->d;
-}
 
-//  writes the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QJSPrimitiveValue1d(
-    QJSPrimitiveValue *self,
-    const QJSPrimitiveValue::QJSPrimitiveValuePrivate *value) {
-  self->d = *value;
-}
 
 //  Added by hand on 2026-12-06, for QJSPrimitiveValue.operate and
 //  operateOnIntegers: Qt's templates for each of the four structs of

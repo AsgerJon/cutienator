@@ -77,22 +77,11 @@
     "ritual_ZN16QRandomGenerator6globalEv": ["address"],
     "ritual_ZN16QRandomGenerator14securelySeededEv": ["address"],
     "ritual_ZN16QRandomGeneratorC1ENS_6SystemE": ["address", "int"],
-    "ritual_ZN16QRandomGenerator10_fillRangeEPvx": [
-      "unsigned long long", "address", "address", "long long"
-    ],
     "ritual_ZN16QRandomGenerator9fillRangeIjLb1EEvPT_l": [
       "nothing", "address", "address", "long long"
     ],
     "ritual_ZN16QRandomGenerator9fillRangeIyLb1EEvPT_l": [
       "nothing", "address", "address", "long long"
-    ],
-    "ritual_get_16QRandomGenerator4type": ["unsigned int", "address"],
-    "ritual_set_16QRandomGenerator4type": [
-      "nothing", "address", "unsigned int"
-    ],
-    "ritual_get_16QRandomGenerator7storage": ["address", "address"],
-    "ritual_set_16QRandomGenerator7storage": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QRandomGenerator": ["address"]
   }

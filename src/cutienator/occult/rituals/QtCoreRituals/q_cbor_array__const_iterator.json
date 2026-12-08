@@ -4,9 +4,6 @@
     "QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QCborArray13ConstIteratorC1EP21QCborContainerPrivatex": [
-      "address", "address", "long long"
-    ],
     "ritual_ZN10QCborArray13ConstIteratorC1Ev": ["address"],
     "ritual_ZN10QCborArray13ConstIteratorC1ERKS0_": ["address", "address"],
     "ritual_ZN10QCborArray13ConstIteratoraSERKS0_": [
@@ -40,12 +37,6 @@
     "ritual_ZNK10QCborArray13ConstIteratormiES0_": [
       "long long", "address", "address"
     ],
-    "ritual_ZN10QCborArray13ConstIterator20comparesEqual_helperERKS0_S2_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN10QCborArray13ConstIterator22compareThreeWay_helperERKS0_S2_": [
-      "address", "address", "address"
-    ],
     "ritual_ZeqRKN10QCborArray13ConstIteratorES2_": [
       "bool", "address", "address"
     ],
@@ -65,7 +56,6 @@
       "bool", "address", "address"
     ],
     "ritual_ZN10QCborArray13ConstIteratorD1Ev": ["nothing", "address"],
-    "ritual_get_10QCborArray13ConstIterator4item": ["address", "address"],
     "ritual_meta_type_QCborArray_ConstIterator": ["address"]
   }
 }

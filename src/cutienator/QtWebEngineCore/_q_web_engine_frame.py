@@ -11,16 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QtPrivate
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QSizeF, QUrl
   from ..QtQml import QJSValue
 else:
@@ -28,10 +24,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJSValue = WAIT['QJSValue']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
@@ -47,12 +39,9 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineFrame that has a ritual and that Python
-  can call so far, 13 names in all: 'isValid', 'name', 'htmlName',
+  can call so far, 11 names in all: 'isValid', 'name', 'htmlName',
   'children', 'url', 'size', 'isMainFrame', 'runJavaScript', 'printToPdf',
-  '__eq__', '__ne__', 'runJavaScriptImpl', 'printToPdfImpl'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWebEngineFrame that Python can read are attributes, 1 in all: 'm_id'; see
-  the section 'NAMESPACE'.
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +58,11 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     worldId)': takes in Python what 'void
     QWebEngineFrame::runJavaScript(const QString &script, quint32 worldId,
     std::nullptr_t a2)' takes.
-  - Qt's 'QWebEngineFrame::QWebEngineFrame(QWeakPointer<QtWebEngineCore::
-    WebContentsAdapter> adapter, quint64 id)': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 32 functions Qt declares: 3 not a gap; 3 a template.
+  9 of the 32 functions Qt declares: 6 not a gap; 3 a template.
 
   What to expect
   --------------
@@ -114,26 +100,12 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWebEngineFrame, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_id.GET
-  def _getM_id(self) -> int:
-    """
-    Reads Qt's data member 'quint64 QWebEngineFrame::m_id'.
-    """
-    #  reads the data member quint64 QWebEngineFrame::m_id
-    return self.uglySide.call('ritual_get_15QWebEngineFrame4m_id')
 
   def isValid(self) -> bool:
     """
@@ -236,17 +208,6 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_id.SET
-  def _setM_id(self, value: int) -> None:
-    """
-    Writes Qt's data member 'quint64 QWebEngineFrame::m_id'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_id', value, int)
-    #  writes the data member quint64 QWebEngineFrame::m_id
-    self.uglySide.call('ritual_set_15QWebEngineFrame4m_id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,71 +499,6 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QWebEngineFrame10printToPdfERK8QJSValue',
         self._valueOf(callback),
-    )
-
-  @overload(str, int, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, int, NoneType)
-  def runJavaScriptImpl(
-      self,
-      scriptSource: str,
-      worldId: int,
-      callback: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QWebEngineFrame::runJavaScriptImpl(const QString
-    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScriptImpl
-
-    Parameters
-    ----------
-
-    scriptSource : str
-      Passed on as it is: a QString is made of it for the call.
-
-    worldId : int
-      Passed on as it is.
-
-    callback : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWebEngineFrame::runJavaScriptImpl(const QString &scriptSource,
-    #      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
-    self.uglySide.call(
-        'ritual_ZN15QWebEngineFrame17runJavaScriptImplERK7QStringjPN9QtPriv'
-        'ate15QSlotObjectBaseE',
-        scriptSource, worldId, self._addressOf(callback,
-        'QtPrivate::QSlotObjectBase'),
-    )
-
-  @overload(WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(NoneType)
-  def printToPdfImpl(
-      self,
-      callback: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase *callback)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineframe.html#printToPdfImpl
-
-    Parameters
-    ----------
-
-    callback : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase
-    #      *callback)
-    self.uglySide.call(
-        'ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObje'
-        'ctBaseE',
-        self._addressOf(callback, 'QtPrivate::QSlotObjectBase'),
     )
 
 

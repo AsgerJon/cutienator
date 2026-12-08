@@ -19,7 +19,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QMap, QStringList
+from ..QtCore import Qt, QList, QStringList, QHash, QMap
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -420,28 +420,12 @@ class QImage(QPaintDevice):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QImage, each read and written by rituals of its
-  #  own. A member that is a value of a class is read in place: what reading
-  #  it gives stands for the member itself, so a change made through it
-  #  changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QImageData]:
-    """
-    Reads Qt's data member 'QImageData * QImage::d'.
-    """
-    #  reads the data member QImageData * QImage::d
-    address = self.uglySide.call('ritual_get_6QImage1d')
-    from . import QImageData
-    return QImageData._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -2004,18 +1988,6 @@ class QImage(QPaintDevice):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QImageData) -> None:
-    """
-    Writes Qt's data member 'QImageData * QImage::d'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from . import QImageData
-    if not isinstance(value, (QImageData, NoneType)):
-      raise TypeException('d', value, QImageData, NoneType)
-    #  writes the data member QImageData * QImage::d
-    self.uglySide.call('ritual_set_6QImage1d', self._addressOf(value))
-
   @overload(int, int)
   def setColor(self, i: int, c: int) -> None:
     """
@@ -3215,18 +3187,6 @@ class QImage(QPaintDevice):
         "class yet.")
 
 
-#  Qt's 'QList<QImage>': the list of QImage, which 'QList[QImage]' gives. It
-#  is made here, so that there is one as soon as there can be a QImage.
-QList.createSpecialization(
-    QImage, 'value',
-    make='ritual_list_make_QImage',
-    add='ritual_list_add_QImage',
-    size='ritual_list_size_QImage',
-    at='ritual_list_at_QImage',
-    drop='ritual_list_drop_QImage',
-)
-
-
 #  Qt's 'QList<QImage *>': the list of QImage, which 'QList[QImage]' gives.
 #  It is made here, so that there is one as soon as there can be a QImage.
 QList.createSpecialization(
@@ -3236,49 +3196,4 @@ QList.createSpecialization(
     size='ritual_list_size_QImage_ptr',
     at='ritual_list_at_QImage_ptr',
     drop='ritual_list_drop_QImage_ptr',
-)
-
-
-#  Qt's 'QHash<int, QImage>', which 'QHash[int, QImage]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    int, QImage, 'value',
-    make='ritual_map_make_QHash_int_QImage',
-    put='ritual_map_put_QHash_int_QImage',
-    size='ritual_map_size_QHash_int_QImage',
-    key='ritual_map_key_QHash_int_QImage',
-    value='ritual_map_value_QHash_int_QImage',
-    has='ritual_map_has_QHash_int_QImage',
-    get='ritual_map_get_QHash_int_QImage',
-    drop='ritual_map_drop_QHash_int_QImage',
-)
-
-
-#  Qt's 'QMap<QString, QImage>', which 'QMap[str, QImage]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    str, QImage, 'value',
-    make='ritual_map_make_QMap_QString_QImage',
-    put='ritual_map_put_QMap_QString_QImage',
-    size='ritual_map_size_QMap_QString_QImage',
-    key='ritual_map_key_QMap_QString_QImage',
-    value='ritual_map_value_QMap_QString_QImage',
-    has='ritual_map_has_QMap_QString_QImage',
-    get='ritual_map_get_QMap_QString_QImage',
-    drop='ritual_map_drop_QMap_QString_QImage',
-)
-
-
-#  Qt's 'QMap<int, QImage>', which 'QMap[int, QImage]' gives. It is completed
-#  here, in the file of the class whose rituals it has.
-QMap.createSpecialization(
-    int, QImage, 'value',
-    make='ritual_map_make_QMap_int_QImage',
-    put='ritual_map_put_QMap_int_QImage',
-    size='ritual_map_size_QMap_int_QImage',
-    key='ritual_map_key_QMap_int_QImage',
-    value='ritual_map_value_QMap_int_QImage',
-    has='ritual_map_has_QMap_int_QImage',
-    get='ritual_map_get_QMap_int_QImage',
-    drop='ritual_map_drop_QMap_int_QImage',
 )

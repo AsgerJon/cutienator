@@ -44,19 +44,7 @@ QString *ritual_ZN18QWaylandIviSurface2trEPKcS1_i(
   return new QString(QWaylandIviSurface::tr(s, c, n));
 }
 
-//  QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandIviSurfacePrivate *ritual_ZN18QWaylandIviSurface6d_funcEv(
-    QWaylandIviSurface *self) {
-  return self->d_func();
-}
 
-//  const QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func() const
-extern "C" Q_DECL_EXPORT
-const QWaylandIviSurfacePrivate *ritual_ZNK18QWaylandIviSurface6d_funcEv(
-    const QWaylandIviSurface *self) {
-  return self->d_func();
-}
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QQmlListProperty<QObject> QWaylandIviSurface::data()
@@ -212,11 +200,6 @@ void ritual_ZN18QWaylandIviSurface12iviIdChangedEv(
   self->iviIdChanged();
 }
 
-//  void QWaylandIviSurface::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QWaylandIviSurface10initializeEv(QWaylandIviSurface *self) {
-  self->initialize();
-}
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QWaylandQuickShellIntegration
@@ -252,22 +235,9 @@ void ritual_drop_QWaylandIviSurface__QQmlListProperty_QObject(
 #include <QtCore/qlist.h>
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  reads the data member QList<QObject *> QWaylandIviSurface::m_children
-extern "C" Q_DECL_EXPORT
-QList<QObject *> *ritual_get_18QWaylandIviSurface10m_children(
-    QWaylandIviSurface *self) {
-  return &self->m_children;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 #if QT_CONFIG(wayland_compositor_quick)
-//  writes the data member QList<QObject *> QWaylandIviSurface::m_children
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QWaylandIviSurface10m_children(
-    QWaylandIviSurface *self,
-    const QList<QObject *> *value) {
-  self->m_children = *value;
-}
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

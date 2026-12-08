@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,10 +43,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusSignature that has a ritual and that Python can
-  call so far, 4 names in all: 'swap', 'setSignature', 'signature',
-  'doCheck'. It can be made from Python, in 4 ways; see '__init__'. The data
-  members of Qt's QDBusSignature that Python can read are attributes, 1 in
-  all: 'm_signature'; see the section 'NAMESPACE'.
+  call so far, 3 names in all: 'swap', 'setSignature', 'signature'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +56,11 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QDBusSignature::~QDBusSignature()': the destructor: Python removes
     its C++ QDBusSignature by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -97,26 +98,12 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDBusSignature, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_signature = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_signature.GET
-  def _getM_signature(self) -> str:
-    """
-    Reads Qt's data member 'QString QDBusSignature::m_signature'.
-    """
-    #  reads the data member QString QDBusSignature::m_signature
-    return self.uglySide.call('ritual_get_14QDBusSignature11m_signature')
 
   def signature(self) -> str:
     """
@@ -136,17 +123,6 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_signature.SET
-  def _setM_signature(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QDBusSignature::m_signature'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('m_signature', value, str)
-    #  writes the data member QString QDBusSignature::m_signature
-    self.uglySide.call('ritual_set_14QDBusSignature11m_signature', value)
 
   @overload(str)
   def setSignature(self, signature: str) -> None:
@@ -304,12 +280,3 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QDBusSignature4swapERS_', self._addressOf(other),
     )
-
-  def doCheck(self) -> None:
-    """
-    Calls Qt's 'void QDBusSignature::doCheck()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbussignature.html#doCheck
-    """
-    #  void QDBusSignature::doCheck()
-    self.uglySide.call('ritual_ZN14QDBusSignature7doCheckEv')

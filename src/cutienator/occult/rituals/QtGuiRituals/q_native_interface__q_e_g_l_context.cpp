@@ -6,6 +6,7 @@
 #if QT_CONFIG(egl) || defined(Q_QDOC)
 #include <QtGui/qopenglcontext.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeInterface::QEGLContext that Python can take functions over in. Every QNativeInterface::QEGLContext
 //  Python makes is one. Each function below asks the Python
@@ -76,12 +77,12 @@ public:
   //  EGLContext QNativeInterface::QEGLContext::nativeContext() const
   EGLContext nativeContext() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_QEGLContextCall0 call = reinterpret_cast<CuteQNativeInterface_QEGLContextCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<EGLContext>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QEGLContextCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_QEGLContextCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<EGLContext>(cuteGiven);
     }
-    return {};
+    return EGLContext();
   }
 #endif  // QT_CONFIG(egl) || defined(Q_QDOC)
 #endif  // !defined(QT_NO_OPENGL)
@@ -91,12 +92,12 @@ public:
   //  EGLConfig QNativeInterface::QEGLContext::config() const
   EGLConfig config() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNativeInterface_QEGLContextCall1 call = reinterpret_cast<CuteQNativeInterface_QEGLContextCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<EGLConfig>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QEGLContextCall1 cuteCall = reinterpret_cast<CuteQNativeInterface_QEGLContextCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<EGLConfig>(cuteGiven);
     }
-    return {};
+    return EGLConfig();
   }
 #endif  // QT_CONFIG(egl) || defined(Q_QDOC)
 #endif  // !defined(QT_NO_OPENGL)
@@ -106,12 +107,12 @@ public:
   //  EGLDisplay QNativeInterface::QEGLContext::display() const
   EGLDisplay display() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNativeInterface_QEGLContextCall2 call = reinterpret_cast<CuteQNativeInterface_QEGLContextCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<EGLDisplay>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QEGLContextCall2 cuteCall = reinterpret_cast<CuteQNativeInterface_QEGLContextCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<EGLDisplay>(cuteGiven);
     }
-    return {};
+    return EGLDisplay();
   }
 #endif  // QT_CONFIG(egl) || defined(Q_QDOC)
 #endif  // !defined(QT_NO_OPENGL)
@@ -121,10 +122,10 @@ public:
   //  void QNativeInterface::QEGLContext::invalidateContext()
   void invalidateContext() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNativeInterface_QEGLContextCall3 call = reinterpret_cast<CuteQNativeInterface_QEGLContextCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeInterface_QEGLContextCall3 cuteCall = reinterpret_cast<CuteQNativeInterface_QEGLContextCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(egl) || defined(Q_QDOC)
@@ -194,20 +195,6 @@ bool ritual_take_QNativeInterface_QEGLContext(
     void *call) {
   return static_cast<CuteQNativeInterface_QEGLContext *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(egl) || defined(Q_QDOC)
-#endif  // !defined(QT_NO_OPENGL)
-#endif  // QT_CONFIG(opengl)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(opengl)
-#if !defined(QT_NO_OPENGL)
-#if QT_CONFIG(egl) || defined(Q_QDOC)
 
 //  the QMetaType of QNativeInterface::QEGLContext, as QMetaType::fromType
 //      gives it

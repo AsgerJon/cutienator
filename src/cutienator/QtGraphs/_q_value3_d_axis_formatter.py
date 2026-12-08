@@ -21,14 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QLocale, QMetaObject
   from . import QValue3DAxis
-  from ..QtDataVisualization import QValue3DAxisFormatterPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLocale = WAIT['QLocale']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
-  QValue3DAxisFormatterPrivate = WAIT['QValue3DAxisFormatterPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,14 +45,14 @@ class QValue3DAxisFormatter(QObject):
   -----------
 
   Every function of Qt's QValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'd_func',
-  'markDirtyNoLabelChange', 'setAllowNegatives', 'allowNegatives',
-  'setAllowZero', 'allowZero', 'setAxis', 'createNewInstance', 'recalculate',
-  'stringForValue', 'positionAt', 'valueAt', 'populateCopy', 'markDirty',
-  'axis', 'gridPositions', 'setGridPoitions', 'subGridPositions',
+  Python can call so far, 25 names in all: 'metaObject', 'tr',
+  'setAllowNegatives', 'allowNegatives', 'setAllowZero', 'allowZero',
+  'setAxis', 'createNewInstance', 'recalculate', 'stringForValue',
+  'positionAt', 'valueAt', 'populateCopy', 'markDirty', 'axis',
+  'gridPositions', 'setGridPoitions', 'subGridPositions',
   'setSubGridPositions', 'labelPositions', 'setlabelPositions',
   'labelStrings', 'setLabelStrings', 'setLocale', 'locale'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,16 +61,13 @@ class QValue3DAxisFormatter(QObject):
     Qt's own inner workings.
   - Qt's 'int QValue3DAxisFormatter::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QValue3DAxisFormatterPrivate *QValue3DAxisFormatter::d_func()
-    const': takes in Python what 'QValue3DAxisFormatterPrivate
-    *QValue3DAxisFormatter::d_func()' takes.
   - Qt's 'QValue3DAxisFormatter::~QValue3DAxisFormatter()': the destructor:
     Python never removes a C++ QValue3DAxisFormatter.
 
   What has no ritual
   ------------------
 
-  8 of the 41 functions Qt declares: 6 not a gap; 2 forbidden.
+  12 of the 41 functions Qt declares: 10 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -603,43 +598,6 @@ class QValue3DAxisFormatter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QValue3DAxisFormatterPrivate)
-  @overload(QValue3DAxisFormatterPrivate, QObject)
-  @overload(QValue3DAxisFormatterPrivate, NoneType)
-  def __init__(
-      self,
-      d: QValue3DAxisFormatterPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QValue3DAxisFormatter::QValue3DAxisFormatter(
-    QValue3DAxisFormatterPrivate &d, QObject *parent)', which is called at
-    the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#QValue3DAxisFormatter
-
-    Parameters
-    ----------
-
-    d : QValue3DAxisFormatterPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QValue3DAxisFormatter::QValue3DAxisFormatter(
-    #      QValue3DAxisFormatterPrivate &d, QObject *parent)
-    self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
-        'QtGraphs',
-        'ritual_ZN21QValue3DAxisFormatterC1ER28QValue3DAxisFormatterPrivate'
-        'P7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -662,7 +620,7 @@ class QValue3DAxisFormatter(QObject):
     #  QValue3DAxisFormatter::QValue3DAxisFormatter(QObject *parent)
     self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN21QValue3DAxisFormatterC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -684,37 +642,6 @@ class QValue3DAxisFormatter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QValue3DAxisFormatterPrivate]:
-    """
-    Calls Qt's 'QValue3DAxisFormatterPrivate
-    *QValue3DAxisFormatter::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvalue3daxisformatter.html#d_func
-
-    Returns
-    -------
-
-    Optional[QValue3DAxisFormatterPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QValue3DAxisFormatterPrivate *QValue3DAxisFormatter::d_func()
-    address = self.uglySide.call('ritual_ZN21QValue3DAxisFormatter6d_funcEv')
-    from ..QtDataVisualization import QValue3DAxisFormatterPrivate
-    return QValue3DAxisFormatterPrivate._cuteAt(address)
-
-  def markDirtyNoLabelChange(self) -> None:
-    """
-    Calls Qt's 'void QValue3DAxisFormatter::markDirtyNoLabelChange()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#markDirtyNoLabelChange
-    """
-    #  void QValue3DAxisFormatter::markDirtyNoLabelChange()
-    self.uglySide.call(
-        'ritual_ZN21QValue3DAxisFormatter22markDirtyNoLabelChangeEv',
-    )
 
   def recalculate(self) -> None:
     """

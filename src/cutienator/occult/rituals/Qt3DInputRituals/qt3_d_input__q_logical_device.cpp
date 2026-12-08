@@ -318,19 +318,7 @@ QList<Qt3DInput::QAxis *> *ritual_ZNK9Qt3DInput14QLogicalDevice4axesEv(
   return new QList<Qt3DInput::QAxis *>(self->axes());
 }
 
-//  QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QLogicalDevicePrivate *ritual_ZN9Qt3DInput14QLogicalDevice6d_funcEv(
-    Qt3DInput::QLogicalDevice *self) {
-  return self->d_func();
-}
 
-//  const QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QLogicalDevicePrivate *ritual_ZNK9Qt3DInput14QLogicalDevice6d_funcEv(
-    const Qt3DInput::QLogicalDevice *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QLogicalDevice, for the
 //      function named by the key

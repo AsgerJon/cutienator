@@ -5,6 +5,7 @@
 #include <QtNetwork/qnetworkproxy.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNetworkProxyFactory that Python can take functions over in. Every QNetworkProxyFactory
 //  Python makes is one. Each function below asks the Python
@@ -41,6 +42,12 @@ public:
   }
 #endif  // !defined(QT_NO_NETWORKPROXY)
 };
+
+//  QNetworkProxyFactory::QNetworkProxyFactory()
+extern "C" Q_DECL_EXPORT
+QNetworkProxyFactory *ritual_ZN20QNetworkProxyFactoryC1Ev() {
+  return new CuteQNetworkProxyFactory();
+}
 
 //  QNetworkProxyFactory::~QNetworkProxyFactory()
 extern "C" Q_DECL_EXPORT
@@ -97,22 +104,6 @@ QList<QNetworkProxy> *ritual_ZN20QNetworkProxyFactory19systemProxyForQueryERK18Q
   return new QList<QNetworkProxy>(
       QNetworkProxyFactory::systemProxyForQuery(
           *query));
-}
-
-#endif  // !defined(QT_NO_NETWORKPROXY)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_NETWORKPROXY)
-
-//  QNetworkProxyFactory::QNetworkProxyFactory()
-extern "C" Q_DECL_EXPORT
-QNetworkProxyFactory *ritual_ZN20QNetworkProxyFactoryC1Ev() {
-  return new CuteQNetworkProxyFactory();
 }
 
 //  a Python function taken by a CuteQNetworkProxyFactory, for the function

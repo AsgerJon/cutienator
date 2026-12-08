@@ -349,74 +349,14 @@ void ritual_ZN17QMqttSubscription11unsubscribeEv(QMqttSubscription *self) {
   self->unsubscribe();
 }
 
-//  QMqttSubscriptionPrivate *QMqttSubscription::d_func()
-extern "C" Q_DECL_EXPORT
-QMqttSubscriptionPrivate *ritual_ZN17QMqttSubscription6d_funcEv(
-    QMqttSubscription *self) {
-  return self->d_func();
-}
 
-//  const QMqttSubscriptionPrivate *QMqttSubscription::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMqttSubscriptionPrivate *ritual_ZNK17QMqttSubscription6d_funcEv(
-    const QMqttSubscription *self) {
-  return self->d_func();
-}
 
-//  void QMqttSubscription::setState(SubscriptionState state)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription8setStateENS_17SubscriptionStateE(
-    QMqttSubscription *self,
-    QMqttSubscription::SubscriptionState state) {
-  self->setState(state);
-}
 
-//  void QMqttSubscription::setTopic(const QMqttTopicFilter &topic)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription8setTopicERK16QMqttTopicFilter(
-    QMqttSubscription *self,
-    const QMqttTopicFilter *topic) {
-  self->setTopic(*topic);
-}
 
-//  void QMqttSubscription::setClient(QMqttClient *client)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription9setClientEP11QMqttClient(
-    QMqttSubscription *self,
-    QMqttClient *client) {
-  self->setClient(client);
-}
 
-//  void QMqttSubscription::setQos(quint8 qos)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription6setQosEh(
-    QMqttSubscription *self,
-    quint8 qos) {
-  self->setQos(qos);
-}
 
-//  void QMqttSubscription::setSharedSubscription(bool s)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription21setSharedSubscriptionEb(
-    QMqttSubscription *self,
-    bool s) {
-  self->setSharedSubscription(s);
-}
 
-//  void QMqttSubscription::setSharedSubscriptionName(const QString &name)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QMqttSubscription25setSharedSubscriptionNameERK7QString(
-    QMqttSubscription *self,
-    const QString *name) {
-  self->setSharedSubscriptionName(*name);
-}
 
-//  QMqttSubscription::QMqttSubscription(QObject *parent)
-extern "C" Q_DECL_EXPORT
-QMqttSubscription *ritual_ZN17QMqttSubscriptionC1EP7QObject(
-    QObject *parent) {
-  return new CuteQMqttSubscription(parent);
-}
 
 //  a Python function taken by a CuteQMqttSubscription, for the function
 //      named by the key

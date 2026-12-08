@@ -27,9 +27,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QKeySequence, QPainter, QPainterPath, QPalette
   from ..QtGui import QShowEvent
   from . import QGraphicsLayout, QGraphicsSceneHoverEvent
-  from . import QGraphicsSceneMoveEvent, QGraphicsSceneResizeEvent
-  from . import QGraphicsWidgetPrivate, QStyle, QStyleOption
-  from . import QStyleOptionGraphicsItem, QWidget
+  from . import QGraphicsSceneMoveEvent, QGraphicsSceneResizeEvent, QStyle
+  from . import QStyleOption, QStyleOptionGraphicsItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,7 +42,6 @@ else:
   QGraphicsSceneHoverEvent = WAIT['QGraphicsSceneHoverEvent']
   QGraphicsSceneMoveEvent = WAIT['QGraphicsSceneMoveEvent']
   QGraphicsSceneResizeEvent = WAIT['QGraphicsSceneResizeEvent']
-  QGraphicsWidgetPrivate = WAIT['QGraphicsWidgetPrivate']
   QHideEvent = WAIT['QHideEvent']
   QKeySequence = WAIT['QKeySequence']
   QMarginsF = WAIT['QMarginsF']
@@ -78,7 +76,7 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
   -----------
 
   Every function of Qt's QGraphicsWidget that has a ritual and that Python
-  can call so far, 83 names in all: 'metaObject', 'tr', 'layout',
+  can call so far, 82 names in all: 'metaObject', 'tr', 'layout',
   'setLayout', 'adjustSize', 'layoutDirection', 'setLayoutDirection',
   'unsetLayoutDirection', 'style', 'setStyle', 'font', 'setFont', 'palette',
   'setPalette', 'autoFillBackground', 'setAutoFillBackground', 'resize',
@@ -97,8 +95,8 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
   'closeEvent', 'focusInEvent', 'focusNextPrevChild', 'focusOutEvent',
   'hideEvent', 'moveEvent', 'polishEvent', 'resizeEvent', 'showEvent',
   'hoverMoveEvent', 'hoverLeaveEvent', 'grabMouseEvent', 'ungrabMouseEvent',
-  'grabKeyboardEvent', 'ungrabKeyboardEvent', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'grabKeyboardEvent', 'ungrabKeyboardEvent'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,14 +107,11 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsWidget::~QGraphicsWidget()': the destructor: Python never
     removes a C++ QGraphicsWidget.
-  - Qt's 'const QGraphicsWidgetPrivate *QGraphicsWidget::d_func() const':
-    takes in Python what 'QGraphicsWidgetPrivate *QGraphicsWidget::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 97 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 97 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -846,7 +841,7 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
       ritual = (
           'ritual_own_ZNK15QGraphicsWidget20windowFrameSectionAtERK7QPointF')
     return Qt.WindowFrameSection(self.uglySide.call(
-        ritual, self._valueOf(pos, 'QPointF'),
+        ritual, self._valueOf(pos),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1327,50 +1322,6 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
         'ritual_ZN15QGraphicsWidgetC1EP13QGraphicsItem6QFlagsIN2Qt10WindowT'
         'ypeEE',
         self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
-    ))
-
-  @overload(QGraphicsWidgetPrivate, QGraphicsItem)
-  @overload(QGraphicsWidgetPrivate, NoneType)
-  @overload(QGraphicsWidgetPrivate, QGraphicsItem, Qt.WindowFlags)
-  @overload(QGraphicsWidgetPrivate, NoneType, Qt.WindowFlags)
-  def __init__(
-      self,
-      dd: QGraphicsWidgetPrivate,
-      parent: Optional[QGraphicsItem],
-      wFlags: Qt.WindowFlags = Qt.WindowFlags(),
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
-    QGraphicsItem *parent, Qt::WindowFlags wFlags)', which is called at the
-    first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicswidget.html#QGraphicsWidget
-
-    Parameters
-    ----------
-
-    dd : QGraphicsWidgetPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    wFlags : Qt.WindowFlags
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.WindowFlags().
-    """
-    #  QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
-    #      QGraphicsItem *parent, Qt::WindowFlags wFlags)
-    self._noteCreation(QGraphicsWidget, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN15QGraphicsWidgetC1ER22QGraphicsWidgetPrivateP13QGraphics'
-        'Item6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
-        wFlags.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2369,34 +2320,3 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[QGraphicsWidgetPrivate]:
-    """
-    Calls Qt's 'QGraphicsWidgetPrivate *QGraphicsWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicswidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsWidgetPrivate *QGraphicsWidget::d_func()
-    address = self.uglySide.call('ritual_ZN15QGraphicsWidget6d_funcEv')
-    from . import QGraphicsWidgetPrivate
-    return QGraphicsWidgetPrivate._cuteAt(address)
-
-
-#  Qt's 'QList<QGraphicsWidget *>': the list of QGraphicsWidget, which
-#  'QList[QGraphicsWidget]' gives. It is made here, so that there is one as
-#  soon as there can be a QGraphicsWidget.
-QList.createSpecialization(
-    QGraphicsWidget, 'address',
-    make='ritual_list_make_QGraphicsWidget_ptr',
-    add='ritual_list_add_QGraphicsWidget_ptr',
-    size='ritual_list_size_QGraphicsWidget_ptr',
-    at='ritual_list_at_QGraphicsWidget_ptr',
-    drop='ritual_list_drop_QGraphicsWidget_ptr',
-)

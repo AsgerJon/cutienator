@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -904,53 +904,12 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QQuaternion, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  wp = Field()
-  xp = Field()
-  yp = Field()
-  zp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @wp.GET
-  def _getWp(self) -> float:
-    """
-    Reads Qt's data member 'float QQuaternion::wp'.
-    """
-    #  reads the data member float QQuaternion::wp
-    return self.uglySide.call('ritual_get_11QQuaternion2wp')
-
-  @xp.GET
-  def _getXp(self) -> float:
-    """
-    Reads Qt's data member 'float QQuaternion::xp'.
-    """
-    #  reads the data member float QQuaternion::xp
-    return self.uglySide.call('ritual_get_11QQuaternion2xp')
-
-  @yp.GET
-  def _getYp(self) -> float:
-    """
-    Reads Qt's data member 'float QQuaternion::yp'.
-    """
-    #  reads the data member float QQuaternion::yp
-    return self.uglySide.call('ritual_get_11QQuaternion2yp')
-
-  @zp.GET
-  def _getZp(self) -> float:
-    """
-    Reads Qt's data member 'float QQuaternion::zp'.
-    """
-    #  reads the data member float QQuaternion::zp
-    return self.uglySide.call('ritual_get_11QQuaternion2zp')
 
   def isNull(self) -> bool:
     """
@@ -1172,50 +1131,6 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @wp.SET
-  def _setWp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float QQuaternion::wp'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('wp', value, int, float)
-    #  writes the data member float QQuaternion::wp
-    self.uglySide.call('ritual_set_11QQuaternion2wp', value)
-
-  @xp.SET
-  def _setXp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float QQuaternion::xp'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('xp', value, int, float)
-    #  writes the data member float QQuaternion::xp
-    self.uglySide.call('ritual_set_11QQuaternion2xp', value)
-
-  @yp.SET
-  def _setYp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float QQuaternion::yp'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('yp', value, int, float)
-    #  writes the data member float QQuaternion::yp
-    self.uglySide.call('ritual_set_11QQuaternion2yp', value)
-
-  @zp.SET
-  def _setZp(self, value: float) -> None:
-    """
-    Writes Qt's data member 'float QQuaternion::zp'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, (int, float)):
-      raise TypeException('zp', value, int, float)
-    #  writes the data member float QQuaternion::zp
-    self.uglySide.call('ritual_set_11QQuaternion2zp', value)
 
   @overload(QVector3D)
   def setVector(self, vector: QVector3D) -> None:
@@ -2134,16 +2049,3 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     )
     from . import QMatrix3x3
     return QMatrix3x3._cuteOwning(address)
-
-
-#  Qt's 'QList<QQuaternion>': the list of QQuaternion, which
-#  'QList[QQuaternion]' gives. It is made here, so that there is one as soon
-#  as there can be a QQuaternion.
-QList.createSpecialization(
-    QQuaternion, 'value',
-    make='ritual_list_make_QQuaternion',
-    add='ritual_list_add_QQuaternion',
-    size='ritual_list_size_QQuaternion',
-    at='ritual_list_at_QQuaternion',
-    drop='ritual_list_drop_QQuaternion',
-)

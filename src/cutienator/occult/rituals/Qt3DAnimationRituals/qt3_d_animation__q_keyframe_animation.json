@@ -86,15 +86,6 @@
     "ritual_ZN13Qt3DAnimation18QKeyframeAnimation14endModeChangedENS0_10RepeatModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN13Qt3DAnimation18QKeyframeAnimation15updateAnimationEf": [
-      "nothing", "address", "float"
-    ],
-    "ritual_ZN13Qt3DAnimation18QKeyframeAnimation6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation18QKeyframeAnimation6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QKeyframeAnimation__QList_float": [
       "nothing", "address"
     ],

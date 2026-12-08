@@ -1,19 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qabstracteventdispatcher.h>
-
-//  QAbstractEventDispatcher::TimerInfoV2::~TimerInfoV2()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN24QAbstractEventDispatcher11TimerInfoV2D1Ev(
-    QAbstractEventDispatcher::TimerInfoV2 *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QAbstractEventDispatcher::TimerInfoV2::TimerInfoV2()
 extern "C" Q_DECL_EXPORT
@@ -27,6 +16,13 @@ extern "C" Q_DECL_EXPORT
 QAbstractEventDispatcher::TimerInfoV2 *ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1ERKS0_(
     const QAbstractEventDispatcher::TimerInfoV2 *other) {
   return new QAbstractEventDispatcher::TimerInfoV2(*other);
+}
+
+//  QAbstractEventDispatcher::TimerInfoV2::~TimerInfoV2()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QAbstractEventDispatcher11TimerInfoV2D1Ev(
+    QAbstractEventDispatcher::TimerInfoV2 *self) {
+  delete self;
 }
 
 //  reads the data member Duration
@@ -80,6 +76,13 @@ void ritual_set_24QAbstractEventDispatcher11TimerInfoV29timerType(
   self->timerType = value;
 }
 
+//  the QMetaType of QAbstractEventDispatcher::TimerInfoV2, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractEventDispatcher_TimerInfoV2() {
+  return new QMetaType(QMetaType::fromType<QAbstractEventDispatcher::TimerInfoV2>());
+}
+
 //  QList<QAbstractEventDispatcher::TimerInfoV2>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QAbstractEventDispatcher::TimerInfoV2> *ritual_list_make_QAbstractEventDispatcher__TimerInfoV2() {
@@ -116,19 +119,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QAbstractEventDispatcher__TimerInfoV2(
     QList<QAbstractEventDispatcher::TimerInfoV2> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QAbstractEventDispatcher::TimerInfoV2, as
-//      QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAbstractEventDispatcher_TimerInfoV2() {
-  return new QMetaType(QMetaType::fromType<QAbstractEventDispatcher::TimerInfoV2>());
 }
 
 //  the QMetaType of QList<QAbstractEventDispatcher::TimerInfoV2>, as

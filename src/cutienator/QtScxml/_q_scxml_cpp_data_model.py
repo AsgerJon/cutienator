@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QScxmlCppDataModelPrivate, QScxmlEvent
+  from . import QScxmlEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +46,7 @@ class QScxmlCppDataModel(QScxmlDataModel):
   -----------
 
   Every function of Qt's QScxmlCppDataModel that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'setup',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'setup',
   'evaluateAssignment', 'evaluateInitialization', 'evaluateForeach',
   'setScxmlEvent', 'scxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
   'setScxmlProperty', 'inState'. It can be made from Python, in 1 way; see
@@ -59,14 +59,11 @@ class QScxmlCppDataModel(QScxmlDataModel):
     own inner workings.
   - Qt's 'int QScxmlCppDataModel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func()
-    const': takes in Python what 'QScxmlCppDataModelPrivate
-    *QScxmlCppDataModel::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 19 functions Qt declares: 2 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -363,7 +360,7 @@ class QScxmlCppDataModel(QScxmlDataModel):
     #  QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)
     self._noteCreation(QScxmlCppDataModel, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlCppDataModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,24 +382,6 @@ class QScxmlCppDataModel(QScxmlDataModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QScxmlCppDataModelPrivate]:
-    """
-    Calls Qt's 'QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qscxmlcppdatamodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[QScxmlCppDataModelPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func()
-    address = self.uglySide.call('ritual_ZN18QScxmlCppDataModel6d_funcEv')
-    from . import QScxmlCppDataModelPrivate
-    return QScxmlCppDataModelPrivate._cuteAt(address)
 
   @overload(QMap[str, QVariant])
   def setup(self, initialDataValues: QMap[str, QVariant]) -> bool:

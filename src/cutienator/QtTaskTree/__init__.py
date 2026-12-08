@@ -61,9 +61,6 @@ else:
           'QtTaskTree.GroupItem.TaskHandler',
       ('_qt_task_tree__if', 'If'): 'QtTaskTree.If',
       ('_qt_task_tree__iterator', 'Iterator'): 'QtTaskTree.Iterator',
-      ('_qt_task_tree__iterator',
-       'Iterator.LazyList'):
-          'QtTaskTree.Iterator.LazyList',
       ('_qt_task_tree__parallel_limit',
        'ParallelLimit'):
           'QtTaskTree.ParallelLimit',

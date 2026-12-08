@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
@@ -47,14 +46,12 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   -----------
 
   Every function of Qt's QBluetoothDeviceDiscoveryAgent that has a ritual and
-  that Python can call so far, 17 names in all: 'metaObject', 'tr',
+  that Python can call so far, 16 names in all: 'metaObject', 'tr',
   'isActive', 'error', 'errorString', 'discoveredDevices',
   'setLowEnergyDiscoveryTimeout', 'lowEnergyDiscoveryTimeout',
   'supportedDiscoveryMethods', 'start', 'stop', 'deviceDiscovered',
-  'deviceUpdated', 'finished', 'errorOccurred', 'canceled', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QBluetoothDeviceDiscoveryAgent that Python can read are attributes, 1 in
-  all: 'd_ptr'; see the section 'NAMESPACE'.
+  'deviceUpdated', 'finished', 'errorOccurred', 'canceled'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,18 +63,11 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   - Qt's 'QBluetoothDeviceDiscoveryAgent::~QBluetoothDeviceDiscoveryAgent()':
     the destructor: Python never removes a C++
     QBluetoothDeviceDiscoveryAgent.
-  - Qt's 'const QBluetoothDeviceDiscoveryAgentPrivate
-    *QBluetoothDeviceDiscoveryAgent::d_func() const': takes in Python what
-    'QBluetoothDeviceDiscoveryAgentPrivate
-    *QBluetoothDeviceDiscoveryAgent::d_func()' takes.
-  - Qt's 'writes the data member QBluetoothDeviceDiscoveryAgentPrivate *
-    QBluetoothDeviceDiscoveryAgent::d_ptr': a data member of a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 26 functions Qt declares: 2 not a gap.
+  4 of the 26 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -225,30 +215,12 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QBluetoothDeviceDiscoveryAgent, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QBluetoothDeviceDiscoveryAgentPrivate *
-    QBluetoothDeviceDiscoveryAgent::d_ptr'.
-    """
-    #  reads the data member QBluetoothDeviceDiscoveryAgentPrivate *
-    #      QBluetoothDeviceDiscoveryAgent::d_ptr
-    return self.uglySide.call(
-        'ritual_get_30QBluetoothDeviceDiscoveryAgent5d_ptr',
-    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -421,7 +393,7 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
         QBluetoothDeviceDiscoveryAgent, lambda: Rituals.callFrom(
             'QtBluetooth',
             'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   @overload(QBluetoothAddress)
@@ -459,7 +431,7 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
             'QtBluetooth',
             'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1ERK17QBluetoothAddr'
             'essP7QObject',
-            self._valueOf(deviceAdapter), self._addressOf(parent, 'QObject'),
+            self._valueOf(deviceAdapter), self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,25 +598,4 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     #  void QBluetoothDeviceDiscoveryAgent::canceled()
     self.uglySide.call(
         'ritual_ZN30QBluetoothDeviceDiscoveryAgent8canceledEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QBluetoothDeviceDiscoveryAgentPrivate
-    *QBluetoothDeviceDiscoveryAgent::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbluetoothdevicediscoveryagent.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QBluetoothDeviceDiscoveryAgentPrivate *',
-      as a number; None when Qt gave back no address.
-    """
-    #  QBluetoothDeviceDiscoveryAgentPrivate
-    #      *QBluetoothDeviceDiscoveryAgent::d_func()
-    return self.uglySide.call(
-        'ritual_ZN30QBluetoothDeviceDiscoveryAgent6d_funcEv',
     )

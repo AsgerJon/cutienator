@@ -11,8 +11,6 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +43,7 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   call so far, 11 names in all: 'swap', 'networkReply', 'readJson',
   'readBody', 'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess',
   'hasError', 'error', 'errorString'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QRestReply that Python can read
-  are attributes, 2 in all: 'wrapped', 'd'; see the section 'NAMESPACE'.
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +56,6 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QDebug operator<<(QDebug debug, const QRestReply &reply)': an
     operator between other classes, written inside this one.
-  - Qt's 'writes the data member QPointer<QNetworkReply>
-    QRestReply::wrapped': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -97,38 +91,12 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QRestReply, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  wrapped = Field()
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @wrapped.GET
-  def _getWrapped(self) -> Optional[QNetworkReply]:
-    """
-    Reads Qt's data member 'QPointer<QNetworkReply> QRestReply::wrapped'.
-    """
-    #  reads the data member QPointer<QNetworkReply> QRestReply::wrapped
-    address = self.uglySide.call('ritual_get_10QRestReply7wrapped')
-    return QNetworkReply._cuteAt(address)
-
-  @d.GET
-  def _getD(self) -> Optional[QRestReplyPrivate]:
-    """
-    Reads Qt's data member 'QRestReplyPrivate * QRestReply::d'.
-    """
-    #  reads the data member QRestReplyPrivate * QRestReply::d
-    address = self.uglySide.call('ritual_get_10QRestReply1d')
-    from . import QRestReplyPrivate
-    return QRestReplyPrivate._cuteAt(address)
 
   def networkReply(self) -> Optional[QNetworkReply]:
     """
@@ -223,18 +191,6 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QRestReplyPrivate) -> None:
-    """
-    Writes Qt's data member 'QRestReplyPrivate * QRestReply::d'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QRestReplyPrivate
-    if not isinstance(value, (QRestReplyPrivate, NoneType)):
-      raise TypeException('d', value, QRestReplyPrivate, NoneType)
-    #  writes the data member QRestReplyPrivate * QRestReply::d
-    self.uglySide.call('ritual_set_10QRestReply1d', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

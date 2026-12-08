@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QXmlContentHandler, QXmlDTDHandler, QXmlDeclHandler
   from . import QXmlEntityResolver, QXmlErrorHandler, QXmlInputSource
-  from . import QXmlLexicalHandler, QXmlSimpleReaderPrivate
+  from . import QXmlLexicalHandler
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,27 +51,23 @@ class QXmlSimpleReader(QXmlReader):
   -----------
 
   Every function of Qt's QXmlSimpleReader that has a ritual and that Python
-  can call so far, 21 names in all: 'feature', 'setFeature', 'hasFeature',
+  can call so far, 20 names in all: 'feature', 'setFeature', 'hasFeature',
   'property', 'setProperty', 'hasProperty', 'setEntityResolver',
   'entityResolver', 'setDTDHandler', 'DTDHandler', 'setContentHandler',
   'contentHandler', 'setErrorHandler', 'errorHandler', 'setLexicalHandler',
   'lexicalHandler', 'setDeclHandler', 'declHandler', 'parse',
-  'parseContinue', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'parseContinue'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlSimpleReader::~QXmlSimpleReader()': the destructor: Python
     never removes a C++ QXmlSimpleReader.
-  - Qt's 'const QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func() const':
-    takes in Python what 'QXmlSimpleReaderPrivate
-    *QXmlSimpleReader::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 forbidden.
+  4 of the 28 functions Qt declares: 2 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -707,21 +703,3 @@ class QXmlSimpleReader(QXmlReader):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QXmlSimpleReader13parseContinueEv'
     return self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[QXmlSimpleReaderPrivate]:
-    """
-    Calls Qt's 'QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereader.html#d_func
-
-    Returns
-    -------
-
-    Optional[QXmlSimpleReaderPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func()
-    address = self.uglySide.call('ritual_ZN16QXmlSimpleReader6d_funcEv')
-    from . import QXmlSimpleReaderPrivate
-    return QXmlSimpleReaderPrivate._cuteAt(address)

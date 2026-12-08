@@ -82,11 +82,6 @@
     "ritual_ZN17QSurfaceDataProxy13seriesChangedEP16QSurface3DSeries": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QSurfaceDataProxyC1EP24QSurfaceDataProxyPrivateP7QObject": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN17QSurfaceDataProxy4dptrEv": ["address", "address"],
-    "ritual_ZNK17QSurfaceDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QSurfaceDataProxy": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSurfaceDataProxy": ["address"]
   }

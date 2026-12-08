@@ -6,6 +6,7 @@
 #include <QtCore/qdir.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1894,6 +1895,17 @@ QString *ritual_ZN28QDesignerFormWindowInterface2trEPKcS1_i(
   return new QString(QDesignerFormWindowInterface::tr(s, c, n));
 }
 
+//  QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
+//      *parent, Qt::WindowFlags flags)
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
+    QWidget *parent,
+    int flags) {
+  return new CuteQDesignerFormWindowInterface(
+      parent,
+      QFlags<Qt::WindowType>::fromInt(flags));
+}
+
 //  QDesignerFormWindowInterface::~QDesignerFormWindowInterface()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN28QDesignerFormWindowInterfaceD1Ev(
@@ -2088,22 +2100,6 @@ void ritual_ZN28QDesignerFormWindowInterface23setResourceFileSaveModeENS_20Resou
     QDesignerFormWindowInterface *self,
     QDesignerFormWindowInterface::ResourceFileSaveMode behaviour) {
   self->setResourceFileSaveMode(behaviour);
-}
-
-//  QtResourceSet *QDesignerFormWindowInterface::resourceSet() const
-extern "C" Q_DECL_EXPORT
-QtResourceSet *ritual_ZNK28QDesignerFormWindowInterface11resourceSetEv(
-    const QDesignerFormWindowInterface *self) {
-  return self->resourceSet();
-}
-
-//  void QDesignerFormWindowInterface::setResourceSet(QtResourceSet
-//      *resourceSet)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResourceSet(
-    QDesignerFormWindowInterface *self,
-    QtResourceSet *resourceSet) {
-  self->setResourceSet(resourceSet);
 }
 
 //  QStringList QDesignerFormWindowInterface::activeResourceFilePaths() const
@@ -2527,19 +2523,4 @@ extern "C" Q_DECL_EXPORT
 QDesignerFormEditorInterface *ritual_own_ZNK28QDesignerFormWindowInterface4coreEv(
     const QDesignerFormWindowInterface *self) {
   return self->QDesignerFormWindowInterface::core();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
-//      *parent, Qt::WindowFlags flags)
-extern "C" Q_DECL_EXPORT
-QDesignerFormWindowInterface *ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QWidget *parent,
-    int flags) {
-  return new CuteQDesignerFormWindowInterface(
-      parent,
-      QFlags<Qt::WindowType>::fromInt(flags));
 }

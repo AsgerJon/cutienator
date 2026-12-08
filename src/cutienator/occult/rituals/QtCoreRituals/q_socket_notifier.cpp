@@ -260,19 +260,7 @@ QString *ritual_ZN15QSocketNotifier2trEPKcS1_i(
   return new QString(QSocketNotifier::tr(s, c, n));
 }
 
-//  QSocketNotifierPrivate *QSocketNotifier::d_func()
-extern "C" Q_DECL_EXPORT
-QSocketNotifierPrivate *ritual_ZN15QSocketNotifier6d_funcEv(
-    QSocketNotifier *self) {
-  return self->d_func();
-}
 
-//  const QSocketNotifierPrivate *QSocketNotifier::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSocketNotifierPrivate *ritual_ZNK15QSocketNotifier6d_funcEv(
-    const QSocketNotifier *self) {
-  return self->d_func();
-}
 
 //  QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)
 extern "C" Q_DECL_EXPORT

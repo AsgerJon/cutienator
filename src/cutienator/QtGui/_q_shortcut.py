@@ -22,7 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from . import QShortcutPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -431,8 +430,7 @@ class QShortcut(QObject):
     """
     #  QShortcut::QShortcut(QObject *parent)
     self._noteCreation(QShortcut, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QShortcutC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        'QtGui', 'ritual_ZN9QShortcutC1EP7QObject', self._addressOf(parent),
     ))
 
   @overload(QKeySequence, QObject)
@@ -502,8 +500,8 @@ class QShortcut(QObject):
         'QtGui',
         'ritual_ZN9QShortcutC1ERK12QKeySequenceP7QObjectPKcS6_N2Qt15Shortcu'
         'tContextE',
-        self._valueOf(key), self._addressOf(parent, 'QObject'),
-        self._bytesOf(member), self._bytesOf(ambiguousMember), context.value,
+        self._valueOf(key), self._addressOf(parent), self._bytesOf(member),
+        self._bytesOf(ambiguousMember), context.value,
     ))
 
   @overload(QKeySequence.StandardKey, QObject)
@@ -587,7 +585,7 @@ class QShortcut(QObject):
         'QtGui',
         'ritual_ZN9QShortcutC1EN12QKeySequence11StandardKeyEP7QObjectPKcS5_'
         'N2Qt15ShortcutContextE',
-        key.value, self._addressOf(parent, 'QObject'), self._bytesOf(member),
+        key.value, self._addressOf(parent), self._bytesOf(member),
         self._bytesOf(ambiguousMember), context.value,
     ))
 
@@ -610,24 +608,6 @@ class QShortcut(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QShortcutPrivate]:
-    """
-    Calls Qt's 'QShortcutPrivate *QShortcut::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qshortcut.html#d_func
-
-    Returns
-    -------
-
-    Optional[QShortcutPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QShortcutPrivate *QShortcut::d_func()
-    address = self.uglySide.call('ritual_ZN9QShortcut6d_funcEv')
-    from . import QShortcutPrivate
-    return QShortcutPrivate._cuteAt(address)
 
   def activated(self) -> None:
     """

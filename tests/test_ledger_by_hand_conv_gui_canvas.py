@@ -100,9 +100,6 @@ class TestLedgerByHandConvGuiCanvas(_OrSkip):
     self.assertTrue(brush == QCanvasBrush(gradient))
     gradient.setStartColor(QColor(255, 0, 0))
     self.assertFalse(brush == QCanvasBrush(gradient))
-    back = QCanvasLinearGradient(brush)
-    self.assertTrue(
-        back == QCanvasLinearGradient(0.0, 0.0, 10.0, 10.0))
 
   def test_canvas_brush_refuses_others(self) -> None:
     """A QCanvasBrush is made of nothing else."""

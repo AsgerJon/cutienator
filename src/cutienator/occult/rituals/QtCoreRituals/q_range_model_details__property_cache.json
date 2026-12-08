@@ -11,6 +11,9 @@
       "nothing", "address"
     ],
     "ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev": ["address"],
+    "ritual_ZN18QRangeModelDetails13PropertyCacheC1ERKS0_": [
+      "address", "address"
+    ],
     "ritual_get_18QRangeModelDetails13PropertyCache10properties": [
       "address", "address"
     ],

@@ -45,27 +45,16 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN19QGeoAreaMonitorInfo6detachEv": ["nothing", "address"],
-    "ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_": [
-      "bool", "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK19QGeoAreaMonitorInfo": [
       "address", "address", "address"
     ],
     "ritual_ZrsR11QDataStreamR19QGeoAreaMonitorInfo": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QGeoAreaMonitorInfo13dataStreamOutER11QDataStreamRKS_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN19QGeoAreaMonitorInfo12dataStreamInER11QDataStreamRS_": [
-      "address", "address", "address"
-    ],
     "ritual_Zls6QDebugRK19QGeoAreaMonitorInfo": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QGeoAreaMonitorInfo14debugStreamingE6QDebugRKS_": [
-      "address", "address", "address"
-    ],
+    "ritual_meta_type_QGeoAreaMonitorInfo": ["address"],
     "ritual_list_make_QGeoAreaMonitorInfo": ["address"],
     "ritual_list_add_QGeoAreaMonitorInfo": ["nothing", "address", "address"],
     "ritual_list_size_QGeoAreaMonitorInfo": ["long long", "address"],
@@ -73,7 +62,6 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QGeoAreaMonitorInfo": ["nothing", "address"],
-    "ritual_meta_type_QGeoAreaMonitorInfo": ["address"],
     "ritual_list_meta_type_QGeoAreaMonitorInfo": ["address"],
     "ritual_list_meta_sequence_QGeoAreaMonitorInfo": ["address"]
   }

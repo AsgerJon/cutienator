@@ -17,7 +17,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList, QtPrivate
+from ..QtCore import QObject, QStringList
 from . import QWebEngineDownloadRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1323,7 +1323,7 @@ class QWebEnginePage(QObject):
     self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN14QWebEnginePageC1EP17QWebEngineProfileP7QObject',
-        self._addressOf(profile), self._addressOf(parent, 'QObject'),
+        self._addressOf(profile), self._addressOf(parent),
     ))
 
   @overload()
@@ -1346,7 +1346,7 @@ class QWebEnginePage(QObject):
     #  QWebEnginePage::QWebEnginePage(QObject *parent)
     self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN14QWebEnginePageC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2384,7 +2384,7 @@ class QWebEnginePage(QObject):
     #  void QWebEnginePage::scrollPositionChanged(const QPointF &position)
     self.uglySide.call(
         'ritual_ZN14QWebEnginePage21scrollPositionChangedERK7QPointF',
-        self._valueOf(position, 'QPointF'),
+        self._valueOf(position),
     )
 
   @overload(QSizeF)
@@ -2910,98 +2910,6 @@ class QWebEnginePage(QObject):
           '_14NavigationTypeEb')
     return self.uglySide.call(
         ritual, self._valueOf(url), type.value, isMainFrame,
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEnginePagePrivate *QWebEnginePage::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEnginePagePrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QWebEnginePagePrivate *QWebEnginePage::d_func()
-    return self.uglySide.call('ritual_ZN14QWebEnginePage6d_funcEv')
-
-  @overload(str, int, WAIT['QtPrivate.QSlotObjectBase'])
-  @overload(str, int, NoneType)
-  def runJavaScriptImpl(
-      self,
-      scriptSource: str,
-      worldId: int,
-      callback: Optional[QtPrivate.QSlotObjectBase],
-  ) -> None:
-    """
-    Calls Qt's 'void QWebEnginePage::runJavaScriptImpl(const QString
-    &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginepage.html#runJavaScriptImpl
-
-    Parameters
-    ----------
-
-    scriptSource : str
-      Passed on as it is: a QString is made of it for the call.
-
-    worldId : int
-      Passed on as it is.
-
-    callback : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QWebEnginePage::runJavaScriptImpl(const QString &scriptSource,
-    #      quint32 worldId, QtPrivate::QSlotObjectBase *callback)
-    self.uglySide.call(
-        'ritual_ZN14QWebEnginePage17runJavaScriptImplERK7QStringjPN9QtPriva'
-        'te15QSlotObjectBaseE',
-        scriptSource, worldId, self._addressOf(callback,
-        'QtPrivate::QSlotObjectBase'),
-    )
-
-  @overload(WAIT['QtPrivate.QSlotObjectBase'], QPageLayout, QPageRanges)
-  @overload(NoneType, QPageLayout, QPageRanges)
-  def printToPdfImpl(
-      self,
-      callback: Optional[QtPrivate.QSlotObjectBase],
-      layout: QPageLayout,
-      ranges: QPageRanges,
-  ) -> None:
-    """
-    Calls Qt's 'void
-    QWebEnginePage::printToPdfImpl(QtPrivate::QSlotObjectBase *callback,
-    const QPageLayout &layout, const QPageRanges &ranges)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#printToPdfImpl
-
-    Parameters
-    ----------
-
-    callback : Optional[QtPrivate.QSlotObjectBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    layout : QPageLayout
-      Passed on as a value: Qt reads the C++ QPageLayout, which stays
-      Python's own.
-
-    ranges : QPageRanges
-      Passed on as a value: Qt reads the C++ QPageRanges, which stays
-      Python's own.
-    """
-    #  void QWebEnginePage::printToPdfImpl(QtPrivate::QSlotObjectBase
-    #      *callback, const QPageLayout &layout, const QPageRanges &ranges)
-    self.uglySide.call(
-        'ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjec'
-        'tBaseERK11QPageLayoutRK11QPageRanges',
-        self._addressOf(callback, 'QtPrivate::QSlotObjectBase'),
-        self._valueOf(layout), self._valueOf(ranges),
     )
 
   @overload(str)

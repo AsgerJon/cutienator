@@ -2,8 +2,7 @@
 //  QtProtobuf/qprotobufserializer.h, Qt 6.12.0. Changes made here are lost.
 #include <QtProtobuf/qprotobufserializer.h>
 #include <QtCore/qstring.h>
-#include <QtCore/qbytearray.h>
-#include <QtCore/qbytearrayview.h>
+#include <QtCore/qmetatype.h>
 
 //  QProtobufSerializer::QProtobufSerializer()
 extern "C" Q_DECL_EXPORT
@@ -39,31 +38,6 @@ void ritual_ZN19QProtobufSerializer27shouldPreserveUnknownFieldsEb(
     bool preserveUnknownFields) {
   self->shouldPreserveUnknownFields(preserveUnknownFields);
 }
-
-//  QByteArray QProtobufSerializer::serializeMessage(const QProtobufMessage
-//      *message) const
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZNK19QProtobufSerializer16serializeMessageEPK16QProtobufMessage(
-    const QProtobufSerializer *self,
-    const QProtobufMessage *message) {
-  return new QByteArray(self->serializeMessage(message));
-}
-
-//  bool QProtobufSerializer::deserializeMessage(QProtobufMessage *message,
-//      QByteArrayView data) const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK19QProtobufSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView(
-    const QProtobufSerializer *self,
-    QProtobufMessage *message,
-    const QByteArrayView *data) {
-  return self->deserializeMessage(message, *data);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QProtobufSerializer, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

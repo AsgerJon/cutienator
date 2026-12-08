@@ -86,10 +86,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSensorCall0 call = reinterpret_cast<CuteQSensorCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSensorCall0 cuteCall = reinterpret_cast<CuteQSensorCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -99,10 +99,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSensorCall1 call = reinterpret_cast<CuteQSensorCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSensorCall1 cuteCall = reinterpret_cast<CuteQSensorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -112,10 +112,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSensorCall2 call = reinterpret_cast<CuteQSensorCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorCall2 cuteCall = reinterpret_cast<CuteQSensorCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -125,10 +125,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSensorCall3 call = reinterpret_cast<CuteQSensorCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorCall3 cuteCall = reinterpret_cast<CuteQSensorCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -138,10 +138,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSensorCall4 call = reinterpret_cast<CuteQSensorCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorCall4 cuteCall = reinterpret_cast<CuteQSensorCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -151,10 +151,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSensorCall5 call = reinterpret_cast<CuteQSensorCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorCall5 cuteCall = reinterpret_cast<CuteQSensorCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -164,10 +164,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSensorCall6 call = reinterpret_cast<CuteQSensorCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSensorCall6 cuteCall = reinterpret_cast<CuteQSensorCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -644,38 +644,10 @@ void ritual_ZN7QSensor17identifierChangedEv(QSensor *self) {
   self->identifierChanged();
 }
 
-//  QSensor::QSensor(const QByteArray &type, QSensorPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QSensor *ritual_ZN7QSensorC1ERK10QByteArrayR14QSensorPrivateP7QObject(
-    const QByteArray *type,
-    QSensorPrivate *dd,
-    QObject *parent) {
-  return new CuteQSensor(*type, *dd, parent);
-}
-
 //  QSensorBackend *QSensor::backend() const
 extern "C" Q_DECL_EXPORT
 QSensorBackend *ritual_ZNK7QSensor7backendEv(const QSensor *self) {
   return self->backend();
-}
-
-//  void QSensor::registerInstance()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QSensor16registerInstanceEv(QSensor *self) {
-  self->registerInstance();
-}
-
-//  QSensorPrivate *QSensor::d_func()
-extern "C" Q_DECL_EXPORT
-QSensorPrivate *ritual_ZN7QSensor6d_funcEv(QSensor *self) {
-  return self->d_func();
-}
-
-//  const QSensorPrivate *QSensor::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSensorPrivate *ritual_ZNK7QSensor6d_funcEv(const QSensor *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQSensor, for the function named by the

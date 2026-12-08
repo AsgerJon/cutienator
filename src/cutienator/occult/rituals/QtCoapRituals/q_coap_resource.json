@@ -43,12 +43,12 @@
     "ritual_ZN13QCoapResource16setContentFormatEj": [
       "nothing", "address", "unsigned int"
     ],
+    "ritual_meta_type_QCoapResource": ["address"],
     "ritual_list_make_QCoapResource": ["address"],
     "ritual_list_add_QCoapResource": ["nothing", "address", "address"],
     "ritual_list_size_QCoapResource": ["long long", "address"],
     "ritual_list_at_QCoapResource": ["address", "address", "long long"],
     "ritual_list_drop_QCoapResource": ["nothing", "address"],
-    "ritual_meta_type_QCoapResource": ["address"],
     "ritual_list_meta_type_QCoapResource": ["address"],
     "ritual_list_meta_sequence_QCoapResource": ["address"]
   }

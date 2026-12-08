@@ -126,20 +126,7 @@ QDebug *ritual_Zls6QDebugRK24QGrpcSerializationFormat(
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 
-//  QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()
-extern "C" Q_DECL_EXPORT
-QGrpcSerializationFormatPrivate *ritual_ZN24QGrpcSerializationFormat6d_funcEv(
-    QGrpcSerializationFormat *self) {
-  return self->d_func();
-}
 
-//  const QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QGrpcSerializationFormatPrivate *ritual_ZNK24QGrpcSerializationFormat6d_funcEv(
-    const QGrpcSerializationFormat *self) {
-  return self->d_func();
-}
 
 //  a std::shared_ptr<QAbstractProtobufSerializer> a ritual of
 //      QGrpcSerializationFormat gave

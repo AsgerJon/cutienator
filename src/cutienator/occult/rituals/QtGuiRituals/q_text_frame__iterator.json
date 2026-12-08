@@ -4,9 +4,6 @@
     "QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QTextFrame8iteratorC1EPS_iii": [
-      "address", "address", "int", "int", "int"
-    ],
     "ritual_ZN10QTextFrame8iteratorC1Ev": ["address"],
     "ritual_ZNK10QTextFrame8iterator11parentFrameEv": ["address", "address"],
     "ritual_ZNK10QTextFrame8iterator12currentFrameEv": [
@@ -28,16 +25,6 @@
     "ritual_ZN10QTextFrame8iteratormmEi": ["address", "address", "int"],
     "ritual_ZN10QTextFrame8iteratorD1Ev": ["nothing", "address"],
     "ritual_ZN10QTextFrame8iteratorC1ERKS0_": ["address", "address"],
-    "ritual_get_10QTextFrame8iterator1f": ["address", "address"],
-    "ritual_set_10QTextFrame8iterator1f": ["nothing", "address", "address"],
-    "ritual_get_10QTextFrame8iterator1b": ["int", "address"],
-    "ritual_set_10QTextFrame8iterator1b": ["nothing", "address", "int"],
-    "ritual_get_10QTextFrame8iterator1e": ["int", "address"],
-    "ritual_set_10QTextFrame8iterator1e": ["nothing", "address", "int"],
-    "ritual_get_10QTextFrame8iterator2cf": ["address", "address"],
-    "ritual_set_10QTextFrame8iterator2cf": ["nothing", "address", "address"],
-    "ritual_get_10QTextFrame8iterator2cb": ["int", "address"],
-    "ritual_set_10QTextFrame8iterator2cb": ["nothing", "address", "int"],
     "ritual_meta_type_QTextFrame_iterator": ["address"]
   }
 }

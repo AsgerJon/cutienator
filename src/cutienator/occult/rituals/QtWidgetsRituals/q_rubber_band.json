@@ -50,8 +50,6 @@
     "ritual_ZNK11QRubberBand15initStyleOptionEP22QStyleOptionRubberBand": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QRubberBand6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QRubberBand6d_funcEv": ["address", "address"],
     "ritual_take_QRubberBand": ["bool", "address", "chars", "address"],
     "ritual_method_list_QRubberBand": ["address"],
     "ritual_own_ZN11QRubberBand5eventEP6QEvent": [

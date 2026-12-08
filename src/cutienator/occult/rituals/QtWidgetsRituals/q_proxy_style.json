@@ -88,8 +88,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN11QProxyStyle5eventEP6QEvent": ["bool", "address", "address"],
-    "ritual_ZN11QProxyStyle6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QProxyStyle6d_funcEv": ["address", "address"],
     "ritual_take_QProxyStyle": ["bool", "address", "chars", "address"],
     "ritual_method_list_QProxyStyle": ["address"],
     "ritual_own_ZNK11QProxyStyle13drawPrimitiveEN6QStyle16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget": [
@@ -148,6 +146,9 @@
     "ritual_own_ZN11QProxyStyle6polishEP7QWidget": [
       "nothing", "address", "address"
     ],
+    "ritual_own_ZN11QProxyStyle6polishER8QPalette": [
+      "nothing", "address", "address"
+    ],
     "ritual_own_ZN11QProxyStyle6polishEP12QApplication": [
       "nothing", "address", "address"
     ],
@@ -159,9 +160,6 @@
     ],
     "ritual_own_ZN11QProxyStyle5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_own_ZN11QProxyStyle6polishER8QPalette": [
-      "nothing", "address", "address"
     ]
   }
 }

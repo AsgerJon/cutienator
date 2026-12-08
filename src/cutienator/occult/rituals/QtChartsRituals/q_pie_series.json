@@ -86,8 +86,6 @@
     ],
     "ritual_ZN10QPieSeries12countChangedEv": ["nothing", "address"],
     "ritual_ZN10QPieSeries10sumChangedEv": ["nothing", "address"],
-    "ritual_ZN10QPieSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QPieSeries6d_funcEv": ["address", "address"],
     "ritual_take_QPieSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPieSeries": ["address"],
     "ritual_own_ZNK10QPieSeries4typeEv": ["int", "address"]

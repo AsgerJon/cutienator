@@ -8,6 +8,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN12QVLABaseBase12free_deleterC1Ev": ["address"],
+    "ritual_ZN12QVLABaseBase12free_deleterC1ERKS0_": ["address", "address"],
     "ritual_ZN12QVLABaseBase12free_deleterD1Ev": ["nothing", "address"],
     "ritual_meta_type_QVLABaseBase_free_deleter": ["address"]
   }

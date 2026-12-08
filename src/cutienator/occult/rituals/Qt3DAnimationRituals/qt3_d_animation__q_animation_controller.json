@@ -92,12 +92,6 @@
     "ritual_ZN13Qt3DAnimation20QAnimationController16recursiveChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN13Qt3DAnimation20QAnimationController6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation20QAnimationController6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_drop_Qt3DAnimation_QAnimationController__QList_Qt3DAnimation_QAnimationGroup": [
       "nothing", "address"
     ]

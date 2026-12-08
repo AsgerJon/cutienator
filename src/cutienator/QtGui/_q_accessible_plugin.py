@@ -217,7 +217,7 @@ class QAccessiblePlugin(QObject):
     #  QAccessiblePlugin::QAccessiblePlugin(QObject *parent)
     self._noteCreation(QAccessiblePlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QAccessiblePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

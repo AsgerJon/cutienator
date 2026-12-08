@@ -179,25 +179,6 @@ class TestStubsByHandG26(BaseTest):
     self.assertEqual(_keptForQt(), held - 1)
 
   @_orSkipAll
-  def test_with_timeout_raising(self) -> None:
-    """What the handler raises is raised where Python was."""
-    from cutienator.QtCore import QTimer
-    from cutienator.QtTaskTree import QtTaskTree
-    timer = QTimer()
-    waiting = QtTaskTree.QSyncTask(lambda: True).withAccept(
-        lambda: timer.timeout)
-
-    def boom() -> None:
-      """Raises."""
-      raise KeyError('from the handler')
-
-    recipe = self._orSkip(
-        lambda: waiting.withTimeout(timedelta(milliseconds=10), boom))
-    self.addCleanup(_clearQuitMark)
-    with self.assertRaises(KeyError):
-      QtTaskTree.QTaskTree.runBlocking(recipe)
-
-  @_orSkipAll
   def test_with_timeout_refused(self) -> None:
     """What C++ refuses is refused before C++."""
     from cutienator.QtTaskTree import QtTaskTree

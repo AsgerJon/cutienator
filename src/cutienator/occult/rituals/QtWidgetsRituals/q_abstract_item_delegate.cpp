@@ -676,28 +676,8 @@ void ritual_ZN21QAbstractItemDelegate15sizeHintChangedERK11QModelIndex(
   self->sizeHintChanged(*a0);
 }
 
-//  QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractItemDelegate *ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject(
-    QObjectPrivate *a0,
-    QObject *parent) {
-  return new CuteQAbstractItemDelegate(*a0, parent);
-}
 
-//  QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractItemDelegatePrivate *ritual_ZN21QAbstractItemDelegate6d_funcEv(
-    QAbstractItemDelegate *self) {
-  return self->d_func();
-}
 
-//  const QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractItemDelegatePrivate *ritual_ZNK21QAbstractItemDelegate6d_funcEv(
-    const QAbstractItemDelegate *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractItemDelegate, for the function
 //      named by the key

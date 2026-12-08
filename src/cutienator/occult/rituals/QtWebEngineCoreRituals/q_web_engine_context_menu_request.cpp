@@ -88,10 +88,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall0 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall0 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -101,10 +101,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall1 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall1 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -114,10 +114,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall2 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall2 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -127,10 +127,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall3 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall3 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -140,10 +140,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall4 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall4 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -153,10 +153,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall5 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall5 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -166,10 +166,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWebEngineContextMenuRequestCall6 call = reinterpret_cast<CuteQWebEngineContextMenuRequestCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEngineContextMenuRequestCall6 cuteCall = reinterpret_cast<CuteQWebEngineContextMenuRequestCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -357,64 +357,6 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZNK28QWebEngineContextMenuRequest9editFlagsEv(
     const QWebEngineContextMenuRequest *self) {
   return static_cast<int>(self->editFlags().toInt());
-}
-
-//  QUrl QWebEngineContextMenuRequest::filteredLinkUrl() const
-extern "C" Q_DECL_EXPORT
-QUrl *ritual_ZNK28QWebEngineContextMenuRequest15filteredLinkUrlEv(
-    const QWebEngineContextMenuRequest *self) {
-  return new QUrl(self->filteredLinkUrl());
-}
-
-//  QString QWebEngineContextMenuRequest::altText() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK28QWebEngineContextMenuRequest7altTextEv(
-    const QWebEngineContextMenuRequest *self) {
-  return new QString(self->altText());
-}
-
-//  QString QWebEngineContextMenuRequest::titleText() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK28QWebEngineContextMenuRequest9titleTextEv(
-    const QWebEngineContextMenuRequest *self) {
-  return new QString(self->titleText());
-}
-
-//  QUrl QWebEngineContextMenuRequest::referrerUrl() const
-extern "C" Q_DECL_EXPORT
-QUrl *ritual_ZNK28QWebEngineContextMenuRequest11referrerUrlEv(
-    const QWebEngineContextMenuRequest *self) {
-  return new QUrl(self->referrerUrl());
-}
-
-//  QtWebEngineCore::ReferrerPolicy
-//      QWebEngineContextMenuRequest::referrerPolicy() const
-extern "C" Q_DECL_EXPORT
-QtWebEngineCore::ReferrerPolicy ritual_ZNK28QWebEngineContextMenuRequest14referrerPolicyEv(
-    const QWebEngineContextMenuRequest *self) {
-  return self->referrerPolicy();
-}
-
-//  bool QWebEngineContextMenuRequest::hasImageContent() const
-extern "C" Q_DECL_EXPORT
-bool ritual_ZNK28QWebEngineContextMenuRequest15hasImageContentEv(
-    const QWebEngineContextMenuRequest *self) {
-  return self->hasImageContent();
-}
-
-//  QString QWebEngineContextMenuRequest::suggestedFileName() const
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZNK28QWebEngineContextMenuRequest17suggestedFileNameEv(
-    const QWebEngineContextMenuRequest *self) {
-  return new QString(self->suggestedFileName());
-}
-
-//  QWebEngineContextMenuRequest::QWebEngineContextMenuRequest(QWebEngineCont
-//      extMenuRequestPrivate *d)
-extern "C" Q_DECL_EXPORT
-QWebEngineContextMenuRequest *ritual_ZN28QWebEngineContextMenuRequestC1EP35QWebEngineContextMenuRequestPrivate(
-    QWebEngineContextMenuRequestPrivate *d) {
-  return new CuteQWebEngineContextMenuRequest(d);
 }
 
 //  a Python function taken by a CuteQWebEngineContextMenuRequest, for the

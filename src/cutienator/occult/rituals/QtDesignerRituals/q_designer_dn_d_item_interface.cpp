@@ -4,6 +4,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerDnDItemInterface that Python can take functions over in. Every QDesignerDnDItemInterface
 //  Python makes is one. Each function below asks the Python
@@ -50,67 +51,67 @@ public:
   //  DomUI *QDesignerDnDItemInterface::domUi() const
   DomUI *domUi() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall0 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<DomUI *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<DomUI *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QWidget *QDesignerDnDItemInterface::widget() const
   QWidget *widget() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall1 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QWidget *QDesignerDnDItemInterface::decoration() const
   QWidget *decoration() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall2 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QPoint QDesignerDnDItemInterface::hotSpot() const
   QPoint hotSpot() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall3 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall3>(taken[3]);
-      const QPoint * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall3>(taken[3]);
+      const QPoint * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QPoint();
   }
 
   //  DropType QDesignerDnDItemInterface::type() const
   QDesignerDnDItemInterface::DropType type() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall4 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDesignerDnDItemInterface::DropType>(given);
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerDnDItemInterface::DropType>(cuteGiven);
     }
-    return {};
+    return QDesignerDnDItemInterface::DropType();
   }
 
   //  QWidget *QDesignerDnDItemInterface::source() const
   QWidget *source() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerDnDItemInterfaceCall5 call = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQDesignerDnDItemInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerDnDItemInterfaceCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 };
 
@@ -125,13 +126,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN25QDesignerDnDItemInterfaceD1Ev(
     QDesignerDnDItemInterface *self) {
   delete self;
-}
-
-//  DomUI *QDesignerDnDItemInterface::domUi() const
-extern "C" Q_DECL_EXPORT
-DomUI *ritual_ZNK25QDesignerDnDItemInterface5domUiEv(
-    const QDesignerDnDItemInterface *self) {
-  return self->domUi();
 }
 
 //  QWidget *QDesignerDnDItemInterface::widget() const
@@ -179,6 +173,13 @@ bool ritual_take_QDesignerDnDItemInterface(
   return static_cast<CuteQDesignerDnDItemInterface *>(self)->take(key, call);
 }
 
+//  the QMetaType of QDesignerDnDItemInterface, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDesignerDnDItemInterface() {
+  return new QMetaType(QMetaType::fromType<QDesignerDnDItemInterface>());
+}
+
 //  QList<QDesignerDnDItemInterface *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QDesignerDnDItemInterface *> *ritual_list_make_QDesignerDnDItemInterface_ptr() {
@@ -215,19 +216,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDesignerDnDItemInterface_ptr(
     QList<QDesignerDnDItemInterface *> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QDesignerDnDItemInterface, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QDesignerDnDItemInterface() {
-  return new QMetaType(QMetaType::fromType<QDesignerDnDItemInterface>());
 }
 
 //  the QMetaType of QList<QDesignerDnDItemInterface *>, as

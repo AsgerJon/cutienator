@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,10 +40,8 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterStateGuard that has a ritual and that Python
-  can call so far, 4 names in all: 'swap', 'save', 'restore',
-  'verifyPainter'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QPainterStateGuard that Python can read are
-  attributes, 2 in all: 'm_painter', 'm_level'; see the section 'NAMESPACE'.
+  can call so far, 3 names in all: 'swap', 'save', 'restore'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +57,7 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 forbidden.
+  3 of the 10 functions Qt declares: 2 forbidden; 1 not a gap.
 
   What to expect
   --------------
@@ -106,13 +102,6 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QPainterStateGuard, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_painter = Field()
-  m_level = Field()
 
   #  Virtual Variables
 
@@ -120,52 +109,9 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @m_painter.GET
-  def _getM_painter(self) -> Optional[QPainter]:
-    """
-    Reads Qt's data member 'QPainter * QPainterStateGuard::m_painter'.
-    """
-    #  reads the data member QPainter * QPainterStateGuard::m_painter
-    address = self.uglySide.call('ritual_get_18QPainterStateGuard9m_painter')
-    from . import QPainter
-    return QPainter._cuteAt(address)
-
-  @m_level.GET
-  def _getM_level(self) -> int:
-    """
-    Reads Qt's data member 'int QPainterStateGuard::m_level'.
-    """
-    #  reads the data member int QPainterStateGuard::m_level
-    return self.uglySide.call('ritual_get_18QPainterStateGuard7m_level')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_painter.SET
-  def _setM_painter(self, value: QPainter) -> None:
-    """
-    Writes Qt's data member 'QPainter * QPainterStateGuard::m_painter'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from . import QPainter
-    if not isinstance(value, (QPainter, NoneType)):
-      raise TypeException('m_painter', value, QPainter, NoneType)
-    #  writes the data member QPainter * QPainterStateGuard::m_painter
-    self.uglySide.call(
-        'ritual_set_18QPainterStateGuard9m_painter', self._addressOf(value),
-    )
-
-  @m_level.SET
-  def _setM_level(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QPainterStateGuard::m_level'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_level', value, int)
-    #  writes the data member int QPainterStateGuard::m_level
-    self.uglySide.call('ritual_set_18QPainterStateGuard7m_level', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,13 +217,3 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterStateGuard::restore()
     self.uglySide.call('ritual_ZN18QPainterStateGuard7restoreEv')
-
-  def verifyPainter(self) -> None:
-    """
-    Calls Qt's 'void QPainterStateGuard::verifyPainter()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qpainterstateguard.html#verifyPainter
-    """
-    #  void QPainterStateGuard::verifyPainter()
-    self.uglySide.call('ritual_ZN18QPainterStateGuard13verifyPainterEv')

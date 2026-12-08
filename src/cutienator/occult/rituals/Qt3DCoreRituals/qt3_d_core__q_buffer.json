@@ -41,8 +41,6 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN8Qt3DCore7QBuffer13dataAvailableEv": ["nothing", "address"],
-    "ritual_ZN8Qt3DCore7QBuffer6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore7QBuffer6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QBuffer": ["bool", "address", "chars", "address"],
     "ritual_method_list_Qt3DCore_QBuffer": ["address"]
   }

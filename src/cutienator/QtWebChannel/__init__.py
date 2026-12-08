@@ -17,53 +17,32 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QWebChannelAbstractTransport',
-    'QWebChannelPrivate',
     'QWebChannel',
-    'QMetaObjectPublisher',
-    'QWebChannelPropertyChangeNotifier',
-    'MessageType',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_web_channel_abstract_transport import QWebChannelAbstractTransport
-  from ._q_web_channel_private import QWebChannelPrivate
   from ._q_web_channel import QWebChannel
-  from ._q_meta_object_publisher import QMetaObjectPublisher
-  from ._q_web_channel_property_change_notifier import QWebChannelPropertyChangeNotifier
-  from ._top_enums import MessageType
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QWebChannelAbstractTransport': '_q_web_channel_abstract_transport',
-      'QWebChannelPrivate': '_q_web_channel_private',
       'QWebChannel': '_q_web_channel',
-      'QMetaObjectPublisher': '_q_meta_object_publisher',
-      'QWebChannelPropertyChangeNotifier': '_q_web_channel_property_change_notifier',
-      'MessageType': '_top_enums',
   }
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_meta_object_publisher',
-       'QMetaObjectPublisher.ObjectInfo'):
-          'QMetaObjectPublisher.ObjectInfo',
-      ('_q_meta_object_publisher',
-       'QMetaObjectPublisher.PropertyUpdate'):
-          'QMetaObjectPublisher.PropertyUpdate',
-      ('_q_meta_object_publisher',
-       'QMetaObjectPublisher.TransportState'):
-          'QMetaObjectPublisher.TransportState',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWebChannel import MessageType'. Python calls
+    as by 'from cutienator.QtWebChannel import QWebChannel'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

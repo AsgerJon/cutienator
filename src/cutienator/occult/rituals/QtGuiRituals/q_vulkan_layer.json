@@ -4,9 +4,9 @@
     "QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QVulkanLayerD1Ev": ["nothing", "address"],
     "ritual_ZN12QVulkanLayerC1Ev": ["address"],
     "ritual_ZN12QVulkanLayerC1ERKS_": ["address", "address"],
+    "ritual_ZN12QVulkanLayerD1Ev": ["nothing", "address"],
     "ritual_get_12QVulkanLayer4name": ["address", "address"],
     "ritual_set_12QVulkanLayer4name": ["nothing", "address", "address"],
     "ritual_get_12QVulkanLayer7version": ["unsigned int", "address"],

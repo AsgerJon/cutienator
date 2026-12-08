@@ -16,9 +16,10 @@
     ],
     "ritual_ZNK11QMetaMethod4DataeqERKS0_": ["bool", "address", "address"],
     "ritual_ZN11QMetaMethod4DataC1Ev": ["address"],
+    "ritual_ZN11QMetaMethod4DataC1ERKS0_": ["address", "address"],
+    "ritual_ZN11QMetaMethod4DataD1Ev": ["nothing", "address"],
     "ritual_get_11QMetaMethod4Data1d": ["address", "address"],
     "ritual_set_11QMetaMethod4Data1d": ["nothing", "address", "address"],
-    "ritual_ZN11QMetaMethod4DataD1Ev": ["nothing", "address"],
     "ritual_meta_type_QMetaMethod_Data": ["address"]
   }
 }

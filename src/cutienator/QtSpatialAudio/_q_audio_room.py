@@ -10,7 +10,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -48,16 +47,15 @@ class QAudioRoom(QObject):
   -----------
 
   Every function of Qt's QAudioRoom that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'setPosition',
+  call so far, 26 names in all: 'metaObject', 'tr', 'setPosition',
   'position', 'setDimensions', 'dimensions', 'setRotation', 'rotation',
   'setWallMaterial', 'wallMaterial', 'setReflectionGain', 'reflectionGain',
   'setReverbGain', 'reverbGain', 'setReverbTime', 'reverbTime',
   'setReverbBrightness', 'reverbBrightness', 'positionChanged',
   'dimensionsChanged', 'rotationChanged', 'wallsChanged',
   'reflectionGainChanged', 'reverbGainChanged', 'reverbTimeChanged',
-  'reverbBrightnessChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QAudioRoom that Python can read
-  are attributes, 1 in all: 'unused'; see the section 'NAMESPACE'.
+  'reverbBrightnessChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,15 +66,11 @@ class QAudioRoom(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioRoom::~QAudioRoom()': the destructor: Python never removes a
     C++ QAudioRoom.
-  - Qt's 'const QAudioRoomPrivate *QAudioRoom::d_func() const': takes in
-    Python what 'QAudioRoomPrivate *QAudioRoom::d_func()' takes.
-  - Qt's 'writes the data member void * QAudioRoom::unused': a data member of
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  2 of the 34 functions Qt declares: 2 not a gap.
+  4 of the 34 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -207,26 +201,12 @@ class QAudioRoom(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QAudioRoom, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  unused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @unused.GET
-  def _getUnused(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'void * QAudioRoom::unused'.
-    """
-    #  reads the data member void * QAudioRoom::unused
-    return self.uglySide.call('ritual_get_10QAudioRoom6unused')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -638,19 +618,3 @@ class QAudioRoom(QObject):
     """
     #  void QAudioRoom::reverbBrightnessChanged()
     self.uglySide.call('ritual_ZN10QAudioRoom23reverbBrightnessChangedEv')
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QAudioRoomPrivate *QAudioRoom::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qaudioroom.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QAudioRoomPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QAudioRoomPrivate *QAudioRoom::d_func()
-    return self.uglySide.call('ritual_ZN10QAudioRoom6d_funcEv')

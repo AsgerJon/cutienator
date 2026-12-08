@@ -558,14 +558,6 @@ void ritual_ZN17QVariantAnimation12valueChangedERK8QVariant(
   self->valueChanged(*value);
 }
 
-//  QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
-//      QObject *parent)
-extern "C" Q_DECL_EXPORT
-QVariantAnimation *ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObject(
-    QVariantAnimationPrivate *dd,
-    QObject *parent) {
-  return new CuteQVariantAnimation(*dd, parent);
-}
 
 //  bool QVariantAnimation::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
@@ -612,30 +604,8 @@ QVariant *ritual_ZNK17QVariantAnimation12interpolatedERK8QVariantS2_d(
   return new QVariant(self->interpolated(*from, *to, progress));
 }
 
-//  void QVariantAnimation::registerInterpolator(Interpolator func, int
-//      interpolationType)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS2_dEi(
-    void *func,
-    int interpolationType) {
-  QVariantAnimation::registerInterpolator(
-      reinterpret_cast<QVariantAnimation::Interpolator>(func),
-      interpolationType);
-}
 
-//  QVariantAnimationPrivate *QVariantAnimation::d_func()
-extern "C" Q_DECL_EXPORT
-QVariantAnimationPrivate *ritual_ZN17QVariantAnimation6d_funcEv(
-    QVariantAnimation *self) {
-  return self->d_func();
-}
 
-//  const QVariantAnimationPrivate *QVariantAnimation::d_func() const
-extern "C" Q_DECL_EXPORT
-const QVariantAnimationPrivate *ritual_ZNK17QVariantAnimation6d_funcEv(
-    const QVariantAnimation *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQVariantAnimation, for the function
 //      named by the key

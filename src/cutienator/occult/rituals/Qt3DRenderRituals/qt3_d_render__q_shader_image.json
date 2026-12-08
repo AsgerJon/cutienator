@@ -62,8 +62,6 @@
     "ritual_ZN10Qt3DRender12QShaderImage13formatChangedENS0_11ImageFormatE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender12QShaderImage6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender12QShaderImage6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QShaderImage": [
       "bool", "address", "chars", "address"
     ],

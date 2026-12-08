@@ -16,26 +16,23 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug, QRectF
   from ..QtGui import QColor
-  from . import QCanvasBoxShadowPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QCanvasBoxShadowPrivate = WAIT['QCanvasBoxShadowPrivate']
   QColor = WAIT['QColor']
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QRectF = WAIT['QRectF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
@@ -695,31 +692,6 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
         self._valueOf(p),
     ))
 
-  @overload(QCanvasBoxShadowPrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QCanvasBoxShadowPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QCanvasBoxShadow::QCanvasBoxShadow(QCanvasBoxShadowPrivate *p)', which
-    is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasboxshadow.html#QCanvasBoxShadow
-
-    Parameters
-    ----------
-
-    p : Optional[QCanvasBoxShadowPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QCanvasBoxShadow::QCanvasBoxShadow(QCanvasBoxShadowPrivate *p)
-    self._noteCreation(QCanvasBoxShadow, lambda: Rituals.callFrom(
-        'QtCanvasPainter',
-        'ritual_ZN16QCanvasBoxShadowC1EP23QCanvasBoxShadowPrivate',
-        self._addressOf(p),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,12 +730,3 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QCanvasBoxShadow4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCanvasBoxShadow::detach()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcanvasboxshadow.html#detach
-    """
-    #  void QCanvasBoxShadow::detach()
-    self.uglySide.call('ritual_ZN16QCanvasBoxShadow6detachEv')

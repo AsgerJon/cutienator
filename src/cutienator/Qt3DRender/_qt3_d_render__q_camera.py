@@ -47,7 +47,7 @@ class QCamera(Qt3DCore.QEntity):
   -----------
 
   Every function of Qt's Qt3DRender::QCamera that has a ritual and that
-  Python can call so far, 68 names in all: 'metaObject', 'tr', 'lens',
+  Python can call so far, 67 names in all: 'metaObject', 'tr', 'lens',
   'transform', 'tiltRotation', 'panRotation', 'rollRotation', 'rotation',
   'translate', 'translateWorld', 'tilt', 'pan', 'roll',
   'tiltAboutViewCenter', 'panAboutViewCenter', 'rollAboutViewCenter',
@@ -62,8 +62,8 @@ class QCamera(Qt3DCore.QEntity):
   'fieldOfViewChanged', 'aspectRatioChanged', 'leftChanged', 'rightChanged',
   'bottomChanged', 'topChanged', 'projectionMatrixChanged',
   'exposureChanged', 'positionChanged', 'upVectorChanged',
-  'viewCenterChanged', 'viewVectorChanged', 'viewMatrixChanged', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'viewCenterChanged', 'viewVectorChanged', 'viewMatrixChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,13 +74,11 @@ class QCamera(Qt3DCore.QEntity):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QCamera::~QCamera()': the destructor: Python never
     removes a C++ Qt3DRender::QCamera.
-  - Qt's 'const QCameraPrivate *Qt3DRender::QCamera::d_func() const': takes
-    in Python what 'QCameraPrivate *Qt3DRender::QCamera::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 78 functions Qt declares: 2 not a gap.
+  5 of the 78 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -901,40 +899,6 @@ class QCamera(Qt3DCore.QEntity):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QCameraPrivate'])
-  @overload(WAIT['Qt3DRender.QCameraPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QCameraPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QCameraPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QCamera::QCamera(QCameraPrivate &dd, QNode *parent)', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qcamera.html#QCamera
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QCameraPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QCamera::QCamera(QCameraPrivate &dd, QNode *parent)
-    self._noteCreation(QCamera, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender7QCameraC1ERNS_14QCameraPrivateEPN8Qt3DCore5Q'
-        'NodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1594,20 +1558,3 @@ class QCamera(Qt3DCore.QEntity):
     """
     #  void Qt3DRender::QCamera::viewMatrixChanged()
     self.uglySide.call('ritual_ZN10Qt3DRender7QCamera17viewMatrixChangedEv')
-
-  def d_func(self) -> Optional[Qt3DRender.QCameraPrivate]:
-    """
-    Calls Qt's 'QCameraPrivate *Qt3DRender::QCamera::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qcamera.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QCameraPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QCameraPrivate *Qt3DRender::QCamera::d_func()
-    address = self.uglySide.call('ritual_ZN10Qt3DRender7QCamera6d_funcEv')
-    return Qt3DRender.QCameraPrivate._cuteAt(address)

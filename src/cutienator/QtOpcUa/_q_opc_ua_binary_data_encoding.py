@@ -139,41 +139,12 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QOpcUaBinaryDataEncoding, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_data = Field()
-  m_offset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_data.GET
-  def _getM_data(self) -> Optional[QByteArray]:
-    """
-    Reads Qt's data member 'QByteArray * QOpcUaBinaryDataEncoding::m_data'.
-    """
-    #  reads the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
-    address = self.uglySide.call(
-        'ritual_get_24QOpcUaBinaryDataEncoding6m_data',
-    )
-    from ..QtCore import QByteArray
-    return QByteArray._cuteAt(address)
-
-  @m_offset.GET
-  def _getM_offset(self) -> int:
-    """
-    Reads Qt's data member 'int QOpcUaBinaryDataEncoding::m_offset'.
-    """
-    #  reads the data member int QOpcUaBinaryDataEncoding::m_offset
-    return self.uglySide.call(
-        'ritual_get_24QOpcUaBinaryDataEncoding8m_offset',
-    )
 
   def offset(self) -> int:
     """
@@ -190,34 +161,6 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_data.SET
-  def _setM_data(self, value: QByteArray) -> None:
-    """
-    Writes Qt's data member 'QByteArray * QOpcUaBinaryDataEncoding::m_data'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    from ..QtCore import QByteArray
-    if not isinstance(value, (QByteArray, NoneType)):
-      raise TypeException('m_data', value, QByteArray, NoneType)
-    #  writes the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
-    self.uglySide.call(
-        'ritual_set_24QOpcUaBinaryDataEncoding6m_data',
-        self._addressOf(value),
-    )
-
-  @m_offset.SET
-  def _setM_offset(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QOpcUaBinaryDataEncoding::m_offset'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_offset', value, int)
-    #  writes the data member int QOpcUaBinaryDataEncoding::m_offset
-    self.uglySide.call(
-        'ritual_set_24QOpcUaBinaryDataEncoding8m_offset', value,
-    )
 
   @overload(int)
   def setOffset(self, offset: int) -> None:
@@ -365,25 +308,6 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     #  void QOpcUaBinaryDataEncoding::truncateBufferToOffset()
     self.uglySide.call(
         'ritual_ZN24QOpcUaBinaryDataEncoding22truncateBufferToOffsetEv',
-    )
-
-  @overload(int)
-  def enoughData(self, requiredSize: int) -> bool:
-    """
-    Calls Qt's 'bool QOpcUaBinaryDataEncoding::enoughData(int requiredSize)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuabinarydataencoding.html#enoughData
-
-    Parameters
-    ----------
-
-    requiredSize : int
-      Passed on as it is.
-    """
-    #  bool QOpcUaBinaryDataEncoding::enoughData(int requiredSize)
-    return self.uglySide.call(
-        'ritual_ZN24QOpcUaBinaryDataEncoding10enoughDataEi', requiredSize,
     )
 
   @overload(object)

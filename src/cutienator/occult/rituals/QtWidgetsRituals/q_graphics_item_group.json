@@ -23,11 +23,10 @@
     ],
     "ritual_ZNK18QGraphicsItemGroup10opaqueAreaEv": ["address", "address"],
     "ritual_ZNK18QGraphicsItemGroup4typeEv": ["int", "address"],
-    "ritual_ZN18QGraphicsItemGroup6d_funcEv": ["address", "address"],
-    "ritual_ZNK18QGraphicsItemGroup6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsItemGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QGraphicsItemGroup": ["address"],
     "ritual_own_ZNK18QGraphicsItemGroup12boundingRectEv": [
       "address", "address"
     ],
@@ -40,7 +39,6 @@
     "ritual_own_ZNK18QGraphicsItemGroup10opaqueAreaEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK18QGraphicsItemGroup4typeEv": ["int", "address"],
-    "ritual_meta_type_QGraphicsItemGroup": ["address"]
+    "ritual_own_ZNK18QGraphicsItemGroup4typeEv": ["int", "address"]
   }
 }

@@ -6,6 +6,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtWaylandCompositor/qwaylandresource.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QWaylandIviApplication that Python can take functions over in. Every QWaylandIviApplication
 //  Python makes is one. Each function below asks the Python
@@ -27,10 +28,10 @@ public:
   //  void QWaylandIviApplication::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandIviApplicationCall0 call = reinterpret_cast<CuteQWaylandIviApplicationCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaylandIviApplicationCall0 cuteCall = reinterpret_cast<CuteQWaylandIviApplicationCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaylandIviApplication::initialize();
   }
@@ -69,21 +70,6 @@ QString *ritual_ZN22QWaylandIviApplication2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QWaylandIviApplication::tr(s, c, n));
-}
-
-//  QWaylandIviApplicationPrivate *QWaylandIviApplication::d_func()
-extern "C" Q_DECL_EXPORT
-QWaylandIviApplicationPrivate *ritual_ZN22QWaylandIviApplication6d_funcEv(
-    QWaylandIviApplication *self) {
-  return self->d_func();
-}
-
-//  const QWaylandIviApplicationPrivate *QWaylandIviApplication::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const QWaylandIviApplicationPrivate *ritual_ZNK22QWaylandIviApplication6d_funcEv(
-    const QWaylandIviApplication *self) {
-  return self->d_func();
 }
 
 //  QWaylandIviApplication::QWaylandIviApplication()
@@ -149,19 +135,6 @@ bool ritual_take_QWaylandIviApplication(
   return static_cast<CuteQWaylandIviApplication *>(self)->take(key, call);
 }
 
-//  void QWaylandIviApplication::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN22QWaylandIviApplication10initializeEv(
-    QWaylandIviApplication *self) {
-  self->QWaylandIviApplication::initialize();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  the QMetaType of QWaylandIviApplication, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QWaylandIviApplication() {
@@ -173,4 +146,11 @@ QMetaType *ritual_meta_type_QWaylandIviApplication() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandIviApplication() {
   return &QWaylandIviApplication::staticMetaObject;
+}
+
+//  void QWaylandIviApplication::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN22QWaylandIviApplication10initializeEv(
+    QWaylandIviApplication *self) {
+  self->QWaylandIviApplication::initialize();
 }

@@ -70,13 +70,6 @@ void ritual_ZN24QOpcUaBinaryDataEncoding22truncateBufferToOffsetEv(
   self->truncateBufferToOffset();
 }
 
-//  bool QOpcUaBinaryDataEncoding::enoughData(int requiredSize)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QOpcUaBinaryDataEncoding10enoughDataEi(
-    QOpcUaBinaryDataEncoding *self,
-    int requiredSize) {
-  return self->enoughData(requiredSize);
-}
 
 //  QOpcUaBinaryDataEncoding::~QOpcUaBinaryDataEncoding()
 extern "C" Q_DECL_EXPORT
@@ -239,35 +232,9 @@ QOpcUaBinaryDataEncoding *ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_(
   return new QOpcUaBinaryDataEncoding(*other);
 }
 
-//  reads the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_24QOpcUaBinaryDataEncoding6m_data(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->m_data;
-}
 
-//  writes the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QOpcUaBinaryDataEncoding6m_data(
-    QOpcUaBinaryDataEncoding *self,
-    QByteArray *value) {
-  self->m_data = value;
-}
 
-//  reads the data member int QOpcUaBinaryDataEncoding::m_offset
-extern "C" Q_DECL_EXPORT
-int ritual_get_24QOpcUaBinaryDataEncoding8m_offset(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->m_offset;
-}
 
-//  writes the data member int QOpcUaBinaryDataEncoding::m_offset
-extern "C" Q_DECL_EXPORT
-void ritual_set_24QOpcUaBinaryDataEncoding8m_offset(
-    QOpcUaBinaryDataEncoding *self,
-    int value) {
-  self->m_offset = value;
-}
 
 //  Written by hand on 2026-12-06, for the cute functions 'decode',
 //  'encode', 'decodeArray', 'encodeArray', 'decodeValueArrayOrScalar',

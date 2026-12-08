@@ -10,25 +10,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
-from ..occult import Rituals
 from ..QtCore import QRunnable
 from . import QtConcurrent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-  from ..QtCore import QException, QThreadPool
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QException = WAIT['QException']
-  QThreadPool = WAIT['QThreadPool']
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,23 +37,28 @@ class ThreadEngineBase(QRunnable):
   -----------
 
   Every function of Qt's QtConcurrent::ThreadEngineBase that has a ritual and
-  that Python can call so far, 21 names in all: 'startSingleThreaded',
+  that Python can call so far, 15 names in all: 'startSingleThreaded',
   'startThread', 'isCanceled', 'waitForResume', 'isProgressReportingEnabled',
   'setProgressValue', 'setProgressRange', 'acquireBarrierSemaphore',
   'reportIfSuspensionDone', 'start', 'finish', 'threadFunction',
-  'shouldStartThread', 'shouldThrottleThread', 'startThreadInternal',
-  'startThreads', 'threadExit', 'threadThrottleExit', 'run',
-  'asynchronousFinish', 'handleException'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's
-  QtConcurrent::ThreadEngineBase that Python can read are attributes, 3 in
-  all: 'futureInterface', 'threadPool', 'exceptionStore'; see the section
-  'NAMESPACE'.
+  'shouldStartThread', 'shouldThrottleThread', 'run'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtConcurrent::ThreadEngineBase that Python can
+  read are attributes, 2 in all: 'futureInterface', 'threadPool'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtConcurrent::ThreadEngineBase::~ThreadEngineBase()': the
     destructor: Python never removes a C++ QtConcurrent::ThreadEngineBase.
+
+  What has no ritual
+  ------------------
+
+  7 of the 23 functions Qt declares: 6 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -76,6 +71,9 @@ class ThreadEngineBase(QRunnable):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtConcurrent::ThreadEngineBase.
+  - Each name of Qt's QtConcurrent::ThreadEngineBase that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,17 +88,21 @@ class ThreadEngineBase(QRunnable):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtConcurrent::ThreadEngineBase'
 
-  #  What C++ makes a QtConcurrent::ThreadEngineBase of, unasked, where a
-  #  QtConcurrent::ThreadEngineBase is taken: the one argument of each
-  #  constructor Qt does not declare 'explicit'. A call given one of these
-  #  where a QtConcurrent::ThreadEngineBase is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QThreadPool',)
-
   #  A C++ QtConcurrent::ThreadEngineBase Python makes is of a Cute++ class,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtConcurrent_ThreadEngineBase'
+
+  #  The functions Qt calls itself that QtConcurrent::ThreadEngineBase is the
+  #  first to declare and that cannot be handed to Python yet, each as Qt
+  #  declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'asynchronousFinish': (
+          'void QtConcurrent::ThreadEngineBase::asynchronousFinish()',
+      ),
+  }
 
   #  The functions Qt calls itself that QtConcurrent::ThreadEngineBase is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -132,11 +134,6 @@ class ThreadEngineBase(QRunnable):
            ('bool', 'number', ''),
            ()),
       ),
-      'asynchronousFinish': (
-          ('_ZN12QtConcurrent16ThreadEngineBase18asynchronousFinishEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
   }
 
   #  Fallback Variables
@@ -151,7 +148,6 @@ class ThreadEngineBase(QRunnable):
   #  be changed has no function writing it, and writing it is refused.
   futureInterface = Field()
   threadPool = Field()
-  exceptionStore = Field()
 
   #  Virtual Variables
 
@@ -186,22 +182,6 @@ class ThreadEngineBase(QRunnable):
     )
     from ..QtCore import QThreadPool
     return QThreadPool._cuteAt(address)
-
-  @exceptionStore.GET
-  def _getExceptionStore(self) -> QtPrivate.ExceptionStore:
-    """
-    Reads Qt's data member 'QtPrivate::ExceptionStore
-    QtConcurrent::ThreadEngineBase::exceptionStore' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    QtConcurrent::ThreadEngineBase. It keeps this object alive while it is
-    held.
-    """
-    #  reads the data member QtPrivate::ExceptionStore
-    #      QtConcurrent::ThreadEngineBase::exceptionStore
-    address = self.uglySide.call(
-        'ritual_get_12QtConcurrent16ThreadEngineBase14exceptionStore',
-    )
-    return QtPrivate.ExceptionStore._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,22 +220,6 @@ class ThreadEngineBase(QRunnable):
     self.uglySide.call(
         'ritual_set_12QtConcurrent16ThreadEngineBase10threadPool',
         self._addressOf(value),
-    )
-
-  @exceptionStore.SET
-  def _setExceptionStore(self, value: QtPrivate.ExceptionStore) -> None:
-    """
-    Writes Qt's data member 'QtPrivate::ExceptionStore
-    QtConcurrent::ThreadEngineBase::exceptionStore'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QtPrivate.ExceptionStore):
-      raise TypeException('exceptionStore', value, QtPrivate.ExceptionStore)
-    #  writes the data member QtPrivate::ExceptionStore
-    #      QtConcurrent::ThreadEngineBase::exceptionStore
-    self.uglySide.call(
-        'ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore',
-        self._valueOf(value),
     )
 
   @overload(int)
@@ -316,30 +280,18 @@ class ThreadEngineBase(QRunnable):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QThreadPool)
-  @overload(NoneType)
-  def __init__(self, pool: Optional[QThreadPool]) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QtConcurrent::ThreadEngineBase::ThreadEngineBase(QThreadPool *pool)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
-
-    Parameters
-    ----------
-
-    pool : Optional[QThreadPool]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Qt's 'QtConcurrent::ThreadEngineBase::ThreadEngineBase(QThreadPool
+    *pool)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
-    #  QtConcurrent::ThreadEngineBase::ThreadEngineBase(QThreadPool *pool)
-    self._noteCreation(ThreadEngineBase, lambda: Rituals.callFrom(
-        'QtConcurrent',
-        'ritual_ZN12QtConcurrent16ThreadEngineBaseC1EP11QThreadPool',
-        self._addressOf(pool),
-    ))
+    raise NotImplementedError(
+        "'QtConcurrent.ThreadEngineBase.__init__' has no cute function yet. "
+        "Qt's 'QtConcurrent::ThreadEngineBase::ThreadEngineBase(QThreadPool "
+        "*pool)': the class is abstract, so C++ cannot make one, and the "
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,54 +483,6 @@ class ThreadEngineBase(QRunnable):
           'eadEv')
     return self.uglySide.call(ritual)
 
-  def startThreadInternal(self) -> bool:
-    """
-    Calls Qt's 'bool QtConcurrent::ThreadEngineBase::startThreadInternal()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
-    """
-    #  bool QtConcurrent::ThreadEngineBase::startThreadInternal()
-    return self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase19startThreadInternalEv',
-    )
-
-  def startThreads(self) -> None:
-    """
-    Calls Qt's 'void QtConcurrent::ThreadEngineBase::startThreads()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#startThreads
-    """
-    #  void QtConcurrent::ThreadEngineBase::startThreads()
-    self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase12startThreadsEv',
-    )
-
-  def threadExit(self) -> None:
-    """
-    Calls Qt's 'void QtConcurrent::ThreadEngineBase::threadExit()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#threadExit
-    """
-    #  void QtConcurrent::ThreadEngineBase::threadExit()
-    self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase10threadExitEv',
-    )
-
-  def threadThrottleExit(self) -> bool:
-    """
-    Calls Qt's 'bool QtConcurrent::ThreadEngineBase::threadThrottleExit()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
-    """
-    #  bool QtConcurrent::ThreadEngineBase::threadThrottleExit()
-    return self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase18threadThrottleExitEv',
-    )
-
   def run(self) -> None:
     """
     Calls Qt's 'void QtConcurrent::ThreadEngineBase::run()'.
@@ -591,39 +495,3 @@ class ThreadEngineBase(QRunnable):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv'
     self.uglySide.call(ritual)
-
-  @abstract
-  def asynchronousFinish(self) -> None:
-    """
-    Qt's 'void QtConcurrent::ThreadEngineBase::asynchronousFinish()', an
-    abstract method: a class built on ThreadEngineBase writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html
-    """
-
-  @overload(QException)
-  def handleException(self, exception: QException) -> None:
-    """
-    Calls Qt's 'void QtConcurrent::ThreadEngineBase::handleException(const
-    QException &exception)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#handleException
-
-    Parameters
-    ----------
-
-    exception : QException
-      Passed on as a value: Qt reads the C++ QException, which stays Python's
-      own.
-    """
-    #  void QtConcurrent::ThreadEngineBase::handleException(const QException
-    #      &exception)
-    self.uglySide.call(
-        'ritual_ZN12QtConcurrent16ThreadEngineBase15handleExceptionERK10QEx'
-        'ception',
-        self._valueOf(exception),
-    )

@@ -14,8 +14,7 @@
     "ritual_ZN15QScxmlDataModel2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QScxmlDataModel6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QScxmlDataModel6d_funcEv": ["address", "address"],
+    "ritual_ZN15QScxmlDataModelC1EP7QObject": ["address", "address"],
     "ritual_ZN15QScxmlDataModel20createScxmlDataModelERK7QString": [
       "address", "text"
     ],
@@ -69,10 +68,6 @@
     "ritual_method_list_QScxmlDataModel": ["address"],
     "ritual_drop_QScxmlDataModel__QBindable_QScxmlStateMachine": [
       "nothing", "address"
-    ],
-    "ritual_ZN15QScxmlDataModelC1EP7QObject": ["address", "address"],
-    "ritual_ZN15QScxmlDataModelC1ER22QScxmlDataModelPrivateP7QObject": [
-      "address", "address", "address"
     ]
   }
 }

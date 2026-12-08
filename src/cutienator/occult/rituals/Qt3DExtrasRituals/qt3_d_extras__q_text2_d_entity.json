@@ -59,8 +59,6 @@
     "ritual_ZN10Qt3DExtras13QText2DEntity13heightChangedEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN10Qt3DExtras13QText2DEntity6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DExtras13QText2DEntity6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DExtras_QText2DEntity": [
       "bool", "address", "chars", "address"
     ],

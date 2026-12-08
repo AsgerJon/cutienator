@@ -87,10 +87,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall0 call = reinterpret_cast<CuteQTapAndHoldGestureCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall0 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -100,10 +100,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall1 call = reinterpret_cast<CuteQTapAndHoldGestureCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall1 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -113,10 +113,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall2 call = reinterpret_cast<CuteQTapAndHoldGestureCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall2 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -126,10 +126,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall3 call = reinterpret_cast<CuteQTapAndHoldGestureCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall3 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -139,10 +139,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall4 call = reinterpret_cast<CuteQTapAndHoldGestureCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall4 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -152,10 +152,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall5 call = reinterpret_cast<CuteQTapAndHoldGestureCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall5 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -165,10 +165,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTapAndHoldGestureCall6 call = reinterpret_cast<CuteQTapAndHoldGestureCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTapAndHoldGestureCall6 cuteCall = reinterpret_cast<CuteQTapAndHoldGestureCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -256,20 +256,6 @@ QString *ritual_ZN18QTapAndHoldGesture2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QTapAndHoldGesture::tr(s, c, n));
-}
-
-//  QTapAndHoldGesturePrivate *QTapAndHoldGesture::d_func()
-extern "C" Q_DECL_EXPORT
-QTapAndHoldGesturePrivate *ritual_ZN18QTapAndHoldGesture6d_funcEv(
-    QTapAndHoldGesture *self) {
-  return self->d_func();
-}
-
-//  const QTapAndHoldGesturePrivate *QTapAndHoldGesture::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTapAndHoldGesturePrivate *ritual_ZNK18QTapAndHoldGesture6d_funcEv(
-    const QTapAndHoldGesture *self) {
-  return self->d_func();
 }
 
 //  QTapAndHoldGesture::QTapAndHoldGesture(QObject *parent)

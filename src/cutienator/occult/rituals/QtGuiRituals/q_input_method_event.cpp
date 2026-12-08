@@ -4,7 +4,9 @@
 #if !defined(QT_NO_INPUTMETHOD)
 #include <QtGui/qevent.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QInputMethodEvent that Python can take functions over in. Every QInputMethodEvent
 //  Python makes is one. Each function below asks the Python
@@ -37,10 +39,10 @@ public:
   //  QInputMethodEvent *QInputMethodEvent::clone() const
   QInputMethodEvent *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQInputMethodEventCall0 call = reinterpret_cast<CuteQInputMethodEventCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QInputMethodEvent *>(given);
+      int cuteHandled = 0;
+      CuteQInputMethodEventCall0 cuteCall = reinterpret_cast<CuteQInputMethodEventCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QInputMethodEvent *>(cuteGiven);
     }
     return QInputMethodEvent::clone();
   }
@@ -49,10 +51,10 @@ public:
   //  void QEvent::setAccepted(bool accepted)
   void setAccepted(bool accepted) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQInputMethodEventCall1 call = reinterpret_cast<CuteQInputMethodEventCall1>(taken[1]);
-      call(this, accepted, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQInputMethodEventCall1 cuteCall = reinterpret_cast<CuteQInputMethodEventCall1>(taken[1]);
+      cuteCall(this, accepted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QEvent::setAccepted(accepted);
   }
@@ -115,9 +117,9 @@ void ritual_ZN17QInputMethodEvent15setCommitStringERK7QStringii(
 
 //  const QList<Attribute> &QInputMethodEvent::attributes() const
 extern "C" Q_DECL_EXPORT
-const QList<QInputMethodEvent::Attribute> *ritual_ZNK17QInputMethodEvent10attributesEv(
+QList<QInputMethodEvent::Attribute> *ritual_ZNK17QInputMethodEvent10attributesEv(
     const QInputMethodEvent *self) {
-  return &(self->attributes());
+  return new QList<QInputMethodEvent::Attribute>(self->attributes());
 }
 
 //  const QString &QInputMethodEvent::preeditString() const
@@ -176,109 +178,17 @@ bool ritual_take_QInputMethodEvent(
   return static_cast<CuteQInputMethodEvent *>(self)->take(key, call);
 }
 
+//  the QMetaType of QInputMethodEvent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QInputMethodEvent() {
+  return new QMetaType(QMetaType::fromType<QInputMethodEvent>());
+}
+
 //  QInputMethodEvent *QInputMethodEvent::clone() const
 extern "C" Q_DECL_EXPORT
 QInputMethodEvent *ritual_own_ZNK17QInputMethodEvent5cloneEv(
     const QInputMethodEvent *self) {
   return self->QInputMethodEvent::clone();
-}
-
-#endif  // !defined(QT_NO_INPUTMETHOD)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_INPUTMETHOD)
-#include <QtCore/qlist.h>
-
-//  reads the data member QString QInputMethodEvent::m_preedit
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_17QInputMethodEvent9m_preedit(QInputMethodEvent *self) {
-  return new QString(self->m_preedit);
-}
-
-//  writes the data member QString QInputMethodEvent::m_preedit
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QInputMethodEvent9m_preedit(
-    QInputMethodEvent *self,
-    const QString *value) {
-  self->m_preedit = *value;
-}
-
-//  reads the data member QString QInputMethodEvent::m_commit
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_17QInputMethodEvent8m_commit(QInputMethodEvent *self) {
-  return new QString(self->m_commit);
-}
-
-//  writes the data member QString QInputMethodEvent::m_commit
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QInputMethodEvent8m_commit(
-    QInputMethodEvent *self,
-    const QString *value) {
-  self->m_commit = *value;
-}
-
-//  reads the data member QList<Attribute> QInputMethodEvent::m_attributes
-extern "C" Q_DECL_EXPORT
-QList<QInputMethodEvent::Attribute> *ritual_get_17QInputMethodEvent12m_attributes(
-    QInputMethodEvent *self) {
-  return &self->m_attributes;
-}
-
-//  writes the data member QList<Attribute> QInputMethodEvent::m_attributes
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QInputMethodEvent12m_attributes(
-    QInputMethodEvent *self,
-    const QList<QInputMethodEvent::Attribute> *value) {
-  self->m_attributes = *value;
-}
-
-//  reads the data member int QInputMethodEvent::m_replacementStart
-extern "C" Q_DECL_EXPORT
-int ritual_get_17QInputMethodEvent18m_replacementStart(
-    QInputMethodEvent *self) {
-  return self->m_replacementStart;
-}
-
-//  writes the data member int QInputMethodEvent::m_replacementStart
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QInputMethodEvent18m_replacementStart(
-    QInputMethodEvent *self,
-    int value) {
-  self->m_replacementStart = value;
-}
-
-//  reads the data member int QInputMethodEvent::m_replacementLength
-extern "C" Q_DECL_EXPORT
-int ritual_get_17QInputMethodEvent19m_replacementLength(
-    QInputMethodEvent *self) {
-  return self->m_replacementLength;
-}
-
-//  writes the data member int QInputMethodEvent::m_replacementLength
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QInputMethodEvent19m_replacementLength(
-    QInputMethodEvent *self,
-    int value) {
-  self->m_replacementLength = value;
-}
-
-#endif  // !defined(QT_NO_INPUTMETHOD)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_INPUTMETHOD)
-
-//  the QMetaType of QInputMethodEvent, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QInputMethodEvent() {
-  return new QMetaType(QMetaType::fromType<QInputMethodEvent>());
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)

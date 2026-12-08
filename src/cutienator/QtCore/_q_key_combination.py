@@ -126,26 +126,12 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QKeyCombination, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  combination = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @combination.GET
-  def _getCombination(self) -> int:
-    """
-    Reads Qt's data member 'int QKeyCombination::combination'.
-    """
-    #  reads the data member int QKeyCombination::combination
-    return self.uglySide.call('ritual_get_15QKeyCombination11combination')
 
   def keyboardModifiers(self) -> Qt.KeyboardModifiers:
     """
@@ -194,17 +180,6 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @combination.SET
-  def _setCombination(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QKeyCombination::combination'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('combination', value, int)
-    #  writes the data member int QKeyCombination::combination
-    self.uglySide.call('ritual_set_15QKeyCombination11combination', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

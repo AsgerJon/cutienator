@@ -7,10 +7,12 @@
 #include <QtWidgets/qmdisubwindow.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QMdiSubWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1440,20 +1442,6 @@ void ritual_ZN13QMdiSubWindow10childEventEP11QChildEvent(
   self->childEvent(childEvent);
 }
 
-//  QMdiSubWindowPrivate *QMdiSubWindow::d_func()
-extern "C" Q_DECL_EXPORT
-QMdiSubWindowPrivate *ritual_ZN13QMdiSubWindow6d_funcEv(
-    QMdiSubWindow *self) {
-  return self->d_func();
-}
-
-//  const QMdiSubWindowPrivate *QMdiSubWindow::d_func() const
-extern "C" Q_DECL_EXPORT
-const QMdiSubWindowPrivate *ritual_ZNK13QMdiSubWindow6d_funcEv(
-    const QMdiSubWindow *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQMdiSubWindow, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -1702,18 +1690,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMdiSubWindow_ptr(QList<QMdiSubWindow *> *self) {
   delete self;
 }
-
-#endif  // QT_CONFIG(mdiarea)
-#endif  // QT_CONFIG(mdiarea)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(mdiarea)
-#if QT_CONFIG(mdiarea)
 
 //  the QMetaType of QList<QMdiSubWindow *>, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

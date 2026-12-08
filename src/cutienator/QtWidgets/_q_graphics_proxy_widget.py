@@ -22,10 +22,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QRectF, QSizeF, QVariant
   from ..QtGui import QFocusEvent, QHideEvent, QInputMethodEvent, QKeyEvent
   from ..QtGui import QPainter, QShowEvent
-  from . import QGraphicsProxyWidgetPrivate, QGraphicsSceneContextMenuEvent
-  from . import QGraphicsSceneDragDropEvent, QGraphicsSceneHoverEvent
-  from . import QGraphicsSceneMouseEvent, QGraphicsSceneResizeEvent
-  from . import QGraphicsSceneWheelEvent, QStyleOptionGraphicsItem, QWidget
+  from . import QGraphicsSceneContextMenuEvent, QGraphicsSceneDragDropEvent
+  from . import QGraphicsSceneHoverEvent, QGraphicsSceneMouseEvent
+  from . import QGraphicsSceneResizeEvent, QGraphicsSceneWheelEvent
+  from . import QStyleOptionGraphicsItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -66,7 +66,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
   -----------
 
   Every function of Qt's QGraphicsProxyWidget that has a ritual and that
-  Python can call so far, 40 names in all: 'metaObject', 'tr', 'setWidget',
+  Python can call so far, 39 names in all: 'metaObject', 'tr', 'setWidget',
   'widget', 'subWidgetRect', 'setGeometry', 'paint', 'type',
   'createProxyForChildWidget', 'itemChange', 'event', 'eventFilter',
   'showEvent', 'hideEvent', 'contextMenuEvent', 'dragEnterEvent',
@@ -75,8 +75,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
   'mouseMoveEvent', 'mousePressEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'wheelEvent', 'keyPressEvent', 'keyReleaseEvent',
   'focusInEvent', 'focusOutEvent', 'focusNextPrevChild', 'inputMethodQuery',
-  'inputMethodEvent', 'sizeHint', 'resizeEvent', 'newProxyWidget', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'inputMethodEvent', 'sizeHint', 'resizeEvent', 'newProxyWidget'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,14 +87,11 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsProxyWidget::~QGraphicsProxyWidget()': the destructor:
     Python never removes a C++ QGraphicsProxyWidget.
-  - Qt's 'const QGraphicsProxyWidgetPrivate *QGraphicsProxyWidget::d_func()
-    const': takes in Python what 'QGraphicsProxyWidgetPrivate
-    *QGraphicsProxyWidget::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 49 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 49 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -654,7 +651,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
           'ritual_own_ZN20QGraphicsProxyWidget11eventFilterEP7QObjectP6QEve'
           'nt')
     return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
+        ritual, self._addressOf(object), self._addressOf(event),
     )
 
   @overload(QShowEvent)
@@ -1351,21 +1348,3 @@ class QGraphicsProxyWidget(QGraphicsWidget):
         self._addressOf(a0),
     )
     return QGraphicsProxyWidget._cuteAt(address)
-
-  def d_func(self) -> Optional[QGraphicsProxyWidgetPrivate]:
-    """
-    Calls Qt's 'QGraphicsProxyWidgetPrivate *QGraphicsProxyWidget::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgraphicsproxywidget.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGraphicsProxyWidgetPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGraphicsProxyWidgetPrivate *QGraphicsProxyWidget::d_func()
-    address = self.uglySide.call('ritual_ZN20QGraphicsProxyWidget6d_funcEv')
-    from . import QGraphicsProxyWidgetPrivate
-    return QGraphicsProxyWidgetPrivate._cuteAt(address)

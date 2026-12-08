@@ -64,9 +64,6 @@
     ],
     "ritual_ZeqRK19QCanvasImagePatternS1_": ["bool", "address", "address"],
     "ritual_ZneRK19QCanvasImagePatternS1_": ["bool", "address", "address"],
-    "ritual_ZN19QCanvasImagePatternC1EP26QCanvasImagePatternPrivate": [
-      "address", "address"
-    ],
     "ritual_ZlsR11QDataStreamRK19QCanvasImagePattern": [
       "address", "address", "address"
     ],
@@ -76,7 +73,6 @@
     "ritual_Zls6QDebugRK19QCanvasImagePattern": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QCanvasImagePattern6detachEv": ["nothing", "address"],
     "ritual_meta_type_QCanvasImagePattern": ["address"]
   }
 }

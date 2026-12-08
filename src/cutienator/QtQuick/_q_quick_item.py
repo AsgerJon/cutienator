@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QHash, QList, QObject, QSet
+from ..QtCore import Qt, QList, QObject, QHash, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,9 +33,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QDragMoveEvent, QDropEvent, QFocusEvent, QHoverEvent
   from ..QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent, QTouchEvent
   from ..QtGui import QTransform, QWheelEvent
-  from ..QtQml import QJSValue, QQmlV4Function
-  from . import QQuickItemGrabResult, QQuickItemPrivate, QQuickWindow
-  from . import QSGNode, QSGTextureProvider
+  from ..QtQml import QJSValue
+  from . import QQuickItemGrabResult, QQuickWindow, QSGNode
+  from . import QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,8 +53,6 @@ else:
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
   QPointF = WAIT['QPointF']
-  QQmlV4Function = WAIT['QQmlV4Function']
-  QQuickItemPrivate = WAIT['QQuickItemPrivate']
   QQuickWindow = WAIT['QQuickWindow']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
@@ -608,7 +606,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     -----------
 
     No function of Qt's QQuickItem::UpdatePaintNodeData yet. It can be made
-    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    from Python, in 1 way; see '__init__'. The data members of Qt's
     QQuickItem::UpdatePaintNodeData that Python can read are attributes, 1 in
     all: 'transformNode'; see the section 'NAMESPACE'.
 
@@ -618,6 +616,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     - Qt's 'QQuickItem::UpdatePaintNodeData::~UpdatePaintNodeData()': the
       destructor: Python removes its C++ QQuickItem::UpdatePaintNodeData by
       it, and has no other use for it.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 not a gap.
 
     What to expect
     --------------
@@ -703,7 +706,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       #      QQuickItem::UpdatePaintNodeData::transformNode
       self.uglySide.call(
           'ritual_set_10QQuickItem19UpdatePaintNodeData13transformNode',
-          self._addressOf(value, 'QSGTransformNode'),
+          self._addressOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,22 +732,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @overload()
-    def __init__(self) -> None:
-      """
-      Notes what was given, for Qt's
-      'QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()', which is
-      called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qquickitem-updatepaintnodedata.html
-      """
-      #  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()
-      self._noteCreation(
-          QQuickItem.UpdatePaintNodeData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev',
-          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.UpdatePaintNodeData) -> None:
@@ -1692,7 +1679,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZNK10QQuickItem8containsERK7QPointF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QQuickItem8containsERK7QPointF'
-    return self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
+    return self.uglySide.call(ritual, self._valueOf(point))
 
   def containmentMask(self) -> Optional[QObject]:
     """
@@ -1770,7 +1757,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  QPointF QQuickItem::mapToScene(const QPointF &point) const
     address = self.uglySide.call(
         'ritual_ZNK10QQuickItem10mapToSceneERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1866,7 +1853,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  QPointF QQuickItem::mapFromScene(const QPointF &point) const
     address = self.uglySide.call(
         'ritual_ZNK10QQuickItem12mapFromSceneERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1938,6 +1925,449 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
+
+  @overload(THIS, QPointF)
+  @overload(NoneType, QPointF)
+  def mapFromItem(
+      self,
+      item: Optional[QQuickItem],
+      point: QPointF,
+  ) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapFromItem(const QQuickItem *item, const
+    QPointF &point) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapFromItem(const QQuickItem *item, const QPointF
+    #      &point) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem11mapFromItemEPKS_RK7QPointF',
+        self._addressOf(item), self._valueOf(point),
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(THIS, float, float)
+  @overload(NoneType, float, float)
+  def mapFromItem(
+      self,
+      item: Optional[QQuickItem],
+      x: float,
+      y: float,
+  ) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapFromItem(const QQuickItem *item, qreal
+    x, qreal y)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapFromItem(const QQuickItem *item, qreal x, qreal
+    #      y)
+    address = self.uglySide.call(
+        'ritual_ZN10QQuickItem11mapFromItemEPKS_dd',
+        self._addressOf(item), x, y,
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(THIS, QRectF)
+  @overload(NoneType, QRectF)
+  def mapFromItem(self, item: Optional[QQuickItem], rect: QRectF) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickItem::mapFromItem(const QQuickItem *item, const
+    QRectF &rect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickItem::mapFromItem(const QQuickItem *item, const QRectF
+    #      &rect) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem11mapFromItemEPKS_RK6QRectF',
+        self._addressOf(item), self._valueOf(rect),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(THIS, float, float, float, float)
+  @overload(NoneType, float, float, float, float)
+  def mapFromItem(
+      self,
+      item: Optional[QQuickItem],
+      x: float,
+      y: float,
+      width: float,
+      height: float,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickItem::mapFromItem(const QQuickItem *item, qreal
+    x, qreal y, qreal width, qreal height) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    width : float
+      Passed on as it is.
+
+    height : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickItem::mapFromItem(const QQuickItem *item, qreal x, qreal
+    #      y, qreal width, qreal height) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem11mapFromItemEPKS_dddd',
+        self._addressOf(item), x, y, width, height,
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(THIS, QPointF)
+  @overload(NoneType, QPointF)
+  def mapToItem(self, item: Optional[QQuickItem], point: QPointF) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapToItem(const QQuickItem *item, const
+    QPointF &point) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapToItem(const QQuickItem *item, const QPointF
+    #      &point) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem9mapToItemEPKS_RK7QPointF',
+        self._addressOf(item), self._valueOf(point),
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(THIS, float, float)
+  @overload(NoneType, float, float)
+  def mapToItem(
+      self,
+      item: Optional[QQuickItem],
+      x: float,
+      y: float,
+  ) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapToItem(const QQuickItem *item, qreal
+    x, qreal y)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapToItem(const QQuickItem *item, qreal x, qreal
+    #      y)
+    address = self.uglySide.call(
+        'ritual_ZN10QQuickItem9mapToItemEPKS_dd',
+        self._addressOf(item), x, y,
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(THIS, QRectF)
+  @overload(NoneType, QRectF)
+  def mapToItem(self, item: Optional[QQuickItem], rect: QRectF) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickItem::mapToItem(const QQuickItem *item, const
+    QRectF &rect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    rect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickItem::mapToItem(const QQuickItem *item, const QRectF
+    #      &rect) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem9mapToItemEPKS_RK6QRectF',
+        self._addressOf(item), self._valueOf(rect),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(THIS, float, float, float, float)
+  @overload(NoneType, float, float, float, float)
+  def mapToItem(
+      self,
+      item: Optional[QQuickItem],
+      x: float,
+      y: float,
+      width: float,
+      height: float,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QQuickItem::mapToItem(const QQuickItem *item, qreal x,
+    qreal y, qreal width, qreal height) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    width : float
+      Passed on as it is.
+
+    height : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QQuickItem::mapToItem(const QQuickItem *item, qreal x, qreal y,
+    #      qreal width, qreal height) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem9mapToItemEPKS_dddd',
+        self._addressOf(item), x, y, width, height,
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(float, float)
+  def mapFromGlobal(self, x: float, y: float) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapFromGlobal(qreal x, qreal y) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromGlobal
+
+    Parameters
+    ----------
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapFromGlobal(qreal x, qreal y) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem13mapFromGlobalEdd', x, y,
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(QPointF)
+  def mapFromGlobal(self, point: QPointF) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapFromGlobal(const QPointF &point)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromGlobal
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapFromGlobal(const QPointF &point) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem13mapFromGlobalERK7QPointF',
+        self._valueOf(point),
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(float, float)
+  def mapToGlobal(self, x: float, y: float) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapToGlobal(qreal x, qreal y) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToGlobal
+
+    Parameters
+    ----------
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapToGlobal(qreal x, qreal y) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem11mapToGlobalEdd', x, y,
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
+
+  @overload(QPointF)
+  def mapToGlobal(self, point: QPointF) -> QPointF:
+    """
+    Calls Qt's 'QPointF QQuickItem::mapToGlobal(const QPointF &point) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToGlobal
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QPointF
+      A new cute QPointF around the copy Qt gave back. Python owns it.
+    """
+    #  QPointF QQuickItem::mapToGlobal(const QPointF &point) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem11mapToGlobalERK7QPointF',
+        self._valueOf(point),
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteOwning(address)
 
   @overload(float, float)
   def childAt(self, x: float, y: float) -> Optional[QQuickItem]:
@@ -2190,8 +2620,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     """
     #  void QQuickItem::setPosition(const QPointF &a0)
     self.uglySide.call(
-        'ritual_ZN10QQuickItem11setPositionERK7QPointF',
-        self._valueOf(pos, 'QPointF'),
+        'ritual_ZN10QQuickItem11setPositionERK7QPointF', self._valueOf(pos),
     )
 
   @overload(float)
@@ -2314,7 +2743,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  void QQuickItem::setTransformOriginPoint(const QPointF &a0)
     self.uglySide.call(
         'ritual_ZN10QQuickItem23setTransformOriginPointERK7QPointF',
-        self._valueOf(point, 'QPointF'),
+        self._valueOf(point),
     )
 
   @overload(float)
@@ -2710,7 +3139,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  void QQuickItem::setContainmentMask(QObject *mask)
     self.uglySide.call(
         'ritual_ZN10QQuickItem18setContainmentMaskEP7QObject',
-        self._addressOf(mask, 'QObject'),
+        self._addressOf(mask),
     )
 
   @overload(int)
@@ -2782,37 +3211,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  QQuickItem::QQuickItem(QQuickItem *parent)
     self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent),
-    ))
-
-  @overload(QQuickItemPrivate)
-  @overload(QQuickItemPrivate, THIS)
-  @overload(QQuickItemPrivate, NoneType)
-  def __init__(
-      self,
-      dd: QQuickItemPrivate,
-      parent: Optional[QQuickItem] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QQuickItem::QQuickItem(QQuickItemPrivate
-    &dd, QQuickItem *parent)', which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#QQuickItem
-
-    Parameters
-    ----------
-
-    dd : QQuickItemPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)
-    self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3060,533 +3458,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     """
     #  void QQuickItem::polish()
     self.uglySide.call('ritual_ZN10QQuickItem6polishEv')
-
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def mapFromItem(self, args: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQuickItem::mapFromItem(QQmlV4FunctionPtr a0) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
-
-    Parameters
-    ----------
-
-    args : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickItem::mapFromItem(QQmlV4FunctionPtr a0) const
-    self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapFromItemEP14QQmlV4Function',
-        self._addressOf(args),
-    )
-
-  @overload(THIS, QPointF)
-  @overload(NoneType, QPointF)
-  def mapFromItem(
-      self,
-      item: Optional[QQuickItem],
-      point: QPointF,
-  ) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapFromItem(const QQuickItem *item, const
-    QPointF &point) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    point : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapFromItem(const QQuickItem *item, const QPointF
-    #      &point) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapFromItemEPKS_RK7QPointF',
-        self._addressOf(item), self._valueOf(point, 'QPointF'),
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(THIS, float, float)
-  @overload(NoneType, float, float)
-  def mapFromItem(
-      self,
-      item: Optional[QQuickItem],
-      x: float,
-      y: float,
-  ) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapFromItem(const QQuickItem *item, qreal
-    x, qreal y)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapFromItem(const QQuickItem *item, qreal x, qreal
-    #      y)
-    address = self.uglySide.call(
-        'ritual_ZN10QQuickItem11mapFromItemEPKS_dd',
-        self._addressOf(item), x, y,
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(THIS, QRectF)
-  @overload(NoneType, QRectF)
-  def mapFromItem(self, item: Optional[QQuickItem], rect: QRectF) -> QRectF:
-    """
-    Calls Qt's 'QRectF QQuickItem::mapFromItem(const QQuickItem *item, const
-    QRectF &rect) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rect : QRectF
-      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QRectF
-      A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
-    #  QRectF QQuickItem::mapFromItem(const QQuickItem *item, const QRectF
-    #      &rect) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapFromItemEPKS_RK6QRectF',
-        self._addressOf(item), self._valueOf(rect),
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
-
-  @overload(THIS, float, float, float, float)
-  @overload(NoneType, float, float, float, float)
-  def mapFromItem(
-      self,
-      item: Optional[QQuickItem],
-      x: float,
-      y: float,
-      width: float,
-      height: float,
-  ) -> QRectF:
-    """
-    Calls Qt's 'QRectF QQuickItem::mapFromItem(const QQuickItem *item, qreal
-    x, qreal y, qreal width, qreal height) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    width : float
-      Passed on as it is.
-
-    height : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QRectF
-      A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
-    #  QRectF QQuickItem::mapFromItem(const QQuickItem *item, qreal x, qreal
-    #      y, qreal width, qreal height) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapFromItemEPKS_dddd',
-        self._addressOf(item), x, y, width, height,
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
-
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def mapToItem(self, args: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQuickItem::mapToItem(QQmlV4FunctionPtr a0) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
-
-    Parameters
-    ----------
-
-    args : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickItem::mapToItem(QQmlV4FunctionPtr a0) const
-    self.uglySide.call(
-        'ritual_ZNK10QQuickItem9mapToItemEP14QQmlV4Function',
-        self._addressOf(args),
-    )
-
-  @overload(THIS, QPointF)
-  @overload(NoneType, QPointF)
-  def mapToItem(self, item: Optional[QQuickItem], point: QPointF) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapToItem(const QQuickItem *item, const
-    QPointF &point) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    point : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapToItem(const QQuickItem *item, const QPointF
-    #      &point) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem9mapToItemEPKS_RK7QPointF',
-        self._addressOf(item), self._valueOf(point, 'QPointF'),
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(THIS, float, float)
-  @overload(NoneType, float, float)
-  def mapToItem(
-      self,
-      item: Optional[QQuickItem],
-      x: float,
-      y: float,
-  ) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapToItem(const QQuickItem *item, qreal
-    x, qreal y)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapToItem(const QQuickItem *item, qreal x, qreal
-    #      y)
-    address = self.uglySide.call(
-        'ritual_ZN10QQuickItem9mapToItemEPKS_dd',
-        self._addressOf(item), x, y,
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(THIS, QRectF)
-  @overload(NoneType, QRectF)
-  def mapToItem(self, item: Optional[QQuickItem], rect: QRectF) -> QRectF:
-    """
-    Calls Qt's 'QRectF QQuickItem::mapToItem(const QQuickItem *item, const
-    QRectF &rect) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rect : QRectF
-      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QRectF
-      A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
-    #  QRectF QQuickItem::mapToItem(const QQuickItem *item, const QRectF
-    #      &rect) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem9mapToItemEPKS_RK6QRectF',
-        self._addressOf(item), self._valueOf(rect),
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
-
-  @overload(THIS, float, float, float, float)
-  @overload(NoneType, float, float, float, float)
-  def mapToItem(
-      self,
-      item: Optional[QQuickItem],
-      x: float,
-      y: float,
-      width: float,
-      height: float,
-  ) -> QRectF:
-    """
-    Calls Qt's 'QRectF QQuickItem::mapToItem(const QQuickItem *item, qreal x,
-    qreal y, qreal width, qreal height) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToItem
-
-    Parameters
-    ----------
-
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    width : float
-      Passed on as it is.
-
-    height : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QRectF
-      A new cute QRectF around the copy Qt gave back. Python owns it.
-    """
-    #  QRectF QQuickItem::mapToItem(const QQuickItem *item, qreal x, qreal y,
-    #      qreal width, qreal height) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem9mapToItemEPKS_dddd',
-        self._addressOf(item), x, y, width, height,
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
-
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def mapFromGlobal(self, a0: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQuickItem::mapFromGlobal(QQmlV4FunctionPtr a0) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromGlobal
-
-    Parameters
-    ----------
-
-    a0 : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickItem::mapFromGlobal(QQmlV4FunctionPtr a0) const
-    self.uglySide.call(
-        'ritual_ZNK10QQuickItem13mapFromGlobalEP14QQmlV4Function',
-        self._addressOf(a0),
-    )
-
-  @overload(float, float)
-  def mapFromGlobal(self, x: float, y: float) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapFromGlobal(qreal x, qreal y) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromGlobal
-
-    Parameters
-    ----------
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapFromGlobal(qreal x, qreal y) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem13mapFromGlobalEdd', x, y,
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(QPointF)
-  def mapFromGlobal(self, point: QPointF) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapFromGlobal(const QPointF &point)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapFromGlobal
-
-    Parameters
-    ----------
-
-    point : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapFromGlobal(const QPointF &point) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem13mapFromGlobalERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(QQmlV4Function)
-  @overload(NoneType)
-  def mapToGlobal(self, a0: Optional[QQmlV4Function]) -> None:
-    """
-    Calls Qt's 'void QQuickItem::mapToGlobal(QQmlV4FunctionPtr a0) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToGlobal
-
-    Parameters
-    ----------
-
-    a0 : Optional[QQmlV4Function]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QQuickItem::mapToGlobal(QQmlV4FunctionPtr a0) const
-    self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapToGlobalEP14QQmlV4Function',
-        self._addressOf(a0),
-    )
-
-  @overload(float, float)
-  def mapToGlobal(self, x: float, y: float) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapToGlobal(qreal x, qreal y) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToGlobal
-
-    Parameters
-    ----------
-
-    x : float
-      Passed on as it is.
-
-    y : float
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapToGlobal(qreal x, qreal y) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapToGlobalEdd', x, y,
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
-
-  @overload(QPointF)
-  def mapToGlobal(self, point: QPointF) -> QPointF:
-    """
-    Calls Qt's 'QPointF QQuickItem::mapToGlobal(const QPointF &point) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#mapToGlobal
-
-    Parameters
-    ----------
-
-    point : QPointF
-      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QPointF
-      A new cute QPointF around the copy Qt gave back. Python owns it.
-    """
-    #  QPointF QQuickItem::mapToGlobal(const QPointF &point) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QQuickItem11mapToGlobalERK7QPointF',
-        self._valueOf(point, 'QPointF'),
-    )
-    from ..QtCore import QPointF
-    return QPointF._cuteOwning(address)
 
   @overload()
   def forceActiveFocus(self) -> None:
@@ -4697,8 +4568,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'PaintNodeDataE')
     address = self.uglySide.call(
         ritual,
-        self._addressOf(oldNode, 'QSGNode'),
-        self._addressOf(updatePaintNodeData),
+        self._addressOf(oldNode), self._addressOf(updatePaintNodeData),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -4726,24 +4596,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem12updatePolishEv'
     self.uglySide.call(ritual)
-
-  def d_func(self) -> Optional[QQuickItemPrivate]:
-    """
-    Calls Qt's 'QQuickItemPrivate *QQuickItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[QQuickItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickItemPrivate *QQuickItem::d_func()
-    address = self.uglySide.call('ritual_ZN10QQuickItem6d_funcEv')
-    from . import QQuickItemPrivate
-    return QQuickItemPrivate._cuteAt(address)
 
   def bindableHeight(self) -> QBindable:
     """
@@ -4812,51 +4664,4 @@ QList.createSpecialization(
     size='ritual_list_size_QQuickItem_ptr',
     at='ritual_list_at_QQuickItem_ptr',
     drop='ritual_list_drop_QQuickItem_ptr',
-)
-
-
-#  Qt's 'QSet<QQuickItem *>': the set of QQuickItem, which 'QSet[QQuickItem]'
-#  gives. It is made here, so that there is one as soon as there can be a
-#  QQuickItem.
-QSet.createSpecialization(
-    QQuickItem, 'address',
-    make='ritual_qset_make_QQuickItem_ptr',
-    add='ritual_qset_add_QQuickItem_ptr',
-    size='ritual_qset_size_QQuickItem_ptr',
-    at='ritual_qset_at_QQuickItem_ptr',
-    drop='ritual_qset_drop_QQuickItem_ptr',
-)
-
-
-#  Qt's 'QHash<QQuickItem *, QMetaObject::Connection>', which
-#  'QHash[QQuickItem, QMetaObject.Connection]' gives. It is completed here,
-#  in the file of the class whose rituals it has.
-from ..QtCore import QMetaObject
-QHash.createSpecialization(
-    QQuickItem, QMetaObject.Connection, 'value',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    put='ritual_map_put_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    size='ritual_map_size_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    key='ritual_map_key_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    value='ritual_map_value_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    has='ritual_map_has_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    get='ritual_map_get_QHash_QQuickItem_ptr_QMetaObject__Connection',
-    drop='ritual_map_drop_QHash_QQuickItem_ptr_QMetaObject__Connection',
-)
-
-
-#  Qt's 'QHash<QQuickItem *, int>', which 'QHash[QQuickItem, int]' gives. It
-#  is completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QQuickItem, int, 'number',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QQuickItem_ptr_int',
-    put='ritual_map_put_QHash_QQuickItem_ptr_int',
-    size='ritual_map_size_QHash_QQuickItem_ptr_int',
-    key='ritual_map_key_QHash_QQuickItem_ptr_int',
-    value='ritual_map_value_QHash_QQuickItem_ptr_int',
-    has='ritual_map_has_QHash_QQuickItem_ptr_int',
-    get='ritual_map_get_QHash_QQuickItem_ptr_int',
-    drop='ritual_map_drop_QHash_QQuickItem_ptr_int',
 )

@@ -19,7 +19,6 @@ from . import QStringConverter, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
-
   from . import QByteArray
 
 #  The class of None, for a signature that takes None in the place of an
@@ -291,83 +290,6 @@ class QStringEncoder(QStringConverter):
         'ritual_ZN14QStringEncoder14appendToBufferEPc11QStringView',
         out[0], in_,
     )
-
-  def invalidateAndReturnNull(self) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QStringEncoder::invalidateAndReturnNull()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringencoder.html#invalidateAndReturnNull
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QStringEncoder::invalidateAndReturnNull()
-    address = self.uglySide.call(
-        'ritual_ZN14QStringEncoder23invalidateAndReturnNullEv',
-    )
-    from . import QByteArray
-    return QByteArray._cuteOwning(address)
-
-  @overload(str)
-  def encodeAsByteArrayImpl(self, in_: str) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QStringEncoder::encodeAsByteArrayImpl(QStringView
-    in)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringencoder.html#encodeAsByteArrayImpl
-
-    Parameters
-    ----------
-
-    in_ : str
-      Passed on as it is: a QString is made of it for the call.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QStringEncoder::encodeAsByteArrayImpl(QStringView in)
-    address = self.uglySide.call(
-        'ritual_ZN14QStringEncoder21encodeAsByteArrayImplE11QStringView',
-        in_,
-    )
-    from . import QByteArray
-    return QByteArray._cuteOwning(address)
-
-  @overload(str)
-  def encodeAsByteArray(self, in_: str) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QStringEncoder::encodeAsByteArray(QStringView
-    in)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qstringencoder.html#encodeAsByteArray
-
-    Parameters
-    ----------
-
-    in_ : str
-      Passed on as it is: a QString is made of it for the call.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QStringEncoder::encodeAsByteArray(QStringView in)
-    address = self.uglySide.call(
-        'ritual_ZN14QStringEncoder17encodeAsByteArrayE11QStringView', in_,
-    )
-    from . import QByteArray
-    return QByteArray._cuteOwning(address)
 
   @overload(str)
   def encode(self, in_: str) -> QByteArray:

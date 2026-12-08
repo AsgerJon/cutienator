@@ -16,12 +16,6 @@
     "ritual_ZN19QProtobufSerializer27shouldPreserveUnknownFieldsEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK19QProtobufSerializer16serializeMessageEPK16QProtobufMessage": [
-      "address", "address", "address"
-    ],
-    "ritual_ZNK19QProtobufSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView": [
-      "bool", "address", "address", "address"
-    ],
     "ritual_meta_type_QProtobufSerializer": ["address"]
   }
 }

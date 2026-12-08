@@ -31,15 +31,6 @@
     "ritual_ZN14QStringDecoder14decoderForHtmlE14QByteArrayView": [
       "address", "address"
     ],
-    "ritual_ZN14QStringDecoder23invalidateAndReturnNullEv": [
-      "text", "address"
-    ],
-    "ritual_ZN14QStringDecoder18decodeAsStringImplE14QByteArrayView": [
-      "text", "address", "address"
-    ],
-    "ritual_ZN14QStringDecoder14decodeAsStringE14QByteArrayView": [
-      "text", "address", "address"
-    ],
     "ritual_drop_QStringDecoder__QStringDecoder_FinalizeResultQChar": [
       "nothing", "address"
     ],

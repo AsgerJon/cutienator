@@ -40,18 +40,6 @@
     "ritual_ZNK11QJsonObject8iteratormiES0_": [
       "long long", "address", "address"
     ],
-    "ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_S2_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_RKNS_14const_iteratorE": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_S2_": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_RKNS_14const_iteratorE": [
-      "address", "address", "address"
-    ],
     "ritual_ZeqRKN11QJsonObject8iteratorES2_": [
       "bool", "address", "address"
     ],
@@ -107,10 +95,6 @@
       "bool", "address", "address"
     ],
     "ritual_ZN11QJsonObject8iteratorD1Ev": ["nothing", "address"],
-    "ritual_get_11QJsonObject8iterator4item": ["address", "address"],
-    "ritual_set_11QJsonObject8iterator4item": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QJsonObject_iterator": ["address"]
   }
 }

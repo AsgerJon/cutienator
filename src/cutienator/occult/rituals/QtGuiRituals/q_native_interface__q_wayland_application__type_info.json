@@ -8,6 +8,9 @@
     "ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1Ev": [
       "address"
     ],
+    "ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1ERKS1_": [
+      "address", "address"
+    ],
     "ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoD1Ev": [
       "nothing", "address"
     ],

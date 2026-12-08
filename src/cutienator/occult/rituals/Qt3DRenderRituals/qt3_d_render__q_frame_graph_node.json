@@ -24,18 +24,6 @@
     "ritual_ZNK10Qt3DRender15QFrameGraphNode20parentFrameGraphNodeEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DRender15QFrameGraphNodeC1ERNS_22QFrameGraphNodePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender15QFrameGraphNode15onParentChangedEP7QObject": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender15QFrameGraphNode6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK10Qt3DRender15QFrameGraphNode6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DRender_QFrameGraphNode": [
       "bool", "address", "chars", "address"
     ],

@@ -14,8 +14,6 @@
     "ritual_ZN15QPointingDevice2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN15QPointingDevice6d_funcEv": ["address", "address"],
-    "ritual_ZNK15QPointingDevice6d_funcEv": ["address", "address"],
     "ritual_ZN15QPointingDeviceC1EP7QObject": ["address", "address"],
     "ritual_ZN15QPointingDeviceD1Ev": ["nothing", "address"],
     "ritual_ZN15QPointingDeviceC1ERK7QStringxN12QInputDevice10DeviceTypeENS_11PointerTypeE6QFlagsINS3_10CapabilityEEiiS2_23QPointingDeviceUniqueIdP7QObject": [
@@ -41,9 +39,6 @@
     "ritual_ZNK15QPointingDeviceeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK15QPointingDevice11grabChangedEP7QObjectNS_14GrabTransitionEPK13QPointerEventRK11QEventPoint": [
       "nothing", "address", "address", "int", "address", "address"
-    ],
-    "ritual_ZN15QPointingDeviceC1ER22QPointingDevicePrivateP7QObject": [
-      "address", "address", "address"
     ],
     "ritual_take_QPointingDevice": ["bool", "address", "chars", "address"],
     "ritual_method_list_QPointingDevice": ["address"]

@@ -49,13 +49,12 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
   -----------
 
   Every function of Qt's QNdefNfcSmartPosterRecord that has a ritual and that
-  Python can call so far, 33 names in all: 'setPayload', 'hasTitle',
+  Python can call so far, 29 names in all: 'setPayload', 'hasTitle',
   'hasAction', 'hasIcon', 'hasSize', 'hasTypeInfo', 'titleCount',
   'titleRecord', 'title', 'titleRecords', 'addTitle', 'removeTitle',
   'setTitles', 'uri', 'uriRecord', 'setUri', 'action', 'setAction',
   'iconCount', 'iconRecord', 'icon', 'iconRecords', 'addIcon', 'removeIcon',
-  'setIcons', 'size', 'setSize', 'typeInfo', 'setTypeInfo', 'cleanup',
-  'convertToPayload', 'addTitleInternal', 'addIconInternal'. It can be made
+  'setIcons', 'size', 'setSize', 'typeInfo', 'setTypeInfo'. It can be made
   from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -67,6 +66,11 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
   - Qt's 'QNdefNfcSmartPosterRecord::~QNdefNfcSmartPosterRecord()': the
     destructor: Python removes its C++ QNdefNfcSmartPosterRecord by it, and
     has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  4 of the 43 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -976,74 +980,4 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
     return self.uglySide.call(
         'ritual_ZN25QNdefNfcSmartPosterRecord10removeIconERK10QByteArray',
         self._valueOf(type),
-    )
-
-  def cleanup(self) -> None:
-    """
-    Calls Qt's 'void QNdefNfcSmartPosterRecord::cleanup()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qndefnfcsmartposterrecord.html#cleanup
-    """
-    #  void QNdefNfcSmartPosterRecord::cleanup()
-    self.uglySide.call('ritual_ZN25QNdefNfcSmartPosterRecord7cleanupEv')
-
-  def convertToPayload(self) -> None:
-    """
-    Calls Qt's 'void QNdefNfcSmartPosterRecord::convertToPayload()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qndefnfcsmartposterrecord.html#convertToPayload
-    """
-    #  void QNdefNfcSmartPosterRecord::convertToPayload()
-    self.uglySide.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecord16convertToPayloadEv',
-    )
-
-  @overload(QNdefNfcTextRecord)
-  def addTitleInternal(self, text: QNdefNfcTextRecord) -> bool:
-    """
-    Calls Qt's 'bool QNdefNfcSmartPosterRecord::addTitleInternal(const
-    QNdefNfcTextRecord &text)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qndefnfcsmartposterrecord.html#addTitleInternal
-
-    Parameters
-    ----------
-
-    text : QNdefNfcTextRecord
-      Passed on as a value: Qt reads the C++ QNdefNfcTextRecord, which stays
-      Python's own.
-    """
-    #  bool QNdefNfcSmartPosterRecord::addTitleInternal(const
-    #      QNdefNfcTextRecord &text)
-    return self.uglySide.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecord16addTitleInternalERK18QNdefNf'
-        'cTextRecord',
-        self._valueOf(text),
-    )
-
-  @overload(QNdefNfcIconRecord)
-  def addIconInternal(self, icon: QNdefNfcIconRecord) -> None:
-    """
-    Calls Qt's 'void QNdefNfcSmartPosterRecord::addIconInternal(const
-    QNdefNfcIconRecord &icon)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qndefnfcsmartposterrecord.html#addIconInternal
-
-    Parameters
-    ----------
-
-    icon : QNdefNfcIconRecord
-      Passed on as a value: Qt reads the C++ QNdefNfcIconRecord, which stays
-      Python's own.
-    """
-    #  void QNdefNfcSmartPosterRecord::addIconInternal(const
-    #      QNdefNfcIconRecord &icon)
-    self.uglySide.call(
-        'ritual_ZN25QNdefNfcSmartPosterRecord15addIconInternalERK18QNdefNfc'
-        'IconRecord',
-        self._valueOf(icon),
     )

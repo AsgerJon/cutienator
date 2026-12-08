@@ -11,22 +11,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArray, QByteArrayView, QIODevice
+  from ..QtCore import QByteArrayView, QIODevice
   from . import QHttpHeaders
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QHttpHeaders = WAIT['QHttpHeaders']
   QIODevice = WAIT['QIODevice']
@@ -49,10 +46,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormDataPartBuilder that has a ritual and that
-  Python can call so far, 5 names in all: 'swap', 'setBody', 'setBodyDevice',
-  'setHeaders', 'setBodyHelper'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QFormDataPartBuilder that Python can
-  read are attributes, 2 in all: 'd', 'm_index'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'swap', 'setBody', 'setBodyDevice',
+  'setHeaders'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +55,11 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFormDataPartBuilder::~QFormDataPartBuilder()': the destructor:
     Python removes its C++ QFormDataPartBuilder by it, and has no other use
     for it.
-  - Qt's 'writes the data member QFormDataBuilderPrivate *
-    QFormDataPartBuilder::d': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 a template.
+  5 of the 12 functions Qt declares: 4 not a gap; 1 a template.
 
   What to expect
   --------------
@@ -82,9 +73,6 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFormDataPartBuilder back gives a copy the ritual
     made for Python, in a new cute QFormDataPartBuilder.
-  - Each name of Qt's QFormDataPartBuilder that has no cute function yet,
-    'd_func', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,13 +97,6 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QFormDataPartBuilder, each read and written by
-  #  rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  d = Field()
-  m_index = Field()
 
   #  Virtual Variables
 
@@ -123,38 +104,9 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.GET
-  def _getD(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QFormDataBuilderPrivate *
-    QFormDataPartBuilder::d'.
-    """
-    #  reads the data member QFormDataBuilderPrivate *
-    #      QFormDataPartBuilder::d
-    return self.uglySide.call('ritual_get_20QFormDataPartBuilder1d')
-
-  @m_index.GET
-  def _getM_index(self) -> int:
-    """
-    Reads Qt's data member 'size_t QFormDataPartBuilder::m_index'.
-    """
-    #  reads the data member size_t QFormDataPartBuilder::m_index
-    return self.uglySide.call('ritual_get_20QFormDataPartBuilder7m_index')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_index.SET
-  def _setM_index(self, value: int) -> None:
-    """
-    Writes Qt's data member 'size_t QFormDataPartBuilder::m_index'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('m_index', value, int)
-    #  writes the data member size_t QFormDataPartBuilder::m_index
-    self.uglySide.call('ritual_set_20QFormDataPartBuilder7m_index', value)
 
   @overload(QByteArrayView)
   @overload(QByteArrayView, str)
@@ -285,51 +237,6 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     )
     return QFormDataPartBuilder._cuteOwning(address)
 
-  @overload(QByteArray, str, str)
-  def setBodyHelper(
-      self,
-      data: QByteArray,
-      fileName: str,
-      mimeType: str,
-  ) -> QFormDataPartBuilder:
-    """
-    Calls Qt's 'QFormDataPartBuilder
-    QFormDataPartBuilder::setBodyHelper(const QByteArray &data,
-    QAnyStringView fileName, QAnyStringView mimeType)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qformdatapartbuilder.html#setBodyHelper
-
-    Parameters
-    ----------
-
-    data : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    fileName : str
-      Passed on as it is: a QString is made of it for the call.
-
-    mimeType : str
-      Passed on as it is: a QString is made of it for the call.
-
-    Returns
-    -------
-
-    QFormDataPartBuilder
-      A new cute QFormDataPartBuilder around the copy Qt gave back. Python
-      owns it.
-    """
-    #  QFormDataPartBuilder QFormDataPartBuilder::setBodyHelper(const
-    #      QByteArray &data, QAnyStringView fileName, QAnyStringView
-    #      mimeType)
-    address = self.uglySide.call(
-        'ritual_ZN20QFormDataPartBuilder13setBodyHelperERK10QByteArray14QAn'
-        'yStringViewS3_',
-        self._valueOf(data), fileName, mimeType,
-    )
-    return QFormDataPartBuilder._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,36 +300,6 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
-  @overload(int, int)
-  @overload(NoneType, int)
-  def __init__(self, qfdb: Optional[int], idx: int) -> None:
-    """
-    Notes what was given, for Qt's
-    'QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
-    *qfdb, qsizetype idx)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qformdatapartbuilder.html#QFormDataPartBuilder
-
-    Parameters
-    ----------
-
-    qfdb : Optional[int]
-      The address of a 'QFormDataBuilderPrivate', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
-
-    idx : int
-      Passed on as it is.
-    """
-    #  QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
-    #      *qfdb, qsizetype idx)
-    self._noteCreation(QFormDataPartBuilder, lambda: Rituals.callFrom(
-        'QtNetwork',
-        'ritual_ZN20QFormDataPartBuilderC1EP23QFormDataBuilderPrivatex',
-        qfdb, idx,
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,24 +339,3 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QFormDataPartBuilder4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'const QFormDataPartBuilderPrivate *QFormDataPartBuilder::d_func()
-      const': Qt's library has no name for it, and its code in Qt's source
-      does not compile apart from its file: member access into incomplete
-      type 'QFormDataBuilderPrivate'.
-    - Qt's 'QFormDataPartBuilderPrivate *QFormDataPartBuilder::d_func()':
-      Qt's library has no name for it, and its code in Qt's source does not
-      compile apart from its file: expected '{' or ','.
-    """
-    raise NotImplementedError(
-        "'QFormDataPartBuilder.d_func' has no cute function yet. Qt's "
-        "'const QFormDataPartBuilderPrivate *QFormDataPartBuilder::d_func() "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'QFormDataBuilderPrivate'. Qt's "
-        "'QFormDataPartBuilderPrivate *QFormDataPartBuilder::d_func()': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: expected '{' or ','.")

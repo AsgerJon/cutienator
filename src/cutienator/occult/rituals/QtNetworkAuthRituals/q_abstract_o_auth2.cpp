@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetworkAuth/qabstractoauth2.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetworkAuth/qabstractoauth2.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_o_auth2_set_network_request_modifier, written by hand on
+//  2026-12-08 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetworkAuth/qoauthglobal.h>
 #if !defined(QT_NO_HTTP)
 #include <QtNetworkAuth/qabstractoauth2.h>
@@ -1123,14 +1125,6 @@ void ritual_ZN15QAbstractOAuth229authorizationCallbackReceivedERK4QMapI7QString8
   self->authorizationCallbackReceived(*data);
 }
 
-//  QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractOAuth2 *ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject(
-    QAbstractOAuth2Private *a0,
-    QObject *parent) {
-  return new CuteQAbstractOAuth2(*a0, parent);
-}
 
 //  void QAbstractOAuth2::setResponseType(const QString &responseType)
 extern "C" Q_DECL_EXPORT
@@ -1140,29 +1134,8 @@ void ritual_ZN15QAbstractOAuth215setResponseTypeERK7QString(
   self->setResponseType(*responseType);
 }
 
-//  void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
-//      *context, QtPrivate::QSlotObjectBase *slot)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QAbstractOAuth229setNetworkRequestModifierImplEPK7QObjectPN9QtPrivate15QSlotObjectBaseE(
-    QAbstractOAuth2 *self,
-    const QObject *context,
-    QtPrivate::QSlotObjectBase *slot) {
-  self->setNetworkRequestModifierImpl(context, slot);
-}
 
-//  QAbstractOAuth2Private *QAbstractOAuth2::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractOAuth2Private *ritual_ZN15QAbstractOAuth26d_funcEv(
-    QAbstractOAuth2 *self) {
-  return self->d_func();
-}
 
-//  const QAbstractOAuth2Private *QAbstractOAuth2::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractOAuth2Private *ritual_ZNK15QAbstractOAuth26d_funcEv(
-    const QAbstractOAuth2 *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQAbstractOAuth2, for the function named
 //      by the key
@@ -1307,6 +1280,34 @@ QNetworkReply *ritual_own_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7QS
     const QUrl *url,
     const QMap<QString, QVariant> *parameters) {
   return self->QAbstractOAuth2::deleteResource(*url, *parameters);
+}
+
+//  Written by hand on 2026-12-08, for
+//  QAbstractOAuth2.setNetworkRequestModifier with a function of Python:
+//  Qt's public template with a functor of C++ that calls 'call' with 'key'
+//  and what Qt hands it, laid out as Qt lays out the arguments of a slot:
+//  'args[0]' no place of a return value, then the request and the stage.
+//  Qt makes its own slot object of the functor and calls it while
+//  'context' lives; where it takes none (no context, or one of another
+//  thread), the functor goes at once. 'drop' is called with 'key' when the
+//  last copy of the functor goes, as the shared pointer counts the copies.
+#include <QtNetwork/qnetworkrequest.h>
+#include <memory>
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_o_auth2_set_network_request_modifier(
+    QAbstractOAuth2 *self,
+    const QObject *context,
+    void (*call)(void *, void **),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->setNetworkRequestModifier(
+      context,
+      [call, held](QNetworkRequest &request, QAbstractOAuth::Stage stage) {
+        void *args[] = {nullptr, &request, &stage};
+        call(held.get(), args);
+      });
 }
 
 #endif  // !defined(QT_NO_HTTP)

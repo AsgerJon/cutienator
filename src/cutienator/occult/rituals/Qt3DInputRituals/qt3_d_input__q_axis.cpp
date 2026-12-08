@@ -307,19 +307,7 @@ void ritual_ZN9Qt3DInput5QAxis12valueChangedEf(
   self->valueChanged(value);
 }
 
-//  QAxisPrivate *Qt3DInput::QAxis::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DInput::QAxisPrivate *ritual_ZN9Qt3DInput5QAxis6d_funcEv(
-    Qt3DInput::QAxis *self) {
-  return self->d_func();
-}
 
-//  const QAxisPrivate *Qt3DInput::QAxis::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DInput::QAxisPrivate *ritual_ZNK9Qt3DInput5QAxis6d_funcEv(
-    const Qt3DInput::QAxis *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DInput_QAxis, for the function named
 //      by the key

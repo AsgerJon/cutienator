@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -1670,29 +1671,6 @@ void ritual_ZN16QAbstractSpinBox13returnPressedEv(QAbstractSpinBox *self) {
   self->returnPressed();
 }
 
-//  QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd, QWidget
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QAbstractSpinBox *ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget(
-    QAbstractSpinBoxPrivate *dd,
-    QWidget *parent) {
-  return new CuteQAbstractSpinBox(*dd, parent);
-}
-
-//  QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func()
-extern "C" Q_DECL_EXPORT
-QAbstractSpinBoxPrivate *ritual_ZN16QAbstractSpinBox6d_funcEv(
-    QAbstractSpinBox *self) {
-  return self->d_func();
-}
-
-//  const QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func() const
-extern "C" Q_DECL_EXPORT
-const QAbstractSpinBoxPrivate *ritual_ZNK16QAbstractSpinBox6d_funcEv(
-    const QAbstractSpinBox *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQAbstractSpinBox, for the function named
 //      by the key
 extern "C" Q_DECL_EXPORT
@@ -1739,6 +1717,24 @@ QVariant *ritual_own_ZNK16QAbstractSpinBox16inputMethodQueryEN2Qt16InputMethodQu
     const QAbstractSpinBox *self,
     Qt::InputMethodQuery a0) {
   return new QVariant(self->QAbstractSpinBox::inputMethodQuery(a0));
+}
+
+//  QValidator::State QAbstractSpinBox::validate(QString &input, int &pos)
+//      const
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi(
+    const QAbstractSpinBox *self,
+    QString *input,
+    int *pos) {
+  return self->QAbstractSpinBox::validate(*input, *pos);
+}
+
+//  void QAbstractSpinBox::fixup(QString &input) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK16QAbstractSpinBox5fixupER7QString(
+    const QAbstractSpinBox *self,
+    QString *input) {
+  self->QAbstractSpinBox::fixup(*input);
 }
 
 //  void QAbstractSpinBox::stepBy(int steps)
@@ -1918,34 +1914,6 @@ int ritual_own_ZNK16QAbstractSpinBox11stepEnabledEv(
     const QAbstractSpinBox *self) {
   return static_cast<int>(
       static_cast<const OwnQAbstractSpinBox *>(self)->OwnQAbstractSpinBox::stepEnabled().toInt());
-}
-
-#endif  // QT_CONFIG(spinbox)
-#endif  // QT_CONFIG(spinbox)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(spinbox)
-#if QT_CONFIG(spinbox)
-
-//  QValidator::State QAbstractSpinBox::validate(QString &input, int &pos)
-//      const
-extern "C" Q_DECL_EXPORT
-QValidator::State ritual_own_ZNK16QAbstractSpinBox8validateER7QStringRi(
-    const QAbstractSpinBox *self,
-    QString *input,
-    int *pos) {
-  return self->QAbstractSpinBox::validate(*input, *pos);
-}
-
-//  void QAbstractSpinBox::fixup(QString &input) const
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZNK16QAbstractSpinBox5fixupER7QString(
-    const QAbstractSpinBox *self,
-    QString *input) {
-  self->QAbstractSpinBox::fixup(*input);
 }
 
 #endif  // QT_CONFIG(spinbox)

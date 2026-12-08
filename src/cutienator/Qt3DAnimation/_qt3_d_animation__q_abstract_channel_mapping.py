@@ -12,11 +12,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -42,8 +41,9 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAbstractChannelMapping that has a
-  ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 2 names in all: 'metaObject', 'tr'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,15 +57,11 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     'Qt3DAnimation::QAbstractChannelMapping::~QAbstractChannelMapping()': the
     destructor: Python never removes a C++
     Qt3DAnimation::QAbstractChannelMapping.
-  - Qt's 'const QAbstractChannelMappingPrivate
-    *Qt3DAnimation::QAbstractChannelMapping::d_func() const': takes in Python
-    what 'QAbstractChannelMappingPrivate
-    *Qt3DAnimation::QAbstractChannelMapping::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  5 of the 10 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -142,13 +138,6 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAbstractChannelMapping'
 
-  #  What C++ makes a Qt3DAnimation::QAbstractChannelMapping of, unasked,
-  #  where a Qt3DAnimation::QAbstractChannelMapping is taken: the one
-  #  argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a Qt3DAnimation::QAbstractChannelMapping is
-  #  taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('Qt3DAnimation.QAbstractChannelMappingPrivate',)
-
   #  A C++ Qt3DAnimation::QAbstractChannelMapping Python makes is of a Cute++
   #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -205,45 +194,6 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'])
-  @overload(
-      WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'], Qt3DCore.QNode,
-  )
-  @overload(WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DAnimation.QAbstractChannelMappingPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
-    QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractchannelmapping.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DAnimation.QAbstractChannelMappingPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
-    #      QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QAbstractChannelMapping, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation23QAbstractChannelMappingC1ERNS_30QAbstrac'
-        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,28 +213,6 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[Qt3DAnimation.QAbstractChannelMappingPrivate]:
-    """
-    Calls Qt's 'QAbstractChannelMappingPrivate
-    *Qt3DAnimation::QAbstractChannelMapping::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-qabstractchannelmapping.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DAnimation.QAbstractChannelMappingPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAbstractChannelMappingPrivate
-    #      *Qt3DAnimation::QAbstractChannelMapping::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN13Qt3DAnimation23QAbstractChannelMapping6d_funcEv',
-    )
-    return Qt3DAnimation.QAbstractChannelMappingPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DAnimation::QAbstractChannelMapping *>': the list of

@@ -16,13 +16,13 @@
     "ritual_take_QSGVertexColorMaterial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QSGVertexColorMaterial": ["address"],
     "ritual_own_ZNK22QSGVertexColorMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
     ],
     "ritual_own_ZNK22QSGVertexColorMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK22QSGVertexColorMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
-    ],
-    "ritual_meta_type_QSGVertexColorMaterial": ["address"]
+    ]
   }
 }

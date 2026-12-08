@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qstring.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleEditableTextInterface that Python can take functions over in. Every QAccessibleEditableTextInterface
 //  Python makes is one. Each function below asks the Python
@@ -50,10 +51,10 @@ public:
   //      int endOffset)
   void deleteText(int startOffset, int endOffset) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleEditableTextInterfaceCall0 call = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall0>(taken[0]);
-      call(this, startOffset, endOffset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleEditableTextInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall0>(taken[0]);
+      cuteCall(this, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -63,10 +64,10 @@ public:
   //      QString &text)
   void insertText(int offset, const QString &text) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleEditableTextInterfaceCall1 call = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall1>(taken[1]);
-      call(this, offset, &text, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleEditableTextInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall1>(taken[1]);
+      cuteCall(this, offset, &text, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -79,10 +80,10 @@ public:
       int endOffset,
       const QString &text) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleEditableTextInterfaceCall2 call = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall2>(taken[2]);
-      call(this, startOffset, endOffset, &text, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleEditableTextInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleEditableTextInterfaceCall2>(taken[2]);
+      cuteCall(this, startOffset, endOffset, &text, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -141,16 +142,6 @@ bool ritual_take_QAccessibleEditableTextInterface(
     void *call) {
   return static_cast<CuteQAccessibleEditableTextInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleEditableTextInterface, as QMetaType::fromType
 //      gives it

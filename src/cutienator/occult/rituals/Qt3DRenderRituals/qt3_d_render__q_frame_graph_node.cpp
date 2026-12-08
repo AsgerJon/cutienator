@@ -278,36 +278,9 @@ Qt3DRender::QFrameGraphNode *ritual_ZNK10Qt3DRender15QFrameGraphNode20parentFram
   return self->parentFrameGraphNode();
 }
 
-//  Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QFrameGraphNode *ritual_ZN10Qt3DRender15QFrameGraphNodeC1ERNS_22QFrameGraphNodePrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QFrameGraphNodePrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QFrameGraphNode(*dd, parent);
-}
 
-//  void Qt3DRender::QFrameGraphNode::onParentChanged(QObject *a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10Qt3DRender15QFrameGraphNode15onParentChangedEP7QObject(
-    Qt3DRender::QFrameGraphNode *self,
-    QObject *a0) {
-  self->onParentChanged(a0);
-}
 
-//  QFrameGraphNodePrivate *Qt3DRender::QFrameGraphNode::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QFrameGraphNodePrivate *ritual_ZN10Qt3DRender15QFrameGraphNode6d_funcEv(
-    Qt3DRender::QFrameGraphNode *self) {
-  return self->d_func();
-}
 
-//  const QFrameGraphNodePrivate *Qt3DRender::QFrameGraphNode::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QFrameGraphNodePrivate *ritual_ZNK10Qt3DRender15QFrameGraphNode6d_funcEv(
-    const Qt3DRender::QFrameGraphNode *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QFrameGraphNode, for the
 //      function named by the key

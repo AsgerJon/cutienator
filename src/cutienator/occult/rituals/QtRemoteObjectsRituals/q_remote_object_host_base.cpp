@@ -432,39 +432,9 @@ bool ritual_ZN21QRemoteObjectHostBase10setHostUrlERK4QUrlNS_14AllowedSchemasE(
   return self->setHostUrl(*hostAddress, allowedSchemas);
 }
 
-//  QRemoteObjectHostBase::QRemoteObjectHostBase(QRemoteObjectHostBasePrivate
-//      &a0, QObject *a1)
-extern "C" Q_DECL_EXPORT
-QRemoteObjectHostBase *ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivateP7QObject(
-    QRemoteObjectHostBasePrivate *a0,
-    QObject *a1) {
-  return new CuteQRemoteObjectHostBase(*a0, a1);
-}
 
-//  bool QRemoteObjectHostBase::enableRemoting(QObject *object, const
-//      SourceApiMap *a1, QObject *adapter)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectPK12SourceApiMapS1_(
-    QRemoteObjectHostBase *self,
-    QObject *object,
-    const SourceApiMap *a1,
-    QObject *adapter) {
-  return self->enableRemoting(object, a1, adapter);
-}
 
-//  QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func()
-extern "C" Q_DECL_EXPORT
-QRemoteObjectHostBasePrivate *ritual_ZN21QRemoteObjectHostBase6d_funcEv(
-    QRemoteObjectHostBase *self) {
-  return self->d_func();
-}
 
-//  const QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func() const
-extern "C" Q_DECL_EXPORT
-const QRemoteObjectHostBasePrivate *ritual_ZNK21QRemoteObjectHostBase6d_funcEv(
-    const QRemoteObjectHostBase *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQRemoteObjectHostBase, for the function
 //      named by the key

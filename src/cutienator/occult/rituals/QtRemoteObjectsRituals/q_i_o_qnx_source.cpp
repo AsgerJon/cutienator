@@ -538,19 +538,6 @@ QString *ritual_ZN12QIOQnxSource2trEPKcS1_i(
   return new QString(QIOQnxSource::tr(s, c, n));
 }
 
-//  QIOQnxSourcePrivate *QIOQnxSource::d_func()
-extern "C" Q_DECL_EXPORT
-QIOQnxSourcePrivate *ritual_ZN12QIOQnxSource6d_funcEv(QIOQnxSource *self) {
-  return self->d_func();
-}
-
-//  const QIOQnxSourcePrivate *QIOQnxSource::d_func() const
-extern "C" Q_DECL_EXPORT
-const QIOQnxSourcePrivate *ritual_ZNK12QIOQnxSource6d_funcEv(
-    const QIOQnxSource *self) {
-  return self->d_func();
-}
-
 //  QIOQnxSource::QIOQnxSource(int rcvid, QObject *parent)
 extern "C" Q_DECL_EXPORT
 QIOQnxSource *ritual_ZN12QIOQnxSourceC1EiP7QObject(
@@ -660,12 +647,6 @@ bool ritual_ZN12QIOQnxSource4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE(
   return self->open(QFlags<QIODeviceBase::OpenModeFlag>::fromInt(openMode));
 }
 
-//  void QIOQnxSource::onDisconnected()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QIOQnxSource14onDisconnectedEv(QIOQnxSource *self) {
-  self->onDisconnected();
-}
-
 //  a Python function taken by a CuteQIOQnxSource, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -736,23 +717,6 @@ qint64 ritual_own_ZN12QIOQnxSource8readDataEPcx(
       a1);
 }
 
-//  bool QIOQnxSource::open(OpenMode openMode)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN12QIOQnxSource4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE(
-    QIOQnxSource *self,
-    int openMode) {
-  return static_cast<OwnQIOQnxSource *>(self)->OwnQIOQnxSource::open(
-      QFlags<QIODeviceBase::OpenModeFlag>::fromInt(openMode));
-}
-
-#endif  // defined(Q_OS_QNX)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if defined(Q_OS_QNX)
-
 //  qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)
 extern "C" Q_DECL_EXPORT
 qint64 ritual_own_ZN12QIOQnxSource9writeDataEPKcx(
@@ -762,6 +726,15 @@ qint64 ritual_own_ZN12QIOQnxSource9writeDataEPKcx(
   return static_cast<OwnQIOQnxSource *>(self)->OwnQIOQnxSource::writeData(
       a0,
       a1);
+}
+
+//  bool QIOQnxSource::open(OpenMode openMode)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN12QIOQnxSource4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE(
+    QIOQnxSource *self,
+    int openMode) {
+  return static_cast<OwnQIOQnxSource *>(self)->OwnQIOQnxSource::open(
+      QFlags<QIODeviceBase::OpenModeFlag>::fromInt(openMode));
 }
 
 #endif  // defined(Q_OS_QNX)

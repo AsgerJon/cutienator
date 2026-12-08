@@ -6,11 +6,10 @@
 #if QT_CONFIG(keysequenceedit)
 #include <QtWidgets/qkeysequenceedit.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(shortcut)
 #include <QtGui/qkeysequence.h>
-#endif
 #include <QtCore/qnamespace.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1101,19 +1100,6 @@ void ritual_ZN16QKeySequenceEdit18keySequenceChangedERK12QKeySequence(
   self->keySequenceChanged(*keySequence);
 }
 
-//  QKeySequenceEdit::QKeySequenceEdit(QKeySequenceEditPrivate &d, QWidget
-//      *parent, Qt::WindowFlags f)
-extern "C" Q_DECL_EXPORT
-QKeySequenceEdit *ritual_ZN16QKeySequenceEditC1ER23QKeySequenceEditPrivateP7QWidget6QFlagsIN2Qt10WindowTypeEE(
-    QKeySequenceEditPrivate *d,
-    QWidget *parent,
-    int f) {
-  return new CuteQKeySequenceEdit(
-      *d,
-      parent,
-      QFlags<Qt::WindowType>::fromInt(f));
-}
-
 //  bool QKeySequenceEdit::event(QEvent *a0)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN16QKeySequenceEdit5eventEP6QEvent(
@@ -1152,20 +1138,6 @@ void ritual_ZN16QKeySequenceEdit13focusOutEventEP11QFocusEvent(
     QKeySequenceEdit *self,
     QFocusEvent *a0) {
   self->focusOutEvent(a0);
-}
-
-//  QKeySequenceEditPrivate *QKeySequenceEdit::d_func()
-extern "C" Q_DECL_EXPORT
-QKeySequenceEditPrivate *ritual_ZN16QKeySequenceEdit6d_funcEv(
-    QKeySequenceEdit *self) {
-  return self->d_func();
-}
-
-//  const QKeySequenceEditPrivate *QKeySequenceEdit::d_func() const
-extern "C" Q_DECL_EXPORT
-const QKeySequenceEditPrivate *ritual_ZNK16QKeySequenceEdit6d_funcEv(
-    const QKeySequenceEdit *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQKeySequenceEdit, for the function named

@@ -295,28 +295,8 @@ QList<Qt3DRender::QRenderTargetOutput *> *ritual_ZNK10Qt3DRender13QRenderTarget7
   return new QList<Qt3DRender::QRenderTargetOutput *>(self->outputs());
 }
 
-//  Qt3DRender::QRenderTarget::QRenderTarget(QRenderTargetPrivate &dd,
-//      Qt3DCore::QNode *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderTarget *ritual_ZN10Qt3DRender13QRenderTargetC1ERNS_20QRenderTargetPrivateEPN8Qt3DCore5QNodeE(
-    Qt3DRender::QRenderTargetPrivate *dd,
-    Qt3DCore::QNode *parent) {
-  return new CuteQt3DRender_QRenderTarget(*dd, parent);
-}
 
-//  QRenderTargetPrivate *Qt3DRender::QRenderTarget::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QRenderTargetPrivate *ritual_ZN10Qt3DRender13QRenderTarget6d_funcEv(
-    Qt3DRender::QRenderTarget *self) {
-  return self->d_func();
-}
 
-//  const QRenderTargetPrivate *Qt3DRender::QRenderTarget::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QRenderTargetPrivate *ritual_ZNK10Qt3DRender13QRenderTarget6d_funcEv(
-    const Qt3DRender::QRenderTarget *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QRenderTarget, for the
 //      function named by the key

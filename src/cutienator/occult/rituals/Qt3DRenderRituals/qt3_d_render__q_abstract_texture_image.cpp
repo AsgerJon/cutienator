@@ -354,20 +354,7 @@ Qt3DRender::QTextureImageDataGeneratorPtr *ritual_ZNK10Qt3DRender21QAbstractText
       self->dataGenerator());
 }
 
-//  QAbstractTextureImagePrivate *Qt3DRender::QAbstractTextureImage::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DRender::QAbstractTextureImagePrivate *ritual_ZN10Qt3DRender21QAbstractTextureImage6d_funcEv(
-    Qt3DRender::QAbstractTextureImage *self) {
-  return self->d_func();
-}
 
-//  const QAbstractTextureImagePrivate
-//      *Qt3DRender::QAbstractTextureImage::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DRender::QAbstractTextureImagePrivate *ritual_ZNK10Qt3DRender21QAbstractTextureImage6d_funcEv(
-    const Qt3DRender::QAbstractTextureImage *self) {
-  return self->d_func();
-}
 
 //  a Python function taken by a CuteQt3DRender_QAbstractTextureImage, for
 //      the function named by the key

@@ -2,6 +2,7 @@
 //  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtextformat.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextImageFormat::QTextImageFormat()
 extern "C" Q_DECL_EXPORT
@@ -117,16 +118,6 @@ QDataStream *ritual_ZrsR11QDataStreamR15QTextListFormat(
   return &(operator>>(*a0, *a1));
 }
 
-//  QTextImageFormat::~QTextImageFormat()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QTextImageFormatD1Ev(QTextImageFormat *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
 //  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
 extern "C" Q_DECL_EXPORT
 QTextImageFormat *ritual_ZN16QTextImageFormatC1ERKS_(
@@ -134,11 +125,11 @@ QTextImageFormat *ritual_ZN16QTextImageFormatC1ERKS_(
   return new QTextImageFormat(*other);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
+//  QTextImageFormat::~QTextImageFormat()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QTextImageFormatD1Ev(QTextImageFormat *self) {
+  delete self;
+}
 
 //  the QMetaType of QTextImageFormat, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

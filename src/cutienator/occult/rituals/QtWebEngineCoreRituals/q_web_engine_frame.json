@@ -38,21 +38,11 @@
     ],
     "ritual_ZeqRK15QWebEngineFrameS1_": ["bool", "address", "address"],
     "ritual_ZneRK15QWebEngineFrameS1_": ["bool", "address", "address"],
-    "ritual_ZN15QWebEngineFrame17runJavaScriptImplERK7QStringjPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "text", "unsigned int", "address"
-    ],
-    "ritual_ZN15QWebEngineFrameC1E12QWeakPointerIN15QtWebEngineCore18WebContentsAdapterEEy": [
-      "address", "address", "unsigned long long"
-    ],
     "ritual_list_make_QWebEngineFrame": ["address"],
     "ritual_list_add_QWebEngineFrame": ["nothing", "address", "address"],
     "ritual_list_size_QWebEngineFrame": ["long long", "address"],
     "ritual_list_at_QWebEngineFrame": ["address", "address", "long long"],
     "ritual_list_drop_QWebEngineFrame": ["nothing", "address"],
-    "ritual_get_15QWebEngineFrame4m_id": ["unsigned long long", "address"],
-    "ritual_set_15QWebEngineFrame4m_id": [
-      "nothing", "address", "unsigned long long"
-    ],
     "ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringDn": [
       "nothing", "address", "text"
     ],
@@ -60,9 +50,6 @@
       "nothing", "address", "text", "unsigned int"
     ],
     "ritual_ZN15QWebEngineFrame10printToPdfEDn": ["nothing", "address"],
-    "ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObjectBaseE": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QWebEngineFrame": ["address"],
     "ritual_method_list_QWebEngineFrame": ["address"],
     "ritual_list_meta_type_QWebEngineFrame": ["address"],

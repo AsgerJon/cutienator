@@ -13,7 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -255,16 +255,3 @@ class QSGTextureProvider(QObject):
     """
     #  void QSGTextureProvider::textureChanged()
     self.uglySide.call('ritual_ZN18QSGTextureProvider14textureChangedEv')
-
-
-#  Qt's 'QList<QSGTextureProvider *>': the list of QSGTextureProvider, which
-#  'QList[QSGTextureProvider]' gives. It is made here, so that there is one
-#  as soon as there can be a QSGTextureProvider.
-QList.createSpecialization(
-    QSGTextureProvider, 'address',
-    make='ritual_list_make_QSGTextureProvider_ptr',
-    add='ritual_list_add_QSGTextureProvider_ptr',
-    size='ritual_list_size_QSGTextureProvider_ptr',
-    at='ritual_list_at_QSGTextureProvider_ptr',
-    drop='ritual_list_drop_QSGTextureProvider_ptr',
-)

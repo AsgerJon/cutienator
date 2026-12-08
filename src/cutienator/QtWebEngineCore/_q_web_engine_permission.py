@@ -14,24 +14,12 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QUrl
-  from . import QWebEnginePermissionPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QWebEnginePermissionPrivate = WAIT['QWebEnginePermissionPrivate']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
@@ -47,10 +35,10 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEnginePermission that has a ritual and that
-  Python can call so far, 12 names in all: 'swap', 'origin',
+  Python can call so far, 11 names in all: 'swap', 'origin',
   'permissionType', 'state', 'isValid', 'grant', 'deny', 'reset',
-  'isPersistent', '__eq__', '__ne__', 'equals'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  'isPersistent', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +58,7 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 22 functions Qt declares: 3 not a gap.
+  5 of the 22 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -238,27 +226,6 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     #  bool QWebEnginePermission::isValid() const
     return self.uglySide.call('ritual_ZNK20QWebEnginePermission7isValidEv')
 
-  @overload(THIS)
-  def equals(self, other: QWebEnginePermission) -> bool:
-    """
-    Calls Qt's 'bool QWebEnginePermission::equals(const QWebEnginePermission
-    &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwebenginepermission.html#equals
-
-    Parameters
-    ----------
-
-    other : QWebEnginePermission
-      Passed on as a value: Qt reads the C++ QWebEnginePermission, which
-      stays Python's own.
-    """
-    #  bool QWebEnginePermission::equals(const QWebEnginePermission &other)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK20QWebEnginePermission6equalsERKS_', self._valueOf(other),
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,32 +355,6 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEnginePermission, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN20QWebEnginePermissionC1ERKS_',
         self._valueOf(other),
-    ))
-
-  @overload(QWebEnginePermissionPrivate)
-  @overload(NoneType)
-  def __init__(self, pvt: Optional[QWebEnginePermissionPrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEnginePermission::QWebEnginePermission(QWebEnginePermissionPrivate
-    *pvt)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginepermission.html#QWebEnginePermission
-
-    Parameters
-    ----------
-
-    pvt : Optional[QWebEnginePermissionPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QWebEnginePermission::QWebEnginePermission(QWebEnginePermissionPrivate
-    #      *pvt)
-    self._noteCreation(QWebEnginePermission, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN20QWebEnginePermissionC1EP27QWebEnginePermissionPrivate',
-        self._addressOf(pvt),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -40,7 +40,7 @@ class QWebEngineDownloadRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineDownloadRequest that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr', 'id', 'state',
+  Python can call so far, 34 names in all: 'metaObject', 'tr', 'id', 'state',
   'totalBytes', 'receivedBytes', 'url', 'mimeType', 'isFinished', 'isPaused',
   'savePageFormat', 'setSavePageFormat', 'interruptReason',
   'interruptReasonString', 'isSavePageDownload', 'suggestedFileName',
@@ -48,8 +48,8 @@ class QWebEngineDownloadRequest(QObject):
   'setDownloadFileName', 'page', 'accept', 'cancel', 'pause', 'resume',
   'stateChanged', 'savePageFormatChanged', 'receivedBytesChanged',
   'totalBytesChanged', 'interruptReasonChanged', 'isFinishedChanged',
-  'isPausedChanged', 'downloadDirectoryChanged', 'downloadFileNameChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'isPausedChanged', 'downloadDirectoryChanged', 'downloadFileNameChanged'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,15 +60,11 @@ class QWebEngineDownloadRequest(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineDownloadRequest::~QWebEngineDownloadRequest()': the
     destructor: Python never removes a C++ QWebEngineDownloadRequest.
-  - Qt's 'const QWebEngineDownloadRequestPrivate
-    *QWebEngineDownloadRequest::d_func() const': takes in Python what
-    'QWebEngineDownloadRequestPrivate *QWebEngineDownloadRequest::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  4 of the 44 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 44 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -636,7 +632,7 @@ class QWebEngineDownloadRequest(QObject):
         'QtWebEngineCore',
         'ritual_ZN25QWebEngineDownloadRequestC1EP32QWebEngineDownloadReques'
         'tPrivateP7QObject',
-        p, self._addressOf(parent, 'QObject'),
+        p, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,24 +813,4 @@ class QWebEngineDownloadRequest(QObject):
     #  void QWebEngineDownloadRequest::downloadFileNameChanged()
     self.uglySide.call(
         'ritual_ZN25QWebEngineDownloadRequest23downloadFileNameChangedEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEngineDownloadRequestPrivate
-    *QWebEngineDownloadRequest::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginedownloadrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEngineDownloadRequestPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWebEngineDownloadRequestPrivate *QWebEngineDownloadRequest::d_func()
-    return self.uglySide.call(
-        'ritual_ZN25QWebEngineDownloadRequest6d_funcEv',
     )

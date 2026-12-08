@@ -40,10 +40,9 @@ class QMaterial(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QMaterial that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'effect',
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'effect',
   'addParameter', 'removeParameter', 'parameters', 'setEffect',
-  'effectChanged', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'effectChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,14 +53,11 @@ class QMaterial(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QMaterial::~QMaterial()': the destructor: Python never
     removes a C++ Qt3DRender::QMaterial.
-  - Qt's 'const QMaterialPrivate *Qt3DRender::QMaterial::d_func() const':
-    takes in Python what 'QMaterialPrivate *Qt3DRender::QMaterial::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -276,42 +272,6 @@ class QMaterial(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QMaterialPrivate'])
-  @overload(WAIT['Qt3DRender.QMaterialPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QMaterialPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QMaterialPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd, Qt3DCore::QNode
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qmaterial.html#QMaterial
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QMaterialPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd, Qt3DCore::QNode
-    #      *parent)
-    self._noteCreation(QMaterial, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender9QMaterialC1ERNS_16QMaterialPrivateEPN8Qt3DCo'
-        're5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,20 +362,3 @@ class QMaterial(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender9QMaterial13effectChangedEPNS_7QEffectE',
         self._addressOf(effect),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QMaterialPrivate]:
-    """
-    Calls Qt's 'QMaterialPrivate *Qt3DRender::QMaterial::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qmaterial.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QMaterialPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QMaterialPrivate *Qt3DRender::QMaterial::d_func()
-    address = self.uglySide.call('ritual_ZN10Qt3DRender9QMaterial6d_funcEv')
-    return Qt3DRender.QMaterialPrivate._cuteAt(address)

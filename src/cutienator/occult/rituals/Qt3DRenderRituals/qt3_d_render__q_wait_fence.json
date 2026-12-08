@@ -50,11 +50,6 @@
     "ritual_ZN10Qt3DRender10QWaitFence13handleChangedE8QVariant": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender10QWaitFenceC1ERNS_17QWaitFencePrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN10Qt3DRender10QWaitFence6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QWaitFence6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QWaitFence": [
       "bool", "address", "chars", "address"
     ],

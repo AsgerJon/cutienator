@@ -33,9 +33,6 @@
     "ritual_ZN12QStorageInfo7refreshEv": ["nothing", "address"],
     "ritual_ZN12QStorageInfo14mountedVolumesEv": ["address"],
     "ritual_ZN12QStorageInfo4rootEv": ["address"],
-    "ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate": [
-      "address", "address"
-    ],
     "ritual_ZeqRK12QStorageInfoS1_": ["bool", "address", "address"],
     "ritual_ZneRK12QStorageInfoS1_": ["bool", "address", "address"],
     "ritual_Zls6QDebugRK12QStorageInfo": ["address", "address", "address"],

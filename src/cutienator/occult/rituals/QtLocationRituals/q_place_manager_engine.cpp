@@ -856,22 +856,6 @@ QPlaceManager *ritual_ZNK19QPlaceManagerEngine7managerEv(
   return self->manager();
 }
 
-//  void QPlaceManagerEngine::setManagerName(const QString &managerName)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QPlaceManagerEngine14setManagerNameERK7QString(
-    QPlaceManagerEngine *self,
-    const QString *managerName) {
-  self->setManagerName(*managerName);
-}
-
-//  void QPlaceManagerEngine::setManagerVersion(int managerVersion)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QPlaceManagerEngine17setManagerVersionEi(
-    QPlaceManagerEngine *self,
-    int managerVersion) {
-  self->setManagerVersion(managerVersion);
-}
-
 //  a Python function taken by a CuteQPlaceManagerEngine, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -978,69 +962,6 @@ QString *ritual_own_ZNK19QPlaceManagerEngine16parentCategoryIdERK7QString(
           *categoryId));
 }
 
-//  QPlaceCategory QPlaceManagerEngine::category(const QString &categoryId)
-//      const
-extern "C" Q_DECL_EXPORT
-QPlaceCategory *ritual_own_ZNK19QPlaceManagerEngine8categoryERK7QString(
-    const QPlaceManagerEngine *self,
-    const QString *categoryId) {
-  return new QPlaceCategory(
-      self->QPlaceManagerEngine::category(
-          *categoryId));
-}
-
-//  QUrl QPlaceManagerEngine::constructIconUrl(const QPlaceIcon &icon, const
-//      QSize &size) const
-extern "C" Q_DECL_EXPORT
-QUrl *ritual_own_ZNK19QPlaceManagerEngine16constructIconUrlERK10QPlaceIconRK5QSize(
-    const QPlaceManagerEngine *self,
-    const QPlaceIcon *icon,
-    const QSize *size) {
-  return new QUrl(self->QPlaceManagerEngine::constructIconUrl(*icon, *size));
-}
-
-//  QPlace QPlaceManagerEngine::compatiblePlace(const QPlace &original) const
-extern "C" Q_DECL_EXPORT
-QPlace *ritual_own_ZNK19QPlaceManagerEngine15compatiblePlaceERK6QPlace(
-    const QPlaceManagerEngine *self,
-    const QPlace *original) {
-  return new QPlace(self->QPlaceManagerEngine::compatiblePlace(*original));
-}
-
-//  QPlaceMatchReply *QPlaceManagerEngine::matchingPlaces(const
-//      QPlaceMatchRequest &request)
-extern "C" Q_DECL_EXPORT
-QPlaceMatchReply *ritual_own_ZN19QPlaceManagerEngine14matchingPlacesERK18QPlaceMatchRequest(
-    QPlaceManagerEngine *self,
-    const QPlaceMatchRequest *request) {
-  return self->QPlaceManagerEngine::matchingPlaces(*request);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  reads the data member QPlaceManagerEnginePrivate *
-//      QPlaceManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-QPlaceManagerEnginePrivate *ritual_get_19QPlaceManagerEngine5d_ptr(
-    QPlaceManagerEngine *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QPlaceManagerEnginePrivate *
-//      QPlaceManagerEngine::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QPlaceManagerEngine5d_ptr(
-    QPlaceManagerEngine *self,
-    QPlaceManagerEnginePrivate *value) {
-  self->d_ptr = value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
 //  QStringList QPlaceManagerEngine::childCategoryIds(const QString
 //      &categoryId) const
 extern "C" Q_DECL_EXPORT
@@ -1049,6 +970,17 @@ QList<QString> *ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString
     const QString *categoryId) {
   return new QList<QString>(
       self->QPlaceManagerEngine::childCategoryIds(
+          *categoryId));
+}
+
+//  QPlaceCategory QPlaceManagerEngine::category(const QString &categoryId)
+//      const
+extern "C" Q_DECL_EXPORT
+QPlaceCategory *ritual_own_ZNK19QPlaceManagerEngine8categoryERK7QString(
+    const QPlaceManagerEngine *self,
+    const QString *categoryId) {
+  return new QPlaceCategory(
+      self->QPlaceManagerEngine::category(
           *categoryId));
 }
 
@@ -1076,4 +1008,31 @@ void ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE(
     QPlaceManagerEngine *self,
     const QList<QLocale> *locales) {
   self->QPlaceManagerEngine::setLocales(*locales);
+}
+
+//  QUrl QPlaceManagerEngine::constructIconUrl(const QPlaceIcon &icon, const
+//      QSize &size) const
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_own_ZNK19QPlaceManagerEngine16constructIconUrlERK10QPlaceIconRK5QSize(
+    const QPlaceManagerEngine *self,
+    const QPlaceIcon *icon,
+    const QSize *size) {
+  return new QUrl(self->QPlaceManagerEngine::constructIconUrl(*icon, *size));
+}
+
+//  QPlace QPlaceManagerEngine::compatiblePlace(const QPlace &original) const
+extern "C" Q_DECL_EXPORT
+QPlace *ritual_own_ZNK19QPlaceManagerEngine15compatiblePlaceERK6QPlace(
+    const QPlaceManagerEngine *self,
+    const QPlace *original) {
+  return new QPlace(self->QPlaceManagerEngine::compatiblePlace(*original));
+}
+
+//  QPlaceMatchReply *QPlaceManagerEngine::matchingPlaces(const
+//      QPlaceMatchRequest &request)
+extern "C" Q_DECL_EXPORT
+QPlaceMatchReply *ritual_own_ZN19QPlaceManagerEngine14matchingPlacesERK18QPlaceMatchRequest(
+    QPlaceManagerEngine *self,
+    const QPlaceMatchRequest *request) {
+  return self->QPlaceManagerEngine::matchingPlaces(*request);
 }

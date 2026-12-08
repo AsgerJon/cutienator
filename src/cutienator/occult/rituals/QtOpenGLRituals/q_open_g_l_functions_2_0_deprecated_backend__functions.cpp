@@ -6,23 +6,7 @@
 #if !defined(QT_NO_OPENGL)
 #if !QT_CONFIG(opengles2)
 #include <QtOpenGL/qopenglversionfunctions.h>
-
-//  QOpenGLFunctions_2_0_DeprecatedBackend::Functions::~Functions()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsD1Ev(
-    QOpenGLFunctions_2_0_DeprecatedBackend::Functions *self) {
-  delete self;
-}
-
-#endif  // !QT_CONFIG(opengles2)
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_OPENGL)
-#if !QT_CONFIG(opengles2)
+#include <QtCore/qmetatype.h>
 
 //  QOpenGLFunctions_2_0_DeprecatedBackend::Functions::Functions()
 extern "C" Q_DECL_EXPORT
@@ -36,6 +20,13 @@ extern "C" Q_DECL_EXPORT
 QOpenGLFunctions_2_0_DeprecatedBackend::Functions *ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsC1ERKS0_(
     const QOpenGLFunctions_2_0_DeprecatedBackend::Functions *other) {
   return new QOpenGLFunctions_2_0_DeprecatedBackend::Functions(*other);
+}
+
+//  QOpenGLFunctions_2_0_DeprecatedBackend::Functions::~Functions()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsD1Ev(
+    QOpenGLFunctions_2_0_DeprecatedBackend::Functions *self) {
+  delete self;
 }
 
 //  reads the data member void (*)(GLuint, const GLushort *)
@@ -657,18 +648,6 @@ void ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib
     void *value) {
   self->VertexAttrib1d = reinterpret_cast<void (*)(GLuint, GLdouble)>(value);
 }
-
-#endif  // !QT_CONFIG(opengles2)
-#endif  // !defined(QT_NO_OPENGL)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_OPENGL)
-#if !QT_CONFIG(opengles2)
 
 //  the QMetaType of QOpenGLFunctions_2_0_DeprecatedBackend::Functions, as
 //      QMetaType::fromType gives it

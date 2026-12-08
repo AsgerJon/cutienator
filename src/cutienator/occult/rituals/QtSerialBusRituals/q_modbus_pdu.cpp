@@ -153,33 +153,9 @@ void ritual_own_ZN10QModbusPdu15setFunctionCodeENS_12FunctionCodeE(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member FunctionCode QModbusPdu::m_code
-extern "C" Q_DECL_EXPORT
-QModbusPdu::FunctionCode ritual_get_10QModbusPdu6m_code(QModbusPdu *self) {
-  return self->m_code;
-}
 
-//  writes the data member FunctionCode QModbusPdu::m_code
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QModbusPdu6m_code(
-    QModbusPdu *self,
-    QModbusPdu::FunctionCode value) {
-  self->m_code = value;
-}
 
-//  reads the data member QByteArray QModbusPdu::m_data
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_get_10QModbusPdu6m_data(QModbusPdu *self) {
-  return &self->m_data;
-}
 
-//  writes the data member QByteArray QModbusPdu::m_data
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QModbusPdu6m_data(
-    QModbusPdu *self,
-    const QByteArray *value) {
-  self->m_data = *value;
-}
 
 //  Written by hand on 2026-12-06: Qt's templates of QModbusPdu that take
 //  one number or one list, for each type Qt's own 'static_assert' lets

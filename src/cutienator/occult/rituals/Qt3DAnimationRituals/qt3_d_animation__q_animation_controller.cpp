@@ -250,21 +250,7 @@ void ritual_ZN13Qt3DAnimation20QAnimationController16recursiveChangedEb(
   self->recursiveChanged(recursive);
 }
 
-//  QAnimationControllerPrivate
-//      *Qt3DAnimation::QAnimationController::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DAnimation::QAnimationControllerPrivate *ritual_ZN13Qt3DAnimation20QAnimationController6d_funcEv(
-    Qt3DAnimation::QAnimationController *self) {
-  return self->d_func();
-}
 
-//  const QAnimationControllerPrivate
-//      *Qt3DAnimation::QAnimationController::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DAnimation::QAnimationControllerPrivate *ritual_ZNK13Qt3DAnimation20QAnimationController6d_funcEv(
-    const Qt3DAnimation::QAnimationController *self) {
-  return self->d_func();
-}
 
 //  a QList<Qt3DAnimation::QAnimationGroup *> a ritual of
 //      Qt3DAnimation::QAnimationController gave

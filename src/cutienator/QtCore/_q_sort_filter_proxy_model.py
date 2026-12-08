@@ -1787,7 +1787,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  QSortFilterProxyModel::QSortFilterProxyModel(QObject *parent)
     self._noteCreation(QSortFilterProxyModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSortFilterProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2352,23 +2352,6 @@ class QSortFilterProxyModel(QAbstractProxyModel):
         'ritual_ZN21QSortFilterProxyModel26autoAcceptChildRowsChangedEb',
         autoAcceptChildRows,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QSortFilterProxyModelPrivate
-    *QSortFilterProxyModel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsortfilterproxymodel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QSortFilterProxyModelPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
-    return self.uglySide.call('ritual_ZN21QSortFilterProxyModel6d_funcEv')
 
   def bindableAutoAcceptChildRows(self) -> QBindable:
     """

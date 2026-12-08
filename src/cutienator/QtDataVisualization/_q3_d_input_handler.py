@@ -342,7 +342,7 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     #  Q3DInputHandler::Q3DInputHandler(QObject *parent)
     self._noteCreation(Q3DInputHandler, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15Q3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

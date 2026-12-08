@@ -22,9 +22,6 @@
     "ritual_ZN9QMetaType8destructEiPv": ["nothing", "int", "address"],
     "ritual_ZN9QMetaType12isRegisteredEi": ["bool", "int"],
     "ritual_ZN9QMetaTypeC1Ei": ["address", "int"],
-    "ritual_ZN9QMetaTypeC1EPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "address", "address"
-    ],
     "ritual_ZN9QMetaTypeC1Ev": ["address"],
     "ritual_ZNK9QMetaType7isValidEN2Qt15Disambiguated_tE": [
       "bool", "address", "address"
@@ -132,24 +129,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN9QMetaType18unregisterMetaTypeES_": ["nothing", "address"],
-    "ritual_ZN9QMetaType5ifaceEv": ["address", "address"],
-    "ritual_ZNK9QMetaType5ifaceEv": ["address", "address"],
-    "ritual_ZN9QMetaType22isDefaultConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "bool", "address"
-    ],
-    "ritual_ZN9QMetaType19isCopyConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "bool", "address"
-    ],
-    "ritual_ZN9QMetaType19isMoveConstructibleEPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "bool", "address"
-    ],
-    "ritual_ZN9QMetaType14isDestructibleEPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "bool", "address"
-    ],
-    "ritual_ZN9QMetaType14registerHelperEPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "int", "address"
-    ],
-    "ritual_ZNK9QMetaType14registerHelperEv": ["int", "address"],
     "ritual_ZN9QMetaTypeD1Ev": ["nothing", "address"],
     "ritual_list_make_QMetaType": ["address"],
     "ritual_list_add_QMetaType": ["nothing", "address", "address"],
@@ -182,8 +161,6 @@
       "bool"
     ],
     "ritual_ZN9QMetaTypeC1ERKS_": ["address", "address"],
-    "ritual_get_9QMetaType5d_ptr": ["address", "address"],
-    "ritual_set_9QMetaType5d_ptr": ["nothing", "address", "address"],
     "ritual_map_make_QHash_QMetaType_QString": ["address"],
     "ritual_map_put_QHash_QMetaType_QString": [
       "nothing", "address", "address", "text"

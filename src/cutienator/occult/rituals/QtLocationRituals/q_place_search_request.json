@@ -60,11 +60,6 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN19QPlaceSearchRequest5clearEv": ["nothing", "address"],
-    "ritual_ZNK19QPlaceSearchRequest7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN19QPlaceSearchRequest6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QPlaceSearchRequest6d_funcEv": ["address", "address"],
     "ritual_meta_type_QPlaceSearchRequest": ["address"]
   }
 }

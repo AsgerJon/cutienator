@@ -6,6 +6,7 @@
 #include <QtCore/qxmlstream.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
+#include <QtCore/qmetatype.h>
 
 //  QXmlStreamAttribute::QXmlStreamAttribute()
 extern "C" Q_DECL_EXPORT
@@ -92,22 +93,6 @@ bool ritual_ZneRK19QXmlStreamAttributeS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  QXmlStreamAttribute::~QXmlStreamAttribute()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QXmlStreamAttributeD1Ev(QXmlStreamAttribute *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
-
 //  QXmlStreamAttribute::QXmlStreamAttribute(const QXmlStreamAttribute
 //      &other)
 extern "C" Q_DECL_EXPORT
@@ -116,96 +101,11 @@ QXmlStreamAttribute *ritual_ZN19QXmlStreamAttributeC1ERKS_(
   return new QXmlStreamAttribute(*other);
 }
 
-//  reads the data member QtPrivate::QXmlString QXmlStreamAttribute::m_name
+//  QXmlStreamAttribute::~QXmlStreamAttribute()
 extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_19QXmlStreamAttribute6m_name(
-    QXmlStreamAttribute *self) {
-  return &self->m_name;
+void ritual_ZN19QXmlStreamAttributeD1Ev(QXmlStreamAttribute *self) {
+  delete self;
 }
-
-//  writes the data member QtPrivate::QXmlString QXmlStreamAttribute::m_name
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QXmlStreamAttribute6m_name(
-    QXmlStreamAttribute *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_name = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamAttribute::m_namespaceUri
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_19QXmlStreamAttribute14m_namespaceUri(
-    QXmlStreamAttribute *self) {
-  return &self->m_namespaceUri;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamAttribute::m_namespaceUri
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QXmlStreamAttribute14m_namespaceUri(
-    QXmlStreamAttribute *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_namespaceUri = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString
-//      QXmlStreamAttribute::m_qualifiedName
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_19QXmlStreamAttribute15m_qualifiedName(
-    QXmlStreamAttribute *self) {
-  return &self->m_qualifiedName;
-}
-
-//  writes the data member QtPrivate::QXmlString
-//      QXmlStreamAttribute::m_qualifiedName
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QXmlStreamAttribute15m_qualifiedName(
-    QXmlStreamAttribute *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_qualifiedName = *value;
-}
-
-//  reads the data member QtPrivate::QXmlString QXmlStreamAttribute::m_value
-extern "C" Q_DECL_EXPORT
-QtPrivate::QXmlString *ritual_get_19QXmlStreamAttribute7m_value(
-    QXmlStreamAttribute *self) {
-  return &self->m_value;
-}
-
-//  writes the data member QtPrivate::QXmlString QXmlStreamAttribute::m_value
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QXmlStreamAttribute7m_value(
-    QXmlStreamAttribute *self,
-    const QtPrivate::QXmlString *value) {
-  self->m_value = *value;
-}
-
-//  reads the data member uint QXmlStreamAttribute::m_isDefault
-extern "C" Q_DECL_EXPORT
-uint ritual_get_19QXmlStreamAttribute11m_isDefault(
-    QXmlStreamAttribute *self) {
-  return self->m_isDefault;
-}
-
-//  writes the data member uint QXmlStreamAttribute::m_isDefault
-extern "C" Q_DECL_EXPORT
-void ritual_set_19QXmlStreamAttribute11m_isDefault(
-    QXmlStreamAttribute *self,
-    uint value) {
-  self->m_isDefault = value;
-}
-
-#endif  // QT_CONFIG(xmlstream)
-#endif  // QT_CONFIG(xmlstream)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(xmlstream)
-#if QT_CONFIG(xmlstream)
 
 //  the QMetaType of QXmlStreamAttribute, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

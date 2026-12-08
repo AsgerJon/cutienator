@@ -13,8 +13,6 @@
     "ritual_ZN16QJSValueIteratoraSER8QJSValue": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QJSValueIterator6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QJSValueIterator6d_funcEv": ["address", "address"],
     "ritual_meta_type_QJSValueIterator": ["address"]
   }
 }

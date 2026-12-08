@@ -53,9 +53,6 @@
     "ritual_ZN17QVariantAnimation12valueChangedERK8QVariant": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN17QVariantAnimation5eventEP6QEvent": [
       "bool", "address", "address"
     ],
@@ -71,11 +68,6 @@
     "ritual_ZNK17QVariantAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],
-    "ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS2_dEi": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN17QVariantAnimation6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QVariantAnimation6d_funcEv": ["address", "address"],
     "ritual_take_QVariantAnimation": ["bool", "address", "chars", "address"],
     "ritual_method_list_QVariantAnimation": ["address"],
     "ritual_own_ZNK17QVariantAnimation8durationEv": ["int", "address"],

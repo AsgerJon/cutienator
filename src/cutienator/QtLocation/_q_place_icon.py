@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap
+from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,9 +47,9 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceIcon that has a ritual and that Python can
-  call so far, 10 names in all: 'swap', '__eq__', '__ne__', 'url', 'manager',
-  'setManager', 'parameters', 'setParameters', 'isEmpty', 'isEqual'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 9 names in all: 'swap', '__eq__', '__ne__', 'url', 'manager',
+  'setManager', 'parameters', 'setParameters', 'isEmpty'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +66,7 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 3 not a gap.
+  4 of the 19 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -183,25 +183,6 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPlaceIcon::isEmpty() const
     return self.uglySide.call('ritual_ZNK10QPlaceIcon7isEmptyEv')
-
-  @overload(THIS)
-  def isEqual(self, other: QPlaceIcon) -> bool:
-    """
-    Calls Qt's 'bool QPlaceIcon::isEqual(const QPlaceIcon &other) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qplaceicon.html#isEqual
-
-    Parameters
-    ----------
-
-    other : QPlaceIcon
-      Passed on as a value: Qt reads the C++ QPlaceIcon, which stays Python's
-      own.
-    """
-    #  bool QPlaceIcon::isEqual(const QPlaceIcon &other) const
-    return self.uglySide.call(
-        'ritual_ZNK10QPlaceIcon7isEqualERKS_', self._valueOf(other),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,16 +385,3 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QPlaceIcon4swapERS_', self._addressOf(other),
     )
-
-
-#  Qt's 'QList<QPlaceIcon>': the list of QPlaceIcon, which
-#  'QList[QPlaceIcon]' gives. It is made here, so that there is one as soon
-#  as there can be a QPlaceIcon.
-QList.createSpecialization(
-    QPlaceIcon, 'value',
-    make='ritual_list_make_QPlaceIcon',
-    add='ritual_list_add_QPlaceIcon',
-    size='ritual_list_size_QPlaceIcon',
-    at='ritual_list_at_QPlaceIcon',
-    drop='ritual_list_drop_QPlaceIcon',
-)

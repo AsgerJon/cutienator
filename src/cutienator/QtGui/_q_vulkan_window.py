@@ -31,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QSize
   from . import QExposeEvent, QImage, QMatrix4x4, QResizeEvent
-  from . import QVulkanWindowPrivate, QVulkanWindowRenderer
+  from . import QVulkanWindowRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -752,24 +752,6 @@ class QVulkanWindow(QWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QVulkanWindowPrivate]:
-    """
-    Calls Qt's 'QVulkanWindowPrivate *QVulkanWindow::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qvulkanwindow.html#d_func
-
-    Returns
-    -------
-
-    Optional[QVulkanWindowPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QVulkanWindowPrivate *QVulkanWindow::d_func()
-    address = self.uglySide.call('ritual_ZN13QVulkanWindow6d_funcEv')
-    from . import QVulkanWindowPrivate
-    return QVulkanWindowPrivate._cuteAt(address)
 
   def supportedSampleCounts(self) -> QList[int]:
     """

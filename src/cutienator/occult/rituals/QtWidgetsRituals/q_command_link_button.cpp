@@ -8,6 +8,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1238,20 +1239,6 @@ void ritual_ZN18QCommandLinkButton10paintEventEP11QPaintEvent(
     QCommandLinkButton *self,
     QPaintEvent *a0) {
   self->paintEvent(a0);
-}
-
-//  QCommandLinkButtonPrivate *QCommandLinkButton::d_func()
-extern "C" Q_DECL_EXPORT
-QCommandLinkButtonPrivate *ritual_ZN18QCommandLinkButton6d_funcEv(
-    QCommandLinkButton *self) {
-  return self->d_func();
-}
-
-//  const QCommandLinkButtonPrivate *QCommandLinkButton::d_func() const
-extern "C" Q_DECL_EXPORT
-const QCommandLinkButtonPrivate *ritual_ZNK18QCommandLinkButton6d_funcEv(
-    const QCommandLinkButton *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQCommandLinkButton, for the function

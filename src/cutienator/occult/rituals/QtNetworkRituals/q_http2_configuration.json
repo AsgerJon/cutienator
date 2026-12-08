@@ -54,9 +54,6 @@
     "ritual_ZN19QHttp2Configuration4swapERS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK19QHttp2Configuration7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_ZeqRK19QHttp2ConfigurationS1_": ["bool", "address", "address"],
     "ritual_ZneRK19QHttp2ConfigurationS1_": ["bool", "address", "address"],
     "ritual_meta_type_QHttp2Configuration": ["address"]

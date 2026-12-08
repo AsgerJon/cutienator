@@ -39,12 +39,12 @@ class QShaderImage(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QShaderImage that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr', 'texture',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'texture',
   'layered', 'mipLevel', 'layer', 'access', 'format', 'setTexture',
   'setLayered', 'setMipLevel', 'setLayer', 'setAccess', 'setFormat',
   'textureChanged', 'layeredChanged', 'mipLevelChanged', 'layerChanged',
-  'accessChanged', 'formatChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  'accessChanged', 'formatChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,14 +55,11 @@ class QShaderImage(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QShaderImage::~QShaderImage()': the destructor: Python
     never removes a C++ Qt3DRender::QShaderImage.
-  - Qt's 'const QShaderImagePrivate *Qt3DRender::QShaderImage::d_func()
-    const': takes in Python what 'QShaderImagePrivate
-    *Qt3DRender::QShaderImage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 not a gap.
+  4 of the 28 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -654,23 +651,3 @@ class QShaderImage(Qt3DCore.QNode):
         'atE',
         format.value,
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QShaderImagePrivate]:
-    """
-    Calls Qt's 'QShaderImagePrivate *Qt3DRender::QShaderImage::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qshaderimage.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QShaderImagePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QShaderImagePrivate *Qt3DRender::QShaderImage::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender12QShaderImage6d_funcEv',
-    )
-    return Qt3DRender.QShaderImagePrivate._cuteAt(address)

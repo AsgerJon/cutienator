@@ -63,12 +63,6 @@
     "ritual_ZNK28QOAuthHttpServerReplyHandler11isListeningEv": [
       "bool", "address"
     ],
-    "ritual_ZN28QOAuthHttpServerReplyHandler6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK28QOAuthHttpServerReplyHandler6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_QOAuthHttpServerReplyHandler": [
       "bool", "address", "chars", "address"
     ],

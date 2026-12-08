@@ -39,10 +39,10 @@ class QEnvironmentLight(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QEnvironmentLight that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'irradiance', 'specular', 'setIrradiance', 'setSpecular',
-  'irradianceChanged', 'specularChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'irradianceChanged', 'specularChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +53,11 @@ class QEnvironmentLight(Qt3DCore.QComponent):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QEnvironmentLight::~QEnvironmentLight()': the
     destructor: Python never removes a C++ Qt3DRender::QEnvironmentLight.
-  - Qt's 'const QEnvironmentLightPrivate
-    *Qt3DRender::QEnvironmentLight::d_func() const': takes in Python what
-    'QEnvironmentLightPrivate *Qt3DRender::QEnvironmentLight::d_func()'
-    takes.
 
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  5 of the 17 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -323,43 +319,6 @@ class QEnvironmentLight(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
-  @overload(WAIT['Qt3DRender.QEnvironmentLightPrivate'])
-  @overload(WAIT['Qt3DRender.QEnvironmentLightPrivate'], Qt3DCore.QNode)
-  @overload(WAIT['Qt3DRender.QEnvironmentLightPrivate'], NoneType)
-  def __init__(
-      self,
-      dd: Qt3DRender.QEnvironmentLightPrivate,
-      parent: Optional[Qt3DCore.QNode] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'Qt3DRender::QEnvironmentLight::QEnvironmentLight(
-    QEnvironmentLightPrivate &dd, Qt3DCore::QNode *parent)', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qenvironmentlight.html
-
-    Parameters
-    ----------
-
-    dd : Qt3DRender.QEnvironmentLightPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[Qt3DCore.QNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  Qt3DRender::QEnvironmentLight::QEnvironmentLight(
-    #      QEnvironmentLightPrivate &dd, Qt3DCore::QNode *parent)
-    self._noteCreation(QEnvironmentLight, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender17QEnvironmentLightC1ERNS_24QEnvironmentLight'
-        'PrivateEPN8Qt3DCore5QNodeE',
-        self._addressOf(dd), self._addressOf(parent),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,24 +396,3 @@ class QEnvironmentLight(Qt3DCore.QComponent):
         'bstractTextureE',
         self._addressOf(environmentSpecular),
     )
-
-  def d_func(self) -> Optional[Qt3DRender.QEnvironmentLightPrivate]:
-    """
-    Calls Qt's 'QEnvironmentLightPrivate
-    *Qt3DRender::QEnvironmentLight::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-qenvironmentlight.html#d_func
-
-    Returns
-    -------
-
-    Optional[Qt3DRender.QEnvironmentLightPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QEnvironmentLightPrivate *Qt3DRender::QEnvironmentLight::d_func()
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender17QEnvironmentLight6d_funcEv',
-    )
-    return Qt3DRender.QEnvironmentLightPrivate._cuteAt(address)

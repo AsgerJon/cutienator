@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject
 
@@ -21,11 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,10 +39,10 @@ class QWebEngineNavigationRequest(QObject):
   -----------
 
   Every function of Qt's QWebEngineNavigationRequest that has a ritual and
-  that Python can call so far, 14 names in all: 'metaObject', 'tr', 'url',
+  that Python can call so far, 10 names in all: 'metaObject', 'tr', 'url',
   'isMainFrame', 'hasFormData', 'navigationType', 'isUserInitiated',
-  'accept', 'reject', 'action', 'setAction', 'actionChanged', 'isAccepted',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'accept', 'reject', 'actionChanged'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +53,11 @@ class QWebEngineNavigationRequest(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineNavigationRequest::~QWebEngineNavigationRequest()': the
     destructor: Python never removes a C++ QWebEngineNavigationRequest.
-  - Qt's 'const QWebEngineNavigationRequestPrivate
-    *QWebEngineNavigationRequest::d_func() const': takes in Python what
-    'QWebEngineNavigationRequestPrivate
-    *QWebEngineNavigationRequest::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  8 of the 21 functions Qt declares: 8 not a gap.
 
   What to expect
   --------------
@@ -288,66 +279,9 @@ class QWebEngineNavigationRequest(QObject):
         'ritual_ZNK27QWebEngineNavigationRequest15isUserInitiatedEv',
     )
 
-  def action(self) -> NavigationRequestAction:
-    """
-    Calls Qt's 'NavigationRequestAction QWebEngineNavigationRequest::action()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html#action
-
-    Returns
-    -------
-
-    NavigationRequestAction
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that
-      'NavigationRequestAction(number)' gives.
-    """
-    #  NavigationRequestAction QWebEngineNavigationRequest::action() const
-    return QWebEngineNavigationRequest.NavigationRequestAction(
-        self.uglySide.call(
-            'ritual_ZNK27QWebEngineNavigationRequest6actionEv',
-        ))
-
-  def isAccepted(self) -> bool:
-    """
-    Calls Qt's 'bool QWebEngineNavigationRequest::isAccepted() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html#isAccepted
-    """
-    #  bool QWebEngineNavigationRequest::isAccepted() const
-    return self.uglySide.call(
-        'ritual_ZNK27QWebEngineNavigationRequest10isAcceptedEv',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(NavigationRequestAction)
-  def setAction(self, action: NavigationRequestAction) -> None:
-    """
-    Calls Qt's 'void
-    QWebEngineNavigationRequest::setAction(NavigationRequestAction action)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html#setAction
-
-    Parameters
-    ----------
-
-    action : NavigationRequestAction
-      Passed on as its number.
-    """
-    #  void QWebEngineNavigationRequest::setAction(NavigationRequestAction
-    #      action)
-    self.uglySide.call(
-        'ritual_ZN27QWebEngineNavigationRequest9setActionENS_23NavigationRe'
-        'questActionE',
-        action.value,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,60 +294,6 @@ class QWebEngineNavigationRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QUrl, NavigationType, bool, bool, bool)
-  @overload(QUrl, NavigationType, bool, bool, bool, QObject)
-  @overload(QUrl, NavigationType, bool, bool, bool, NoneType)
-  def __init__(
-      self,
-      url: QUrl,
-      navigationType: NavigationType,
-      mainFrame: bool,
-      formData: bool,
-      userInitiated: bool,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineNavigationRequest::QWebEngineNavigationRequest(const QUrl
-    &url, NavigationType navigationType, bool mainFrame, bool formData, bool
-    userInitiated, QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html
-
-    Parameters
-    ----------
-
-    url : QUrl
-      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
-
-    navigationType : NavigationType
-      Passed on as its number.
-
-    mainFrame : bool
-      Passed on as it is.
-
-    formData : bool
-      Passed on as it is.
-
-    userInitiated : bool
-      Passed on as it is.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QWebEngineNavigationRequest::QWebEngineNavigationRequest(const QUrl
-    #      &url, NavigationType navigationType, bool mainFrame, bool
-    #      formData, bool userInitiated, QObject *parent)
-    self._noteCreation(QWebEngineNavigationRequest, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN27QWebEngineNavigationRequestC1ERK4QUrlNS_14NavigationTyp'
-        'eEbbbP7QObject',
-        self._valueOf(url), navigationType.value, mainFrame, formData,
-        userInitiated, self._addressOf(parent, 'QObject'),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,25 +345,4 @@ class QWebEngineNavigationRequest(QObject):
     #  void QWebEngineNavigationRequest::actionChanged()
     self.uglySide.call(
         'ritual_ZN27QWebEngineNavigationRequest13actionChangedEv',
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWebEngineNavigationRequestPrivate
-    *QWebEngineNavigationRequest::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginenavigationrequest.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWebEngineNavigationRequestPrivate *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QWebEngineNavigationRequestPrivate
-    #      *QWebEngineNavigationRequest::d_func()
-    return self.uglySide.call(
-        'ritual_ZN27QWebEngineNavigationRequest6d_funcEv',
     )

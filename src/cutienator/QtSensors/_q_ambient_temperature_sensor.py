@@ -229,7 +229,7 @@ class QAmbientTemperatureSensor(QSensor):
     #  QAmbientTemperatureSensor::QAmbientTemperatureSensor(QObject *parent)
     self._noteCreation(QAmbientTemperatureSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN25QAmbientTemperatureSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

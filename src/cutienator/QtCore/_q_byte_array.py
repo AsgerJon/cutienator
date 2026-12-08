@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QArrayData, QHash, QList, QMap, QMultiHash, QMultiMap, QSet
+from . import Qt, QHash, QList, QMap, QMultiHash, QMultiMap, QSet, QArrayData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Iterator, Never, Optional, Tuple
@@ -917,155 +917,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QByteArray::maxSize()
     return Rituals.callFrom('QtCore', 'ritual_ZN10QByteArray7maxSizeEv')
-
-  @staticmethod
-  @overload(THIS, int, int)
-  def sliced_helper(a: QByteArray, pos: int, n: int) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype
-    pos, qsizetype n)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#sliced_helper
-
-    Parameters
-    ----------
-
-    a : QByteArray
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    pos : int
-      Passed on as it is.
-
-    n : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype pos,
-    #      qsizetype n)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray13sliced_helperERS_xx',
-        CuteMixin._addressOf(a), pos, n,
-    )
-    return QByteArray._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS)
-  def toLower_helper(a: QByteArray) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QByteArray::toLower_helper(const QByteArray &a)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toLower_helper
-
-    Parameters
-    ----------
-
-    a : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QByteArray::toLower_helper(const QByteArray &a)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray14toLower_helperERKS_',
-        CuteMixin._valueOf(a),
-    )
-    return QByteArray._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS)
-  def toUpper_helper(a: QByteArray) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QByteArray::toUpper_helper(const QByteArray &a)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toUpper_helper
-
-    Parameters
-    ----------
-
-    a : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QByteArray::toUpper_helper(const QByteArray &a)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray14toUpper_helperERKS_',
-        CuteMixin._valueOf(a),
-    )
-    return QByteArray._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS)
-  def trimmed_helper(a: QByteArray) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QByteArray::trimmed_helper(const QByteArray &a)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#trimmed_helper
-
-    Parameters
-    ----------
-
-    a : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QByteArray::trimmed_helper(const QByteArray &a)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray14trimmed_helperERKS_',
-        CuteMixin._valueOf(a),
-    )
-    return QByteArray._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS)
-  def simplified_helper(a: QByteArray) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray QByteArray::simplified_helper(const QByteArray
-    &a)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#simplified_helper
-
-    Parameters
-    ----------
-
-    a : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QByteArray::simplified_helper(const QByteArray &a)
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QByteArray17simplified_helperERKS_',
-        CuteMixin._valueOf(a),
-    )
-    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4790,88 +4641,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN10QByteArray13nullTerminateEv')
     return QByteArray._cuteAt(address)
 
-  @overload(int, QArrayData.AllocationOption)
-  def reallocData(
-      self,
-      alloc: int,
-      option: QArrayData.AllocationOption,
-  ) -> None:
-    """
-    Calls Qt's 'void QByteArray::reallocData(qsizetype alloc,
-    QArrayData::AllocationOption option)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#reallocData
-
-    Parameters
-    ----------
-
-    alloc : int
-      Passed on as it is.
-
-    option : QArrayData.AllocationOption
-      Passed on as its number.
-    """
-    #  void QByteArray::reallocData(qsizetype alloc,
-    #      QArrayData::AllocationOption option)
-    self.uglySide.call(
-        'ritual_ZN10QByteArray11reallocDataExN10QArrayData16AllocationOptio'
-        'nE',
-        alloc, option.value,
-    )
-
-  @overload(int)
-  def reallocGrowData(self, n: int) -> None:
-    """
-    Calls Qt's 'void QByteArray::reallocGrowData(qsizetype n)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#reallocGrowData
-
-    Parameters
-    ----------
-
-    n : int
-      Passed on as it is.
-    """
-    #  void QByteArray::reallocGrowData(qsizetype n)
-    self.uglySide.call('ritual_ZN10QByteArray15reallocGrowDataEx', n)
-
-  @overload(int)
-  def expand(self, i: int) -> None:
-    """
-    Calls Qt's 'void QByteArray::expand(qsizetype i)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#expand
-
-    Parameters
-    ----------
-
-    i : int
-      Passed on as it is.
-    """
-    #  void QByteArray::expand(qsizetype i)
-    self.uglySide.call('ritual_ZN10QByteArray6expandEx', i)
-
-  @overload()
-  @overload(int)
-  @overload(int, int)
-  def verify(self, pos: int = 0, n: int = 1) -> None:
-    """
-    Calls Qt's 'void QByteArray::verify(qsizetype pos, qsizetype n) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#verify
-
-    Parameters
-    ----------
-
-    pos : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
-
-    n : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
-    """
-    #  void QByteArray::verify(qsizetype pos, qsizetype n) const
-    self.uglySide.call('ritual_ZNK10QByteArray6verifyExx', pos, n)
-
   @staticmethod
   def crbegin(*__, **_) -> Never:
     """
@@ -5157,6 +4926,22 @@ QSet.createSpecialization(
 )
 
 
+#  Qt's 'QMultiHash<quint16, QByteArray>', which 'QMultiHash['quint16',
+#  QByteArray]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+QMultiHash.createSpecialization(
+    'quint16', QByteArray, 'value',
+    make='ritual_map_make_QMultiHash_quint16_QByteArray',
+    put='ritual_map_put_QMultiHash_quint16_QByteArray',
+    size='ritual_map_size_QMultiHash_quint16_QByteArray',
+    key='ritual_map_key_QMultiHash_quint16_QByteArray',
+    value='ritual_map_value_QMultiHash_quint16_QByteArray',
+    has='ritual_map_has_QMultiHash_quint16_QByteArray',
+    get='ritual_map_get_QMultiHash_quint16_QByteArray',
+    drop='ritual_map_drop_QMultiHash_quint16_QByteArray',
+)
+
+
 #  Qt's 'QHash<QByteArray, QByteArray>', which 'QHash[QByteArray,
 #  QByteArray]' gives. It is completed here, in the file of the class whose
 #  rituals it has.
@@ -5171,22 +4956,6 @@ QHash.createSpecialization(
     has='ritual_map_has_QHash_QByteArray_QByteArray',
     get='ritual_map_get_QHash_QByteArray_QByteArray',
     drop='ritual_map_drop_QHash_QByteArray_QByteArray',
-)
-
-
-#  Qt's 'QMultiHash<quint16, QByteArray>', which 'QMultiHash['quint16',
-#  QByteArray]' gives. It is completed here, in the file of the class whose
-#  rituals it has.
-QMultiHash.createSpecialization(
-    'quint16', QByteArray, 'value',
-    make='ritual_map_make_QMultiHash_quint16_QByteArray',
-    put='ritual_map_put_QMultiHash_quint16_QByteArray',
-    size='ritual_map_size_QMultiHash_quint16_QByteArray',
-    key='ritual_map_key_QMultiHash_quint16_QByteArray',
-    value='ritual_map_value_QMultiHash_quint16_QByteArray',
-    has='ritual_map_has_QMultiHash_quint16_QByteArray',
-    get='ritual_map_get_QMultiHash_quint16_QByteArray',
-    drop='ritual_map_drop_QMultiHash_quint16_QByteArray',
 )
 
 
@@ -5239,23 +5008,6 @@ QMap.createSpecialization(
 )
 
 
-#  Qt's 'QMap<QByteArray, QByteArray>', which 'QMap[QByteArray, QByteArray]'
-#  gives. It is completed here, in the file of the class whose rituals it
-#  has.
-QMap.createSpecialization(
-    QByteArray, QByteArray, 'value',
-    keyCrossing='value',
-    make='ritual_map_make_QMap_QByteArray_QByteArray',
-    put='ritual_map_put_QMap_QByteArray_QByteArray',
-    size='ritual_map_size_QMap_QByteArray_QByteArray',
-    key='ritual_map_key_QMap_QByteArray_QByteArray',
-    value='ritual_map_value_QMap_QByteArray_QByteArray',
-    has='ritual_map_has_QMap_QByteArray_QByteArray',
-    get='ritual_map_get_QMap_QByteArray_QByteArray',
-    drop='ritual_map_drop_QMap_QByteArray_QByteArray',
-)
-
-
 #  Qt's 'QHash<int, QByteArray>', which 'QHash[int, QByteArray]' gives. It is
 #  completed here, in the file of the class whose rituals it has. Qt has a
 #  name of its own for it.
@@ -5273,49 +5025,18 @@ QIntHash = QHash.createSpecialization(
 )
 
 
-#  Qt's 'QHash<QByteArray, bool>', which 'QHash[QByteArray, 'bool']' gives.
-#  It is completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QByteArray, 'bool', 'number',
-    keyCrossing='value',
-    make='ritual_map_make_QHash_QByteArray_bool',
-    put='ritual_map_put_QHash_QByteArray_bool',
-    size='ritual_map_size_QHash_QByteArray_bool',
-    key='ritual_map_key_QHash_QByteArray_bool',
-    value='ritual_map_value_QHash_QByteArray_bool',
-    has='ritual_map_has_QHash_QByteArray_bool',
-    get='ritual_map_get_QHash_QByteArray_bool',
-    drop='ritual_map_drop_QHash_QByteArray_bool',
-)
-
-
-#  Qt's 'QHash<QByteArray, int>', which 'QHash[QByteArray, int]' gives. It is
-#  completed here, in the file of the class whose rituals it has.
-QHash.createSpecialization(
-    QByteArray, int, 'number',
-    keyCrossing='value',
-    make='ritual_map_make_QHash_QByteArray_int',
-    put='ritual_map_put_QHash_QByteArray_int',
-    size='ritual_map_size_QHash_QByteArray_int',
-    key='ritual_map_key_QHash_QByteArray_int',
-    value='ritual_map_value_QHash_QByteArray_int',
-    has='ritual_map_has_QHash_QByteArray_int',
-    get='ritual_map_get_QHash_QByteArray_int',
-    drop='ritual_map_drop_QHash_QByteArray_int',
-)
-
-
-#  Qt's 'QMultiMap<QString, QByteArray>', which 'QMultiMap[str, QByteArray]'
+#  Qt's 'QMap<QByteArray, QByteArray>', which 'QMap[QByteArray, QByteArray]'
 #  gives. It is completed here, in the file of the class whose rituals it
 #  has.
-QMultiMap.createSpecialization(
-    str, QByteArray, 'value',
-    make='ritual_map_make_QMultiMap_QString_QByteArray',
-    put='ritual_map_put_QMultiMap_QString_QByteArray',
-    size='ritual_map_size_QMultiMap_QString_QByteArray',
-    key='ritual_map_key_QMultiMap_QString_QByteArray',
-    value='ritual_map_value_QMultiMap_QString_QByteArray',
-    has='ritual_map_has_QMultiMap_QString_QByteArray',
-    get='ritual_map_get_QMultiMap_QString_QByteArray',
-    drop='ritual_map_drop_QMultiMap_QString_QByteArray',
+QMap.createSpecialization(
+    QByteArray, QByteArray, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMap_QByteArray_QByteArray',
+    put='ritual_map_put_QMap_QByteArray_QByteArray',
+    size='ritual_map_size_QMap_QByteArray_QByteArray',
+    key='ritual_map_key_QMap_QByteArray_QByteArray',
+    value='ritual_map_value_QMap_QByteArray_QByteArray',
+    has='ritual_map_has_QMap_QByteArray_QByteArray',
+    get='ritual_map_get_QMap_QByteArray_QByteArray',
+    drop='ritual_map_drop_QMap_QByteArray_QByteArray',
 )

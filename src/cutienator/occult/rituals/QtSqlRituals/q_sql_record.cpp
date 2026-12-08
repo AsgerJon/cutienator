@@ -5,6 +5,7 @@
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #include <QtSql/qsqlfield.h>
+#include <QtCore/qmetatype.h>
 
 //  QSqlRecord::QSqlRecord()
 extern "C" Q_DECL_EXPORT
@@ -259,18 +260,6 @@ QSqlRecord *ritual_ZNK10QSqlRecord9keyValuesERKS_(
     const QSqlRecord *keyFields) {
   return new QSqlRecord(self->keyValues(*keyFields));
 }
-
-//  void QSqlRecord::detach()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QSqlRecord6detachEv(QSqlRecord *self) {
-  self->detach();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSqlRecord, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

@@ -2,6 +2,7 @@
 //  QtScxml/qscxmldatamodel.h, Qt 6.12.0. Changes made here are lost.
 #include <QtScxml/qscxmldatamodel.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QScxmlDataModel::ForeachLoopBody that Python can take functions over in. Every QScxmlDataModel::ForeachLoopBody
 //  Python makes is one. Each function below asks the Python
@@ -31,6 +32,12 @@ public:
   }
 };
 
+//  QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()
+extern "C" Q_DECL_EXPORT
+QScxmlDataModel::ForeachLoopBody *ritual_ZN15QScxmlDataModel15ForeachLoopBodyC1Ev() {
+  return new CuteQScxmlDataModel_ForeachLoopBody();
+}
+
 //  QScxmlDataModel::ForeachLoopBody::~ForeachLoopBody()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QScxmlDataModel15ForeachLoopBodyD1Ev(
@@ -44,18 +51,6 @@ void ritual_ZN15QScxmlDataModel15ForeachLoopBody3runEPb(
     QScxmlDataModel::ForeachLoopBody *self,
     bool *ok) {
   self->run(ok);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()
-extern "C" Q_DECL_EXPORT
-QScxmlDataModel::ForeachLoopBody *ritual_ZN15QScxmlDataModel15ForeachLoopBodyC1Ev() {
-  return new CuteQScxmlDataModel_ForeachLoopBody();
 }
 
 //  a Python function taken by a CuteQScxmlDataModel_ForeachLoopBody, for the

@@ -8,10 +8,10 @@
       "nothing", "address"
     ],
     "ritual_ZN22QSensorPluginInterfaceD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSensorPluginInterfaceC1Ev": ["address"],
     "ritual_take_QSensorPluginInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN22QSensorPluginInterfaceC1Ev": ["address"],
     "ritual_meta_type_QSensorPluginInterface": ["address"]
   }
 }

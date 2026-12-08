@@ -5,7 +5,7 @@ QLatin1Char binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
 #  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
-#  written by hand on 2026-12-07 and kept by hand; see
+#  written by hand on 2026-12-07 and on 2026-12-08 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -76,11 +76,10 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1Char back gives a copy the ritual made for
     Python, in a new cute QLatin1Char.
-  - Qt's conversion operator 'operator char16_t()', which C++ calls by
-    itself wherever a char16_t is taken, is written by hand: it is
-    '__int__' and '__index__', as 'int(QLatin1Char("a"))' gives 97, the
-    number Qt's 'unicode' gives. Python takes the letter wherever a whole
-    number is taken, as C++ takes it where a char16_t is.
+  - '__int__' and '__index__' are written by hand, on Qt's public
+    'unicode': 'int(QLatin1Char("a"))' gives 97. Python takes the letter
+    wherever a whole number is taken, as C++ takes it where a char16_t
+    is (Qt's conversion operator for that is its private one).
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,27 +103,12 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QLatin1Char, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  ch = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @ch.GET
-  def _getCh(self) -> str:
-    """
-    Reads Qt's data member 'char QLatin1Char::ch'.
-    """
-    #  reads the data member char QLatin1Char::ch
-    letter = self.uglySide.call('ritual_get_11QLatin1Char2ch')
-    return letter.decode('latin-1')
 
   def toLatin1(self) -> str:
     """
@@ -176,11 +160,13 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
   def __int__(self) -> int:
     """
-    Calls Qt's 'char16_t QLatin1Char::operator char16_t() const', which C++
-    calls by itself wherever a char16_t is taken: the number of the letter
-    in UTF-16, as 'int(QLatin1Char("a"))' gives 97. Written by hand.
+    The number of the letter in UTF-16, as C++ takes a QLatin1Char where a
+    char16_t is taken: 'int(QLatin1Char("a"))' gives 97. Written by hand,
+    on 2026-12-08 on Qt's public 'char16_t QLatin1Char::unicode() const'
+    (his decision of the day: Qt's public API alone; the conversion
+    operator it stood on before is Qt's private one).
 
-    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#unicode
 
     Returns
     -------
@@ -189,17 +175,18 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
       The number, from 0 to 255: a letter of Latin-1 has the same number
       in UTF-16.
     """
-    #  char16_t QLatin1Char::operator char16_t() const
-    return self.uglySide.call('ritual_ZNK11QLatin1CharcvDsEv')
+    #  char16_t QLatin1Char::unicode() const
+    return self.unicode()
 
   def __index__(self) -> int:
     """
     As '__int__', for Python's places taking a whole number and nothing
     else, as 'hex(QLatin1Char("a"))' or 'range(QLatin1Char("a"))': C++
-    takes the letter wherever a char16_t is taken. Written by hand.
+    takes the letter wherever a char16_t is taken. Written by hand, on
+    'unicode' since 2026-12-08.
     """
-    #  char16_t QLatin1Char::operator char16_t() const
-    return self.uglySide.call('ritual_ZNK11QLatin1CharcvDsEv')
+    #  char16_t QLatin1Char::unicode() const
+    return self.unicode()
 
   @overload(THIS)
   def __eq__(self, rhs: QLatin1Char) -> bool:

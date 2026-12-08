@@ -395,9 +395,7 @@ class QDesignerWidgetDataBaseInterface(QObject):
       ritual = (
           'ritual_own_ZNK32QDesignerWidgetDataBaseInterface13indexOfObjectE'
           'P7QObjectb')
-    return self.uglySide.call(
-        ritual, self._addressOf(object, 'QObject'), resolveName,
-    )
+    return self.uglySide.call(ritual, self._addressOf(object), resolveName)
 
   @overload(str)
   @overload(str, bool)
@@ -488,7 +486,7 @@ class QDesignerWidgetDataBaseInterface(QObject):
     return self.uglySide.call(
         'ritual_ZNK32QDesignerWidgetDataBaseInterface11isContainerEP7QObjec'
         'tb',
-        self._addressOf(object, 'QObject'), resolveName,
+        self._addressOf(object), resolveName,
     )
 
   @overload(QObject)
@@ -521,7 +519,7 @@ class QDesignerWidgetDataBaseInterface(QObject):
     #      resolveName) const
     return self.uglySide.call(
         'ritual_ZNK32QDesignerWidgetDataBaseInterface8isCustomEP7QObjectb',
-        self._addressOf(object, 'QObject'), resolveName,
+        self._addressOf(object), resolveName,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,7 +586,7 @@ class QDesignerWidgetDataBaseInterface(QObject):
         QDesignerWidgetDataBaseInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN32QDesignerWidgetDataBaseInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject'),
+            self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -3,6 +3,7 @@
 #include <QtSql/qsqlindex.h>
 #include <QtCore/qstring.h>
 #include <QtSql/qsqlfield.h>
+#include <QtCore/qmetatype.h>
 
 //  QSqlIndex::QSqlIndex(const QString &cursorName, const QString &name)
 extern "C" Q_DECL_EXPORT
@@ -109,54 +110,6 @@ void ritual_ZN9QSqlIndex13setDescendingEib(
     bool desc) {
   self->setDescending(i, desc);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
-//  reads the data member QString QSqlIndex::cursor
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_9QSqlIndex6cursor(QSqlIndex *self) {
-  return new QString(self->cursor);
-}
-
-//  writes the data member QString QSqlIndex::cursor
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QSqlIndex6cursor(QSqlIndex *self, const QString *value) {
-  self->cursor = *value;
-}
-
-//  reads the data member QString QSqlIndex::nm
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_9QSqlIndex2nm(QSqlIndex *self) {
-  return new QString(self->nm);
-}
-
-//  writes the data member QString QSqlIndex::nm
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QSqlIndex2nm(QSqlIndex *self, const QString *value) {
-  self->nm = *value;
-}
-
-//  reads the data member QList<bool> QSqlIndex::sorts
-extern "C" Q_DECL_EXPORT
-QList<bool> *ritual_get_9QSqlIndex5sorts(QSqlIndex *self) {
-  return &self->sorts;
-}
-
-//  writes the data member QList<bool> QSqlIndex::sorts
-extern "C" Q_DECL_EXPORT
-void ritual_set_9QSqlIndex5sorts(QSqlIndex *self, const QList<bool> *value) {
-  self->sorts = *value;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QSqlIndex, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

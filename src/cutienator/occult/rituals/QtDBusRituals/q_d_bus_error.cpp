@@ -5,6 +5,7 @@
 #include <QtDBus/qdbuserror.h>
 #include <QtDBus/qdbusmessage.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QDBusError::QDBusError()
 extern "C" Q_DECL_EXPORT
@@ -117,78 +118,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QDBusErrorD1Ev(QDBusError *self) {
   delete self;
 }
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if !defined(QT_NO_DBUS)
-
-//  reads the data member ErrorType QDBusError::code
-extern "C" Q_DECL_EXPORT
-QDBusError::ErrorType ritual_get_10QDBusError4code(QDBusError *self) {
-  return self->code;
-}
-
-//  writes the data member ErrorType QDBusError::code
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QDBusError4code(
-    QDBusError *self,
-    QDBusError::ErrorType value) {
-  self->code = value;
-}
-
-//  reads the data member QString QDBusError::msg
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_10QDBusError3msg(QDBusError *self) {
-  return new QString(self->msg);
-}
-
-//  writes the data member QString QDBusError::msg
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QDBusError3msg(QDBusError *self, const QString *value) {
-  self->msg = *value;
-}
-
-//  reads the data member QString QDBusError::nm
-extern "C" Q_DECL_EXPORT
-QString *ritual_get_10QDBusError2nm(QDBusError *self) {
-  return new QString(self->nm);
-}
-
-//  writes the data member QString QDBusError::nm
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QDBusError2nm(QDBusError *self, const QString *value) {
-  self->nm = *value;
-}
-
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  reads the data member void * QDBusError::unused
-extern "C" Q_DECL_EXPORT
-void *ritual_get_10QDBusError6unused(QDBusError *self) {
-  return self->unused;
-}
-#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-//  writes the data member void * QDBusError::unused
-extern "C" Q_DECL_EXPORT
-void ritual_set_10QDBusError6unused(QDBusError *self, void *value) {
-  self->unused = value;
-}
-#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-
-#endif  // !defined(QT_NO_DBUS)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_DBUS)
 
 //  the QMetaType of QDBusError, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

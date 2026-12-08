@@ -436,7 +436,7 @@ class QPointerEvent(QInputEvent):
     self.uglySide.call(
         'ritual_ZN13QPointerEvent19setExclusiveGrabberERK11QEventPointP7QOb'
         'ject',
-        self._valueOf(point), self._addressOf(exclusiveGrabber, 'QObject'),
+        self._valueOf(point), self._addressOf(exclusiveGrabber),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,7 +710,7 @@ class QPointerEvent(QInputEvent):
     return self.uglySide.call(
         'ritual_ZN13QPointerEvent17addPassiveGrabberERK11QEventPointP7QObje'
         'ct',
-        self._valueOf(point), self._addressOf(grabber, 'QObject'),
+        self._valueOf(point), self._addressOf(grabber),
     )
 
   @overload(QEventPoint, QObject)
@@ -743,7 +743,7 @@ class QPointerEvent(QInputEvent):
     return self.uglySide.call(
         'ritual_ZN13QPointerEvent20removePassiveGrabberERK11QEventPointP7QO'
         'bject',
-        self._valueOf(point), self._addressOf(grabber, 'QObject'),
+        self._valueOf(point), self._addressOf(grabber),
     )
 
   @overload(QEventPoint)

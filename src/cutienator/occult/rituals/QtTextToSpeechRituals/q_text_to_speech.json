@@ -13,8 +13,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN13QTextToSpeech2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN13QTextToSpeech6d_funcEv": ["address", "address"],
-    "ritual_ZNK13QTextToSpeech6d_funcEv": ["address", "address"],
     "ritual_ZN13QTextToSpeechC1EP7QObject": ["address", "address"],
     "ritual_ZN13QTextToSpeechC1ERK7QStringP7QObject": [
       "address", "text", "address"
@@ -93,9 +91,6 @@
     ],
     "ritual_ZNK13QTextToSpeech9allVoicesEPK7QLocale": [
       "address", "address", "address"
-    ],
-    "ritual_ZN13QTextToSpeech14synthesizeImplERK7QStringPN9QtPrivate15QSlotObjectBaseEPK7QObjectNS_18SynthesizeOverloadE": [
-      "nothing", "address", "text", "address", "address", "int"
     ],
     "ritual_take_QTextToSpeech": ["bool", "address", "chars", "address"],
     "ritual_method_list_QTextToSpeech": ["address"],

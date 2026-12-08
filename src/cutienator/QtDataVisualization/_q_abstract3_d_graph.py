@@ -23,15 +23,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QLocale, QMetaObject, QSize
   from ..QtGui import QExposeEvent, QImage, QMouseEvent, QResizeEvent
-  from ..QtGui import QSurfaceFormat, QTouchEvent, QVector3D, QWheelEvent
-  from . import Q3DScene, Q3DTheme, QAbstract3DAxis, QAbstract3DGraphPrivate
-  from . import QAbstract3DInputHandler, QAbstract3DSeries, QCustom3DItem
+  from ..QtGui import QTouchEvent, QVector3D, QWheelEvent
+  from . import Q3DScene, Q3DTheme, QAbstract3DAxis, QAbstract3DInputHandler
+  from . import QAbstract3DSeries, QCustom3DItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   Q3DTheme = WAIT['Q3DTheme']
-  QAbstract3DGraphPrivate = WAIT['QAbstract3DGraphPrivate']
   QAbstract3DInputHandler = WAIT['QAbstract3DInputHandler']
   QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
   QCustom3DItem = WAIT['QtDataVisualization:QCustom3DItem']
@@ -41,7 +40,6 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QResizeEvent = WAIT['QResizeEvent']
   QSize = WAIT['QSize']
-  QSurfaceFormat = WAIT['QSurfaceFormat']
   QTouchEvent = WAIT['QTouchEvent']
   QVector3D = WAIT['QVector3D']
   QWheelEvent = WAIT['QWheelEvent']
@@ -88,8 +86,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   'currentFpsChanged', 'orthoProjectionChanged', 'aspectRatioChanged',
   'optimizationHintsChanged', 'polarChanged', 'radialLabelOffsetChanged',
   'horizontalAspectRatioChanged', 'reflectionChanged', 'reflectivityChanged',
-  'localeChanged', 'queriedGraphPositionChanged', 'marginChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'localeChanged', 'queriedGraphPositionChanged', 'marginChanged'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,7 +103,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   What has no ritual
   ------------------
 
-  4 of the 92 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 92 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1066,57 +1065,6 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(QAbstract3DGraphPrivate, QSurfaceFormat)
-  @overload(QAbstract3DGraphPrivate, NoneType)
-  @overload(NoneType, QSurfaceFormat)
-  @overload(NoneType, NoneType)
-  @overload(QAbstract3DGraphPrivate, QSurfaceFormat, QWindow)
-  @overload(QAbstract3DGraphPrivate, QSurfaceFormat, NoneType)
-  @overload(QAbstract3DGraphPrivate, NoneType, QWindow)
-  @overload(QAbstract3DGraphPrivate, NoneType, NoneType)
-  @overload(NoneType, QSurfaceFormat, QWindow)
-  @overload(NoneType, QSurfaceFormat, NoneType)
-  @overload(NoneType, NoneType, QWindow)
-  @overload(NoneType, NoneType, NoneType)
-  def __init__(
-      self,
-      d: Optional[QAbstract3DGraphPrivate],
-      format: Optional[QSurfaceFormat],
-      parent: Optional[QWindow] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAbstract3DGraph::QAbstract3DGraph(QAbstract3DGraphPrivate *d, const
-    QSurfaceFormat *format, QWindow *parent)', which is called at the first
-    use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qabstract3dgraph.html#QAbstract3DGraph
-
-    Parameters
-    ----------
-
-    d : Optional[QAbstract3DGraphPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    format : Optional[QSurfaceFormat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    parent : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAbstract3DGraph::QAbstract3DGraph(QAbstract3DGraphPrivate *d, const
-    #      QSurfaceFormat *format, QWindow *parent)
-    self._noteCreation(QAbstract3DGraph, lambda: Rituals.callFrom(
-        'QtDataVisualization',
-        'ritual_ZN16QAbstract3DGraphC1EP23QAbstract3DGraphPrivatePK14QSurfa'
-        'ceFormatP7QWindow',
-        self._addressOf(d), self._addressOf(format), self._addressOf(parent),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

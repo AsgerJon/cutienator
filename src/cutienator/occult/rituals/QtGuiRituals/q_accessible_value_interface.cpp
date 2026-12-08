@@ -5,6 +5,7 @@
 #include <QtGui/qaccessible.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QAccessibleValueInterface that Python can take functions over in. Every QAccessibleValueInterface
 //  Python makes is one. Each function below asks the Python
@@ -67,12 +68,12 @@ public:
   //  QVariant QAccessibleValueInterface::currentValue() const
   QVariant currentValue() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleValueInterfaceCall0 call = reinterpret_cast<CuteQAccessibleValueInterfaceCall0>(taken[0]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleValueInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleValueInterfaceCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -81,10 +82,10 @@ public:
   //      &value)
   void setCurrentValue(const QVariant &value) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleValueInterfaceCall1 call = reinterpret_cast<CuteQAccessibleValueInterfaceCall1>(taken[1]);
-      call(this, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleValueInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleValueInterfaceCall1>(taken[1]);
+      cuteCall(this, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(accessibility)
@@ -93,12 +94,12 @@ public:
   //  QVariant QAccessibleValueInterface::maximumValue() const
   QVariant maximumValue() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleValueInterfaceCall2 call = reinterpret_cast<CuteQAccessibleValueInterfaceCall2>(taken[2]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleValueInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleValueInterfaceCall2>(taken[2]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -106,12 +107,12 @@ public:
   //  QVariant QAccessibleValueInterface::minimumValue() const
   QVariant minimumValue() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleValueInterfaceCall3 call = reinterpret_cast<CuteQAccessibleValueInterfaceCall3>(taken[3]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleValueInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleValueInterfaceCall3>(taken[3]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -119,12 +120,12 @@ public:
   //  QVariant QAccessibleValueInterface::minimumStepSize() const
   QVariant minimumStepSize() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleValueInterfaceCall4 call = reinterpret_cast<CuteQAccessibleValueInterfaceCall4>(taken[4]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleValueInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleValueInterfaceCall4>(taken[4]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -187,16 +188,6 @@ bool ritual_take_QAccessibleValueInterface(
     void *call) {
   return static_cast<CuteQAccessibleValueInterface *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(accessibility)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(accessibility)
 
 //  the QMetaType of QAccessibleValueInterface, as QMetaType::fromType gives
 //      it

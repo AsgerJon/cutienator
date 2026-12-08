@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,10 +41,7 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'setCoordinates', 'coordinates',
   'setLeftControlPoint', 'leftControlPoint', 'setRightControlPoint',
   'rightControlPoint', 'setInterpolationType', 'interpolationType', '__eq__',
-  '__ne__'. It can be made from Python, in 4 ways; see '__init__'. The data
-  members of Qt's Qt3DAnimation::QKeyFrame that Python can read are
-  attributes, 4 in all: 'm_coordinates', 'm_leftControlPoint',
-  'm_rightControlPoint', 'm_interpolationType'; see the section 'NAMESPACE'.
+  '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,81 +100,12 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's Qt3DAnimation::QKeyFrame, each read and written
-  #  by rituals of its own. A member that is a value of a class is read in
-  #  place: what reading it gives stands for the member itself, so a change
-  #  made through it changes this object, as in C++. One that cannot be
-  #  changed has no function writing it, and writing it is refused.
-  m_coordinates = Field()
-  m_leftControlPoint = Field()
-  m_rightControlPoint = Field()
-  m_interpolationType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_coordinates.GET
-  def _getM_coordinates(self) -> QVector2D:
-    """
-    Reads Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_coordinates' in place: what it gives stands
-    for the member itself, and a change made through it changes this
-    Qt3DAnimation::QKeyFrame. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_coordinates
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9QKeyFrame13m_coordinates',
-    )
-    from ..QtGui import QVector2D
-    return QVector2D._cuteInside(address, self)
-
-  @m_leftControlPoint.GET
-  def _getM_leftControlPoint(self) -> QVector2D:
-    """
-    Reads Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_leftControlPoint' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DAnimation::QKeyFrame. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_leftControlPoint
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9QKeyFrame18m_leftControlPoint',
-    )
-    from ..QtGui import QVector2D
-    return QVector2D._cuteInside(address, self)
-
-  @m_rightControlPoint.GET
-  def _getM_rightControlPoint(self) -> QVector2D:
-    """
-    Reads Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_rightControlPoint' in place: what it gives
-    stands for the member itself, and a change made through it changes this
-    Qt3DAnimation::QKeyFrame. It keeps this object alive while it is held.
-    """
-    #  reads the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_rightControlPoint
-    address = self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9QKeyFrame19m_rightControlPoint',
-    )
-    from ..QtGui import QVector2D
-    return QVector2D._cuteInside(address, self)
-
-  @m_interpolationType.GET
-  def _getM_interpolationType(self) -> InterpolationType:
-    """
-    Reads Qt's data member 'Qt3DAnimation::QKeyFrame::InterpolationType
-    Qt3DAnimation::QKeyFrame::m_interpolationType'.
-    """
-    #  reads the data member InterpolationType
-    #      Qt3DAnimation::QKeyFrame::m_interpolationType
-    return QKeyFrame.InterpolationType(self.uglySide.call(
-        'ritual_get_13Qt3DAnimation9QKeyFrame19m_interpolationType',
-    ))
 
   def coordinates(self) -> QVector2D:
     """
@@ -267,74 +193,6 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_coordinates.SET
-  def _setM_coordinates(self, value: QVector2D) -> None:
-    """
-    Writes Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_coordinates'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QVector2D
-    if not isinstance(value, QVector2D):
-      raise TypeException('m_coordinates', value, QVector2D)
-    #  writes the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_coordinates
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9QKeyFrame13m_coordinates',
-        self._valueOf(value),
-    )
-
-  @m_leftControlPoint.SET
-  def _setM_leftControlPoint(self, value: QVector2D) -> None:
-    """
-    Writes Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_leftControlPoint'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QVector2D
-    if not isinstance(value, QVector2D):
-      raise TypeException('m_leftControlPoint', value, QVector2D)
-    #  writes the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_leftControlPoint
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9QKeyFrame18m_leftControlPoint',
-        self._valueOf(value),
-    )
-
-  @m_rightControlPoint.SET
-  def _setM_rightControlPoint(self, value: QVector2D) -> None:
-    """
-    Writes Qt's data member 'QVector2D
-    Qt3DAnimation::QKeyFrame::m_rightControlPoint'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    from ..QtGui import QVector2D
-    if not isinstance(value, QVector2D):
-      raise TypeException('m_rightControlPoint', value, QVector2D)
-    #  writes the data member QVector2D
-    #      Qt3DAnimation::QKeyFrame::m_rightControlPoint
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9QKeyFrame19m_rightControlPoint',
-        self._valueOf(value),
-    )
-
-  @m_interpolationType.SET
-  def _setM_interpolationType(self, value: InterpolationType) -> None:
-    """
-    Writes Qt's data member 'Qt3DAnimation::QKeyFrame::InterpolationType
-    Qt3DAnimation::QKeyFrame::m_interpolationType'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, QKeyFrame.InterpolationType):
-      raise TypeException(
-          'm_interpolationType', value, QKeyFrame.InterpolationType)
-    #  writes the data member InterpolationType
-    #      Qt3DAnimation::QKeyFrame::m_interpolationType
-    self.uglySide.call(
-        'ritual_set_13Qt3DAnimation9QKeyFrame19m_interpolationType',
-        value.value,
-    )
 
   @overload(QVector2D)
   def setCoordinates(self, coords: QVector2D) -> None:

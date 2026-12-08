@@ -40,11 +40,6 @@
     "ritual_ZN8Qt3DCore9QGeometry16maxExtentChangedERK9QVector3D": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore9QGeometryC1ERNS_16QGeometryPrivateEPNS_5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN8Qt3DCore9QGeometry6d_funcEv": ["address", "address"],
-    "ritual_ZNK8Qt3DCore9QGeometry6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QGeometry": [
       "bool", "address", "chars", "address"
     ],

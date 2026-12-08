@@ -84,8 +84,6 @@
       "nothing", "address", "address", "text", "address"
     ],
     "ritual_ZN12QSvgRenderer13repaintNeededEv": ["nothing", "address"],
-    "ritual_ZN12QSvgRenderer6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QSvgRenderer6d_funcEv": ["address", "address"],
     "ritual_take_QSvgRenderer": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSvgRenderer": ["address"]
   }

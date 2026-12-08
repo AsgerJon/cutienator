@@ -44,10 +44,10 @@ class QRegularExpressionValidator(QValidator):
   -----------
 
   Every function of Qt's QRegularExpressionValidator that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'validate', 'regularExpression', 'setRegularExpression',
-  'regularExpressionChanged', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'regularExpressionChanged'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,15 +58,11 @@ class QRegularExpressionValidator(QValidator):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRegularExpressionValidator::~QRegularExpressionValidator()': the
     destructor: Python never removes a C++ QRegularExpressionValidator.
-  - Qt's 'const QRegularExpressionValidatorPrivate
-    *QRegularExpressionValidator::d_func() const': takes in Python what
-    'QRegularExpressionValidatorPrivate
-    *QRegularExpressionValidator::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 17 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -314,7 +310,7 @@ class QRegularExpressionValidator(QValidator):
     #      *parent)
     self._noteCreation(QRegularExpressionValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRegularExpressionValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(QRegularExpression)
@@ -351,7 +347,7 @@ class QRegularExpressionValidator(QValidator):
         'QtGui',
         'ritual_ZN27QRegularExpressionValidatorC1ERK18QRegularExpressionP7Q'
         'Object',
-        self._valueOf(re), self._addressOf(parent, 'QObject'),
+        self._valueOf(re), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,25 +393,4 @@ class QRegularExpressionValidator(QValidator):
         'ritual_ZN27QRegularExpressionValidator24regularExpressionChangedER'
         'K18QRegularExpression',
         self._valueOf(re),
-    )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QRegularExpressionValidatorPrivate
-    *QRegularExpressionValidator::d_func()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qregularexpressionvalidator.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QRegularExpressionValidatorPrivate *', as
-      a number; None when Qt gave back no address.
-    """
-    #  QRegularExpressionValidatorPrivate
-    #      *QRegularExpressionValidator::d_func()
-    return self.uglySide.call(
-        'ritual_ZN27QRegularExpressionValidator6d_funcEv',
     )

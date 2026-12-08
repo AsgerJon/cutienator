@@ -23,8 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QImage
-  from ..QtGraphs import QQuickGraphsSurface, QSurface3DSeries, QValue3DAxis
-  from . import Q3DSurfaceWidgetItemPrivate
+  from ..QtGraphs import QSurface3DSeries, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,14 +50,13 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
   -----------
 
   Every function of Qt's Q3DSurfaceWidgetItem that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr', 'addSeries',
+  Python can call so far, 25 names in all: 'metaObject', 'tr', 'addSeries',
   'removeSeries', 'seriesList', 'axisX', 'axisY', 'axisZ', 'addAxis',
   'releaseAxis', 'axes', 'selectedSeries', 'flipHorizontalGrid',
   'renderSliceToImage', 'setAxisX', 'setAxisY', 'setAxisZ',
   'setFlipHorizontalGrid', 'event', 'axisXChanged', 'axisYChanged',
   'axisZChanged', 'selectedSeriesChanged', 'flipHorizontalGridChanged',
-  'sliceImageChanged', 'd_func', 'graphSurface'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'sliceImageChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,17 +67,11 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DSurfaceWidgetItem::~Q3DSurfaceWidgetItem()': the destructor:
     Python never removes a C++ Q3DSurfaceWidgetItem.
-  - Qt's 'const Q3DSurfaceWidgetItemPrivate *Q3DSurfaceWidgetItem::d_func()
-    const': takes in Python what 'Q3DSurfaceWidgetItemPrivate
-    *Q3DSurfaceWidgetItem::d_func()' takes.
-  - Qt's 'const QQuickGraphsSurface *Q3DSurfaceWidgetItem::graphSurface()
-    const': takes in Python what 'QQuickGraphsSurface
-    *Q3DSurfaceWidgetItem::graphSurface()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 2 not a gap.
+  6 of the 35 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -443,7 +435,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DSurfaceWidgetItem::Q3DSurfaceWidgetItem(QObject *parent)
     self._noteCreation(Q3DSurfaceWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DSurfaceWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,42 +737,3 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
         'ritual_ZN20Q3DSurfaceWidgetItem17sliceImageChangedERK6QImage',
         self._valueOf(image),
     )
-
-  def d_func(self) -> Optional[Q3DSurfaceWidgetItemPrivate]:
-    """
-    Calls Qt's 'Q3DSurfaceWidgetItemPrivate *Q3DSurfaceWidgetItem::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/q3dsurfacewidgetitem.html#d_func
-
-    Returns
-    -------
-
-    Optional[Q3DSurfaceWidgetItemPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Q3DSurfaceWidgetItemPrivate *Q3DSurfaceWidgetItem::d_func()
-    address = self.uglySide.call('ritual_ZN20Q3DSurfaceWidgetItem6d_funcEv')
-    from . import Q3DSurfaceWidgetItemPrivate
-    return Q3DSurfaceWidgetItemPrivate._cuteAt(address)
-
-  def graphSurface(self) -> Optional[QQuickGraphsSurface]:
-    """
-    Calls Qt's 'QQuickGraphsSurface *Q3DSurfaceWidgetItem::graphSurface()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/q3dsurfacewidgetitem.html#graphSurface
-
-    Returns
-    -------
-
-    Optional[QQuickGraphsSurface]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QQuickGraphsSurface *Q3DSurfaceWidgetItem::graphSurface()
-    address = self.uglySide.call(
-        'ritual_ZN20Q3DSurfaceWidgetItem12graphSurfaceEv',
-    )
-    from ..QtGraphs import QQuickGraphsSurface
-    return QQuickGraphsSurface._cuteAt(address)

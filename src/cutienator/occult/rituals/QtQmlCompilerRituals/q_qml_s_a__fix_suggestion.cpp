@@ -5,19 +5,7 @@
 #include <QtQmlCompiler/qqmlsasourcelocation.h>
 #include <QtCore/QList>
 
-//  FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::FixSuggestionPrivate *ritual_ZN6QQmlSA13FixSuggestion6d_funcEv(
-    QQmlSA::FixSuggestion *self) {
-  return self->d_func();
-}
 
-//  const FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::FixSuggestionPrivate *ritual_ZNK6QQmlSA13FixSuggestion6d_funcEv(
-    const QQmlSA::FixSuggestion *self) {
-  return self->d_func();
-}
 
 //  QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
 //      QQmlSA::SourceLocation &location, const DocumentEdit &documentEdit)
@@ -151,14 +139,6 @@ bool ritual_ZN6QQmlSAneERKNS_13FixSuggestionES2_(
   return operator!=(*lhs, *rhs);
 }
 
-//  bool QQmlSA::FixSuggestion::operatorEqualsImpl(const FixSuggestion &a0,
-//      const FixSuggestion &a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA13FixSuggestion18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::FixSuggestion *a0,
-    const QQmlSA::FixSuggestion *a1) {
-  return QQmlSA::FixSuggestion::operatorEqualsImpl(*a0, *a1);
-}
 
 //  a QList<QQmlSA::DocumentEdit> a ritual of QQmlSA::FixSuggestion gave
 extern "C" Q_DECL_EXPORT

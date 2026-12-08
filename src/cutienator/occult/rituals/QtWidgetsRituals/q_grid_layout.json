@@ -12,8 +12,6 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN11QGridLayout2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_ZN11QGridLayout6d_funcEv": ["address", "address"],
-    "ritual_ZNK11QGridLayout6d_funcEv": ["address", "address"],
     "ritual_ZN11QGridLayoutC1EP7QWidget": ["address", "address"],
     "ritual_ZN11QGridLayoutD1Ev": ["nothing", "address"],
     "ritual_ZNK11QGridLayout8sizeHintEv": ["address", "address"],

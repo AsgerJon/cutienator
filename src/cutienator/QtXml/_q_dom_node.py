@@ -11,32 +11,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QTextStream
   from . import QDomAttr, QDomCDATASection, QDomCharacterData, QDomComment
   from . import QDomDocument, QDomDocumentFragment, QDomDocumentType
   from . import QDomElement, QDomEntity, QDomEntityReference
-  from . import QDomNamedNodeMap, QDomNodeList, QDomNodePrivate, QDomNotation
+  from . import QDomNamedNodeMap, QDomNodeList, QDomNotation
   from . import QDomProcessingInstruction, QDomText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QDomNodePrivate = WAIT['QDomNodePrivate']
   QTextStream = WAIT['QTextStream']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QDomNode(CuteMixin, metaclass=MetaCute):
@@ -67,9 +58,7 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   'toProcessingInstruction', 'toCharacterData', 'toComment', 'save',
   'firstChildElement', 'lastChildElement', 'previousSiblingElement',
   'nextSiblingElement', 'lineNumber', 'columnNumber'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QDomNode that
-  Python can read are attributes, 1 in all: 'impl'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +67,11 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QDomNode::~QDomNode()': the destructor: Python removes its C++
     QDomNode by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 69 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -136,12 +130,6 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNode'
 
-  #  What C++ makes a QDomNode of, unasked, where a QDomNode is taken: the
-  #  one argument of each constructor Qt does not declare 'explicit'. A call
-  #  given one of these where a QDomNode is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QDomNodePrivate',)
-
   #  Qt's '~QDomNode()'. Naming it makes this a value class: Python owns
   #  every C++ QDomNode behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QDomNodeD1Ev'
@@ -151,28 +139,12 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QDomNode, each read and written by rituals of
-  #  its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @impl.GET
-  def _getImpl(self) -> Optional[QDomNodePrivate]:
-    """
-    Reads Qt's data member 'QDomNodePrivate * QDomNode::impl'.
-    """
-    #  reads the data member QDomNodePrivate * QDomNode::impl
-    address = self.uglySide.call('ritual_get_8QDomNode4impl')
-    from . import QDomNodePrivate
-    return QDomNodePrivate._cuteAt(address)
 
   def hasChildNodes(self) -> bool:
     """
@@ -1032,18 +1004,6 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @impl.SET
-  def _setImpl(self, value: QDomNodePrivate) -> None:
-    """
-    Writes Qt's data member 'QDomNodePrivate * QDomNode::impl'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QDomNodePrivate
-    if not isinstance(value, (QDomNodePrivate, NoneType)):
-      raise TypeException('impl', value, QDomNodePrivate, NoneType)
-    #  writes the data member QDomNodePrivate * QDomNode::impl
-    self.uglySide.call('ritual_set_8QDomNode4impl', self._addressOf(value))
-
   @overload(str)
   def setNodeValue(self, value: str) -> None:
     """
@@ -1186,28 +1146,6 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     #  QDomNode::QDomNode(const QDomNode &node)
     self._noteCreation(QDomNode, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN8QDomNodeC1ERKS_', self._valueOf(node),
-    ))
-
-  @overload(QDomNodePrivate)
-  @overload(NoneType)
-  def __init__(self, a0: Optional[QDomNodePrivate]) -> None:
-    """
-    Notes what was given, for Qt's 'QDomNode::QDomNode(QDomNodePrivate *a0)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdomnode.html#QDomNode
-
-    Parameters
-    ----------
-
-    a0 : Optional[QDomNodePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDomNode::QDomNode(QDomNodePrivate *a0)
-    self._noteCreation(QDomNode, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN8QDomNodeC1EP15QDomNodePrivate',
-        self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

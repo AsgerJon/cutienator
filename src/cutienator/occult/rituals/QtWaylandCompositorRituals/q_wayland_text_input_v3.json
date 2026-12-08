@@ -12,8 +12,6 @@
     "ritual_ZN19QWaylandTextInputV311qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
     ],
-    "ritual_ZN19QWaylandTextInputV36d_funcEv": ["address", "address"],
-    "ritual_ZNK19QWaylandTextInputV36d_funcEv": ["address", "address"],
     "ritual_cute_text_input_v3_new": ["address", "address", "address"],
     "ritual_cute_text_input_v3_add": [
       "nothing", "address", "address", "unsigned int", "int"

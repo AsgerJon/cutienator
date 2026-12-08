@@ -383,18 +383,7 @@ bool ritual_ZneRK10QJsonValueRK10QJsonArray(
   return operator!=(*lhs, *rhs);
 }
 
-//  QJsonArray::QJsonArray(QCborContainerPrivate *array)
-extern "C" Q_DECL_EXPORT
-QJsonArray *ritual_ZN10QJsonArrayC1EP21QCborContainerPrivate(
-    QCborContainerPrivate *array) {
-  return new QJsonArray(array);
-}
 
-//  bool QJsonArray::detach(qsizetype reserve)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN10QJsonArray6detachEx(QJsonArray *self, qsizetype reserve) {
-  return self->detach(reserve);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

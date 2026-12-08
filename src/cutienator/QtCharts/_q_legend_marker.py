@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject
+from ..QtCore import QList, QObject
 from . import QLegend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,14 +22,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QFont, QPen
-  from . import QAbstractSeries, QLegendMarkerPrivate
+  from . import QAbstractSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
   QFont = WAIT['QFont']
-  QLegendMarkerPrivate = WAIT['QLegendMarkerPrivate']
   QPen = WAIT['QPen']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,8 +53,8 @@ class QLegendMarker(QObject):
   'setPen', 'brush', 'setBrush', 'isVisible', 'setVisible', 'shape',
   'setShape', 'series', 'clicked', 'hovered', 'labelChanged',
   'labelBrushChanged', 'fontChanged', 'penChanged', 'brushChanged',
-  'visibleChanged', 'shapeChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'visibleChanged', 'shapeChanged'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +69,7 @@ class QLegendMarker(QObject):
   What has no ritual
   ------------------
 
-  4 of the 35 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 35 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -471,39 +470,6 @@ class QLegendMarker(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QLegendMarkerPrivate)
-  @overload(QLegendMarkerPrivate, QObject)
-  @overload(QLegendMarkerPrivate, NoneType)
-  def __init__(
-      self,
-      d: QLegendMarkerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)',
-    which is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#QLegendMarker
-
-    Parameters
-    ----------
-
-    d : QLegendMarkerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)
-    self._noteCreation(QLegendMarker, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,22 +627,4 @@ QList.createSpecialization(
     size='ritual_list_size_QLegendMarker_ptr',
     at='ritual_list_at_QLegendMarker_ptr',
     drop='ritual_list_drop_QLegendMarker_ptr',
-)
-
-
-#  Qt's 'QHash<QGraphicsItem *, QLegendMarker *>', which
-#  'QHash[QGraphicsItem, QLegendMarker]' gives. It is completed here, in the
-#  file of the class whose rituals it has.
-from ..QtWidgets import QGraphicsItem
-QHash.createSpecialization(
-    QGraphicsItem, QLegendMarker, 'address',
-    keyCrossing='address',
-    make='ritual_map_make_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    put='ritual_map_put_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    size='ritual_map_size_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    key='ritual_map_key_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    value='ritual_map_value_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    has='ritual_map_has_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    get='ritual_map_get_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
-    drop='ritual_map_drop_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
 )

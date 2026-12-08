@@ -22,11 +22,6 @@
     "ritual_ZNK23QUntypedPropertyBinding13valueMetaTypeEv": [
       "address", "address"
     ],
-    "ritual_ZN23QUntypedPropertyBindingC1EPv": ["address", "address"],
-    "ritual_get_23QUntypedPropertyBinding1d": ["address", "address"],
-    "ritual_set_23QUntypedPropertyBinding1d": [
-      "nothing", "address", "address"
-    ],
     "ritual_meta_type_QUntypedPropertyBinding": ["address"]
   }
 }

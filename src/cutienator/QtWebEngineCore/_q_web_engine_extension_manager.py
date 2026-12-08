@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,9 +49,8 @@ class QWebEngineExtensionManager(QObject):
   'loadExtension', 'installExtension', 'unloadExtension',
   'uninstallExtension', 'setExtensionEnabled', 'installPath', 'extensions',
   'loadFinished', 'installFinished', 'unloadFinished', 'uninstallFinished',
-  'event'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QWebEngineExtensionManager that Python can read are
-  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  'event'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,14 +61,11 @@ class QWebEngineExtensionManager(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineExtensionManager::~QWebEngineExtensionManager()': the
     destructor: Python never removes a C++ QWebEngineExtensionManager.
-  - Qt's 'writes the data member QtWebEngineCore::ExtensionManager *
-    QWebEngineExtensionManager::d_ptr': a data member of a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 2 not a gap; 2 forbidden.
+  5 of the 22 functions Qt declares: 3 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -161,30 +156,12 @@ class QWebEngineExtensionManager(QObject):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QWebEngineExtensionManager, each read and
-  #  written by rituals of its own. A member that is a value of a class is
-  #  read in place: what reading it gives stands for the member itself, so a
-  #  change made through it changes this object, as in C++. One that cannot
-  #  be changed has no function writing it, and writing it is refused.
-  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d_ptr.GET
-  def _getD_ptr(self) -> Optional[int]:
-    """
-    Reads Qt's data member 'QtWebEngineCore::ExtensionManager *
-    QWebEngineExtensionManager::d_ptr'.
-    """
-    #  reads the data member QtWebEngineCore::ExtensionManager *
-    #      QWebEngineExtensionManager::d_ptr
-    return self.uglySide.call(
-        'ritual_get_26QWebEngineExtensionManager5d_ptr',
-    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -294,34 +271,6 @@ class QWebEngineExtensionManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, d: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QWebEngineExtensionManager::QWebEngineExtensionManager(
-    QtWebEngineCore::ExtensionManager *d)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebengineextensionmanager.html
-
-    Parameters
-    ----------
-
-    d : Optional[int]
-      The address of a 'QtWebEngineCore::ExtensionManager', which no cute
-      class stands for, as a number: an int, passed on as it is. None is
-      passed on as no address.
-    """
-    #  QWebEngineExtensionManager::QWebEngineExtensionManager(
-    #      QtWebEngineCore::ExtensionManager *d)
-    self._noteCreation(QWebEngineExtensionManager, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN26QWebEngineExtensionManagerC1EPN15QtWebEngineCore16Exten'
-        'sionManagerE',
-        d,
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

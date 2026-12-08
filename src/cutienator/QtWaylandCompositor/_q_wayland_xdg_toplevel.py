@@ -53,18 +53,18 @@ class QWaylandXdgToplevel(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgToplevel that has a ritual and that
-  Python can call so far, 47 names in all: 'metaObject', 'tr', 'd_func',
-  'xdgSurface', 'parentToplevel', 'title', 'appId', 'maxSize', 'minSize',
-  'states', 'maximized', 'fullscreen', 'resizing', 'activated',
-  'decorationMode', 'sizeForResize', 'sendConfigure', 'sendClose',
-  'sendMaximized', 'sendUnmaximized', 'sendFullscreen', 'sendResizing',
-  'role', 'fromResource', 'isModal', 'parentToplevelChanged', 'titleChanged',
+  Python can call so far, 44 names in all: 'metaObject', 'tr', 'xdgSurface',
+  'parentToplevel', 'title', 'appId', 'maxSize', 'minSize', 'states',
+  'maximized', 'fullscreen', 'resizing', 'activated', 'decorationMode',
+  'sizeForResize', 'sendConfigure', 'sendClose', 'sendMaximized',
+  'sendUnmaximized', 'sendFullscreen', 'sendResizing', 'role',
+  'fromResource', 'isModal', 'parentToplevelChanged', 'titleChanged',
   'appIdChanged', 'maxSizeChanged', 'minSizeChanged', 'startMove',
   'startResize', 'statesChanged', 'maximizedChanged', 'fullscreenChanged',
   'resizingChanged', 'activatedChanged', 'showWindowMenu', 'setMaximized',
   'unsetMaximized', 'setFullscreen', 'unsetFullscreen', 'setMinimized',
-  'decorationModeChanged', 'modalChanged', 'statesAsInts', 'setModal'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'decorationModeChanged', 'modalChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,16 +73,13 @@ class QWaylandXdgToplevel(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandXdgToplevel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
-    const': takes in Python what 'QWaylandXdgToplevelPrivate
-    *QWaylandXdgToplevel::d_func()' takes.
   - Qt's 'QWaylandXdgToplevel::~QWaylandXdgToplevel()': the destructor:
     Python never removes a C++ QWaylandXdgToplevel.
 
   What has no ritual
   ------------------
 
-  2 of the 55 functions Qt declares: 2 not a gap.
+  6 of the 55 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -515,7 +512,7 @@ class QWaylandXdgToplevel(QObject):
     address = self.uglySide.call(
         'ritual_ZNK19QWaylandXdgToplevel13sizeForResizeERK6QSizeFRK7QPointF'
         '6QFlagsIN2Qt4EdgeEE',
-        self._valueOf(size), self._valueOf(delta, 'QPointF'), edges.value,
+        self._valueOf(size), self._valueOf(delta), edges.value,
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
@@ -528,25 +525,6 @@ class QWaylandXdgToplevel(QObject):
     """
     #  bool QWaylandXdgToplevel::isModal() const
     return self.uglySide.call('ritual_ZNK19QWaylandXdgToplevel7isModalEv')
-
-  def statesAsInts(self) -> QList[int]:
-    """
-    Calls Qt's 'QList<int> QWaylandXdgToplevel::statesAsInts() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#statesAsInts
-
-    Returns
-    -------
-
-    QList[int]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  QList<int> QWaylandXdgToplevel::statesAsInts() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QWaylandXdgToplevel12statesAsIntsEv',
-    )
-    return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,22 +572,6 @@ class QWaylandXdgToplevel(QObject):
     """
     #  void QWaylandXdgToplevel::setMinimized()
     self.uglySide.call('ritual_ZN19QWaylandXdgToplevel12setMinimizedEv')
-
-  @overload(bool)
-  def setModal(self, newModal: bool) -> None:
-    """
-    Calls Qt's 'void QWaylandXdgToplevel::setModal(bool newModal)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#setModal
-
-    Parameters
-    ----------
-
-    newModal : bool
-      Passed on as it is.
-    """
-    #  void QWaylandXdgToplevel::setModal(bool newModal)
-    self.uglySide.call('ritual_ZN19QWaylandXdgToplevel8setModalEb', newModal)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,22 +639,6 @@ class QWaylandXdgToplevel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QWaylandXdgToplevelPrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
-    return self.uglySide.call('ritual_ZN19QWaylandXdgToplevel6d_funcEv')
 
   @overload(QSize, QList[State])
   def sendConfigure(self, size: QSize, states: QList[State]) -> int:

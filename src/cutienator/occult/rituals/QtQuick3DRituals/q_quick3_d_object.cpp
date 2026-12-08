@@ -369,26 +369,8 @@ QString *ritual_ZN14QQuick3DObject2trEPKcS1_i(
   return new QString(QQuick3DObject::tr(s, c, n));
 }
 
-//  QQuick3DObjectPrivate *QQuick3DObject::d_func()
-extern "C" Q_DECL_EXPORT
-QQuick3DObjectPrivate *ritual_ZN14QQuick3DObject6d_funcEv(
-    QQuick3DObject *self) {
-  return self->d_func();
-}
 
-//  const QQuick3DObjectPrivate *QQuick3DObject::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQuick3DObjectPrivate *ritual_ZNK14QQuick3DObject6d_funcEv(
-    const QQuick3DObject *self) {
-  return self->d_func();
-}
 
-//  void QQuick3DObject::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QQuick3DObject24qt_qmlMarker_uncreatableEv(
-    QQuick3DObject *self) {
-  self->qt_qmlMarker_uncreatable();
-}
 
 //  QQuick3DObject::QQuick3DObject(QQuick3DObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -462,14 +444,6 @@ void ritual_ZN14QQuick3DObject12stateChangedEv(QQuick3DObject *self) {
   self->stateChanged();
 }
 
-//  QSSGRenderGraphObject
-//      *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)
-extern "C" Q_DECL_EXPORT
-QSSGRenderGraphObject *ritual_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGraphObject(
-    QQuick3DObject *self,
-    QSSGRenderGraphObject *node) {
-  return self->updateSpatialNode(node);
-}
 
 //  void QQuick3DObject::markAllDirty()
 extern "C" Q_DECL_EXPORT
@@ -486,14 +460,6 @@ void ritual_ZN14QQuick3DObject10itemChangeENS_10ItemChangeERKNS_14ItemChangeData
   self->itemChange(a0, *a1);
 }
 
-//  QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd, QQuick3DObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QQuick3DObject *ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_(
-    QQuick3DObjectPrivate *dd,
-    QQuick3DObject *parent) {
-  return new CuteQQuick3DObject(*dd, parent);
-}
 
 //  void QQuick3DObject::classBegin()
 extern "C" Q_DECL_EXPORT

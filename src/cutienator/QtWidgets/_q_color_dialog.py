@@ -45,12 +45,12 @@ class QColorDialog(QDialog):
   -----------
 
   Every function of Qt's QColorDialog that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
-  'setCurrentColor', 'currentColor', 'selectedColor', 'setOption',
-  'testOption', 'setOptions', 'options', 'open', 'setVisible', 'getColor',
-  'customCount', 'customColor', 'setCustomColor', 'standardColor',
-  'setStandardColor', 'currentColorChanged', 'colorSelected', 'changeEvent',
-  'done'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'setCurrentColor',
+  'currentColor', 'selectedColor', 'setOption', 'testOption', 'setOptions',
+  'options', 'open', 'setVisible', 'getColor', 'customCount', 'customColor',
+  'setCustomColor', 'standardColor', 'setStandardColor',
+  'currentColorChanged', 'colorSelected', 'changeEvent', 'done'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,15 +59,13 @@ class QColorDialog(QDialog):
     inner workings.
   - Qt's 'int QColorDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QColorDialogPrivate *QColorDialog::d_func() const': takes in
-    Python what 'QColorDialogPrivate *QColorDialog::d_func()' takes.
   - Qt's 'QColorDialog::~QColorDialog()': the destructor: Python never
     removes a C++ QColorDialog.
 
   What has no ritual
   ------------------
 
-  4 of the 32 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 32 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -616,22 +614,6 @@ class QColorDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QColorDialogPrivate *QColorDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qcolordialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QColorDialogPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QColorDialogPrivate *QColorDialog::d_func()
-    return self.uglySide.call('ritual_ZN12QColorDialog6d_funcEv')
-
   @overload(QObject, str)
   @overload(QObject, NoneType)
   @overload(NoneType, str)
@@ -656,7 +638,7 @@ class QColorDialog(QDialog):
     #  void QColorDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN12QColorDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(QColor)

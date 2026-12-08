@@ -23,13 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional
 
   from ..QtCore import QMetaObject
-  from . import QDBusConnection, QDBusInterfacePrivate
+  from . import QDBusConnection
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusConnection = WAIT['QDBusConnection']
-  QDBusInterfacePrivate = WAIT['QDBusInterfacePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -216,29 +215,6 @@ class QDBusInterface(QDBusAbstractInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QDBusInterfacePrivate)
-  @overload(NoneType)
-  def __init__(self, p: Optional[QDBusInterfacePrivate]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QDBusInterface::QDBusInterface(QDBusInterfacePrivate *p)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusinterface.html#QDBusInterface
-
-    Parameters
-    ----------
-
-    p : Optional[QDBusInterfacePrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QDBusInterface::QDBusInterface(QDBusInterfacePrivate *p)
-    self._noteCreation(QDBusInterface, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN14QDBusInterfaceC1EP21QDBusInterfacePrivate',
-        self._addressOf(p),
-    ))
-
   @overload(str, str)
   @overload(str, str, str)
   @overload(str, str, str, QDBusConnection)
@@ -293,7 +269,7 @@ class QDBusInterface(QDBusAbstractInterface):
         'ritual_ZN14QDBusInterfaceC1ERK7QStringS2_S2_RK15QDBusConnectionP7Q'
         'Object',
         service, path, interface, self._valueOf(connection),
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,21 +291,3 @@ class QDBusInterface(QDBusAbstractInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def d_func(self) -> Optional[QDBusInterfacePrivate]:
-    """
-    Calls Qt's 'QDBusInterfacePrivate *QDBusInterface::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdbusinterface.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDBusInterfacePrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDBusInterfacePrivate *QDBusInterface::d_func()
-    address = self.uglySide.call('ritual_ZN14QDBusInterface6d_funcEv')
-    from . import QDBusInterfacePrivate
-    return QDBusInterfacePrivate._cuteAt(address)

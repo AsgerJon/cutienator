@@ -4,8 +4,9 @@ TestStubsByHandG03QtCore tests the functions of QtCore written by hand on
 QFutureInterfaceBase.setContinuation and QProcess.setChildProcessModifier,
 the pairs of QArrayData.reallocateUnaligned and of QUrlQuery.queryItems and
 setQueryItems, and the references to pointers of
-QAbstractConcatenable.convertFromAscii, convertFromUtf8 and
-QBasicReadWriteLock.fastTryLockForRead, fastTryLockForWrite. They run
+QAbstractConcatenable.convertFromAscii and convertFromUtf8 (those of
+QBasicReadWriteLock, protected and of private API, are taken out since
+2026-12-08). They run
 against the real target files. Where a check stands on a ritual written by
 hand on 2026-12-06, which the target files here do not have yet, it is
 skipped, saying so: the four horsemen build them.
@@ -67,53 +68,6 @@ class TestStubsByHandG03QtCore(BaseTest):
                     'run: %s' % str(missing)[:120])
 
   #  QBasicReadWriteLock
-
-  def test_fast_try_lock_for_read(self) -> None:
-    """Readers join a lock held for reading; the state comes back."""
-    from cutienator.QtCore import QBasicReadWriteLock
-    lock = QBasicReadWriteLock()
-    self.assertEqual(lock.fastTryLockForRead(None), (True, None))
-    #  Seen as free, but held by one reader: Qt writes the state it found.
-    self.assertEqual(lock.fastTryLockForRead(None), (False, 1))
-    self.assertEqual(lock.fastTryLockForRead(1), (True, 1))
-    self.assertEqual(lock.fastTryLockForWrite(None), (False, 0x11))
-    lock.unlock()
-    lock.unlock()
-    self.assertEqual(lock.fastTryLockForRead(0), (True, None))
-    lock.unlock()
-
-  def test_fast_try_lock_for_write(self) -> None:
-    """A writer takes only a free lock."""
-    from cutienator.QtCore import QBasicReadWriteLock
-    lock = QBasicReadWriteLock()
-    self.assertEqual(lock.fastTryLockForWrite(None), (True, None))
-    self.assertEqual(lock.fastTryLockForWrite(None), (False, 2))
-    self.assertEqual(lock.fastTryLockForRead(2), (False, 2))
-    #  A state not free: Qt does not try, and writes nothing.
-    self.assertEqual(lock.fastTryLockForWrite(2), (False, 2))
-    lock.unlock()
-    self.assertEqual(lock.fastTryLockForWrite(None), (True, None))
-    lock.unlock()
-
-  def test_fast_try_lock_refusals(self) -> None:
-    """A number no address can be never reaches C++."""
-    from cutienator.QtCore import QBasicReadWriteLock
-    lock = QBasicReadWriteLock()
-    for number in (-1, 1 << (8 * ctypes.sizeof(ctypes.c_void_p))):
-      with self.assertRaises(OverflowError):
-        lock.fastTryLockForRead(number)
-      with self.assertRaises(OverflowError):
-        lock.fastTryLockForWrite(number)
-    with self.assertRaises(TypeError):
-      lock.fastTryLockForRead('free')
-    #  A bool is no pointer, though worktoy takes it where an int goes.
-    for flag in (True, False):
-      with self.assertRaises(TypeError):
-        lock.fastTryLockForRead(flag)
-      with self.assertRaises(TypeError):
-        lock.fastTryLockForWrite(flag)
-    self.assertEqual(lock.fastTryLockForWrite(None), (True, None))
-    lock.unlock()
 
   #  QAbstractConcatenable
 
@@ -351,22 +305,24 @@ class TestStubsByHandG03QtCore(BaseTest):
       future.runContinuation()
     future.cleanContinuation()
 
-  def test_continuation_linked_to_a_future(self) -> None:
-    """The data of the next future is linked, so cancelChain reaches
-    it."""
+  def test_continuation_data_as_an_address(self) -> None:
+    """The data of the next future is taken as Qt's 'void *' is, an
+    address or None (since 2026-12-08: Qt keeps that data in its private
+    member 'd'); what no address can be, and 'Unknown' with data given,
+    never reach C++."""
     from cutienator.QtCore import QFutureInterfaceBase
     kind = QFutureInterfaceBase.ContinuationType
     future = QFutureInterfaceBase()
-    following = QFutureInterfaceBase()
-    future.reportStarted()
-    following.reportStarted()
     function = _Counted()
-    self._orSkip(lambda: future.setContinuation(
-        function, following.d, kind.Then))
-    following.cancelChain()
-    self.assertTrue(future.isCanceled())
     with self.assertRaises(ValueError):
-      future.setContinuation(function, following.d, kind.Unknown)
+      future.setContinuation(function, 1, kind.Unknown)
+    for wrong in (True, 'data', 1.5, QFutureInterfaceBase()):
+      with self.assertRaises(TypeError):
+        future.setContinuation(function, wrong, kind.Then)
+    for wrong in (-1, 1 << 70):
+      with self.assertRaises(OverflowError):
+        future.setContinuation(function, wrong, kind.Then)
+    self._orSkip(lambda: future.setContinuation(function, 0, kind.Then))
     future.cleanContinuation()
 
   def test_continuation_with_a_context(self) -> None:

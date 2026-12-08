@@ -19,61 +19,12 @@
 #include <QtCore/QUtf8StringView>
 #include <chrono>
 
-//  void QDebug::putUcs4(uint ucs4)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug7putUcs4Ej(QDebug *self, uint ucs4) {
-  self->putUcs4(ucs4);
-}
 
-//  void QDebug::putString(const QChar *begin, size_t length)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug9putStringEPK5QCharm(
-    QDebug *self,
-    const QChar *begin,
-    size_t length) {
-  self->putString(begin, length);
-}
 
-//  void QDebug::putByteArray(const char *begin, size_t length, Latin1Content
-//      content)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug12putByteArrayEPKcmNS_13Latin1ContentE(
-    QDebug *self,
-    const char *begin,
-    size_t length,
-    QDebug::Latin1Content content) {
-  self->putByteArray(begin, length, content);
-}
 
-//  void QDebug::putTimeUnit(qint64 num, qint64 den)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug11putTimeUnitExx(QDebug *self, qint64 num, qint64 den) {
-  self->putTimeUnit(num, den);
-}
 
-//  void QDebug::putInt128(const void *i)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug9putInt128EPKv(QDebug *self, const void *i) {
-  self->putInt128(i);
-}
 
-//  void QDebug::putUInt128(const void *i)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug10putUInt128EPKv(QDebug *self, const void *i) {
-  self->putUInt128(i);
-}
 
-//  void QDebug::putQtOrdering(QtOrderingPrivate::QtOrderingTypeFlag flags,
-//      Qt::partial_ordering order)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug13putQtOrderingE6QFlagsIN17QtOrderingPrivate14QtOrderingTypeEEN2Qt16partial_orderingE(
-    QDebug *self,
-    int flags,
-    const Qt::partial_ordering *order) {
-  self->putQtOrdering(
-      QFlags<QtOrderingPrivate::QtOrderingType>::fromInt(flags),
-      *order);
-}
 
 //  QDebug::QDebug(QIODevice *device)
 extern "C" Q_DECL_EXPORT
@@ -405,40 +356,8 @@ QDebug *ritual_ZN6QDebuglsE22QTextStreamManipulator(
   return &(self->operator<<(*m));
 }
 
-//  QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)
-extern "C" Q_DECL_EXPORT
-QString *ritual_ZN6QDebug12toStringImplEPFvRS_PKvES2_(
-    void *s,
-    const void *obj) {
-  return new QString(
-      QDebug::toStringImpl(
-          reinterpret_cast<QDebug::StreamTypeErased>(s),
-          obj));
-}
 
-//  QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void *obj)
-extern "C" Q_DECL_EXPORT
-QByteArray *ritual_ZN6QDebug11toBytesImplEPFvRS_PKvES2_(
-    void *s,
-    const void *obj) {
-  return new QByteArray(
-      QDebug::toBytesImpl(
-          reinterpret_cast<QDebug::StreamTypeErased>(s),
-          obj));
-}
 
-//  QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char *what,
-//      size_t n, StreamTypeErased *ops, const void **data)
-extern "C" Q_DECL_EXPORT
-QDebug *ritual_ZN6QDebug20putTupleLikeImplImplEPKcS1_mPPFvRS_PKvEPS4_(
-    QDebug *self,
-    const char *ns,
-    const char *what,
-    size_t n,
-    QDebug::StreamTypeErased *ops,
-    const void **data) {
-  return &(self->putTupleLikeImplImpl(ns, what, n, ops, data));
-}
 
 //  static QString QDebug::toString<int>(const int &object)
 extern "C" Q_DECL_EXPORT
@@ -559,17 +478,7 @@ QDebug *ritual_ZlsIN2Qt15strong_orderingELb1EE6QDebugS2_T_(QDebug *self, const Q
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-//  reads the data member struct Stream * QDebug::stream
-extern "C" Q_DECL_EXPORT
-struct QDebug::Stream *ritual_get_6QDebug6stream(QDebug *self) {
-  return self->stream;
-}
 
-//  writes the data member struct Stream * QDebug::stream
-extern "C" Q_DECL_EXPORT
-void ritual_set_6QDebug6stream(QDebug *self, struct QDebug::Stream *value) {
-  self->stream = value;
-}
 
 //  Added by hand on 2026-12-06, for QDebug.toString and QDebug.toBytes:
 //  Qt's templates 'static QString toString<T>(const T &object)' and

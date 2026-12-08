@@ -34,9 +34,6 @@
     "ritual_ZngRK6QPoint": ["address", "address"],
     "ritual_ZdvRK6QPointd": ["address", "address", "double"],
     "ritual_ZNK6QPoint8toPointFEv": ["address", "address"],
-    "ritual_ZN6QPointC1EN9QtPrivate16QCheckedIntegers11QCheckedIntIiNS1_13SafeCheckImplIiEENS1_18AssertReportPolicyEEES6_": [
-      "address", "address", "address"
-    ],
     "ritual_ZN6QPointD1Ev": ["nothing", "address"],
     "ritual_list_make_QPoint": ["address"],
     "ritual_list_add_QPoint": ["nothing", "address", "address"],

@@ -24,9 +24,6 @@
     "ritual_ZN26QWebSocketHandshakeOptions15setSubprotocolsERK5QListI7QStringE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK26QWebSocketHandshakeOptions6equalsERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_ZeqRK26QWebSocketHandshakeOptionsS1_": [
       "bool", "address", "address"
     ],

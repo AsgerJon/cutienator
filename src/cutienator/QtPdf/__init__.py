@@ -17,17 +17,13 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QPdfDocumentRenderOptions',
-    'QPdfLinkPrivate',
-    'QPdfSelectionPrivate',
     'QPdfDocument',
     'QPdfBookmarkModel',
-    'QPdfFile',
     'QPdfLink',
     'QPdfLinkModel',
     'QPdfPageRenderer',
     'QPdfSearchModel',
     'QPdfSelection',
-    'QPdfLinkModelPrivate',
     'QPdfPageNavigator',
 )
 
@@ -35,34 +31,26 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_pdf_document_render_options import QPdfDocumentRenderOptions
-  from ._q_pdf_link_private import QPdfLinkPrivate
-  from ._q_pdf_selection_private import QPdfSelectionPrivate
   from ._q_pdf_document import QPdfDocument
   from ._q_pdf_bookmark_model import QPdfBookmarkModel
-  from ._q_pdf_file import QPdfFile
   from ._q_pdf_link import QPdfLink
   from ._q_pdf_link_model import QPdfLinkModel
   from ._q_pdf_page_renderer import QPdfPageRenderer
   from ._q_pdf_search_model import QPdfSearchModel
   from ._q_pdf_selection import QPdfSelection
-  from ._q_pdf_link_model_private import QPdfLinkModelPrivate
   from ._q_pdf_page_navigator import QPdfPageNavigator
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QPdfDocumentRenderOptions': '_q_pdf_document_render_options',
-      'QPdfLinkPrivate': '_q_pdf_link_private',
-      'QPdfSelectionPrivate': '_q_pdf_selection_private',
       'QPdfDocument': '_q_pdf_document',
       'QPdfBookmarkModel': '_q_pdf_bookmark_model',
-      'QPdfFile': '_q_pdf_file',
       'QPdfLink': '_q_pdf_link',
       'QPdfLinkModel': '_q_pdf_link_model',
       'QPdfPageRenderer': '_q_pdf_page_renderer',
       'QPdfSearchModel': '_q_pdf_search_model',
       'QPdfSelection': '_q_pdf_selection',
-      'QPdfLinkModelPrivate': '_q_pdf_link_model_private',
       'QPdfPageNavigator': '_q_pdf_page_navigator',
   }
   #  The name each class of the part goes by where it is not the

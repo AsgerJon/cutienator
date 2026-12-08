@@ -625,18 +625,7 @@ QString *ritual_ZN9QSaveFile2trEPKcS1_i(
   return new QString(QSaveFile::tr(s, c, n));
 }
 
-//  QSaveFilePrivate *QSaveFile::d_func()
-extern "C" Q_DECL_EXPORT
-QSaveFilePrivate *ritual_ZN9QSaveFile6d_funcEv(QSaveFile *self) {
-  return self->d_func();
-}
 
-//  const QSaveFilePrivate *QSaveFile::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSaveFilePrivate *ritual_ZNK9QSaveFile6d_funcEv(
-    const QSaveFile *self) {
-  return self->d_func();
-}
 
 //  QSaveFile::QSaveFile(QObject *parent)
 extern "C" Q_DECL_EXPORT

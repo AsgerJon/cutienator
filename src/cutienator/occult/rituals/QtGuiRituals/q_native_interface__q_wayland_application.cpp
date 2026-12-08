@@ -4,6 +4,7 @@
 #if QT_CONFIG(wayland) || defined(Q_QDOC)
 #include <QtGui/qguiapplication.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QNativeInterface::QWaylandApplication that Python can take functions over in. Every QNativeInterface::QWaylandApplication
 //  Python makes is one. Each function below asks the Python
@@ -106,12 +107,12 @@ public:
   //  wl_display *QNativeInterface::QWaylandApplication::display() const
   wl_display *display() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall0 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_display *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_display *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -120,12 +121,12 @@ public:
   //      const
   wl_compositor *compositor() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall1 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_compositor *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall1 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_compositor *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -133,12 +134,12 @@ public:
   //  wl_seat *QNativeInterface::QWaylandApplication::seat() const
   wl_seat *seat() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall2 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_seat *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall2 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_seat *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -146,12 +147,12 @@ public:
   //  wl_keyboard *QNativeInterface::QWaylandApplication::keyboard() const
   wl_keyboard *keyboard() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall3 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_keyboard *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall3 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_keyboard *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -159,12 +160,12 @@ public:
   //  wl_pointer *QNativeInterface::QWaylandApplication::pointer() const
   wl_pointer *pointer() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall4 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall4>(taken[4]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_pointer *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall4 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_pointer *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -172,12 +173,12 @@ public:
   //  wl_touch *QNativeInterface::QWaylandApplication::touch() const
   wl_touch *touch() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall5 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_touch *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall5 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_touch *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -185,12 +186,12 @@ public:
   //  uint QNativeInterface::QWaylandApplication::lastInputSerial() const
   uint lastInputSerial() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall6 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall6>(taken[6]);
-      uint given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall6 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall6>(taken[6]);
+      uint cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return uint();
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -198,12 +199,12 @@ public:
   //  wl_seat *QNativeInterface::QWaylandApplication::lastInputSeat() const
   wl_seat *lastInputSeat() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall7 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall7>(taken[7]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<wl_seat *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall7 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<wl_seat *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
 
@@ -213,12 +214,12 @@ public:
   //      const
   xkb_context *xkbContext() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQNativeInterface_QWaylandApplicationCall8 call = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall8>(taken[8]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<xkb_context *>(given);
+      int cuteHandled = 0;
+      CuteQNativeInterface_QWaylandApplicationCall8 cuteCall = reinterpret_cast<CuteQNativeInterface_QWaylandApplicationCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<xkb_context *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(xkbcommon)
 #endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
@@ -311,16 +312,6 @@ bool ritual_take_QNativeInterface_QWaylandApplication(
     void *call) {
   return static_cast<CuteQNativeInterface_QWaylandApplication *>(self)->take(key, call);
 }
-
-#endif  // QT_CONFIG(wayland) || defined(Q_QDOC)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(wayland) || defined(Q_QDOC)
 
 //  the QMetaType of QNativeInterface::QWaylandApplication, as
 //      QMetaType::fromType gives it

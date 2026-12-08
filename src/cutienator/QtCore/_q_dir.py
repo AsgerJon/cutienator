@@ -20,12 +20,7 @@ from . import QFileDevice, QList, QStringList, Qt
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QChar, QDirPrivate, QFileInfo
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QDirPrivate = WAIT['QDirPrivate']
+  from . import QChar, QFileInfo
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,7 +40,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDir that has a ritual and that Python can call so
-  far, 64 names in all: 'swap', 'setPath', 'path', 'absolutePath',
+  far, 63 names in all: 'swap', 'setPath', 'path', 'absolutePath',
   'canonicalPath', 'filesystemPath', 'filesystemAbsolutePath',
   'filesystemCanonicalPath', 'setSearchPaths', 'addSearchPath',
   'searchPaths', 'dirName', 'filePath', 'absoluteFilePath',
@@ -57,8 +52,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
   'isAbsolutePath', 'isRelative', 'isAbsolute', 'makeAbsolute', 'remove',
   'rename', 'drives', 'listSeparator', 'separator', 'setCurrent', 'current',
   'currentPath', 'home', 'homePath', 'root', 'rootPath', 'temp', 'tempPath',
-  'match', 'cleanPath', 'refresh', '__eq__', '__ne__', 'd_func'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  'match', 'cleanPath', 'refresh', '__eq__', '__ne__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +64,11 @@ class QDir(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QDir &QDir::operator=(QDir &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'const QDirPrivate *QDir::d_func() const': takes in Python what
-    'QDirPrivate *QDir::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 80 functions Qt declares: 4 a template.
+  7 of the 80 functions Qt declares: 4 a template; 3 not a gap.
 
   What to expect
   --------------
@@ -1510,26 +1503,6 @@ class QDir(CuteMixin, metaclass=MetaCute):
         path, nameFilter, sort.value, filter.value,
     ))
 
-  @overload(QDirPrivate)
-  def __init__(self, d: QDirPrivate) -> None:
-    """
-    Notes what was given, for Qt's 'QDir::QDir(QDirPrivate &d)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdir.html#QDir
-
-    Parameters
-    ----------
-
-    d : QDirPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  QDir::QDir(QDirPrivate &d)
-    self._noteCreation(QDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d),
-    ))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1656,21 +1629,3 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  void QDir::refresh() const
     self.uglySide.call('ritual_ZNK4QDir7refreshEv')
-
-  def d_func(self) -> Optional[QDirPrivate]:
-    """
-    Calls Qt's 'QDirPrivate *QDir::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdir.html#d_func
-
-    Returns
-    -------
-
-    Optional[QDirPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QDirPrivate *QDir::d_func()
-    address = self.uglySide.call('ritual_ZN4QDir6d_funcEv')
-    from . import QDirPrivate
-    return QDirPrivate._cuteAt(address)

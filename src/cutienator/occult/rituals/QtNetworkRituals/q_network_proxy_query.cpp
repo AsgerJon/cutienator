@@ -5,6 +5,7 @@
 #include <QtNetwork/qnetworkproxy.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qmetatype.h>
 
 //  QNetworkProxyQuery::QNetworkProxyQuery()
 extern "C" Q_DECL_EXPORT
@@ -187,16 +188,6 @@ void ritual_ZN18QNetworkProxyQuery6setUrlERK4QUrl(
     const QUrl *url) {
   self->setUrl(*url);
 }
-
-#endif  // !defined(QT_NO_NETWORKPROXY)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if !defined(QT_NO_NETWORKPROXY)
 
 //  the QMetaType of QNetworkProxyQuery, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

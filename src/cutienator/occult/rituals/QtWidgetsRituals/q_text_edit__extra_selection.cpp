@@ -4,26 +4,10 @@
 #if QT_CONFIG(textedit)
 #if QT_CONFIG(textedit)
 #include <QtWidgets/qtextedit.h>
-
-//  QTextEdit::ExtraSelection::~ExtraSelection()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTextEdit14ExtraSelectionD1Ev(
-    QTextEdit::ExtraSelection *self) {
-  delete self;
-}
-
-#endif  // QT_CONFIG(textedit)
-#endif  // QT_CONFIG(textedit)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(textedit)
-#if QT_CONFIG(textedit)
 #include <QtGui/qtextcursor.h>
 #include <QtGui/qtextformat.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QTextEdit::ExtraSelection::ExtraSelection()
 extern "C" Q_DECL_EXPORT
@@ -37,6 +21,13 @@ extern "C" Q_DECL_EXPORT
 QTextEdit::ExtraSelection *ritual_ZN9QTextEdit14ExtraSelectionC1ERKS0_(
     const QTextEdit::ExtraSelection *other) {
   return new QTextEdit::ExtraSelection(*other);
+}
+
+//  QTextEdit::ExtraSelection::~ExtraSelection()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QTextEdit14ExtraSelectionD1Ev(
+    QTextEdit::ExtraSelection *self) {
+  delete self;
 }
 
 //  reads the data member QTextCursor QTextEdit::ExtraSelection::cursor
@@ -67,6 +58,13 @@ void ritual_set_9QTextEdit14ExtraSelection6format(
     QTextEdit::ExtraSelection *self,
     const QTextCharFormat *value) {
   self->format = *value;
+}
+
+//  the QMetaType of QTextEdit::ExtraSelection, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextEdit_ExtraSelection() {
+  return new QMetaType(QMetaType::fromType<QTextEdit::ExtraSelection>());
 }
 
 //  QList<QTextEdit::ExtraSelection>::QList()
@@ -105,25 +103,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextEdit__ExtraSelection(
     QList<QTextEdit::ExtraSelection> *self) {
   delete self;
-}
-
-#endif  // QT_CONFIG(textedit)
-#endif  // QT_CONFIG(textedit)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(textedit)
-#if QT_CONFIG(textedit)
-
-//  the QMetaType of QTextEdit::ExtraSelection, as QMetaType::fromType gives
-//      it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QTextEdit_ExtraSelection() {
-  return new QMetaType(QMetaType::fromType<QTextEdit::ExtraSelection>());
 }
 
 //  the QMetaType of QList<QTextEdit::ExtraSelection>, as QMetaType::fromType

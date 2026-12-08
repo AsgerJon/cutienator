@@ -30,15 +30,6 @@
     "ritual_ZN13Qt3DAnimation16QSkeletonMapping15skeletonChangedEPN8Qt3DCore17QAbstractSkeletonE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation16QSkeletonMappingC1ERNS_23QSkeletonMappingPrivateEPN8Qt3DCore5QNodeE": [
-      "address", "address", "address"
-    ],
-    "ritual_ZN13Qt3DAnimation16QSkeletonMapping6d_funcEv": [
-      "address", "address"
-    ],
-    "ritual_ZNK13Qt3DAnimation16QSkeletonMapping6d_funcEv": [
-      "address", "address"
-    ],
     "ritual_take_Qt3DAnimation_QSkeletonMapping": [
       "bool", "address", "chars", "address"
     ],

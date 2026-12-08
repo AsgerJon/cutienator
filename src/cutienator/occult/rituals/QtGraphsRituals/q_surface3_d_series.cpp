@@ -8,9 +8,11 @@
 #include <QtCore/qpoint.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qcolor.h>
+#include <QtGraphs/qsurfacedataitem.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtGraphs/QSurface3DSeries>
 
 //  A QSurface3DSeries that Python can take functions over in. Every QSurface3DSeries
@@ -92,10 +94,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall0 call = reinterpret_cast<CuteQSurface3DSeriesCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall0 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -105,10 +107,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall1 call = reinterpret_cast<CuteQSurface3DSeriesCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall1 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -118,10 +120,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall2 call = reinterpret_cast<CuteQSurface3DSeriesCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall2 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -131,10 +133,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall3 call = reinterpret_cast<CuteQSurface3DSeriesCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall3 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -144,10 +146,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall4 call = reinterpret_cast<CuteQSurface3DSeriesCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall4 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -157,10 +159,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall5 call = reinterpret_cast<CuteQSurface3DSeriesCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall5 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -170,10 +172,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSurface3DSeriesCall6 call = reinterpret_cast<CuteQSurface3DSeriesCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSurface3DSeriesCall6 cuteCall = reinterpret_cast<CuteQSurface3DSeriesCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -261,27 +263,6 @@ QString *ritual_ZN16QSurface3DSeries2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QSurface3DSeries::tr(s, c, n));
-}
-
-//  QSurface3DSeriesPrivate *QSurface3DSeries::d_func()
-extern "C" Q_DECL_EXPORT
-QSurface3DSeriesPrivate *ritual_ZN16QSurface3DSeries6d_funcEv(
-    QSurface3DSeries *self) {
-  return self->d_func();
-}
-
-//  const QSurface3DSeriesPrivate *QSurface3DSeries::d_func() const
-extern "C" Q_DECL_EXPORT
-const QSurface3DSeriesPrivate *ritual_ZNK16QSurface3DSeries6d_funcEv(
-    const QSurface3DSeries *self) {
-  return self->d_func();
-}
-
-//  void QSurface3DSeries::qt_qmlMarker_uncreatable()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QSurface3DSeries24qt_qmlMarker_uncreatableEv(
-    QSurface3DSeries *self) {
-  self->qt_qmlMarker_uncreatable();
 }
 
 //  QSurface3DSeries::QSurface3DSeries(QObject *parent)
@@ -443,7 +424,7 @@ bool ritual_ZNK16QSurface3DSeries13rowsSanitizedEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSurface3DSeries12setDataArrayERK5QListIS0_I16QSurfaceDataItemEE(
     QSurface3DSeries *self,
-    const QSurfaceDataArray *newDataArray) {
+    const QList<QList<QSurfaceDataItem>> *newDataArray) {
   self->setDataArray(*newDataArray);
 }
 
@@ -463,9 +444,9 @@ void ritual_ZN16QSurface3DSeries10clearArrayEv(QSurface3DSeries *self) {
 
 //  const QSurfaceDataArray &QSurface3DSeries::dataArray() const
 extern "C" Q_DECL_EXPORT
-const QSurfaceDataArray *ritual_ZNKR16QSurface3DSeries9dataArrayEv(
+QList<QList<QSurfaceDataItem>> *ritual_ZNKR16QSurface3DSeries9dataArrayEv(
     const QSurface3DSeries *self) {
-  return &(self->dataArray());
+  return new QList<QList<QSurfaceDataItem>>(self->dataArray());
 }
 
 //  void QSurface3DSeries::setAxisX(QValue3DAxis *axis)
@@ -591,7 +572,7 @@ void ritual_ZN16QSurface3DSeries21wireframeColorChangedE6QColor(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSurface3DSeries16dataArrayChangedERK5QListIS0_I16QSurfaceDataItemEE(
     QSurface3DSeries *self,
-    const QSurfaceDataArray *array) {
+    const QList<QList<QSurfaceDataItem>> *array) {
   self->dataArrayChanged(*array);
 }
 
@@ -633,15 +614,6 @@ void ritual_ZN16QSurface3DSeries12axisZChangedEP12QValue3DAxis(
     QSurface3DSeries *self,
     QValue3DAxis *axis) {
   self->axisZChanged(axis);
-}
-
-//  QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate &d, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-QSurface3DSeries *ritual_ZN16QSurface3DSeriesC1ER23QSurface3DSeriesPrivateP7QObject(
-    QSurface3DSeriesPrivate *d,
-    QObject *parent) {
-  return new CuteQSurface3DSeries(*d, parent);
 }
 
 //  a Python function taken by a CuteQSurface3DSeries, for the function named
@@ -696,16 +668,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSurface3DSeries_ptr(QList<QSurface3DSeries *> *self) {
   delete self;
 }
-
-#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
 
 //  the QMetaType of QList<QSurface3DSeries *>, as QMetaType::fromType gives
 //      it

@@ -498,7 +498,7 @@ class QState(QAbstractState):
     #      char *signal, QAbstractState *target)
     address = self.uglySide.call(
         'ritual_ZN6QState13addTransitionEPK7QObjectPKcP14QAbstractState',
-        self._addressOf(sender, 'QObject'), self._bytesOf(signal),
+        self._addressOf(sender), self._bytesOf(signal),
         self._addressOf(target),
     )
     from . import QSignalTransition
@@ -596,8 +596,7 @@ class QState(QAbstractState):
     #      QVariant &value)
     self.uglySide.call(
         'ritual_ZN6QState14assignPropertyEP7QObjectPKcRK8QVariant',
-        self._addressOf(object, 'QObject'), self._bytesOf(name),
-        self._valueOf(value),
+        self._addressOf(object), self._bytesOf(name), self._valueOf(value),
     )
 
   def finished(self) -> None:
@@ -715,22 +714,6 @@ class QState(QAbstractState):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QState5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QStatePrivate *QState::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstate.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QStatePrivate *', as a number; None when
-      Qt gave back no address.
-    """
-    #  QStatePrivate *QState::d_func()
-    return self.uglySide.call('ritual_ZN6QState6d_funcEv')
 
   def bindableChildMode(self) -> QBindable:
     """

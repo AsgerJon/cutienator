@@ -253,7 +253,7 @@ class QLidReading(QSensorReading):
     #  QLidReading::QLidReading(QObject *parent)
     self._noteCreation(QLidReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN11QLidReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

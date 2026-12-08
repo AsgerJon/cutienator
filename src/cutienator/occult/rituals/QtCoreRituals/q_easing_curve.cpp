@@ -7,6 +7,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QEasingCurve::QEasingCurve(Type type)
 extern "C" Q_DECL_EXPORT
@@ -220,42 +221,6 @@ bool ritual_ZneRK12QEasingCurveS1_(
   return operator!=(*lhs, *rhs);
 }
 #endif  // !QT_CORE_REMOVED_SINCE(6, 8)
-
-#endif  // QT_CONFIG(easingcurve)
-#endif  // QT_CONFIG(easingcurve)
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#if QT_CONFIG(easingcurve)
-#if QT_CONFIG(easingcurve)
-
-//  reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr
-extern "C" Q_DECL_EXPORT
-QEasingCurvePrivate *ritual_get_12QEasingCurve5d_ptr(QEasingCurve *self) {
-  return self->d_ptr;
-}
-
-//  writes the data member QEasingCurvePrivate * QEasingCurve::d_ptr
-extern "C" Q_DECL_EXPORT
-void ritual_set_12QEasingCurve5d_ptr(
-    QEasingCurve *self,
-    QEasingCurvePrivate *value) {
-  self->d_ptr = value;
-}
-
-#endif  // QT_CONFIG(easingcurve)
-#endif  // QT_CONFIG(easingcurve)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-#if QT_CONFIG(easingcurve)
-#if QT_CONFIG(easingcurve)
 
 //  the QMetaType of QEasingCurve, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

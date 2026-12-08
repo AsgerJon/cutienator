@@ -399,51 +399,11 @@ void ritual_ZN9Qt3DLogic12QLogicAspectD1Ev(Qt3DLogic::QLogicAspect *self) {
   delete self;
 }
 
-//  std::vector<Qt3DCore::QAspectJobPtr>
-//      Qt3DLogic::QLogicAspect::jobsToExecute(qint64 time)
-extern "C" Q_DECL_EXPORT
-std::vector<Qt3DCore::QAspectJobPtr> *ritual_ZN9Qt3DLogic12QLogicAspect13jobsToExecuteEx(
-    Qt3DLogic::QLogicAspect *self,
-    qint64 time) {
-  return new std::vector<Qt3DCore::QAspectJobPtr>(self->jobsToExecute(time));
-}
 
-//  void Qt3DLogic::QLogicAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv(
-    Qt3DLogic::QLogicAspect *self) {
-  self->onRegistered();
-}
 
-//  void Qt3DLogic::QLogicAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9Qt3DLogic12QLogicAspect15onEngineStartupEv(
-    Qt3DLogic::QLogicAspect *self) {
-  self->onEngineStartup();
-}
 
-//  QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DLogic::QLogicAspectPrivate *ritual_ZN9Qt3DLogic12QLogicAspect6d_funcEv(
-    Qt3DLogic::QLogicAspect *self) {
-  return self->d_func();
-}
 
-//  const QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func() const
-extern "C" Q_DECL_EXPORT
-const Qt3DLogic::QLogicAspectPrivate *ritual_ZNK9Qt3DLogic12QLogicAspect6d_funcEv(
-    const Qt3DLogic::QLogicAspect *self) {
-  return self->d_func();
-}
 
-//  Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd, QObject
-//      *parent)
-extern "C" Q_DECL_EXPORT
-Qt3DLogic::QLogicAspect *ritual_ZN9Qt3DLogic12QLogicAspectC1ERNS_19QLogicAspectPrivateEP7QObject(
-    Qt3DLogic::QLogicAspectPrivate *dd,
-    QObject *parent) {
-  return new CuteQt3DLogic_QLogicAspect(*dd, parent);
-}
 
 //  a Python function taken by a CuteQt3DLogic_QLogicAspect, for the function
 //      named by the key

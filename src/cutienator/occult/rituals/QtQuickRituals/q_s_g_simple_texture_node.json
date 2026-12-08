@@ -39,14 +39,8 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZNK20QSGSimpleTextureNode11ownsTextureEv": ["bool", "address"],
-    "ritual_ZN20QSGSimpleTextureNode6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QSGSimpleTextureNode6d_funcEv": ["address", "address"],
     "ritual_take_QSGSimpleTextureNode": [
       "bool", "address", "chars", "address"
-    ],
-    "ritual_get_20QSGSimpleTextureNode6m_rect": ["address", "address"],
-    "ritual_set_20QSGSimpleTextureNode6m_rect": [
-      "nothing", "address", "address"
     ],
     "ritual_meta_type_QSGSimpleTextureNode": ["address"]
   }

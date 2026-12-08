@@ -246,7 +246,7 @@ class QPauseAnimation(QAbstractAnimation):
     #  QPauseAnimation::QPauseAnimation(QObject *parent)
     self._noteCreation(QPauseAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QPauseAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   @overload(int)
@@ -273,7 +273,7 @@ class QPauseAnimation(QAbstractAnimation):
     #  QPauseAnimation::QPauseAnimation(int msecs, QObject *parent)
     self._noteCreation(QPauseAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QPauseAnimationC1EiP7QObject',
-        msecs, self._addressOf(parent, 'QObject'),
+        msecs, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,22 +336,6 @@ class QPauseAnimation(QAbstractAnimation):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QPauseAnimation17updateCurrentTimeEi'
     self.uglySide.call(ritual, a0)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QPauseAnimationPrivate *QPauseAnimation::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpauseanimation.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QPauseAnimationPrivate *', as a number;
-      None when Qt gave back no address.
-    """
-    #  QPauseAnimationPrivate *QPauseAnimation::d_func()
-    return self.uglySide.call('ritual_ZN15QPauseAnimation6d_funcEv')
 
   def bindableDuration(self) -> QBindable:
     """

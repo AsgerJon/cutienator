@@ -54,8 +54,6 @@
     "ritual_ZN10Qt3DRender10QColorMask18alphaMaskedChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN10Qt3DRender10QColorMask6d_funcEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender10QColorMask6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QColorMask": [
       "bool", "address", "chars", "address"
     ],

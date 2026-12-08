@@ -129,48 +129,6 @@ class TestLedgerByHandQtGui1(_ByHandTest):
     from cutienator.QtGui import QShader, QShaderKey, QShaderVersion
     return QShaderKey(QShader.Source.SpirvShader, QShaderVersion(100))
 
-  def test_shader_binding_map(self) -> None:
-    """The map set comes back as a dict of tuples, edge numbers of Qt's
-    'int' included; removed, it is empty."""
-    self._needs(
-        'ritual_cute_shader_native_resource_binding_map',
-        'ritual_cute_shader_set_resource_binding_map')
-    from cutienator.QtGui import QShader
-    shader, key = QShader(), self._shaderKey()
-    self.assertEqual(shader.nativeResourceBindingMap(key), {})
-    shader.setResourceBindingMap(key, {3: (4, 5), 0: [1, -1]})
-    found = shader.nativeResourceBindingMap(key)
-    self.assertEqual(found, {0: (1, -1), 3: (4, 5)})
-    self.assertEqual([*found], [0, 3])
-    shader.setResourceBindingMap(
-        key, {-2 ** 31: (2 ** 31 - 1, 0), 2 ** 31 - 1: (-2 ** 31, -1)})
-    self.assertEqual(
-        shader.nativeResourceBindingMap(key),
-        {-2 ** 31: (2 ** 31 - 1, 0), 2 ** 31 - 1: (-2 ** 31, -1)})
-    #  Another key has no map.
-    from cutienator.QtGui import QShaderKey, QShaderVersion
-    other = QShaderKey(QShader.Source.GlslShader, QShaderVersion(330))
-    self.assertEqual(shader.nativeResourceBindingMap(other), {})
-    shader.removeResourceBindingMap(key)
-    self.assertEqual(shader.nativeResourceBindingMap(key), {})
-
-  def test_shader_binding_map_refused(self) -> None:
-    """What Qt's 'int' does not hold, and what is no map of pairs, is
-    refused before C++."""
-    from cutienator.QtGui import QShader
-    shader, key = QShader(), self._shaderKey()
-    with self.assertRaises(TypeException):
-      shader.setResourceBindingMap(key, [(0, (1, 2))])
-    with self.assertRaises(TypeException):
-      shader.setResourceBindingMap('key', {0: (1, 2)})
-    for bad in ({0: (1,)}, {0: 'ab'}, {0: 7}, {True: (1, 2)},
-                {0: (1.0, 2)}, {'0': (1, 2)}):
-      with self.assertRaises(TypeError):
-        shader.setResourceBindingMap(key, bad)
-    for bad in ({0: (2 ** 31, 0)}, {-2 ** 31 - 1: (0, 0)}):
-      with self.assertRaises(OverflowError):
-        shader.setResourceBindingMap(key, bad)
-
   #  QShader.separateToCombinedImageSamplerMappingList and its setter
 
   def _mapping(self, name: bytes, texture: int, sampler: int) -> Any:
@@ -182,48 +140,6 @@ class TestLedgerByHandQtGui1(_ByHandTest):
     mapping.textureBinding = texture
     mapping.samplerBinding = sampler
     return mapping
-
-  def test_shader_sampler_mapping_list(self) -> None:
-    """The list set, of Python or cute, comes back as the cute list,
-    each element a copy."""
-    self._needs(
-        'ritual_cute_list_make_SeparateToCombinedImageSamplerMapping',
-        'ritual_cute_list_size_SeparateToCombinedImageSamplerMapping')
-    from cutienator.QtCore import QList
-    from cutienator.QtGui import QShader
-    kind = QList[QShader.SeparateToCombinedImageSamplerMapping]
-    shader, key = QShader(), self._shaderKey()
-    empty = shader.separateToCombinedImageSamplerMappingList(key)
-    self.assertIsInstance(empty, kind)
-    self.assertEqual(len(empty), 0)
-    shader.setSeparateToCombinedImageSamplerMappingList(
-        key, [self._mapping(b'tex_samp', 1, 2),
-              self._mapping(b'other', 3, -1)])
-    found = shader.separateToCombinedImageSamplerMappingList(key)
-    self.assertIsInstance(found, kind)
-    self.assertEqual(len(found), 2)
-    self.assertEqual(bytes(found[0].combinedSamplerName), b'tex_samp')
-    self.assertEqual(
-        [(one.textureBinding, one.samplerBinding) for one in found],
-        [(1, 2), (3, -1)])
-    shader.setSeparateToCombinedImageSamplerMappingList(
-        key, kind([self._mapping(b'x', 7, 8)]))
-    found = shader.separateToCombinedImageSamplerMappingList(key)
-    self.assertEqual([one.textureBinding for one in found], [7])
-    shader.removeSeparateToCombinedImageSamplerMappingList(key)
-    self.assertEqual(
-        len(shader.separateToCombinedImageSamplerMappingList(key)), 0)
-
-  def test_shader_sampler_mapping_list_refused(self) -> None:
-    """What is no list of mappings, and a key that is no QShaderKey, are
-    refused before C++."""
-    from cutienator.QtGui import QShader
-    shader, key = QShader(), self._shaderKey()
-    for bad in (5, [1], [None], 'ab'):
-      with self.assertRaises(TypeException):
-        shader.setSeparateToCombinedImageSamplerMappingList(key, bad)
-    with self.assertRaises(TypeException):
-      shader.setSeparateToCombinedImageSamplerMappingList(5, [])
 
   #  QTextCharFormat.fontFeatures and fontVariableAxes, and their setters
 

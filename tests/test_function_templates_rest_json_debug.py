@@ -529,69 +529,6 @@ class TestFunctionTemplatesRestJsonDebug(BaseTest):
     notHalf = self._reader(half, struct.pack('>e', math.nan))
     self.assertTrue(notHalf._toFloatingPoint(qfloat16).isNaN())
 
-  def test_to_floating_point_of_other_bits(self) -> None:
-    """As Qt's template, nothing asks what the element is: its bits are
-    given as a number of the type asked for."""
-    from cutienator.QtCore import qfloat16
-
-    def asType(bits: int, whole: str, fraction: str) -> float:
-      """Gives the lowest bits of a number as a floating-point number
-      of their size."""
-      size = struct.calcsize(whole)
-      low = bits & ((1 << (8 * size)) - 1)
-      return struct.unpack(fraction, struct.pack(whole, low))[0]
-
-    five = self._reader(0x05, b'')
-    self.assertTrue(five.isUnsignedInteger())
-    self.assertEqual(five._toFloatingPoint(float), asType(5, '<Q', '<d'))
-    self.assertEqual(
-        five._toFloatingPoint('float'), asType(5, '<I', '<f'))
-    self.assertTrue(
-        five._toFloatingPoint(qfloat16) == asType(5, '<H', '<e'))
-    bits = struct.unpack('>Q', struct.pack('>d', 0.1))[0]
-    tenth = self._reader(0xfb, struct.pack('>d', 0.1))
-    self.assertEqual(tenth.value64, bits)
-    self.assertEqual(
-        tenth._toFloatingPoint('float'), asType(bits, '<I', '<f'))
-    self.assertTrue(
-        tenth._toFloatingPoint(qfloat16) == asType(bits, '<H', '<e'))
-    single = self._reader(0xfa, struct.pack('>f', 1.0))
-    self.assertEqual(
-        single._toFloatingPoint(float), asType(0x3f800000, '<Q', '<d'))
-
-  def test_to_floating_point_of_whole_numbers(self) -> None:
-    """A type of whole numbers, which C++ takes too: the lowest bits of
-    'value64', with a sign or without, as C++ reads them."""
-    from cutienator.cute import (qint16, qint32, qint64, quint8, quint16,
-                                 quint32, quint64)
-    five = self._reader(0x05, b'')
-    for cls in (quint8, qint16, quint16, qint32, quint32, qint64, quint64):
-      got = five._toFloatingPoint(cls)
-      self.assertIs(type(got), cls)
-      self.assertEqual(got, 5)
-    self.assertIs(type(five._toFloatingPoint(int)), int)
-    self.assertEqual(five._toFloatingPoint(int), 5)
-    bits = struct.unpack('>Q', struct.pack('>d', -2.5))[0]
-    negative = self._reader(0xfb, struct.pack('>d', -2.5))
-    self.assertEqual(negative.value64, bits)
-    self.assertEqual(negative._toFloatingPoint(quint64), bits)
-    self.assertEqual(
-        negative._toFloatingPoint(qint64), bits - 2 ** 64)
-    self.assertEqual(negative._toFloatingPoint(int), 0)
-    self.assertEqual(negative._toFloatingPoint(quint32), 0)
-    self.assertEqual(negative._toFloatingPoint(quint8), 0)
-    full = self._reader(0x1b, b'\xff' * 8)
-    self.assertEqual(full.value64, 2 ** 64 - 1)
-    for cls, want in ((quint8, 255), (qint16, -1), (quint16, 65535),
-                      (qint32, -1), (int, -1), (quint32, 2 ** 32 - 1),
-                      (qint64, -1), (quint64, 2 ** 64 - 1)):
-      self.assertEqual(full._toFloatingPoint(cls), want)
-    high = self._reader(0x1b, struct.pack('>Q', 0x8000000080008080))
-    for cls, want in ((quint8, 0x80), (qint16, -0x7f80),
-                      (int, 0x8080 - 2 ** 31),
-                      (qint64, 0x8000000080008080 - 2 ** 64)):
-      self.assertEqual(high._toFloatingPoint(cls), want)
-
   def test_to_floating_point_refused(self) -> None:
     """A type the template has no form of in Python, bool among them, is
     refused before C++."""

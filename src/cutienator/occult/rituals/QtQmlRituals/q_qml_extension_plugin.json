@@ -15,8 +15,7 @@
     "ritual_ZN19QQmlExtensionPlugin2trEPKcS1_i": [
       "text", "chars", "chars", "int"
     ],
-    "ritual_ZN19QQmlExtensionPlugin6d_funcEv": ["address", "address"],
-    "ritual_ZNK19QQmlExtensionPlugin6d_funcEv": ["address", "address"],
+    "ritual_ZN19QQmlExtensionPluginC1EP7QObject": ["address", "address"],
     "ritual_ZN19QQmlExtensionPluginD1Ev": ["nothing", "address"],
     "ritual_ZNK19QQmlExtensionPlugin7baseUrlEv": ["address", "address"],
     "ritual_ZN19QQmlExtensionPlugin13registerTypesEPKc": [
@@ -38,7 +37,6 @@
     "ritual_own_ZN19QQmlExtensionPlugin15unregisterTypesEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QQmlExtensionPluginC1EP7QObject": ["address", "address"],
     "ritual_own_ZN19QQmlExtensionPlugin16initializeEngineEP10QQmlEnginePKc": [
       "nothing", "address", "address", "chars"
     ]

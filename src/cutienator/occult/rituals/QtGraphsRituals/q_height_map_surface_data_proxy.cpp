@@ -89,10 +89,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall0 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall0 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -102,10 +102,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall1 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall1 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -115,10 +115,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall2 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall2 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -128,10 +128,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall3 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall3 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -141,10 +141,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall4 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall4 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -154,10 +154,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall5 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall5 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -167,10 +167,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQHeightMapSurfaceDataProxyCall6 call = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHeightMapSurfaceDataProxyCall6 cuteCall = reinterpret_cast<CuteQHeightMapSurfaceDataProxyCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -259,21 +259,6 @@ QString *ritual_ZN26QHeightMapSurfaceDataProxy2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QHeightMapSurfaceDataProxy::tr(s, c, n));
-}
-
-//  QHeightMapSurfaceDataProxyPrivate *QHeightMapSurfaceDataProxy::d_func()
-extern "C" Q_DECL_EXPORT
-QHeightMapSurfaceDataProxyPrivate *ritual_ZN26QHeightMapSurfaceDataProxy6d_funcEv(
-    QHeightMapSurfaceDataProxy *self) {
-  return self->d_func();
-}
-
-//  const QHeightMapSurfaceDataProxyPrivate
-//      *QHeightMapSurfaceDataProxy::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHeightMapSurfaceDataProxyPrivate *ritual_ZNK26QHeightMapSurfaceDataProxy6d_funcEv(
-    const QHeightMapSurfaceDataProxy *self) {
-  return self->d_func();
 }
 
 //  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(QObject *parent)
@@ -527,15 +512,6 @@ void ritual_ZN26QHeightMapSurfaceDataProxy17autoScaleYChangedEb(
     QHeightMapSurfaceDataProxy *self,
     bool enabled) {
   self->autoScaleYChanged(enabled);
-}
-
-//  QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy(QHeightMapSurfaceD
-//      ataProxyPrivate &d, QObject *parent)
-extern "C" Q_DECL_EXPORT
-QHeightMapSurfaceDataProxy *ritual_ZN26QHeightMapSurfaceDataProxyC1ER33QHeightMapSurfaceDataProxyPrivateP7QObject(
-    QHeightMapSurfaceDataProxyPrivate *d,
-    QObject *parent) {
-  return new CuteQHeightMapSurfaceDataProxy(*d, parent);
 }
 
 //  void QHeightMapSurfaceDataProxy::handlePendingResolve()

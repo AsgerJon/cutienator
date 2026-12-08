@@ -14,7 +14,7 @@ from ..cute import CuteNum
 
 class QQmlSA:
   """
-  The namespace 'QQmlSA' of Qt, which holds no objects. It holds the 7 enums
+  The namespace 'QQmlSA' of Qt, which holds no objects. It holds the 6 enums
   Qt writes in it, each under its name, and the 0 names Qt has for the
   combinations of a flags enum, each holding the class of that enum. It is
   never made into an object.
@@ -53,25 +53,6 @@ class QQmlSA:
     ValueSource = Kee[int](11)
     AttachedProperty = Kee[int](12)
     GroupProperty = Kee[int](13)
-
-  class Flag(CuteNum, scoped=True):
-    """
-    The enum 'QQmlSA::Flag' of Qt, with the 11 names Qt gives in it. C++
-    keeps these names inside the enum, so the class that holds the enum does
-    not have them.
-    """
-
-    Creatable = Kee[int](1)
-    Composite = Kee[int](2)
-    Singleton = Kee[int](4)
-    Script = Kee[int](8)
-    CustomParser = Kee[int](16)
-    Array = Kee[int](32)
-    InlineComponent = Kee[int](64)
-    WrappedInImplicitComponent = Kee[int](128)
-    HasBaseTypeError = Kee[int](256)
-    HasExtensionNamespace = Kee[int](512)
-    IsListProperty = Kee[int](1024)
 
   class MethodType(CuteNum, scoped=True):
     """

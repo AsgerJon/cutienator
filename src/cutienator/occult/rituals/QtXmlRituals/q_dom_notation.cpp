@@ -45,12 +45,6 @@ QDomNode::NodeType ritual_ZNK12QDomNotation8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomNotation::QDomNotation(QDomNotationPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomNotation *ritual_ZN12QDomNotationC1EP19QDomNotationPrivate(
-    QDomNotationPrivate *a0) {
-  return new QDomNotation(a0);
-}
 
 //  QDomNotation::~QDomNotation()
 extern "C" Q_DECL_EXPORT

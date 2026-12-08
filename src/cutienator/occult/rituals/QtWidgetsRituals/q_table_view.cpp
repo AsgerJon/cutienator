@@ -6,17 +6,14 @@
 #if QT_CONFIG(tableview)
 #include <QtWidgets/qtableview.h>
 #include <QtCore/qstring.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>
-#endif
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
-#if QT_CONFIG(itemmodel)
 #include <QtCore/qitemselectionmodel.h>
-#endif
 #include <QtGui/qregion.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -2711,14 +2708,6 @@ void ritual_ZN10QTableView18columnCountChangedEii(
   self->columnCountChanged(oldCount, newCount);
 }
 
-//  QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)
-extern "C" Q_DECL_EXPORT
-QTableView *ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget(
-    QTableViewPrivate *a0,
-    QWidget *parent) {
-  return new CuteQTableView(*a0, parent);
-}
-
 //  void QTableView::scrollContentsBy(int dx, int dy)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTableView16scrollContentsByEii(
@@ -2887,27 +2876,6 @@ void ritual_ZN10QTableView14currentChangedERK11QModelIndexS2_(
   self->currentChanged(*current, *previous);
 }
 
-//  int QTableView::visualIndex(const QModelIndex &index) const
-extern "C" Q_DECL_EXPORT
-int ritual_ZNK10QTableView11visualIndexERK11QModelIndex(
-    const QTableView *self,
-    const QModelIndex *index) {
-  return self->visualIndex(*index);
-}
-
-//  QTableViewPrivate *QTableView::d_func()
-extern "C" Q_DECL_EXPORT
-QTableViewPrivate *ritual_ZN10QTableView6d_funcEv(QTableView *self) {
-  return self->d_func();
-}
-
-//  const QTableViewPrivate *QTableView::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTableViewPrivate *ritual_ZNK10QTableView6d_funcEv(
-    const QTableView *self) {
-  return self->d_func();
-}
-
 //  a Python function taken by a CuteQTableView, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -3035,6 +3003,19 @@ int ritual_own_ZNK10QTableView14verticalOffsetEv(const QTableView *self) {
   return static_cast<const OwnQTableView *>(self)->OwnQTableView::verticalOffset();
 }
 
+//  QModelIndex QTableView::moveCursor(CursorAction cursorAction,
+//      Qt::KeyboardModifiers modifiers)
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
+    QTableView *self,
+    QAbstractItemView::CursorAction cursorAction,
+    int modifiers) {
+  return new QModelIndex(
+      static_cast<OwnQTableView *>(self)->OwnQTableView::moveCursor(
+          cursorAction,
+          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
+}
+
 //  void QTableView::setSelection(const QRect &rect,
 //      QItemSelectionModel::SelectionFlags command)
 extern "C" Q_DECL_EXPORT
@@ -3056,6 +3037,14 @@ QRegion *ritual_own_ZNK10QTableView24visualRegionForSelectionERK14QItemSelection
   return new QRegion(
       static_cast<const OwnQTableView *>(self)->OwnQTableView::visualRegionForSelection(
           *selection));
+}
+
+//  QModelIndexList QTableView::selectedIndexes() const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK10QTableView15selectedIndexesEv(
+    const QTableView *self) {
+  return new QList<QModelIndex>(
+      static_cast<const OwnQTableView *>(self)->OwnQTableView::selectedIndexes());
 }
 
 //  void QTableView::updateGeometries()
@@ -3139,46 +3128,6 @@ void ritual_own_ZN10QTableView14currentChangedERK11QModelIndexS2_(
   static_cast<OwnQTableView *>(self)->OwnQTableView::currentChanged(
       *current,
       *previous);
-}
-
-#endif  // QT_CONFIG(tableview)
-#endif  // QT_CONFIG(tableview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-01 (finishing):
-//  functions Qt calls itself taking a type Qt keeps for its class.
-
-#if QT_CONFIG(tableview)
-#if QT_CONFIG(tableview)
-
-//  QModelIndex QTableView::moveCursor(CursorAction cursorAction,
-//      Qt::KeyboardModifiers modifiers)
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE(
-    QTableView *self,
-    QAbstractItemView::CursorAction cursorAction,
-    int modifiers) {
-  return new QModelIndex(
-      static_cast<OwnQTableView *>(self)->OwnQTableView::moveCursor(
-          cursorAction,
-          QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
-}
-
-#endif  // QT_CONFIG(tableview)
-#endif  // QT_CONFIG(tableview)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#if QT_CONFIG(tableview)
-#if QT_CONFIG(tableview)
-
-//  QModelIndexList QTableView::selectedIndexes() const
-extern "C" Q_DECL_EXPORT
-QList<QModelIndex> *ritual_own_ZNK10QTableView15selectedIndexesEv(
-    const QTableView *self) {
-  return new QList<QModelIndex>(
-      static_cast<const OwnQTableView *>(self)->OwnQTableView::selectedIndexes());
 }
 
 #endif  // QT_CONFIG(tableview)

@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QColor
-  from . import QBar3DSeriesPrivate, QBarDataProxy
+  from . import QBarDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,12 +47,11 @@ class QBar3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QBar3DSeries that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'setDataProxy',
+  call so far, 15 names in all: 'metaObject', 'tr', 'setDataProxy',
   'dataProxy', 'setSelectedBar', 'selectedBar', 'invalidSelectionPosition',
   'setMeshAngle', 'meshAngle', 'rowColors', 'setRowColors',
   'dataProxyChanged', 'selectedBarChanged', 'meshAngleChanged',
-  'rowColorsChanged', 'dptr', 'dptrc'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'rowColorsChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +66,7 @@ class QBar3DSeries(QAbstract3DSeries):
   What has no ritual
   ------------------
 
-  4 of the 26 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 26 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -266,24 +265,6 @@ class QBar3DSeries(QAbstract3DSeries):
     from ..QtGui import QColor
     return QList[QColor]._cuteOwning(address)
 
-  def dptrc(self) -> Optional[QBar3DSeriesPrivate]:
-    """
-    Calls Qt's 'const QBar3DSeriesPrivate *QBar3DSeries::dptrc() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#dptrc
-
-    Returns
-    -------
-
-    Optional[QBar3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  const QBar3DSeriesPrivate *QBar3DSeries::dptrc() const
-    address = self.uglySide.call('ritual_ZNK12QBar3DSeries5dptrcEv')
-    from . import QBar3DSeriesPrivate
-    return QBar3DSeriesPrivate._cuteAt(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +391,7 @@ class QBar3DSeries(QAbstract3DSeries):
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+        self._addressOf(dataProxy), self._addressOf(parent),
     ))
 
   @overload()
@@ -433,7 +414,7 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12QBar3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,24 +517,6 @@ class QBar3DSeries(QAbstract3DSeries):
         'ritual_ZN12QBar3DSeries16rowColorsChangedERK5QListI6QColorE',
         self._valueOf(rowcolors),
     )
-
-  def dptr(self) -> Optional[QBar3DSeriesPrivate]:
-    """
-    Calls Qt's 'QBar3DSeriesPrivate *QBar3DSeries::dptr()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#dptr
-
-    Returns
-    -------
-
-    Optional[QBar3DSeriesPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QBar3DSeriesPrivate *QBar3DSeries::dptr()
-    address = self.uglySide.call('ritual_ZN12QBar3DSeries4dptrEv')
-    from . import QBar3DSeriesPrivate
-    return QBar3DSeriesPrivate._cuteAt(address)
 
 
 #  Qt's 'QList<QBar3DSeries *>': the list of QBar3DSeries, which

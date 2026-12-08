@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -30,10 +28,6 @@ else:
   QDataStream = WAIT['QDataStream']
   QKeyCombination = WAIT['QKeyCombination']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QKeySequence(CuteMixin, metaclass=MetaCute):
   """
@@ -48,13 +42,11 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QKeySequence that has a ritual and that Python can
-  call so far, 21 names in all: 'count', 'isEmpty', 'toString', 'fromString',
+  call so far, 19 names in all: 'count', 'isEmpty', 'toString', 'fromString',
   'listFromString', 'listToString', 'matches', 'mnemonic', 'keyBindings',
   '__getitem__', 'swap', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'isDetached', 'assign', 'setKey', '__rlshift__'. It can be made
-  from Python, in 6 ways; see '__init__'. The data members of Qt's
-  QKeySequence that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  '__ge__', 'isDetached', '__rlshift__'. It can be made from Python, in 6
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +67,7 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 37 functions Qt declares: 3 not a gap.
+  6 of the 37 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -394,28 +386,12 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
-  #  The data members of Qt's QKeySequence, each read and written by rituals
-  #  of its own. A member that is a value of a class is read in place: what
-  #  reading it gives stands for the member itself, so a change made through
-  #  it changes this object, as in C++. One that cannot be changed has no
-  #  function writing it, and writing it is refused.
-  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.GET
-  def _getD(self) -> Optional[QKeySequencePrivate]:
-    """
-    Reads Qt's data member 'QKeySequencePrivate * QKeySequence::d'.
-    """
-    #  reads the data member QKeySequencePrivate * QKeySequence::d
-    address = self.uglySide.call('ritual_get_12QKeySequence1d')
-    from . import QKeySequencePrivate
-    return QKeySequencePrivate._cuteAt(address)
 
   def count(self) -> int:
     """
@@ -505,41 +481,6 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @d.SET
-  def _setD(self, value: QKeySequencePrivate) -> None:
-    """
-    Writes Qt's data member 'QKeySequencePrivate * QKeySequence::d'. Anything
-    but what the member holds is refused with 'TypeException'.
-    """
-    from . import QKeySequencePrivate
-    if not isinstance(value, (QKeySequencePrivate, NoneType)):
-      raise TypeException('d', value, QKeySequencePrivate, NoneType)
-    #  writes the data member QKeySequencePrivate * QKeySequence::d
-    self.uglySide.call('ritual_set_12QKeySequence1d', self._addressOf(value))
-
-  @overload(QKeyCombination, int)
-  def setKey(self, key: QKeyCombination, index: int) -> None:
-    """
-    Calls Qt's 'void QKeySequence::setKey(QKeyCombination key, int index)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#setKey
-
-    Parameters
-    ----------
-
-    key : QKeyCombination
-      Passed on as a value: Qt reads the C++ QKeyCombination, which stays
-      Python's own.
-
-    index : int
-      Passed on as it is.
-    """
-    #  void QKeySequence::setKey(QKeyCombination key, int index)
-    self.uglySide.call(
-        'ritual_ZN12QKeySequence6setKeyE15QKeyCombinationi',
-        self._valueOf(key), index,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1010,47 +951,6 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     #  void QKeySequence::swap(QKeySequence &other)
     self.uglySide.call(
         'ritual_ZN12QKeySequence4swapERS_', self._addressOf(other),
-    )
-
-  @overload(str)
-  def assign(self, str: str) -> int:
-    """
-    Calls Qt's 'int QKeySequence::assign(const QString &str)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#assign
-
-    Parameters
-    ----------
-
-    str : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  int QKeySequence::assign(const QString &str)
-    return self.uglySide.call(
-        'ritual_ZN12QKeySequence6assignERK7QString', str,
-    )
-
-  @overload(str, SequenceFormat)
-  def assign(self, str: str, format: SequenceFormat) -> int:
-    """
-    Calls Qt's 'int QKeySequence::assign(const QString &str, SequenceFormat
-    format)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#assign
-
-    Parameters
-    ----------
-
-    str : str
-      Passed on as it is: a QString is made of it for the call.
-
-    format : SequenceFormat
-      Passed on as its number.
-    """
-    #  int QKeySequence::assign(const QString &str, SequenceFormat format)
-    return self.uglySide.call(
-        'ritual_ZN12QKeySequence6assignERK7QStringNS_14SequenceFormatE',
-        str, format.value,
     )
 
   @staticmethod

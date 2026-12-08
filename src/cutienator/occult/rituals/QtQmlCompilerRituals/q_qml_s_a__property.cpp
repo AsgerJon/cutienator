@@ -2,20 +2,7 @@
 //  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qstring.h>
-
-//  PropertyPrivate *QQmlSA::Property::d_func()
-extern "C" Q_DECL_EXPORT
-QQmlSA::PropertyPrivate *ritual_ZN6QQmlSA8Property6d_funcEv(
-    QQmlSA::Property *self) {
-  return self->d_func();
-}
-
-//  const PropertyPrivate *QQmlSA::Property::d_func() const
-extern "C" Q_DECL_EXPORT
-const QQmlSA::PropertyPrivate *ritual_ZNK6QQmlSA8Property6d_funcEv(
-    const QQmlSA::Property *self) {
-  return self->d_func();
-}
+#include <QtCore/qmetatype.h>
 
 //  QQmlSA::Property::Property()
 extern "C" Q_DECL_EXPORT
@@ -99,21 +86,6 @@ bool ritual_ZN6QQmlSAneERKNS_8PropertyES2_(
     const QQmlSA::Property *rhs) {
   return operator!=(*lhs, *rhs);
 }
-
-//  bool QQmlSA::Property::operatorEqualsImpl(const Property &a0, const
-//      Property &a1)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN6QQmlSA8Property18operatorEqualsImplERKS0_S2_(
-    const QQmlSA::Property *a0,
-    const QQmlSA::Property *a1) {
-  return QQmlSA::Property::operatorEqualsImpl(*a0, *a1);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QQmlSA::Property, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

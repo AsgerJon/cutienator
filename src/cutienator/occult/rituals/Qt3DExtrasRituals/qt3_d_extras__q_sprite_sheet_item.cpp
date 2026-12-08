@@ -2,6 +2,8 @@
 //  Qt3DExtras/qspritesheetitem.h, Qt 6.12.0. Changes made here are lost.
 #include <Qt3DExtras/qspritesheetitem.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  const QMetaObject *Qt3DExtras::QSpriteSheetItem::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -138,27 +140,6 @@ void ritual_ZN10Qt3DExtras16QSpriteSheetItem13heightChangedEi(
   self->heightChanged(height);
 }
 
-//  QSpriteSheetItemPrivate *Qt3DExtras::QSpriteSheetItem::d_func()
-extern "C" Q_DECL_EXPORT
-Qt3DExtras::QSpriteSheetItemPrivate *ritual_ZN10Qt3DExtras16QSpriteSheetItem6d_funcEv(
-    Qt3DExtras::QSpriteSheetItem *self) {
-  return self->d_func();
-}
-
-//  const QSpriteSheetItemPrivate *Qt3DExtras::QSpriteSheetItem::d_func()
-//      const
-extern "C" Q_DECL_EXPORT
-const Qt3DExtras::QSpriteSheetItemPrivate *ritual_ZNK10Qt3DExtras16QSpriteSheetItem6d_funcEv(
-    const Qt3DExtras::QSpriteSheetItem *self) {
-  return self->d_func();
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qlist.h>
-
 //  QList<Qt3DExtras::QSpriteSheetItem *>::QList()
 extern "C" Q_DECL_EXPORT
 QList<Qt3DExtras::QSpriteSheetItem *> *ritual_list_make_Qt3DExtras__QSpriteSheetItem_ptr() {
@@ -196,12 +177,6 @@ void ritual_list_drop_Qt3DExtras__QSpriteSheetItem_ptr(
     QList<Qt3DExtras::QSpriteSheetItem *> *self) {
   delete self;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QList<Qt3DExtras::QSpriteSheetItem *>, as
 //      QMetaType::fromType gives it

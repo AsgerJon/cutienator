@@ -40,7 +40,7 @@ class QInputDialog(QDialog):
   -----------
 
   Every function of Qt's QInputDialog that has a ritual and that Python can
-  call so far, 59 names in all: 'metaObject', 'tr', 'd_func', 'setInputMode',
+  call so far, 58 names in all: 'metaObject', 'tr', 'setInputMode',
   'inputMode', 'setLabelText', 'labelText', 'setOption', 'testOption',
   'setOptions', 'options', 'setTextValue', 'textValue', 'setTextEchoMode',
   'textEchoMode', 'setComboBoxEditable', 'isComboBoxEditable',
@@ -63,15 +63,13 @@ class QInputDialog(QDialog):
     inner workings.
   - Qt's 'int QInputDialog::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QInputDialogPrivate *QInputDialog::d_func() const': takes in
-    Python what 'QInputDialogPrivate *QInputDialog::d_func()' takes.
   - Qt's 'QInputDialog::~QInputDialog()': the destructor: Python never
     removes a C++ QInputDialog.
 
   What has no ritual
   ------------------
 
-  4 of the 68 functions Qt declares: 2 not a gap; 2 forbidden.
+  6 of the 68 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1380,22 +1378,6 @@ class QInputDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QInputDialogPrivate *QInputDialog::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QInputDialogPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QInputDialogPrivate *QInputDialog::d_func()
-    return self.uglySide.call('ritual_ZN12QInputDialog6d_funcEv')
-
   @overload(QObject, str)
   @overload(QObject, NoneType)
   @overload(NoneType, str)
@@ -1420,7 +1402,7 @@ class QInputDialog(QDialog):
     #  void QInputDialog::open(QObject *receiver, const char *member)
     self.uglySide.call(
         'ritual_ZN12QInputDialog4openEP7QObjectPKc',
-        self._addressOf(receiver, 'QObject'), self._bytesOf(member),
+        self._addressOf(receiver), self._bytesOf(member),
     )
 
   @overload(str)

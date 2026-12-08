@@ -66,13 +66,6 @@
     "ritual_ZNK13QMetaProperty19enclosingMetaObjectEv": [
       "address", "address"
     ],
-    "ritual_ZNK13QMetaProperty20registerPropertyTypeEv": ["int", "address"],
-    "ritual_ZN13QMetaPropertyC1EPK11QMetaObjecti": [
-      "address", "address", "int"
-    ],
-    "ritual_ZN13QMetaProperty19getMetaPropertyDataEPK11QMetaObjecti": [
-      "address", "address", "int"
-    ],
     "ritual_ZN13QMetaPropertyD1Ev": ["nothing", "address"],
     "ritual_map_make_QHash_int_QMetaProperty": ["address"],
     "ritual_map_put_QHash_int_QMetaProperty": [
@@ -90,12 +83,6 @@
     "ritual_map_drop_QHash_int_QMetaProperty": ["nothing", "address"],
     "ritual_drop_QMetaProperty__QMetaProperty_Data": ["nothing", "address"],
     "ritual_ZN13QMetaPropertyC1ERKS_": ["address", "address"],
-    "ritual_get_13QMetaProperty4mobj": ["address", "address"],
-    "ritual_set_13QMetaProperty4mobj": ["nothing", "address", "address"],
-    "ritual_get_13QMetaProperty5menum": ["address", "address"],
-    "ritual_set_13QMetaProperty5menum": ["nothing", "address", "address"],
-    "ritual_get_13QMetaProperty4data": ["address", "address"],
-    "ritual_set_13QMetaProperty4data": ["nothing", "address", "address"],
     "ritual_meta_type_QMetaProperty": ["address"],
     "ritual_map_meta_type_QHash_int_QMetaProperty": ["address"],
     "ritual_map_meta_association_QHash_int_QMetaProperty": ["address"]

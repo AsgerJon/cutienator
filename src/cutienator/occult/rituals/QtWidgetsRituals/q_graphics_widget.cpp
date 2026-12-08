@@ -2315,32 +2315,8 @@ void ritual_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent(
   self->ungrabKeyboardEvent(event);
 }
 
-//  QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
-//      QGraphicsItem *parent, Qt::WindowFlags wFlags)
-extern "C" Q_DECL_EXPORT
-QGraphicsWidget *ritual_ZN15QGraphicsWidgetC1ER22QGraphicsWidgetPrivateP13QGraphicsItem6QFlagsIN2Qt10WindowTypeEE(
-    QGraphicsWidgetPrivate *a0,
-    QGraphicsItem *parent,
-    int wFlags) {
-  return new CuteQGraphicsWidget(
-      *a0,
-      parent,
-      QFlags<Qt::WindowType>::fromInt(wFlags));
-}
 
-//  QGraphicsWidgetPrivate *QGraphicsWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QGraphicsWidgetPrivate *ritual_ZN15QGraphicsWidget6d_funcEv(
-    QGraphicsWidget *self) {
-  return self->d_func();
-}
 
-//  const QGraphicsWidgetPrivate *QGraphicsWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QGraphicsWidgetPrivate *ritual_ZNK15QGraphicsWidget6d_funcEv(
-    const QGraphicsWidget *self) {
-  return self->d_func();
-}
 
 //  QGraphicsWidget as the QGraphicsLayoutItem it is built on
 extern "C" Q_DECL_EXPORT

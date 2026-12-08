@@ -20,12 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAreaLegendMarkerPrivate, QAreaSeries, QLegend
+  from . import QAreaSeries, QLegend
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAreaLegendMarkerPrivate = WAIT['QAreaLegendMarkerPrivate']
   QAreaSeries = WAIT['QtCharts:QAreaSeries']
   QLegend = WAIT['QLegend']
 
@@ -46,8 +45,8 @@ class QAreaLegendMarker(QLegendMarker):
   -----------
 
   Every function of Qt's QAreaLegendMarker that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'type', 'series',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'metaObject', 'tr', 'type', 'series'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +57,11 @@ class QAreaLegendMarker(QLegendMarker):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAreaLegendMarker::~QAreaLegendMarker()': the destructor: Python
     never removes a C++ QAreaLegendMarker.
-  - Qt's 'const QAreaLegendMarkerPrivate *QAreaLegendMarker::d_func() const':
-    takes in Python what 'QAreaLegendMarkerPrivate
-    *QAreaLegendMarker::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
+  7 of the 15 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -137,12 +133,6 @@ class QAreaLegendMarker(QLegendMarker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAreaLegendMarker'
-
-  #  What C++ makes a QAreaLegendMarker of, unasked, where a
-  #  QAreaLegendMarker is taken: the one argument of each constructor Qt does
-  #  not declare 'explicit'. A call given one of these where a
-  #  QAreaLegendMarker is taken makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QAreaLegendMarkerPrivate',)
 
   #  A C++ QAreaLegendMarker Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -244,43 +234,7 @@ class QAreaLegendMarker(QLegendMarker):
         'QtCharts',
         'ritual_ZN17QAreaLegendMarkerC1EP11QAreaSeriesP7QLegendP7QObject',
         self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject'),
-    ))
-
-  @overload(QAreaLegendMarkerPrivate)
-  @overload(QAreaLegendMarkerPrivate, QObject)
-  @overload(QAreaLegendMarkerPrivate, NoneType)
-  def __init__(
-      self,
-      d: QAreaLegendMarkerPrivate,
-      parent: Optional[QObject] = None,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QAreaLegendMarker::QAreaLegendMarker(QAreaLegendMarkerPrivate &d,
-    QObject *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qarealegendmarker.html#QAreaLegendMarker
-
-    Parameters
-    ----------
-
-    d : QAreaLegendMarkerPrivate
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
-    """
-    #  QAreaLegendMarker::QAreaLegendMarker(QAreaLegendMarkerPrivate &d,
-    #      QObject *parent)
-    self._noteCreation(QAreaLegendMarker, lambda: Rituals.callFrom(
-        'QtCharts',
-        'ritual_ZN17QAreaLegendMarkerC1ER24QAreaLegendMarkerPrivateP7QObjec'
-        't',
-        self._addressOf(d), self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,21 +297,3 @@ class QAreaLegendMarker(QLegendMarker):
     address = self.uglySide.call(ritual)
     from . import QAreaSeries
     return QAreaSeries._cuteAt(address)
-
-  def d_func(self) -> Optional[QAreaLegendMarkerPrivate]:
-    """
-    Calls Qt's 'QAreaLegendMarkerPrivate *QAreaLegendMarker::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qarealegendmarker.html#d_func
-
-    Returns
-    -------
-
-    Optional[QAreaLegendMarkerPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QAreaLegendMarkerPrivate *QAreaLegendMarker::d_func()
-    address = self.uglySide.call('ritual_ZN17QAreaLegendMarker6d_funcEv')
-    from . import QAreaLegendMarkerPrivate
-    return QAreaLegendMarkerPrivate._cuteAt(address)

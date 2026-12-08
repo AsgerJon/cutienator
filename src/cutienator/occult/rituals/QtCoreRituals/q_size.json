@@ -59,9 +59,6 @@
     "ritual_ZmldRK5QSize": ["address", "double", "address"],
     "ritual_ZdvRK5QSized": ["address", "address", "double"],
     "ritual_ZNK5QSize7toSizeFEv": ["address", "address"],
-    "ritual_ZN5QSizeC1EN9QtPrivate16QCheckedIntegers11QCheckedIntIiNS1_13SafeCheckImplIiEENS1_18AssertReportPolicyEEES6_": [
-      "address", "address", "address"
-    ],
     "ritual_ZN5QSizeD1Ev": ["nothing", "address"],
     "ritual_list_make_QSize": ["address"],
     "ritual_list_add_QSize": ["nothing", "address", "address"],

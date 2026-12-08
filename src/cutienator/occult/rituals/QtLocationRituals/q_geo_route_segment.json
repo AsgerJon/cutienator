@@ -40,12 +40,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK16QGeoRouteSegment8maneuverEv": ["address", "address"],
-    "ritual_ZN16QGeoRouteSegmentC1EO28QExplicitlySharedDataPointerI23QGeoRouteSegmentPrivateE": [
-      "address", "address"
-    ],
-    "ritual_ZNK16QGeoRouteSegment7isEqualERKS_": [
-      "bool", "address", "address"
-    ],
     "ritual_list_make_QGeoRouteSegment": ["address"],
     "ritual_list_add_QGeoRouteSegment": ["nothing", "address", "address"],
     "ritual_list_size_QGeoRouteSegment": ["long long", "address"],

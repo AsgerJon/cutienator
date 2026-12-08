@@ -3,6 +3,7 @@
 #include <QtGui/qbrush.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 
 //  QLinearGradient::QLinearGradient()
 extern "C" Q_DECL_EXPORT
@@ -83,6 +84,19 @@ void ritual_ZN15QLinearGradient12setFinalStopEdd(
   self->setFinalStop(x, y);
 }
 
+//  QLinearGradient::QLinearGradient(const QLinearGradient &other)
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_ZN15QLinearGradientC1ERKS_(
+    const QLinearGradient *other) {
+  return new QLinearGradient(*other);
+}
+
+//  the QMetaType of QLinearGradient, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLinearGradient() {
+  return new QMetaType(QMetaType::fromType<QLinearGradient>());
+}
+
 //  QList<QLinearGradient>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QLinearGradient> *ritual_list_make_QLinearGradient() {
@@ -116,29 +130,6 @@ QLinearGradient *ritual_list_at_QLinearGradient(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLinearGradient(QList<QLinearGradient> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-//  QLinearGradient::QLinearGradient(const QLinearGradient &other)
-extern "C" Q_DECL_EXPORT
-QLinearGradient *ritual_ZN15QLinearGradientC1ERKS_(
-    const QLinearGradient *other) {
-  return new QLinearGradient(*other);
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QLinearGradient, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QLinearGradient() {
-  return new QMetaType(QMetaType::fromType<QLinearGradient>());
 }
 
 //  the QMetaType of QList<QLinearGradient>, as QMetaType::fromType gives it

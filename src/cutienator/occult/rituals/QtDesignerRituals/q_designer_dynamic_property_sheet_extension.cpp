@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QDesignerDynamicPropertySheetExtension that Python can take functions over in. Every QDesignerDynamicPropertySheetExtension
 //  Python makes is one. Each function below asks the Python
@@ -47,12 +48,12 @@ public:
   //      ) const
   bool dynamicPropertiesAllowed() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerDynamicPropertySheetExtensionCall0 call = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerDynamicPropertySheetExtensionCall0 cuteCall = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  int QDesignerDynamicPropertySheetExtension::addDynamicProperty(const
@@ -61,12 +62,12 @@ public:
       const QString &propertyName,
       const QVariant &value) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerDynamicPropertySheetExtensionCall1 call = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall1>(taken[1]);
-      int given = call(this, &propertyName, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerDynamicPropertySheetExtensionCall1 cuteCall = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &propertyName, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  bool
@@ -74,24 +75,24 @@ public:
   //      index)
   bool removeDynamicProperty(int index) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerDynamicPropertySheetExtensionCall2 call = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall2>(taken[2]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerDynamicPropertySheetExtensionCall2 cuteCall = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerDynamicPropertySheetExtension::isDynamicProperty(int
   //      index) const
   bool isDynamicProperty(int index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerDynamicPropertySheetExtensionCall3 call = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall3>(taken[3]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerDynamicPropertySheetExtensionCall3 cuteCall = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool
@@ -99,12 +100,12 @@ public:
   //      st QString &propertyName) const
   bool canAddDynamicProperty(const QString &propertyName) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerDynamicPropertySheetExtensionCall4 call = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall4>(taken[4]);
-      bool given = call(this, &propertyName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerDynamicPropertySheetExtensionCall4 cuteCall = reinterpret_cast<CuteQDesignerDynamicPropertySheetExtensionCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &propertyName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 };
 
@@ -177,12 +178,6 @@ bool ritual_take_QDesignerDynamicPropertySheetExtension(
     void *call) {
   return static_cast<CuteQDesignerDynamicPropertySheetExtension *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QDesignerDynamicPropertySheetExtension, as
 //      QMetaType::fromType gives it

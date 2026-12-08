@@ -1304,16 +1304,6 @@ void ritual_ZN25QAbstractItemModelReplica11initializedEv(
   self->initialized();
 }
 
-//  QAbstractItemModelReplica::QAbstractItemModelReplica(QAbstractItemModelRe
-//      plicaImplementation *rep, QtRemoteObjects::InitialAction action,
-//      const QList<int> &rolesHint)
-extern "C" Q_DECL_EXPORT
-QAbstractItemModelReplica *ritual_ZN25QAbstractItemModelReplicaC1EP39QAbstractItemModelReplicaImplementationN15QtRemoteObjects13InitialActionERK5QListIiE(
-    QAbstractItemModelReplicaImplementation *rep,
-    QtRemoteObjects::InitialAction action,
-    const QList<int> *rolesHint) {
-  return new CuteQAbstractItemModelReplica(rep, action, *rolesHint);
-}
 
 //  a Python function taken by a CuteQAbstractItemModelReplica, for the
 //      function named by the key

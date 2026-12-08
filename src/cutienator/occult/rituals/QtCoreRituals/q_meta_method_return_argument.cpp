@@ -1,17 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qobjectdefs.h>
-
-//  QMetaMethodReturnArgument::~QMetaMethodReturnArgument()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN25QMetaMethodReturnArgumentD1Ev(
-    QMetaMethodReturnArgument *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
+#include <QtCore/qmetatype.h>
 
 //  QMetaMethodReturnArgument::QMetaMethodReturnArgument()
 extern "C" Q_DECL_EXPORT
@@ -27,21 +17,11 @@ QMetaMethodReturnArgument *ritual_ZN25QMetaMethodReturnArgumentC1ERKS_(
   return new QMetaMethodReturnArgument(*other);
 }
 
-//  reads the data member const QtPrivate::QMetaTypeInterface *
-//      QMetaMethodReturnArgument::metaType
+//  QMetaMethodReturnArgument::~QMetaMethodReturnArgument()
 extern "C" Q_DECL_EXPORT
-const QtPrivate::QMetaTypeInterface *ritual_get_25QMetaMethodReturnArgument8metaType(
+void ritual_ZN25QMetaMethodReturnArgumentD1Ev(
     QMetaMethodReturnArgument *self) {
-  return self->metaType;
-}
-
-//  writes the data member const QtPrivate::QMetaTypeInterface *
-//      QMetaMethodReturnArgument::metaType
-extern "C" Q_DECL_EXPORT
-void ritual_set_25QMetaMethodReturnArgument8metaType(
-    QMetaMethodReturnArgument *self,
-    const QtPrivate::QMetaTypeInterface *value) {
-  self->metaType = value;
+  delete self;
 }
 
 //  reads the data member const char * QMetaMethodReturnArgument::name
@@ -73,12 +53,6 @@ void ritual_set_25QMetaMethodReturnArgument4data(
     void *value) {
   self->data = value;
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QMetaMethodReturnArgument, as QMetaType::fromType gives
 //      it

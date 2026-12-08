@@ -598,7 +598,7 @@ class QTimeLine(QObject):
     #  QTimeLine::QTimeLine(int duration, QObject *parent)
     self._noteCreation(QTimeLine, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QTimeLineC1EiP7QObject',
-        duration, self._addressOf(parent, 'QObject'),
+        duration, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,22 +743,6 @@ class QTimeLine(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTimeLine10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(event))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QTimeLinePrivate *QTimeLine::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtimeline.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QTimeLinePrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QTimeLinePrivate *QTimeLine::d_func()
-    return self.uglySide.call('ritual_ZN9QTimeLine6d_funcEv')
 
   def bindableCurrentTime(self) -> QBindable:
     """

@@ -18,26 +18,16 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QSqlDatabaseDefaultConnectionName',
     'QSqlDriverCreatorBase',
-    'QHolder',
     'QSqlError',
-    'QSqlQueryModelSql',
     'QSqlRelation',
     'QSqlDriverPlugin',
     'QSqlField',
-    'QSqlQueryModelPrivate',
     'QSqlRecord',
     'QSqlDriver',
-    'QSqlDriverPrivate',
     'QSqlIndex',
-    'QSqlTableModelPrivate',
     'QSqlDatabase',
-    'QSqlNullDriver',
     'QSqlResult',
-    'QSqlResultPrivate',
-    'QSqlCachedResultPrivate',
-    'QSqlNullResult',
     'QSqlQuery',
-    'QSqlCachedResult',
     'QSqlQueryModel',
     'QSqlTableModel',
     'QSqlRelationalTableModel',
@@ -49,26 +39,16 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_sql_database_default_connection_name import QSqlDatabaseDefaultConnectionName
   from ._q_sql_driver_creator_base import QSqlDriverCreatorBase
-  from ._q_holder import QHolder
   from ._q_sql_error import QSqlError
-  from ._q_sql_query_model_sql import QSqlQueryModelSql
   from ._q_sql_relation import QSqlRelation
   from ._q_sql_driver_plugin import QSqlDriverPlugin
   from ._q_sql_field import QSqlField
-  from ._q_sql_query_model_private import QSqlQueryModelPrivate
   from ._q_sql_record import QSqlRecord
   from ._q_sql_driver import QSqlDriver
-  from ._q_sql_driver_private import QSqlDriverPrivate
   from ._q_sql_index import QSqlIndex
-  from ._q_sql_table_model_private import QSqlTableModelPrivate
   from ._q_sql_database import QSqlDatabase
-  from ._q_sql_null_driver import QSqlNullDriver
   from ._q_sql_result import QSqlResult
-  from ._q_sql_result_private import QSqlResultPrivate
-  from ._q_sql_cached_result_private import QSqlCachedResultPrivate
-  from ._q_sql_null_result import QSqlNullResult
   from ._q_sql_query import QSqlQuery
-  from ._q_sql_cached_result import QSqlCachedResult
   from ._q_sql_query_model import QSqlQueryModel
   from ._q_sql_table_model import QSqlTableModel
   from ._q_sql_relational_table_model import QSqlRelationalTableModel
@@ -79,26 +59,16 @@ else:
   __class_files__ = {
       'QSqlDatabaseDefaultConnectionName': '_q_sql_database_default_connection_name',
       'QSqlDriverCreatorBase': '_q_sql_driver_creator_base',
-      'QHolder': '_q_holder',
       'QSqlError': '_q_sql_error',
-      'QSqlQueryModelSql': '_q_sql_query_model_sql',
       'QSqlRelation': '_q_sql_relation',
       'QSqlDriverPlugin': '_q_sql_driver_plugin',
       'QSqlField': '_q_sql_field',
-      'QSqlQueryModelPrivate': '_q_sql_query_model_private',
       'QSqlRecord': '_q_sql_record',
       'QSqlDriver': '_q_sql_driver',
-      'QSqlDriverPrivate': '_q_sql_driver_private',
       'QSqlIndex': '_q_sql_index',
-      'QSqlTableModelPrivate': '_q_sql_table_model_private',
       'QSqlDatabase': '_q_sql_database',
-      'QSqlNullDriver': '_q_sql_null_driver',
       'QSqlResult': '_q_sql_result',
-      'QSqlResultPrivate': '_q_sql_result_private',
-      'QSqlCachedResultPrivate': '_q_sql_cached_result_private',
-      'QSqlNullResult': '_q_sql_null_result',
       'QSqlQuery': '_q_sql_query',
-      'QSqlCachedResult': '_q_sql_cached_result',
       'QSqlQueryModel': '_q_sql_query_model',
       'QSqlTableModel': '_q_sql_table_model',
       'QSqlRelationalTableModel': '_q_sql_relational_table_model',
@@ -109,9 +79,6 @@ else:
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_q_sql_table_model_private',
-       'QSqlTableModelPrivate.ModifiedRow'):
-          'QSqlTableModelPrivate.ModifiedRow',
   }
 
 

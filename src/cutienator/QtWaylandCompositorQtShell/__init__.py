@@ -17,42 +17,32 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
-    'QWaylandQtShellChromePrivate',
     'QWaylandQtShellChrome',
     'QWaylandQtShell',
     'QWaylandQtShellSurface',
     'QWaylandQtShellQuickExtension',
-    'QtWayland',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
-  from ._q_wayland_qt_shell_chrome_private import QWaylandQtShellChromePrivate
   from ._q_wayland_qt_shell_chrome import QWaylandQtShellChrome
   from ._q_wayland_qt_shell import QWaylandQtShell
   from ._q_wayland_qt_shell_surface import QWaylandQtShellSurface
   from ._q_wayland_qt_shell_quick_extension import QWaylandQtShellQuickExtension
-  from . import QtWayland
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
-      'QWaylandQtShellChromePrivate': '_q_wayland_qt_shell_chrome_private',
       'QWaylandQtShellChrome': '_q_wayland_qt_shell_chrome',
       'QWaylandQtShell': '_q_wayland_qt_shell',
       'QWaylandQtShellSurface': '_q_wayland_qt_shell_surface',
       'QWaylandQtShellQuickExtension': '_q_wayland_qt_shell_quick_extension',
   }
-  #  The namespaces of the part, each a package of its own.
-  __space_packages__ = ('QtWayland',)
   #  The name each class of the part goes by where it is not the
   #  name of its class statement, by its file and its qualified
   #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
   __late_names__ = {
-      ('_qt_wayland__qt_shell_integration',
-       'QtShellIntegration'):
-          'QtWayland.QtShellIntegration',
   }
 
 
@@ -70,10 +60,6 @@ else:
     AttributeError
       The part has no class of that name.
     """
-    if name in __space_packages__:
-      value = importlib.import_module('.%s' % name, __name__)
-      globals()[name] = value
-      return value
     try:
       fileName = __class_files__[name]
     except KeyError:

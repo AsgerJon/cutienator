@@ -107,10 +107,10 @@ public:
   //  void QTextBlockGroup::blockInserted(const QTextBlock &block)
   void blockInserted(const QTextBlock &block) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall0 call = reinterpret_cast<CuteQTextBlockGroupCall0>(taken[0]);
-      call(this, &block, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall0 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall0>(taken[0]);
+      cuteCall(this, &block, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTextBlockGroup::blockInserted(block);
   }
@@ -118,10 +118,10 @@ public:
   //  void QTextBlockGroup::blockRemoved(const QTextBlock &block)
   void blockRemoved(const QTextBlock &block) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall1 call = reinterpret_cast<CuteQTextBlockGroupCall1>(taken[1]);
-      call(this, &block, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall1 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall1>(taken[1]);
+      cuteCall(this, &block, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTextBlockGroup::blockRemoved(block);
   }
@@ -129,10 +129,10 @@ public:
   //  void QTextBlockGroup::blockFormatChanged(const QTextBlock &block)
   void blockFormatChanged(const QTextBlock &block) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall2 call = reinterpret_cast<CuteQTextBlockGroupCall2>(taken[2]);
-      call(this, &block, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall2 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall2>(taken[2]);
+      cuteCall(this, &block, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTextBlockGroup::blockFormatChanged(block);
   }
@@ -141,10 +141,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall3 call = reinterpret_cast<CuteQTextBlockGroupCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall3 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -154,10 +154,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall4 call = reinterpret_cast<CuteQTextBlockGroupCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall4 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -167,10 +167,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall5 call = reinterpret_cast<CuteQTextBlockGroupCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall5 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -180,10 +180,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall6 call = reinterpret_cast<CuteQTextBlockGroupCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall6 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -193,10 +193,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall7 call = reinterpret_cast<CuteQTextBlockGroupCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall7 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -206,10 +206,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall8 call = reinterpret_cast<CuteQTextBlockGroupCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall8 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -219,10 +219,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQTextBlockGroupCall9 call = reinterpret_cast<CuteQTextBlockGroupCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTextBlockGroupCall9 cuteCall = reinterpret_cast<CuteQTextBlockGroupCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -353,29 +353,6 @@ extern "C" Q_DECL_EXPORT
 QList<QTextBlock> *ritual_ZNK15QTextBlockGroup9blockListEv(
     const QTextBlockGroup *self) {
   return new QList<QTextBlock>(self->blockList());
-}
-
-//  QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p, QTextDocument
-//      *doc)
-extern "C" Q_DECL_EXPORT
-QTextBlockGroup *ritual_ZN15QTextBlockGroupC1ER22QTextBlockGroupPrivateP13QTextDocument(
-    QTextBlockGroupPrivate *p,
-    QTextDocument *doc) {
-  return new CuteQTextBlockGroup(*p, doc);
-}
-
-//  QTextBlockGroupPrivate *QTextBlockGroup::d_func()
-extern "C" Q_DECL_EXPORT
-QTextBlockGroupPrivate *ritual_ZN15QTextBlockGroup6d_funcEv(
-    QTextBlockGroup *self) {
-  return self->d_func();
-}
-
-//  const QTextBlockGroupPrivate *QTextBlockGroup::d_func() const
-extern "C" Q_DECL_EXPORT
-const QTextBlockGroupPrivate *ritual_ZNK15QTextBlockGroup6d_funcEv(
-    const QTextBlockGroup *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQTextBlockGroup, for the function named

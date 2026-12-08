@@ -32,12 +32,6 @@ QDomNode::NodeType ritual_ZNK11QDomComment8nodeTypeEv(
   return self->nodeType();
 }
 
-//  QDomComment::QDomComment(QDomCommentPrivate *a0)
-extern "C" Q_DECL_EXPORT
-QDomComment *ritual_ZN11QDomCommentC1EP18QDomCommentPrivate(
-    QDomCommentPrivate *a0) {
-  return new QDomComment(a0);
-}
 
 //  QDomComment::~QDomComment()
 extern "C" Q_DECL_EXPORT

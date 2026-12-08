@@ -47,11 +47,11 @@ class QUdpSocket(QAbstractSocket):
   -----------
 
   Every function of Qt's QUdpSocket that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'bind',
+  call so far, 12 names in all: 'metaObject', 'tr', 'bind',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'receiveDatagram', 'readDatagram', 'writeDatagram', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'receiveDatagram', 'readDatagram', 'writeDatagram'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,13 +62,11 @@ class QUdpSocket(QAbstractSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QUdpSocket::~QUdpSocket()': the destructor: Python never removes a
     C++ QUdpSocket.
-  - Qt's 'const QUdpSocketPrivate *QUdpSocket::d_func() const': takes in
-    Python what 'QUdpSocketPrivate *QUdpSocket::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 28 functions Qt declares: 4 forbidden; 2 not a gap.
+  8 of the 28 functions Qt declares: 4 not a gap; 4 forbidden.
 
   What to expect
   --------------
@@ -276,7 +274,7 @@ class QUdpSocket(QAbstractSocket):
     #  QUdpSocket::QUdpSocket(QObject *parent)
     self._noteCreation(QUdpSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QUdpSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,19 +601,3 @@ class QUdpSocket(QAbstractSocket):
         'st',
         self._valueOf(datagram), self._valueOf(host), port,
     )
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QUdpSocketPrivate *QUdpSocket::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qudpsocket.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QUdpSocketPrivate *', as a number; None
-      when Qt gave back no address.
-    """
-    #  QUdpSocketPrivate *QUdpSocket::d_func()
-    return self.uglySide.call('ritual_ZN10QUdpSocket6d_funcEv')

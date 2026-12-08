@@ -4,6 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  A QScxmlCompiler::Loader that Python can take functions over in. Every QScxmlCompiler::Loader
 //  Python makes is one. Each function below asks the Python
@@ -29,12 +30,12 @@ public:
       const QString &baseDir,
       QStringList *errors) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQScxmlCompiler_LoaderCall0 call = reinterpret_cast<CuteQScxmlCompiler_LoaderCall0>(taken[0]);
-      const QByteArray * given = call(this, &name, &baseDir, errors, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQScxmlCompiler_LoaderCall0 cuteCall = reinterpret_cast<CuteQScxmlCompiler_LoaderCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &name, &baseDir, errors, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
   }
 };
 
@@ -70,12 +71,6 @@ bool ritual_take_QScxmlCompiler_Loader(
     void *call) {
   return static_cast<CuteQScxmlCompiler_Loader *>(self)->take(key, call);
 }
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
 
 //  the QMetaType of QScxmlCompiler::Loader, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT

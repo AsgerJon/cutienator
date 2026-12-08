@@ -7,6 +7,7 @@
 #include <QtWidgets/qerrormessage.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -1133,20 +1134,6 @@ QString *ritual_ZN13QErrorMessage2trEPKcS1_i(
     const char *c,
     int n) {
   return new QString(QErrorMessage::tr(s, c, n));
-}
-
-//  QErrorMessagePrivate *QErrorMessage::d_func()
-extern "C" Q_DECL_EXPORT
-QErrorMessagePrivate *ritual_ZN13QErrorMessage6d_funcEv(
-    QErrorMessage *self) {
-  return self->d_func();
-}
-
-//  const QErrorMessagePrivate *QErrorMessage::d_func() const
-extern "C" Q_DECL_EXPORT
-const QErrorMessagePrivate *ritual_ZNK13QErrorMessage6d_funcEv(
-    const QErrorMessage *self) {
-  return self->d_func();
 }
 
 //  QErrorMessage::QErrorMessage(QWidget *parent)

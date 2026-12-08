@@ -91,9 +91,6 @@
     ],
     "ritual_ZN10QBarSeries9selectAllEv": ["nothing", "address"],
     "ritual_ZN10QBarSeries11deselectAllEv": ["nothing", "address"],
-    "ritual_ZN10QBarSeriesC1ER17QBarSeriesPrivateP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_ZN10QBarSeries17componentCompleteEv": ["nothing", "address"],
     "ritual_ZN10QBarSeries11updatedBarsEv": ["nothing", "address"],
     "ritual_ZN10QBarSeries19seriesColorsChangedEv": ["nothing", "address"],
@@ -152,21 +149,6 @@
     ],
     "ritual_ZN10QBarSeries8releasedExP7QBarSet": [
       "nothing", "address", "long long", "address"
-    ],
-    "ritual_ZN10QBarSeries20handleSetValueChangeEx": [
-      "nothing", "address", "long long"
-    ],
-    "ritual_ZN10QBarSeries17handleSetValueAddExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN10QBarSeries20handleSetValueRemoveExx": [
-      "nothing", "address", "long long", "long long"
-    ],
-    "ritual_ZN10QBarSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QBarSeries6d_funcEv": ["address", "address"],
-    "ritual_ZNK10QBarSeries16barDelegateDirtyEv": ["bool", "address"],
-    "ritual_ZN10QBarSeries19setBarDelegateDirtyEb": [
-      "nothing", "address", "bool"
     ],
     "ritual_take_QBarSeries": ["bool", "address", "chars", "address"],
     "ritual_method_list_QBarSeries": ["address"],
