@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from cutienator.QtGui import QGuiApplication, QNativeInterface
+from cutienator.QtGui import QGuiApplication
 
 from ._session import Session
 
@@ -29,10 +29,11 @@ class WaylandSession:
 
   'getArguments' gives the arguments for QApplication: those given, and
   '-session' with the id kept, where one is kept and Qt runs on Wayland.
-  'keepId' writes down the id the compositor gave, once QApplication is
-  made. 'nameWindow' names a window before it first shows. Off Wayland,
-  or with a compositor without the protocol, Qt starts no session:
-  nothing is kept, and the names go to no one.
+  'keepId' writes down the id the compositor gave, once QApplication is made.
+  'nameWindow' would name a window before it first shows (it names none since
+  2026-12-08; see there). Off Wayland, or with a compositor without the
+  protocol, Qt starts no session: nothing is kept, and the names go to no
+  one.
 
   The id is kept in 'wayland_session.txt' beside the session of Cute
   IDE. Deleted, the compositor starts a new session, the windows where
@@ -63,28 +64,16 @@ class WaylandSession:
   @staticmethod
   def nameWindow(widget: QWidget, name: str) -> None:
     """
-    Names a window for the compositor of Wayland, which puts it back
+    Would name a window for the compositor of Wayland, which puts it back
     where it was when a window of that name shows again in the session.
-    It takes effect only before the window first shows: Qt gives the
-    name to the compositor as it shows. Off Wayland it does nothing.
-
-    Raises
-    ------
-
-    RuntimeError
-      On Wayland, Qt gave no 'QWaylandWindow' for the window.
+    Qt offers that only through 'QNativeInterface::Private::QWaylandWindow'
+    ('setSessionRestoreId'), which is out of Qt's public API, and
+    cutienator covers Qt's public API alone since 2026-12-08: the private
+    class went to archive/. So the window keeps no name, and the
+    compositor puts it where it puts a new one; its size still comes back
+    by 'restoreGeometry'. Called as before, so the places that name a
+    window need no change should Qt make the call public.
     """
-    if QGuiApplication.platformName() != 'wayland':
-      return
-    widget.winId()
-    #  The template 'QWindow::nativeInterface<QWaylandWindow>()' asks
-    #  'resolveInterface' with the name and revision of the interface.
-    address = widget.windowHandle().resolveInterface('QWaylandWindow', 1)
-    if address is None:
-      raise RuntimeError("Qt gave no 'QWaylandWindow' for the window "
-                         "'%s' on Wayland." % name)
-    WaylandWindow = QNativeInterface.Private.QWaylandWindow
-    WaylandWindow._cuteAt(address).setSessionRestoreId(name)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
