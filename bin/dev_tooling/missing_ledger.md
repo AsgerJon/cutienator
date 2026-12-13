@@ -120,7 +120,7 @@ to fix' below, of each gap row in the tables after it.
 | P3  | fault     | QDomNodeList begin/end name a class that does not exist     |      6 | hand work |
 | P4  | fault     | QPaintEngineState and QTextItem made of nothing end the program |  4 | hand work: refuse making them |
 | P5  | fault     | Rituals that hold a 'std::unique_ptr' whole where the class file takes its object | 5 | by hand in 2 ritual files, then Summon of QtNetwork and QtGrpc |
-| P6  | fault     | Programs that end badly as Python goes (QThread, 2 Qt3D windows) |  3 | QThread: cause found, his word; Qt3D windows: not known |
+| P6  | fault     | Programs that end badly as Python goes (QThread, 2 Qt3D windows) |  3 | QThread: a running thread is held (built 2026-12-13); what is left is 'exec'/'run' on two QThreads never started, whether C++ ends too not checked; Qt3D windows: not known |
 | P7  | fault     | Signals that cannot be connected (argument Python cannot take) |   6 | hand work in Signal |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
@@ -222,7 +222,7 @@ that takes none, and connects every signal, each class file in a
 program of its own. "Its C++ check" is `tests/library_twin.py`: for a
 call that ends the program it writes the same call in C++ and runs it;
 where C++ ends too, the end is Qt's own, and the call is listed in
-`tests/library_walk_qt_ends.json` and left out from then on (716
+`tests/library_walk_qt_ends.json` and left out from then on (715
 calls). Neither has a name from him yet.
 
 ### A. Found by the test of every class (it fails on each of these)
@@ -272,17 +272,29 @@ calls). Neither has a name from him yet.
 - P6. Three programs end badly as Python goes, after every call came
   back: the class file of QThread, of Qt3DExtras::Qt3DWindow and of
   Qt3DExtras::Quick::Qt3DQuickWindow ('corrupted double-linked list').
-  Cause found for QThread, 2026-12-13, on his PC: 'QThread().start()'
-  and nothing more. The thread runs its event loop; the program lets
-  go of the cute object; cutienator asks Qt to remove the C++ QThread
-  ('deleteLater'), which 'CuteMixin._finishDeletes' carries out as
-  Python ends; and Qt ends the program when a QThread that still runs
-  is removed, in C++ as well. With 'quit()' and 'wait()' before it is
-  let go, the program ends well. His to decide, as it is a question of
-  how long an object lives: either a program has to stop its threads,
-  as in C++ and in PySide6, and the test of every class is wrong to
-  start one and let it go; or cutienator holds a QThread for as long
-  as it runs. The two Qt3D windows are not looked at.
+  QThread had two causes.
+  The first is fixed, 2026-12-13 (his word: "Yes, build it that way";
+  see the Log): 'QThread().start()' and nothing more ended the program
+  with 134, as Qt ends a program that removes a QThread whose thread
+  runs. A thread that runs now holds its QThread. The test of every
+  class left 'start' out for it ("ends: signal 6" in
+  `tests/library_walk_qt_ends.json`); the entry is taken out, and the
+  call comes back.
+  The second is what the test of every class still fails on, found
+  2026-12-13 on his PC and not fixed: 'exec()' or 'run()' called with
+  no thread started, each on a QThread of its own, twice or more
+  ('QThread().exec()', 'QThread().exec()'). Each call runs a loop of
+  events in the thread that called, which the test's timer ends. When
+  Qt removes the second such QThread, as Python ends, glibc ends the
+  program: "free(): double free detected in tcache 2", inside Qt's
+  destructor of the QThread (gdb: `CuteQThread::~CuteQThread`, then
+  three frames of libQt6Core). One such QThread ends well; two never
+  dropped end well. Qt declares 'exec' and 'run' protected: C++ lets
+  only the class itself call them, and a program calls 'exec' inside
+  its own 'run', in the thread. Whether the same two calls end a
+  program of C++ is not checked: its C++ check takes one call, and a
+  compile, on gcheap. `tmp/keep/p6/exec_twice.py`.
+  The two Qt3D windows are not looked at.
 - P7. Six signals cannot be connected: Signal cannot hand Python a
   'QList<uchar>' (QCustom3DVolume.textureDataChanged, in two parts), a
   'const QPointerEvent' (QPointingDevice.grabChanged), a 'QSqlRecord'
@@ -1025,6 +1037,41 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-13, P6, a running thread holds its QThread (his word: "Yes,
+  build it that way", to the three points: while its thread runs,
+  cutienator keeps the QThread alive, whoever else refers to it; when
+  the thread has finished, cutienator drops its reference and the
+  object goes like any other; at the end of the program, cutienator
+  calls 'quit' on each thread still running and waits for it, and a
+  thread whose own 'run' never returns holds the program open, as a
+  Python thread does). By hand in the class file of QThread
+  (`src/cutienator/QtCore/_q_thread.py`): 'start' puts the QThread in
+  `QThread.__running_threads__` once Qt has started its thread;
+  'finished', connected once to `_releaseRunning`, and each later
+  'start' drop every QThread held whose thread no longer runs
+  (`_releaseFinished`: Qt's 'isRunning', which is False from the
+  moment Qt emits 'finished'; Qt's destructor waits for a thread about
+  to end); `_finishRunning`, set with 'atexit' at the first hold and
+  so run before `CuteMixin._finishDeletes`, calls 'quit' and waits,
+  100 milliseconds at a time so Ctrl+C ends the wait. A QThread
+  Python did not start is not held. Before: 'QThread().start()' and
+  dropping the reference ended the program with 134. Checked on his
+  PC, one core: `tests/test_ledger_p6_running_thread.py`, 14 tests,
+  all OK, of which 13 fail on the class file as it was; the trial
+  program `tmp/keep/p6/started_and_dropped.py` ends with 0 where it
+  ended with 134; the ten test files that touch QThread, signals or
+  the by-hand list, 281 tests (12 skipped), all OK; no example
+  program uses QThread. `ClassGenerator._keepByHand` gives the class
+  file as it is, so the class run keeps the work. One start costs what it did (0.19 against 0.22
+  milliseconds, the same within the noise); the first start of a
+  program costs about 85 milliseconds more, once, what the first
+  'connect' of any signal costs. 'QThread.start' is taken out of
+  `tests/library_walk_qt_ends.json` (715 calls left): the call comes
+  back now. Found on the way and NOT fixed: the test of every class
+  never failed on 'start', which it left out; its program for QThread
+  ends badly by 'exec' and 'run' called on two QThreads never started
+  (see P6). Not run on gcheap.
 
 - 2026-12-13, P65 for 80 classes (his word: "Yes, remove as
   recommended"). Python removes the C++ object of a class C++ cannot

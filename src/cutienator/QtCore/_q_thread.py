@@ -5,12 +5,18 @@ QThread binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
-#  'started', 'finished', written by hand on 2026-12-03, and 'create',
-#  written by hand on 2026-12-06 and kept by hand; see
+#  'started', 'finished', written by hand on 2026-12-03, 'create', written
+#  by hand on 2026-12-06, and 'start' with what holds a QThread while its
+#  thread runs, '__running_threads__', '__running_lock__',
+#  '__running_noted__', '__wait_slice__', '__running_watched__',
+#  '_watchRunning', '_holdRunning', '_releaseRunning', '_releaseFinished',
+#  '_finishRunning', written by hand on 2026-12-13 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import atexit
 import ctypes
+import threading
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
@@ -22,7 +28,7 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Dict, List, Never, Optional, Set
 
   from . import QAbstractEventDispatcher, QDeadlineTimer, QEvent, QMetaObject
 else:
@@ -88,6 +94,11 @@ class QThread(QObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QThread.
+  - A thread that runs holds its QThread, as a thread of Python that runs
+    holds its 'threading.Thread': from 'start' until the thread has
+    finished, cutienator keeps the QThread alive, whoever else refers to
+    it. As Python ends, cutienator calls 'quit' on each QThread still
+    running and waits for its thread. See 'start'.
   - Qt tells when it has removed the C++ QThread. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
@@ -346,6 +357,28 @@ class QThread(QObject):
            ()),
       ),
   }
+
+  #  Each QThread whose thread 'start' started and which still runs, by the
+  #  address of its C++ object. Held strongly: a thread that runs holds its
+  #  QThread, as a thread of Python that runs holds its 'threading.Thread';
+  #  see 'start'.
+  __running_threads__ = dict()  # type: Dict[int, QThread]
+
+  #  Held while '__running_threads__' is gone through or changed: any
+  #  thread may start a QThread, and Qt tells of a thread that has finished
+  #  in the thread its QThread lives in.
+  __running_lock__ = threading.RLock()
+
+  #  Whether '_finishRunning' is set to run as Python ends.
+  __running_noted__ = False
+
+  #  How many milliseconds '_finishRunning' waits for a thread at a time. In
+  #  between Python is back from Qt, and hears of Ctrl+C.
+  __wait_slice__ = 100
+
+  #  Whether 'finished' of this QThread is connected to its
+  #  '_releaseRunning' already; see '_watchRunning'.
+  __running_watched__ = False
 
   #  Fallback Variables
 
@@ -661,7 +694,31 @@ class QThread(QObject):
   @overload(Priority)
   def start(self, priority: Priority = Priority.InheritPriority) -> None:
     """
-    Calls Qt's 'void QThread::start(Priority a0)'.
+    Calls Qt's 'void QThread::start(Priority a0)', and holds the QThread
+    for as long as its thread runs: written by hand on 2026-12-13.
+
+    A thread that runs holds its QThread, as a thread of Python that runs
+    holds its 'threading.Thread':
+
+    - While its thread runs, cutienator keeps the QThread alive, whoever
+      else refers to it: 'QThread.create(function).start()' is enough.
+    - When the thread has finished, cutienator drops its reference, and
+      the QThread goes as any other object does. Qt tells of it by
+      'finished', where the loop of events runs in the thread the QThread
+      lives in. In a program that runs no such loop cutienator finds it
+      at the next 'start' of any QThread, and as Python ends.
+    - As Python ends, cutienator calls 'quit' on each QThread still
+      running, which stops its loop of events, and waits for its thread.
+      A thread whose own 'run' never returns holds the program open, as a
+      thread of Python does; Ctrl+C ends the wait.
+
+    Qt ends the program when a C++ QThread is removed while its thread
+    runs ("QThread: Destroyed while thread is still running"). Before
+    this was written, a program that dropped its last reference to a
+    QThread whose thread ran ended so.
+
+    A QThread whose thread Python did not start, as the one
+    'QThread.currentThread()' gives for a thread Qt made, is not held.
 
     Qt's own words: https://doc.qt.io/qt-6/qthread.html#start
 
@@ -672,10 +729,131 @@ class QThread(QObject):
       Passed on as its number. May be left out, as in Qt: it is then
       Priority.InheritPriority.
     """
+    #  Connected before the thread starts, so no 'finished' is missed.
+    self._watchRunning()
     #  void QThread::start(Priority a0)
     self.uglySide.call(
         'ritual_ZN7QThread5startENS_8PriorityE', priority.value,
     )
+    self._holdRunning()
+
+  def _watchRunning(self) -> None:
+    """
+    Connects 'finished' of this QThread to its '_releaseRunning', once
+    however often it is started, so cutienator is told when its thread has
+    finished; see 'start'. Written by hand on 2026-12-13.
+
+    The method is held weakly, as every method connected is, so the
+    connection does not hold the QThread. Qt calls it in the thread the
+    QThread lives in, when the loop of events runs there. A cute object
+    standing anew for a C++ QThread connected already connects nothing:
+    'UniqueConnection'.
+    """
+    if self.__running_watched__:
+      return
+    from . import Qt
+    self.finished.connect(
+        self._releaseRunning, Qt.ConnectionType.UniqueConnection)
+    self.__running_watched__ = True
+
+  def _holdRunning(self) -> None:
+    """
+    Holds this QThread in '__running_threads__' if its thread runs, and
+    drops each QThread held there whose thread no longer does; see
+    'start', which calls this once Qt has started the thread. Written by
+    hand on 2026-12-13.
+
+    The QThread is put in first and its thread asked after: a thread that
+    has finished already, or that Qt could not start, is taken out again
+    here, and one that finishes later is taken out when Qt tells of it;
+    see '_releaseRunning'. The first QThread held sets '_finishRunning'
+    to run as Python ends. That is after 'CuteMixin._finishDeletes' was
+    set, by the first QObject made, and Python runs what was set last
+    first: the threads have ended before Qt removes a QThread.
+    """
+    QThread._releaseFinished()
+    with QThread.__running_lock__:
+      if not QThread.__running_noted__:
+        type.__setattr__(QThread, '__running_noted__', True)
+        atexit.register(QThread._finishRunning)
+      address = self.uglySide.getAddress()
+      QThread.__running_threads__[address] = self
+      if not QThread.isRunning(self):
+        del QThread.__running_threads__[address]
+
+  def _releaseRunning(self) -> None:
+    """
+    Called by 'finished' of this QThread: drops each QThread held whose
+    thread no longer runs, this one among them, unless a program started
+    it again before Qt got to telling; see '_releaseFinished'. Written by
+    hand on 2026-12-13.
+    """
+    QThread._releaseFinished()
+
+  @staticmethod
+  def _releaseFinished() -> None:
+    """
+    Drops the reference '__running_threads__' holds to each QThread whose
+    thread no longer runs, and to each whose C++ object Qt has removed.
+    Such a QThread then goes as any other object does: when nothing else
+    refers to it, Python deallocates it, and Qt's 'deleteLater' removes
+    the C++ QThread. Written by hand on 2026-12-13.
+
+    Qt says a thread no longer runs from the moment it emits 'finished'
+    ('QThread::isRunning'), and the destructor of a C++ QThread waits for
+    a thread that is about to end, so none is removed too early. One a
+    program started again runs, and stays held.
+    """
+    dropped = []  # type: List[QThread]
+    with QThread.__running_lock__:
+      running = QThread.__running_threads__
+      for address, thread in list(running.items()):
+        if thread.uglySide.isGone() or not QThread.isRunning(thread):
+          dropped.append(running.pop(address))
+    #  Dropped outside the lock: what Python runs as an object goes, as a
+    #  function a program gave 'weakref.finalize', may start a QThread.
+    del dropped
+
+  @staticmethod
+  def _finishRunning() -> None:
+    """
+    Runs as Python ends, before Qt's removals: calls Qt's 'quit' on each
+    QThread still held, which stops its loop of events, and waits for its
+    thread to end, as Python waits for its own threads. Written by hand
+    on 2026-12-13; see 'start' and '_holdRunning'.
+
+    A thread started meanwhile is waited for as well. The wait is taken
+    '__wait_slice__' milliseconds at a time, so Ctrl+C ends it: the
+    threads still running then stay held, and no C++ QThread is removed
+    under a thread that runs. The QThread of the thread this runs in is
+    passed by, as a thread cannot wait for itself. What a wait raises, as
+    what a function of a thread raised and 'Rituals.keepException' kept,
+    is raised once every thread was waited for; its QThread is not
+    waited for again.
+    """
+    raised = None  # type: Optional[BaseException]
+    passed = set()  # type: Set[int]
+    while True:
+      QThread._releaseFinished()
+      with QThread.__running_lock__:
+        running = list(QThread.__running_threads__.items())
+      running = [(address, thread) for address, thread in running
+                 if address not in passed]
+      if not running:
+        break
+      for address, thread in running:
+        try:
+          if thread.uglySide.isGone() or QThread.isCurrentThread(thread):
+            passed.add(address)
+            continue
+          QThread.quit(thread)
+          while not QThread.wait(thread, QThread.__wait_slice__):
+            pass
+        except Exception as exception:
+          passed.add(address)
+          raised = exception if raised is None else raised
+    if raised is not None:
+      raise raised
 
   def terminate(self) -> None:
     """

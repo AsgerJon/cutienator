@@ -713,12 +713,6 @@
    "ends: signal 11"
   ],
   [
-   "QtCore",
-   "QThread",
-   "start",
-   "ends: signal 6"
-  ],
-  [
    "QtCore5Compat",
    "QStringRef",
    "back",
